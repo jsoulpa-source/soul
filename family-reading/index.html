@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="독서불꽃">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-build" content="family-reading-v3-2026-11-28-snacks">
+<meta name="app-build" content="family-reading-v4-2026-11-29-baby-english">
 <style>
 /* ============ 기본 ============ */
 :root{
@@ -1637,6 +1637,137 @@ a{color:inherit}
   .launch-capy{animation:none}
   #launch::before{animation:none}
 }
+/* ============ 🐣 왕초보 첫 영어 ============ */
+.baby-hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#FFFBEE,#FFF0CB);border:1px solid #FFE3A3;border-radius:24px;padding:16px 17px;box-shadow:0 10px 26px rgba(220,160,60,.14)}
+.baby-hero::after{content:'';position:absolute;right:-28px;top:-32px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.52)}
+.baby-badge{display:inline-flex;align-items:center;gap:5px;background:#fff;color:#A96A14;font-size:11px;font-weight:900;border-radius:999px;padding:4px 10px;box-shadow:0 2px 8px rgba(200,140,40,.18);position:relative}
+.baby-hero h2{font-size:21px;font-weight:900;letter-spacing:-.035em;color:#6B4713;margin-top:8px;position:relative;line-height:1.34;word-break:keep-all}
+.baby-hero p{font-size:12.4px;font-weight:700;color:#8A6B3C;margin-top:5px;line-height:1.62;word-break:keep-all;position:relative}
+.baby-hero--mini{padding:11px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-radius:18px}
+.baby-hero--mini .baby-badge{flex:none}
+.baby-hero--mini .bh-line{font-size:11.8px;margin:0;flex:1;min-width:0}
+.baby-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 2px}
+.baby-step{display:flex;flex-direction:column;align-items:center;gap:1px;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:9px 3px 8px;font:inherit;font-size:10.5px;font-weight:900;color:#A08A78;cursor:pointer;line-height:1.3;font-family:inherit}
+.baby-step b{font-size:16px;line-height:1.1}
+.baby-step span{white-space:nowrap}
+.baby-step.on{border-color:#FFD08A;background:linear-gradient(150deg,#FFFDF4,#FFF0CE);color:#A96A14;box-shadow:0 6px 16px rgba(230,160,60,.2)}
+.baby-lead{font-size:12.4px;font-weight:800;color:#7A5E3A;line-height:1.6;margin:12px 2px 9px;word-break:keep-all}
+.baby-lead b{color:#A9681A}
+.baby-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.baby-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;background:#fff;border:1.5px solid #F1E6D8;border-radius:20px;padding:13px 5px 11px;font:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(170,130,90,.09);transition:transform .15s,box-shadow .2s,border-color .2s}
+.baby-card:active{transform:scale(.96)}
+.baby-card.heard{border-color:#BFE9D3;background:linear-gradient(160deg,#FDFFFC,#F1FBF5)}
+.baby-card .bc-emoji{font-size:35px;line-height:1.12}
+.baby-card .bc-en{font-size:15px;font-weight:900;color:#4A3524;letter-spacing:-.01em;font-family:Georgia,'Iowan Old Style','Times New Roman',serif;word-break:break-word;text-align:center}
+.baby-card .bc-ko{font-size:11px;font-weight:800;color:#8C7561}
+.baby-card .bc-say{font-size:9.8px;font-weight:800;color:#B8A088}
+.baby-card .bc-ok{position:absolute;right:6px;top:4px;font-size:11px;color:#41A47A;font-weight:900}
+.baby-card .bc-spk{position:absolute;left:6px;top:4px;font-size:9.5px;opacity:.72}
+.baby-count{font-size:11.4px;font-weight:800;color:#A08A76;text-align:center;margin:11px 0 2px;line-height:1.55}
+.baby-phrases{display:flex;flex-direction:column;gap:8px}
+.baby-phrase{display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid #E4EDFF;border-radius:18px;padding:11px 13px;font:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 16px rgba(90,130,200,.08);transition:transform .15s,box-shadow .2s}
+.baby-phrase:active{transform:scale(.985)}
+.baby-phrase.heard{border-color:#BFE9D3;background:linear-gradient(160deg,#FDFFFC,#F1FBF5)}
+.baby-phrase .bp-emoji{font-size:25px;flex:none;line-height:1}
+.baby-phrase .bp-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.baby-phrase b{font-size:15.5px;font-family:Georgia,'Iowan Old Style','Times New Roman',serif;color:#2F4C74;word-break:break-word}
+.baby-phrase .bp-ko{font-size:11.5px;font-weight:800;color:#7E8FA6}
+.baby-phrase .bp-say{font-size:9.8px;font-weight:800;color:#AAB8C8}
+.baby-phrase .bp-play{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#F1F7FF;color:#4F7FB5;font-size:15px}
+.bq-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:900;color:#A08A76;margin:12px 3px 8px}
+.bq-card{background:#fff;border:1.5px solid #E7DEF8;border-radius:26px;padding:17px 15px 15px;text-align:center;box-shadow:0 10px 24px rgba(130,100,190,.1)}
+.bq-emoji{font-size:66px;line-height:1.1;display:block}
+.bq-play{display:inline-flex;align-items:center;gap:5px;margin-top:7px;border:1.5px solid #DDE8F8;background:#F5FAFF;color:#3E6E9E;border-radius:999px;padding:7px 13px;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.bq-ask{font-size:13.5px;font-weight:900;color:#5C4A78;margin:10px 0 10px;line-height:1.5}
+.bq-opts{display:grid;grid-template-columns:1fr;gap:7px}
+.bq-opt{display:flex;align-items:center;gap:9px;border:1.5px solid #E7DEF8;background:#fff;border-radius:16px;padding:11px 13px;font:inherit;cursor:pointer;text-align:left;transition:transform .14s,border-color .18s,background .18s}
+.bq-opt:active{transform:scale(.985)}
+.bq-opt .bo-n{flex:none;width:23px;height:23px;border-radius:8px;display:grid;place-items:center;background:#F4F0FF;color:#7A62C0;font-size:11px;font-weight:900}
+.bq-opt .bo-en{flex:1;min-width:0;font-family:Georgia,'Iowan Old Style','Times New Roman',serif;font-size:15.5px;font-weight:900;color:#4A3A66;word-break:break-word}
+.bq-opt .bo-ko{flex:none;font-size:10.5px;font-weight:800;color:#A99BBE}
+.bq-opt.right{border-color:#BFE9D3;background:#F1FBF5}
+.bq-opt.right .bo-en{color:#2C8862}
+.bq-opt.right .bo-n{background:#DCF4E7;color:#2C8862}
+.bq-opt.wrong{border-color:#F4C9D2;background:#FFF6F8}
+.bq-opt.wrong .bo-en{color:#B4697B}
+.bq-opt.dim{opacity:.55}
+.bq-fb{margin-top:11px;border-radius:16px;padding:11px 12px;font-size:12.5px;font-weight:800;line-height:1.62;word-break:keep-all;text-align:center}
+.bq-fb.ok{background:#EFFAF4;color:#28785A;border:1px solid #CBEDDB}
+.bq-fb.no{background:#FFF7EA;color:#96661C;border:1px solid #FFE4B8}
+.bq-fb b{font-family:Georgia,'Iowan Old Style','Times New Roman',serif}
+.bq-next{display:flex;width:100%;justify-content:center;align-items:center;gap:6px;margin-top:11px;background:linear-gradient(140deg,#A9DCC0,#7FCFAE);border:0;border-radius:14px;padding:11px;font:inherit;font-size:13px;font-weight:900;color:#1D5C40;box-shadow:0 8px 18px rgba(90,180,140,.26);cursor:pointer}
+.baby-done{background:linear-gradient(170deg,#FFFDF9,#FFF6E4);border:1px solid #FFE7C4;border-radius:26px;padding:22px 18px;text-align:center;box-shadow:0 14px 30px rgba(230,170,80,.16);margin-top:12px}
+.bd-emoji{font-size:52px;line-height:1.1;display:block}
+.baby-done h2{font-size:19px;font-weight:900;letter-spacing:-.03em;color:#8A5418;margin-top:8px;line-height:1.4;word-break:keep-all}
+.baby-done p{font-size:12.5px;font-weight:700;color:#8A6B47;margin-top:7px;line-height:1.65;word-break:keep-all}
+.baby-done .bd-actions{display:flex;flex-direction:column;gap:8px;margin-top:15px}
+.baby-inline{margin:2px 0 13px;background:linear-gradient(150deg,#FFFCF2,#FFF3D8);border:1px solid #FFE3A8;border-radius:18px;padding:13px 14px}
+.bi-kicker{font-size:10.5px;font-weight:900;letter-spacing:.05em;color:#B4832A}
+.baby-inline h4{font-size:14.5px;font-weight:900;color:#6B4713;margin-top:3px;letter-spacing:-.02em;line-height:1.42;word-break:keep-all}
+.baby-inline .bi-sub{font-size:11.8px;font-weight:700;color:#8A6B3C;margin-top:5px;line-height:1.58;word-break:keep-all}
+.bi-words{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.bi-chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid #FFE6BC;border-radius:999px;padding:7px 11px;font:inherit;font-size:12px;font-weight:900;color:#6B4713;cursor:pointer;box-shadow:0 3px 9px rgba(200,150,70,.1);font-family:inherit}
+.bi-chip .bi-em{font-size:14px}
+.bi-chip .bi-ko{font-size:10px;font-weight:800;color:#A98B62}
+.bi-go{display:flex;width:100%;justify-content:center;align-items:center;gap:6px;margin-top:11px;background:linear-gradient(140deg,#FFC65C,#FFAD3D);border:0;border-radius:14px;padding:11px;font:inherit;font-size:13px;font-weight:900;color:#5A3609;box-shadow:0 8px 18px rgba(230,150,40,.26);cursor:pointer}
+.en-adult-fold{margin:10px 0 0;border:1px solid #EADFD2;border-radius:16px;background:#FBF7F2;overflow:hidden}
+.en-adult-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:12px 14px;font-family:'Pretendard','Noto Sans KR',sans-serif;font-size:12px;font-weight:900;color:#9A8368;line-height:1.45;word-break:keep-all}
+.en-adult-fold>summary::-webkit-details-marker{display:none}
+.en-adult-fold>summary::after{content:'▾';margin-left:4px;font-size:11px;color:#BBA690}
+.en-adult-fold[open]>summary::after{content:'▴'}
+.en-adult-fold>summary .eaf-hint{margin-left:auto;font-size:10px;font-weight:800;color:#BCA891;white-space:nowrap}
+.en-adult-fold[open]>summary{border-bottom:1px solid #EADFD2;background:#F7F1E8}
+.en-adult-fold .en-h{margin-top:13px;padding:0 14px}
+.en-adult-fold .story-body{padding:9px 14px 4px}
+.en-adult-fold .eaf-body{padding:11px 14px 14px;font-family:'Pretendard','Noto Sans KR',sans-serif}
+.en-adult-fold .eaf-body p{font-size:11.8px;font-weight:700;color:#8A7561;line-height:1.6;word-break:keep-all;margin-bottom:9px}
+.baby-adult .eaf-body{text-align:left}
+/* ---------- 5학년 이야기 3파트 + 중간 삽화·확인 퀴즈 ---------- */
+.pt-label{display:inline-flex;align-items:center;gap:5px;font-family:'Pretendard','Noto Sans KR',sans-serif;font-size:10px;font-weight:900;letter-spacing:.1em;color:#B4832A;background:#FFF6E2;border:1px solid #F6E3C4;border-radius:999px;padding:4px 9px;margin:0 0 11px}
+.pt{animation:fadeUp .28s ease both}
+.pt[hidden]{display:none!important}
+.pt-gate{margin:15px 0 4px;background:linear-gradient(160deg,#FFFDF8,#FFF5E6);border:1.5px solid #F6E1C2;border-radius:20px;padding:13px 14px 14px;box-shadow:0 8px 20px rgba(190,140,80,.1)}
+.pt-gate .pt-art{border-radius:14px;overflow:hidden;background:#FFF9EC;border:1px solid #F2E2CB;line-height:0}
+.pt-gate .pt-art svg{width:100%;height:auto;display:block}
+.pt-gate .pt-kicker{display:flex;align-items:center;gap:6px;margin:11px 2px 0;font-size:10.5px;font-weight:900;letter-spacing:.06em;color:#B4832A}
+.pt-gate .pt-q{font-size:13.2px;font-weight:900;color:#5C4433;line-height:1.55;margin:5px 2px 9px;word-break:keep-all}
+.pt-opts{display:flex;flex-direction:column;gap:6px}
+.pt-opt{display:flex;align-items:center;gap:8px;border:1.5px solid #EEDFC9;background:#fff;border-radius:13px;padding:9px 11px;font:inherit;font-size:12.4px;font-weight:800;color:#6B5442;cursor:pointer;text-align:left;line-height:1.45;font-family:inherit}
+.pt-opt .po-n{flex:none;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;background:#FBF1E1;color:#B08A4C;font-size:10.5px;font-weight:900}
+.pt-opt.right{border-color:#BFE9D3;background:#F1FBF5;color:#28785A}
+.pt-opt.right .po-n{background:#DCF4E7;color:#28785A}
+.pt-opt.wrong{border-color:#F4C9D2;background:#FFF6F8;color:#B4697B}
+.pt-opt.dim{opacity:.5}
+.pt-fb{margin-top:9px;border-radius:13px;padding:9px 11px;font-size:12px;font-weight:800;line-height:1.6;word-break:keep-all}
+.pt-fb.ok{background:#EFFAF4;color:#28785A;border:1px solid #CBEDDB}
+.pt-fb.no{background:#FFF8EC;color:#96661C;border:1px solid #FFE4B8}
+.pt-next{display:flex;width:100%;justify-content:center;align-items:center;gap:6px;margin-top:10px;background:linear-gradient(140deg,#FFC65C,#FFAD3D);border:0;border-radius:13px;padding:11px;font:inherit;font-size:12.8px;font-weight:900;color:#5A3609;box-shadow:0 8px 18px rgba(230,150,40,.24);cursor:pointer;font-family:inherit}
+.pt-end{margin:14px 0 0;display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:#A08A76;justify-content:center}
+/* ---------- 다정 코치 (단답 · 맞춤법) ---------- */
+.coach-card{margin:12px 0 4px;background:linear-gradient(160deg,#FFFCF4,#FFF3E2);border:1.5px solid #FFDFB4;border-radius:20px;padding:14px 15px 13px;box-shadow:0 10px 24px rgba(220,160,80,.14);animation:fadeUp .22s ease both}
+.coach-card[hidden]{display:none!important}
+.coach-card .cc-head{display:flex;align-items:center;gap:6px;font-size:12.8px;font-weight:900;color:#B0702A}
+.coach-card .cc-msg{font-size:13px;font-weight:800;color:#6B4A26;line-height:1.62;margin-top:6px;word-break:keep-all}
+.coach-card .cc-sub{font-size:11px;font-weight:800;color:#A98B62;margin-top:5px;line-height:1.5}
+.cc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.cc-chip{background:#fff;border:1.5px dashed #FFCE8E;border-radius:999px;padding:7px 11px;font:inherit;font-size:11.8px;font-weight:900;color:#A9681A;cursor:pointer;font-family:inherit}
+.cc-chip:active{background:#FFF4E2}
+.cc-fix{margin-top:10px;background:#fff;border:1px solid #F3E3CB;border-radius:14px;padding:10px 12px}
+.cc-fix-title{font-size:11.8px;font-weight:900;color:#8A6A46}
+.cc-fix-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.cc-fix-item{font-size:11.2px;font-weight:800;color:#9A7A54;background:#FBF4E8;border-radius:999px;padding:4px 9px}
+.cc-fix-item b{color:#B0702A}
+.cc-why{font-size:10.6px;font-weight:700;color:#A28C72;margin-top:7px;line-height:1.58;word-break:keep-all}
+.cc-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+.cc-actions .btn{font-size:12.4px;padding:9px 13px;border-radius:13px}
+.cc-more{background:none;border:0;font:inherit;font-size:11.8px;font-weight:900;color:#9A8368;text-decoration:underline;cursor:pointer;padding:6px 2px;font-family:inherit}
+.comment-form .coach-card{margin:8px 0 0;padding:11px 12px 10px;border-radius:16px}
+.comment-form .coach-card .cc-msg{font-size:12px}
+.comment-form .cc-chips{margin-top:7px}
+.comment-form .cc-actions{margin-top:9px}
+/* ---------- 일요일 롤플레이 접이식 ---------- */
+.rp-fold{margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -1868,6 +1999,7 @@ a{color:inherit}
         </div>
       </div>
 
+      <div class="coach-card" id="write-coach" hidden></div>
       <button class="btn primary xl" id="btn-submit" type="submit">🔥 오늘 독후감 완료!</button>
       <p class="form-foot" id="form-foot-text">책 제목만 있으면 저장돼요. 빈칸은 그냥 두어도 괜찮아요.</p>
     </form>
@@ -1943,7 +2075,7 @@ a{color:inherit}
 
     <div class="today-chips" id="today-chips" role="tablist" aria-label="오늘의 읽기 갈래">
       <button class="tchip" type="button" role="tab" data-today-tab="webtoon" aria-selected="true" style="--tc:#FFB86B;--tb:#FFF2E0;--tt:#99561F">🎨 오늘의 웹툰 <i>6컷</i></button>
-      <button class="tchip" type="button" role="tab" data-today-tab="daughter" aria-selected="false" style="--tc:#F290B0;--tb:#FFF0F5;--tt:#A33358">🐿️ 딸 이야기 <i>5학년</i></button>
+      <button class="tchip" type="button" role="tab" data-today-tab="daughter" aria-selected="false" style="--tc:#F290B0;--tb:#FFF0F5;--tt:#A33358">🐿️ 딸 이야기 <i>5학년 · 3파트</i></button>
       <button class="tchip" type="button" role="tab" data-today-tab="son" aria-selected="false" style="--tc:#7FCFAE;--tb:#EDFAF4;--tt:#276F52">🚀 아들 이야기 <i>1학년</i></button>
       <button class="tchip" type="button" role="tab" data-today-tab="adult" aria-selected="false" style="--tc:#8FBFEA;--tb:#EDF5FF;--tt:#2C5C8A">👨‍👩 엄마·아빠 읽기 <i>8분</i></button>
     </div>
@@ -2094,7 +2226,7 @@ a{color:inherit}
           <span class="story-av" data-av="daughter"></span>
           <div>
             <h2 id="story-name-daughter">딸 · 5학년</h2>
-            <p class="story-meta">『날다람쥐 루나의 하늘 지도』 제1화 · 약 20분 · 4,600자 · 퀴즈 2문제 · 생각 질문 2개</p>
+            <p class="story-meta">『날다람쥐 루나의 하늘 지도』 제1화 · 약 22분 · 6,500자 · 3파트 · 중간 확인 2번 · 퀴즈 2문제 · 생각 질문 2개</p>
           </div>
         </div>
                 <div class="lang-bar">
@@ -2106,48 +2238,144 @@ a{color:inherit}
         </div>
         <div class="lang-pane" data-lang-pane="ko">
 <h3>제1화. 도토리 우체국과 이솝의 비밀 쪽지</h3>
+        <div class="pt" data-pt="1">
+          <p class="pt-label">1부 · 도토리 우체국</p>
         <div class="story-body">
-          <p>큰참나무 마을의 아침은 늘 도토리 냄새로 시작됐다. 밤새 떨어진 도토리가 이끼 위를 데굴데굴 굴렀고, 그 냄새가 나무 계단을 타고 우체국 다락까지 올라갔다. 루나는 계단을 세 칸씩 뛰어 오르며 소리쳤다.</p>
-          <p class="say">"구리 아저씨, 오늘 배달은 몇 개예요?"</p>
-          <p class="say">"스물세 개. 그런데…… 하나는 좀 이상하구나."</p>
-          <p>청설모 우체국장 구리 아저씨는 솔방울 비늘로 만든 안경을 고쳐 쓰며, 낡은 편지 한 장을 내밀었다. 수염 끝에는 아침에 먹은 도토리 가루가 하얗게 묻어 있었다. 받는 이 칸에는 이렇게 적혀 있었다. <b>'바람이 잠드는 나무 위, 이름을 잊은 자'</b>. 보낸 이는 <b>'이솝'</b>. 주소도, 우표도, 날짜도 없었다.</p>
-          <p>루나는 편지를 뒤집었다. 뒷면에는 연필로 꾹꾹 눌러 쓴 글씨가 있었다.</p>
-          <div class="st-letter"><span class="st-from">✉️ 봉투 뒷면</span>"폭풍이 오면 나를 뽑아라. 그리고 나를 다시 심어라."</div>
-          <p>그 아래, 아주 작은 글씨로 한 줄이 더 있었다. — <em>참나무는 부러졌고, 갈대는 살아남았다.</em></p>
-          <p>루나는 그 문장을 세 번 읽었다. 바람이 윙윙 불 때마다 뜻이 조금씩 달라지는 것 같았다. 첫 번째로 읽을 때는 그냥 오래된 이야기 같았고, 두 번째로 읽을 때는 누가 루나에게만 하는 말 같았고, 세 번째로 읽을 때는 등 뒤가 가볍게 서늘해졌다.</p>
-          <p>루나는 이 마을에서 가장 빠른 배달부였다. 굴참나무 골목에서 물참나무 우체통까지 스무 걸음이면 닿았고, 비 오는 날에도 편지를 젖지 않게 가슴에 품고 날았다. 루나가 지나간 자리에는 늘 도토리 하나가 떨어져 있었다. 다람쥐는 도토리를 숨기고, 그걸 잊어버리고, 이듬해 그 자리에서 새 나무가 돋는 것. 그래서 마을 사람들은 말했다. 다람쥐는 지도를 그리는 대신 지도를 심는다고.</p>
-          <p>루나의 하루는 늘 같은 순서로 흘렀다. 새벽에 일어나 저장고의 도토리를 세고, 구리 아저씨가 준 배달 목록을 가슴에 넣고, 해가 나무 꼭대기에 걸릴 때까지 골목을 돈다. 점심에는 마을 북쪽 언덕에서 혼자 활공 연습을 했다. 바람이 어느 쪽에서 불어오는지, 어느 가지에서 뛰면 멀리 갈 수 있는지, 그런 것들을 몸으로 외웠다. 저녁에는 할아버지 집에 올라가 차를 마셨다. 그 순서가 하루도 어긋나지 않았기 때문에, 오늘 아침 그 편지 한 장이 이상하게 낯설었다.</p>
-          <p>루나는 편지를 들고 다시 구리 아저씨 앞으로 갔다.</p>
-          <p class="say">"이솝은 누구예요? 우리 마을 사람은 아닌데."</p>
-          <p class="say">"글쎄다. 아주 먼 옛날, 이야기를 들고 다니던 사람이지. 내가 어렸을 적, 잎사귀 이불을 덮고 들었던 이야기 중에 딱 하나가 생각나는구나. 그 편지에 적힌 그 한 줄 말이야."</p>
-          <p>구리 아저씨는 안경을 벗고 나무 의자에 몸을 기댔다. 우체국 지붕에서는 도토리가 톡, 톡, 규칙적으로 떨어지는 소리가 났다.</p>
-          <p class="say">"옛날에 강가에 참나무와 갈대가 나란히 서 있었단다. 참나무는 해마다 굵어졌고, 갈대는 해마다 가늘어졌지. 참나무가 갈대를 보고 웃었어. '너는 바람 한 번에 허리가 휘는구나. 그렇게 약해서 어떻게 사니?' 그러자 갈대가 조용히 대답했어. '나는 부러지지 않으려고 굽힐 뿐이야.'"</p>
-          <p class="say">"그해 가을, 폭풍이 왔어. 참나무는 이를 악물고 곧게 버텼어. 뿌리가 땅을 움켜쥐고, 줄기가 바람을 정면으로 받아 냈지. 갈대는 몸을 납작하게 눕혔어. 물 위에 얼굴이 닿을 만큼. 바람이 지나간 다음 아침, 강가에는 참나무가 뿌리째 뽑혀 누워 있었어. 갈대는 젖은 몸을 털며 다시 일어섰고."</p>
-          <p>루나는 우체국 창가에 앉아 꼬리를 감았다. 곧게 버티는 것과, 휘어지는 것. 그 둘은 반대말처럼 들리는데, 어쩐지 같은 이야기의 앞과 뒤 같았다.</p>
-          <p>마을에서 가장 높은 곳은 할아버지의 오래된 나무집이었다. 은퇴한 우체부였던 할아버지는 낡은 배달 가방을 아직도 벽에 걸어 두고 계셨다. 가방 끈은 손때로 반들반들했고, 뚜껑 안쪽에는 할아버지가 연필로 적어 둔 이름들이, 수십 년치가 겹겹이 남아 있었다.</p>
-          <p>어릴 적 루나는 그 가방에 들어가 보고 싶어서 몇 번이나 몰래 뚜껑을 열었다. 할아버지는 화를 내지 않고 루나를 등에 업어 주셨다. 비 오는 날이면 우산 대신 큰 잎사귀를 쓰고, 마을 외곽까지 편지를 돌던 길. 루나는 할아버지의 등에서 편지 냄새를 맡았다. 비에 젖은 종이 냄새, 마른 잎 냄새, 그리고 누군가 손으로 만지작거린 사람 냄새. 그 냄새를 맡으면 루나는 이상하게 마음이 놓였다.</p>
-          <p class="say">"바람이 잠드는 나무? 그건 지도에 없는 곳이란다." 할아버지가 창 밖 구름을 가리켰다. "구름 숲. 폭풍의 끝에 있지. 거기까지 가려면 바람을 세 번은 이겨야 할 거다."</p>
-          <p class="say">"그럼 제가 다녀올게요."</p>
-          <p class="say">"이겨서는 못 가. 루나, 날다람쥐는 하늘을 나는 게 아니야. 높은 데서 낮은 데로 미끄러지는 거지. 앞다리와 뒷다리 사이에 비막이라는 얇은 막이 있어서, 그걸 활처럼 펴면 몸이 공중에 뜬다. 잘 타면 백 미터도 넘게 간단다. 하지만 그건 바람이 들어 줄 때 이야기야. 바람을 이기려 들지 말고, 바람의 결을 타야 해."</p>
-          <p class="say">"바람의 결이요?"</p>
-          <p class="say">"손을 내밀어 봐라. 바람에도 골이 있어. 골과 골 사이로 미끄러지면 물 위를 미끄러지는 것처럼 가볍고, 골을 가로질러 가면 벽을 밀고 가는 것처럼 무겁지. 꼬리는 방향타야. 꼬리를 조금 말면 왼쪽, 펴면 오른쪽. 그리고 기억해라. 높은 데서 바람이 모이는 자리가 있다. 따뜻한 바람이 위로 올라가는 기둥 말이야. 그 기둥을 타면, 날지 않고도 하늘에 설 수 있단다."</p>
-          <p class="say">"그리고 하나 더. 활공은 오래 못 가. 높이 하나를 잃으면 앞으로 몇 걸음밖에 못 가는 게 날다람쥐야. 그래서 잘 타는 녀석은 높이를 아끼고, 바람이 불어 주는 곳을 골라 가지. 힘으로 오래 버티는 게 아니라, 바람이 있는 자리를 찾아가는 거지."</p>
-          <p>루나는 대답 대신 창문을 박차고 뛰어내렸다. 앞다리와 뒷다리 사이의 비막이 활처럼 펴지며 몸이 공중에 떴다. 꼬리는 살짝 말아 방향타처럼 세웠다. 지붕에서 지붕으로, 가지에서 가지로. 루나는 마을의 골목들을 한 번에 건너뛰었다. 발밑에서 도토리들이 작은 별처럼 흩어졌다.</p>
-          <p>숲의 끝, 거센 바람이 몰려오는 골짜기에 닿았을 때, 루나는 숨을 크게 들이마셨다. 골짜기 아래에서는 강이 구불구불 흐르고, 그 너머로 회색 구름이 벽처럼 쌓여 있었다.</p>
-          <p><b>첫 번째 시도.</b> 바람을 정면으로 밀어붙였다. 몸을 곧게 세우고 있는 힘껏 비막을 폈다. 하지만 바람은 벽처럼 밀려와 루나를 뒤로 밀어냈다. 몸이 팽이처럼 돌고 비막이 부채처럼 접혔다. 루나는 잎사귀와 함께 아래로 떨어졌다. 어깨가 얼얼했고, 입안에 흙맛이 났다.</p>
-          <p><b>두 번째 시도.</b> 이번에는 훨씬 높은 가지에서 뛰었다. 몸을 낮추고, 속도를 붙이고, 꼬리를 곧게 세워 버텼다. 잠깐은 좋았다. 바람이 등을 받쳐 주는 것 같았다. 그런데 골짜기가 갑자기 좁아지는 곳에서 돌풍이 옆에서 밀려왔다. 꼬리를 세운 채 버티던 루나는 그대로 옆으로 밀려 나가 나뭇가지에 걸리고 말았다.</p>
-          <p><b>세 번째 시도.</b> 루나는 바람이 잠깐 멎는 순간을 노렸다. 숨을 세 번 세고 뛰었다. 바람이 다시 불어오자, 놀란 루나는 날개를 오므리듯 비막을 접어 버렸다. 그 순간 몸이 툭 떨어져 나뭇가지에 거꾸로 매달렸다. 거꾸로 매달린 채 루나는 하늘을 보았다. 구름이 아주 느리게 흐르고 있었다. 구름은 바람과 싸우지 않는데도 저렇게 멀리 가는데.</p>
-          <p>그때, 편지의 그 문장이 떠올랐다. <em>참나무는 부러졌고, 갈대는 살아남았다.</em></p>
-          <p class="say">"곧게 버티면 부러지고, 휘어지면 살아남는다."</p>
-          <p><b>네 번째 시도.</b> 루나는 몸을 비스듬히 눕혔다. 바람을 향해 서는 대신, 바람과 나란히 누웠다. 그러자 바람이 루나의 등을 살며시 밀어 주기 시작했다. 비막은 팽팽한 돛이 되었고, 꼬리는 바람의 골을 따라 조금씩 비틀어졌다. 왼쪽으로 기울면 오른쪽 날개 끝이 뜨고, 오른쪽으로 기울면 왼쪽 날개 끝이 떴다. 루나는 바람과 말다툼을 하는 대신, 바람에게 길을 물었다.</p>
-          <p>어느새 발밑의 나무들이 손톱만 해지고, 강이 실처럼 가늘어졌다. 루나는 백 걸음을 훌쩍 넘겨 하늘을 가로지르고 있었다. 그때 따뜻한 바람이 발밑에서 올라와 루나의 배를 받쳐 들었다. 할아버지가 말한 그 기둥이었다. 루나는 꼬리를 살짝 펴 그 기둥에 몸을 맡겼다. 떨어지는 대신, 떠올랐다.</p>
-          <p>구름이 눈앞에서 갈라지고, 그 너머에 숲이 나타났다. 구름 사이에 뿌리내린 나무들, 그 꼭대기마다 작은 우체국이 매달려 있었다. 공기는 축축하고 달았고, 어딘가에서 물이 떨어지는 소리가 구름을 통해 둔탁하게 전해졌다. 이끼 냄새, 젖은 나무껍질 냄새, 그리고 할아버지의 가방에서 나던 그 종이 냄새까지. 종소리가 구름을 통통 튕기며 울렸다. 가장 높은 가지에는 늙은 참나무 한 그루가 서 있었고, 그 밑에 나무판으로 만든 우체통이 하나 달려 있었다. 우체통은 오래된 나무라 손톱으로 긁으면 하얀 속살이 나올 것 같았다.</p>
-          <p>루나는 편지를 넣으려다 멈췄다. 우체통에는 이름이 적혀 있었다. <b>— 루나.</b></p>
-          <p class="say">"……나한테 온 편지였어?"</p>
-          <p>봉투를 다시 열자, 안에서 접힌 지도 한 장이 툭 떨어졌다. 지도에는 루나의 마을이 그려져 있었는데, 마을 너머에 아무도 본 적 없는 섬 하나가 점선으로 표시되어 있었다. '달빛 섬'. 지도 가장자리에는 이렇게 적혀 있었다.</p>
-          <div class="st-letter"><span class="st-from">🗺️ 지도 가장자리</span>"이 지도는 시작일 뿐. 다음 쪽지는 달이 가장 둥근 밤에만 보인다."</div>
-          <p>그날 밤, 루나는 창가에 앉아 달을 보았다. 할아버지의 배달 가방이 벽에서 조용히 흔들렸다. 한참 뒤, 툭. 창틀에 뭔가 부딪혔다. 물결 무늬 봉투였다. 그리고 봉투 위에는, 구름 숲에서 본 그 글씨로 이렇게 적혀 있었다.</p>
-          <div class="st-cliff"><span class="st-next">다음 화 예고</span>"루나, 이번엔 바다로 가야 한단다."</div>
+<p>큰참나무 마을의 아침은 늘 도토리 냄새로 시작됐다. 밤새 떨어진 도토리가 이끼 위를 데굴데굴 굴렀고, 그 냄새가 나무 계단을 타고 우체국 다락까지 올라갔다. 루나는 계단을 세 칸씩 뛰어 오르며 소리쳤다.</p>
+<p class="say">"구리 아저씨, 오늘 배달은 몇 개예요?"</p>
+<p class="say">"스물세 개. 그런데…… 하나는 좀 이상하구나."</p>
+<p>청설모 우체국장 구리 아저씨는 솔방울 비늘로 만든 안경을 고쳐 쓰며, 낡은 편지 한 장을 내밀었다. 수염 끝에는 아침에 먹은 도토리 가루가 하얗게 묻어 있었다. 받는 이 칸에는 이렇게 적혀 있었다. <b>'바람이 잠드는 나무 위, 이름을 잊은 자'</b>. 보낸 이는 <b>'이솝'</b>. 주소도, 우표도, 날짜도 없었다.</p>
+<p>루나는 편지를 뒤집었다. 뒷면에는 연필로 꾹꾹 눌러 쓴 글씨가 있었다.</p>
+<div class="st-letter"><span class="st-from">✉️ 봉투 뒷면</span>"폭풍이 오면 나를 뽑아라. 그리고 나를 다시 심어라."</div>
+<p>그 아래, 아주 작은 글씨로 한 줄이 더 있었다. — <em>참나무는 부러졌고, 갈대는 살아남았다.</em></p>
+<p>루나는 그 문장을 세 번 읽었다. 바람이 윙윙 불 때마다 뜻이 조금씩 달라지는 것 같았다. 첫 번째로 읽을 때는 그냥 오래된 이야기 같았고, 두 번째로 읽을 때는 누가 루나에게만 하는 말 같았고, 세 번째로 읽을 때는 등 뒤가 가볍게 서늘해졌다.</p>
+<p>루나는 이 마을에서 가장 빠른 배달부였다. 굴참나무 골목에서 물참나무 우체통까지 스무 걸음이면 닿았고, 비 오는 날에도 편지를 젖지 않게 가슴에 품고 날았다. 루나가 지나간 자리에는 늘 도토리 하나가 떨어져 있었다. 다람쥐는 도토리를 숨기고, 그걸 잊어버리고, 이듬해 그 자리에서 새 나무가 돋는 것. 그래서 마을 사람들은 말했다. 다람쥐는 지도를 그리는 대신 지도를 심는다고.</p>
+<p>루나의 하루는 늘 같은 순서로 흘렀다. 새벽에 일어나 저장고의 도토리를 세고, 구리 아저씨가 준 배달 목록을 가슴에 넣고, 해가 나무 꼭대기에 걸릴 때까지 골목을 돈다. 점심에는 마을 북쪽 언덕에서 혼자 활공 연습을 했다. 바람이 어느 쪽에서 불어오는지, 어느 가지에서 뛰면 멀리 갈 수 있는지, 그런 것들을 몸으로 외웠다. 저녁에는 할아버지 집에 올라가 차를 마셨다. 그 순서가 하루도 어긋나지 않았기 때문에, 오늘 아침 그 편지 한 장이 이상하게 낯설었다.</p>
+          <p>우체국 다락 창문은 늘 활짝 열려 있었다. 바람이 들어와 배달 목록의 종이를 살랑살랑 넘겼고, 루나는 그 소리를 좋아했다. 오늘 목록에는 스물세 개의 이름이 있었지만, 루나의 머릿속에는 한 줄만 계속 맴돌았다. — <b>바람이 잠드는 나무 위, 이름을 잊은 자.</b> 이름을 잊은 사람에게 편지를 보낸다는 건, 어디로 가야 할지 모르는 채 걷는 것과 같았다.</p>
+<p>루나는 편지를 들고 다시 구리 아저씨 앞으로 갔다.</p>
+<p class="say">"이솝은 누구예요? 우리 마을 사람은 아닌데."</p>
+<p class="say">"글쎄다. 아주 먼 옛날, 이야기를 들고 다니던 사람이지. 내가 어렸을 적, 잎사귀 이불을 덮고 들었던 이야기 중에 딱 하나가 생각나는구나. 그 편지에 적힌 그 한 줄 말이야."</p>
+<p>구리 아저씨는 안경을 벗고 나무 의자에 몸을 기댔다. 우체국 지붕에서는 도토리가 톡, 톡, 규칙적으로 떨어지는 소리가 났다.</p>
+<p class="say">"옛날에 강가에 참나무와 갈대가 나란히 서 있었단다. 참나무는 해마다 굵어졌고, 갈대는 해마다 가늘어졌지. 참나무가 갈대를 보고 웃었어. '너는 바람 한 번에 허리가 휘는구나. 그렇게 약해서 어떻게 사니?' 그러자 갈대가 조용히 대답했어. '나는 부러지지 않으려고 굽힐 뿐이야.'"</p>
+<p class="say">"그해 가을, 폭풍이 왔어. 참나무는 이를 악물고 곧게 버텼어. 뿌리가 땅을 움켜쥐고, 줄기가 바람을 정면으로 받아 냈지. 갈대는 몸을 납작하게 눕혔어. 물 위에 얼굴이 닿을 만큼. 바람이 지나간 다음 아침, 강가에는 참나무가 뿌리째 뽑혀 누워 있었어. 갈대는 젖은 몸을 털며 다시 일어섰고."</p>
+<p>루나는 우체국 창가에 앉아 꼬리를 감았다. 곧게 버티는 것과, 휘어지는 것. 그 둘은 반대말처럼 들리는데, 어쩐지 같은 이야기의 앞과 뒤 같았다.</p>
+          <p>루나는 창가에 앉아 발을 흔들었다. 우체국 마당에는 어제 비에 젖은 도토리가 가득했다. 루나는 그중에 제일 동그란 것을 주워 주머니에 넣었다. 무언가를 심을 때 쓰는 도토리였다. 지금은 그 이유를 몰랐다. 다만 손바닥 안에서 도토리가 아주 조금 따뜻했다.</p>
+        </div>
+        </div>
+        <div class="pt-gate" data-pt-gate="1">
+          <div class="pt-art"><svg viewBox="0 0 320 120" role="img" aria-label="도토리 우체국 삽화">
+<defs><linearGradient id="ptg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9EA"/><stop offset="1" stop-color="#FCE9C6"/></linearGradient></defs>
+<rect width="320" height="120" fill="url(#ptg1)"/>
+<circle cx="272" cy="26" r="15" fill="#FFE7A8"/>
+<ellipse cx="64" cy="30" rx="27" ry="9" fill="#FFF4DE"/>
+<ellipse cx="99" cy="22" rx="17" ry="7" fill="#FFF4DE"/>
+<path d="M36 120V56c0-7 5-11 12-11h34c7 0 12 4 12 11v64z" fill="#C99A6A"/>
+<path d="M45 120V62c0-4 3-7 7-7h24c4 0 7 3 7 7v58z" fill="#E0B98C"/>
+<path d="M14 46c8-17 32-23 50-14 15 7 18 21 9 29-11 10-43 8-53-2-5-5-7-8-6-13z" fill="#A8DDB8"/>
+<path d="M56 28c14-12 41-9 46 6 4 12-7 23-21 23-16 0-31-17-25-29z" fill="#8FCFA3"/>
+<rect x="66" y="68" width="48" height="30" rx="8" fill="#FFFDF8" stroke="#D9A96F" stroke-width="2"/>
+<path d="M66 80h48" stroke="#E9C9A0" stroke-width="2"/>
+<path d="M90 68V57" stroke="#B98A57" stroke-width="3" stroke-linecap="round"/>
+<path d="M90 56h14v11H90z" fill="#FF9C9C" stroke="#E07B7B" stroke-width="1.4"/>
+<g transform="translate(150 60) rotate(-6)">
+<rect width="70" height="45" rx="6" fill="#FFFDF8" stroke="#E0B98C" stroke-width="1.6"/>
+<path d="M0 7l35 22L70 7" fill="none" stroke="#E9C9A0" stroke-width="1.6"/>
+<circle cx="53" cy="33" r="6" fill="#FFC9A8"/>
+</g>
+<g><ellipse cx="248" cy="96" rx="9" ry="10" fill="#C98B58"/><path d="M239 90h18c0-5-4-8-9-8s-9 3-9 8z" fill="#8A5A34"/><path d="M248 80v-5" stroke="#8A5A34" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="286" cy="104" rx="7" ry="8" fill="#D5A170"/><path d="M279 99h14c0-4-3-6-7-6s-7 2-7 6z" fill="#8A5A34"/></g>
+<g transform="translate(196 78)">
+<path d="M0 18c0-9 7-16 16-16 8 0 14 6 14 13 0 6-4 11-10 12l3 6H8l2-7C3 24 0 22 0 18z" fill="#B98A57" opacity=".5"/>
+<path d="M30 6c6-6 16-2 15 7-1 8-11 10-14 4z" fill="#B98A57" opacity=".42"/>
+</g>
+<path d="M150 113c22-6 52-6 74 0" stroke="#EAD3B0" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg></div>
+          <p class="pt-kicker">🐿️ 잠깐 쉬어 가요 · 1부 확인</p>
+          <p class="pt-q">루나가 받은 이상한 편지의 보낸 사람은 누구였나요?</p>
+          <div class="pt-opts" data-pt-ans="0">
+            <button type="button" class="pt-opt" data-pt-opt="0"><span class="po-n">1</span>이솝</button>
+            <button type="button" class="pt-opt" data-pt-opt="1"><span class="po-n">2</span>구리 아저씨</button>
+            <button type="button" class="pt-opt" data-pt-opt="2"><span class="po-n">3</span>할아버지</button>
+          </div>
+          <p class="pt-fb" hidden></p>
+          <button type="button" class="pt-next" data-pt-next="2" hidden>2부 읽으러 가기 →</button>
+        </div>
+        <div class="pt" data-pt="2" hidden>
+          <p class="pt-label">2부 · 바람의 결</p>
+        <div class="story-body">
+<p>마을에서 가장 높은 곳은 할아버지의 오래된 나무집이었다. 은퇴한 우체부였던 할아버지는 낡은 배달 가방을 아직도 벽에 걸어 두고 계셨다. 가방 끈은 손때로 반들반들했고, 뚜껑 안쪽에는 할아버지가 연필로 적어 둔 이름들이, 수십 년치가 겹겹이 남아 있었다.</p>
+<p>어릴 적 루나는 그 가방에 들어가 보고 싶어서 몇 번이나 몰래 뚜껑을 열었다. 할아버지는 화를 내지 않고 루나를 등에 업어 주셨다. 비 오는 날이면 우산 대신 큰 잎사귀를 쓰고, 마을 외곽까지 편지를 돌던 길. 루나는 할아버지의 등에서 편지 냄새를 맡았다. 비에 젖은 종이 냄새, 마른 잎 냄새, 그리고 누군가 손으로 만지작거린 사람 냄새. 그 냄새를 맡으면 루나는 이상하게 마음이 놓였다.</p>
+          <p>할아버지의 방에는 지도가 한 장도 없었다. 대신 벽마다 바람이 지나간 자국을 그린 그림이 붙어 있었다. 소용돌이, 곧은 줄, 부드러운 물결. 루나는 그 그림들이 어디를 가리키는지 늘 궁금했다. 할아버지는 낡은 찻잔을 내려놓고 말했다. <span class="say">"지도는 길을 알려 주지만, 바람은 때를 알려 준단다. 같은 길도 때가 다르면 다른 길이 돼."</span></p>
+<p class="say">"바람이 잠드는 나무? 그건 지도에 없는 곳이란다." 할아버지가 창 밖 구름을 가리켰다. "구름 숲. 폭풍의 끝에 있지. 거기까지 가려면 바람을 세 번은 이겨야 할 거다."</p>
+<p class="say">"그럼 제가 다녀올게요."</p>
+<p class="say">"이겨서는 못 가. 루나, 날다람쥐는 하늘을 나는 게 아니야. 높은 데서 낮은 데로 미끄러지는 거지. 앞다리와 뒷다리 사이에 비막이라는 얇은 막이 있어서, 그걸 활처럼 펴면 몸이 공중에 뜬다. 잘 타면 백 미터도 넘게 간단다. 하지만 그건 바람이 들어 줄 때 이야기야. 바람을 이기려 들지 말고, 바람의 결을 타야 해."</p>
+<p class="say">"바람의 결이요?"</p>
+<p class="say">"손을 내밀어 봐라. 바람에도 골이 있어. 골과 골 사이로 미끄러지면 물 위를 미끄러지는 것처럼 가볍고, 골을 가로질러 가면 벽을 밀고 가는 것처럼 무겁지. 꼬리는 방향타야. 꼬리를 조금 말면 왼쪽, 펴면 오른쪽. 그리고 기억해라. 높은 데서 바람이 모이는 자리가 있다. 따뜻한 바람이 위로 올라가는 기둥 말이야. 그 기둥을 타면, 날지 않고도 하늘에 설 수 있단다."</p>
+<p class="say">"그리고 하나 더. 활공은 오래 못 가. 높이 하나를 잃으면 앞으로 몇 걸음밖에 못 가는 게 날다람쥐야. 그래서 잘 타는 녀석은 높이를 아끼고, 바람이 불어 주는 곳을 골라 가지. 힘으로 오래 버티는 게 아니라, 바람이 있는 자리를 찾아가는 거지."</p>
+          <p>할아버지는 루나의 손등을 창밖으로 내밀게 했다. <span class="say">"손바닥은 바람을 밀어내지만, 손등은 바람이 어디로 가는지 알려 준다."</span> 루나는 손등에 닿는 바람을 오래 느꼈다. 차갑다가, 조금 따뜻해졌다가, 다시 차가워졌다. 바람이 숨을 쉬는 것 같았다. 아래 골짜기를 내려다보니 다리가 조금 떨렸다. 그때 등 뒤에서 할아버지의 목소리가 들렸다. <span class="say">"무서우면 무섭다고 말해도 된단다. 무서운 걸 숨기면, 바람이 그 틈으로 들어와."</span></p>
+<p>루나는 대답 대신 창문을 박차고 뛰어내렸다. 앞다리와 뒷다리 사이의 비막이 활처럼 펴지며 몸이 공중에 떴다. 꼬리는 살짝 말아 방향타처럼 세웠다. 지붕에서 지붕으로, 가지에서 가지로. 루나는 마을의 골목들을 한 번에 건너뛰었다. 발밑에서 도토리들이 작은 별처럼 흩어졌다.</p>
+<p>숲의 끝, 거센 바람이 몰려오는 골짜기에 닿았을 때, 루나는 숨을 크게 들이마셨다. 골짜기 아래에서는 강이 구불구불 흐르고, 그 너머로 회색 구름이 벽처럼 쌓여 있었다.</p>
+<p><b>첫 번째 시도.</b> 바람을 정면으로 밀어붙였다. 몸을 곧게 세우고 있는 힘껏 비막을 폈다. 하지만 바람은 벽처럼 밀려와 루나를 뒤로 밀어냈다. 몸이 팽이처럼 돌고 비막이 부채처럼 접혔다. 루나는 잎사귀와 함께 아래로 떨어졌다. 어깨가 얼얼했고, 입안에 흙맛이 났다.</p>
+<p><b>두 번째 시도.</b> 이번에는 훨씬 높은 가지에서 뛰었다. 몸을 낮추고, 속도를 붙이고, 꼬리를 곧게 세워 버텼다. 잠깐은 좋았다. 바람이 등을 받쳐 주는 것 같았다. 그런데 골짜기가 갑자기 좁아지는 곳에서 돌풍이 옆에서 밀려왔다. 꼬리를 세운 채 버티던 루나는 그대로 옆으로 밀려 나가 나뭇가지에 걸리고 말았다.</p>
+<p><b>세 번째 시도.</b> 루나는 바람이 잠깐 멎는 순간을 노렸다. 숨을 세 번 세고 뛰었다. 바람이 다시 불어오자, 놀란 루나는 날개를 오므리듯 비막을 접어 버렸다. 그 순간 몸이 툭 떨어져 나뭇가지에 거꾸로 매달렸다. 거꾸로 매달린 채 루나는 하늘을 보았다. 구름이 아주 느리게 흐르고 있었다. 구름은 바람과 싸우지 않는데도 저렇게 멀리 가는데.</p>
+<p>그때, 편지의 그 문장이 떠올랐다. <em>참나무는 부러졌고, 갈대는 살아남았다.</em></p>
+<p class="say">"곧게 버티면 부러지고, 휘어지면 살아남는다."</p>
+<p><b>네 번째 시도.</b> 루나는 몸을 비스듬히 눕혔다. 바람을 향해 서는 대신, 바람과 나란히 누웠다. 그러자 바람이 루나의 등을 살며시 밀어 주기 시작했다. 비막은 팽팽한 돛이 되었고, 꼬리는 바람의 골을 따라 조금씩 비틀어졌다. 왼쪽으로 기울면 오른쪽 날개 끝이 뜨고, 오른쪽으로 기울면 왼쪽 날개 끝이 떴다. 루나는 바람과 말다툼을 하는 대신, 바람에게 길을 물었다.</p>
+<p>어느새 발밑의 나무들이 손톱만 해지고, 강이 실처럼 가늘어졌다. 루나는 백 걸음을 훌쩍 넘겨 하늘을 가로지르고 있었다. 그때 따뜻한 바람이 발밑에서 올라와 루나의 배를 받쳐 들었다. 할아버지가 말한 그 기둥이었다. 루나는 꼬리를 살짝 펴 그 기둥에 몸을 맡겼다. 떨어지는 대신, 떠올랐다.</p>
+        </div>
+        </div>
+        <div class="pt-gate" data-pt-gate="2">
+          <div class="pt-art"><svg viewBox="0 0 320 120" role="img" aria-label="바람의 결을 타고 활공하는 날다람쥐 삽화">
+<defs><linearGradient id="ptg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F8FF"/><stop offset="1" stop-color="#DCEBFA"/></linearGradient></defs>
+<rect width="320" height="120" fill="url(#ptg2)"/>
+<circle cx="262" cy="27" r="16" fill="#FFE7A8"/>
+<g fill="#FFFFFF" opacity=".92"><ellipse cx="70" cy="34" rx="27" ry="10"/><ellipse cx="97" cy="29" rx="16" ry="8"/><ellipse cx="214" cy="52" rx="22" ry="8"/></g>
+<path d="M0 120V96c26-18 52-24 78-12 22 10 34 28 52 36z" fill="#BBDCC0"/>
+<path d="M320 120V88c-30-14-58-12-82 4-18 12-28 22-38 28z" fill="#A6D3AF"/>
+<path d="M118 120c14-4 26-12 34-24" stroke="#9CC9E8" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>
+<g stroke="#FFCF8E" stroke-width="3" fill="none" opacity=".72" stroke-linecap="round">
+<path d="M150 117c10-14 4-24 12-34s4-20 12-30"/>
+<path d="M163 118c10-14 4-24 12-34s4-20 12-28"/>
+</g>
+<g stroke="#FFFFFF" stroke-width="2.4" fill="none" opacity=".92" stroke-linecap="round">
+<path d="M24 74c26-6 52-4 76 2"/>
+<path d="M40 90c30-8 58-6 84 0"/>
+<path d="M206 66c26-4 50 0 72 6"/>
+</g>
+<g transform="translate(120 38) rotate(-8)">
+<path d="M0 14c8-11 26-15 40-7 12 7 12 21 0 25-14 5-32 1-40-8z" fill="#C08A57"/>
+<path d="M4 12c10 6 28 8 38 2" stroke="#A9713F" stroke-width="2" fill="none"/>
+<circle cx="34" cy="12" r="8" fill="#C08A57"/>
+<circle cx="37" cy="10" r="1.7" fill="#3B2A21"/>
+<path d="M41 17c4 1 7 0 9-2" stroke="#3B2A21" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M-2 6c-8-8-4-16 6-12 6 3 6 10 2 14z" fill="#A9713F"/>
+</g>
+<circle cx="88" cy="30" r="2" fill="#FFF4D8"/><circle cx="206" cy="26" r="2" fill="#FFF4D8"/>
+</svg></div>
+          <p class="pt-kicker">🌬️ 잠깐 쉬어 가요 · 2부 확인</p>
+          <p class="pt-q">할아버지가 말한 대로, 날다람쥐의 꼬리는 무엇과 같다고 했나요?</p>
+          <div class="pt-opts" data-pt-ans="0">
+            <button type="button" class="pt-opt" data-pt-opt="0"><span class="po-n">1</span>방향타 — 가고 싶은 쪽을 정해 줘요</button>
+            <button type="button" class="pt-opt" data-pt-opt="1"><span class="po-n">2</span>낙하산 — 천천히 내려오게 해 줘요</button>
+            <button type="button" class="pt-opt" data-pt-opt="2"><span class="po-n">3</span>부채 — 몸을 시원하게 해 줘요</button>
+          </div>
+          <p class="pt-fb" hidden></p>
+          <button type="button" class="pt-next" data-pt-next="3" hidden>3부 읽으러 가기 →</button>
+        </div>
+        <div class="pt" data-pt="3" hidden>
+          <p class="pt-label">3부 · 구름 숲</p>
+        <div class="story-body">
+<p>구름이 눈앞에서 갈라지고, 그 너머에 숲이 나타났다. 구름 사이에 뿌리내린 나무들, 그 꼭대기마다 작은 우체국이 매달려 있었다. 공기는 축축하고 달았고, 어딘가에서 물이 떨어지는 소리가 구름을 통해 둔탁하게 전해졌다. 이끼 냄새, 젖은 나무껍질 냄새, 그리고 할아버지의 가방에서 나던 그 종이 냄새까지. 종소리가 구름을 통통 튕기며 울렸다. 가장 높은 가지에는 늙은 참나무 한 그루가 서 있었고, 그 밑에 나무판으로 만든 우체통이 하나 달려 있었다. 우체통은 오래된 나무라 손톱으로 긁으면 하얀 속살이 나올 것 같았다.</p>
+          <p>구름 숲에는 우체부의 종소리가 하루에도 몇 번씩 울렸다. 루나는 그 소리가 어디서 오는지 찾아보려고 고개를 돌렸지만, 종은 늘 안개 뒤에서 울렸다. 우체통 옆에는 짧은 쪽지들이 손톱만 한 나무판에 꽂혀 있었다. <em>'오늘도 무사히.' '바람이 좋았어.' '다음엔 같이 가자.'</em> 누가 누구에게 보낸 것인지도 적혀 있지 않았는데, 읽고 있으면 마음이 조금 따뜻해졌다.</p>
+<p>루나는 편지를 넣으려다 멈췄다. 우체통에는 이름이 적혀 있었다. <b>— 루나.</b></p>
+<p class="say">"……나한테 온 편지였어?"</p>
+<p>봉투를 다시 열자, 안에서 접힌 지도 한 장이 툭 떨어졌다. 지도에는 루나의 마을이 그려져 있었는데, 마을 너머에 아무도 본 적 없는 섬 하나가 점선으로 표시되어 있었다. '달빛 섬'. 지도 가장자리에는 이렇게 적혀 있었다.</p>
+<div class="st-letter"><span class="st-from">🗺️ 지도 가장자리</span>"이 지도는 시작일 뿐. 다음 쪽지는 달이 가장 둥근 밤에만 보인다."</div>
+<p>그날 밤, 루나는 창가에 앉아 달을 보았다. 할아버지의 배달 가방이 벽에서 조용히 흔들렸다. 한참 뒤, 툭. 창틀에 뭔가 부딪혔다. 물결 무늬 봉투였다. 그리고 봉투 위에는, 구름 숲에서 본 그 글씨로 이렇게 적혀 있었다.</p>
+          <p>루나는 잠시 구름 위에 앉아 발을 흔들었다. 발밑으로 자기 마을이 손바닥만 하게 보였다. 아침에 그 편지를 받았을 때의 루나는 여기까지 올 수 있는 아이가 아니었다. 바람을 이기려던 루나도, 바람에게 길을 물은 루나도, 둘 다 루나였다. 루나는 주머니 속 도토리를 꺼내 손바닥에 올렸다. 내일이면 이 도토리를 어디에 심을지 생각해 보기로 했다.</p>
+<div class="st-cliff"><span class="st-next">다음 화 예고</span>"루나, 이번엔 바다로 가야 한단다."</div>
+        </div>
+        <p class="pt-end">🌙 1화 끝 · 다음 쪽지는 달이 가장 둥근 밤에</p>
         </div>
         </div>
         <div class="lang-pane" data-lang-pane="en" hidden>
@@ -2482,7 +2710,7 @@ a{color:inherit}
         <span class="deco hd-3"><svg viewBox="0 0 24 24"><path d="M12 2c.8 4.6 3.4 7.2 8 8-4.6.8-7.2 3.4-8 8-.8-4.6-3.4-7.2-8-8 4.6-.8 7.2-3.4 8-8z" fill="#FFE08A"/></svg></span>
       </div>
       <h1>🧩 오늘의 퀴즈</h1>
-      <p>아이는 국어·사회·과학 + 영어 레벨, 엄마·아빠는 실전 영어 + 어른 상식 3과목. 틀려도 괜찮아요!</p>
+      <p>아이는 국어·사회·과학 + 🐣 왕초보 영어(그림 단어부터). 엄마·아빠는 실전 영어 + 어른 상식 3과목. 틀려도 괜찮아요!</p>
     </div>
     <div id="quiz-body"></div>
   </section>
@@ -4927,6 +5155,7 @@ a{color:inherit}
       debateView: 'talk',
       roleplay: { scene: 'bread', done: {}, rate: 0.9 },
       allFiveCelebrated: {},
+      babyEng: {},
       shopping: { items: [], seeded: false }
     };
   }
@@ -5009,6 +5238,7 @@ a{color:inherit}
       base.debateView = d.debateView === 'roleplay' ? 'roleplay' : 'talk';
       base.roleplay = Object.assign({ scene: 'bread', done: {}, rate: 0.9 }, d.roleplay || {});
       base.allFiveCelebrated = (d.allFiveCelebrated && typeof d.allFiveCelebrated === 'object') ? Object.assign({}, d.allFiveCelebrated) : {};
+      base.babyEng = (d.babyEng && typeof d.babyEng === 'object') ? Object.assign({}, d.babyEng) : {};
       base.shopping = d.shopping;
       if (!base.roleplay.done || typeof base.roleplay.done !== 'object') base.roleplay.done = {};
       if (['bread', 'cook', 'cafe', 'hike', 'walk', 'trip'].indexOf(base.roleplay.scene) === -1) base.roleplay.scene = 'bread';
@@ -5670,19 +5900,12 @@ a{color:inherit}
       e.target.blur();
     }
   });
-  $('#write-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!currentPid) return;
+  function commitWriteEntry(pid) {
+    pid = pid || currentPid;
+    if (!pid) return;
     captureForm();
-    var pid = currentPid, v = ensureVals(pid);
+    var v = ensureVals(pid);
     var adult = isAdult(pid);
-    if (!v.title.trim()) {
-      var f = $('#write-form');
-      f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
-      toast(adult ? '오늘 읽은 책이나 글귀를 먼저 적어 주세요 ✏️' : '책 제목을 먼저 적어 주세요 ✏️');
-      $('#f-title').focus();
-      return;
-    }
     var existing = entriesOf(pid)[v.date];
     var t = new Date().toISOString();
     var drawing = pads[padKeyOf(pid)] ? pads[padKeyOf(pid)].export() : '';
@@ -5713,7 +5936,53 @@ a{color:inherit}
     if (!existing) playPartCompleteSound();
     showCelebration(pid, entry, days);
     maybeCelebrateAllFive(pid, 1200);
+  }
+  $('#write-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!currentPid) return;
+    captureForm();
+    var pid = currentPid, v = ensureVals(pid);
+    var adult = isAdult(pid);
+    if (!v.title.trim()) {
+      var f = $('#write-form');
+      f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+      toast(adult ? '오늘 읽은 책이나 글귀를 먼저 적어 주세요 ✏️' : '책 제목을 먼저 적어 주세요 ✏️');
+      $('#f-title').focus();
+      return;
+    }
+    var res = checkWriting(pid, v);
+    if (res.short || (res.fix && res.fix.hits.length)) { showWriteCoach(res); return; }
+    hideWriteCoach();
+    commitWriteEntry(pid);
   });
+  (function () {
+    var wc = $('#write-coach');
+    if (!wc) return;
+    wc.addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-coach-chip]');
+      if (chip) {
+        var sel0 = writeCoachShort ? writeCoachShort.sel : '';
+        var el0 = sel0 ? document.querySelector(sel0) : null;
+        hideWriteCoach();
+        if (el0) insertStarter(el0, +chip.getAttribute('data-coach-chip'));
+        return;
+      }
+      var act = e.target.closest('[data-coach]');
+      if (!act) return;
+      var kind = act.getAttribute('data-coach');
+      if (kind === 'more') {
+        var sel1 = writeCoachShort ? writeCoachShort.sel : '';
+        hideWriteCoach();
+        var el1 = sel1 ? document.querySelector(sel1) : null;
+        if (el1) { try { el1.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (er) { /* noop */ } try { el1.focus(); } catch (er2) { /* noop */ } }
+        return;
+      }
+      if (kind === 'apply') applyWriteFixes();
+      var pid2 = currentPid;
+      hideWriteCoach();
+      commitWriteEntry(pid2);
+    });
+  })();
 
   /* ================= 축하 + 폭죽 ================= */
   var Fireworks = (function () {
@@ -6183,11 +6452,14 @@ a{color:inherit}
     el.style.setProperty('--mh-shadow', def.shadow);
     el.style.setProperty('--mh-glow', def.tint);
 
+    var kidEngCard = def.key === 'eng' && !isAdult(pid);
     var tabs = MISSION_DEFS.map(function (m) {
       var d = !!flags[m.key];
+      var mEmoji = (m.key === 'eng' && !isAdult(pid)) ? '🐣' : m.emoji;
+      var mName = (m.key === 'eng' && !isAdult(pid)) ? '왕초보 영어' : m.name;
       return '<button type="button" class="mh-tab" data-mission="' + m.key + '" aria-pressed="' + (m.key === def.key) + '" ' +
-        'aria-label="' + m.name + (d ? ' 완료' : '') + '" title="' + m.name + '" style="--tc:' + m.color + '">' +
-        '<span class="mt-emoji" aria-hidden="true">' + m.emoji + '</span>' +
+        'aria-label="' + mName + (d ? ' 완료' : '') + '" title="' + mName + '" style="--tc:' + m.color + '">' +
+        '<span class="mt-emoji" aria-hidden="true">' + mEmoji + '</span>' +
         '<span class="mt-name">' + m.tab + '</span>' +
         (d ? '<span class="mt-check" aria-hidden="true">✓</span>' : '') +
         '</button>';
@@ -6209,10 +6481,10 @@ a{color:inherit}
         '<div class="mh-info">' + gauge +
           '<div class="mh-info-body">' +
             '<p class="mh-kicker">MISSION ' + (idx + 1) + ' / 5</p>' +
-            '<h3>' + def.name + '</h3>' +
-            '<p class="mh-sub">' + (done ? '오늘 완료! 내일도 이어가요 ✨' : def.sub) + '</p>' +
+            '<h3>' + (kidEngCard ? '왕초보 영어' : def.name) + '</h3>' +
+            '<p class="mh-sub">' + (done ? '오늘 완료! 내일도 이어가요 ✨' : (kidEngCard ? '그림 단어 · 짧은 한마디부터' : def.sub)) + '</p>' +
             '<button type="button" class="mh-go' + (done ? ' is-done' : '') + '" data-mission-go="' + def.key + '">' +
-              (done ? '✓ ' + def.doneAction : def.action) + '</button>' +
+              (done ? '✓ ' + (kidEngCard ? '🐣 단어 한 번 더 보기' : def.doneAction) : (kidEngCard ? '🐣 왕초보 영어 시작' : def.action)) + '</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -6852,6 +7124,28 @@ a{color:inherit}
       toast('예시 게시물을 지웠어요.');
       return;
     }
+    var cchip = e.target.closest('[data-ccoach-chip]');
+    if (cchip) {
+      var cform0 = cchip.closest('[data-comment-form]');
+      var cin0 = cform0 ? cform0.querySelector('input') : null;
+      var ccard0 = cchip.closest('.coach-card');
+      if (ccard0 && ccard0.parentNode) ccard0.parentNode.removeChild(ccard0);
+      if (cin0) insertStarter(cin0, +cchip.getAttribute('data-ccoach-chip'));
+      return;
+    }
+    var cact = e.target.closest('[data-ccoach]');
+    if (cact) {
+      var cform1 = cact.closest('[data-comment-form]');
+      var ccard1 = cact.closest('.coach-card');
+      if (!cform1) return;
+      var cinput1 = cform1.querySelector('input');
+      var ckind = cact.getAttribute('data-ccoach');
+      var ctext = ckind === 'apply' && ccard1 ? (ccard1.getAttribute('data-fixed') || '') : (ccard1 ? (ccard1.getAttribute('data-text') || '') : (cinput1 ? cinput1.value : ''));
+      if (ccard1 && ccard1.parentNode) ccard1.parentNode.removeChild(ccard1);
+      if (cinput1 && ckind === 'apply') cinput1.value = ctext;
+      commitComment(cform1, cform1.getAttribute('data-comment-form'), cinput1, String(ctext || '').trim());
+      return;
+    }
     var det = e.target.closest('[data-detail]');
     if (det) { openDetail(det.getAttribute('data-detail')); return; }
     var zoom = e.target.closest('[data-zoom]');
@@ -6864,14 +7158,8 @@ a{color:inherit}
       }
     }
   });
-  $('#feed').addEventListener('submit', function (e) {
-    var form = e.target.closest('[data-comment-form]');
-    if (!form) return;
-    e.preventDefault();
-    var id = form.getAttribute('data-comment-form');
-    var input = form.querySelector('input');
-    var text = (input.value || '').trim();
-    if (!text) { input.focus(); return; }
+  function commitComment(form, id, input, text) {
+    if (!text) return;
     var soc = socialOf(id);
     soc.comments.push({ id: uid(), author: db.persona, text: text, at: new Date().toISOString() });
     saveDB();
@@ -6881,8 +7169,39 @@ a{color:inherit}
       wrap.innerHTML = commentHTML(soc.comments[soc.comments.length - 1]);
       list.appendChild(wrap.firstChild);
     }
-    input.value = '';
+    if (input) input.value = '';
     toast('댓글을 남겼어요 💬');
+  }
+  function showCommentCoach(form, input, text, pr, short) {
+    var old = form.querySelector('.coach-card');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var card = document.createElement('div');
+    card.className = 'coach-card';
+    card.setAttribute('data-fixed', pr.text);
+    card.setAttribute('data-text', text);
+    card.innerHTML = '<div class="cc-head">' + (short ? '🌱 조금만 더!' : '✨ 멋진 한마디야!') + '</div>' +
+      '<p class="cc-msg">' + (short ? '왜 그렇게 생각했는지 한 줄만 더 써 볼까? ✍️' : '요 부분만 살짝 고쳐 보면 더 완벽해질 거야 ✨') + '</p>' +
+      (short ? coachChipsHTML('data-ccoach-chip') : '') +
+      coachFixHTML(pr.hits) +
+      '<div class="cc-actions">' +
+        (pr.hits.length ? '<button type="button" class="btn primary sm" data-ccoach="apply">고쳐서 남기기</button>' : '') +
+        '<button type="button" class="btn ' + (pr.hits.length ? 'ghost' : 'primary') + ' sm" data-ccoach="asis">그래도 이대로 남기기</button>' +
+      '</div>';
+    form.appendChild(card);
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { card.scrollIntoView(); }
+  }
+  $('#feed').addEventListener('submit', function (e) {
+    var form = e.target.closest('[data-comment-form]');
+    if (!form) return;
+    e.preventDefault();
+    var id = form.getAttribute('data-comment-form');
+    var input = form.querySelector('input');
+    var text = (input.value || '').trim();
+    if (!text) { input.focus(); return; }
+    var short = isShortComment(text);
+    var pr = proofreadText(text);
+    if (short || pr.hits.length) { showCommentCoach(form, input, text, pr, short); return; }
+    commitComment(form, id, input, text);
   });
   $('#lightbox').addEventListener('click', function () {
     $('#lightbox').hidden = true;
@@ -7053,6 +7372,23 @@ a{color:inherit}
     }
     var ekid = e.target.closest('[data-eng-child]');
     if (ekid) { openEng(ekid.getAttribute('data-eng-child')); return; }
+    if (e.target.closest('[data-eng-levels]')) {
+      engState.view = engOf(engState.pid).tested ? 'map' : 'intro';
+      renderQuiz(); window.scrollTo(0, 0); return;
+    }
+    if (e.target.closest('[data-baby-back]')) { babyReset(engState.pid); engState.view = 'baby'; renderQuiz(); window.scrollTo(0, 0); return; }
+    var bstep = e.target.closest('[data-baby-step]');
+    if (bstep) { babyGoStep(+bstep.getAttribute('data-baby-step')); return; }
+    var bword = e.target.closest('[data-baby-word]');
+    if (bword) { babyPickWord(bword.getAttribute('data-baby-word')); return; }
+    var bphrase = e.target.closest('[data-baby-phrase]');
+    if (bphrase) { babyPickPhrase(bphrase.getAttribute('data-baby-phrase')); return; }
+    var bplay = e.target.closest('[data-baby-play]');
+    if (bplay) { babySpeak(bplay.getAttribute('data-baby-play')); return; }
+    var bopt = e.target.closest('[data-baby-opt]');
+    if (bopt) { babyAnswer(+bopt.getAttribute('data-baby-opt')); return; }
+    if (e.target.closest('[data-baby-next]')) { babyNext(); return; }
+    if (e.target.closest('[data-baby-again]')) { babyStartRound(); babyState.step = 3; renderQuiz(); window.scrollTo(0, 0); return; }
     if (e.target.closest('[data-eng-test-start]')) { engStartTest(); return; }
     if (e.target.closest('[data-eng-skip]')) { engSkipTest(); return; }
     if (e.target.closest('[data-eng-retest]')) {
@@ -7194,6 +7530,33 @@ a{color:inherit}
       db.debate.activeTopic = id;
       saveDB(); renderDebate();
       toast('새 주제를 올렸어요 ✏️');
+      return;
+    }
+    var dchip = e.target.closest('[data-dcoach-chip]');
+    if (dchip) {
+      var dta0 = $('#debate-input');
+      hideDebateCoach();
+      if (dta0) insertStarter(dta0, +dchip.getAttribute('data-dcoach-chip'));
+      return;
+    }
+    var dact = e.target.closest('[data-dcoach]');
+    if (dact) {
+      var dk = dact.getAttribute('data-dcoach');
+      if (dk === 'more') {
+        hideDebateCoach();
+        var dta1 = $('#debate-input');
+        if (dta1) { try { dta1.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e5) { /* noop */ } try { dta1.focus(); } catch (e6) { /* noop */ } }
+        return;
+      }
+      var dta2 = $('#debate-input');
+      var dtext = dta2 ? String(dta2.value || '').trim() : '';
+      if (dk === 'apply' && debateCoachFix) {
+        dtext = debateCoachFix.text;
+        if (dta2) dta2.value = dtext;
+        toast('맞춤법을 살짝 고쳤어요 ✨');
+      }
+      hideDebateCoach();
+      commitDebatePost(dtext);
       return;
     }
     if (e.target.closest('[data-post-submit]')) { addDebatePost(); return; }
@@ -7358,6 +7721,14 @@ a{color:inherit}
     if (t.closest('#btn-today-back')) { go('home'); return; }
     var lbtn = t.closest('[data-lang]');
     if (lbtn) { setStoryLang(lbtn.closest('.story'), lbtn.getAttribute('data-lang')); return; }
+    var bsay = t.closest('[data-baby-say]');
+    if (bsay) { babySpeak(bsay.getAttribute('data-baby-say')); return; }
+    var bopen = t.closest('[data-baby-open]');
+    if (bopen) { openBabyEng(bopen.getAttribute('data-baby-open')); return; }
+    var ptopt = t.closest('[data-pt-opt]');
+    if (ptopt && !ptopt.disabled) { storyPartAnswer(ptopt); return; }
+    var ptnext = t.closest('[data-pt-next]');
+    if (ptnext) { storyPartOpen(+ptnext.getAttribute('data-pt-next'), ptnext); return; }
     var tch = t.closest('[data-today-tab]');
     if (tch) { selectTodayTab(tch.getAttribute('data-today-tab')); return; }
     var twr = t.closest('[data-today-write]');
@@ -7612,6 +7983,588 @@ a{color:inherit}
   };
   QUIZ_DATA.dad = ADULT_QUIZ;
   QUIZ_DATA.mom = ADULT_QUIZ;
+
+  /* ================= 🐣 왕초보 첫 영어 =================
+     초1·초5가 긴 문장에 지치지 않도록 그림 단어 하나 → 짧은 한마디 → 그림 퀴즈 순서로만 갑니다.
+     점수·감점·실망 문구 없이 '들었어요 ✓'만 쌓여요. */
+  var BABY_WORDS = [
+    { en: 'apple',  ko: '사과',   em: '🍎', say: '애플' },
+    { en: 'dog',    ko: '강아지', em: '🐶', say: '도그' },
+    { en: 'cat',    ko: '고양이', em: '🐱', say: '캣' },
+    { en: 'water',  ko: '물',     em: '💧', say: '워터' },
+    { en: 'book',   ko: '책',     em: '📖', say: '북' },
+    { en: 'mom',    ko: '엄마',   em: '👩', say: '맘' },
+    { en: 'dad',    ko: '아빠',   em: '👨', say: '대드' },
+    { en: 'happy',  ko: '행복한', em: '😊', say: '해피' },
+    { en: 'star',   ko: '별',     em: '⭐', say: '스타' },
+    { en: 'home',   ko: '집',     em: '🏠', say: '홈' },
+    { en: 'sun',    ko: '해',     em: '🌞', say: '썬' },
+    { en: 'moon',   ko: '달',     em: '🌙', say: '문' },
+    { en: 'fish',   ko: '물고기', em: '🐟', say: '피시' },
+    { en: 'bird',   ko: '새',     em: '🐦', say: '버드' },
+    { en: 'banana', ko: '바나나', em: '🍌', say: '버내너' },
+    { en: 'milk',   ko: '우유',   em: '🥛', say: '밀크' },
+    { en: 'rice',   ko: '밥',     em: '🍚', say: '라이스' },
+    { en: 'cookie', ko: '과자',   em: '🍪', say: '쿠키' },
+    { en: 'car',    ko: '자동차', em: '🚗', say: '카' },
+    { en: 'hand',   ko: '손',     em: '✋', say: '핸드' },
+    { en: 'eye',    ko: '눈',     em: '👀', say: '아이' },
+    { en: 'flower', ko: '꽃',     em: '🌸', say: '플라워' },
+    { en: 'rainbow', ko: '무지개', em: '🌈', say: '레인보우' },
+    { en: 'song',   ko: '노래',   em: '🎵', say: '송' },
+    { en: 'tree',   ko: '나무',   em: '🌳', say: '트리' },
+    { en: 'sleep',  ko: '자다',   em: '😴', say: '슬립' }
+  ];
+  var BABY_PHRASES = [
+    { en: 'Hi!',            ko: '안녕!',            em: '👋', say: '하이' },
+    { en: 'Hello!',         ko: '안녕하세요!',      em: '🙋', say: '헬로' },
+    { en: 'Thank you!',     ko: '고마워!',          em: '🙏', say: '땡큐' },
+    { en: 'Good morning!',  ko: '좋은 아침!',       em: '🌅', say: '굿 모닝' },
+    { en: 'Good night!',    ko: '잘 자!',           em: '🌜', say: '굿 나잇' },
+    { en: 'I like it!',     ko: '좋아해!',          em: '💛', say: '아이 라이크 잇' },
+    { en: 'I love you!',    ko: '사랑해!',          em: '💗', say: '아이 러브 유' },
+    { en: 'Good job!',      ko: '잘했어!',          em: '👏', say: '굿 잡' },
+    { en: 'Yes!',           ko: '응!',              em: '👍', say: '예스' },
+    { en: 'No!',            ko: '아니야!',          em: '🙅', say: '노' },
+    { en: 'Sorry!',         ko: '미안해!',          em: '🥺', say: '쏘리' },
+    { en: 'Bye!',           ko: '안녕! (헤어질 때)', em: '🤚', say: '바이' }
+  ];
+  /* 그림 퀴즈 — 정답 단어와, 헷갈리기 쉬운 단어 2개. 모두 위 단어 목록 안에서 고릅니다. */
+  var BABY_QUIZ = [
+    { en: 'apple',  wrong: ['banana', 'milk'] },
+    { en: 'dog',    wrong: ['cat', 'fish'] },
+    { en: 'cat',    wrong: ['dog', 'bird'] },
+    { en: 'water',  wrong: ['milk', 'rice'] },
+    { en: 'book',   wrong: ['song', 'home'] },
+    { en: 'mom',    wrong: ['dad', 'hand'] },
+    { en: 'happy',  wrong: ['sleep', 'sun'] },
+    { en: 'star',   wrong: ['moon', 'rainbow'] },
+    { en: 'home',   wrong: ['car', 'book'] },
+    { en: 'fish',   wrong: ['bird', 'dog'] }
+  ];
+  var BABY_STEP_DEFS = [
+    { n: 1, em: '🌱', name: '그림 영단어' },
+    { n: 2, em: '🐤', name: '첫 한마디' },
+    { n: 3, em: '🎯', name: '그림 퀴즈' }
+  ];
+  var babyState = { pid: null, step: 1, order: null, qi: 0, opts: [], picked: null, wrongPick: null, tries: 0, correct: 0, fb: null, done: false };
+
+  function babyWord(en) {
+    for (var i = 0; i < BABY_WORDS.length; i++) if (BABY_WORDS[i].en === en) return BABY_WORDS[i];
+    return null;
+  }
+  function babyOf(pid) {
+    pid = personId(pid || engState.pid || 'son');
+    if (!db.babyEng || typeof db.babyEng !== 'object') db.babyEng = {};
+    var s = db.babyEng[pid];
+    if (!s || typeof s !== 'object') s = db.babyEng[pid] = {};
+    if (!s.words || typeof s.words !== 'object') s.words = {};
+    if (!s.phrases || typeof s.phrases !== 'object') s.phrases = {};
+    if (!s.quiz || typeof s.quiz !== 'object') s.quiz = {};
+    return s;
+  }
+  function babyHeardCount(pid, kind) { return Object.keys(babyOf(pid)[kind] || {}).length; }
+  function babyTodayDone(pid) { return !!(babyOf(pid).quiz[ymd(new Date())] && babyOf(pid).quiz[ymd(new Date())].done); }
+  function babyReset(pid) {
+    babyState.pid = personId(pid);
+    babyState.step = 1;
+    babyState.order = null;
+    babyState.qi = 0;
+    babyState.opts = [];
+    babyState.picked = null;
+    babyState.wrongPick = null;
+    babyState.tries = 0;
+    babyState.correct = 0;
+    babyState.fb = null;
+    babyState.done = false;
+  }
+  /* 느리고 또렷한 영어 소리 (rate 0.72). kind·key를 주면 '들었어요 ✓'를 남깁니다. */
+  function babySpeak(text, kind, key) {
+    if (!rpSupported()) { rpToastNoVoice(); return; }
+    markVoice();
+    try { window.speechSynthesis.cancel(); } catch (e) { /* noop */ }
+    var u;
+    try { u = new window.SpeechSynthesisUtterance(String(text)); } catch (e) { return; }
+    u.lang = 'en-US';
+    u.rate = 0.72;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = rpVoice();
+    if (v) { try { u.voice = v; } catch (e2) { /* noop */ } }
+    try { window.speechSynthesis.speak(u); } catch (e3) { /* noop */ }
+    if (kind && key) {
+      var s = babyOf(babyState.pid || engState.pid);
+      if (!s[kind][key]) {
+        s[kind][key] = 1;
+        s.lastAt = new Date().toISOString();
+        saveDB();
+      }
+      var card = document.querySelector('[data-baby-' + (kind === 'phrases' ? 'phrase' : 'word') + '="' + key + '"]');
+      if (card && card.classList) {
+        card.classList.add('heard');
+        if (kind === 'phrases') {
+          var pl = card.querySelector('.bp-play');
+          if (pl) pl.textContent = '✓';
+        } else if (!card.querySelector('.bc-ok')) {
+          var ok = document.createElement('span');
+          ok.className = 'bc-ok';
+          ok.setAttribute('aria-hidden', 'true');
+          ok.textContent = '✓';
+          card.appendChild(ok);
+        }
+      }
+      var cnt = document.querySelector('.baby-count');
+      if (cnt && kind === 'words') {
+        var n = babyHeardCount(babyState.pid || engState.pid, 'words');
+        cnt.textContent = '오늘 ' + n + '개 들었어요 · 모두 ' + BABY_WORDS.length + '개';
+      }
+    }
+  }
+  function babyShuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function babyNewOpts() {
+    var item = BABY_QUIZ[babyState.order[babyState.qi]];
+    babyState.opts = babyShuffle([item.en].concat(item.wrong));
+  }
+  function babyStartRound() {
+    babyState.order = babyShuffle(BABY_QUIZ.map(function (_, i) { return i; }));
+    babyState.qi = 0;
+    babyState.picked = null;
+    babyState.wrongPick = null;
+    babyState.tries = 0;
+    babyState.correct = 0;
+    babyState.fb = null;
+    babyState.done = false;
+    babyNewOpts();
+  }
+  function babyGoStep(n) {
+    babyState.step = n === 2 ? 2 : (n === 3 ? 3 : 1);
+    if (babyState.step === 3 && !babyState.order) babyStartRound();
+    renderQuiz();
+    window.scrollTo(0, 0);
+  }
+  function babyPickWord(en) { babySpeak(en, 'words', en); }
+  function babyPickPhrase(en) { babySpeak(en, 'phrases', en); }
+  function babyAnswer(i) {
+    if (babyState.fb === 'ok' || babyState.tries >= 3) return;
+    var item = BABY_QUIZ[babyState.order[babyState.qi]];
+    var pick = babyState.opts[i];
+    if (pick === item.en) {
+      babyState.picked = i;
+      babyState.fb = 'ok';
+      babyState.correct++;
+      playQuizResultSound(true, 1);
+      renderQuiz();
+      babySpeak(item.en);
+      return;
+    }
+    babyState.wrongPick = i;
+    babyState.tries++;
+    babyState.fb = 'no';
+    playQuizResultSound(false, 0);
+    renderQuiz();
+    babySpeak(item.en);
+  }
+  function babyNext() {
+    if (babyState.qi + 1 >= (babyState.order ? babyState.order.length : 0)) { babyFinishRound(); return; }
+    babyState.qi++;
+    babyState.picked = null;
+    babyState.wrongPick = null;
+    babyState.tries = 0;
+    babyState.fb = null;
+    babyNewOpts();
+    renderQuiz();
+    window.scrollTo(0, 0);
+  }
+  function babyFinishRound() {
+    var pid = personId(engState.pid);
+    var s = babyOf(pid);
+    var today = ymd(new Date());
+    s.quiz[today] = { done: 1, correct: babyState.correct, total: BABY_QUIZ.length, at: new Date().toISOString() };
+    s.lastAt = new Date().toISOString();
+    /* 영어 미션도 오늘 완료로 — 기존 영어 기록과 같은 키를 씁니다. */
+    quizRuns()[today + '|' + gradeCodeOf(pid) + '|english'] = {
+      score: babyState.correct, total: BABY_QUIZ.length, combo: 0, level: 0, eng: true, baby: true,
+      at: new Date().toISOString()
+    };
+    saveDB();
+    babyState.done = true;
+    renderQuiz();
+    window.scrollTo(0, 0);
+    playPartCompleteSound();
+    maybeCelebrateAllFive(pid, 1100);
+  }
+  function babyWordsHTML(pid) {
+    var heard = babyOf(pid).words || {};
+    var n = Object.keys(heard).length;
+    return '<p class="baby-lead">🌱 <b>그림 영단어</b> — 그림을 누르면 영어로 읽어 줘요. 하나씩, 몇 번이든 들어도 돼요.</p>' +
+      '<div class="baby-grid">' + BABY_WORDS.map(function (w) {
+        var on = !!heard[w.en];
+        return '<button type="button" class="baby-card' + (on ? ' heard' : '') + '" data-baby-word="' + esc(w.en) + '" aria-label="' + esc(w.en) + ' ' + esc(w.ko) + ' 듣기">' +
+          (on ? '<span class="bc-ok" aria-hidden="true">✓</span>' : '') +
+          '<span class="bc-emoji" aria-hidden="true">' + w.em + '</span>' +
+          '<b class="bc-en">' + esc(w.en) + '</b>' +
+          '<span class="bc-ko">' + esc(w.ko) + '</span>' +
+          '<span class="bc-say">[' + esc(w.say) + ']</span></button>';
+      }).join('') + '</div>' +
+      '<p class="baby-count">' + (n ? '오늘 ' + n + '개 들었어요 · 모두 ' + BABY_WORDS.length + '개' : '그림을 하나 눌러 볼까요? 👆') + '</p>';
+  }
+  function babyPhrasesHTML(pid) {
+    var heard = babyOf(pid).phrases || {};
+    var n = Object.keys(heard).length;
+    return '<p class="baby-lead">🐤 <b>2~3단어 첫 한마디</b> — 아주 짧은 말만 모았어요. 듣고 그대로 따라 해 봐요.</p>' +
+      '<div class="baby-phrases">' + BABY_PHRASES.map(function (p) {
+        var on = !!heard[p.en];
+        return '<button type="button" class="baby-phrase' + (on ? ' heard' : '') + '" data-baby-phrase="' + esc(p.en) + '" aria-label="' + esc(p.en) + ' ' + esc(p.ko) + ' 듣기">' +
+          '<span class="bp-emoji" aria-hidden="true">' + p.em + '</span>' +
+          '<span class="bp-body"><b>' + esc(p.en) + '</b><span class="bp-ko">' + esc(p.ko) + '</span><span class="bp-say">[' + esc(p.say) + ']</span></span>' +
+          '<span class="bp-play" aria-hidden="true">' + (on ? '✓' : '🔊') + '</span></button>';
+      }).join('') + '</div>' +
+      '<p class="baby-count">' + (n ? n + '개 들어 봤어요 · 모두 ' + BABY_PHRASES.length + '개' : '하나 골라 들어 볼까요? 🎧') + '</p>';
+  }
+  function babyQuizHTML() {
+    if (babyState.done) return babyDoneHTML();
+    if (!babyState.order) babyStartRound();
+    var n = babyState.order.length;
+    var item = BABY_QUIZ[babyState.order[babyState.qi]];
+    var w = babyWord(item.en) || { em: '❓', ko: '', say: '' };
+    var revealed = babyState.fb === 'ok' || babyState.tries >= 3;
+    var opts = babyState.opts.map(function (en, i) {
+      var word = babyWord(en) || { ko: '' };
+      var cls = 'bq-opt';
+      if (babyState.picked === i) cls += ' right';
+      else if (babyState.wrongPick === i && !revealed) cls += ' wrong';
+      else if (revealed && en === item.en) cls += ' right';
+      else if ((babyState.picked !== null || babyState.wrongPick !== null) && !revealed) cls += ' dim';
+      return '<button type="button" class="' + cls + '" data-baby-opt="' + i + '"' + (revealed ? ' disabled' : '') + '>' +
+        '<span class="bo-n">' + (i + 1) + '</span><span class="bo-en">' + esc(en) + '</span></button>';
+    }).join('');
+    var fb = '';
+    if (babyState.fb === 'ok') fb = '<p class="bq-fb ok">정답이야! 🎉 <b>' + esc(item.en) + '</b> = ' + esc(w.ko) + '</p>';
+    else if (babyState.fb === 'no') fb = '<p class="bq-fb no">' + (babyState.tries >= 2 ? '괜찮아! 정답은 <b>' + esc(item.en) + '</b>(' + esc(w.ko) + ')이야. 같이 확인하고 넘어가요 😊' : '괜찮아! 다시 들어 볼까? 😊') + '</p>';
+    var next = (babyState.fb === 'ok' || babyState.tries >= 3)
+      ? '<button type="button" class="bq-next" data-baby-next="1">' + (babyState.qi + 1 >= n ? '오늘 퀴즈 마치기 🎉' : '다음 문제 →') + '</button>'
+      : '';
+    return '<p class="baby-lead">🎯 <b>그림 보고 단어 고르기</b> — 소리를 듣고 알맞은 단어를 눌러요. 틀려도 괜찮아요!</p>' +
+      '<div class="bq-top"><span>문제 ' + (babyState.qi + 1) + ' / ' + n + '</span><span>맞힌 문제 ' + babyState.correct + '개</span></div>' +
+      '<div class="bq-card">' +
+        '<span class="bq-emoji" aria-hidden="true">' + w.em + '</span>' +
+        '<button type="button" class="bq-play" data-baby-play="' + esc(item.en) + '">🔊 다시 듣기</button>' +
+        '<p class="bq-ask">이건 영어로 뭐예요?</p>' +
+        '<div class="bq-opts">' + opts + '</div>' + fb + next +
+      '</div>';
+  }
+  function babyDoneHTML() {
+    var pid = personId(engState.pid);
+    var s = babyOf(pid);
+    var today = ymd(new Date());
+    var rec = s.quiz[today] || {};
+    var nw = Object.keys(s.words || {}).length;
+    return '<div class="baby-done">' +
+      '<span class="bd-emoji" aria-hidden="true">🎉</span>' +
+      '<h2>그림 퀴즈 다 했어요!</h2>' +
+      '<p>오늘 <b>' + (rec.correct || babyState.correct || 0) + '문제</b>를 맞혔어요. 틀린 것도 괜찮아요 — 내일 또 보면 더 잘 알게 돼요.' +
+        (nw ? ' 그림 단어도 <b>' + nw + '개</b>나 들어 봤어요!' : '') + '</p>' +
+      '<div class="bd-actions">' +
+        '<button type="button" class="btn primary xl" data-baby-again="1">🐣 한 번 더 해 볼래요</button>' +
+        '<button type="button" class="btn ghost" data-baby-step="1">🌱 그림 단어 더 듣기</button>' +
+      '</div></div>';
+  }
+  function babyHTML() {
+    var pid = personId(engState.pid);
+    if (babyState.pid !== pid) babyReset(pid);
+    var tabs = '<div class="baby-steps" role="tablist" aria-label="왕초보 영어 단계">' +
+      BABY_STEP_DEFS.map(function (s) {
+        return '<button type="button" role="tab" class="baby-step' + (babyState.step === s.n ? ' on' : '') + '" aria-selected="' + (babyState.step === s.n) + '" data-baby-step="' + s.n + '">' +
+          '<b aria-hidden="true">' + s.em + '</b><span>' + s.name + '</span></button>';
+      }).join('') + '</div>';
+    var body = babyState.step === 2 ? babyPhrasesHTML(pid) : (babyState.step === 3 ? babyQuizHTML() : babyWordsHTML(pid));
+    var adult = '<details class="en-adult-fold baby-adult"><summary><span class="eaf-lock">🔒</span> 어른·고학년용 · 영어 레벨(Lv.1~6)<span class="eaf-hint">문장 퀴즈</span></summary>' +
+      '<div class="eaf-body"><p>문장이 나오는 레벨 테스트와 단계 퀴즈는 여기에 있어요. 궁금한 사람만 펼쳐 주세요.</p>' +
+      '<button class="btn ghost sm" type="button" data-eng-levels="1">🎯 영어 레벨 · 테스트 해 보기</button></div></details>';
+    var hero = babyState.step === 1
+      ? ('<div class="baby-hero">' +
+          '<span class="baby-badge">🐣 왕초보 첫 영어 · ' + esc(personName(pid)) + '</span>' +
+          '<h2>단어 하나부터 천천히!</h2>' +
+          '<p>그림을 누르면 느리고 또렷한 영어로 읽어 줘요. 여기엔 점수도, 떨어지는 것도, 틀렸다는 말도 없어요. 하루에 한 칸만 해도 충분해요.</p>' +
+        '</div>')
+      : ('<div class="baby-hero baby-hero--mini">' +
+          '<span class="baby-badge">🐣 왕초보 첫 영어 · ' + esc(personName(pid)) + '</span>' +
+          '<p class="bh-line">' + (babyState.step === 2 ? '듣고 그대로 따라 해 봐요. 한마디면 충분해요!' : '틀려도 괜찮아요. 소리를 듣고 천천히 골라 봐요.') + '</p>' +
+        '</div>');
+    return engHeadHTML(pid, { baby: true }) + hero + tabs + body + adult +
+      '<p class="eng-note">말이 조금씩 늘면 ‘🔒 어른·고학년용’을 펼쳐 레벨에 도전해도 좋아요.</p>';
+  }
+  /* 이야기(한글/English) 안에 붙는 작은 왕초보 카드 */
+  function babyInlineHTML(kind) {
+    var pid = personId(kind === 'son' ? 'son' : 'daughter');
+    var s = babyOf(pid);
+    var picks = ['apple', 'dog', 'cat', 'water', 'happy', 'star'];
+    if (kind === 'son') picks = ['sun', 'moon', 'fish', 'home', 'mom', 'dad'];
+    return '<div class="baby-inline">' +
+      '<p class="bi-kicker">🐣 왕초보 첫 영어</p>' +
+      '<h4>영어는 이 단어부터! 그림을 누르면 읽어 줘요</h4>' +
+      '<p class="bi-sub">문장이 어려우면 여기로 오세요. 단어 하나, 짧은 한마디, 그림 퀴즈만 있어요.</p>' +
+      '<div class="bi-words">' + picks.map(function (en) {
+        var w = babyWord(en) || { em: '', ko: '' };
+        return '<button type="button" class="bi-chip" data-baby-say="' + esc(en) + '" aria-label="' + esc(en) + ' ' + esc(w.ko) + ' 듣기">' +
+          '<span class="bi-em" aria-hidden="true">' + w.em + '</span>' + esc(en) + '<span class="bi-ko">' + esc(w.ko) + '</span></button>';
+      }).join('') + '</div>' +
+      '<button type="button" class="bi-go" data-baby-open="' + pid + '">🐣 왕초보 영어 열기' + (Object.keys(s.words || {}).length ? ' (' + Object.keys(s.words || {}).length + '개 들었어요)' : '') + ' →</button>' +
+      '</div>';
+  }
+  function openBabyEng(pid) {
+    pid = personId(pid);
+    quizState.eng = true;
+    quizState.run = null;
+    engState.pid = pid;
+    engState.run = null;
+    engState.result = null;
+    engState.view = 'baby';
+    babyReset(pid);
+    if (state.screen !== 'quiz') go('quiz');
+    else renderQuiz();
+    window.scrollTo(0, 0);
+  }
+  /* 긴 영어 본문은 접어 두고, 먼저 왕초보 카드가 보이게 합니다. */
+  function setupBabyEnglishPanes() {
+    ['daughter', 'son'].forEach(function (kind) {
+      var art = document.querySelector('#today-panel-' + kind + ' .story');
+      if (!art) return;
+      var pane = art.querySelector('.lang-pane[data-lang-pane="en"]');
+      if (!pane || pane.getAttribute('data-baby-ready') === '1') return;
+      var tmp = document.createElement('div');
+      tmp.innerHTML = babyInlineHTML(kind);
+      var inline = tmp.firstChild;
+      var fold = document.createElement('details');
+      fold.className = 'en-adult-fold';
+      fold.innerHTML = '<summary><span class="eaf-lock">🔒</span> 어른·고학년용 · 긴 영어 이야기 읽기<span class="eaf-hint">문장이 길어요</span></summary>';
+      while (pane.firstChild) fold.appendChild(pane.firstChild);
+      pane.innerHTML = '';
+      pane.appendChild(inline);
+      pane.appendChild(fold);
+      pane.setAttribute('data-baby-ready', '1');
+    });
+  }
+
+  /* ================= 5학년 이야기 — 3파트 · 중간 삽화·확인 퀴즈 ================= */
+  function storyPartAnswer(btn) {
+    var gate = btn.closest('.pt-gate');
+    if (!gate) return;
+    var box = gate.querySelector('.pt-opts');
+    var ans = +(box ? box.getAttribute('data-pt-ans') : 0);
+    var pick = +btn.getAttribute('data-pt-opt');
+    var fb = gate.querySelector('.pt-fb');
+    var next = gate.querySelector('.pt-next');
+    var ok = pick === ans;
+    var btns = box ? box.querySelectorAll('.pt-opt') : [];
+    var right = box ? box.querySelector('[data-pt-opt="' + ans + '"]') : null;
+    var labelOf = function (b) { return b ? String(b.textContent || '').replace(/^\s*[0-9]\s*/, '').trim() : ''; };
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (ok && btns[i] !== btn) btns[i].classList.add('dim');
+    }
+    if (ok) {
+      btn.classList.add('right');
+      if (fb) { fb.className = 'pt-fb ok'; fb.textContent = '정답이에요! 🎉 ' + labelOf(btn); fb.hidden = false; }
+      playQuizResultSound(true, 1);
+    } else {
+      btn.classList.add('wrong');
+      if (right) right.classList.add('right');
+      if (fb) { fb.className = 'pt-fb no'; fb.textContent = '괜찮아! 같이 정답을 확인하고 넘어가요 😊 정답은 ‘' + labelOf(right) + '’이에요.'; fb.hidden = false; }
+      playQuizResultSound(false, 0);
+    }
+    if (next) next.hidden = false;
+  }
+  function storyPartOpen(n, btn) {
+    var part = document.querySelector('.pt[data-pt="' + n + '"]');
+    if (part) {
+      part.hidden = false;
+      try { part.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { part.scrollIntoView(); }
+    }
+    if (btn) { btn.textContent = '펼쳤어요 ✓'; btn.disabled = true; btn.style.opacity = '.6'; }
+    playPartCompleteSound();
+  }
+
+  /* ================= 글쓰기 다정 코치 (단답 방지 · 맞춤법) ================= */
+  var SHORT_WORDS = ['몰라', '몰라요', '모름', '모르겠어', '모르겠어요', '글쎄', '글쎄요', '그래', '그래요', '응', '응응', 'ㅇㅇ', 'ㅇ', '어', '네', '넵', '아니', '아니요', '없어', '없어요', '그냥', '재밌어', '재밌어요', '재미있어', '재미있어요', '좋아', '좋아요', '싫어', '싫어요', '웃겨', '심심해', '몰랑', 'ㅋ', 'ㅋㅋ', 'ㅋㅋㅋ'];
+  var STARTERS = ['왜냐하면 ', '가장 기억에 남는 건 ', '내가 만약 주인공이라면 '];
+  var SPELL_RULES = [
+    { re: /몇일/g, to: '며칠', label: '몇일 → 며칠', why: '날을 셀 때는 ‘며칠’이라고 써요.' },
+    { re: /금새/g, to: '금세', label: '금새 → 금세', why: '‘금시에’가 줄어든 말이라 ‘금세’가 맞아요.' },
+    { re: /어떻해/g, to: '어떻게', label: '어떻해 → 어떻게', why: '‘어떻게’가 맞고, ‘어떡해’는 ‘어떻게 해’의 줄임말이에요.' },
+    { re: /오랫만/g, to: '오랜만', label: '오랫만 → 오랜만', why: '‘오랜만’이 맞아요.' },
+    { re: /웬지/g, to: '왠지', label: '웬지 → 왠지', why: '이유 없이 드는 느낌은 ‘왠지’예요.' },
+    { re: /왠만/g, to: '웬만', label: '왠만 → 웬만', why: '‘웬만하면’이 맞아요.' },
+    { re: /왠일/g, to: '웬일', label: '왠일 → 웬일', why: '뜻밖의 일은 ‘웬일’이에요.' },
+    { re: /역활/g, to: '역할', label: '역활 → 역할', why: '맡은 일은 ‘역할’이에요.' },
+    { re: /구지/g, to: '굳이', label: '구지 → 굳이', why: '‘굳이’가 맞아요.' },
+    { re: /예기/g, to: '얘기', label: '예기 → 얘기', why: '이야기는 ‘얘기’라고 써요.' },
+    { re: /희안/g, to: '희한', label: '희안 → 희한', why: '이상하고 신기한 건 ‘희한’해요.' },
+    { re: /설겆이/g, to: '설거지', label: '설겆이 → 설거지', why: '‘설거지’가 맞아요.' },
+    { re: /됬/g, to: '됐', label: '됬 → 됐', why: '‘되었다’가 줄면 ‘됐’이에요.' },
+    { re: /되요/g, to: '돼요', label: '되요 → 돼요', why: '‘되어요’가 줄어 ‘돼요’가 돼요.' },
+    { re: /안되(?=[.!?~\s,]|$)/g, to: '안 돼', label: '안되 → 안 돼', why: '‘안 돼’처럼 띄어 써요.' },
+    { re: /않(?=\s*(해|했|할|하|해요|합니다))/g, to: '안', label: '않 해 → 안 해', why: '‘안’은 줄임말, ‘않’은 ‘아니하-’예요.' },
+    { re: /감기\s*낳/g, to: '감기 낫', label: '감기 낳다 → 감기 낫다', why: '병이 좋아지는 건 ‘낫다’예요.' },
+    { re: /병이\s*낳/g, to: '병이 낫', label: '병이 낳다 → 병이 낫다', why: '병이 좋아지는 건 ‘낫다’예요.' },
+    { re: /슴니다/g, to: '습니다', label: '슴니다 → 습니다', why: '‘습니다’가 맞아요.' },
+    { re: /꺼야/g, to: '거야', label: '꺼야 → 거야', why: '‘거야’가 맞아요.' },
+    { re: /꺼예요/g, to: '거예요', label: '꺼예요 → 거예요', why: '‘거예요’가 맞아요.' },
+    { re: /([가-힣])께요/g, to: '$1게요', label: '~할께요 → ~할게요', why: '‘-(으)ㄹ게요’로 써요.' },
+    { re: /([.!?])(?=[가-힣])/g, to: '$1 ', label: '마침표 뒤 띄어쓰기', why: '문장이 끝나면 한 칸 띄어 써요.' },
+    { re: /,(?=[가-힣])/g, to: ', ', label: '쉼표 뒤 띄어쓰기', why: '쉼표 뒤도 한 칸 띄어 써요.' },
+    { re: /[ \t]{2,}/g, to: ' ', label: '두 칸 띄어쓰기 → 한 칸', why: '띄어쓰기는 한 칸이면 충분해요.' }
+  ];
+  function compactKo(s) { return String(s == null ? '' : s).replace(/[\s.,!?~…·"'“”‘’()\[\]]+/g, ''); }
+  function isShortFor(text, min) {
+    var t = compactKo(text);
+    if (!t) return false;
+    if (SHORT_WORDS.indexOf(t) !== -1) return true;
+    return t.length < (min || 15);
+  }
+  /* 댓글은 짧은 응원도 자연스러워서, 단답 낱말과 아주 짧은 말만 살짝 붙잡습니다. */
+  function isShortComment(text) {
+    var t = compactKo(text);
+    if (!t) return false;
+    return SHORT_WORDS.indexOf(t) !== -1 || t.length < 3;
+  }
+  function proofreadText(s) {
+    var text = String(s == null ? '' : s);
+    var hits = [];
+    SPELL_RULES.forEach(function (r) {
+      var flags = r.re.flags.indexOf('g') === -1 ? r.re.flags + 'g' : r.re.flags;
+      var re = new RegExp(r.re.source, flags);
+      if (!re.test(text)) return;
+      var next = text.replace(new RegExp(r.re.source, flags), r.to);
+      if (next !== text) { text = next; hits.push({ label: r.label, why: r.why }); }
+    });
+    return { text: text, hits: hits };
+  }
+  function coachChipsHTML(attr) {
+    return '<div class="cc-chips">' + STARTERS.map(function (s, i) {
+      return '<button type="button" class="cc-chip" ' + attr + '="' + i + '">' + esc(s.trim()) + ' ~</button>';
+    }).join('') + '</div>';
+  }
+  function coachFixHTML(hits) {
+    if (!hits || !hits.length) return '';
+    return '<div class="cc-fix"><p class="cc-fix-title">✨ 맞춤법 · 띄어쓰기 제안</p><div class="cc-fix-list">' +
+      hits.slice(0, 6).map(function (h) { return '<span class="cc-fix-item">' + esc(h.label) + '</span>'; }).join('') + '</div>' +
+      '<p class="cc-why">' + esc(hits[0].why || '') + '</p></div>';
+  }
+  function insertStarter(el, i) {
+    if (!el) return;
+    var txt = STARTERS[i] || '';
+    var cur = String(el.value || '').replace(/\s+$/, '');
+    el.value = cur ? (cur + (cur.slice(-1) === '.' ? ' ' : ' ') + txt) : txt;
+    try { el.focus(); } catch (e) { /* noop */ }
+    try { el.setSelectionRange(el.value.length, el.value.length); } catch (e2) { /* noop */ }
+  }
+
+  /* ---- 독후감 코치 ---- */
+  var writeCoachShort = null;
+  var writeCoachFix = null;
+  function writeFieldDefs(pid, v) {
+    var out = [];
+    if (isAdult(pid)) {
+      out.push({ sel: '#f-memo', label: '메모', text: v.memo, min: 15, think: true });
+    } else if (kidGrade(pid) === 'g1') {
+      out.push({ sel: '#f-thought', label: '한 줄 생각', text: v.thought, min: 15, think: true });
+    } else {
+      out.push({ sel: '#f-summary', label: '줄거리', text: v.summary, min: 8, think: false });
+      out.push({ sel: '#f-message', label: '주인공에게', text: v.message, min: 15, think: true });
+    }
+    (v.answers || []).forEach(function (a, i) {
+      if (a && a.q) out.push({ sel: '#today-questions [data-wqi="' + i + '"]', label: '생각 질문', text: a.a || '', min: 15, think: true });
+    });
+    return out;
+  }
+  function checkWriting(pid, v) {
+    var defs = writeFieldDefs(pid, v);
+    var short = null;
+    defs.forEach(function (d) {
+      if (short) return;
+      var t = String(d.text || '').trim();
+      if (!t) return;
+      if (isShortFor(t, d.min)) short = { sel: d.sel, label: d.label };
+    });
+    var fix = { fields: [], hits: [], seen: {} };
+    defs.forEach(function (d) {
+      var t = String(d.text || '').trim();
+      if (!t) return;
+      var r = proofreadText(t);
+      if (!r.hits.length) return;
+      fix.fields.push({ sel: d.sel, text: r.text });
+      r.hits.forEach(function (h) { if (!fix.seen[h.label]) { fix.seen[h.label] = 1; fix.hits.push(h); } });
+    });
+    return { short: short, fix: fix };
+  }
+  function hideWriteCoach() {
+    var card = $('#write-coach');
+    if (card) { card.hidden = true; card.innerHTML = ''; }
+    writeCoachShort = null;
+    writeCoachFix = null;
+  }
+  function showWriteCoach(res) {
+    var card = $('#write-coach');
+    if (!card) return;
+    writeCoachShort = res.short;
+    writeCoachFix = res.fix && res.fix.fields.length ? res.fix : null;
+    var html = '<div class="cc-head">' + (res.short ? '🌱 조금만 더!' : '✨ 멋진 글이야!') + '</div>' +
+      '<p class="cc-msg">' + (res.short
+        ? '왜 그렇게 생각했는지 한 줄만 더 써 볼까? ✍️'
+        : '요 부분만 살짝 고쳐 보면 더 완벽해질 거야 ✨') + '</p>' +
+      (res.short ? '<p class="cc-sub">아래 말을 누르면 ' + esc(res.short.label) + ' 칸에 이어서 써져요</p>' + coachChipsHTML('data-coach-chip') : '') +
+      coachFixHTML(writeCoachFix ? writeCoachFix.hits : []) +
+      '<div class="cc-actions">' +
+        (writeCoachFix ? '<button type="button" class="btn primary sm" data-coach="apply">고쳐서 저장하기</button>' : '') +
+        '<button type="button" class="btn ' + (writeCoachFix ? 'ghost' : 'primary') + ' sm" data-coach="asis">' + (res.short ? '그래도 이대로 저장' : '그대로 저장') + '</button>' +
+        '<button type="button" class="cc-more" data-coach="more">조금 더 쓸래요</button>' +
+      '</div>';
+    card.innerHTML = html;
+    card.hidden = false;
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { card.scrollIntoView(); }
+  }
+  function applyWriteFixes() {
+    if (!writeCoachFix) return;
+    writeCoachFix.fields.forEach(function (f) {
+      var el = document.querySelector(f.sel);
+      if (el) el.value = f.text;
+    });
+    toast('맞춤법을 살짝 고쳤어요 ✨');
+  }
+
+  /* ---- 토론 코치 ---- */
+  var debateCoachFix = null;
+  var debateCoachShort = null;
+  function hideDebateCoach() {
+    var c = $('#debate-coach');
+    if (c) { c.hidden = true; c.innerHTML = ''; }
+    debateCoachFix = null;
+    debateCoachShort = null;
+  }
+  function showDebateCoach(pr, short) {
+    var c = $('#debate-coach');
+    if (!c) return;
+    debateCoachFix = pr.hits.length ? pr : null;
+    debateCoachShort = short;
+    c.innerHTML = '<div class="cc-head">' + (short ? '🌱 조금만 더!' : '✨ 멋진 생각이야!') + '</div>' +
+      '<p class="cc-msg">' + (short ? '왜 그렇게 생각했는지 한 줄만 더 써 볼까? ✍️' : '요 부분만 살짝 고쳐 보면 더 완벽해질 거야 ✨') + '</p>' +
+      (short ? '<p class="cc-sub">아래 말을 누르면 의견 칸에 이어서 써져요</p>' + coachChipsHTML('data-dcoach-chip') : '') +
+      coachFixHTML(pr.hits) +
+      '<div class="cc-actions">' +
+        (debateCoachFix ? '<button type="button" class="btn primary sm" data-dcoach="apply">고쳐서 올리기</button>' : '') +
+        '<button type="button" class="btn ' + (debateCoachFix ? 'ghost' : 'primary') + ' sm" data-dcoach="asis">' + (short ? '그래도 이대로 올리기' : '그대로 올리기') + '</button>' +
+        '<button type="button" class="cc-more" data-dcoach="more">조금 더 쓸래요</button>' +
+      '</div>';
+    c.hidden = false;
+    try { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { c.scrollIntoView(); }
+  }
 
   /* ================= 영어 레벨 (레벨 테스트 + Lv.1~6) ================= */
   var ENG_MAX = 6;
@@ -7871,7 +8824,10 @@ a{color:inherit}
     engState.run = null;
     engState.result = null;
     engState.retest = false;
-    engState.view = (engOf(engState.pid).tested && !opts.test) ? 'map' : 'intro';
+    engState.view = (isAdult(engState.pid) || opts.levels)
+      ? ((engOf(engState.pid).tested && !opts.test) ? 'map' : 'intro')
+      : 'baby';
+    if (engState.view === 'baby') babyReset(engState.pid);
     renderQuiz();
     window.scrollTo(0, 0);
   }
@@ -7997,7 +8953,7 @@ a{color:inherit}
     return '<div class="eng-head">' +
       '<button type="button" class="q-exit" data-eng-back aria-label="퀴즈 목록으로">←</button>' +
       '<div class="eng-who"><span class="eng-av" aria-hidden="true">' + avatarSVG(pid) + '</span>' +
-        '<div class="eng-who-txt"><b>' + esc(personName(pid)) + '</b><span>' + (isAdult(pid) ? '어른 · 🅰️ 실전 영어' : PROFILE[pid].grade + ' · 🅰️ 영어') + '</span></div></div>' +
+        '<div class="eng-who-txt"><b>' + esc(personName(pid)) + '</b><span>' + (isAdult(pid) ? '어른 · 🅰️ 실전 영어' : PROFILE[pid].grade + (opts.baby ? ' · 🐣 왕초보 영어' : ' · 🐣 왕초보 영어')) + '</span></div></div>' +
       sw + '</div>';
   }
   function engIntroHTML() {
@@ -8055,6 +9011,7 @@ a{color:inherit}
     }).join('') + '</div>';
     var tools = '<div class="eng-tools">' +
       '<button class="btn ghost sm" type="button" data-eng-retest>🎯 레벨 테스트 다시 보기</button>' +
+      (adult ? '' : '<button class="btn ghost sm" type="button" data-baby-back>🐣 왕초보 영어로</button>') +
       '<button class="btn ghost sm" type="button" data-eng-back>← 퀴즈 목록</button></div>';
     return engHeadHTML(pid) + hero + tools + list +
       '<p class="eng-note">레벨은 가족마다 따로 저장돼요. ' + esc(personName(pid)) + '의 레벨은 이 기기에 차곡차곡 쌓여요.</p>';
@@ -8166,6 +9123,7 @@ a{color:inherit}
         '<div class="er-actions">' + actions + '</div></div>';
   }
   function engHTML() {
+    if (engState.view === 'baby') return babyHTML();
     if (engState.view === 'test' || engState.view === 'run') return engRunHTML();
     if (engState.view === 'result') return engResultHTML();
     if (engState.view === 'map') return engMapHTML();
@@ -8327,6 +9285,20 @@ a{color:inherit}
   function engSubjCardHTML(pid, m, opts) {
     opts = opts || {};
     pid = personId(pid);
+    if (!isAdult(pid) && !opts.adult) {
+      var bs = babyOf(pid);
+      var bnw = Object.keys(bs.words || {}).length, bnp = Object.keys(bs.phrases || {}).length;
+      var bdone = babyTodayDone(pid);
+      var bsub = bdone ? '오늘 그림 퀴즈 완료 ✅ · 내일 또 만나요'
+        : ('그림 단어 ' + bnw + '개 · 첫 한마디 ' + bnp + '개 · 그림 퀴즈');
+      return '<button type="button" class="subj subj--eng" data-quiz-start="english">' +
+        '<span class="sj-head">' +
+          '<span class="sj-ico" style="background:#FFF7E3;border:1px solid #FFE3B0">🐣' + deco('star') + '</span>' +
+          '<span class="sj-go">' + ((bnw || bnp) ? '이어서' : '시작') + ' →</span>' +
+        '</span>' +
+        '<span class="sj-body"><span class="sj-name">왕초보 첫 영어</span>' +
+          '<span class="sj-sub">' + bsub + '</span></span></button>';
+    }
     var es = engOf(pid);
     var done = es.clearedLevels.length;
     var sub, goTxt;
@@ -8724,6 +9696,7 @@ a{color:inherit}
       '<div class="debate-form">' +
         '<div class="df-top"><span class="chip-av">' + avatarSVG(db.debatePersona) + '</span>' + esc(personName(db.debatePersona)) + '(으)로 의견을 올려요</div>' +
         '<textarea id="debate-input" maxlength="400" placeholder="이번 주 주제에 대한 내 생각을 적어 보세요"></textarea>' +
+        '<div class="coach-card" id="debate-coach" hidden></div>' +
         '<div class="df-foot"><span class="df-note">사촌들도 각자 이름을 골라 글을 올릴 수 있어요</span>' +
           '<button class="btn primary sm" type="button" data-post-submit="1">의견 올리기</button></div>' +
       '</div>';
@@ -8754,7 +9727,7 @@ a{color:inherit}
         '<span class="ds-tx"><b>주간 가족 토론</b><small>생각 나누기 · 매력 상</small></span></button>' +
       '<button type="button" role="tab" class="ds-tab' + (talk ? '' : ' on') + '" aria-selected="' + (!talk) + '" data-debate-view="roleplay">' +
         '<span class="ds-ico" aria-hidden="true">🎭</span>' +
-        '<span class="ds-tx"><b><span class="ds-full">일요일 영어 롤플레이</span><span class="ds-short">영어 롤플레이</span></b><small>가족 대본 · 발음 듣기</small></span></button>' +
+        '<span class="ds-tx"><b><span class="ds-full">일요일 영어 롤플레이</span><span class="ds-short">영어 롤플레이</span></b><small>가족 대본 · 어른·고학년용</small></span></button>' +
     '</div>';
   }
 
@@ -8972,6 +9945,19 @@ a{color:inherit}
         '</div></div>';
     }).join('');
     var isDone = doneToday.indexOf(sc.id) !== -1;
+    var rpBabyCard = '<div class="baby-inline">' +
+      '<p class="bi-kicker">🐣 왕초보 첫 영어</p>' +
+      '<h4>롤플레이 전에, 짧은 말부터 들어 볼까요?</h4>' +
+      '<p class="bi-sub">긴 문장이 어려우면 여기서 시작해요. 그림 단어와 두세 마디 인사만 모았어요.</p>' +
+      '<div class="bi-words">' + ['Hi!', 'Thank you!', 'Good morning!', 'I like it!', 'I love you!', 'Good job!'].map(function (en) {
+        var ph = null;
+        for (var i = 0; i < BABY_PHRASES.length; i++) if (BABY_PHRASES[i].en === en) ph = BABY_PHRASES[i];
+        if (!ph) return '';
+        return '<button type="button" class="bi-chip" data-baby-say="' + esc(ph.en) + '" aria-label="' + esc(ph.en) + ' 듣기">' +
+          '<span class="bi-em" aria-hidden="true">' + ph.em + '</span>' + esc(ph.en) + '</button>';
+      }).join('') + '</div>' +
+      '<button type="button" class="bi-go" data-baby-open="' + personId(homePid()) + '">🐣 왕초보 영어 열기 →</button>' +
+      '</div>';
     return debateSubTabsHTML('roleplay') +
       '<div class="rp-hero">' +
         '<div class="rp-deco" aria-hidden="true">' + deco('moon', 'rd-1') + deco('star', 'rd-2') + deco('saturn', 'rd-3') + '</div>' +
@@ -8980,6 +9966,8 @@ a{color:inherit}
         '<p>우리 가족 4인이 짧은 영어 대본으로 연기해요. 문장을 누르면 발음이 들려요!</p>' +
         '<div class="rp-meta"><span>🎬 상황 6가지</span><span>💬 한 장면 6마디</span><span>🔊 영어 발음 듣기</span></div>' +
       '</div>' +
+      rpBabyCard +
+      '<details class="en-adult-fold rp-fold"><summary><span class="eaf-lock">🔒</span> 어른·고학년용 · 오늘의 롤플레이 대본<span class="eaf-hint">문장이 길어요</span></summary><div class="eaf-body">' +
       chips +
       '<div class="rp-scene-card">' +
         '<div class="rp-scene-head">' +
@@ -9003,6 +9991,7 @@ a{color:inherit}
           (isDone ? '✅ ' + sc.emoji + ' 오늘 ' + esc(sc.ko) + ' 연습 완료!' : '🎭 오늘 일요일 롤플레이 연습 완료!') + '</button>' +
         '<p class="rp-done-note" data-rp-done-note>' + rpDoneNoteHTML() + '</p>' +
       '</div>' +
+      '</div></details>' +
       '<p class="rp-foot">🎧 영어 소리는 기기의 영어 목소리로 읽어 줘요. 소리가 안 나오면 기기 볼륨을 확인해 주세요. 발음 표기를 보며 큰 소리로 따라 읽으면 더 좋아요!</p>';
   }
 
@@ -9016,11 +10005,8 @@ a{color:inherit}
       '<div style="margin-top:10px"><button class="btn primary sm" type="button" data-go-roleplay="1">🎭 롤플레이 하러 가기</button></div></div>';
   }
 
-  function addDebatePost() {
-    var ta = $('#debate-input');
-    if (!ta) return;
-    var text = (ta.value || '').trim();
-    if (!text) { ta.focus(); toast('하고 싶은 말을 먼저 적어 주세요 ✍️'); return; }
+  function commitDebatePost(text) {
+    if (!text) return;
     var tid = activeTopic().id;
     var arr = debatePosts(tid);
     arr.push({
@@ -9033,6 +10019,17 @@ a{color:inherit}
     toast(personName(db.debatePersona) + '의 의견을 올렸어요 💬');
     playPartCompleteSound();
     maybeCelebrateAllFive(db.debatePersona, 900);
+  }
+  function addDebatePost() {
+    var ta = $('#debate-input');
+    if (!ta) return;
+    var text = (ta.value || '').trim();
+    if (!text) { ta.focus(); toast('하고 싶은 말을 먼저 적어 주세요 ✍️'); return; }
+    var short = isShortFor(text, 15) ? { sel: '#debate-input', label: '내 의견' } : null;
+    var pr = proofreadText(text);
+    if (short || pr.hits.length) { showDebateCoach(pr, short); return; }
+    hideDebateCoach();
+    commitDebatePost(text);
   }
   function toggleAward(postId, key) {
     var p = debatePost(postId);
@@ -9606,10 +10603,12 @@ a{color:inherit}
     playButtonPopSound();
   }
   document.addEventListener('click', popOnClick, false);
+  /* 이야기 English 칸 — 먼저 왕초보 카드, 긴 영어 본문은 접어 둡니다 */
+  setupBabyEnglishPanes();
   /* 처음 화면(인트로)에서도 홈 타일이 바로 맞게 — 저장된 장보기 개수·미리보기 */
   updateShopBadges();
 
-  window.__kidsReading = { db: db, saveDB: saveDB, go: go, storage: StorageAdapter, quizState: function () { return quizState; }, quizData: QUIZ_DATA, topic: function () { return activeTopic(); }, dressItems: DRESS_ITEMS, engState: function () { return engState; }, engLevels: ENG_LEVELS, engTest: ENG_TEST, adultLevels: AD_ENG_LEVELS, adultTest: AD_ENG_TEST, adultQuiz: ADULT_QUIZ, people: PEOPLE, isAdult: isAdult, todayTab: function () { return todayTab; }, selectToday: selectTodayTab, todayData: todayStore,
+  window.__kidsReading = { db: db, saveDB: saveDB, go: go, storage: StorageAdapter, quizState: function () { return quizState; }, quizData: QUIZ_DATA, topic: function () { return activeTopic(); }, dressItems: DRESS_ITEMS, engState: function () { return engState; }, babyState: function () { return babyState; }, babyOf: babyOf, proofread: proofreadText, isShortFor: isShortFor, isShortComment: isShortComment, engLevels: ENG_LEVELS, engTest: ENG_TEST, adultLevels: AD_ENG_LEVELS, adultTest: AD_ENG_TEST, adultQuiz: ADULT_QUIZ, people: PEOPLE, isAdult: isAdult, todayTab: function () { return todayTab; }, selectToday: selectTodayTab, todayData: todayStore,
     bodies: CH_BODIES, bodyOf: bodyOf, anchors: DRESS_ANCHOR, rast: RAST_MAP, setBody: setAvatarBody, renderAvatar: renderAvatar, openDressup: openDressup, openName: openNameModal, nameOf: personName,
     family: function () { return PEOPLE.slice(); }, people: PEOPLE, addFamily: addFamilyMember, deleteFamily: deleteFamilyMember,
     playWelcome: playWelcomeStrings, playPart: playPartCompleteSound, playAllFive: playAllFiveSound, playPop: playButtonPopSound, soundOn: function () { return soundOn; },
