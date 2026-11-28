@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Jua&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="vocal-player-v5.0-2026-11-29-producing-r3">
-<meta name="app-build" content="vocal-player-v5.0-2026-11-29-producing-r3">
+<meta name="build" content="vocal-player-v5.0-2026-11-29-producing-r4">
+<meta name="app-build" content="vocal-player-v5.0-2026-11-29-producing-r4">
 <meta name="theme-color" content="#f7f5fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4561,6 +4561,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       state.audioFile = file;
       state.audioMime = file.type || '';
       state.songId = songKeyFor(file);
+      state.abRanges = [];                          // v5.0 — 새 곡에는 이전 곡의 A-B 구간을 물려주지 않는다
       state.title = nice;
       saveGen++;                                    // 진행 중이던 저장은 버린다
       setTrack(nice, fmtTime(buf.duration) + ' · ' + sizeMb + 'MB', null, '');
@@ -4773,6 +4774,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       state.songId = '';
       state.audioFile = null;
       state.lrcText = '';
+      state.abRanges = [];
       const buf = renderDemoAudio(engine.ctx);
       const parsedLines = demoLyricLines();
       LRC = { lines: parsedLines.map((l, i) => Object.assign({}, l, { idx: i })), plain: false };
@@ -5576,6 +5578,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     state.songId = '';
     state.title = '';
     state.demoMode = false;
+    state.abRanges = [];
+    state.ab = { a: null, b: null, on: false };
     LRC = { lines: [], plain: false };
     renderLyrics();
     setTrack('아직 곡이 없어요', '음원을 열거나 데모로 시작해 보세요', '대기', '');
