@@ -2324,7 +2324,7 @@ a{color:inherit}
 <p>어느새 발밑의 나무들이 손톱만 해지고, 강이 실처럼 가늘어졌다. 루나는 백 걸음을 훌쩍 넘겨 하늘을 가로지르고 있었다. 그때 따뜻한 바람이 발밑에서 올라와 루나의 배를 받쳐 들었다. 할아버지가 말한 그 기둥이었다. 루나는 꼬리를 살짝 펴 그 기둥에 몸을 맡겼다. 떨어지는 대신, 떠올랐다.</p>
         </div>
         </div>
-        <div class="pt-gate" data-pt-gate="2">
+        <div class="pt-gate" data-pt-gate="2" hidden>
           <div class="pt-art"><svg viewBox="0 0 320 120" role="img" aria-label="바람의 결을 타고 활공하는 날다람쥐 삽화">
 <defs><linearGradient id="ptg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F8FF"/><stop offset="1" stop-color="#DCEBFA"/></linearGradient></defs>
 <rect width="320" height="120" fill="url(#ptg2)"/>
@@ -8382,6 +8382,8 @@ a{color:inherit}
     if (next) next.hidden = false;
   }
   function storyPartOpen(n, btn) {
+    var gate = document.querySelector('.pt-gate[data-pt-gate="' + n + '"]');
+    if (gate) gate.hidden = false;
     var part = document.querySelector('.pt[data-pt="' + n + '"]');
     if (part) {
       part.hidden = false;
