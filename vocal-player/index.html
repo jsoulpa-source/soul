@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Jua&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="vocal-player-v5.0-2026-11-29-producing-r2">
-<meta name="app-build" content="vocal-player-v5.0-2026-11-29-producing-r2">
+<meta name="build" content="vocal-player-v5.0-2026-11-29-producing-r3">
+<meta name="app-build" content="vocal-player-v5.0-2026-11-29-producing-r3">
 <meta name="theme-color" content="#f7f5fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8729,6 +8729,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       </button>
     </div>
     <div class="pd-hint" id="pdChoiceHint">둘 다 이 기기에서만 돌아가요 · 완성한 자켓은 그림으로 저장됩니다</div>
+    <div class="pd-sec" id="pdHowto" style="margin-top:2px">
+      <b>이렇게 만들어져요</b>
+      <div class="pd-note">🎼 <b>작곡 체험</b> — 장르·가사 → 머니코드·대리코드 → 멜로디(흥얼거리기) → 믹스·마스터 → 유통 가이드<br>
+      🎨 <b>자켓 앨범</b> — 배경 아트워크(프리셋·내 사진) → 제목/가수 드래그 → 3000×3000 PNG 저장</div>
+    </div>
 
     <!-- 작곡 체험 -->
     <div class="pd-work" id="pdCompose" hidden>
@@ -10765,6 +10770,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const ch = $('#pdChoice'), co = $('#pdCompose'), cv = $('#pdCoverStudio'), bk = $('#pdBackBtn'), hi = $('#pdChoiceHint');
     if (ch) ch.hidden = !!which;
     if (hi) hi.hidden = !!which;
+    const hw = $('#pdHowto'); if (hw) hw.hidden = !!which;
     if (co) co.hidden = which !== 'compose';
     if (cv) cv.hidden = which !== 'cover';
     if (bk) bk.hidden = !which;
