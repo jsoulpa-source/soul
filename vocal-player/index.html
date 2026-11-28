@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Jua&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="vocal-player-v5.0-2026-11-29-producing">
-<meta name="app-build" content="vocal-player-v5.0-2026-11-29-producing">
+<meta name="build" content="vocal-player-v5.0-2026-11-29-producing-r2">
+<meta name="app-build" content="vocal-player-v5.0-2026-11-29-producing-r2">
 <meta name="theme-color" content="#f7f5fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2246,6 +2246,7 @@ body.focus-mode .top{padding-bottom:0}
             <button class="nb-choice" type="button" data-ans="hat" data-nopop>🟡 하이햇<em>치! · 오른손</em></button>
           </div>
           <div class="nb-fb" id="nbQuizFb"></div>
+          <button class="nb-btn primary" id="nbQuizNext" type="button" data-goto="2" hidden>② 리듬의 기둥 세우기 →</button>
 
           <!-- v3.1 — 🤝 동시 타격 귀 열기 (단독 vs 킥+하이햇 vs 스네어+하이햇) -->
           <div class="nb-sim" id="nbSim">
@@ -7879,6 +7880,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       btn.classList.add('right');
       chime();
       if (fb) { fb.className = 'nb-fb ok'; fb.innerHTML = '딩동댕! <b>' + NBK[ans].ico + ' ' + NBK[ans].ko + ' (' + NBK[ans].snd + ')</b> — ' + NBK[ans].feel + ' 맞아요!'; }
+      if (NBQ.right >= 3) { const nx = $('#nbQuizNext'); if (nx) nx.hidden = false; }
       setTimeout(() => { if ($('#nbS1') && !$('#rhythmRoot').hidden) nbQuizNew(); }, 1250);
     } else {
       NBQ.total += 1; nbQuizScore();
@@ -7992,7 +7994,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     });
     if (miss === 0 && bad === 0) {
       chime();
-      if (fb) { fb.className = 'nb-fb ok'; fb.innerHTML = '기둥 완성! 🧱 <b>2·4박 짝!</b> 이제 3단계에서 킥만 옮겨 볼까요?'; }
+      if (fb) {
+        fb.className = 'nb-fb ok';
+        fb.innerHTML = '기둥 완성! 🧱 <b>2·4박 짝!</b> 이제 킥만 옮겨 볼까요? ' +
+          '<button class="nb-btn" style="display:inline-flex;margin-top:4px" type="button" data-goto="3">③ 킥으로 장르 바꾸기 →</button>';
+      }
     } else {
       thud();
       if (fb) { fb.className = 'nb-fb no'; fb.innerHTML = '거의 다 왔어요! 노란 칸은 놓친 자리, 빨간 칸은 더 찍은 자리예요.'; }
@@ -8221,6 +8227,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       b.addEventListener('click', e => { if (e.detail === 0) fire(); });
     });
 
+    document.addEventListener('click', e => {
+      const g = e.target.closest && e.target.closest('[data-goto]');
+      if (!g) return;
+      const n = +g.dataset.goto;
+      if (n >= 1 && n <= 4) bookGo(n);
+    });
     on('#rtP1Next', 'click', () => bookGo(2));
     on('#rtP2Prev', 'click', () => bookGo(1, { back: true }));
     on('#rtP2Next', 'click', () => bookGo(3));
