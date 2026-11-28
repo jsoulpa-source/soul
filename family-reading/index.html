@@ -8336,6 +8336,17 @@ a{color:inherit}
     ['daughter', 'son'].forEach(function (kind) {
       var art = document.querySelector('#today-panel-' + kind + ' .story');
       if (!art) return;
+      /* 5학년 이야기 — 마지막 퀴즈·생각 질문·독후감 버튼은 3부를 열었을 때 함께 보이도록 3부 안으로 옮깁니다. */
+      if (kind === 'daughter') {
+        var p3 = art.querySelector('.pt[data-pt="3"]');
+        if (p3 && p3.getAttribute('data-tail-moved') !== '1') {
+          ['.q-card', '.think', '.finish'].forEach(function (sel) {
+            var el = art.querySelector(sel);
+            if (el && el.parentNode === art) p3.appendChild(el);
+          });
+          p3.setAttribute('data-tail-moved', '1');
+        }
+      }
       var pane = art.querySelector('.lang-pane[data-lang-pane="en"]');
       if (!pane || pane.getAttribute('data-baby-ready') === '1') return;
       var tmp = document.createElement('div');
