@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Jua&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="vocal-player-v5.0-2026-11-29-producing-r4">
-<meta name="app-build" content="vocal-player-v5.0-2026-11-29-producing-r4">
+<meta name="build" content="vocal-player-v5.1-2026-11-29-harmony-focus-guide">
+<meta name="app-build" content="vocal-player-v5.1-2026-11-29-harmony-focus-guide">
 <meta name="theme-color" content="#f7f5fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1747,6 +1747,12 @@ body.focus-mode .top{padding-bottom:0}
 .hx-mel-item span{display:block; font-size:9px; font-weight:800; color:#8b81a8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .hx-mel-item .mi-go{flex:none; font-size:9px; font-weight:900; color:#7c3aed; background:#f5ecff;
   border:1px solid #e3d2fa; border-radius:999px; padding:4px 8px; white-space:nowrap}
+/* v5.1 — R&B 명인 런 구역 · 느리게 듣기 */
+.hx-melsec{display:flex; align-items:center; gap:6px; padding:4px 2px 0;
+  font-size:11.5px; font-weight:900; letter-spacing:-.03em; color:#9d174d}
+.hx-melsec em{font-style:normal; margin-left:auto; font-size:8.5px; font-weight:800; color:#c084b4; white-space:nowrap}
+#hxMelSpd .hx-btn{font-size:10.5px; padding:9px 6px}
+#harmonyRoot button, #harmonyRoot .hx-mel-item{touch-action:manipulation}
 
 /* 따라 부르기 집중 팝아웃 */
 .hx-focus{position:fixed; inset:0; z-index:340; display:flex; align-items:flex-end; justify-content:center;
@@ -1781,6 +1787,58 @@ body.focus-mode .top{padding-bottom:0}
 .hf-key span{font-size:8px; color:#a79dc2; font-weight:800}
 .hf-key.hit{background:linear-gradient(180deg,#fbe9ff,#e9d5ff); border-color:#c084fc; transform:scale(.97)}
 .hf-tip{font-size:8.5px; font-weight:800; color:#a79dc2; text-align:center}
+
+/* =====================================================================
+   v5.1 — 집중 모드 안내 · 음별 듣기 버튼 · 코렉트/미스 판정 · 상행/하행
+   ===================================================================== */
+.hf-card{max-height:calc(100dvh - 18px); overflow-y:auto; overscroll-behavior:contain}
+.hf-guide{flex:none; display:block; padding:7px 9px; border-radius:12px;
+  background:linear-gradient(140deg,#f6eeff,#fdf4ff); border:1px solid #e9d8fb;
+  font-size:10px; font-weight:800; color:#5b3a86; line-height:1.45; word-break:keep-all}
+.hf-guide b{color:#7c3aed}
+.hf-guide.sing{background:linear-gradient(140deg,#e9fff4,#f4fffa); border-color:#b9f0cd; color:#0f766e}
+.hf-target{white-space:normal; line-height:1.35; word-break:keep-all}
+.hf-dirrow{flex:none; display:grid; grid-template-columns:1fr 1fr; gap:5px}
+.hf-dirrow[hidden]{display:none !important}
+.hf-dirb{height:26px; border-radius:9px; border:1px solid #e7dbfa; background:#fff; color:#6b5a8f;
+  font-size:9.5px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 6px}
+.hf-dirb.on{color:#fff; background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b5cf6}
+.hf-listen{flex:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px}
+.hf-lb{min-height:34px; padding:4px 3px; border-radius:11px; border:1px solid #e2d3fb;
+  background:linear-gradient(160deg,#fff,#faf5ff); color:#5b21b6; line-height:1.15;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; touch-action:manipulation}
+.hf-lb b{font-size:12.5px; font-weight:900; letter-spacing:-.02em}
+.hf-lb span{font-size:8.5px; font-weight:800; color:#8b7bb0}
+.hf-lb.all{background:linear-gradient(160deg,#ecfdf5,#f3fff8); border-color:#86efac}
+.hf-lb.all b{color:#047857}
+.hf-lb.all span{color:#0f766e}
+.hf-lb.hit{transform:scale(.97); background:linear-gradient(160deg,#f6e7ff,#eddcff); border-color:#c084fc}
+.hf-seqb{flex:none; height:26px; border-radius:9px; border:1px dashed #d8c4f5; background:#fbf7ff;
+  color:#6d28d9; font-size:9.5px; font-weight:900; padding:0 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#hxFSeq{padding:5px 3px}
+#hxFSeq .sq-b{font-size:9.5px; padding:3px 7px}
+.hf-judge{flex:none; display:flex; align-items:center; gap:4px; flex-wrap:wrap; min-height:17px}
+.hf-verdict{font-size:9px; font-weight:900; padding:2px 7px; border-radius:999px; border:1px solid #e7dbfa;
+  background:#f7f2ff; color:#a79dc2; min-width:24px; text-align:center}
+.hf-verdict.ok{border-color:#86efac; background:linear-gradient(140deg,#34d399,#059669); color:#fff}
+.hf-verdict.no{border-color:#fca5a5; background:linear-gradient(140deg,#fb7185,#e11d48); color:#fff}
+.hf-judgewrap{display:flex; gap:3px; flex-wrap:wrap; min-height:15px}
+.hf-judgewrap .jd{font-size:8.5px; font-weight:900; padding:2px 6px; border-radius:999px;
+  border:1px solid #b9f0cd; background:#ecfdf5; color:#047857}
+.hf-judgewrap .jd.no{border-color:#fecaca; background:#fef2f2; color:#b91c1c}
+.hf-per{display:flex; gap:3px; flex-wrap:wrap; margin-left:auto}
+.hf-per .pn{font-size:8.5px; font-weight:900; padding:2px 6px; border-radius:999px;
+  border:1px solid #e7dbfa; background:#fff; color:#a79dc2}
+.hf-per .pn.ok{border-color:#b9f0cd; background:#ecfdf5; color:#047857}
+.hf-per .pn.no{border-color:#fecaca; background:#fef2f2; color:#b91c1c}
+.hf-note{font-size:34px}
+
+/* 2·3단계 상행/하행 토글 */
+.hx-dirrow{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.hx-dirb{padding:8px 6px; border-radius:12px; border:1.5px solid #e7dbfa; background:#fff;
+  font-size:10.5px; font-weight:900; color:#6b5a8f; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.hx-dirb.on{color:#fff; background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b5cf6;
+  box-shadow:0 10px 18px -14px rgba(124,58,237,.9)}
 
 /* =====================================================================
    v5.0 — 🎛️ 프로듀싱 스튜디오 (작곡 체험 · 자켓 앨범)
@@ -1939,7 +1997,7 @@ body.focus-mode .top{padding-bottom:0}
     <div class="topctl">
       <button class="minitog" id="homeBtn" type="button" title="모드 선택으로">🏠 <b>홈</b></button>
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
-      <span class="buildtag" id="buildTag">v5.0</span>
+      <span class="buildtag" id="buildTag">v5.1</span>
     </div>
   </header>
 
@@ -2213,7 +2271,7 @@ body.focus-mode .top{padding-bottom:0}
       </button>
     </div>
 
-    <div class="hm-foot">v5.0 · 🎛️ 프로듀싱 스튜디오 · 🎶 5단계 화음 · 🥁 4페이지 책</div>
+    <div class="hm-foot">v5.1 · 🎛️ 프로듀싱 스튜디오 · 🎶 5단계 화음(집중 모드 듣기·코렉트 판정·상하행) · 🥁 4페이지 책</div>
    </div>
   </div>
 </section>
@@ -6554,7 +6612,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   // 댕용~ 바운스 + 뾱 효과음 (버튼·아이콘 누를 때)
   // v3.1 — 🥁 드럼 소리를 내는 버튼은 '뾱' 없이 드럼 소리만 나게 한다
-  const NO_POP_SEL = '[data-nopop], .nb-spot, .nb-choice, .nb-gcell, .rt-cell, .nb-simpill, .nb-padbtn, .grv-c, .grv-lg .lg, .hx-key, .hx-v, .pd-snd, .pd-key';
+  const NO_POP_SEL = '[data-nopop], .nb-spot, .nb-choice, .nb-gcell, .rt-cell, .nb-simpill, .nb-padbtn, .grv-c, .grv-lg .lg, .hx-key, .hx-v, .pd-snd, .pd-key, ' +
+    /* v5.1 — 화음 집중·화음·프로듀싱의 건반·음정 버튼에서는 '뾱'을 아예 내지 않는다 */
+    '#hxFocus button, .hx-key, .hx-v, .hx-dirb, .hf-lb, .hf-key, .hf-dirb, .hf-seqb, .hx-opt, .hx-panel .hx-btn, .hx-mel-item, #hxConcepts .cp, .hx-vpad .hx-v, ' +
+    '.pd-bar, .pd-subitem, .pd-melitem';
   function isDrumTrigger(t) {
     return !!(t && t.closest && t.closest(NO_POP_SEL));
   }
@@ -6857,7 +6918,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   /* ---------------- 오디오 엔진 (WebAudio + 룩어헤드 스케줄러) ---------------- */
   const A = {
-    ctx: null, master: null, comp: null, noise: null,
+    ctx: null, master: null, comp: null, noise: null, drum: null,
     timer: 0, playing: false, nextT: 0, idx: 0, startT: 0,
     stepDur: 0.125, steps: 16, loops: 0, loopCount: 0,
     last: -1, lastBeat: -1, ending: false
@@ -6876,12 +6937,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (!AC) return null;
       A.ctx = new AC();
       A.master = A.ctx.createGain();
-      A.master.gain.value = 0.8;
-      /* v3.1 — 휴대폰 스피커에서도 킥·스네어·하이햇이 또렷하게: 살짝 눌러 주는 컴프레서 */
+      A.master.gain.value = 0.9;
+      /* v5.1 — 폰 스피커에서도 킥·스네어·하이햇이 시원하게: 드럼 전용 버스를 한 번 더 키운다 */
+      A.drum = A.ctx.createGain();
+      A.drum.gain.value = 1.9;
+      A.drum.connect(A.master);
+      /* v5.1 — 큰 소리는 리미터처럼 눌러 찢어짐 없이 출력만 올린다 */
       if (A.ctx.createDynamicsCompressor) {
         A.comp = A.ctx.createDynamicsCompressor();
-        A.comp.threshold.value = -8; A.comp.knee.value = 6; A.comp.ratio.value = 3.2;
-        A.comp.attack.value = 0.004; A.comp.release.value = 0.18;
+        A.comp.threshold.value = -3; A.comp.knee.value = 3; A.comp.ratio.value = 8;
+        A.comp.attack.value = 0.002; A.comp.release.value = 0.12;
         A.master.connect(A.comp); A.comp.connect(A.ctx.destination);
       } else {
         A.master.connect(A.ctx.destination);
@@ -6919,7 +6984,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   function hitKick(t, vel) {
     if (!A.ctx) return;
-    const c = A.ctx, v = 1.0 * (vel || 1);
+    const c = A.ctx, v = 1.15 * (vel || 1);
+    const out = A.drum || A.master;
     const o = c.createOscillator(), g = c.createGain();
     o.type = 'sine';
     o.frequency.setValueAtTime(155, t);
@@ -6928,45 +6994,47 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     g.gain.exponentialRampToValueAtTime(v, t + 0.004);
     g.gain.setValueAtTime(v, t + 0.022);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.33);
-    o.connect(g); g.connect(A.master);
+    o.connect(g); g.connect(out);
     o.start(t); o.stop(t + 0.35);
     const s = c.createBufferSource(); s.buffer = A.noise;
     const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1700;
     const ng = c.createGain();
     ng.gain.setValueAtTime(0.15 * (vel || 1), t);
     ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
-    s.connect(f); f.connect(ng); ng.connect(A.master);
+    s.connect(f); f.connect(ng); ng.connect(out);
     s.start(t); s.stop(t + 0.04);
   }
   function hitSnare(t, vel) {
     if (!A.ctx) return;
-    const c = A.ctx, v = 0.70 * (vel || 1);
+    const c = A.ctx, v = 0.82 * (vel || 1);
+    const out = A.drum || A.master;
     const s = c.createBufferSource(); s.buffer = A.noise;
     const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1950; bp.Q.value = 0.9;
     const g = c.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(v, t + 0.004);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
-    s.connect(bp); bp.connect(g); g.connect(A.master);
+    s.connect(bp); bp.connect(g); g.connect(out);
     s.start(t); s.stop(t + 0.2);
     const o = c.createOscillator(), og = c.createGain();
     o.type = 'triangle'; o.frequency.setValueAtTime(192, t);
     og.gain.setValueAtTime(0.0001, t);
     og.gain.exponentialRampToValueAtTime(v * 0.55, t + 0.005);
     og.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
-    o.connect(og); og.connect(A.master);
+    o.connect(og); og.connect(out);
     o.start(t); o.stop(t + 0.12);
   }
   function hitHat(t, vel) {
     if (!A.ctx) return;
-    const c = A.ctx, v = 0.28 * (vel || 1), dur = 0.05;
+    const c = A.ctx, v = 0.40 * (vel || 1), dur = 0.05;
+    const out = A.drum || A.master;
     const s = c.createBufferSource(); s.buffer = A.noise;
-    const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 8200;
+    const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7600;
     const g = c.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(v, t + 0.002);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    s.connect(hp); hp.connect(g); g.connect(A.master);
+    s.connect(hp); hp.connect(g); g.connect(out);
     s.start(t); s.stop(t + dur + 0.02);
   }
   function hit(track, when, vel) {
@@ -8156,7 +8224,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const hub = $('#rtHub');
     if (!hub) return;
     let on = false, x0 = 0, y0 = 0, dx = 0, ax = '';
-    const ignore = t => !!(t && t.closest && t.closest('.nb-pad, .nb-padbtn, .nb-spot, .nb-gcell, .grv-c, .lg, input, textarea'));
+    const ignore = t => !!(t && t.closest && t.closest(
+      'button, a, input, textarea, select, label, .nb-pad, .nb-padbtn, .nb-spot, .nb-gcell, .grv-c, .lg'));
     hub.addEventListener('touchstart', e => {
       if (e.touches.length !== 1 || ignore(e.target)) { on = false; return; }
       on = true; ax = ''; dx = 0;
@@ -8167,8 +8236,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       const x = e.touches[0].clientX, y = e.touches[0].clientY;
       const mx = x - x0, my = y - y0;
       if (!ax) {
-        if (Math.abs(mx) < 10 && Math.abs(my) < 10) return;
-        ax = Math.abs(mx) > Math.abs(my) * 1.2 ? 'x' : 'y';
+        if (Math.abs(mx) < 24 && Math.abs(my) < 24) return;   // v5.1 — 24px까지는 탭
+        ax = Math.abs(mx) > Math.abs(my) * 1.5 ? 'x' : 'y';
       }
       if (ax !== 'x') return;
       if (e.cancelable) e.preventDefault();
@@ -8487,6 +8556,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         }),
         sim: () => ({ target: NBS.target, solo: NBS.solo, right: NBS.right, total: NBS.total }),
         audio: () => ({ state: A.ctx ? A.ctx.state : 'none', master: A.master ? A.master.gain.value : 0,
+          drum: A.drum ? A.drum.gain.value : 0,
           comp: !!A.comp, rate: A.ctx ? A.ctx.sampleRate : 0 }),
         engine: () => A,
         tapHit, tapCombo,
@@ -8590,6 +8660,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <button class="hx-opt" type="button" data-int="3">단3도<small>+3반음</small></button>
         <button class="hx-opt" type="button" data-int="7">완전5도<small>+7반음</small></button>
       </div>
+      <!-- v5.1 — 상행(도→미) / 하행(미→도) -->
+      <div class="hx-dirrow" role="group" aria-label="화음 방향">
+        <button class="hx-dirb on" type="button" data-dir="up"><span class="dir-tx">🔼 상행 도→미</span></button>
+        <button class="hx-dirb" type="button" data-dir="down"><span class="dir-tx">🔽 하행 미→도</span></button>
+      </div>
       <div class="hx-row r2">
         <button class="hx-btn primary" id="hxP2Both" type="button">👂 둘 다 듣기</button>
         <button class="hx-btn pink" id="hxP2Hold" type="button" aria-pressed="false">🛡️ 원음만 들으며 버티기</button>
@@ -8617,6 +8692,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <button class="hx-v on" type="button" data-v="5">5음<b>C</b></button>
         <button class="hx-v" type="button" data-v="7" disabled>7음<b>—</b></button>
         <button class="hx-v" type="button" data-v="9" disabled>9음<b>—</b></button>
+      </div>
+      <!-- v5.1 — 상행(아래→위) / 하행(위→아래) 쌓기 -->
+      <div class="hx-dirrow" role="group" aria-label="코드 쌓기 방향">
+        <button class="hx-dirb on" type="button" data-dir="up"><span class="dir-tx">🔼 상행 도→솔</span></button>
+        <button class="hx-dirb" type="button" data-dir="down"><span class="dir-tx">🔽 하행 솔→도</span></button>
       </div>
       <div class="hx-row r2">
         <button class="hx-btn" id="hxP3Arp" type="button">▶ 차례로 쌓기</button>
@@ -8676,8 +8756,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <button class="hx-opt" type="button" data-mel="m7">m7<small>R&amp;B</small></button>
         <button class="hx-opt" type="button" data-mel="add9">add9<small>풍성</small></button>
       </div>
+      <!-- v5.1 — 느리게 따라 익히기 -->
+      <div class="hx-row r2" id="hxMelSpd">
+        <button class="hx-btn on" type="button" data-melspd="1" aria-pressed="true">⚡ 1.0x 원속도</button>
+        <button class="hx-btn" type="button" data-melspd="0.5" aria-pressed="false">🐢 0.5x 천천히</button>
+      </div>
       <div class="hx-melviz" id="hxMelViz" aria-hidden="true"></div>
       <div class="hx-mels" id="hxMelList"></div>
+      <!-- v5.1 — 🔥 R&B · 나얼 · Boyz II Men 명인 런 -->
+      <div class="hx-melsec">🔥 R&amp;B · 나얼 · Boyz II Men 명인 런<em>6~13음 · 화려한 꺾기</em></div>
+      <div class="hx-mels" id="hxMelRnb"></div>
       <div class="hx-fb" id="hxP5Fb">샘플을 누르면 음정 흐름이 그려지며 들려요</div>
       <button class="hx-btn pink" id="hxP5Test" type="button">🎤 이 런을 따라 불러 보기</button>
       <button class="hx-btn" type="button" data-next="1">← 다시 1단계로</button>
@@ -8697,10 +8785,27 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   <div class="hx-focus" id="hxFocus" hidden aria-hidden="true">
     <div class="hf-card" role="dialog" aria-modal="true" aria-label="따라 부르기 집중 모드">
       <div class="hf-top"><b>🎤 따라 부르기 집중</b><button class="hf-x" id="hxFocusClose" type="button" aria-label="집중 모드 닫기">✕</button></div>
+      <!-- v5.1 — 무엇을 할지 한 줄 안내 (상단 고정) -->
+      <div class="hf-guide" id="hxFGuide">먼저 근음(도)을 듣고, 이어서 3도(미)를 들은 뒤, 두 소리를 같이 불러 보세요.</div>
+      <div class="hf-target" id="hxFTarget">목표: —</div>
+      <!-- v5.1 — 상행/하행 (2·3단계) -->
+      <div class="hf-dirrow" id="hxFDir" hidden role="group" aria-label="화음 방향">
+        <button class="hf-dirb on" type="button" data-dir="up"><span class="dir-tx">🔼 상행 도→미</span></button>
+        <button class="hf-dirb" type="button" data-dir="down"><span class="dir-tx">🔽 하행 미→도</span></button>
+      </div>
+      <!-- v5.1 — 음별 듣기 버튼 (실제 음이름) + 동시 듣기 -->
+      <div class="hf-listen" id="hxFListen" role="group" aria-label="목표 음 듣기"></div>
+      <button class="hf-seqb" id="hxFSeqBtn" type="button">▶ 차례로 듣기 — 근음 → 3도 → 동시</button>
+      <div class="hx-seq" id="hxFSeq" aria-live="polite"></div>
+      <!-- v5.1 — 실시간 판정: 코렉트/미스 쌓임 · 음별 판정 -->
+      <div class="hf-judge">
+        <span class="hf-verdict" id="hxFVerdict">—</span>
+        <span class="hf-judgewrap" id="hxFJudge"></span>
+        <span class="hf-per" id="hxFPer"></span>
+      </div>
       <div class="hf-note" id="hxFNote">—</div>
       <div class="hf-sub" id="hxFSub">목표를 먼저 들어 보세요</div>
       <div class="hf-bar"><div class="hf-zone"></div><div class="hf-fill" id="hxFBar"></div><div class="hf-mid"></div></div>
-      <div class="hf-target" id="hxFTarget">목표: —</div>
       <div class="hf-keys" id="hxFKeys"></div>
       <div class="hf-tip">건반을 눌러도 음정 미터가 움직여요 · ✕ 로 돌아가기</div>
     </div>
@@ -9014,12 +9119,32 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     add9: [['백예린', 'Square', 'add9 텐션 런'], ['아이유', 'Palette', '9th 런']]
   };
 
+  /* ---------------- v5.1 · 🔥 R&B · 나얼 · Boyz II Men 스타일 명인 런 (6~13음) ---------------- */
+  const MEL_RNB = [
+    { name: '펜타토닉 6연음 폭포수', em: '🌊', desc: '솔–미–레–도–라–도, 위에서 아래로 쏟아지는 6연음',
+      notes: [[12, 0, .3], [9, .5, .3], [7, 1, .3], [4, 1.5, .3], [2, 2, .3], [0, 2.5, 1.2]] },
+    { name: '9th → ♭7 → 5 → ♭3 → 1 실키 하행', em: '🫧', desc: '레(9)–시♭–솔–미♭–도, 몽글한 텐션에서 부드럽게 내려오는 런',
+      notes: [[14, 0, .3], [10, .5, .3], [7, 1, .3], [3, 1.5, .3], [0, 2, 1.2]] },
+    { name: '블루노트 감성 꺾기', em: '💙', desc: '솔–파♯–솔–미♭–레–도, 블루노트로 살짝 꺾는 소울 런',
+      notes: [[7, 0, .24], [6, .5, .24], [7, 1, .24], [3, 1.5, .24], [2, 2, .24], [0, 2.5, 1.1]] },
+    { name: '가스펠 엔딩 8음 런', em: '⛪', desc: '도–미–솔–시–레–도–솔–도, 예배당을 채우는 가스펠 마무리',
+      notes: [[0, 0, .26], [4, .5, .26], [7, 1, .26], [11, 1.5, .26], [14, 2, .26], [12, 2.5, .26], [7, 3, .26], [12, 3.5, 1.3]] },
+    { name: '나얼식 꺾기 3연음', em: '🎙️', desc: '미–파–미, 같은 자리에서 살짝 꺾어 감싸는 나얼 특유의 꺾기',
+      notes: [[4, 0, .26], [5, .5, .26], [4, 1, .8], [2, 1.5, .26], [0, 2, 1.1]] },
+    { name: 'Boyz II Men 유니슨 점프', em: '🎤', desc: '도–솔–미–라–파–시–도, 넓게 뛰며 마지막에 모으는 5성부 느낌',
+      notes: [[0, 0, .26], [7, .5, .26], [4, 1, .26], [9, 1.5, .26], [5, 2, .26], [11, 2.5, .26], [12, 3, 1.3]] },
+    { name: '9th 아르페지오 폭포', em: '✨', desc: '레(9)–도–시–라–솔–미–도, 9th 텐션 포함 7음 폭포',
+      notes: [[14, 0, .24], [12, .5, .24], [11, 1, .24], [9, 1.5, .24], [7, 2, .24], [4, 2.5, .24], [0, 3, 1.3]] },
+    { name: '꺾기 하행 런 (참고 음원)', em: '🔥', desc: '도–시–도–시♭–시–도–도♯–도–시–시♭–라–라♭–솔 · 직접 보내 주신 「꺾기 파트1」에서 뽑은 하행 런',
+      notes: [[0, 0, .3], [-1, .5, .3], [0, 1, .3], [-2, 1.5, .3], [-1, 2, .3], [0, 2.5, .3], [1, 3, .3], [0, 3.5, .3], [-1, 4, .3], [-2, 4.5, .3], [-3, 5, .3], [-4, 5.5, .3], [-5, 6, 1.4]] }
+  ];
+
   /* ---------------- 상태 ---------------- */
   const H = {
-    step: 1, root: 60, interval: 4, chord: 'maj',
+    step: 1, root: 60, interval: 4, chord: 'maj', dir: 'up',
     voices: { 1: true, 3: true, 5: true, 7: true, 9: true },
     loop: 'ballad', bpm: 85, mix: null,
-    mel: 'maj', melIdx: 0
+    mel: 'maj', melIdx: 0, melRnb: null, melSlow: false
   };
   const CUR = { bar: -1, chord: LOOPS.ballad.chords[0] };
   const loopDef = () => LOOPS[H.loop] || LOOPS.ballad;
@@ -9031,6 +9156,44 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function chordMidis(root, type, voices) {
     const c = CHORDS[type] || CHORDS.maj;
     return c.bits.filter(b => !voices || voices[b] !== false).map(b => root + c.semis[b]);
+  }
+
+  /* ---------------- v5.1 — 상행/하행 · 음이름이 붙은 구성음 ---------------- */
+  function roleName(bit) { const n = +bit; return n === 1 ? '근음' : (VNAME[n] || n + '음'); }
+  function chordTones(root, type, voices) {
+    const c = CHORDS[type] || CHORDS.maj;
+    return c.bits.filter(b => !voices || voices[b] !== false)
+      .map(b => ({ midi: root + c.semis[b], bit: b, role: roleName(b) }));
+  }
+  function hasJong(w) {
+    const s = String(w == null ? '' : w);
+    const c = s.charCodeAt(s.length - 1);
+    return c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 !== 0 : false;
+  }
+  function josa(w, a, b) { return w + (hasJong(w) ? a : b); }
+
+  /* 지금 연습 중인 음들 — 상행/하행 순서대로 */
+  function exerciseNotes() {
+    let list = [];
+    if (H.step === 2) {
+      list = [
+        { midi: H.root, role: '근음' },
+        { midi: H.root + H.interval, role: INTV[H.interval].name }
+      ];
+    } else if (H.step === 3) {
+      list = chordTones(H.root, H.chord, H.voices).map(t => ({ midi: t.midi, role: t.role }));
+    } else if (H.step === 1) {
+      list = [{ midi: H.root, role: '기준음' }];
+    } else if (H.step === 5) {
+      const m = melRun();
+      const mids = (H.melNotes && H.melNotes.length) ? H.melNotes : m.notes.map(n => H.root + n[0]);
+      list = mids.map((mi, i) => ({ midi: mi, role: '런 ' + (i + 1) }));
+    } else {
+      const ch = CUR.chord || loopDef().chords[0];
+      list = chordTones(ch.root, ch.type, null).map(t => ({ midi: t.midi, role: t.role }));
+    }
+    if (H.dir === 'down' && (H.step === 2 || H.step === 3)) list = list.slice().reverse();
+    return list;
   }
 
   /* ---------------- 오디오 엔진 ---------------- */
@@ -9054,7 +9217,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   /* 따뜻한 일렉트릭 피아노 */
-  function ep(midi, when, dur, vel) {
+  function ep(midi, when, dur, vel, bus) {
     const c = AU.ctx; if (!c) return;
     const f = freqOf(midi), t = when, v = (vel == null ? 1 : vel), d = Math.max(0.18, dur);
     const out = c.createGain();
@@ -9075,12 +9238,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     mg.gain.exponentialRampToValueAtTime(f * 0.04, t + 0.3);
     md.connect(mg); mg.connect(o1.frequency);
     o1.connect(lp); o2.connect(g2); g2.connect(lp); o3.connect(g3); g3.connect(lp);
-    lp.connect(out); out.connect(AU.master);
+    lp.connect(out); out.connect(bus || AU.master);
     [o1, o2, o3, md].forEach(o => { try { o.start(t); o.stop(t + d + 0.08); } catch (e) { /* noop */ } });
   }
 
   /* 부드러운 패드 */
-  function pad(midis, when, dur, vel) {
+  function pad(midis, when, dur, vel, bus) {
     const c = AU.ctx; if (!c || !midis.length) return;
     const v = (vel == null ? 1 : vel), d = Math.max(0.3, dur);
     const out = c.createGain();
@@ -9100,7 +9263,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         try { o.start(when); o.stop(when + d + 0.3); } catch (e) { /* noop */ }
       });
     });
-    lp.connect(out); out.connect(AU.master);
+    lp.connect(out); out.connect(bus || AU.master);
   }
 
   function bass(midi, when, dur, vel) {
@@ -9147,7 +9310,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     el.style.left = (v >= 0 ? 50 : 50 - w) + '%';
   }
 
-  function showPitch(f) {
+  function showPitch(f, fromMic) {
     const meter = $('#hxMeter'), noteEl = $('#hxNote'), subEl = $('#hxNoteSub');
     if (!meter || !noteEl) return;
     if (!f || !isFinite(f)) { meterIdle(); return; }
@@ -9199,6 +9362,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     meter.classList.toggle('ok', ok);
     setFill(cents);
     updateFocusUI(near, sub, ok, cents);
+    if (fromMic) judgeSample(f);
     if (FOCUS.open) {
       const ft = $('#hxFTarget');
       if (ft) ft.innerHTML = focusTargetText();
@@ -9214,6 +9378,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (noteEl) { noteEl.textContent = '—'; noteEl.classList.add('idle'); }
     if (subEl) subEl.textContent = '소리를 내거나 건반을 눌러 보세요';
     setFill(0);
+    if (FOCUS.open) { clearVerdict(); paintFocusGuide('idle'); }   // v5.1 — 조용해지면 안내로 복귀
   }
 
   /* ---------------- 마이크 · 피치 검출 ---------------- */
@@ -9276,7 +9441,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const r = pitchOf(MIC.buf, AU.ctx.sampleRate);
     if (r.f > 0) { MIC.hist.push(r.f); if (MIC.hist.length > 5) MIC.hist.shift(); }
     else MIC.hist.length = 0;
-    showPitch(MIC.hist.length ? micMedian() : 0);
+    showPitch(MIC.hist.length ? micMedian() : 0, true);
   }
 
   function micLoop() {
@@ -9384,64 +9549,72 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     $$('.sq-b', el).forEach((b, k) => b.classList.toggle('now', k === i));
   }
 
-  /* v5.0 — 각 음을 최소 1.0초씩 들려주며 그래픽 배지로 순서를 보여 준다 */
-  function p2Both() {
+  /* v5.0 — 각 음을 최소 1.0초씩 들려주며 그래픽 배지로 순서를 보여 준다
+     v5.1 — 상행/하행을 따라가고, 집중 팝아웃에서도 같은 시퀀스를 부를 수 있게 host를 받는다 */
+  function p2Both(host, quiet) {
     const c = ctxOn(); if (!c) return;
     clearSeq();
-    const t0 = c.currentTime + 0.06;
+    const down = H.dir === 'down';
     const harm = H.root + H.interval;
+    const first = down ? { m: harm, role: INTV[H.interval].name } : { m: H.root, role: '근음' };
+    const second = down ? { m: H.root, role: '근음' } : { m: harm, role: INTV[H.interval].name };
+    const t0 = c.currentTime + 0.06;
     const HOLD_S = 1.05;
-    const host = seqBadges('#hxSeq2', [
-      { txt: '근음 (' + koOf(H.root) + ')' },
-      { txt: INTV[H.interval].name + ' (' + koOf(harm) + ')' },
+    const sel = (typeof host === 'string' && host) ? host : '#hxSeq2';
+    seqBadges(sel, [
+      { txt: first.role + ' (' + koOf(first.m) + ')' },
+      { txt: second.role + ' (' + koOf(second.m) + ')' },
       { txt: '동시 (화음!)', cls: 'all' }
     ]);
-    const el = $('#hxSeq2');
+    const el = $(sel);
     flashSeq(el, 0);
-    ep(H.root, t0, HOLD_S, 1); pad([H.root], t0, HOLD_S, 0.6);
+    ep(first.m, t0, HOLD_S, 1); pad([first.m], t0, HOLD_S, 0.6);
     SEQ_T.push(setTimeout(() => {
       flashSeq(el, 1);
-      ep(harm, nowT() + 0.02, HOLD_S, 1); pad([harm], nowT() + 0.02, HOLD_S, 0.55);
+      ep(second.m, nowT() + 0.02, HOLD_S, 1); pad([second.m], nowT() + 0.02, HOLD_S, 0.55);
     }, HOLD_S * 1000));
     SEQ_T.push(setTimeout(() => {
       flashSeq(el, 2);
       const t = nowT() + 0.02;
-      ep(H.root, t, 1.8, 0.9); ep(harm, t, 1.8, 0.9);
-      pad([H.root, harm], t, 1.8, 0.85);
+      ep(first.m, t, 1.8, 0.9); ep(second.m, t, 1.8, 0.9);
+      pad([first.m, second.m], t, 1.8, 0.85);
     }, HOLD_S * 2000));
     SEQ_T.push(setTimeout(() => flashSeq(el, -1), HOLD_S * 4200));
-    setFb('#hxP2Fb', '<b>' + nm(H.root) + '</b> → <b>' + nm(harm) + '</b> → 둘 다. 이제 혼자 얹어 보세요!');
+    if (!quiet) setFb('#hxP2Fb', '<b>' + nm(first.m) + '</b> → <b>' + nm(second.m) + '</b> → 둘 다' +
+      (down ? ' (하행)' : '') + '. 이제 혼자 얹어 보세요!');
   }
 
   /* ---------------- 3단계 ---------------- */
-  function p3Arp() {
-    const mids = chordMidis(H.root, H.chord, H.voices);
-    if (!mids.length) { setFb('#hxP3Fb', '구성음을 하나 이상 켜 주세요', 'warn'); return; }
+  function p3Arp(host, quiet) {
+    const tones = chordTones(H.root, H.chord, H.voices);
+    if (!tones.length) { setFb('#hxP3Fb', '구성음을 하나 이상 켜 주세요', 'warn'); return; }
     const c = ctxOn(); if (!c) return;
     clearSeq();
     const t0 = c.currentTime + 0.06;
     const N = 1.0;                                       // 음마다 1초 — 초보자용 천천히
-    const items = mids.map((m, i) => ({
-      txt: (i === 0 ? '근음' : CHORDS[H.chord].bits[i] + '음') + ' (' + koOf(m) + ')'
-    }));
+    const down = H.dir === 'down';
+    const order = down ? tones.slice().reverse() : tones;
+    const items = order.map(t => ({ txt: t.role + ' (' + koOf(t.midi) + ')' }));
     items.push({ txt: '동시 (화음!)', cls: 'all' });
-    const el = $('#hxSeq3');
-    seqBadges('#hxSeq3', items);
-    mids.forEach((m, i) => {
+    const sel = (typeof host === 'string' && host) ? host : '#hxSeq3';
+    seqBadges(sel, items);
+    const el = $(sel);
+    order.forEach((t, i) => {
       SEQ_T.push(setTimeout(() => {
         flashSeq(el, i);
-        const t = nowT() + 0.02;
-        ep(m, t, N * 0.92, 0.95); ep(m, t, N * 0.9, 0.7);
+        const tt = nowT() + 0.02;
+        ep(t.midi, tt, N * 0.92, 0.95); ep(t.midi, tt, N * 0.9, 0.7);
       }, i * N * 1000));
     });
     SEQ_T.push(setTimeout(() => {
-      flashSeq(el, mids.length);
-      const t = nowT() + 0.02;
-      mids.forEach(m => ep(m, t, 1.8, 0.85));
-      pad(mids, t, 1.8, 0.75);
-    }, mids.length * N * 1000));
-    SEQ_T.push(setTimeout(() => flashSeq(el, -1), (mids.length + 1) * N * 1000 + 900));
-    setFb('#hxP3Fb', nm(H.root) + ' ' + CHORDS[H.chord].label + ' — 아래에서 위로 <b>' + mids.map(nm).join(' → ') + '</b>');
+      flashSeq(el, order.length);
+      const tt = nowT() + 0.02;
+      order.forEach(t => ep(t.midi, tt, 1.8, 0.85));
+      pad(order.map(t => t.midi), tt, 1.8, 0.75);
+    }, order.length * N * 1000));
+    SEQ_T.push(setTimeout(() => flashSeq(el, -1), (order.length + 1) * N * 1000 + 900));
+    if (!quiet) setFb('#hxP3Fb', nm(H.root) + ' ' + CHORDS[H.chord].label + ' — ' + (down ? '위에서 아래로' : '아래에서 위로') +
+      ' <b>' + order.map(t => nm(t.midi)).join(' → ') + '</b>');
   }
   function p3All() {
     const mids = chordMidis(H.root, H.chord, H.voices);
@@ -9477,48 +9650,89 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   function paintMelisma() {
     $$('#hxMelChordRow [data-mel]').forEach(b => b.classList.toggle('on', b.dataset.mel === H.mel));
-    const el = $('#hxMelList'); if (!el) return;
     const list = melList();
-    if (H.melIdx == null || H.melIdx >= list.length) H.melIdx = 0;
-    el.innerHTML = list.map((m, i) =>
-      '<button class="hx-mel-item' + (i === H.melIdx ? ' on' : '') + '" type="button" data-mel-i="' + i + '">' +
-      '<span class="mi-em">' + m.em + '</span>' +
-      '<span class="mi-tx"><b>' + esc(m.name) + '</b><span>' + esc(m.desc) + '</span></span>' +
-      '<span class="mi-go">▶ 듣기</span></button>').join('');
-    paintMelViz(list[H.melIdx]);
+    if (H.melRnb == null && (H.melIdx == null || H.melIdx >= list.length)) H.melIdx = 0;
+    const el = $('#hxMelList');
+    if (el) el.innerHTML = list.map((m, i) =>
+      melItemHTML(m, i, 'std', H.melRnb == null && i === (H.melIdx || 0))).join('');
+    const rn = $('#hxMelRnb');
+    if (rn) rn.innerHTML = MEL_RNB.map((m, i) => melItemHTML(m, i, 'rnb', H.melRnb === i)).join('');
+    paintMelViz(melRun());
+    paintMelSpd();
     paintSongsShared();
   }
 
-  function melPlay(i) {
-    const list = melList();
+  function melRunList() { return (H.melRnb != null) ? MEL_RNB : melList(); }
+  function melRunIdx() {
+    const l = melRunList();
+    const i = (H.melRnb != null) ? H.melRnb : (H.melIdx || 0);
+    return Math.max(0, Math.min(i, l.length - 1));
+  }
+  function melRun() { return melRunList()[melRunIdx()]; }
+
+  function melItemHTML(m, i, kind, on) {
+    return '<button class="hx-mel-item' + (on ? ' on' : '') + '" type="button" data-mel-i="' + i + '" data-mel-kind="' + kind + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="mi-em">' + (m.em || '✨') + '</span>' +
+      '<span class="mi-tx"><b>' + esc(m.name) + '</b><span>' + esc(m.desc) + '</span></span>' +
+      '<span class="mi-go">▶ 듣기</span></button>';
+  }
+
+  function paintMelSpd() {
+    $$('#hxMelSpd [data-melspd]').forEach(b => {
+      const on = String(b.dataset.melspd) === (H.melSlow ? '0.5' : '1');
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* v5.1 — 이전 려의 소리를 빨리 끓어 준다 (타이머만으론 이미 예약된 소리가 남는다) */
+  let MELBUS = null;
+  function melCut() {
+    const c = AU.ctx; if (!c || !MELBUS) return;
+    const old = MELBUS; MELBUS = null;
+    try {
+      old.gain.cancelScheduledValues(c.currentTime);
+      old.gain.setValueAtTime(old.gain.value, c.currentTime);
+      old.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.07);
+    } catch (e) { /* noop */ }
+    setTimeout(() => { try { old.disconnect(); } catch (e) { /* noop */ } }, 260);
+  }
+
+  /* v5.1 — 누르는 순간 선택·목표·그래프·소리가 한번에 (0.5x 천천히 지원) */
+  function melPlay(i, src) {
+    const list = src === 'rnb' ? MEL_RNB : melList();
     const idx = Math.max(0, Math.min(i | 0, list.length - 1));
     const m = list[idx]; if (!m) return;
-    H.melIdx = idx;
-    const c = ctxOn(); if (!c) return;
+    if (src === 'rnb') H.melRnb = idx; else { H.melRnb = null; H.melIdx = idx; }
+    H.melNotes = m.notes.map(n => H.root + n[0]);
     MEL_T.forEach(t => clearTimeout(t)); MEL_T = [];
-    const step = 0.72, t0 = c.currentTime + 0.1;
-    m.notes.forEach((n, k) => ep(H.root + n[0], t0 + k * step, Math.max(0.45, step * 1.3), 0.95));
-    pad(chordMidis(H.root, H.mel, {}), t0 + (m.notes.length - 1) * step, 1.2, 0.5);
+    melCut();
+    paintMelisma();                 // 테두리·그래프 즉시
+    paintTarget();                  // 상단 미터 목표 런 즉시
+    const c = ctxOn(); if (!c) return;
+    const bus = c.createGain(); bus.gain.value = 1; bus.connect(AU.master); MELBUS = bus;
+    const step = 0.72 / (H.melSlow ? 0.5 : 1);
+    const t0 = c.currentTime + 0.08;
+    m.notes.forEach(n => ep(H.root + n[0], t0 + n[1] * step, Math.max(0.45, step * 1.3), 0.95, bus));
+    pad(chordMidis(H.root, H.mel, {}), t0 + (m.notes.length - 1) * step + 0.1, 1.2, 0.5, bus);
     m.notes.forEach((n, k) => {
       MEL_T.push(setTimeout(() => {
         $$('#hxMelViz .mdot').forEach((d, j) => d.classList.toggle('now', j === k));
-      }, 100 + k * step * 1000));
+      }, 80 + n[1] * step * 1000));
     });
     MEL_T.push(setTimeout(() => {
       $$('#hxMelViz .mdot').forEach(d => d.classList.remove('now'));
-      const el = $('#hxMelList');
-      if (el) $$('.hx-mel-item', el).forEach(b => b.classList.toggle('on', +b.dataset.melI === idx));
-    }, 100 + m.notes.length * step * 1000 + 300));
-    H.melNotes = m.notes.map(n => H.root + n[0]);
-    setFb('#hxP5Fb', '<b>' + esc(m.name) + '</b> — ' + H.melNotes.map(nm).join(' → '));
-    paintMelViz(m);
+    }, 80 + (m.notes[m.notes.length - 1][1] + 1.3) * step * 1000));
+    setFb('#hxP5Fb', '<b>' + esc(m.name) + '</b>' + (H.melSlow ? ' · 🐢 0.5x' : ' · ⚡ 1.0x') +
+      ' — ' + H.melNotes.map(nm).join(' → '));
   }
 
   function melFollow() {
-    H.melNotes = melList()[Math.min(H.melIdx || 0, melList().length - 1)].notes.map(n => H.root + n[0]);
+    const m = melRun();
+    H.melNotes = m.notes.map(n => H.root + n[0]);
     openFocus();
     setFb('#hxP5Fb', '집중 모드 — 이 런을 한 음씩 따라 불러 보세요: <b>' + H.melNotes.map(nm).join(' → ') + '</b>');
-    melPlay(H.melIdx || 0);
+    melPlay(melRunIdx(), H.melRnb != null ? 'rnb' : 'std');
   }
 
   /* ---------------- 4단계 · 반주 루프 ---------------- */
@@ -9668,7 +9882,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     else if (H.step === 2) tx.innerHTML = '목표: <b>' + nm(H.root + H.interval) + ' (' + koOf(H.root + H.interval) + ')</b> — ' + nm(H.root) + '의 ' + INTV[H.interval].name + ' 위';
     else if (H.step === 3) tx.innerHTML = '코드 구성음: <b>' + allMidis(H.root, H.chord).map(nm).join(' · ') + '</b>';
     else if (H.step === 5) {
-      const list = melList(); const m = list[Math.min(H.melIdx || 0, list.length - 1)];
+      const m = melRun();
       tx.innerHTML = '런: <b>' + esc(m.name) + '</b> — ' + m.notes.map(n => nm(H.root + n[0])).join(' → ');
     }
     else { const ch = CUR.chord || loopDef().chords[0]; tx.innerHTML = '지금 코드: <b>' + nm(ch.root) + ' ' + CHORDS[ch.type].label + '</b> — 그 위에 화음을!'; }
@@ -9676,6 +9890,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const r2 = $('#hxP2Root'); if (r2) r2.textContent = nm(H.root) + ' (' + koOf(H.root) + ')';
     $$('#hxIntRow [data-int]').forEach(b => b.classList.toggle('on', +b.dataset.int === H.interval));
     if (H.step === 1) setFb('#hxP1Fb', '기준음 <b>' + nm(H.root) + ' (' + koOf(H.root) + ')</b> — 듣고 같은 음으로!');
+    paintDirUI();
   }
 
   function paintChordUI() {
@@ -9688,6 +9903,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       const nb = b.querySelector('b');
       if (nb) nb.textContent = inC ? nm(H.root + c.semis[v]) : '—';
     });
+    paintDirUI();
   }
 
   function songsHTML(list, title) {
@@ -9761,15 +9977,24 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   /* ---------------- v5.0 — 🎤 따라 부르기 집중 팝아웃 ---------------- */
-  const FOCUS = { open: false, dismissedAt: 0 };
+  const FOCUS = { open: false, dismissedAt: 0, guideLockUntil: 0 };
+  const nowMs = () => (window.performance && performance.now) ? performance.now() : Date.now();
 
   function focusTargetText() {
+    const down = H.dir === 'down';
     if (H.step === 1) return '목표: <b>' + nm(H.root) + ' (' + koOf(H.root) + ')</b> 기준음';
-    if (H.step === 2) return '목표: <b>' + nm(H.root + H.interval) + '</b> — ' + nm(H.root) + '의 ' + INTV[H.interval].name + ' 위';
-    if (H.step === 3) return '목표: 코드 구성음 <b>' + allMidis(H.root, H.chord).map(nm).join(' · ') + '</b>';
+    if (H.step === 2) {
+      const harm = H.root + H.interval;
+      return '목표: <b>' + nm(harm) + ' (' + koOf(harm) + ')</b> — ' + nm(H.root) + '의 ' + INTV[H.interval].name + ' 위' +
+        ' · ' + (down ? '하행 ' + koOf(harm) + '→' + koOf(H.root) : '상행 ' + koOf(H.root) + '→' + koOf(harm));
+    }
+    if (H.step === 3) {
+      const tones = chordTones(H.root, H.chord, H.voices);
+      return '목표: <b>' + nm(H.root) + ' ' + CHORDS[H.chord].label + '</b> 구성음 <b>' +
+        tones.map(t => nm(t.midi)).join(' · ') + '</b> (' + tones.map(t => koOf(t.midi)).join('·') + ')';
+    }
     if (H.step === 5) {
-      const list = MEL[H.mel] || MEL.maj;
-      const m = list[Math.min(H.melIdx || 0, list.length - 1)];
+      const m = melRun();
       return '목표: <b>' + m.name + '</b> — ' + m.notes.map(x => nm(H.root + x[0])).join(' → ');
     }
     const ch = CUR.chord || loopDef().chords[0];
@@ -9784,6 +10009,193 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     el.style.left = (v >= 0 ? 50 : 50 - w) + '%';
   }
 
+  /* ---------------- v5.1 — 듣기 버튼 · 코렉트/미스 판정 · 상행/하행 ---------------- */
+  const JUDGE = { chips: [], per: {}, last: 0, pauseUntil: 0, ok: 0, miss: 0 };
+
+  function paintFocusListen() {
+    const box = $('#hxFListen'); if (!box) return;
+    const list = exerciseNotes();
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = list.map((n, i) => {
+      const sub = (H.step === 2 && n.role !== '근음') ? (n.role + ' 화음 듣기') : (n.role + ' 듣기');
+      return '<button class="hf-lb" type="button" data-fl="' + i + '" aria-label="' + esc(koOf(n.midi)) + ' ' + esc(sub) + '">' +
+        '<b>' + esc(koOf(n.midi)) + '</b><span>' + esc(sub) + '</span></button>';
+    }).join('') +
+      '<button class="hf-lb all" type="button" data-fl="all" aria-label="동시에 듣기"><b>' +
+      esc(list.map(n => koOf(n.midi)).join('+')) + '</b><span>동시에 듣기</span></button>';
+  }
+
+  function paintJudgeUI() {
+    const ch = $('#hxFJudge');
+    if (ch) ch.innerHTML = JUDGE.chips.map(c =>
+      '<span class="jd' + (c.ok ? '' : ' no') + '">' + (c.ok ? '코렉트' : '미스') + '</span>').join('');
+    const per = $('#hxFPer');
+    if (per) {
+      const seen = {};
+      per.innerHTML = exerciseNotes().filter(n => {
+        if (seen[n.midi]) return false;
+        seen[n.midi] = 1; return true;
+      }).map(n => {
+        const r = JUDGE.per[n.midi];
+        return '<span class="pn' + (r ? (r.ok ? ' ok' : ' no') : '') + '">' +
+          esc(koOf(n.midi)) + (r ? (r.ok ? ' ✓' : ' ✗') : '') + '</span>';
+      }).join('');
+    }
+  }
+
+  function setVerdict(ok) {
+    const el = $('#hxFVerdict'); if (!el) return;
+    el.textContent = ok ? '코렉트' : '미스';
+    el.className = 'hf-verdict ' + (ok ? 'ok' : 'no');
+  }
+  function clearVerdict() {
+    const el = $('#hxFVerdict'); if (el) { el.textContent = '—'; el.className = 'hf-verdict'; }
+  }
+  function judgeReset() {
+    JUDGE.chips = []; JUDGE.per = {}; JUDGE.last = 0; JUDGE.pauseUntil = 0;
+    clearVerdict(); paintJudgeUI();
+  }
+
+  function focusGuideText(state) {
+    const list = exerciseNotes();
+    const rl = i => (list[i] ? list[i].role : '음');
+    const kk = i => (list[i] ? koOf(list[i].midi) : '');
+    const lab = i => rl(i) + '(' + kk(i) + ')' + (hasJong(rl(i)) ? '을' : '를');
+    if (state === 'sing') {
+      if (H.step === 3) return '🎤 마이크에 대고 <b>코드 구성음</b>을 함께 불러 보세요';
+      return '🎤 마이크에 대고 두 음을 함께 불러 보세요';
+    }
+    if (H.step === 1) return '먼저 기준음(' + kk(0) + ')을 듣고, 같은 음으로 소리 내 보세요.';
+    if (H.step === 2) {
+      return '먼저 ' + lab(0) + ' 듣고, 이어서 ' + lab(1) + ' 들은 뒤, 두 소리를 같이 불러 보세요.';
+    }
+    if (H.step === 3) {
+      return '먼저 ' + lab(0) + ' 듣고, ' + (H.dir === 'down' ? '아래로 내려오며' : '위로 올라가며') +
+        ' 나머지 구성음까지 들은 뒤, 같이 불러 보세요.';
+    }
+    if (H.step === 5) return '런을 먼저 듣고, 같은 흐름으로 따라 불러 보세요.';
+    const ch = CUR.chord || loopDef().chords[0];
+    return '지금 코드 <b>' + nm(ch.root) + ' ' + CHORDS[ch.type].label + '</b> 구성음을 듣고, 반주 위에 화음을 얹어 보세요.';
+  }
+
+  function paintFocusGuide(state) {
+    const g = $('#hxFGuide'); if (!g) return;
+    g.classList.toggle('sing', state === 'sing');
+    g.innerHTML = focusGuideText(state);
+  }
+
+  function dirLabel(dir) {
+    const down = dir === 'down';
+    if (H.step === 3) {
+      const tones = chordTones(H.root, H.chord, H.voices);
+      if (tones.length < 2) return down ? '🔽 하행' : '🔼 상행';
+      const a = tones[0], b = tones[tones.length - 1];
+      return (down ? '🔽 하행 ' : '🔼 상행 ') + koOf(down ? b.midi : a.midi) + '→' + koOf(down ? a.midi : b.midi);
+    }
+    const a = H.root, b = H.root + H.interval;
+    return (down ? '🔽 하행 ' : '🔼 상행 ') + koOf(down ? b : a) + '→' + koOf(down ? a : b);
+  }
+
+  function paintDirUI() {
+    $$('.hx-dirrow [data-dir], .hf-dirrow [data-dir]').forEach(b => {
+      const on = b.dataset.dir === H.dir;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const tx = b.querySelector('.dir-tx');
+      if (tx) tx.textContent = dirLabel(b.dataset.dir);
+    });
+  }
+
+  function setDir(d) {
+    H.dir = d === 'down' ? 'down' : 'up';
+    paintDirUI();
+    const down = H.dir === 'down';
+    if (H.step === 2) setFb('#hxP2Fb', (down ? '🔽 위에서 아래로 내려오는' : '🔼 아래에서 위로 쌓는') +
+      ' 연습 — <b>' + dirLabel(H.dir).replace(/^[^ ]+ /, '') + '</b>');
+    if (H.step === 3) setFb('#hxP3Fb', (down ? '🔽 위에서 아래로 내려오는' : '🔼 아래에서 위로 쌓는') +
+      ' 연습 — <b>' + dirLabel(H.dir).replace(/^[^ ]+ /, '') + '</b>');
+    if (H.step === 5) setFb('#hxP5Fb', down ? '하행 런은 목록의 🌊 샘플을 골라 보세요' : '샘플을 누르면 음정 흐름이 그려지며 들려요');
+    if (FOCUS.open) { paintFocusPanel(); judgeReset(); }
+  }
+
+  function paintFocusPanel() {
+    const dirBox = $('#hxFDir');
+    if (dirBox) dirBox.hidden = !(H.step === 2 || H.step === 3);
+    paintDirUI();
+    paintFocusListen();
+    const t = $('#hxFTarget'); if (t) t.innerHTML = focusTargetText();
+    const sb = $('#hxFSeqBtn');
+    if (sb) sb.textContent = '▶ 차례로 듣기 — ' + exerciseNotes().map(n => koOf(n.midi)).join(' → ') + ' → 동시';
+    paintJudgeUI();
+    paintFocusGuide('idle');
+  }
+
+  /* 음 하나 / 동시 — 집중 모드 듣기 버튼 */
+  function focusPlay(which) {
+    const c = ctxOn(); if (!c) return;
+    const list = exerciseNotes();
+    if (!list.length) return;
+    const midis = (which === 'all') ? list.map(n => n.midi) : (list[+which] ? [list[+which].midi] : []);
+    if (!midis.length) return;
+    const t = c.currentTime + 0.05;
+    if (midis.length === 1) { ep(midis[0], t, 1.5, 0.95); pad(midis, t, 1.5, 0.6); }
+    else { midis.forEach(m => ep(m, t, 1.6, 0.95)); pad(midis, t, 1.6, 0.85); }
+    JUDGE.pauseUntil = nowMs() + 2100;             // 스피커 소리를 마이크가 되듣지 않게
+  }
+
+  /* 차례로 듣기 — 2·3단계는 기존 시퀀스 함수를 그대로 쓰고, 나머지 단계는 같은 방식으로 */
+  function focusSeq() {
+    if (H.step === 2) p2Both('#hxFSeq', true);
+    else if (H.step === 3) p3Arp('#hxFSeq', true);
+    else {
+      const list = exerciseNotes();
+      if (!list.length) return;
+      const c = ctxOn(); if (!c) return;
+      clearSeq();
+      seqBadges('#hxFSeq', list.map(n => ({ txt: n.role + ' (' + koOf(n.midi) + ')' }))
+        .concat([{ txt: '동시 (화음!)', cls: 'all' }]));
+      const el = $('#hxFSeq');
+      const N = 1.0;
+      list.forEach((n, i) => {
+        SEQ_T.push(setTimeout(() => {
+          flashSeq(el, i);
+          ep(n.midi, nowT() + 0.02, N * 0.92, 0.95);
+        }, i * N * 1000));
+      });
+      SEQ_T.push(setTimeout(() => {
+        flashSeq(el, list.length);
+        const t = nowT() + 0.02;
+        list.forEach(n => ep(n.midi, t, 1.6, 0.85));
+        pad(list.map(n => n.midi), t, 1.6, 0.8);
+      }, list.length * N * 1000));
+      SEQ_T.push(setTimeout(() => flashSeq(el, -1), (list.length + 1) * N * 1000 + 900));
+    }
+    JUDGE.pauseUntil = nowMs() + 6500;
+  }
+
+  /* v5.1 — 마이크로 부른 음을 코렉트/미스로 판정하고 차곡차곡 쌓는다 */
+  function judgeSample(f) {
+    if (!FOCUS.open || !f || !isFinite(f)) return;
+    const t = nowMs();
+    if (t < JUDGE.pauseUntil) return;
+    if (t - JUDGE.last < 420) return;                 // 초당 두어 번만
+    JUDGE.last = t;
+    const list = exerciseNotes();
+    if (!list.length) return;
+    let best = list[0], bc = centsTo(f, list[0].midi);
+    list.forEach(n => { const c = centsTo(f, n.midi); if (Math.abs(c) < Math.abs(bc)) { best = n; bc = c; } });
+    const noteOk = Math.abs(bc) <= 35;                // ±35센트 = 그 음은 코렉트
+    JUDGE.per[best.midi] = { ok: noteOk };
+    let ok = noteOk;
+    if (H.step === 1) ok = Math.abs(centsTo(f, H.root)) <= 35;
+    if (H.step === 2) ok = Math.abs(centsTo(f, H.root + H.interval)) <= 35;   // 목표는 위 화음
+    JUDGE.chips.push({ ok: ok });
+    if (JUDGE.chips.length > 6) JUDGE.chips.shift();
+    paintJudgeUI();
+    setVerdict(ok);
+    if (t > (FOCUS.guideLockUntil || 0)) paintFocusGuide('sing');   // 처음 4초는 안내를 읽을 시간
+  }
+
   function openFocus() {
     const box = $('#hxFocus'); if (!box) return;
     const root = $('#harmonyRoot');
@@ -9791,10 +10203,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     box.hidden = false;
     box.setAttribute('aria-hidden', 'false');
     FOCUS.open = true;
-    const t = $('#hxFTarget'); if (t) t.innerHTML = focusTargetText();
+    FOCUS.guideLockUntil = nowMs() + 4000;
+    /* v5.1 — 열자마자 안내 문구와 음별 듣기 버튼이 먼저 보인다 */
+    const sq = $('#hxFSeq'); if (sq) { sq.classList.remove('on'); sq.innerHTML = ''; }
+    paintFocusPanel();
+    judgeReset();
     const n = $('#hxFNote'); if (n) { n.textContent = '—'; n.classList.remove('ok'); }
     const s = $('#hxFSub'); if (s) s.textContent = MIC.on ? '🎤 소리를 내면 여기서 음정을 봐요' : '🎤 마이크를 켜면 내 소리가 여기 보여요';
     setFillF(0);
+    const card = box.querySelector('.hf-card');
+    if (card) card.scrollTop = 0;
     if (!MIC.on) micStart();
   }
 
@@ -9912,27 +10330,59 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (b) keyTap(+b.dataset.midi);
     });
 
-    /* v5.0 — 5단계 멜리즈마 목록 */
+    /* v5.1 — 집중 모드 음별 듣기 · 차례로 듣기 · 상행/하행 */
+    const fl = $('#hxFListen');
+    if (fl) fl.addEventListener('click', e => {
+      const b = e.target.closest('.hf-lb');
+      if (!b) return;
+      b.classList.add('hit');
+      setTimeout(() => b.classList.remove('hit'), 240);
+      focusPlay(b.dataset.fl);
+    });
+    on('#hxFSeqBtn', 'click', focusSeq);
+    document.addEventListener('click', e => {
+      const db = (e.target && e.target.closest) ? e.target.closest('[data-dir]') : null;
+      if (!db) return;
+      const r = $('#harmonyRoot');
+      if (!r || r.hidden) return;
+      setDir(db.dataset.dir);
+    });
+
+    /* v5.0 — 5단계 멜리즈마 목록 (v5.1 — R&B 명인 런 · 0.5x) */
     $$('#hxMelChordRow [data-mel]').forEach(b => b.addEventListener('click', () => {
       H.mel = b.dataset.mel;
       H.melIdx = 0;
+      H.melRnb = null;
       H.melNotes = null;
+      melCut();
       paintMelisma();
       paintTarget();
     }));
-    const melEl = $('#hxMelList');
-    if (melEl) melEl.addEventListener('click', e => {
+    const melTap = e => {
       const b = e.target.closest('.hx-mel-item');
-      if (b) melPlay(+b.dataset.melI);
-    });
+      if (!b) return;
+      melPlay(+b.dataset.melI, b.dataset.melKind === 'rnb' ? 'rnb' : 'std');
+    };
+    const melEl = $('#hxMelList');
+    if (melEl) melEl.addEventListener('click', melTap);
+    const rnbEl = $('#hxMelRnb');
+    if (rnbEl) rnbEl.addEventListener('click', melTap);
+    $$('#hxMelSpd [data-melspd]').forEach(b => b.addEventListener('click', () => {
+      H.melSlow = String(b.dataset.melspd) === '0.5';
+      paintMelSpd();
+      melPlay(melRunIdx(), H.melRnb != null ? 'rnb' : 'std');   // 바로 그 속도로 다시 들려준다
+    }));
 
     /* v5.0 — 좌우 스와이프로 1~5단계 */
     (function wireSwipe() {
       const body = $('#hxBody');
       if (!body) return;
       let on = false, x0 = 0, y0 = 0, dx = 0, ax = '';
+      /* v5.1 — 버튼·음정 조작은 스와이프 추적에서 제외 (탭이 씹히지 않게) */
+      const ignore = t => !!(t && t.closest && t.closest(
+        'button, a, input, textarea, select, label, .hx-key, .hx-mel-item, .hx-v, .hx-opt, .hx-btn, .hf-lb, .hf-key'));
       body.addEventListener('touchstart', e => {
-        if (e.touches.length !== 1) { on = false; return; }
+        if (e.touches.length !== 1 || ignore(e.target)) { on = false; return; }
         on = true; ax = ''; dx = 0;
         x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
       }, { passive: true });
@@ -9940,8 +10390,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         if (!on) return;
         const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
         if (!ax) {
-          if (Math.abs(mx) < 12 && Math.abs(my) < 12) return;
-          ax = Math.abs(mx) > Math.abs(my) * 1.25 ? 'x' : 'y';
+          if (Math.abs(mx) < 24 && Math.abs(my) < 24) return;      // 24px까지는 그냥 탭
+          ax = Math.abs(mx) > Math.abs(my) * 1.5 ? 'x' : 'y';
         }
         if (ax !== 'x') return;
         if (e.cancelable) e.preventDefault();
@@ -9951,7 +10401,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         if (!on) return;
         on = false;
         if (ax !== 'x') { ax = ''; dx = 0; return; }
-        const th = 54;
+        const th = 64;
         if (dx <= -th && H.step < 5) setStep(H.step + 1);
         else if (dx >= th && H.step > 1) setStep(H.step - 1);
         ax = ''; dx = 0;
@@ -9989,7 +10439,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       paintTarget(); paintSongs2();
       if (HOLD.on) holdStart([H.root], 2);
     }));
-    on('#hxP2Both', 'click', p2Both);
+    on('#hxP2Both', 'click', () => p2Both());
     on('#hxP2Hold', 'click', () => {
       if (HOLD.on) holdStop();
       else holdStart([H.root], 2);
@@ -10010,7 +10460,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       ep(H.root + semi, nowT() + 0.02, 1.0, 0.95);
       setFb('#hxP3Fb', (H.voices[v] ? '켬' : '끔') + ' — ' + VNAME[v] + ' <b>' + nm(H.root + semi) + '</b>');
     }));
-    on('#hxP3Arp', 'click', p3Arp);
+    on('#hxP3Arp', 'click', () => p3Arp());
     on('#hxP3All', 'click', p3All);
 
     /* 다음 단계 */
@@ -10088,8 +10538,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       mel: id => { H.mel = id; H.melIdx = 0; paintMelisma(); paintTarget(); },
       melPlay: i => melPlay(i),
       melFollow: () => melFollow(),
-      melisma: () => ({ chord: H.mel, idx: H.melIdx, samples: melList().map(m => m.name), notes: melList()[H.melIdx || 0].notes.length }),
-      focus: () => ({ open: FOCUS.open, target: ($('#hxFTarget') || {}).innerText || '', note: ($('#hxFNote') || {}).textContent || '' }),
+      melisma: () => ({ chord: H.mel, idx: melRunIdx(), rnb: H.melRnb, slow: !!H.melSlow, samples: melRunList().map(m => m.name), notes: melRun().notes.length }),
+      focus: () => ({ open: FOCUS.open, target: ($('#hxFTarget') || {}).innerText || '', note: ($('#hxFNote') || {}).textContent || '',
+        guide: ($('#hxFGuide') || {}).innerText || '', dir: H.dir,
+        verdict: ($('#hxFVerdict') || {}).textContent || '',
+        chips: JUDGE.chips.map(c => c.ok ? '코렉트' : '미스'),
+        per: Object.keys(JUDGE.per).map(k => ({ midi: +k, ok: !!JUDGE.per[k].ok })),
+        listen: $$('#hxFListen .hf-lb').map(b => b.innerText.replace(/\n/g, ' ')),
+        seq: $$('#hxFSeq .sq-b').map(b => b.textContent),
+        seqNow: (($('#hxFSeq .sq-b.now') || {}).textContent) || '' }),
+      judge: f => { judgeSample(f); return { chips: JUDGE.chips.map(c => c.ok ? '코렉트' : '미스') }; },
+      dir: d => setDir(d),
       openFocus: () => openFocus(),
       closeFocus: () => closeFocus(true),
       songs: () => ($('#hxSongs') || {}).innerText || '',
@@ -10272,7 +10731,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       o.frequency.setValueAtTime(150, when);
       o.frequency.exponentialRampToValueAtTime(48, when + 0.1);
       g.gain.setValueAtTime(0.0001, when);
-      g.gain.exponentialRampToValueAtTime(0.55 * (vel || 1), when + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.85 * (vel || 1), when + 0.005);
       g.gain.exponentialRampToValueAtTime(0.0001, when + 0.28);
       o.connect(g); g.connect(AU.bandBus || AU.master);
       try { o.start(when); o.stop(when + 0.3); } catch (e) {}
@@ -10283,7 +10742,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
       const src = c.createBufferSource(); src.buffer = b;
       const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7000;
-      const g = c.createGain(); g.gain.value = 0.16 * (vel || 1);
+      const g = c.createGain(); g.gain.value = 0.28 * (vel || 1);
       src.connect(hp); hp.connect(g); g.connect(AU.bandBus || AU.master);
       try { src.start(when); } catch (e) {}
     }
