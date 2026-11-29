@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>발성 비빔밥 테스트실 · 현호 님 전용</title>
+<meta name="build" content="yh-vocal-lab-v1-2026-11-29">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="theme-color" content="#f6f3fe">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="발성 비빔밥">
+<meta name="description" content="3색 공명 재료(깊은·앞·위 울림)를 섞어 목소리 레시피를 맞춰 보는 개인 테스트실">
+<style>
+:root{
+  --bg:#f6f3fe; --bg2:#fffdfa; --card:#ffffff; --card2:#fbf9ff;
+  --ink:#221a3a; --muted:#6b6288; --dim:#a49bbe; --line:#ece5fa; --line2:#dcd0f4;
+  --accent:#7c3aed; --accent2:#a855f7;
+  --deep-a:#6366f1; --deep-b:#8b5cf6; --deep-soft:#eef0ff;
+  --front-a:#0ea5a4; --front-b:#10b981; --front-soft:#e6fbf4;
+  --top-a:#f59e0b; --top-b:#fbbf24; --top-soft:#fff7e2;
+  --ok:#059669; --warn:#d97706; --bad:#e11d48;
+  --r:22px; --shadow:0 10px 30px rgba(90,45,170,.07), 0 2px 6px rgba(90,45,170,.04);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100dvh; color:var(--ink); font-size:15px; line-height:1.5; letter-spacing:-.012em;
+  font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic',Roboto,sans-serif;
+  background:
+    radial-gradient(700px 420px at 50% -10%, rgba(168,85,247,.16), rgba(168,85,247,0) 62%),
+    radial-gradient(520px 360px at 108% 6%, rgba(16,185,129,.10), rgba(16,185,129,0) 60%),
+    radial-gradient(620px 460px at -10% 82%, rgba(99,102,241,.11), rgba(99,102,241,0) 62%),
+    var(--bg);
+  overflow-x:hidden; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+}
+button{font-family:inherit; font-size:inherit; letter-spacing:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+h1,h2,h3,p{margin:0}
+b{font-weight:800}
+.wrap{max-width:560px; margin:0 auto; padding:14px 14px calc(26px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:12px}
+.grid{display:flex; flex-direction:column; gap:12px}
+.col{display:flex; flex-direction:column; gap:12px}
+
+/* ---------- header ---------- */
+.hd{padding:6px 4px 2px; display:flex; flex-direction:column; gap:8px}
+.lockbadge{
+  align-self:flex-start; display:inline-flex; align-items:center; gap:6px;
+  font-size:11.5px; font-weight:800; letter-spacing:-.01em; color:#b31a4d;
+  background:linear-gradient(135deg,#fff1f5,#ffe9f1); border:1px solid #ffd3e0;
+  padding:6px 11px; border-radius:999px; box-shadow:0 2px 8px rgba(225,29,72,.08);
+}
+.hd h1{font-size:27px; line-height:1.2; letter-spacing:-.035em; font-weight:900}
+.hd h1 .grad{background:linear-gradient(100deg,#6366f1 0%,#8b5cf6 38%,#0ea5a4 72%,#f59e0b 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hd .sub{font-size:13px; color:var(--muted); font-weight:600}
+.hd .sub b{color:var(--ink)}
+
+/* ---------- card ---------- */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:15px 15px 16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:12px}
+.card-hd{display:flex; align-items:center; gap:8px}
+.num{
+  flex:none; width:22px; height:22px; border-radius:8px; display:grid; place-items:center;
+  font-size:11.5px; font-weight:900; color:#fff; background:linear-gradient(135deg,#8b5cf6,#6366f1);
+  box-shadow:0 2px 6px rgba(124,58,237,.28);
+}
+.card-hd h2{font-size:15px; font-weight:900; letter-spacing:-.03em}
+.card-hd .meta{margin-left:auto; font-size:11px; font-weight:800; color:var(--dim); white-space:nowrap}
+.note{font-size:11.5px; color:var(--dim); line-height:1.55; font-weight:600}
+
+/* ---------- 1) mic ---------- */
+.mic-state{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:800; color:var(--muted)}
+.dot-live{width:8px; height:8px; border-radius:50%; background:#c9c1dc; flex:none}
+.mic-state.on .dot-live{background:#10b981; box-shadow:0 0 0 0 rgba(16,185,129,.5); animation:pulse 1.6s infinite}
+.mic-state.calib .dot-live{background:#f59e0b; animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.45)}70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.dist{display:flex; align-items:center; gap:10px; background:var(--card2); border:1px dashed var(--line2); border-radius:14px; padding:9px 11px}
+.dist .ic{font-size:19px; flex:none}
+.dist p{font-size:12px; line-height:1.5; color:var(--muted); font-weight:600}
+.dist p b{color:var(--ink)}
+.btnrow{display:flex; flex-wrap:wrap; gap:8px}
+.btn{
+  flex:1 1 auto; min-height:44px; padding:0 14px; border-radius:14px; font-size:13.5px; font-weight:900; letter-spacing:-.02em;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid transparent;
+  transition:transform .12s ease, box-shadow .12s ease, background .15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn.primary{color:#fff; background:linear-gradient(135deg,#8b5cf6,#6366f1); box-shadow:0 6px 16px rgba(124,58,237,.28)}
+.btn.primary:disabled{background:#ded6ef; box-shadow:none; color:#fff}
+.btn.ghost{background:#fff; border-color:var(--line2); color:var(--ink); box-shadow:0 2px 6px rgba(90,45,170,.05)}
+.btn.ghost:disabled{color:#bdb4d2; border-color:var(--line); box-shadow:none}
+.btn.wide{flex:1 1 100%}
+.calib-info{display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--muted); min-height:18px}
+.calib-info b{color:var(--ink)}
+.calib-info .okmark{color:var(--ok)}
+
+/* ---------- donut ---------- */
+.donut-wrap{display:flex; flex-direction:column; align-items:center; gap:10px}
+.donut{position:relative; width:202px; height:202px; flex:none}
+.donut svg{width:100%; height:100%; display:block; transform:rotate(0deg)}
+.donut .track{fill:none; stroke:#f1ebfd; stroke-width:27}
+.donut .seg{fill:none; stroke-width:27; stroke-linecap:butt; transition:stroke-dasharray .25s ease, stroke-dashoffset .25s ease, opacity .3s ease}
+.donut-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; pointer-events:none}
+.dc-lbl{font-size:11px; font-weight:900; letter-spacing:.08em; color:var(--dim)}
+.dc-val{font-size:32px; font-weight:900; letter-spacing:-.05em; line-height:1.06; color:var(--ink); font-variant-numeric:tabular-nums}
+.dc-val small{font-size:15px; font-weight:900; color:var(--muted); margin-left:1px}
+.dc-sub{font-size:11.5px; font-weight:800; color:var(--muted); margin-top:2px}
+.donut.sm{width:132px; height:132px}
+.donut.sm .track,.donut.sm .seg{stroke-width:22}
+.donut.sm .dc-val{font-size:22px}
+.donut.sm .dc-lbl{font-size:9.5px}
+.donut.sm .dc-sub{font-size:10px}
+
+/* legend */
+.legend{width:100%; display:flex; flex-direction:column; gap:6px}
+.lg-row{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800}
+.lg-dot{width:9px; height:9px; border-radius:50%; flex:none}
+.lg-name{color:var(--ink)}
+.lg-hz{font-size:10.5px; font-weight:700; color:var(--dim); font-variant-numeric:tabular-nums}
+.lg-val{margin-left:auto; font-variant-numeric:tabular-nums; color:var(--ink); font-weight:900}
+.lg-val .pp{font-size:10px; color:var(--dim); font-weight:800; margin-left:1px}
+
+/* gauge */
+.gauge{width:100%; display:flex; flex-direction:column; gap:5px}
+.gauge-head{display:flex; align-items:baseline; gap:6px; font-size:12px; font-weight:800; color:var(--muted)}
+.gauge-head b{font-size:15px; color:var(--ink); font-variant-numeric:tabular-nums}
+.gauge-head .pill{margin-left:auto; font-size:10.5px; font-weight:900; padding:2px 8px; border-radius:999px}
+.pill.ok{background:#e7fbf3; color:#047857}
+.pill.weak{background:#eef1ff; color:#4f46e5}
+.pill.warm{background:#fff5e0; color:#b45309}
+.pill.hot{background:#ffeaef; color:#be123c}
+.pill.idle{background:#f3f0fa; color:#8b82a8}
+.gauge-track{position:relative; height:12px; border-radius:999px; overflow:hidden; display:flex; border:1px solid #f0eafb}
+.gauge-track .z{height:100%}
+.z.weak{flex:0 0 25%; background:linear-gradient(90deg,#dfe3ff,#e9e6ff)}
+.z.ok{flex:0 0 37.5%; background:linear-gradient(90deg,#dcfaee,#c9f7e4)}
+.z.hot{flex:0 0 37.5%; background:linear-gradient(90deg,#ffedc9,#ffe0d6)}
+.gauge-marker{position:absolute; top:-3px; bottom:-3px; width:3px; border-radius:2px; background:#3b2a6d; box-shadow:0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.2); left:50%; transform:translateX(-1.5px); transition:left .18s ease; opacity:0}
+.gauge-marker.show{opacity:1}
+.gauge-scale{display:flex; justify-content:space-between; font-size:9.5px; font-weight:800; color:var(--dim); font-variant-numeric:tabular-nums}
+.gauge-zones{display:flex; font-size:9.5px; font-weight:800; color:#a49bbe}
+.gauge-zones span{text-align:center}
+.gauge-zones span:nth-child(1){flex:0 0 25%}
+.gauge-zones span:nth-child(2){flex:0 0 37.5%}
+.gauge-zones span:nth-child(3){flex:0 0 37.5%}
+.gauge-abs{font-size:10px; font-weight:800; color:#b0a7c8; text-align:right; font-variant-numeric:tabular-nums}
+.gauge-abs b{color:var(--muted); font-weight:900}
+
+/* feedback */
+.feedback{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:15px; background:linear-gradient(135deg,#f7f2ff,#f2f7ff); border:1px solid #e9e0fb}
+.feedback .em{font-size:17px; flex:none; line-height:1.35}
+.feedback p{font-size:12.5px; font-weight:800; line-height:1.55; color:#3d3163}
+.feedback p .hi{color:var(--accent)}
+
+/* compare */
+.cmp-donuts{display:flex; gap:10px; justify-content:space-between; align-items:flex-start}
+.cmp-item{flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0}
+.cmp-cap{font-size:11px; font-weight:900; color:var(--muted); text-align:center; max-width:100%}
+.cmp-cap b{display:block; font-size:12px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:150px}
+.vs{flex:none; align-self:center; font-size:10px; font-weight:900; color:#b3a9cc; padding-top:34px}
+
+.bars{display:flex; flex-direction:column; gap:9px}
+.bar-row{display:grid; grid-template-columns:64px 1fr 56px; gap:8px; align-items:center}
+.bar-name{font-size:11.5px; font-weight:900; color:var(--ink); display:flex; align-items:center; gap:5px}
+.bar-name i{width:7px; height:7px; border-radius:50%; flex:none}
+.bar-track{position:relative; height:17px; border-radius:6px; background:#f6f3fd; overflow:visible}
+.bar-fill{position:absolute; left:0; top:3px; height:11px; border-radius:5px; transition:width .25s ease}
+.bar-tick{position:absolute; top:-3px; bottom:-3px; width:2px; border-radius:2px; background:#2c2350; box-shadow:0 0 0 1px #fff; transition:left .25s ease}
+.bar-tick::after{content:''; position:absolute; left:-3px; top:-4px; width:8px; height:4px; border-radius:2px 2px 0 0; background:#2c2350}
+.bar-val{font-size:11px; font-weight:900; text-align:right; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap}
+.bar-val s{text-decoration:none; color:var(--dim); font-weight:800}
+.bar-legend{display:flex; gap:12px; font-size:10.5px; font-weight:700; color:var(--dim); align-items:center; flex-wrap:wrap}
+.bar-legend .k{display:inline-flex; align-items:center; gap:4px}
+.bar-legend .sw{width:14px; height:6px; border-radius:3px}
+.bar-legend .sw.t{background:#2c2350; width:2px; height:10px; border-radius:1px; position:relative}
+.bar-legend .sw.t::after{content:''; position:absolute; left:-3px; top:0; width:8px; height:3px; background:#2c2350; border-radius:1px}
+
+table.dbt{width:100%; border-collapse:collapse; font-size:11.5px; font-variant-numeric:tabular-nums}
+table.dbt th{font-size:10px; font-weight:900; color:var(--dim); text-align:right; padding:3px 2px; border-bottom:1px solid var(--line)}
+table.dbt th:first-child{text-align:left}
+table.dbt td{padding:4px 2px; text-align:right; font-weight:800; color:var(--ink); border-bottom:1px dashed #f3eefc}
+table.dbt td:first-child{text-align:left; font-weight:900}
+table.dbt td.pos{color:#c2410c}
+table.dbt td.neg{color:#1d4ed8}
+table.dbt tr:last-child td{border-bottom:0}
+
+/* presets */
+.preset-row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.preset{
+  display:flex; flex-direction:column; gap:5px; text-align:left; padding:10px 11px; border-radius:14px;
+  background:#fff; border:1.5px solid var(--line); box-shadow:0 2px 6px rgba(90,45,170,.04); transition:border-color .15s, box-shadow .15s, transform .12s;
+}
+.preset:active{transform:scale(.985)}
+.preset.on{border-color:#a78bfa; background:linear-gradient(135deg,#faf5ff,#f4f0ff); box-shadow:0 6px 16px rgba(124,58,237,.14)}
+.preset .pn{font-size:12.5px; font-weight:900; letter-spacing:-.02em; display:flex; align-items:center; gap:4px}
+.preset .pn .ck{color:var(--accent); font-size:10px}
+.preset .dots{display:flex; height:5px; border-radius:3px; overflow:hidden; gap:1px}
+.preset .dots i{display:block; height:100%}
+.preset .pr{font-size:10px; font-weight:800; color:var(--dim); font-variant-numeric:tabular-nums}
+.preset-desc{font-size:12px; font-weight:700; color:var(--muted); line-height:1.6; background:var(--card2); border-radius:13px; padding:10px 11px; border:1px solid var(--line)}
+.preset-desc b{color:var(--ink)}
+.preset-desc .tag{display:inline-block; font-size:10px; font-weight:900; color:#8b82a8; background:#f1ecfb; border-radius:6px; padding:1px 6px; margin-right:4px}
+
+/* file upload */
+.filebox{display:flex; flex-direction:column; gap:9px}
+.filebtn{
+  display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 14px; border-radius:14px;
+  border:1.5px dashed #cbb8f0; background:linear-gradient(135deg,#faf6ff,#f5f9ff); cursor:pointer;
+  font-size:13px; font-weight:900; color:#5b21b6; text-align:center;
+}
+.filebtn input{display:none}
+.filebtn.busy{opacity:.7; pointer-events:none}
+.fileresult{display:none; flex-direction:column; gap:10px; padding-top:3px}
+.fileresult.show{display:flex}
+.fres-top{display:flex; gap:12px; align-items:center; background:var(--card2); border:1px solid var(--line); border-radius:15px; padding:9px 11px}
+.fres-info{display:flex; flex-direction:column; gap:3px; min-width:0}
+.fres-name{font-size:12px; font-weight:900; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:190px}
+.fres-meta{font-size:10.5px; font-weight:700; color:var(--dim); line-height:1.5}
+.progress{height:6px; border-radius:3px; background:#f1ecfb; overflow:hidden; display:none}
+.progress.show{display:block}
+.progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,#8b5cf6,#0ea5a4); transition:width .2s}
+
+/* tuning */
+details.tune{border-radius:var(--r); border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow); overflow:hidden}
+details.tune>summary{
+  list-style:none; cursor:pointer; padding:15px; display:flex; align-items:center; gap:8px; font-size:15px; font-weight:900; letter-spacing:-.03em;
+}
+details.tune>summary::-webkit-details-marker{display:none}
+details.tune>summary .chev{margin-left:auto; font-size:11px; color:var(--dim); transition:transform .2s; font-weight:900}
+details.tune[open]>summary .chev{transform:rotate(180deg)}
+.tune-body{padding:0 15px 16px; display:flex; flex-direction:column; gap:14px}
+.tune-sec{display:flex; flex-direction:column; gap:8px}
+.tune-sec>h3{font-size:11.5px; font-weight:900; color:var(--dim); letter-spacing:.02em}
+.sl{display:grid; grid-template-columns:1fr auto; gap:2px 8px; align-items:center; font-size:12px; font-weight:800}
+.sl .lb{color:var(--ink); display:flex; align-items:center; gap:5px}
+.sl .lb i{width:7px; height:7px; border-radius:50%}
+.sl .vl{font-variant-numeric:tabular-nums; color:var(--muted); font-size:11.5px; font-weight:900; text-align:right}
+.sl input[type=range]{grid-column:1 / -1; -webkit-appearance:none; appearance:none; width:100%; height:20px; background:transparent; accent-color:var(--accent); margin:0}
+.sl input[type=range]::-webkit-slider-runnable-track{height:5px; border-radius:3px; background:#eee7fb}
+.sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:17px; height:17px; margin-top:-6px; border-radius:50%; background:#fff; border:2.5px solid var(--accent); box-shadow:0 2px 6px rgba(124,58,237,.25)}
+.sl input[type=range]::-moz-range-track{height:5px; border-radius:3px; background:#eee7fb}
+.sl input[type=range]::-moz-range-thumb{width:15px; height:15px; border-radius:50%; background:#fff; border:2.5px solid var(--accent)}
+.tog{display:flex; align-items:center; gap:9px; font-size:12px; font-weight:800; color:var(--ink); cursor:pointer; padding:2px 0}
+.tog input{appearance:none; -webkit-appearance:none; width:38px; height:22px; border-radius:999px; background:#e3daf6; position:relative; flex:none; margin:0; transition:background .18s; cursor:pointer}
+.tog input::after{content:''; position:absolute; top:2.5px; left:2.5px; width:17px; height:17px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.18); transition:transform .18s}
+.tog input:checked{background:linear-gradient(135deg,#8b5cf6,#6366f1)}
+.tog input:checked::after{transform:translateX(16px)}
+.tog .th{margin-left:auto; font-size:10px; font-weight:800; color:var(--dim)}
+.mini-btn{min-height:36px; padding:0 12px; border-radius:11px; font-size:12px; font-weight:900; border:1px solid var(--line2); background:#fff; color:var(--muted)}
+.tune-foot{display:flex; gap:8px; flex-wrap:wrap}
+
+/* footer / toast */
+.foot{display:flex; flex-direction:column; gap:6px; padding:6px 4px 0; font-size:11px; font-weight:700; color:var(--dim); line-height:1.6}
+.foot .lockline{color:#7c6ba8}
+.toast{
+  position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translate(-50%,18px);
+  background:#2b2150; color:#fff; font-size:12.5px; font-weight:800; padding:10px 16px; border-radius:999px;
+  box-shadow:0 10px 26px rgba(43,33,80,.3); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:60; max-width:88vw; text-align:center;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+@media (min-width:920px){
+  .wrap{max-width:1040px; padding:22px 22px 34px; gap:16px}
+  .hd h1{font-size:32px}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start}
+  .col{gap:16px}
+  .col.span2{grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start}
+  .donut{width:224px; height:224px}
+  .cmp-item .donut{margin:0 auto}
+}
+@media (max-width:380px){
+  .hd h1{font-size:24px}
+  .donut{width:196px; height:196px}
+  .preset-row{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:56px 1fr 52px}
+  .bar-name{font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hd">
+    <div class="lockbadge">🔒 현호 님 전용 비공개 테스트실 · 외부 공유 금지</div>
+    <h1>발성 <span class="grad">비빔밥</span> 테스트실</h1>
+    <p class="sub"><b>깊은 · 앞 · 위</b> 3색 공명 재료를 섞어, 내 목소리 레시피를 찾는 실험실</p>
+  </header>
+
+  <div class="grid">
+
+    <!-- ============ LEFT COLUMN ============ -->
+    <div class="col">
+
+      <!-- 1. mic -->
+      <section class="card" id="cardMic">
+        <div class="card-hd"><span class="num">1</span><h2>마이크 · 10cm 영점</h2><span class="meta" id="micMeta">꺼짐</span></div>
+        <div class="mic-state" id="micState"><span class="dot-live"></span><span id="micStateTxt">마이크가 꺼져 있어요</span></div>
+        <div class="dist">
+          <span class="ic">📏</span>
+          <p>입에서 <b>약 10cm</b>(주먹 한 개) 떼고 폰을 정면으로. 자동 볼륨 보정은 꺼 달라고 요청할게요.</p>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary wide" id="btnMic">🎤 마이크 켜기</button>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" id="btnCalib" disabled>🎯 2초 영점 맞추기</button>
+          <button class="btn ghost" id="btnSnap" disabled>📸 내 비빔밥 저장</button>
+        </div>
+        <div class="calib-info" id="calibInfo">아직 영점을 안 맞췄어요 · 평소 말소리 ‘아~’ 2초로 기준을 잡아요</div>
+      </section>
+
+      <!-- 2. live donut -->
+      <section class="card" id="cardLive">
+        <div class="card-hd"><span class="num">2</span><h2>지금 내 비빔밥</h2><span class="meta" id="liveMeta">실시간</span></div>
+        <div class="donut-wrap">
+          <div class="donut" id="liveDonut">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="gDeep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+                <linearGradient id="gFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5a4"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+                <linearGradient id="gTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+              </defs>
+              <circle class="track" cx="60" cy="60" r="44"/>
+              <circle class="seg" data-i="0" cx="60" cy="60" r="44" pathLength="100" stroke="url(#gDeep)" transform="rotate(-90 60 60)"/>
+              <circle class="seg" data-i="1" cx="60" cy="60" r="44" pathLength="100" stroke="url(#gFront)" transform="rotate(-90 60 60)"/>
+              <circle class="seg" data-i="2" cx="60" cy="60" r="44" pathLength="100" stroke="url(#gTop)" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="donut-center">
+              <span class="dc-lbl" id="liveLbl">지금</span>
+              <span class="dc-val" id="liveVal">—</span>
+              <span class="dc-sub" id="liveSub">마이크를 켜 주세요</span>
+            </div>
+          </div>
+
+          <div class="legend" id="liveLegend"></div>
+
+          <div class="gauge">
+            <div class="gauge-head">
+              <span>기준 대비</span><b id="gaugeVal">—</b><span id="gaugeUnit">dB</span>
+              <span class="pill idle" id="gaugePill">영점 전</span>
+            </div>
+            <div class="gauge-track">
+              <span class="z weak"></span><span class="z ok"></span><span class="z hot"></span>
+              <span class="gauge-marker" id="gaugeMarker"></span>
+            </div>
+            <div class="gauge-zones"><span>약함</span><span>적정</span><span>과압</span></div>
+            <div class="gauge-scale"><span>−12</span><span>0</span><span>+12 dB</span></div>
+            <div class="gauge-abs">지금 마이크 음량 <b id="absDbfs">—</b> dBFS</div>
+          </div>
+        </div>
+        <div class="feedback" id="liveFeedback">
+          <span class="em">🥢</span>
+          <p>마이크를 켜면 <b>3색 재료가 실시간으로</b> 채워져요. 먼저 영점을 맞추면 볼륨 게이지도 살아나요.</p>
+        </div>
+        <p class="note" id="shimmerNote" hidden>심화 배음(2.6–5kHz · 사골동·벌집굴 참고): <b id="shimmerVal">—</b></p>
+      </section>
+
+    </div>
+
+    <!-- ============ RIGHT COLUMN ============ -->
+    <div class="col">
+
+      <!-- 3. compare -->
+      <section class="card" id="cardCompare">
+        <div class="card-hd"><span class="num">3</span><h2>목표 vs 내 비빔밥</h2><span class="meta" id="cmpMeta">나란히 보기</span></div>
+        <div class="cmp-donuts">
+          <div class="cmp-item">
+            <div class="donut sm" id="tgtDonut">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="track" cx="60" cy="60" r="44"/>
+                <circle class="seg" data-i="0" cx="60" cy="60" r="44" pathLength="100" stroke="url(#gDeep)" transform="rotate(-90 60 60)"/>
+                <circle class="seg" data-i="1" cx="60" cy="60" r="44" pathLength="100" stroke="url(#gFront)" transform="rotate(-90 60 60)"/>
+                <circle class="seg" data-i="2" cx="60" cy="60" r="44" pathLength="100" stroke="url(#gTop)" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div class="donut-center"><span class="dc-lbl">목표</span><span class="dc-val" id="tgtVal">—</span><span class="dc-sub" id="tgtSub">레시피</span></div>
+            </div>
+            <div class="cmp-cap">목표 레시피<b id="tgtName">김범수 스타일</b></div>
+          </div>
+          <div class="vs">VS</div>
+          <div class="cmp-item">
+            <div class="donut sm" id="mineDonut">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="track" cx="60" cy="60" r="44"/>
+                <circle class="seg" data-i="0" cx="60" cy="60" r="44" pathLength="100" stroke="url(#gDeep)" transform="rotate(-90 60 60)"/>
+                <circle class="seg" data-i="1" cx="60" cy="60" r="44" pathLength="100" stroke="url(#gFront)" transform="rotate(-90 60 60)"/>
+                <circle class="seg" data-i="2" cx="60" cy="60" r="44" pathLength="100" stroke="url(#gTop)" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div class="donut-center"><span class="dc-lbl">내 목소리</span><span class="dc-val" id="mineVal">—</span><span class="dc-sub" id="mineSub">측정 전</span></div>
+            </div>
+            <div class="cmp-cap">내 비빔밥<b id="mineName">아직 없음</b></div>
+          </div>
+        </div>
+
+        <div class="bar-legend"><span class="k"><span class="sw t"></span>목표 지점</span><span class="k"><span class="sw" style="background:linear-gradient(90deg,#a78bfa,#8b5cf6)"></span>내 비율</span><span class="k" style="margin-left:auto">%p 차이</span></div>
+        <div class="bars" id="cmpBars"></div>
+        <table class="dbt" id="dbTable"></table>
+
+        <div class="feedback" id="cmpFeedback">
+          <span class="em">🥄</span>
+          <p id="cmpFeedbackTxt">레시피를 고르고 마이크를 켜면, <b>어느 재료가 부족한지</b> 한 줄로 알려드려요.</p>
+        </div>
+      </section>
+
+      <!-- 4. presets -->
+      <section class="card" id="cardPresets">
+        <div class="card-hd"><span class="num">4</span><h2>롤모델 레시피</h2><span class="meta">누르면 목표로</span></div>
+        <div class="preset-row" id="presetRow"></div>
+        <div class="preset-desc" id="presetDesc"></div>
+        <p class="note">※ 실제 가수 음원을 분석한 값이 아니라, <b>트레이닝용 목표 가이드</b>예요. 스타일의 결을 비율로 옮긴 참고치이고, 5번에서 직접 조절할 수 있어요.</p>
+      </section>
+
+    </div>
+
+    <!-- ============ FULL WIDTH ============ -->
+    <div class="col span2">
+
+      <!-- 5. teacher file -->
+      <section class="card" id="cardFile">
+        <div class="card-hd"><span class="num">5</span><h2>선생님 기준 음원 · 내 목소리 비교</h2><span class="meta">mp3 · wav · m4a</span></div>
+        <div class="filebox">
+          <label class="filebtn" id="fileBtn"><span id="fileBtnTxt">🎧 선생님 음원 파일 고르기</span><input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac"></label>
+          <div class="progress" id="prog"><i id="progBar"></i></div>
+          <div class="fileresult" id="fileResult">
+            <div class="fres-top">
+              <div class="donut sm" id="fileDonut" style="width:104px;height:104px">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="track" cx="60" cy="60" r="44"/>
+                  <circle class="seg" data-i="0" cx="60" cy="60" r="44" pathLength="100" stroke="url(#gDeep)" transform="rotate(-90 60 60)"/>
+                  <circle class="seg" data-i="1" cx="60" cy="60" r="44" pathLength="100" stroke="url(#gFront)" transform="rotate(-90 60 60)"/>
+                  <circle class="seg" data-i="2" cx="60" cy="60" r="44" pathLength="100" stroke="url(#gTop)" transform="rotate(-90 60 60)"/>
+                </svg>
+                <div class="donut-center"><span class="dc-lbl">분석</span><span class="dc-val" id="fileVal" style="font-size:18px">—</span><span class="dc-sub" id="fileSub">대기</span></div>
+              </div>
+              <div class="fres-info">
+                <div class="fres-name" id="fileName">—</div>
+                <div class="fres-meta" id="fileMeta"></div>
+                <div class="fres-meta" id="fileBands"></div>
+              </div>
+            </div>
+            <div class="btnrow">
+              <button class="btn primary" id="btnUseFile">🎯 이걸 목표 레시피로</button>
+              <button class="btn ghost" id="btnClearFile" style="flex:0 0 auto;min-width:74px">지우기</button>
+            </div>
+          </div>
+        </div>
+        <p class="note">파일은 <b>이 기기 안에서만</b> 분석하고 어디에도 올리지 않아요. 앞 60초의 유성 구간을 평균 내 3색 비율로 바꿔요.</p>
+      </section>
+
+      <!-- 6. tuning -->
+      <details class="tune" id="tunePanel">
+        <summary><span class="num">6</span>미세 조정 (주파수 경계 · 목표 비율)<span class="chev">▼</span></summary>
+        <div class="tune-body">
+          <div class="tune-sec">
+            <h3>주파수 경계 (Hz)</h3>
+            <div class="sl"><span class="lb"><i style="background:#6366f1"></i>깊은 울림 시작</span><span class="vl" id="vE0">300</span><input type="range" id="e0" min="150" max="450" step="10"></div>
+            <div class="sl"><span class="lb"><i style="background:#6366f1"></i>깊은 / 앞 경계</span><span class="vl" id="vE1">600</span><input type="range" id="e1" min="400" max="900" step="10"></div>
+            <div class="sl"><span class="lb"><i style="background:#10b981"></i>앞 / 위 경계</span><span class="vl" id="vE2">1200</span><input type="range" id="e2" min="800" max="1800" step="10"></div>
+            <div class="sl"><span class="lb"><i style="background:#f59e0b"></i>위 울림 끝</span><span class="vl" id="vE3">2600</span><input type="range" id="e3" min="2000" max="4000" step="20"></div>
+            <p class="note">초기값은 2026-11-26 현호 님 녹음에서 잰 무게중심(접형골동 443 · 상악동 580 · 전두동 1,043Hz)을 참고한 출발선이에요. 마음에 안 들면 그대로 밀어 보세요.</p>
+          </div>
+          <div class="tune-sec">
+            <h3>목표 비율 (%)</h3>
+            <div class="sl"><span class="lb"><i style="background:#6366f1"></i>깊은 울림</span><span class="vl" id="vT0">44%</span><input type="range" id="t0" min="0" max="100" step="1"></div>
+            <div class="sl"><span class="lb"><i style="background:#10b981"></i>앞 울림</span><span class="vl" id="vT1">32%</span><input type="range" id="t1" min="0" max="100" step="1"></div>
+            <div class="sl"><span class="lb"><i style="background:#f59e0b"></i>위 울림</span><span class="vl" id="vT2">24%</span><input type="range" id="t2" min="0" max="100" step="1"></div>
+            <p class="note" id="tuneSum">합계가 100이 아니면 자동으로 비율로 맞춰 보여줘요.</p>
+          </div>
+          <div class="tune-sec">
+            <h3>표시 옵션</h3>
+            <label class="tog"><input type="checkbox" id="optShimmer"><span>심화 배음 참고선 (2.6–5kHz · 사골동·벌집굴)</span><span class="th" id="shimmerTh">끔</span></label>
+            <label class="tog"><input type="checkbox" id="optTilt"><span>저역 편중 보정 (1/√f)</span><span class="th" id="tiltTh">끔</span></label>
+            <p class="note">저역은 원래 에너지가 크게 잡혀요. 이 옵션을 켜면 대역의 중심 주파수로 나눠 ‘공명 균형’ 쪽으로 보정합니다.</p>
+          </div>
+          <div class="tune-foot">
+            <button class="mini-btn" id="btnResetTune">처음 프리셋으로 되돌리기</button>
+            <button class="mini-btn" id="btnResetAll">저장된 설정 모두 지우기</button>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="lockline">🔒 소리 분석은 100% 이 기기 안에서 (서버 전송 없음) · 이 페이지는 어디에도 링크하지 않은 비공개 주소예요</div>
+    <div>🎧 조용한 방에서, 이어폰 끼고 · 5분마다 1분 쉬기 · 목이 아프면 바로 멈추기</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+(function(){
+/* =========================================================
+   발성 비빔밥 테스트실 · v1 (2026-11-29)
+   - 3색 공명 밴드 실시간 비율/상대 dB
+   - 10cm 영점(2초) 캘리브레이션 후 기준 대비 dB 게이지
+   - 롤모델 프리셋 4종 + 선생님 음원 파일 분석
+   ========================================================= */
+
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const normalize = arr => {
+  const s = arr.reduce((a, b) => a + Math.max(0, b), 0);
+  if (s <= 0) return [100 / 3, 100 / 3, 100 / 3];
+  return arr.map(v => Math.max(0, v) / s * 100);
+};
+const fmt1 = v => (Math.round(v * 10) / 10).toFixed(1);
+const relDb = ratios => {
+  const mx = Math.max.apply(null, ratios);
+  return ratios.map(r => (r > 0 && mx > 0) ? 10 * Math.log10(r / mx) : -30);
+};
+
+const PALETTE = [
+  {key:'deep',  name:'깊은 울림', short:'깊은', sinus:'나비굴(접형골동)', color:'#6366f1', color2:'#8b5cf6', soft:'#eef0ff',
+   add:"‘으—’로 낮게, 가슴과 코 뒤(나비굴)가 울리는 느낌으로 3초"},
+  {key:'front', name:'앞 울림',  short:'앞',  sinus:'상악동',            color:'#0ea5a4', color2:'#10b981', soft:'#e6fbf4',
+   add:"‘냐—’로 코 옆(상악동)을 밝게, 말하듯 앞으로 던지기"},
+  {key:'top',   name:'위 울림',  short:'위',  sinus:'전두동',            color:'#f59e0b', color2:'#fbbf24', soft:'#fff7e2',
+   add:"‘이—’를 이마 쪽으로 밝게, 입을 조금 더 벌려 3초"}
+];
+
+/* 목표 레시피 프리셋 — 트레이닝용 가이드(실제 음원 분석 아님) */
+const PRESETS = [
+  {id:'kim', name:'김범수 스타일', ratios:[44,32,24],
+   desc:'<b>깊은 44 · 앞 32 · 위 24</b><br>저역을 단단히 받치고, 고음에서 위 울림을 얹는 타입. 편한 중저역은 깊게, 고음을 올릴 때 이마 쪽을 확 열어요. 힘은 빼고 바닥만 두껍게.'},
+  {id:'naeol', name:'나얼 스타일', ratios:[54,29,17],
+   desc:'<b>깊은 54 · 앞 29 · 위 17</b><br>어둡고 둥근 저역이 중심. 앞 울림은 살짝만, 위 울림은 눌러서 부드럽게. 세게 밀지 않고 공기감을 남기는 쪽이에요.'},
+  {id:'park', name:'박효신 스타일', ratios:[34,33,33],
+   desc:'<b>깊은 34 · 앞 33 · 위 33</b><br>세 재료를 고르게. 앞과 위를 함께 열어 링이 살아 있게 하고, 깊은 울림은 과하게 만들지 않아요. 고음에서 특히 위쪽이 살아나요.'},
+  {id:'lee', name:'이수 스타일', ratios:[36,30,34],
+   desc:'<b>깊은 36 · 앞 30 · 위 34</b><br>폭발하는 고음형. 위 울림을 크게 열고 깊은 울림으로 무게를 잡아요. 고음을 지를 때 배로 받치고 이마로 던지는 느낌.'}
+];
+
+const DEFAULTS = {edges:[300,600,1200,2600], shimmer:false, tilt:false};
+const STORE = 'yh-vocal-lab-v1';
+
+const state = {
+  edges: DEFAULTS.edges.slice(),
+  shimmer: false,
+  tilt: false,
+  target: {name: PRESETS[0].name, raw: PRESETS[0].ratios.slice(), source:'preset', presetId:'kim'},
+  teacher: null,     // {name, buckets:Float64Array, durSec, voicedSec, rmsDb, ratios}
+  mine: null,        // {ratios, relDb, dbfs, label, at}
+  calibRef: null,    // dBFS
+  micOn: false,
+  busy: false
+};
+
+/* ---------- storage ---------- */
+function save(){
+  try{
+    const o = {
+      edges: state.edges, shimmer: state.shimmer, tilt: state.tilt,
+      target: state.target,
+      teacher: state.teacher ? {name:state.teacher.name, buckets:Array.from(state.teacher.buckets), durSec:state.teacher.durSec, voicedSec:state.teacher.voicedSec, rmsDb:state.teacher.rmsDb, ratios:state.teacher.ratios} : null
+    };
+    localStorage.setItem(STORE, JSON.stringify(o));
+  }catch(e){ /* 저장 공간/프라이빗 모드 실패는 무시 */ }
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE); if(!raw) return false;
+    const o = JSON.parse(raw);
+    if (Array.isArray(o.edges) && o.edges.length === 4 && o.edges.every(n => typeof n === 'number')) state.edges = o.edges;
+    state.shimmer = !!o.shimmer; state.tilt = !!o.tilt;
+    if (o.target && Array.isArray(o.target.raw) && o.target.raw.length === 3) state.target = o.target;
+    if (o.teacher && Array.isArray(o.teacher.buckets)) {
+      state.teacher = Object.assign({}, o.teacher, {buckets: Float64Array.from(o.teacher.buckets)});
+    }
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ---------- toast ---------- */
+let toastT = 0;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ---------- donut ---------- */
+function paintDonut(root, ratios, opts){
+  opts = opts || {};
+  const segs = $$('.seg', root);
+  const total = ratios.reduce((a,b) => a + Math.max(0,b), 0);
+  let cum = 0;
+  segs.forEach((s, i) => {
+    const raw = total > 0 ? Math.max(0, ratios[i]) / total * 100 : 0;
+    const v = raw > 0 ? Math.max(raw, 0.9) : 0;
+    if (v <= 0) { s.setAttribute('stroke-dasharray', '0 100'); s.style.opacity = '0'; }
+    else {
+      const gap = v > 3 ? 1.1 : 0;
+      const len = Math.max(v - gap, 0.4);
+      s.setAttribute('stroke-dasharray', len + ' ' + (100 - len));
+      s.setAttribute('stroke-dashoffset', String(-cum));
+      s.style.opacity = total > 0 ? '1' : '0.15';
+    }
+    cum += raw;
+  });
+}
+
+/* =========================================================
+   LIVE AUDIO
+   ========================================================= */
+const SILENCE_RMS = 0.0035;
+const live = {
+  ac:null, stream:null, src:null, analyser:null, freq:null, time:null, raf:0,
+  ratios:[0,0,0], rel:[-30,-30,-30], dbfs:-100, ema:null, hasSignal:false,
+  history:[], lastUI:0, lastCmp:0, paused:false, shimmerPct:0
+};
+
+function bandPower(freqDb, lo, hi, binHz){
+  const n = freqDb.length;
+  const a = clamp(Math.ceil(lo / binHz), 1, n - 1);
+  const b = clamp(Math.floor(hi / binHz), a, n - 1);
+  let s = 0;
+  for (let i = a; i <= b; i++){
+    const db = Math.max(-120, Math.min(0, freqDb[i]));
+    s += Math.pow(10, db / 10);
+  }
+  return s;
+}
+
+function bandsNow(){
+  return [
+    {lo: state.edges[0], hi: state.edges[1]},
+    {lo: state.edges[1], hi: state.edges[2]},
+    {lo: state.edges[2], hi: state.edges[3]}
+  ];
+}
+
+function measureFrame(){
+  const a = live.analyser; if (!a) return null;
+  a.getFloatTimeDomainData(live.time);
+  let sum = 0, peak = 0;
+  const td = live.time;
+  for (let i = 0; i < td.length; i++){ const v = td[i]; sum += v * v; const av = v < 0 ? -v : v; if (av > peak) peak = av; }
+  const rms = Math.sqrt(sum / td.length);
+  a.getFloatFrequencyData(live.freq);
+  const binHz = live.ac.sampleRate / a.fftSize;
+  const bands = bandsNow();
+  const en = bands.map(b => {
+    let e = bandPower(live.freq, b.lo, b.hi, binHz);
+    if (state.tilt){ const c = Math.sqrt(b.lo * b.hi); e = e / Math.sqrt(c / 600); }
+    return e;
+  });
+  let shim = 0;
+  if (state.shimmer) shim = bandPower(live.freq, 2600, 5000, binHz);
+  return {rms, peak, dbfs: 20 * Math.log10(rms + 1e-9), en, shim};
+}
+
+function loop(ts){
+  if (!live.micOn){ live.raf = 0; return; }
+  live.raf = requestAnimationFrame(loop);
+  const m = measureFrame(); if (!m) return;
+  live.dbfs = m.dbfs;
+  live.ema = (live.ema == null) ? m.dbfs : (live.ema * 0.86 + m.dbfs * 0.14);
+  const total = m.en[0] + m.en[1] + m.en[2];
+  const sig = m.rms > SILENCE_RMS && total > 1e-10;
+  live.hasSignal = sig;
+  if (sig){
+    const r = m.en.map(e => e / total * 100);
+    live.ratios = live.ratios[0] === 0 && live.ratios[1] === 0 ? r.slice() : live.ratios.map((v, i) => v * 0.72 + r[i] * 0.28);
+    live.rel = relDb(live.ratios);
+    if (!live.paused){
+      live.history.push({ratios: live.ratios.slice(), rel: live.rel.slice(), dbfs: live.dbfs, t: ts});
+      if (live.history.length > 60) live.history.shift();
+    }
+  }
+  if (state.shimmer){
+    const t3 = total + m.shim;
+    live.shimmerPct = t3 > 0 ? m.shim / t3 * 100 : 0;
+  }
+  if (ts - live.lastUI > 90){ live.lastUI = ts; renderLive(); }
+  if (ts - live.lastCmp > 420){ live.lastCmp = ts; renderCompare(); }
+}
+
+async function startMic(){
+  if (live.micOn) return true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    toast('이 브라우저에선 마이크를 쓸 수 없어요. https 주소로 열어 주세요.');
+    return false;
+  }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: {autoGainControl:false, noiseSuppression:false, echoCancellation:false, channelCount:{ideal:1}},
+      video: false
+    });
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ac = new AC();
+    if (ac.state === 'suspended') { try { await ac.resume(); } catch(e){} }
+    const src = ac.createMediaStreamSource(stream);
+    const analyser = ac.createAnalyser();
+    analyser.fftSize = 4096;
+    analyser.smoothingTimeConstant = 0.55;
+    analyser.minDecibels = -120;
+    analyser.maxDecibels = -10;
+    src.connect(analyser);
+    live.ac = ac; live.stream = stream; live.src = src; live.analyser = analyser;
+    live.freq = new Float32Array(analyser.frequencyBinCount);
+    live.time = new Float32Array(analyser.fftSize);
+    live.micOn = true; live.ema = null; live.history = []; live.hasSignal = false;
+    // 실제 적용된 제약 확인 (브라우저가 무시할 수 있음)
+    let applied = '';
+    try{
+      const tr = stream.getAudioTracks()[0];
+      const st = tr && tr.getSettings ? tr.getSettings() : {};
+      if (st.sampleRate) applied = ' · ' + Math.round(st.sampleRate / 100) / 10 + 'kHz';
+    }catch(e){}
+    setMicUI(true, applied);
+    if (!live.raf) live.raf = requestAnimationFrame(loop);
+    renderLive();
+    return true;
+  }catch(err){
+    live.micOn = false;
+    const n = err && err.name || '';
+    if (n === 'NotAllowedError' || n === 'SecurityError') toast('마이크 권한이 필요해요. 주소창 옆 자물쇠에서 허용해 주세요.');
+    else if (n === 'NotFoundError' || n === 'OverconstrainedError') toast('마이크를 찾지 못했어요. 다른 앱이 쓰고 있는지 확인해 주세요.');
+    else toast('마이크를 켜지 못했어요: ' + (err && err.message ? err.message : n));
+    return false;
+  }
+}
+
+function stopMic(){
+  // 마지막 측정값이 있으면 비교 화면이 비지 않게 남겨 둔다
+  if (!state.mine && live.ratios[0] + live.ratios[1] + live.ratios[2] > 0){
+    const r = normalize(live.ratios);
+    state.mine = {ratios:r, rel:relDb(r), dbfs:live.dbfs, label:'마지막 측정', at:Date.now()};
+  }
+  live.micOn = false;
+  if (live.raf) { cancelAnimationFrame(live.raf); live.raf = 0; }
+  try{ if (live.stream) live.stream.getTracks().forEach(t => t.stop()); }catch(e){}
+  try{ if (live.ac) live.ac.close(); }catch(e){}
+  live.stream = null; live.ac = null; live.analyser = null; live.src = null;
+  live.hasSignal = false; live.ratios = [0,0,0]; live.ema = null; live.history = [];
+  setMicUI(false, '');
+  renderLive(); renderCompare();
+}
+
+function setMicUI(on, extra){
+  const st = $('#micState'), txt = $('#micStateTxt'), meta = $('#micMeta');
+  st.classList.toggle('on', on);
+  txt.textContent = on ? ('마이크 켜짐 · 실시간 듣는 중' + (extra || '')) : '마이크가 꺼져 있어요';
+  meta.textContent = on ? '켜짐' : '꺼짐';
+  $('#btnMic').textContent = on ? '⏹ 마이크 끄기' : '🎤 마이크 켜기';
+  $('#btnMic').classList.toggle('primary', !on);
+  $('#btnMic').classList.toggle('ghost', on);
+  $('#btnCalib').disabled = !on;
+  $('#btnSnap').disabled = !on;
+  setCalibBtn();
+}
+function setCalibBtn(){
+  const b = $('#btnCalib');
+  const need = live.micOn && state.calibRef == null;
+  b.classList.toggle('primary', need);
+  b.classList.toggle('ghost', !need);
+}
+
+/* ---------- calibration ---------- */
+async function calibrate(){
+  if (!live.micOn){ toast('먼저 마이크를 켜 주세요'); return; }
+  if (state.busy) return;
+  state.busy = true;
+  const btn = $('#btnCalib');
+  btn.disabled = true; btn.textContent = '🎙 지금 “아~” …';
+  $('#micState').classList.add('calib');
+  $('#micStateTxt').textContent = '2초 영점 맞추는 중 · “아~”';
+  const samples = [];
+  const t0 = performance.now();
+  await new Promise(res => {
+    const tick = () => {
+      const m = measureFrame();
+      if (m && m.rms > SILENCE_RMS) samples.push(m.dbfs);
+      if (performance.now() - t0 < 2050) requestAnimationFrame(tick); else res();
+    };
+    tick();
+  });
+  $('#micState').classList.remove('calib');
+  state.busy = false;
+  // 앞 15%는 버리고, 상·하위 10% 잘라 평균
+  const keep = samples.length > 12 ? samples.slice(Math.floor(samples.length * 0.15)) : samples;
+  if (keep.length < 8){
+    btn.disabled = false; btn.textContent = '🎯 2초 영점 맞추기';
+    $('#calibInfo').textContent = '소리가 너무 작았어요 · 10cm에서 “아~”를 조금 더 크게, 다시 한 번';
+    $('#micStateTxt').textContent = '마이크 켜짐 · 실시간 듣는 중';
+    toast('영점 실패 · 소리가 작았어요. 다시 해 볼까요?');
+    renderLive();
+    return;
+  }
+  const sorted = keep.slice().sort((a, b) => a - b);
+  const trim = Math.floor(sorted.length * 0.1);
+  const core = sorted.slice(trim, sorted.length - trim || sorted.length);
+  const avg = core.reduce((a, b) => a + b, 0) / core.length;
+  state.calibRef = avg;
+  btn.disabled = false; btn.textContent = '🎯 2초 영점 다시 맞추기';
+  $('#calibInfo').innerHTML = '<span class="okmark">✓ 영점 완료</span> · 기준 음량 <b>' + fmt1(avg) + ' dBFS</b> (10cm “아~” 평균)';
+  $('#micStateTxt').textContent = '마이크 켜짐 · 실시간 듣는 중';
+  setCalibBtn();
+  toast('영점 완료 · 이제 볼륨 게이지가 기준 대비로 움직여요');
+  renderLive();
+}
+
+/* ---------- snapshot ---------- */
+function snapshotMine(){
+  const now = performance.now();
+  const recent = live.history.filter(h => now - h.t < 3200 && h.ratios[0] + h.ratios[1] + h.ratios[2] > 0);
+  if (recent.length < 5){ toast('소리를 조금 더 내고(“아~”) 다시 눌러 주세요'); return; }
+  const avg = [0,0,0];
+  recent.forEach(h => h.ratios.forEach((v, i) => avg[i] += v));
+  const ratios = normalize(avg);
+  const dbfs = recent.reduce((a, h) => a + h.dbfs, 0) / recent.length;
+  state.mine = {ratios, rel: relDb(ratios), dbfs, label:'내 목소리 (저장)', at: Date.now(), name: '내 목소리 (저장)'};
+  renderCompare(); renderLive();
+  toast('내 비빔밥을 저장했어요 · 목표와 비교해 볼까요');
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function currentMine(){
+  if (live.micOn && live.hasSignal && !live.paused) return {ratios: live.ratios, rel: live.rel, dbfs: live.dbfs, live:true};
+  if (state.mine) return {ratios: state.mine.ratios, rel: state.mine.rel, dbfs: state.mine.dbfs, live:false};
+  return null;
+}
+function targetRatios(){ return normalize(state.target.raw); }
+
+function renderLive(){
+  const d = $('#liveDonut');
+  const has = live.micOn && live.hasSignal;
+  const ratios = has ? normalize(live.ratios) : [0,0,0];
+  paintDonut(d, ratios);
+
+  let bi = 0; ratios.forEach((v, i) => { if (v > ratios[bi]) bi = i; });
+  $('#liveVal').innerHTML = has ? (Math.round(ratios[bi]) + '<small>%</small>') : '—';
+  $('#liveSub').textContent = has ? (PALETTE[bi].name) : (live.micOn ? '소리를 내면 채워져요' : '마이크를 켜 주세요');
+  $('#liveLbl').textContent = has ? '지금' : '대기';
+  $('#liveMeta').textContent = has ? '실시간' : (live.micOn ? '무음' : '꺼짐');
+
+  // legend
+  const lg = $('#liveLegend');
+  lg.innerHTML = PALETTE.map((p, i) => {
+    const v = has ? ratios[i] : 0;
+    return '<div class="lg-row"><span class="lg-dot" style="background:' + p.color + '"></span>' +
+      '<span class="lg-name">' + p.name + '</span>' +
+      '<span class="lg-hz">' + Math.round(state.edges[i]) + '–' + Math.round(state.edges[i+1]) + 'Hz</span>' +
+      '<span class="lg-val">' + (has ? Math.round(v) : '–') + '<span class="pp">%</span></span></div>';
+  }).join('');
+
+  // shimmer
+  const sn = $('#shimmerNote');
+  if (state.shimmer){ sn.hidden = false; $('#shimmerVal').textContent = has ? (fmt1(live.shimmerPct) + '%') : '—'; }
+  else sn.hidden = true;
+
+  // gauge
+  $('#absDbfs').textContent = (live.micOn && live.dbfs > -90) ? fmt1(live.dbfs) : '—';
+  const marker = $('#gaugeMarker'), pv = $('#gaugePill'), gv = $('#gaugeVal');
+  if (state.calibRef != null && live.micOn){
+    const delta = (live.ema == null ? live.dbfs : live.ema) - state.calibRef;
+    gv.textContent = (delta >= 0 ? '+' : '−') + fmt1(Math.abs(delta));
+    marker.classList.add('show');
+    marker.style.left = (((clamp(delta, -12, 12) + 12) / 24) * 100) + '%';
+    let cls, txt;
+    if (!live.hasSignal){ cls='idle'; txt='소리 없음'; }
+    else if (delta < -6){ cls='weak'; txt='약함'; }
+    else if (delta <= 3){ cls='ok'; txt='적정'; }
+    else if (delta <= 8){ cls='warm'; txt='조금 과압'; }
+    else { cls='hot'; txt='과압'; }
+    pv.className = 'pill ' + cls; pv.textContent = txt;
+  } else {
+    gv.textContent = '—'; marker.classList.remove('show');
+    pv.className = 'pill idle'; pv.textContent = state.calibRef != null ? '마이크 꺼짐' : '영점 전';
+  }
+
+  // live feedback
+  const fb = $('#liveFeedback');
+  const m = currentMine(), t = targetRatios();
+  if (!live.micOn){
+    fb.innerHTML = '<span class="em">🥢</span><p>마이크를 켜면 <b>3색 재료가 실시간으로</b> 채워져요. 먼저 영점을 맞추면 볼륨 게이지도 살아나요.</p>';
+  } else if (!live.hasSignal){
+    fb.innerHTML = '<span class="em">🔇</span><p>아직 소리가 들이지 않아요. 10cm에서 <b>“아~”</b>를 편하게 3초 내 봐요.</p>';
+  } else if (!m){
+    fb.innerHTML = '<span class="em">🥢</span><p>재료가 채워지고 있어요.</p>';
+  } else {
+    const r = feedbackOf(t, normalize(m.ratios));
+    fb.innerHTML = '<span class="em">' + r.em + '</span><p>' + r.short.replace(/ <b class="hi">/g,' <b class="hi">') + '</p>';
+  }
+}
+
+function feedbackOf(target, mine){
+  const diffs = target.map((v, i) => v - mine[i]);
+  let bi = 0; diffs.forEach((v, i) => { if (v > diffs[bi]) bi = i; });
+  const max = diffs[bi];
+  const worstLow = diffs.reduce((acc, v, i) => v < acc.v ? {v, i} : acc, {v: 0, i: 0});
+  const nm = PALETTE;
+  if (Math.abs(max) <= 2.5 && Math.abs(worstLow.v) <= 2.5){
+    return {em:'✨', short:'세 재료가 목표와 <b class="hi">아주 고르게</b> 섞였어요! 지금 느낌을 몸으로 기억해 두세요.', key:'ok'};
+  }
+  if (max >= 2.5){
+    const p = nm[bi];
+    const strong = max >= 10;
+    return {em:'🥄', short:'지금 <b class="hi">' + p.name + '</b>이 목표보다 <b>' + fmt1(max) + '%p</b> ' + (strong ? '훨씬 부족해요' : '약해요') + '. ' + p.add + '.', key:p.key, bi:bi, need:max};
+  }
+  const p = nm[worstLow.i];
+  return {em:'🍚', short:'지금 <b class="hi">' + p.name + '</b>이 목표보다 <b>' + fmt1(-worstLow.v) + '%p</b> 많아요. 그 재료를 살짝 줄이고 나머지를 조금 더 얹어 볼까요?', key:p.key, bi:worstLow.i, over:true};
+}
+
+function renderCompare(){
+  const t = targetRatios();
+  const m0 = currentMine();
+  const m = m0 ? normalize(m0.ratios) : null;
+  const tRel = relDb(t);
+
+  paintDonut($('#tgtDonut'), t);
+  let tbi = 0; t.forEach((v,i)=>{ if(v>t[tbi]) tbi=i; });
+  $('#tgtVal').innerHTML = Math.round(t[tbi]) + '<small>%</small>';
+  $('#tgtSub').textContent = PALETTE[tbi].name;
+  $('#tgtName').textContent = state.target.name;
+
+  if (m){
+    paintDonut($('#mineDonut'), m);
+    let mbi = 0; m.forEach((v,i)=>{ if(v>m[mbi]) mbi=i; });
+    $('#mineVal').innerHTML = Math.round(m[mbi]) + '<small>%</small>';
+    $('#mineSub').textContent = m0.live ? '실시간' : '저장됨';
+    $('#mineName').textContent = m0.live ? '내 목소리 (실시간)' : '내 목소리 (저장)';
+  } else {
+    paintDonut($('#mineDonut'), [0,0,0]);
+    $('#mineVal').textContent = '—';
+    $('#mineSub').textContent = '측정 전';
+    $('#mineName').textContent = '아직 없음';
+  }
+
+  // bars
+  const bars = $('#cmpBars');
+  bars.innerHTML = PALETTE.map((p, i) => {
+    const tv = t[i], mv = m ? m[i] : null;
+    const diff = m ? (mv - tv) : null;
+    const diffTxt = m ? ((diff >= 0 ? '+' : '−') + fmt1(Math.abs(diff))) : '–';
+    return '<div class="bar-row">' +
+      '<div class="bar-name"><i style="background:' + p.color + '"></i>' + p.short + '</div>' +
+      '<div class="bar-track"><span class="bar-fill" style="width:' + (m ? mv : 0) + '%;background:linear-gradient(90deg,' + p.color + 'AA,' + p.color + ')"></span>' +
+        '<span class="bar-tick" style="left:calc(' + tv + '% - 1px)"></span></div>' +
+      '<div class="bar-val">' + diffTxt + '</div>' +
+      '</div>';
+  }).join('');
+
+  // dB table
+  const mRel = m ? relDb(m) : null;
+  const tb = $('#dbTable');
+  tb.innerHTML = '<tr><th>재료별 상대 dB</th><th>목표</th><th>내</th><th>차이</th></tr>' +
+    PALETTE.map((p, i) => {
+      const d = mRel ? (tRel[i] - mRel[i]) : null;
+      const cls = d == null ? '' : (d > 0.3 ? 'pos' : (d < -0.3 ? 'neg' : ''));
+      return '<tr><td><span style="color:' + p.color + '">●</span> ' + p.short + '</td>' +
+        '<td>' + (tRel[i] >= 0 ? '0.0' : '−' + fmt1(-tRel[i])) + '</td>' +
+        '<td>' + (mRel ? (mRel[i] >= 0 ? '0.0' : '−' + fmt1(-mRel[i])) : '–') + '</td>' +
+        '<td class="' + cls + '">' + (d == null ? '–' : (d >= 0 ? '+' : '−') + fmt1(Math.abs(d))) + '</td></tr>';
+    }).join('');
+
+  // feedback
+  const el = $('#cmpFeedbackTxt');
+  if (!m){
+    el.innerHTML = '레시피를 고르고 마이크를 켜면, <b>어느 재료가 부족한지</b> 한 줄로 알려드려요.';
+  } else {
+    const r = feedbackOf(t, m);
+    el.innerHTML = r.short;
+  }
+}
+
+/* ---------- presets ---------- */
+function renderPresets(){
+  const row = $('#presetRow');
+  const items = PRESETS.slice();
+  row.innerHTML = items.map(p => {
+    const ns = normalize(p.ratios);
+    const on = state.target.source === 'preset' && state.target.presetId === p.id;
+    return '<button class="preset' + (on ? ' on' : '') + '" data-preset="' + p.id + '">' +
+      '<span class="pn">' + (on ? '<span class="ck">✔</span> ' : '') + p.name + '</span>' +
+      '<span class="dots">' + PALETTE.map((c, i) => '<i style="flex:' + ns[i] + ';background:' + c.color + '"></i>').join('') + '</span>' +
+      '<span class="pr">' + p.ratios.map(v => Math.round(v)).join(' · ') + '</span>' +
+      '</button>';
+  }).join('');
+  const cur = PRESETS.find(p => p.id === state.target.presetId && state.target.source === 'preset');
+  let desc;
+  if (state.target.source === 'teacher' && state.teacher){
+    const ns = targetRatios();
+    desc = '<span class="tag">선생님 음원</span><b>' + ns.map(v => Math.round(v)).join(' · ') + '</b> — ' + state.target.name + '<br>올려 주신 기준 음원에서 뽑은 비율이에요. 목소리를 그 쪽으로 데려가 보세요.';
+  } else if (state.target.source === 'custom'){
+    const ns = targetRatios();
+    desc = '<span class="tag">직접 만든 목표</span><b>' + ns.map(v => Math.round(v)).join(' · ') + '</b> — 6번 미세 조정에서 바꾼 값이에요.';
+  } else if (cur){ desc = cur.desc; }
+  else { const ns = targetRatios(); desc = '<b>' + ns.map(v => Math.round(v)).join(' · ') + '</b>'; }
+  $('#presetDesc').innerHTML = desc;
+}
+
+function setTargetPreset(id){
+  const p = PRESETS.find(x => x.id === id); if (!p) return;
+  state.target = {name: p.name, raw: p.ratios.slice(), source:'preset', presetId: id};
+  save(); renderPresets(); renderCompare(); renderLive(); syncTuneInputs();
+}
+
+/* =========================================================
+   FFT (파일 분석용)
+   ========================================================= */
+function makeFFT(n){
+  const bits = Math.log2(n) | 0;
+  const rev = new Uint32Array(n);
+  for (let i = 0; i < n; i++){
+    let r = 0, x = i;
+    for (let b = 0; b < bits; b++){ r = (r << 1) | (x & 1); x >>= 1; }
+    rev[i] = r;
+  }
+  const cosT = new Float64Array(n / 2), sinT = new Float64Array(n / 2);
+  for (let i = 0; i < n / 2; i++){ cosT[i] = Math.cos(2 * Math.PI * i / n); sinT[i] = -Math.sin(2 * Math.PI * i / n); }
+  const re = new Float64Array(n), im = new Float64Array(n);
+  return function(inRe, inIm){
+    for (let i = 0; i < n; i++){ const j = rev[i]; re[i] = inRe[j]; im[i] = inIm[j]; }
+    for (let size = 2; size <= n; size <<= 1){
+      const half = size >> 1, step = n / size;
+      for (let i = 0; i < n; i += size){
+        for (let k = 0, j = 0; k < half; k++, j += step){
+          const wr = cosT[j], wi = sinT[j];
+          const a = i + k, b = a + half;
+          const xr = re[b] * wr - im[b] * wi;
+          const xi = re[b] * wi + im[b] * wr;
+          re[b] = re[a] - xr; im[b] = im[a] - xi;
+          re[a] += xr; im[a] += xi;
+        }
+      }
+    }
+    return {re, im};
+  };
+}
+const FFT_N = 4096;
+const fft = makeFFT(FFT_N);
+const win = new Float64Array(FFT_N);
+for (let i = 0; i < FFT_N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (FFT_N - 1));
+const BUCKET = 50, N_BUCKETS = 200; // 0–10kHz
+
+async function analyzeAudioFile(file){
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') { try { await ctx.resume(); } catch(e){} }
+  const ab = await file.arrayBuffer();
+  const buf = await ctx.decodeAudioData(ab);
+  const sr = buf.sampleRate;
+  const chs = Math.min(2, buf.numberOfChannels);
+  const maxSamples = Math.min(buf.length, Math.floor(sr * 60));
+  // mono mix
+  const mono = new Float32Array(maxSamples);
+  for (let ch = 0; ch < chs; ch++){
+    const d = buf.getChannelData(ch);
+    for (let i = 0; i < maxSamples; i++) mono[i] += d[i] / chs;
+  }
+  // 프레임 RMS → 유성 구간 판단
+  const hop = 4096;
+  const frames = [];
+  let peakRms = 0;
+  for (let off = 0; off + FFT_N <= maxSamples; off += hop){
+    let s = 0, wrk = 0;
+    for (let i = 0; i < FFT_N; i++){ const v = mono[off + i]; s += v * v; const a = v < 0 ? -v : v; if (a > wrk) wrk = a; }
+    const rms = Math.sqrt(s / FFT_N);
+    if (rms > peakRms) peakRms = rms;
+    frames.push({off, rms, peak: wrk});
+  }
+  const thr = Math.max(0.003, peakRms * 0.15);
+  const buckets = new Float64Array(N_BUCKETS);
+  const voiced = [];
+  let done = 0;
+  let todo = frames.filter(f => f.rms > thr && f.peak < 0.998);
+  // 전부 클리핑에 걸러졌다면 클리핑 필터를 풀고 다시
+  if (!todo.length) todo = frames.filter(f => f.rms > Math.max(0.002, peakRms * 0.1));
+  const srcRe = new Float64Array(FFT_N), srcIm = new Float64Array(FFT_N);
+  const binHz = sr / FFT_N;
+  for (const f of todo){
+    for (let i = 0; i < FFT_N; i++){ srcRe[i] = mono[f.off + i] * win[i]; srcIm[i] = 0; }
+    const spec = fft(srcRe, srcIm);
+    const re = spec.re, im = spec.im;
+    for (let k = 1; k < FFT_N / 2; k++){
+      const p = re[k] * re[k] + im[k] * im[k];
+      const hz = k * binHz;
+      const bi = Math.floor(hz / BUCKET);
+      if (bi >= 0 && bi < N_BUCKETS) buckets[bi] += p;
+    }
+    voiced.push(f.rms);
+    done++;
+    if (done % 24 === 0){ setProgress(Math.min(0.95, done / Math.max(1, todo.length))); await new Promise(r => setTimeout(r, 0)); }
+  }
+  // 유성 구간 dBFS
+  const vRms = voiced.length ? voiced.reduce((a,b) => a + b, 0) / voiced.length : 0;
+  try{ ctx.close(); }catch(e){}
+  if (!voiced.length) throw new Error(frames.length ? '유성 구간을 찾지 못했어요 (너무 조용하거나 무음 파일)' : '파일이 너무 짧아요 (0.1초 이상)');
+  return {
+    buckets, sr, durSec: buf.duration,
+    voicedSec: voiced.length * hop / sr,
+    rmsDb: 20 * Math.log10(vRms + 1e-9),
+    frames: voiced.length
+  };
+}
+
+function bucketsToRatios(buckets){
+  const bands = bandsNow();
+  const en = bands.map(b => {
+    let s = 0;
+    const a = Math.max(0, Math.floor(b.lo / BUCKET));
+    const z = Math.min(N_BUCKETS - 1, Math.ceil(b.hi / BUCKET) - 1);
+    for (let k = a; k <= z; k++) s += buckets[k] || 0;
+    if (state.tilt){ const c = Math.sqrt(b.lo * b.hi); s = s / Math.sqrt(c / 600); }
+    return s;
+  });
+  const total = en[0] + en[1] + en[2];
+  if (!(total > 0)) return null;
+  return en.map(e => e / total * 100);
+}
+
+function setProgress(p){
+  const bar = $('#progBar');
+  $('#prog').classList.add('show');
+  bar.style.width = Math.round(p * 100) + '%';
+}
+
+/* ---------- file handling ---------- */
+async function handleFile(file){
+  if (!file) return;
+  const btn = $('#fileBtn');
+  btn.classList.add('busy');
+  $('#fileBtnTxt').textContent = '⏳ 분석 중…';
+  setProgress(0.03);
+  try{
+    const res = await analyzeAudioFile(file);
+    const ratios = bucketsToRatios(res.buckets);
+    if (!ratios) throw new Error('대역 에너지를 읽지 못했어요');
+    state.teacher = Object.assign({name: file.name}, res, {ratios});
+    state.target = {name: '선생님 기준 · ' + file.name.replace(/\.[^.]+$/, '').slice(0, 22), raw: ratios.slice(), source:'teacher'};
+    setProgress(1);
+    renderFileResult(); renderPresets(); renderCompare(); renderLive(); syncTuneInputs(); save();
+    toast('선생님 레시피로 세팅했어요 (' + ratios.map(v => Math.round(v)).join(' · ') + ')');
+  }catch(err){
+    toast('분석 실패: ' + (err && err.message ? err.message : '파일을 읽지 못했어요'));
+    console.error(err);
+    setProgress(0);
+  }finally{
+    btn.classList.remove('busy');
+    $('#fileBtnTxt').textContent = '🎧 선생님 음원 파일 고르기';
+    setTimeout(() => { $('#prog').classList.remove('show'); $('#progBar').style.width = '0%'; }, 700);
+    $('#fileInput').value = '';
+  }
+}
+
+function renderFileResult(){
+  const box = $('#fileResult');
+  if (!state.teacher){ box.classList.remove('show'); return; }
+  box.classList.add('show');
+  const t = state.teacher;
+  const r = normalize(t.ratios);
+  paintDonut($('#fileDonut'), r);
+  let bi = 0; r.forEach((v,i)=>{ if(v>r[bi]) bi=i; });
+  $('#fileVal').textContent = Math.round(r[bi]) + '%';
+  $('#fileSub').textContent = PALETTE[bi].short;
+  $('#fileName').textContent = t.name;
+  $('#fileMeta').innerHTML = '길이 ' + fmt1(t.durSec) + '초 · 유성 ' + fmt1(t.voicedSec) + '초 분석<br>평균 음량 ' + fmt1(t.rmsDb) + ' dBFS · 프레임 ' + t.frames;
+  $('#fileBands').innerHTML = PALETTE.map((p, i) => '<span style="color:' + p.color + ';font-weight:900">' + p.short + ' ' + Math.round(r[i]) + '%</span>').join(' · ');
+}
+
+/* =========================================================
+   TUNING UI
+   ========================================================= */
+function syncTuneInputs(){
+  const e = state.edges;
+  $('#e0').value = e[0]; $('#e1').value = e[1]; $('#e2').value = e[2]; $('#e3').value = e[3];
+  $('#vE0').textContent = Math.round(e[0]); $('#vE1').textContent = Math.round(e[1]);
+  $('#vE2').textContent = Math.round(e[2]); $('#vE3').textContent = Math.round(e[3]);
+  const t = normalize(state.target.raw);
+  ['t0','t1','t2'].forEach((id, i) => { $('#' + id).value = Math.round(state.target.raw[i]); $('#vT' + i).textContent = Math.round(t[i]) + '%'; });
+  $('#optShimmer').checked = state.shimmer; $('#optTilt').checked = state.tilt;
+  $('#shimmerTh').textContent = state.shimmer ? '켬' : '끔';
+  $('#tiltTh').textContent = state.tilt ? '켬' : '끔';
+  const s = state.target.raw.reduce((a,b)=>a+b,0);
+  $('#tuneSum').textContent = '지금 합계 ' + Math.round(s) + '% → 비율로 맞춰 ' + t.map(v=>Math.round(v)).join(' · ') + ' 로 보여줘요.';
+}
+
+function applyEdges(){
+  let e = state.edges.map(v => +v);
+  e[0] = clamp(Math.round(e[0]), 150, 450);
+  e[1] = clamp(Math.round(e[1]), 400, 900);
+  e[2] = clamp(Math.round(e[2]), 800, 1800);
+  e[3] = clamp(Math.round(e[3]), 2000, 4000);
+  if (e[1] <= e[0]) e[1] = e[0] + 50;
+  if (e[2] <= e[1]) e[2] = e[1] + 100;
+  if (e[3] <= e[2]) e[3] = e[2] + 200;
+  state.edges = e;
+  if (state.teacher){
+    const rr = bucketsToRatios(state.teacher.buckets);
+    if (rr){ state.teacher.ratios = rr; if (state.target.source === 'teacher') state.target.raw = rr.slice(); }
+  }
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+function bind(){
+  $('#btnMic').addEventListener('click', async () => {
+    if (live.micOn){ stopMic(); toast('마이크를 껐어요'); }
+    else { const ok = await startMic(); if (ok) toast('마이크 켜짐 · 10cm에서 “아~”'); }
+  });
+  $('#btnCalib').addEventListener('click', calibrate);
+  $('#btnSnap').addEventListener('click', snapshotMine);
+
+  $('#presetRow').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-preset]'); if (!b) return;
+    setTargetPreset(b.getAttribute('data-preset'));
+    toast(b.querySelector('.pn').textContent.trim() + ' 레시피를 목표로');
+  });
+
+  $('#fileInput').addEventListener('change', ev => {
+    const f = ev.target.files && ev.target.files[0];
+    handleFile(f);
+  });
+  $('#btnUseFile').addEventListener('click', () => {
+    if (!state.teacher) return;
+    state.target = {name: '선생님 기준 · ' + state.teacher.name.replace(/\.[^.]+$/, '').slice(0, 22), raw: state.teacher.ratios.slice(), source:'teacher'};
+    save(); renderPresets(); renderCompare(); renderLive(); syncTuneInputs();
+    toast('선생님 레시피를 목표로 다시 세팅했어요');
+  });
+  $('#btnClearFile').addEventListener('click', () => {
+    state.teacher = null; $('#fileResult').classList.remove('show');
+    if (state.target.source === 'teacher') setTargetPreset(PRESETS[0].id);
+    else { save(); renderPresets(); }
+    toast('올린 음원 분석을 지웠어요');
+  });
+
+  ['e0','e1','e2','e3'].forEach((id, i) => {
+    $('#' + id).addEventListener('input', ev => {
+      state.edges[i] = +ev.target.value;
+      applyEdges();
+      syncTuneInputs(); renderFileResult(); renderCompare(); renderLive(); save();
+    });
+  });
+  ['t0','t1','t2'].forEach((id, i) => {
+    $('#' + id).addEventListener('input', ev => {
+      const raw = state.target.raw.slice();
+      raw[i] = +ev.target.value;
+      state.target = {name: '내가 만든 목표', raw, source:'custom'};
+      // 나머지 슬라이더도 따라 움직이게
+      syncTuneInputs(); renderPresets(); renderCompare(); renderLive(); save();
+    });
+  });
+  $('#optShimmer').addEventListener('change', ev => { state.shimmer = ev.target.checked; syncTuneInputs(); renderLive(); save(); });
+  $('#optTilt').addEventListener('change', ev => {
+    state.tilt = ev.target.checked;
+    if (state.teacher){ const rr = bucketsToRatios(state.teacher.buckets); if (rr){ state.teacher.ratios = rr; if (state.target.source === 'teacher') state.target.raw = rr.slice(); } }
+    syncTuneInputs(); renderFileResult(); renderPresets(); renderCompare(); renderLive(); save();
+  });
+  $('#btnResetTune').addEventListener('click', () => {
+    state.edges = DEFAULTS.edges.slice(); state.shimmer = false; state.tilt = false;
+    if (state.target.source === 'teacher' && state.teacher){
+      const rr = bucketsToRatios(state.teacher.buckets); if (rr) state.target.raw = rr.slice();
+    }
+    applyEdges(); syncTuneInputs(); renderFileResult(); renderPresets(); renderCompare(); renderLive(); save();
+    toast('기본 프리셋으로 되돌렸어요');
+  });
+  $('#btnResetAll').addEventListener('click', () => {
+    try{ localStorage.removeItem(STORE); }catch(e){}
+    state.edges = DEFAULTS.edges.slice(); state.shimmer = false; state.tilt = false;
+    state.target = {name: PRESETS[0].name, raw: PRESETS[0].ratios.slice(), source:'preset', presetId:'kim'};
+    state.teacher = null; state.mine = null; state.calibRef = null;
+    $('#fileResult').classList.remove('show');
+    $('#calibInfo').textContent = '아직 영점을 안 맞췄어요 · 평소 말소리 ‘아~’ 2초로 기준을 잡아요';
+    syncTuneInputs(); renderPresets(); renderCompare(); renderLive();
+    toast('저장된 설정을 모두 지웠어요');
+  });
+
+  document.addEventListener('pointerdown', () => {
+    if (live.ac && live.ac.state === 'suspended') { live.ac.resume().catch(() => {}); }
+  }, {passive:true});
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && live.micOn) { live.history = []; }
+  });
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init(){
+  load();
+  bind();
+  syncTuneInputs();
+  renderPresets();
+  renderFileResult();
+  renderCompare();
+  renderLive();
+  // 첫 화면에서 영점 안내 문구 유지
+  if (state.calibRef != null){
+    $('#calibInfo').innerHTML = '<span class="okmark">✓ 영점 완료</span> · 기준 음량 <b>' + fmt1(state.calibRef) + ' dBFS</b>';
+    $('#btnCalib').textContent = '🎯 2초 영점 다시 맞추기';
+  }
+  setCalibBtn();
+}
+init();
+})();
+</script>
+</body>
+</html>
