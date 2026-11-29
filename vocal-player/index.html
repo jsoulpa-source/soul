@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="vocal-player-v5.2-2026-11-29-dual-lrc-paste">
-<meta name="app-build" content="vocal-player-v5.2-2026-11-29-dual-lrc-paste">
+<meta name="build" content="vocal-player-v5.3-2026-11-29-ab-loop-sync">
+<meta name="app-build" content="vocal-player-v5.3-2026-11-29-ab-loop-sync">
 <meta name="theme-color" content="#f7f5fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -57,6 +57,10 @@ h1,h2,p{margin:0}
 
 /* ---------- header ---------- */
 .top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:3px 4px 0}
+/* v5.3 — 뮤직 플레이어 상단은 🏠 홈 + 효과음 + 버전만 남긴 슬림 헤더 */
+.top.slim{align-items:center; gap:6px; padding:1px 1px 0}
+.top.slim .topspacer{flex:1 1 auto; min-width:0}
+.top.slim .homeonly{font-size:11.5px; padding:5px 10px; border-radius:10px}
 .topctl{display:flex; align-items:center; gap:6px; flex:none}
 .minitog{display:flex; align-items:center; gap:3px; font-size:10px; font-weight:800; color:#6d28d9;
   border:1px solid #e3d6fa; background:#f8f3ff; border-radius:9px; padding:4px 7px; white-space:nowrap}
@@ -496,7 +500,16 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:3px solid var(
 .recentcard{order:2; display:flex; flex-direction:column; gap:6px; padding:10px 11px 9px; border-radius:16px;
   flex:0 0 auto; min-width:0; max-width:100%; overflow-x:clip}
 .recentcard[hidden]{display:none}
-.recentcard .rlist{max-height:none; overflow:visible; min-width:0; max-width:100%}
+/* v5.3 — 최근 연습한 곡은 기본 접힘 · 펼치면 3곡 높이(≈216px)에서 안쪽 스크롤 */
+.recentcard .rhead{cursor:pointer; user-select:none; -webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.recentcard .rhead .rchev{font-style:normal; font-size:9px; line-height:1; color:#a79dc2; margin-left:3px; transition:transform .18s}
+.recentcard.open .rhead .rchev{transform:rotate(90deg)}
+.recentcard .rlist{display:none; min-width:0; max-width:100%}
+.recentcard.open .rlist{display:flex; max-height:216px; overflow-y:auto; overflow-x:hidden;
+  overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding-right:2px}
+.recentcard.open .rlist > *{flex:0 0 auto}
+.recentcard.open .rlist::-webkit-scrollbar{width:4px}
+.recentcard.open .rlist::-webkit-scrollbar-thumb{background:#ddc9f7; border-radius:4px}
 .lrcask{display:none; margin-top:-1px; padding:7px 9px; border-radius:11px; font-size:11.5px; line-height:1.45;
   color:#5b21b6; background:linear-gradient(140deg,#f6ecff,#fdeef8); border:1px dashed #c9a6f7}
 .lrcask b{font-weight:800}
@@ -2064,18 +2077,12 @@ body.focus-mode .top{padding-bottom:0}
 <body>
 <div class="app" id="app">
 
-  <header class="top">
-    <div class="brand">
-      <span class="logo">🥁</span>
-      <div>
-        <h1>연호 스튜디오</h1>
-        <p>박자 · 리듬 · 화음 · 프로듀싱 올인원</p>
-      </div>
-    </div>
+  <header class="top slim">
+    <button class="minitog homeonly" id="homeBtn" type="button" title="모드 선택으로">🏠 <b>홈</b></button>
+    <span class="topspacer"></span>
     <div class="topctl">
-      <button class="minitog" id="homeBtn" type="button" title="모드 선택으로">🏠 <b>홈</b></button>
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
-      <span class="buildtag" id="buildTag">v5.2</span>
+      <span class="buildtag" id="buildTag">v5.3</span>
     </div>
   </header>
 
@@ -2130,7 +2137,9 @@ body.focus-mode .top{padding-bottom:0}
     </div>
 
     <section class="card recentcard" id="recentBlock" hidden>
-      <div class="rhead"><span>📚 최근 연습한 곡</span><span class="rcount" id="recentCount"></span></div>
+      <div class="rhead" id="recentHead" role="button" tabindex="0" aria-expanded="false" aria-controls="recentList" title="눌러서 펼치기">
+        <span>📚 최근 연습한 곡</span><span class="rcount" id="recentCount"></span><i class="rchev" aria-hidden="true">▶</i>
+      </div>
       <div class="rlist" id="recentList"></div>
     </section>
 
@@ -2345,7 +2354,7 @@ body.focus-mode .top{padding-bottom:0}
       </button>
     </div>
 
-    <div class="hm-foot">v5.2 · 🔎 가사 이중 검색(LRCLIB·Megalobiz) · 📋 LRC 텍스트 붙여넣기 · 🎛️ 프로듀싱 · 🎶 5단계 화음 · 🥁 4페이지 책</div>
+    <div class="hm-foot">v5.3 · 🔁 A-B 반복 칼박(가사·소리 동기) · 🏠 슬림 헤더 · 📚 최근 곡 접기 · 🎛️ 프로듀싱 · 🎶 5단계 화음 · 🥁 4페이지 책</div>
    </div>
   </div>
 </section>
@@ -3680,17 +3689,54 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (!this.buffer) return;
       t = clamp(t, 0, Math.max(0, this.buffer.duration - 0.02));
       this.pos = t;
-      this.pN = 0;
       this.srcEnded = false;
-      if (this.filter) {
-        try { this.filter.sourcePosition = Math.floor(t * this.ctx.sampleRate); } catch (e) { /* noop */ }
-        if (this.st) this.st.clear();
+      this.resetPipe(t);
+    },
+
+    /* v5.3 — 파이프라인을 ‘한 번에’ 완전히 비운다.
+       예전엔 sourcePosition 만 옮기고 st.clear() 만 해서 SoundTouch 안에 남은
+       잔여 버퍼(midBuffer · slopeCount · prevSample)와 이미 뽑아 둔 pL/pR 가
+       A 지점 첫 소리에 섞였다. 그 잔여물이 반복마다 조금씩 쌓여 가사와 소리가
+       어긋나는 원인이었다 → 버퍼·오프셋·필터·보간 상태를 동시에 리셋한다. */
+    resetPipe(t) {
+      this.pN = 0;
+      const n0 = Math.min((this.pL ? this.pL.length : 0), BUFSIZE * 8);
+      if (this.pL) this.pL.fill(0, 0, n0);
+      if (this.pR) this.pR.fill(0, 0, Math.min(this.pR.length, n0));
+      this.tmp && this.tmp.fill(0);
+      if (!this.filter) return;
+      try { this.filter.sourcePosition = Math.floor(Math.max(0, t) * this.ctx.sampleRate); } catch (e) { /* noop */ }
+      if (this.st) {
+        try { this.st.clear(); } catch (e) { /* noop */ }
+        const tr = this.st.transposer, sx = this.st.stretch;
+        try { if (tr && tr.reset) tr.reset(); } catch (e) { /* noop */ }      // slopeCount · prevSample
+        try { if (sx) { sx.midBufferDirty = false; sx.midBuffer = null; sx.skipFract = 0; } } catch (e) { /* noop */ }
       }
+    },
+
+    flush() {
+      this.pN = 0;
+      if (this.pL) this.pL.fill(0);
+      if (this.pR) this.pR.fill(0);
+    },
+
+    /* v5.3 — 홈 · 곡 고르기 · 리듬 · 화음 · 작곡으로 나갈 때: 소리를 즉시 끊는다.
+       playing=false 만으로는 이미 오디오 카드로 넘어간 블록이 남아 들릴 수 있어
+       master gain 도 0 으로 닫고, 미리 뽑아 둔 버퍼도 비운다. */
+    hardStop() {
+      this.playing = false;
+      this.flush();
+      if (this.gain) {
+        try { this.gain.gain.cancelScheduledValues(0); } catch (e) { /* noop */ }
+        this.gain.gain.value = 0;
+      }
+      if (this.filter) this.resetPipe(this.pos);
     },
 
     play() {
       this.ensureCtx();
       if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      if (this.gain) this.gain.gain.value = 1;    // v5.3 — hardStop 으로 닫아 둔 소리를 되살린다
       this.playing = true;
     },
     pause() { this.playing = false; },
@@ -3739,6 +3785,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       const dur = this.buffer ? this.buffer.duration : 0;
       // 실제로 내보낸 프레임만큼만 진행 (속도 반영)
       this.pos = Math.min(dur, this.pos + (take / this.ctx.sampleRate) * this.speed);
+      /* v5.3 — A-B 되감기를 ‘블록이 B 에 닿는 순간’에 여기서 판단한다.
+         (rAF 16ms/250ms 감시만 쓰면 화면이 꺼졌을 때 최대 250ms 늦게 끊켜
+          반복마다 소리가 밀렸다) */
+      if (this.onTick) { try { this.onTick(this.pos); } catch (e) { /* noop */ } }
       if (this.pos >= dur - 0.005 || (this.srcEnded && this.pN === 0 && take < n)) {
         this.playing = false;
         this.pos = dur;
@@ -4470,6 +4520,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return out + (BUFSIZE / 2) / engine.ctx.sampleRate;
   }
 
+  /* v5.3 — ‘귀에 들리는 위치’는 이 한 곳에서만 계산한다.
+     재생 중: 소스가 지금 만든 블록은 출력 지연만큼 늦게 들리니 그만큼 뺀다.
+     멈춰 있음: 버퍼가 흐르지 않으니 그대로. (예전엔 멈춰도 빼서 시크바가
+     끌어 놓은 자리보다 늘 조금 앞을 가리켰다) */
+  function heardPos() {
+    if (!engine.playing) return engine.pos;
+    return Math.max(0, engine.pos - latencyComp());
+  }
+
+  /* 지금 A-B 로 반복 중인 구간(들리는 위치 좌표) — 없으면 null */
+  function abWindow() {
+    const ab = state.ab;
+    if (!ab.on || ab.a == null || ab.b == null || ab.b <= ab.a + 0.05) return null;
+    return { a: ab.a, b: ab.b };
+  }
+
   function setPosUI() {
     const d = state.duration || 0;
     const t = state.pos;
@@ -4508,18 +4574,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   let lastFrame = 0;
   function frame(ts) {
-    const comp = latencyComp();
-    const heardRaw = Math.max(0, engine.pos - comp);
+    const heardRaw = heardPos();
     state.rawPos = engine.pos;
     state.pos = heardRaw;
-
-    // A-B 반복
-    if (state.ab.on && state.ab.a != null && state.ab.b != null && engine.playing) {
-      if (engine.pos >= state.ab.b) {
-        engine.seek(state.ab.a);
-        state.rawPos = engine.pos;
-      }
-    }
 
     const lyricPos = heardRaw + state.offset;
     paintKaraoke(lyricPos);
@@ -4556,12 +4613,37 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   function togglePlay() {
     if (!engine.buffer) { toast('먼저 음원을 열거나 데모를 눌러 주세요'); return; }
-    if (engine.playing) { engine.pause(); setPlayingUI(false); }
+    if (engine.playing) { engine.pause(); setPlayingUI(false); state.pos = engine.pos; setPosUI(); }
     else {
-      if (engine.pos >= state.duration - 0.05) engine.seek(0);
+      const p = startPointForPlay();
+      if (p != null) engine.seek(p);
       engine.play();
       setPlayingUI(true);
+      state.pos = heardPos();
+      setPosUI();
     }
+  }
+
+  /* v5.3 — A-B 가 켜져 있으면 ‘A 보다 앞 / B 보다 뒤’에서 ▶ 를 눌렀을 때 0초가 아니라 A 부터.
+     A-B 가 없을 때만 0초(곡 끝) 로 돌아간다. */
+  function startPointForPlay() {
+    const w = abWindow();
+    if (w) {
+      const h = engine.playing ? heardPos() : state.pos;
+      if (h < w.a - 0.05 || h >= w.b - 0.02) return w.a;
+      return null;
+    }
+    if (engine.pos >= state.duration - 0.05) return 0;
+    return null;
+  }
+
+  /* v5.3 — 어디로 나가든(홈·곡 고르기·리듬·화음·작곡) 소리를 그 자리에서 끝낸다. */
+  function stopPlayerNow() {
+    try { engine.hardStop(); } catch (e) { /* noop */ }
+    state.pos = engine.pos;
+    state.rawPos = engine.pos;
+    setPlayingUI(false);
+    setPosUI();
   }
 
   engine.onEnd = () => {
@@ -4569,19 +4651,20 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     state.pos = state.duration;
   };
 
-  /* 화면이 꺼져 rAF가 멈춰도 A-B 반복은 계속 돌아야 한다 → 250ms 감시
-     (소리 나는 페이지는 크롬의 타이머 제한에서 빠져 250ms 간격이 유지된다) */
+  /* A-B 되감기 — 엔진이 B 에 닿는 그 블록에서 끊는다(드래그 중에는 잠금).
+     A·B 는 ‘들리는 위치’ 좌표라, 들리는 위치가 B 를 지나면 A 로 되감는다. */
   function abCheck() {
     const ab = state.ab;
-    if (!engine.playing || !ab.on || ab.a == null || ab.b == null) return false;
-    if (engine.pos >= ab.b) {
-      engine.seek(ab.a);
-      state.rawPos = engine.pos;
-      return true;
-    }
-    return false;
+    if (!engine.playing || dragging) return false;
+    if (!ab.on || ab.a == null || ab.b == null || ab.b <= ab.a + 0.05) return false;
+    if (heardPos() < ab.b) return false;
+    engine.seek(ab.a);
+    state.rawPos = engine.pos;
+    state.pos = heardPos();
+    return true;
   }
-  setInterval(abCheck, 250);
+  engine.onTick = abCheck;              // 1차: 오디오 블록이 B 에 닿는 순간
+  setInterval(abCheck, 250);            // 2차: 화면이 꺼져 rAF가 멈춰도
 
   /* =====================================================================
      9. 곡 로드
@@ -4708,6 +4791,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       state.audioMime = file.type || '';
       state.songId = songKeyFor(file);
       state.abRanges = [];                          // v5.0 — 새 곡에는 이전 곡의 A-B 구간을 물려주지 않는다
+      state.ab = { a: null, b: null, on: false };    // v5.3 — 이전 곡의 A·B 초깃값도 물려주지 않는다
+      updateABUI();
       state.title = nice;
       saveGen++;                                    // 진행 중이던 저장은 버린다
       setTrack(nice, fmtTime(buf.duration) + ' · ' + sizeMb + 'MB', null, '');
@@ -4921,6 +5006,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       state.audioFile = null;
       state.lrcText = '';
       state.abRanges = [];
+      state.ab = { a: null, b: null, on: false };    // v5.3 — 데모도 A·B 는 처음부터
+      updateABUI();
       const buf = renderDemoAudio(engine.ctx);
       const parsedLines = demoLyricLines();
       LRC = { lines: parsedLines.map((l, i) => Object.assign({}, l, { idx: i })), plain: false };
@@ -5280,7 +5367,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!r) return;
     state.ab = { a: r.a, b: r.b, on: true };
     state.abRanges = (rec.abRanges || []).slice();
-    if (engine.buffer) { engine.seek(r.a); }
+    if (engine.buffer) { engine.seek(r.a); state.pos = heardPos(); setPosUI(); }
     updateABUI();
     setPage(1, { fx: false });
     if (engine.buffer && !engine.playing) { engine.play(); setPlayingUI(true); }
@@ -5292,14 +5379,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   function setAB(which) {
     if (!engine.buffer) { toast('먼저 음원을 열어 주세요'); return; }
-    const t = Math.max(0, engine.pos);
+    /* v5.3 — A·B 는 ‘지금 귀에 들리는 위치’(화면 플레이헤드와 같은 좌표)로 찍는다.
+       예전엔 출력 지연만큼 뒤진 engine.pos 로 찍어서, 반복이 시작될 때마다
+       소리가 가사(플레이헤드)보다 늦게 따라붙었다. */
+    const t = clamp(state.pos, 0, state.duration || 0);
     if (which === 'a') {
       state.ab.a = t;
-      if (state.ab.b != null && state.ab.b <= t) state.ab.b = null;
+      if (state.ab.b != null && state.ab.b <= t + 0.05) state.ab.b = null;
       toast('A 지점 · ' + fmtTime(t));
     } else {
       state.ab.b = t;
-      if (state.ab.a != null && state.ab.a >= t) state.ab.a = null;
+      if (state.ab.a != null && state.ab.a >= t - 0.05) state.ab.a = null;
       toast('B 지점 · ' + fmtTime(t));
     }
     if (state.ab.a != null && state.ab.b != null) state.ab.on = true;
@@ -5602,6 +5692,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   let dbPromise = null;
   let restoring = false;
   let recentSongs = [];
+  let recentOpen = false;      // v5.3 — 최근 연습한 곡은 기본 접힘(펼쳐도 3곡 높이 안에서 스크롤)
 
   function openDB() {
     if (dbPromise) return dbPromise;
@@ -5975,6 +6066,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!block || !list) return;
     const p1 = $('#page1');
     if (p1) p1.classList.toggle('has-recent', recentSongs.length > 0);
+    block.classList.toggle('open', !!recentOpen);
+    const head = $('#recentHead');
+    if (head) head.setAttribute('aria-expanded', recentOpen ? 'true' : 'false');
     if (!recentSongs.length) {
       block.hidden = true;
       if (cnt) cnt.textContent = '';
@@ -6091,6 +6185,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       }
       updateABUI();
       if (LRC.lines.length) updateMediaMeta();
+      /* v5.3 — 저장한 A-B 가 켜져 있으면 들어오자마자 A 지점에 세팅(▶ 누르면 A 부터) */
+      if (engine.buffer && state.ab.on && state.ab.a != null) {
+        engine.seek(state.ab.a);
+        state.pos = heardPos();
+        setPosUI();
+      }
       autoSaveHold = false;
       saveState = 'saved';
       updateLrcBar();
@@ -6183,7 +6283,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!mediaSupported()) return;
     const set = (action, fn) => { try { navigator.mediaSession.setActionHandler(action, fn); } catch (e) { /* noop */ } };
     set('play', () => {
-      if (engine.buffer && !engine.playing) { engine.play(); setPlayingUI(true); }
+      if (engine.buffer && !engine.playing) {
+        const p = startPointForPlay();
+        if (p != null) engine.seek(p);
+        engine.play(); setPlayingUI(true);
+      }
     });
     set('pause', () => {
       if (engine.playing) { engine.pause(); setPlayingUI(false); }
@@ -6327,6 +6431,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     i = i ? 1 : 0;
     const o = opts || {};
     const changed = i !== pageIdx;
+    /* v5.3 — 연습 화면을 떠날 때(곡 고르기 탭·곡 바꾸기·초기화) 재생 중이던 소리를 그 자리에서 끝낸다 */
+    if (changed && pageIdx === 1 && i === 0 && !o.keepPlaying) stopPlayerNow();
     pageIdx = i;
     pageEls.forEach((p, idx) => {
       if (!p) return;
@@ -6484,45 +6590,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }, 1500);
   }
 
-  /* 좌우 스와이프로 페이지 전환 (세로 스크롤·가사 넘김과 충돌하지 않게)
-     v2.4.1 — 손가락을 따라 페이지를 transform 으로 밀지 않는다(안드로이드에서 화면이 비는 원인).
-     방향만 판단해서 문턱을 넘으면 페이지를 바로 바꾼다. */
-  let swX0 = 0, swY0 = 0, swDx = 0, swOn = false, swAxis = '';
-
-  pagesEl.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1) { swOn = false; return; }
-    swX0 = e.touches[0].clientX;
-    swY0 = e.touches[0].clientY;
-    swDx = 0; swOn = true; swAxis = '';
-  }, { passive: true });
-
-  pagesEl.addEventListener('touchmove', e => {
-    if (!swOn) return;
-    const dx = e.touches[0].clientX - swX0;
-    const dy = e.touches[0].clientY - swY0;
-    if (!swAxis) {
-      if (Math.abs(dx) < 9 && Math.abs(dy) < 9) return;
-      swAxis = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
-    }
-    if (swAxis !== 'x') return;
-    if (e.cancelable) e.preventDefault();
-    swDx = dx;
-  }, { passive: false });
-
-  function endSwipe() {
-    if (!swOn) return;
-    swOn = false;
-    const wasX = swAxis === 'x';
-    const dx = swDx;
-    swDx = 0; swAxis = '';
-    if (!wasX) return;
-    const w = pagesEl.clientWidth || window.innerWidth;
-    const threshold = Math.max(42, Math.min(120, w * 0.18));
-    if (dx <= -threshold) setPage(1, { fx: false });
-    else if (dx >= threshold) setPage(0, { fx: false });
-  }
-  pagesEl.addEventListener('touchend', endSwipe, { passive: true });
-  pagesEl.addEventListener('touchcancel', endSwipe, { passive: true });
+  /* 좌우 스와이프 페이지 전환은 v5.3 에서 없앴다 — 시크바·가사를 좌우로 밀다가
+     곡 고르기로 튕겨 나가는 사고를 없애기 위해, 페이지는 위 탭 버튼으로만 바꾼다.
+     (리듬 책 넘기기·화음·작곡의 스와이프는 그대로 둔다) */
 
   /* =====================================================================
      12h. 🎤 집중 모드 — 재생하면 부가 도구를 접어 가사를 크게
@@ -6674,6 +6744,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       seekEl.classList.add('grabbing');
       try { wrap.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
       apply(valueFromX(e.clientX), false);
+      if (e.stopPropagation) e.stopPropagation();   // 다른 제스처로 새어 나가지 않게
       e.preventDefault();
     };
     const move = e => {
@@ -6695,7 +6766,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     wrap.addEventListener('pointermove', move);
     wrap.addEventListener('pointerup', up);
     wrap.addEventListener('pointercancel', up);
-    wrap.addEventListener('touchstart', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+    wrap.addEventListener('touchstart', e => {
+      if (e.cancelable) e.preventDefault();
+      if (e.stopPropagation) e.stopPropagation();
+    }, { passive: false });
     /* 키보드·보조기기: 네이티브 range 입력도 그대로 */
   })();
 
@@ -6718,9 +6792,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
     setPage(1);
     if (!engine.playing) {
-      if (engine.pos >= state.duration - 0.05) engine.seek(0);
+      const p = startPointForPlay();
+      if (p != null) engine.seek(p);
       engine.play();
       setPlayingUI(true);
+      state.pos = heardPos();
+      setPosUI();
     }
   });
   $('#swapBtn').addEventListener('click', () => {
@@ -6765,12 +6842,19 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!engine.buffer) return;
     const v = parseInt(e.target.value, 10) / 1000;
     engine.seek(v * state.duration);
+    state.pos = heardPos();
     seekEl.style.setProperty('--fill', (v * 100) + '%');
     setPosUI();
   });
   $('#seek').addEventListener('pointerdown', () => { dragging = true; });
   $('#seek').addEventListener('pointerup', () => { dragging = false; });
   $('#seek').addEventListener('change', () => { dragging = false; });
+  /* v5.3 — 손가락을 시크바 밖에서 떼도 드래그 잠금이 풀리게 */
+  ['pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, () => {
+    if (!dragging) return;
+    dragging = false;
+    const w = $('.seekwrap'); if (w) w.classList.remove('grabbing');
+  }, { passive: true }));
 
   // 이전/다음 가사 줄
   function jumpLine(dir) {
@@ -6793,7 +6877,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   $('#bBtn').addEventListener('click', () => setAB('b'));
   $('#abToggle').addEventListener('click', () => {
     state.ab.on = !state.ab.on;
-    if (state.ab.on && state.ab.a != null) engine.seek(state.ab.a);
+    if (state.ab.on && state.ab.a != null) { engine.seek(state.ab.a); state.pos = heardPos(); setPosUI(); }
     updateABUI();
     renderRecent();
     toast(state.ab.on ? 'A-B 반복 켜짐' : 'A-B 반복 꺼짐');
@@ -6848,6 +6932,26 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   $('#goActive').addEventListener('click', backToCurrentLine);
 
   // 📚 최근 연습한 곡 — 열기 / 두 번 꼭 누르면 지우기
+  (function wireRecentHead() {
+    const head = $('#recentHead');
+    if (!head) return;
+    const tog = () => {
+      if (!recentSongs.length) return;
+      recentOpen = !recentOpen;
+      renderRecent();
+      if (recentOpen) {
+        // 지금 연습 중인 곡이 있으면 그 곡이 보이게
+        const list = $('#recentList');
+        const live = list && state.songId ? list.querySelector('.ritem[data-id="' + CSS.escape(state.songId) + '"]') : null;
+        if (live && live.scrollIntoView) { try { live.scrollIntoView({ block: 'nearest' }); } catch (e) { /* noop */ } }
+      }
+    };
+    head.addEventListener('click', tog);
+    head.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); }
+    });
+  })();
+
   $('#recentList').addEventListener('click', e => {
     const chip = e.target.closest('.rangechip');
     if (chip) {
@@ -7038,6 +7142,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     markManualScroll, backToCurrentLine, layoutLyrics,
     keepAlive: () => keepAliveEl,
     setPage,
+    stopPlayer: stopPlayerNow,
+    heardPos,
     page: () => pageIdx,
     step: () => ({ n: stepNow, level: stepLevel(), hidden: !!($('#p1Step') || {}).hidden,
       num: ($('#p1StepNum') || {}).textContent || '', text: ($('#p1StepTx') || {}).textContent || '',
@@ -7081,7 +7187,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     },
     backup: () => state.lrcBackup,
     PAST, FUT,
-    version: 'vocal-player-v5.2-2026-11-29-dual-lrc-paste',
+    version: 'vocal-player-v5.3-2026-11-29-ab-loop-sync',
   };
 })();
 </script>
@@ -7954,6 +8060,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   /* ---------------- 홈 · 모드 전환 ---------------- */
   function pauseVocal() {
+    /* v5.3 — 홈·리듬·화음·작곡으로 나가면 뮤직 플레이어 소리를 즉시 완전히 끈다 */
+    try {
+      if (window.VP && typeof VP.stopPlayer === 'function') { VP.stopPlayer(); return; }
+    } catch (e) { /* noop */ }
     try {
       if (window.VP && VP.engine && VP.engine.playing) {
         const b = $('#playBtn');
@@ -10769,7 +10879,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const r = $('#harmonyRoot'); if (r) r.hidden = false;
     try { if (window.VP && VP.rhythm && VP.rhythm.stop) VP.rhythm.stop(); } catch (e) { /* noop */ }
     try {
-      if (window.VP && VP.engine && VP.engine.playing) { const b = $('#playBtn'); if (b) b.click(); }
+      if (window.VP && typeof VP.stopPlayer === 'function') VP.stopPlayer();
     } catch (e) { /* noop */ }
     setStep(H.step);
     FOCUS.dismissedAt = 0;
@@ -12331,7 +12441,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     try { if (window.VP && VP.rhythm && VP.rhythm.stop) VP.rhythm.stop(); } catch (e) {}
     try { if (window.VP && VP.harmony && VP.harmony.hide) VP.harmony.hide(); } catch (e) {}
     try {
-      if (window.VP && VP.engine && VP.engine.playing) { const b = $('#playBtn'); if (b) b.click(); }
+      if (window.VP && typeof VP.stopPlayer === 'function') VP.stopPlayer();
     } catch (e) {}
     root.hidden = false;
     setPart('');
