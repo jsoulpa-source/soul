@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="독서불꽃">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-build" content="family-reading-v6-2026-11-29-clean-home-feed-split">
+<meta name="app-build" content="family-reading-v6-2026-11-29-clean-home-feed-split-r2">
 <style>
 /* ============ 기본 ============ */
 :root{
@@ -7178,7 +7178,7 @@ a{color:inherit}
       '<div class="mh-left' + (animate ? ' swap' : '') + '">' +
         '<span class="mh-badge">' + (total >= 5 ? '🏆 오늘 미션 올클리어!' : '🏆 오늘의 미션 <b>' + total + '</b>/5') + '</span>' +
         '<div class="mh-stage">' +
-          '<button type="button" class="mh-avatar" data-dressup aria-label="내 캐릭터 꾸미기 (눌러서 꾸미기)" title="캐릭터를 눌러 꾸며 보세요">' +
+          '<button type="button" class="mh-avatar" data-dressup="' + esc(pid) + '" aria-label="' + esc(personName(pid)) + ' 캐릭터 꾸미기" title="캐릭터를 눌러 꾸며 보세요">' +
             avatarSVG(pid) +
             (newDressCount() ? '<span class="md-new" aria-hidden="true"></span>' : '') +
           '</button>' +
@@ -8518,7 +8518,11 @@ a{color:inherit}
     if (t.closest('#btn-home-intro')) { renderIntro(); go('intro'); return; }
     if (t.closest('#btn-open-feed')) { go('feed', { highlight: state.highlight }); return; }
     if (t.closest('#btn-feed-back')) { go('home'); return; }
-    if (t.closest('#btn-dressup-tile') || t.closest('[data-dressup]')) { openDressup(); return; }
+    var dressBtn = t.closest('[data-dressup]');
+    if (dressBtn || t.closest('#btn-dressup-tile')) {
+      openDressup((dressBtn && dressBtn.getAttribute('data-dressup')) || undefined);
+      return;
+    }
     if (t.closest('#btn-cloud') || t.closest('#btn-cloud-tile') || t.closest('[data-cloud]')) { openCloud(); return; }
     if (t.closest('#btn-skip-home')) {
       enterHome(state.selected || db.lastProfile || 'son');
