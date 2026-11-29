@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="vocal-player-v5.1-2026-11-29-harmony-focus-guide-r2">
-<meta name="app-build" content="vocal-player-v5.1-2026-11-29-harmony-focus-guide-r2">
+<meta name="build" content="vocal-player-v5.1-2026-11-29-compose-studio-r3">
+<meta name="app-build" content="vocal-player-v5.1-2026-11-29-compose-studio-r3">
 <meta name="theme-color" content="#f7f5fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1950,6 +1950,59 @@ body.focus-mode .top{padding-bottom:0}
 
 /* 멜로디 */
 .pd-mels{display:flex; flex-direction:column; gap:6px}
+.pd-seq{display:flex; flex-direction:column; gap:4px; padding:8px 6px; border-radius:12px;
+  border:1px solid #ecdcfb; background:linear-gradient(160deg,#fff,#faf7ff)}
+.pd-seqrow{display:flex; align-items:center; gap:5px}
+.pd-seqname{flex:none; width:34px; font-size:7.5px; font-weight:900; color:#8b81a8; letter-spacing:-.02em}
+.pd-seqname.kick{color:#e11d48}
+.pd-seqname.snare{color:#7c3aed}
+.pd-seqname.hat{color:#b45309}
+.pd-seqcells{flex:1; display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:2px}
+.pd-seqcell{height:20px; border-radius:4px; border:1px solid #e7dbfa; background:#fbf8ff; touch-action:manipulation}
+.pd-seqcell:nth-child(4n+1){background:#f3ecff}
+.pd-seqcell.kick.on{background:linear-gradient(160deg,#fb7185,#e11d48); border-color:#be123c}
+.pd-seqcell.snare.on{background:linear-gradient(160deg,#c084fc,#7c3aed); border-color:#6d28d9}
+.pd-seqcell.hat.on{background:linear-gradient(160deg,#fbbf24,#d97706); border-color:#b45309}
+.pd-seqcell:active{transform:scale(.9)}
+.pd-timeline{position:relative; height:12px; border-radius:999px; background:#f2ecff; border:1px solid #e9d8fb; margin-bottom:6px; overflow:hidden}
+.pd-timeline i{position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#a855f7,#ec4899); transition:width .1s linear}
+.pd-timeline span{position:absolute; right:6px; top:-3px; font-size:7px; font-weight:900; color:#b0a3c4}
+.pd-mixbeat{display:flex; gap:5px; justify-content:center; margin:6px 0 4px}
+.pd-mixbeat .mb{font-size:8px; font-weight:900; padding:4px 9px; border-radius:999px;
+  border:1px solid #e7dbfa; background:#fff; color:#a79dc2; transition:transform .08s, background .08s}
+.pd-mixbeat .mb.hit{transform:scale(1.12); color:#fff}
+.pd-mixbeat .mb.kick.hit{background:linear-gradient(140deg,#fb7185,#e11d48); border-color:#be123c}
+.pd-mixbeat .mb.snare.hit{background:linear-gradient(140deg,#c084fc,#7c3aed); border-color:#6d28d9}
+.pd-mixbeat .mb.hat.hit{background:linear-gradient(140deg,#fbbf24,#d97706); border-color:#b45309}
+.pd-mixpresets{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px}
+.pd-mixpre{padding:9px 4px; border-radius:10px; border:1.5px solid #e8def8; background:#fff;
+  font-size:9.5px; font-weight:900; color:#5b3a86; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pd-mixpre.on{color:#fff; background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b5cf6}
+.pd-nowsing{margin-top:6px; padding:9px 12px; border-radius:12px; text-align:center;
+  background:linear-gradient(140deg,#f6eeff,#fdf4ff); border:1px solid #e9d8fb;
+  font-size:14px; font-weight:900; color:#5b21b6; min-height:38px; display:flex; align-items:center; justify-content:center}
+.pd-progpresets{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin-bottom:6px}
+.pd-pp{padding:7px 6px; border-radius:10px; border:1.5px solid #e8def8; background:#fff;
+  font-size:9.5px; font-weight:900; color:#5b3a86; text-align:left; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pd-pp.on{color:#fff; background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b5cf6}
+.pd-bars.mini .pd-bar{padding:6px 4px; border-radius:10px}
+.pd-bars.mini .pd-bar b{font-size:11px}
+.pd-bars.mini .pd-bar em, .pd-bars.mini .pd-bar span{font-size:7.5px}
+.pd-beats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px}
+.pd-beat{padding:8px 4px; border-radius:10px; border:1.5px solid #e8def8; background:#fff;
+  font-size:9.5px; font-weight:900; color:#5b3a86; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pd-beat.on{color:#fff; background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b5cf6;
+  box-shadow:0 8px 16px -12px rgba(124,58,237,1)}
+.pd-lyricline{display:flex; flex-wrap:wrap; gap:4px 3px; min-height:56px; padding:11px 13px; border-radius:14px;
+  border:1px solid #ecdcfb; background:linear-gradient(160deg,#fff,#faf6ff);
+  font-size:17px; font-weight:900; color:#6b5a8f; line-height:1.55; letter-spacing:-.01em}
+.pd-lyricline .syl{position:relative; display:inline-block; padding:0 3px; border-radius:6px}
+.pd-lyricline .syl i{position:relative; z-index:1; font-style:normal; transition:color .1s}
+.pd-lyricline .syl::before{content:''; position:absolute; left:0; top:0; bottom:0; width:100%;
+  border-radius:6px; background:linear-gradient(90deg,#a855f7,#7c3aed);
+  transform:scaleX(var(--p,0)); transform-origin:left center; opacity:.95}
+.pd-lyricline .syl.now i{color:#fff}
+.pd-lyricline .hint{font-size:10.5px; color:#b0a3c4; font-weight:800}
 .pd-melitem{display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:12px;
   border:1.5px solid #ece2fa; background:#fff; text-align:left}
 .pd-melitem b{flex:none; font-size:10.5px; font-weight:900; color:#4c1d95; width:64px}
@@ -8898,9 +8951,32 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <!-- STEP 2 -->
         <div class="pd-pg" data-pd="2">
           <div class="pd-h">🎹 머니 코드 &amp; 대리 코드<em>2 / 5</em></div>
-          <div class="pd-sub">기본 진행 <b>C - G - Am - F</b> — 코드를 누르면 소리가 나고, 아래에 <b>대리 코드</b> 후보가 펼쳐져요. 누르면 그 자리 코드가 바뀝니다.</div>
+          <div class="pd-sub">마음에 드는 <b>코드 진행</b>을 고르세요 — 마디를 누르면 소리가 나고, 아래에 <b>대리 코드</b> 후보가 펼쳐져요.</div>
+          <div class="pd-progpresets" id="pdProgPresets"></div>
           <div class="pd-bars" id="pdBars"></div>
           <div class="pd-subs" id="pdSubs"></div>
+          <div class="pd-sec">
+            <b>🥁 리듬 비트 선택</b>
+            <div class="pd-beats" id="pdBeats">
+              <button class="pd-beat" type="button" data-beat="piano">피아노만 (드럼 OFF)</button>
+              <button class="pd-beat on" type="button" data-beat="ballad">발라드 8비트</button>
+              <button class="pd-beat" type="button" data-beat="rnb">R&amp;B 16비트</button>
+              <button class="pd-beat" type="button" data-beat="boom">힙합 붐뱁</button>
+              <button class="pd-beat" type="button" data-beat="pop">팝·록</button>
+              <button class="pd-beat" type="button" data-beat="house">하우스 댄스</button>
+              <button class="pd-beat" type="button" data-beat="custom">✏️ 나만의 리듬</button>
+            </div>
+            <div class="pd-note">고른 리듬은 3단계 녹음 반주와 4단계 완성곡에도 그대로 쓰여요.</div>
+          </div>
+          <div class="pd-sec">
+            <b>✏️ 이 리듬 편집 · 나만의 리듬 찍기</b>
+            <div class="pd-seq" id="pdSeq"></div>
+            <div class="pd-row">
+              <button class="pd-btn" id="pdSeqClear" type="button">🧹 비우기 (직접 찍기)</button>
+              <button class="pd-btn primary" id="pdSeqPlay" type="button">▶ 이 리듬 듣기</button>
+            </div>
+            <div class="pd-note" id="pdSeqNote">칸을 톡톡 눌러 찍어 보세요 · 16칸 = 한 마디</div>
+          </div>
           <div class="pd-sec">
             <b>진행 전체 듣기</b>
             <div class="pd-note" id="pdChordNote">4마디를 한 번에 들어 보세요 — 바뀐 코드도 그대로 반영됩니다</div>
@@ -8918,7 +8994,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <!-- STEP 3 -->
         <div class="pd-pg" data-pd="3">
           <div class="pd-h">🎤 멜로디 만들기<em>3 / 5</em></div>
-          <div class="pd-sub">코드 위에 얹힐 멜로디를 <b>흥얼거려</b> 보거나, 추천 프리셋을 들어 보세요.</div>
+          <div class="pd-sub">1단계 <b>가사</b>에 2단계 <b>코드 진행</b>을 얹었어요 — 흥얼거리거나 추천 멜로디를 골라 보세요.</div>
+          <div class="pd-sec">
+            <b>🎹 내 코드 진행 · 🎤 내 가사</b>
+            <div class="pd-bars mini" id="pdBars3"></div>
+            <div class="pd-lyricline" id="pdLyricSync"></div>
+            <div class="pd-note">반주를 들으면 지금 마디와 가사가 한 글자씩 따라가요.</div>
+          </div>
           <div class="pd-sec">
             <b>내 멜로디 흥얼거리기</b>
             <div class="pd-meter"><i id="pdHumMeter"></i></div>
@@ -8932,6 +9014,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
             <b>코드에 어울리는 추천 멜로디</b>
             <div class="pd-mels" id="pdMelList"></div>
           </div>
+          <div class="pd-sec">
+            <b>🎙️ 가상 보컬 가이드 · 내 목소리 녹음</b>
+            <div class="pd-note">실제 사람처럼 가사 발음까지 노래하는 AI 보컬은 정적 웹에선 어렵고, 가상 보컬 가이드(아~)와 가사 싱크로 멜로디 감을 잡을 수 있어요.</div>
+            <div class="pd-row">
+              <button class="pd-btn pink" id="pdRecBtn" type="button">🎙️ 이 가사 보며 내 목소리 녹음하기</button>
+            </div>
+            <div class="pd-row" id="pdRecPlayRow" hidden>
+              <button class="pd-btn" id="pdRecPlay" type="button">▶ 내 목소리</button>
+              <button class="pd-btn primary" id="pdRecPlayAll" type="button">▶ 반주 + 내 목소리</button>
+            </div>
+            <div class="pd-note" id="pdRecNote">이어폰을 끼면 반주가 덜 섞여요 · 녹음은 이 기기에만 남아요</div>
+          </div>
           <div class="pd-nav">
             <button class="pd-btn ghost" type="button" data-pd-prev="2">← 코드</button>
             <button class="pd-btn primary" type="button" data-pd-next="4">다음 · 🎚️ 믹스 →</button>
@@ -8940,15 +9034,36 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
         <!-- STEP 4 -->
         <div class="pd-pg" data-pd="4">
-          <div class="pd-h">🎚️ 믹스 &amp; 마스터 체험<em>4 / 5</em></div>
-          <div class="pd-sub">볼륨·공간감·따뜻함·음압을 만져 보고, 설명을 읽으면서 <b>완성된 미니 트랙</b>을 들어 보세요.</div>
+          <div class="pd-h">🎚️ 믹스 &amp; 마스터<em>4 / 5</em></div>
+          <div class="pd-sub">악기마다 <b>앞으로(가깝게) ↔ 뒤로(은은하게)</b>를 만져 보세요 — 재생 중에도 바로 바뀌어요.</div>
           <div class="pd-sec">
-            <div class="pd-slider"><div class="lab">🎤 보컬(내 멜로디) 볼륨<em id="pdVocalVal">70</em></div><input id="pdVocal" type="range" min="0" max="100" value="70"></div>
-            <div class="pd-slider"><div class="lab">🎹 코드 반주 볼륨<em id="pdMelVal">70</em></div><input id="pdMel" type="range" min="0" max="100" value="70"></div>
-            <div class="pd-slider"><div class="lab">🌌 공간감 (Reverb)<em id="pdRevVal">25</em></div><input id="pdRev" type="range" min="0" max="100" value="25"></div>
-            <div class="pd-slider"><div class="lab">🔥 따뜻함 (EQ)<em id="pdWarmVal">35</em></div><input id="pdWarm" type="range" min="0" max="100" value="35"></div>
-            <div class="pd-slider"><div class="lab">🔊 마스터 음압 (Limiter)<em id="pdLimitVal">55</em></div><input id="pdLimit" type="range" min="0" max="100" value="55"></div>
-            <div class="pd-note">보컬 = 내 멜로디가 반주보다 앞에 나오는 정도 · 리버브 = 방의 크기(클수록 넓게 퍼짐) · 따뜻함 = 낮은역대를 살려 목소리를 부드럽게 · 음압 = 리미터로 전체를 단단하게 조이는 정도</div>
+            <b>🎹 지금 코드 · 🎤 지금 가사</b>
+            <div class="pd-timeline"><i id="pdMixBarFill"></i><span id="pdMixTime">0.0 / 0.0s</span></div>
+            <div class="pd-bars mini" id="pdBars4"></div>
+            <div class="pd-lyricline" id="pdLyricSync4"></div>
+            <div class="pd-mixbeat" id="pdMixBeat">
+              <span class="mb kick" data-tr="kick">KICK</span><span class="mb snare" data-tr="snare">SNARE</span><span class="mb hat" data-tr="hat">HAT</span>
+            </div>
+            <div class="pd-nowsing" id="pdMixNow">▶ 완성곡을 들으면 지금 부르는 가사가 여기 보여요</div>
+          </div>
+          <div class="pd-sec">
+            <b>🎛️ 원터치 믹스</b>
+            <div class="pd-mixpresets" id="pdMixPresets">
+              <button class="pd-mixpre" type="button" data-mixpre="vocal">🎙️ 보컬 강조</button>
+              <button class="pd-mixpre on" type="button" data-mixpre="balance">⚖️ 기본 밸런스</button>
+              <button class="pd-mixpre" type="button" data-mixpre="beat">🥁 비트 신나게</button>
+            </div>
+          </div>
+          <div class="pd-sec">
+            <b>🎚️ 악기별 믹싱 콘솔</b>
+            <div class="pd-slider"><div class="lab">🎤 내 목소리 — 뒤로 ↔ 앞으로<em id="pdVoiceVal">70</em></div><input id="pdVoice" type="range" min="0" max="100" value="70"></div>
+            <div class="pd-slider"><div class="lab">🎹 코드 건반 — 은은하게 ↔ 가깝게<em id="pdChordVal">70</em></div><input id="pdChord" type="range" min="0" max="100" value="70"></div>
+            <div class="pd-slider"><div class="lab">🎸 베이스 — 가볍게 ↔ 묵직하게<em id="pdBassVal">68</em></div><input id="pdBass" type="range" min="0" max="100" value="68"></div>
+            <div class="pd-slider"><div class="lab">🥁 드럼 비트 — 조용히 ↔ 타격감 크게<em id="pdDrumVal">70</em></div><input id="pdDrum" type="range" min="0" max="100" value="70"></div>
+            <div class="pd-slider"><div class="lab">🌌 공간감 — 밀폐된 방 ↔ 넓은 홀<em id="pdSpaceVal">25</em></div><input id="pdSpace" type="range" min="0" max="100" value="25"></div>
+            <div class="pd-slider"><div class="lab">🔥 소리 결 — 부드럽게 ↔ 선명하게<em id="pdWarmVal">50</em></div><input id="pdWarm" type="range" min="0" max="100" value="50"></div>
+            <div class="pd-slider"><div class="lab">🎛️ 전체 음압 — 납작하게 ↔ 단단하게<em id="pdMasterVal">55</em></div><input id="pdMaster" type="range" min="0" max="100" value="55"></div>
+            <div class="pd-note">슬라이더를 움직이면 그 악기 소리가 바로 커지거나 작아져요 — 재생 중에 만져 보세요!</div>
           </div>
           <div class="pd-sec">
             <b>완성된 나만의 미니 트랙</b>
@@ -8956,7 +9071,20 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
               <button class="pd-btn primary" id="pdPlayMix" type="button">▶ 완성곡 듣기</button>
               <button class="pd-btn" id="pdStopMix" type="button">⏹ 멈추기</button>
             </div>
-            <div class="pd-note" id="pdMixNote">코드 4마디 × 2 + 추천 멜로디 + 간단한 드럼으로 만들어요</div>
+            <div class="pd-beats" id="pdBeats4" style="margin-bottom:6px">
+              <button class="pd-beat" type="button" data-beat="piano">피아노만</button>
+              <button class="pd-beat on" type="button" data-beat="ballad">발라드 8비트</button>
+              <button class="pd-beat" type="button" data-beat="rnb">R&amp;B 16비트</button>
+              <button class="pd-beat" type="button" data-beat="boom">힙합 붐뱁</button>
+              <button class="pd-beat" type="button" data-beat="pop">팝·록</button>
+              <button class="pd-beat" type="button" data-beat="house">하우스 댄스</button>
+              <button class="pd-beat" type="button" data-beat="custom">✏️ 나만의 리듬</button>
+            </div>
+            <div class="pd-row">
+              <button class="pd-btn on" id="pdGuideBtn" type="button">🎵 가이드 멜로디 ON</button>
+              <button class="pd-btn" id="pdVoiceOnlyBtn" type="button">🔇 반주+내 목소리만</button>
+            </div>
+            <div class="pd-note" id="pdMixNote">가사 · 코드 · 드럼 · 내 목소리가 함께 나와요</div>
           </div>
           <div class="pd-nav">
             <button class="pd-btn ghost" type="button" data-pd-prev="3">← 멜로디</button>
@@ -8967,13 +9095,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <!-- STEP 5 -->
         <div class="pd-pg" data-pd="5">
           <div class="pd-h">🌍 실제 음원 유통 가이드<em>5 / 5</em></div>
-          <div class="pd-sub">완성한 곡을 세상에 내보내려면 이 순서만 기억하세요.</div>
+          <div class="pd-sub">발매일(D-Day)에서 거꾸로 세어 보면 이렇게 준비해요.</div>
+          <div class="pd-sec">
+            <b>⏳ 한 줄 요약</b>
+            <div class="pd-note">제일 오래 걸리는 <b>심의·유통 등록을 한 달 전에 먼저 던져 두어야</b>, 나머지 준비와 동시에 딱 맞춰 발매할 수 있어요.</div>
+          </div>
           <div class="pd-guides" id="pdGuides">
-            <div class="pd-guide"><b>1 · 유통사(디스트리뷰터) 선택</b><span>직접 등록은 어려워요. 디스토키드 · 뮤직카우 등 유통 대행을 통해 스포티파이·애플뮤직·멜론에 올라갑니다. 보통 <b>연 1~3만원</b> 또는 수익 배분형.</span><em>초보는 무료/저렴한 유통사로 첫 발매를 추천</em></div>
-            <div class="pd-guide"><b>2 · 음원 · 자켓 규격</b><span>음원은 <b>WAV 44.1kHz/16bit 이상</b>, 자켓은 <b>3000×3000px 정사각형</b> (JPG/PNG). 이 스튜디오의 자켓 저장 버튼이 정확히 그 크기로 내보냅니다.</span><em>3000×3000 · 1:1 — 유통사 공통 규격</em></div>
-            <div class="pd-guide"><b>3 · 저작권 · ISRC 등록</b><span>작사·작곡·편곡 크레딧을 정하고, 한국음악저작권협회(한저협)에 저작권을 등록하세요. 유통사가 <b>ISRC</b>(국제 표준 녹음 코드)를 발급합니다.</span><em>발매 2~4주 전 등록이 안전</em></div>
-            <div class="pd-guide"><b>4 · 심의 · 일정</b><span>국내 발매는 <b>청소년보호 심의</b>(가사·자켓)를 거칩니다. 유통사 검수 후 플랫폼 반영까지 보통 <b>1~3주</b>. 발매일을 정해 미리 신청하세요.</span><em>가사에 욕설·상표가 있으면 반려될 수 있어요</em></div>
-            <div class="pd-guide"><b>5 · 발매 후</b><span>아티스트 프로필·자켓·크레딧을 채우고, SNS·유튜브에 짧은 클립으로 알리면 첫 청취가 붙어요. 정산은 유통사 대시보드에서 확인합니다.</span><em>이비에게 채팅으로 요청하면 발매 체크리스트를 만들어 드려요</em></div>
+            <div class="pd-guide"><b>D-28 ~ D-21 · 약 3~4주 (가장 먼저!)</b><span>유통사 계약·아티스트 계정 개설 + <b>방송사(KBS·MBC·SBS) 음원 심의 접수</b>. 신규 등록·정산 서류와 지상파 심의가 가장 오래 걸려요.</span><em>여기서 밀리면 발매일 전체가 밀려요</em></div>
+            <div class="pd-guide"><b>D-21 ~ D-14 · 약 2~3주</b><span>최종 마스터(WAV)와 <b>3000×3000 자켓·가사·크레딧</b>을 유통사에 제출 → 국내외 플랫폼(멜론·지니·스포티파이·애플뮤직) 납품 심의.</span><em>자켓은 이 스튜디오가 만든 3000px 그대로</em></div>
+            <div class="pd-guide"><b>D-14 ~ D-10 · 약 1~2주</b><span><b>저작권협회(KOMCA) 곡 등록</b> · ISRC 코드 발급 확인 · 가사/참여자 이름 오타 검수.</span><em>크레딧 오타는 발매 후 고치기 어려워요</em></div>
+            <div class="pd-guide"><b>D-7 ~ D-3 · 최소 7일 전 필수!</b><span><b>스포티파이 플레이리스트 피칭</b>(발매 최소 7일 전 마감) · 아티스트 프로필·소개글·티저 준비.</span><em>피칭 마감을 놓치면 첫 주 노출이 줄어요</em></div>
+            <div class="pd-guide"><b>D-Day · 발매 당일</b><span>각 플랫폼에 정상 노출·재생·가사를 확인하고 링크를 공유하세요. 정산은 유통사 대시보드에서 확인합니다.</span><em>가족·친구에게 링크를 먼저 보내 보세요</em></div>
           </div>
           <div class="pd-nav">
             <button class="pd-btn ghost" type="button" data-pd-prev="4">← 믹스</button>
@@ -9248,6 +9380,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   /* 따뜻한 일렉트릭 피아노 */
+  /* v5.1 — 화음 화면에서 낸 소리도 정지에 칼같이 끊는다 */
+  const LIVE_HX = new Set();
+  function trackAudio(n) {
+    if (!n) return n;
+    LIVE_HX.add(n);
+    try { n.addEventListener('ended', () => LIVE_HX.delete(n)); } catch (e) { /* noop */ }
+    return n;
+  }
+  function stopHarmonyAudio() {
+    LIVE_HX.forEach(n => {
+      try { if (n.stop) n.stop(); } catch (e) { /* noop */ }
+      try { n.disconnect(); } catch (e) { /* noop */ }
+    });
+    LIVE_HX.clear();
+  }
+
   function ep(midi, when, dur, vel, bus) {
     const c = AU.ctx; if (!c) return;
     const f = freqOf(midi), t = when, v = (vel == null ? 1 : vel), d = Math.max(0.18, dur);
@@ -9270,7 +9418,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     md.connect(mg); mg.connect(o1.frequency);
     o1.connect(lp); o2.connect(g2); g2.connect(lp); o3.connect(g3); g3.connect(lp);
     lp.connect(out); out.connect(bus || AU.master);
-    [o1, o2, o3, md].forEach(o => { try { o.start(t); o.stop(t + d + 0.08); } catch (e) { /* noop */ } });
+    [o1, o2, o3, md].forEach(o => { trackAudio(o); try { o.start(t); o.stop(t + d + 0.08); } catch (e) { /* noop */ } });
   }
 
   /* 부드러운 패드 */
@@ -9290,7 +9438,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         o.type = i === 1 ? 'triangle' : 'sine';
         o.frequency.value = f; o.detune.value = det;
         const g = c.createGain(); g.gain.value = i === 1 ? 0.6 : 0.3;
-        o.connect(g); g.connect(lp);
+        o.connect(g); g.connect(lp); trackAudio(o);
         try { o.start(when); o.stop(when + d + 0.3); } catch (e) { /* noop */ }
       });
     });
@@ -10385,6 +10533,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* ---------------- 열기 · 닫기 ---------------- */
   function stopAll() {
     holdStop(); backStop(); recStop(); micStop();
+    clearSeq(); stopHarmonyAudio();
   }
   function hide() {
     const r = $('#harmonyRoot'); if (r) r.hidden = true;
@@ -10747,7 +10896,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     maj7:  { label: 'Maj7',  short: 'maj7', semis: [0, 4, 7, 11] },
     m7:    { label: 'm7',    short: 'm7',   semis: [0, 3, 7, 10] },
     add9:  { label: 'add9',  short: 'add9', semis: [0, 4, 7, 14] },
-    sus4:  { label: 'sus4',  short: 'sus4', semis: [0, 5, 7] }
+    sus4:  { label: 'sus4',  short: 'sus4', semis: [0, 5, 7] },
+    dom7:  { label: '7',     short: '7',    semis: [0, 4, 7, 10] }
   };
   const cname = (root, type) => EN[pc(root)] + (TYPES[type] ? TYPES[type].short : '');
   const ctones = (root, type) => (TYPES[type] || TYPES.maj).semis.map(x => root + x);
@@ -10763,9 +10913,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   const DEFAULT_PROG = [
     { root: 60, type: 'maj' }, { root: 67, type: 'maj' }, { root: 69, type: 'min' }, { root: 65, type: 'maj' }
   ];
+  /* v5.1 — 유명 코드 진행 프리셋 */
+  const PROG_PRESETS = {
+    money:  { name: '💰 머니 코드',      chords: [[60, 'maj'], [67, 'maj'], [69, 'min'], [65, 'maj']] },
+    ballad: { name: '💔 애절 발라드',    chords: [[69, 'min'], [65, 'maj'], [60, 'maj'], [67, 'maj']] },
+    neo:    { name: '🎷 R&B 네오소울',   chords: [[65, 'maj7'], [64, 'm7'], [62, 'm7'], [60, 'maj7']] },
+    city:   { name: '✨ 왕도·시티팝',     chords: [[65, 'maj7'], [67, 'dom7'], [64, 'm7'], [69, 'm7']] },
+    doowop: { name: '🌙 클래식 두왑',    chords: [[60, 'maj'], [69, 'min'], [65, 'maj'], [67, 'maj']] },
+    canon:  { name: '🌸 감성 캐논',      chords: [[60, 'maj'], [67, 'maj'], [69, 'min'], [64, 'min']] },
+    jazzy:  { name: '🎹 재즈 II-V-I',    chords: [[62, 'm7'], [67, 'dom7'], [60, 'maj7'], [69, 'dom7']] }
+  };
 
   const PD = {
     genre: 'ballad',
+    beat: 'ballad',
+    pat: null,
+    guideOn: true,
     prog: DEFAULT_PROG.map(c => ({ root: c.root, type: c.type })),
     sel: 0,
     preset: 0,
@@ -10781,7 +10944,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   };
 
   /* ---------------- 오디오 ---------------- */
-  const AU = { ctx: null, master: null, comp: null, rev: null, revGain: null, eq: null, vocalBus: null, bandBus: null };
+  const AU = { ctx: null, master: null, comp: null, rev: null, revGain: null, eq: null, vocalBus: null, bandBus: null,
+    voiceBus: null, chordBus: null, bassBus: null, drumBus: null, guideBus: null, tone: null };
   function actx() {
     if (!AU.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -10798,9 +10962,20 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       AU.rev.buffer = impulse(AU.ctx, 1.8, 2.6);
       AU.revGain = AU.ctx.createGain(); AU.revGain.gain.value = PD.mixRev() / 160;
       AU.vocalBus = AU.ctx.createGain(); AU.bandBus = AU.ctx.createGain();
-      AU.vocalBus.gain.value = PD.mixVocal() / 100;
-      AU.bandBus.gain.value = PD.mixMel() / 100;
-      AU.vocalBus.connect(AU.master); AU.bandBus.connect(AU.master);
+      /* v5.1 — 악기별 버스 (믹싱 콘솔) */
+      AU.voiceBus = AU.ctx.createGain(); AU.chordBus = AU.ctx.createGain();
+      AU.bassBus = AU.ctx.createGain(); AU.drumBus = AU.ctx.createGain(); AU.guideBus = AU.ctx.createGain();
+      AU.tone = AU.ctx.createBiquadFilter(); AU.tone.type = 'highshelf'; AU.tone.frequency.value = 2600;
+      AU.vocalBus.gain.value = 1;
+      AU.bandBus.gain.value = 1;
+      AU.voiceBus.gain.value = PD.mixVoice() / 100;
+      AU.chordBus.gain.value = PD.mixChord() / 100;
+      AU.bassBus.gain.value = PD.mixBass() / 100;
+      AU.drumBus.gain.value = PD.mixDrum() / 100;
+      AU.guideBus.gain.value = PD.guideOn ? 1 : 0;
+      AU.tone.gain.value = (PD.mixWarm() - 50) / 12;
+      [AU.vocalBus, AU.bandBus, AU.voiceBus, AU.bassBus, AU.drumBus, AU.guideBus].forEach(b => b.connect(AU.master));
+      AU.chordBus.connect(AU.tone); AU.tone.connect(AU.master);
       AU.master.connect(AU.eq); AU.eq.connect(AU.comp); AU.comp.connect(AU.ctx.destination);
       AU.master.connect(AU.revGain); AU.revGain.connect(AU.rev); AU.rev.connect(AU.comp);
     }
@@ -10832,8 +11007,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const g3 = c.createGain(); g3.gain.setValueAtTime(0.1, t);
     g3.gain.exponentialRampToValueAtTime(0.003, t + Math.min(0.5, d));
     o1.connect(lp); o2.connect(g2); g2.connect(lp); o3.connect(g3); g3.connect(lp);
-    lp.connect(out); out.connect(dest || AU.bandBus || AU.master);
-    [o1, o2, o3].forEach(o => { try { o.start(t); o.stop(t + d + 0.06); } catch (e) {} });
+    lp.connect(out); out.connect(dest || AU.chordBus || AU.bandBus || AU.master);
+    [o1, o2, o3].forEach(o => { trackAudio(o); try { o.start(t); o.stop(t + d + 0.06); } catch (e) {} });
   }
   function pad2(midis, when, dur, vel, dest) {
     const c = AU.ctx; if (!c || !midis.length) return;
@@ -10851,11 +11026,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         o.type = i === 1 ? 'triangle' : 'sine';
         o.frequency.value = f; o.detune.value = det;
         const g = c.createGain(); g.gain.value = i === 1 ? 0.6 : 0.32;
-        o.connect(g); g.connect(lp);
+        o.connect(g); g.connect(lp); trackAudio(o);
         try { o.start(when); o.stop(when + d + 0.3); } catch (e) {}
       });
     });
-    lp.connect(out); out.connect(dest || AU.bandBus || AU.master);
+    lp.connect(out); out.connect(dest || AU.chordBus || AU.bandBus || AU.master);
   }
   function bass2(midi, when, dur, vel) {
     const c = AU.ctx; if (!c) return;
@@ -10864,7 +11039,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     g.gain.setValueAtTime(0.0001, when);
     g.gain.exponentialRampToValueAtTime(0.16 * (vel || 1), when + 0.03);
     g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
-    o.connect(g); g.connect(AU.bandBus || AU.master);
+    o.connect(g); g.connect(AU.bassBus || AU.bandBus || AU.master); trackAudio(o);
     try { o.start(when); o.stop(when + dur + 0.05); } catch (e) {}
   }
   function drum2(kind, when, vel) {
@@ -10877,39 +11052,65 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       g.gain.setValueAtTime(0.0001, when);
       g.gain.exponentialRampToValueAtTime(0.85 * (vel || 1), when + 0.005);
       g.gain.exponentialRampToValueAtTime(0.0001, when + 0.28);
-      o.connect(g); g.connect(AU.bandBus || AU.master);
+      o.connect(g); g.connect(AU.drumBus || AU.bandBus || AU.master); trackAudio(o);
       try { o.start(when); o.stop(when + 0.3); } catch (e) {}
     } else {
-      const len = Math.floor(c.sampleRate * 0.06);
+      /* 하이햇 · 스네어 (v5.1 — 리듬 비트 선택용) */
+      const isSnare = kind === 'snare';
+      const len = Math.floor(c.sampleRate * (isSnare ? 0.16 : 0.06));
       const b = c.createBuffer(1, len, c.sampleRate);
       const d = b.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
       const src = c.createBufferSource(); src.buffer = b;
-      const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7000;
-      const g = c.createGain(); g.gain.value = 0.28 * (vel || 1);
-      src.connect(hp); hp.connect(g); g.connect(AU.bandBus || AU.master);
+      const hp = c.createBiquadFilter(); hp.type = isSnare ? 'bandpass' : 'highpass';
+      hp.frequency.value = isSnare ? 1900 : 7000;
+      if (isSnare) hp.Q.value = 0.8;
+      const g = c.createGain(); g.gain.value = (isSnare ? 0.5 : 0.3) * (vel || 1);
+      src.connect(hp); hp.connect(g); g.connect(AU.drumBus || AU.bandBus || AU.master); trackAudio(src);
       try { src.start(when); } catch (e) {}
     }
   }
 
   /* ---------------- 상태 접근자 ---------------- */
   const val = id => { const el = $('#' + id); return el ? +el.value : 0; };
-  PD.mixVocal = () => val('pdVocal');
-  PD.mixMel = () => val('pdMel');
-  PD.mixRev = () => val('pdRev');
+  /* v5.1 — 악기별 믹싱 콘솔 */
+  PD.mixVoice = () => val('pdVoice');
+  PD.mixChord = () => val('pdChord');
+  PD.mixBass = () => val('pdBass');
+  PD.mixDrum = () => val('pdDrum');
+  PD.mixRev = () => val('pdSpace');
   PD.mixWarm = () => val('pdWarm');
-  PD.mixLimit = () => val('pdLimit');
+  PD.mixLimit = () => val('pdMaster');
 
   function applyMix() {
     if (!AU.ctx) return;
-    AU.revGain.gain.value = PD.mixRev() / 160;
+    AU.revGain.gain.value = PD.mixRev() / 170;
     AU.eq.gain.value = (PD.mixWarm() - 50) / 8;
-    if (AU.vocalBus) AU.vocalBus.gain.value = PD.mixVocal() / 100;
-    if (AU.bandBus) AU.bandBus.gain.value = PD.mixMel() / 100;
+    if (AU.voiceBus) AU.voiceBus.gain.value = PD.mixVoice() / 100;
+    if (AU.chordBus) AU.chordBus.gain.value = PD.mixChord() / 100;
+    if (AU.bassBus) AU.bassBus.gain.value = PD.mixBass() / 100;
+    if (AU.drumBus) AU.drumBus.gain.value = PD.mixDrum() / 100;
+    if (AU.guideBus) AU.guideBus.gain.value = PD.guideOn ? 1 : 0;
+    if (AU.tone) AU.tone.gain.value = (PD.mixWarm() - 50) / 12;
     AU.comp.threshold.value = -6 - PD.mixLimit() / 12;
     AU.comp.ratio.value = 3 + PD.mixLimit() / 25;
-    const map = { pdVocalVal: 'pdVocal', pdMelVal: 'pdMel', pdRevVal: 'pdRev', pdWarmVal: 'pdWarm', pdLimitVal: 'pdLimit' };
+    const map = { pdVoiceVal: 'pdVoice', pdChordVal: 'pdChord', pdBassVal: 'pdBass', pdDrumVal: 'pdDrum',
+      pdSpaceVal: 'pdSpace', pdWarmVal: 'pdWarm', pdMasterVal: 'pdMaster' };
     Object.keys(map).forEach(k => { const e = $('#' + k); if (e) e.textContent = val(map[k]); });
+  }
+  /* 원터치 믹스 프리셋 — 아이들도 한 번에 */
+  const MIX_PRESETS = {
+    vocal: { name: '🎙️ 보컬 강조', v: [90, 52, 52, 50, 30, 52, 54] },
+    balance: { name: '⚖️ 기본 밸런스', v: [70, 70, 68, 70, 25, 50, 55] },
+    beat: { name: '🥁 비트 신나게', v: [62, 58, 74, 94, 16, 56, 62] }
+  };
+  function applyMixPreset(key) {
+    const p = MIX_PRESETS[key]; if (!p) return;
+    const ids = ['pdVoice', 'pdChord', 'pdBass', 'pdDrum', 'pdSpace', 'pdWarm', 'pdMaster'];
+    ids.forEach((id, i) => { const el = $('#' + id); if (el) el.value = p.v[i]; });
+    applyMix();
+    $$('#pdMixPresets .pd-mixpre').forEach(b => b.classList.toggle('on', b.dataset.mixpre === key));
+    const n = $('#pdMixNote'); if (n) n.textContent = p.name + ' — 슬라이더를 직접 만져도 돼요';
   }
 
   /* ---------------- 레퍼런스 ---------------- */
@@ -10959,6 +11160,31 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return out.slice(0, 5);
   }
 
+  function progKeyOf() {
+    const sig = PD.prog.map(c => c.root + ':' + c.type).join('|');
+    return Object.keys(PROG_PRESETS).filter(k =>
+      PROG_PRESETS[k].chords.map(x => x[0] + ':' + x[1]).join('|') === sig)[0] || '';
+  }
+  function paintProgPresets() {
+    const el = $('#pdProgPresets'); if (!el) return;
+    const cur = progKeyOf();
+    el.innerHTML = Object.keys(PROG_PRESETS).map(k =>
+      '<button class="pd-pp' + (k === cur ? ' on' : '') + '" type="button" data-prog="' + k + '" aria-pressed="' + (k === cur ? 'true' : 'false') + '">' +
+      esc(PROG_PRESETS[k].name) + '</button>').join('');
+  }
+  function paintBars3() {
+    ['#pdBars3', '#pdBars4'].forEach(sel => {
+      const el = $(sel); if (!el) return;
+      el.innerHTML = PD.prog.map((c, i) =>
+        '<button class="pd-bar' + (i === PD.sel ? ' on' : '') + '" type="button" data-bar3="' + i + '" aria-label="' + (i + 1) + '마디 ' + esc(cname(c.root, c.type)) + '">' +
+        '<em>' + (i + 1) + '마디</em><b>' + esc(cname(c.root, c.type)) + '</b>' +
+        '<span>' + esc((TYPES[c.type] || TYPES.maj).label) + '</span></button>').join('');
+    });
+  }
+  function setPlayingBar(i) {
+    ['#pdBars', '#pdBars3', '#pdBars4'].forEach(sel =>
+      $$(sel + ' .pd-bar').forEach((b, k) => b.classList.toggle('playing', k === i)));
+  }
   function paintBars() {
     const el = $('#pdBars'); if (!el) return;
     el.innerHTML = PD.prog.map((c, i) =>
@@ -10966,6 +11192,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<em>' + (i + 1) + '마디</em><b>' + esc(cname(c.root, c.type)) + '</b>' +
       '<span>' + esc((TYPES[c.type] || TYPES.maj).label) + '</span></button>').join('');
     paintSubs();
+    paintProgPresets();
+    paintBars3();
   }
 
   function paintSubs() {
@@ -11001,18 +11229,112 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         tones.forEach(m => ep2(m, t + barSec * 0.5, barSec * 0.4, 0.45));
         bass2(bar.root - 12, t, barSec * 0.45, 0.8);
         bass2(bar.root - 12, t + barSec * 0.5, barSec * 0.4, 0.6);
-        drum2('kick', t);
-        drum2('kick', t + barSec * 0.5);
-        drum2('hat', t + barSec * 0.25);
-        drum2('hat', t + barSec * 0.75);
+        playBeat(t, beat, 1);
         progTimers.push(setTimeout(() => {
-          $$('#pdBars .pd-bar').forEach((b, k) => b.classList.toggle('playing', k === i));
+          setPlayingBar(i);
         }, (t - c.currentTime) * 1000));
       });
     }
-    progTimers.push(setTimeout(() => $$('#pdBars .pd-bar').forEach(b => b.classList.remove('playing')), (barSec * 4 + 0.4) * 1000));
+    progTimers.push(setTimeout(() => setPlayingBar(-1), (barSec * 4 + 0.4) * 1000));
     const note = $('#pdChordNote');
-    if (note) note.textContent = '▶ ' + PD.prog.map(x => cname(x.root, x.type)).join(' - ') + ' · 78 BPM';
+    if (note) note.textContent = '▶ ' + PD.prog.map(x => cname(x.root, x.type)).join(' - ') + ' · 78 BPM · 🥁 ' + beatOf().name;
+  }
+
+  /* ---------------- v5.1 — 가상 보컬 가이드(폼언트) · 가사 싱크 ---------------- */
+  let pdTimers = [];
+  const VOWELS = {
+    '아': [800, 1150, 2900], '어': [500, 1000, 2500], '오': [450, 800, 2830],
+    '우': [325, 700, 2530], '이': [270, 2290, 3010], '에': [550, 1800, 2600]
+  };
+  function vowelOfSyllable(ch) {
+    const c = (String(ch || '아')).charCodeAt(0);
+    if (c < 0xAC00 || c > 0xD7A3) return '아';
+    const jung = Math.floor((c - 0xAC00) / 28) % 21;
+    if (jung === 0 || jung === 2) return '아';
+    if (jung === 8 || jung === 9 || jung === 10 || jung === 11 || jung === 12) return '오';
+    if (jung === 13 || jung === 14 || jung === 15 || jung === 16 || jung === 17) return '우';
+    if (jung === 20) return '이';
+    if (jung === 4 || jung === 6 || jung === 18) return '어';
+    return '에';
+  }
+  /* 아~ 우~ 처럼 사람 목소리 공명을 흉내내는 3포먼트 신스 */
+  function vocal2(midi, when, dur, vowel, vel) {
+    const c = AU.ctx; if (!c) return;
+    const f = 440 * Math.pow(2, (midi - 69) / 12);
+    const d = Math.max(0.22, dur), v = (vel == null ? 0.95 : vel);
+    const F = VOWELS[vowel] || VOWELS['아'];
+    const out = c.createGain();
+    out.gain.setValueAtTime(0.0001, when);
+    out.gain.exponentialRampToValueAtTime(0.2 * v, when + 0.045);
+    out.gain.setValueAtTime(0.18 * v, when + Math.max(0.07, d * 0.72));
+    out.gain.exponentialRampToValueAtTime(0.0001, when + d + 0.16);
+    const src = c.createOscillator(); src.type = 'sawtooth'; src.frequency.value = f;
+    const src2 = c.createOscillator(); src2.type = 'triangle'; src2.frequency.value = f * 1.005;
+    const mix = c.createGain(); mix.gain.value = 0.55;
+    src.connect(mix); src2.connect(mix);
+    const sum = c.createGain(); sum.gain.value = 1;
+    F.forEach((hz, i) => {
+      const bp = c.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.value = hz; bp.Q.value = i === 0 ? 9 : 12;
+      const g = c.createGain(); g.gain.value = [1, 0.55, 0.24][i];
+      mix.connect(bp); bp.connect(g); g.connect(sum);
+    });
+    const air = c.createBiquadFilter(); air.type = 'highpass'; air.frequency.value = 110;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4400;
+    sum.connect(air); air.connect(lp); lp.connect(out);
+    const lfo = c.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 5.2;
+    const lg = c.createGain(); lg.gain.setValueAtTime(0, when);
+    lg.gain.linearRampToValueAtTime(7, when + Math.min(0.4, d * 0.55));
+    lfo.connect(lg); lg.connect(src.detune); lg.connect(src2.detune);
+    out.connect(AU.guideBus || AU.vocalBus || AU.master);
+    [src, src2, lfo].forEach(o => { trackAudio(o); try { o.start(when); o.stop(when + d + 0.24); } catch (e) { /* noop */ } });
+  }
+  function lyricSyllables() {
+    const el = $('#pdLyrics');
+    const t = el ? el.value : '';
+    return Array.from(String(t).replace(/\s+/g, '')).slice(0, 80);
+  }
+  function paintLyricPreview() {
+    const syl = lyricSyllables();
+    const html = syl.length
+      ? syl.map((c, i) => '<span class="syl" data-s="' + i + '"><i>' + esc(c) + '</i></span>').join('')
+      : '<span class="hint">1단계에 가사를 쓰면 여기서 한 글자씩 따라갑니다 ✍️</span>';
+    ['#pdLyricSync', '#pdLyricSync4'].forEach(sel => { const el = $(sel); if (el) el.innerHTML = html; });
+  }
+  /* 음표 타이밍에 맞춰 가사가 한 글자씩 색이 차오르며 지나간다 (노래방) */
+  function syncLyrics(lyrics, m, assign, t0, beat) {
+    paintLyricPreview();
+    const boxes = ['#pdLyricSync', '#pdLyricSync4'].map(sel => $$(sel + ' .syl')).filter(a => a.length);
+    if (!boxes.length || !AU.ctx) return;
+    const c = AU.ctx, N = m.notes.length;
+    const durOf = k => Math.max(0.32, m.notes[k][2] * beat);
+    const startOf = k => m.notes[k][1] * beat;
+    const endT = startOf(N - 1) + durOf(N - 1) + 0.4;
+    if (syncLyrics.raf) { cancelAnimationFrame(syncLyrics.raf); syncLyrics.raf = 0; }
+    const frame = () => {
+      const now = AU.ctx.currentTime - t0;
+      let curK = -1;
+      boxes.forEach(spans => spans.forEach((sp, i) => {
+        const k = assign[i];
+        const st = startOf(k), d = durOf(k);
+        const p = Math.max(0, Math.min(1, (now - st) / d));
+        sp.style.setProperty('--p', p.toFixed(3));
+        const on = now >= st - 0.02 && now < st + d + 0.12;
+        sp.classList.toggle('now', on);
+        if (on) curK = k;
+      }));
+      const live = $('#pdMixNow');
+      if (live) {
+        if (curK >= 0) live.textContent = '🎤 ' + lyrics.filter((_, i) => assign[i] === curK).join('') || '🎤';
+        else live.textContent = '▶ ' + (AU.ctx && AU.ctx.state === 'running' ? '연주 중…' : '완성곡을 들으면 지금 부르는 가사가 여기 보여요');
+      }
+      if (now < endT) syncLyrics.raf = requestAnimationFrame(frame);
+      else {
+        boxes.forEach(spans => spans.forEach(sp => { sp.classList.remove('now'); sp.style.setProperty('--p', '0'); }));
+        syncLyrics.raf = 0;
+      }
+    };
+    syncLyrics.raf = requestAnimationFrame(frame);
   }
 
   /* ---------------- 멜로디 프리셋 ---------------- */
@@ -11052,31 +11374,239 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return out;
   }
   function paintMelodies() {
+    applyBeatUI();
+    if (!PD.pat) PD.pat = seqFrom(PD.beat || 'ballad');
+    paintSeq();
+    paintLyricPreview();
     const el = $('#pdMelList'); if (!el) return;
     el.innerHTML = melodyPresets().map((m, i) =>
       '<div class="pd-melitem"><b>' + esc(m.name) + '</b><span>' + m.notes.length + '음 · ' +
       esc(m.notes.slice(0, 3).map(x => nm(x[0])).join(' → ')) + ' …</span>' +
       '<button class="go" type="button" data-mel="' + i + '">▶ 듣기</button></div>').join('');
   }
-  function playMelody(idx, withBack) {
+  /* v5.1 — 🥁 리듬 비트 · 가상 보컬 가이드 · 내 목소리 녹음 · 믹스 */
+  const BEATS = {
+    piano: { name: '피아노만 (드럼 OFF)', pat: null },
+    ballad: { name: '발라드 8비트', pat: [0, 8] },
+    rnb: { name: 'R&B 16비트', pat: [0, 6, 11] },
+    boom: { name: '힙합 붐뱁', pat: [0, 10] },
+    pop: { name: '팝·록', pat: [0, 5, 8] },
+    house: { name: '하우스 댄스', pat: [0, 4, 8, 12] },
+    custom: { name: '✏️ 나만의 리듬', pat: null }
+  };
+  /* v5.1 — 16칸 시퀀서 패턴 (트랙별 16칸) */
+  const SEQ_TR = ['kick', 'snare', 'hat'];
+  const SEQ_NAMES = { kick: 'KICK', snare: 'SNARE', hat: 'HAT' };
+  function seqEmpty() { return { kick: new Array(16).fill(false), snare: new Array(16).fill(false), hat: new Array(16).fill(false) }; }
+  function seqFrom(key) {
+    const p = seqEmpty();
+    if (key === 'piano') return p;
+    const put = (pat, idxs) => idxs.forEach(i => { pat[i] = true; });
+    if (key === 'ballad') { put(p.kick, [0, 8]); put(p.hat, [2, 4, 6, 10, 12, 14]); }
+    else if (key === 'rnb') { put(p.kick, [0, 6, 11]); put(p.snare, [4, 12]); put(p.hat, [2, 3, 6, 7, 10, 11, 14, 15]); }
+    else if (key === 'boom') { put(p.kick, [0, 10]); put(p.snare, [4, 12]); put(p.hat, [2, 6, 8, 10, 14]); }
+    else if (key === 'pop') { put(p.kick, [0, 5, 8]); put(p.snare, [4, 12]); put(p.hat, [2, 4, 6, 8, 10, 12, 14]); }
+    else if (key === 'house') { put(p.kick, [0, 4, 8, 12]); put(p.snare, [4, 12]); put(p.hat, [2, 6, 10, 14]); }
+    return p;
+  }
+  function beatOf() { return BEATS[PD.beat] || BEATS.ballad; }
+  function beatPulse(tr) {
+    const el = $('#pdMixBeat [data-tr="' + tr + '"]');
+    if (!el) return;
+    el.classList.add('hit');
+    setTimeout(() => el.classList.remove('hit'), 110);
+  }
+  function playBeat(t0, beatSec, bars) {
+    const step16 = beatSec / 4;
+    const pat = PD.pat || seqFrom('ballad');
+    const now = AU.ctx ? AU.ctx.currentTime : 0;
+    for (let bar = 0; bar < (bars || 4); bar++) {
+      const base = t0 + bar * 4 * beatSec;
+      SEQ_TR.forEach(tr => {
+        const row = pat[tr] || [];
+        for (let i = 0; i < 16; i++) {
+          if (row[i]) {
+            drum2(tr, base + i * step16, tr === 'kick' ? 1 : (tr === 'snare' ? 0.85 : 0.55));
+            pdTimers.push(setTimeout(() => beatPulse(tr), Math.max(0, (base + i * step16 - now) * 1000)));
+          }
+        }
+      });
+    }
+  }
+  function previewBeat() {
     const c = actx(); if (!c) return;
-    const list = melodyPresets(), m = list[idx || 0];
-    if (!m) return;
-    PD.preset = idx || 0;
-    const beat = 60 / 78, t0 = c.currentTime + 0.08;
-    m.notes.forEach(n => ep2(n[0], t0 + n[1] * beat, Math.max(0.35, n[2] * beat), 0.9, AU.vocalBus));
-    if (withBack !== false) {
+    playBeat(c.currentTime + 0.06, 60 / 78, 1);
+  }
+  function applyBeatUI() {
+    $$('.pd-beat').forEach(x => {
+      const on = x.dataset.beat === PD.beat;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function paintSeq() {
+    const el = $('#pdSeq'); if (!el) return;
+    const pat = PD.pat || seqEmpty();
+    el.innerHTML = SEQ_TR.map(tr =>
+      '<div class="pd-seqrow"><span class="pd-seqname ' + tr + '">' + SEQ_NAMES[tr] + '</span>' +
+      '<div class="pd-seqcells">' + Array.from({ length: 16 }, (_, i) =>
+        '<button class="pd-seqcell ' + tr + (pat[tr][i] ? ' on' : '') + '" type="button" data-nopop ' +
+        'data-tr="' + tr + '" data-s="' + i + '" aria-label="' + SEQ_NAMES[tr] + ' ' + (i + 1) + '칸" aria-pressed="' + (pat[tr][i] ? 'true' : 'false') + '"></button>').join('') +
+      '</div></div>').join('');
+  }
+  function seqTap(tr, i) {
+    if (!PD.pat) PD.pat = seqFrom(PD.beat);
+    PD.pat[tr][i] = !PD.pat[tr][i];
+    PD.beat = 'custom';
+    applyBeatUI();
+    const c = actx();
+    if (c && PD.pat[tr][i]) drum2(tr, c.currentTime + 0.01, tr === 'kick' ? 1 : (tr === 'snare' ? 0.85 : 0.6));
+    paintSeq();
+    const n = $('#pdSeqNote');
+    if (n) n.textContent = PD.pat[tr][i] ? '✏️ ' + SEQ_NAMES[tr] + ' ' + (i + 1) + '칸 추가 — 이 리듬으로 연주돼요' : '✕ ' + SEQ_NAMES[tr] + ' ' + (i + 1) + '칸 뺐어요';
+  }
+
+  /* 가상 보컬 + 내 목소리 + 반주를 한 번에 */
+  function performMix(opt) {
+    const c = actx(); if (!c) return null;
+    const o = opt || {};
+    applyMix();
+    const list = melodyPresets(), m = list[Math.min(PD.preset || 0, list.length - 1)];
+    if (!m) return null;
+    const beat = 60 / 78, t0 = c.currentTime + 0.1;
+    pdTimers.forEach(t => clearTimeout(t)); pdTimers = [];
+    const lyrics = lyricSyllables();
+    const assign = lyrics.map((_, i) => Math.min(m.notes.length - 1, Math.floor(i * m.notes.length / Math.max(1, lyrics.length))));
+    if (o.back !== false) {
       PD.prog.forEach((bar, i) => {
         const t = t0 + i * 4 * beat;
         const tones = ctones(bar.root, bar.type);
         pad2(tones, t, 4 * beat * 0.96, 0.7);
         bass2(bar.root - 12, t, 4 * beat * 0.45, 0.7);
-        drum2('kick', t); drum2('kick', t + 2 * beat);
-        drum2('hat', t + beat); drum2('hat', t + 3 * beat);
+        pdTimers.push(setTimeout(() => setPlayingBar(i), (t - c.currentTime) * 1000));
+      });
+      playBeat(t0, beat, 4);
+      pdTimers.push(setTimeout(() => setPlayingBar(-1), (t0 + 16 * beat - c.currentTime) * 1000 + 400));
+    }
+    if (o.guide !== false) {
+      m.notes.forEach((n, k) => {
+        const gi = assign.indexOf(k);
+        const vw = gi >= 0 ? vowelOfSyllable(lyrics[gi]) : '아';
+        vocal2(n[0], t0 + n[1] * beat, Math.max(0.4, n[2] * beat), vw, 0.95);
       });
     }
+    if (o.voice !== false && RECP.buf) playVoiceBuf(t0);
+    if (o.karaoke !== false) syncLyrics(lyrics, m, assign, t0, beat);
+    /* v5.1 — 미니 플레이어 타임라인 */
+    const total = 16 * beat;
+    if (performMix.raf) cancelAnimationFrame(performMix.raf);
+    const tick = () => {
+      const ct = AU.ctx.currentTime - t0;
+      const p = Math.max(0, Math.min(1, ct / total));
+      const fillEl = $('#pdMixBarFill'); if (fillEl) fillEl.style.width = (p * 100).toFixed(1) + '%';
+      const tm = $('#pdMixTime');
+      if (tm) tm.textContent = Math.max(0, ct).toFixed(1) + ' / ' + total.toFixed(1) + 's';
+      if (p < 1) performMix.raf = requestAnimationFrame(tick);
+      else { performMix.raf = 0; setPlayingBar(-1); }
+    };
+    performMix.raf = requestAnimationFrame(tick);
+    return { t0: t0, m: m, beat: beat };
+  }
+
+  function playMelody(idx, withBack) {
+    const list = melodyPresets(), m = list[idx || 0];
+    if (!m) return;
+    PD.preset = idx || 0;
+    performMix({ back: withBack !== false, guide: true, voice: true, karaoke: true });
     const note = $('#pdMixNote');
-    if (note) note.textContent = '▶ ' + m.name + ' — ' + m.notes.length + '음';
+    if (note) note.textContent = '▶ ' + m.name + ' — ' + m.notes.length + '음 · ' + beatOf().name;
+  }
+
+  /* ---------------- v5.1 — 내 목소리 녹음 ---------------- */
+  const RECP = { mr: null, chunks: [], stream: null, buf: null, timer: 0 };
+  /* v5.1 — 작곡실에서 낸 소리를 전부 추적해 '멈추기'에 칼같이 끊는다 */
+  const LIVE_AUDIO = new Set();
+  function trackAudio(n) {
+    if (!n) return n;
+    LIVE_AUDIO.add(n);
+    try { n.addEventListener('ended', () => LIVE_AUDIO.delete(n)); } catch (e) { /* noop */ }
+    return n;
+  }
+  function stopStudioAudio() {
+    progTimers.forEach(t => clearTimeout(t)); progTimers = [];
+    pdTimers.forEach(t => clearTimeout(t)); pdTimers = [];
+    if (mixTimer) { clearTimeout(mixTimer); mixTimer = 0; }
+    if (RECP.timer) { clearTimeout(RECP.timer); RECP.timer = 0; }
+    LIVE_AUDIO.forEach(n => {
+      try { if (n.stop) n.stop(); } catch (e) { /* noop */ }
+      try { n.disconnect(); } catch (e) { /* noop */ }
+    });
+    LIVE_AUDIO.clear();
+    if (syncLyrics.raf) { cancelAnimationFrame(syncLyrics.raf); syncLyrics.raf = 0; }
+    $$('.pd-lyricline .syl').forEach(sp => { sp.classList.remove('now'); sp.style.setProperty('--p', '0'); });
+    setPlayingBar(-1);
+    const live = $('#pdMixNow');
+    if (live) live.textContent = '⏹ 멈췄어요 — 다시 들으려면 ▶ 완성곡 듣기';
+    if (playProgression.raf) { cancelAnimationFrame(playProgression.raf); playProgression.raf = 0; }
+    const bar = $('#pdMixBarFill'); if (bar) bar.style.width = '0%';
+    const head = $('#pdMixTime'); if (head) head.textContent = '0.0 / 0.0s';
+  }
+  function playVoiceBuf(when) {
+    const c = AU.ctx; if (!c || !RECP.buf) return;
+    const src = c.createBufferSource(); src.buffer = RECP.buf;
+    const g = c.createGain(); g.gain.value = 0.95;
+    src.connect(g); g.connect(AU.voiceBus || AU.vocalBus || AU.master); trackAudio(src);
+    try { src.start(when || (c.currentTime + 0.06)); } catch (e) { /* noop */ }
+  }
+  function recNote(msg) { const n = $('#pdRecNote'); if (n) n.textContent = msg; }
+  async function recVoiceToggle() {
+    const btn = $('#pdRecBtn');
+    if (RECP.mr && RECP.mr.state === 'recording') { try { RECP.mr.stop(); } catch (e) { /* noop */ } return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      recNote('이 브라우저에서는 녹음이 안 돼요 — 추천 멜로디를 들어 보세요');
+      return;
+    }
+    try {
+      const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, autoGainControl: true } });
+      const c = actx(); if (!c) return;
+      const mr = new MediaRecorder(st);
+      RECP.mr = mr; RECP.stream = st; RECP.chunks = [];
+      mr.ondataavailable = e => { if (e.data && e.data.size) RECP.chunks.push(e.data); };
+      mr.onstop = () => { finishRecVoice(); };
+      mr.start();
+      const m = melodyPresets()[Math.min(PD.preset || 0, melodyPresets().length - 1)];
+      const durMs = ((m ? m.notes[m.notes.length - 1][1] : 16) + 2) * (60 / 78) * 1000 + 500;
+      playMelody(PD.preset || 0, true);
+      if (btn) { btn.classList.add('on'); btn.textContent = '⏹ 녹음 끝내기'; }
+      recNote('🔴 녹음 중 — 가이드 멜로디를 따라 불러 보세요!');
+      clearTimeout(RECP.timer);
+      RECP.timer = setTimeout(() => { try { if (RECP.mr && RECP.mr.state === 'recording') RECP.mr.stop(); } catch (e) { /* noop */ } }, durMs);
+    } catch (e) {
+      if (RECP.stream) { RECP.stream.getTracks().forEach(t => { try { t.stop(); } catch (e2) {} }); RECP.stream = null; }
+      recNote('🎤 마이크 권한이 없어요 — 권한을 허용하면 녹음할 수 있어요');
+    }
+  }
+  async function finishRecVoice() {
+    const btn = $('#pdRecBtn');
+    if (btn) { btn.classList.remove('on'); btn.textContent = '🎙️ 이 가사 보며 내 목소리 녹음하기'; }
+    if (RECP.stream) { RECP.stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); RECP.stream = null; }
+    RECP.mr = null;
+    if (!RECP.chunks.length) { recNote('녹음이 비었어요 — 다시 해 볼까요?'); return; }
+    const blob = new Blob(RECP.chunks, { type: RECP.chunks[0].type || 'audio/webm' });
+    try {
+      const ab = await blob.arrayBuffer();
+      const c = actx(); if (!c) return;
+      const buf = await new Promise((res, rej) => {
+        let p;
+        try { p = c.decodeAudioData(ab, res, rej); } catch (e) { rej(e); return; }
+        if (p && p.then) p.then(res).catch(rej);
+      });
+      RECP.buf = buf;
+      const row = $('#pdRecPlayRow'); if (row) row.hidden = false;
+      recNote('✅ 녹음 완료 — ▶ 내 목소리 / ▶ 반주 + 내 목소리로 들어 보세요');
+    } catch (e) {
+      recNote('녹음을 읽지 못해요 — 다시 한 번 시도해 주세요');
+    }
   }
 
   /* ---------------- 흥얼거리기 ---------------- */
@@ -11189,6 +11719,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   /* ---------------- 단계 이동 ---------------- */
   function setStep(n) {
+    if (PD.step !== n) stopStudioAudio();   // 단계를 옮기면 소리는 즉시 끊는다 (v5.1)
     PD.step = n;
     $$('#pdSteps .pd-st').forEach(b => {
       const k = +b.dataset.pd;
@@ -11199,8 +11730,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const num = $('#pdPgnum');
     if (num) num.innerHTML = [1, 2, 3, 4, 5].map(i => '<i class="' + (i === n ? 'on' : '') + '"></i>').join('') +
       '<span style="margin-left:4px">' + n + ' / 5</span>';
-    if (n === 2) { paintBars(); }
-    if (n === 3) { paintMelodies(); }
+    if (!PD.pat) PD.pat = seqFrom(PD.beat || 'ballad');
+    if (n === 2) { paintBars(); paintSeq(); applyBeatUI(); }
+    if (n === 3) { paintMelodies(); paintSeq(); }
+    if (n === 4) { paintBars3(); applyMix(); }
     const body = $('.pd-body'); if (body) body.scrollTop = 0;
   }
 
@@ -11582,7 +12115,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   function hideProduce() {
     const root = $('#produceRoot'); if (root) root.hidden = true;
-    stopAll();
+    stopStudioAudio();
+    humStop();
   }
   function setPart(which) {
     PD.part = which;
@@ -11613,10 +12147,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   let mixTimer = 0;
   function stopAll() {
-    progTimers.forEach(t => clearTimeout(t)); progTimers = [];
-    if (mixTimer) { clearTimeout(mixTimer); mixTimer = 0; }
+    stopStudioAudio();
     humStop();
-    $$('#pdBars .pd-bar').forEach(b => b.classList.remove('playing'));
   }
 
   /* ---------------- 이벤트 ---------------- */
@@ -11660,6 +12192,30 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       paintBars();
       if (actx()) playChord(PD.prog[PD.sel]);
     });
+    const pps = $('#pdProgPresets');
+    if (pps) pps.addEventListener('click', e => {
+      const b = e.target.closest('.pd-pp');
+      if (!b) return;
+      const pre = PROG_PRESETS[b.dataset.prog];
+      if (!pre) return;
+      PD.prog = pre.chords.map(x => ({ root: x[0], type: x[1] }));
+      PD.sel = 0;
+      paintBars();
+      if (actx()) playChord(PD.prog[0]);
+      const n = $('#pdChordNote');
+      if (n) n.textContent = '▶ ' + pre.name + ' — ' + PD.prog.map(x => cname(x.root, x.type)).join(' - ');
+    });
+    ['#pdBars3', '#pdBars4'].forEach(sel => {
+      const el = $(sel);
+      if (!el) return;
+      el.addEventListener('click', e => {
+        const b = e.target.closest('.pd-bar');
+        if (!b) return;
+        PD.sel = +b.dataset.bar3;
+        paintBars();
+        if (actx()) playChord(PD.prog[PD.sel]);
+      });
+    });
     const subs = $('#pdSubs');
     if (subs) subs.addEventListener('click', e => {
       const b = e.target.closest('.pd-subitem');
@@ -11692,24 +12248,75 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (b) playMelody(+b.dataset.mel);
     });
 
-    /* 4단계 */
-    ['pdVocal', 'pdMel', 'pdRev', 'pdWarm', 'pdLimit'].forEach(id => {
+    /* 4단계 — 악기별 믹싱 콘솔 */
+    ['pdVoice', 'pdChord', 'pdBass', 'pdDrum', 'pdSpace', 'pdWarm', 'pdMaster'].forEach(id => {
       const el = $('#' + id);
       if (el) el.addEventListener('input', applyMix);
     });
+    $$('#pdMixPresets .pd-mixpre').forEach(b => b.addEventListener('click', () => applyMixPreset(b.dataset.mixpre)));
     on('#pdPlayMix', 'click', () => {
       if (!actx()) return;
-      applyMix();
-      playMelody(Math.min(PD.preset, melodyPresets().length - 1));
+      /* v5.1 — 가이드 ON/OFF · 내 목소리 · 고른 리듬이 함께 */
+      performMix({ back: true, guide: PD.guideOn, voice: true, karaoke: true });
       const n = $('#pdMixNote');
-      if (n) n.innerHTML = '▶ 완성곡 — 볼륨 ' + PD.mixVocal() + ' / ' + PD.mixMel() +
-        ' · 리버브 ' + PD.mixRev() + ' · 따뜻함 ' + PD.mixWarm() + ' · 리미터 ' + PD.mixLimit();
+      if (n) n.innerHTML = '▶ 완성곡 — ' + (PD.guideOn ? '🎵 가이드 ON' : '🔇 가이드 없이') +
+        (RECP.buf ? ' · 🎙️ 내 목소리' : '') + ' · 🥁 ' + beatOf().name +
+        '<br>내 목소리 ' + PD.mixVoice() + ' · 코드 ' + PD.mixChord() + ' · 베이스 ' + PD.mixBass() +
+        ' · 드럼 ' + PD.mixDrum() + ' · 공간감 ' + PD.mixRev() + ' · 음압 ' + PD.mixLimit();
       if (mixTimer) clearTimeout(mixTimer);
       mixTimer = setTimeout(() => { /* 자연 종료 */ }, 12000);
     });
+    /* v5.1 — 리듬 비트 · 16칸 시퀀서 · 가이드 토글 · 내 목소리 녹음 */
+    $$('.pd-beat').forEach(b => b.addEventListener('click', () => {
+      const key = b.dataset.beat;
+      PD.beat = key;
+      if (key !== 'custom') PD.pat = seqFrom(key);   // 레퍼런스 리듬을 16칸에 채운다
+      else if (!PD.pat) PD.pat = seqEmpty();
+      applyBeatUI();
+      paintSeq();
+      previewBeat();
+      const n = $('#pdSeqNote');
+      if (n && key !== 'custom') n.textContent = '🎵 ' + beatOf().name + ' 패턴을 16칸에 채웠어요 — 칸을 눌러 고쳐 보세요';
+    }));
+    const seqEl = $('#pdSeq');
+    if (seqEl) seqEl.addEventListener('pointerdown', e => {
+      const c = e.target.closest('.pd-seqcell');
+      if (!c) return;
+      e.preventDefault();
+      seqTap(c.dataset.tr, +c.dataset.s);
+    });
+    on('#pdSeqClear', 'click', () => {
+      PD.pat = seqEmpty(); PD.beat = 'custom';
+      applyBeatUI(); paintSeq();
+      const n = $('#pdSeqNote'); if (n) n.textContent = '🧹 비웠어요 — 원하는 칸만 톡톡 찍어 보세요';
+    });
+    on('#pdSeqPlay', 'click', () => { previewBeat(); });
+    /* 가이드 토글 */
+    const setGuide = on => {
+      PD.guideOn = on;
+      applyMix();
+      const g = $('#pdGuideBtn'), v = $('#pdVoiceOnlyBtn');
+      if (g) g.classList.toggle('on', on);
+      if (v) v.classList.toggle('on', !on);
+      const n = $('#pdMixNote');
+      if (n) n.textContent = on ? '🎵 가이드 멜로디를 켰어요 — 반주 + 가이드 + 내 목소리' : '🔇 가이드 없이 반주 + 내 목소리만';
+    };
+    on('#pdGuideBtn', 'click', () => setGuide(true));
+    on('#pdVoiceOnlyBtn', 'click', () => setGuide(false));
+    on('#pdRecBtn', 'click', recVoiceToggle);
+    on('#pdRecPlay', 'click', () => {
+      const c = actx(); if (!c || !RECP.buf) return;
+      applyMix(); playVoiceBuf(c.currentTime + 0.05);
+      recNote('▶ 내 목소리만 듣는 중');
+    });
+    on('#pdRecPlayAll', 'click', () => {
+      if (!actx()) return;
+      performMix({ back: true, guide: true, voice: true, karaoke: true });
+      recNote('▶ 반주 + 가이드 + 내 목소리');
+    });
     on('#pdStopMix', 'click', () => {
-      stopAll();
-      const n = $('#pdMixNote'); if (n) n.textContent = '멈췄어요 — 슬라이더를 만져 다시 들어 보세요';
+      stopStudioAudio();
+      const n = $('#pdMixNote'); if (n) n.textContent = '⏹ 멈췄어요 — 다시 들으려면 ▶ 완성곡 듣기';
     });
 
     /* 자켓 */
@@ -11861,8 +12468,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         part: PD.part, step: PD.step, genre: PD.genre,
         prog: PD.prog.map(c => cname(c.root, c.type)),
         sel: PD.sel, preset: PD.preset,
-        mix: { vocal: PD.mixVocal(), mel: PD.mixMel(), rev: PD.mixRev(), warm: PD.mixWarm(), limit: PD.mixLimit() },
-        art: PD.art, photo: !!PD.photo,
+        mix: { voice: PD.mixVoice(), chord: PD.mixChord(), bass: PD.mixBass(), drum: PD.mixDrum(),
+               rev: PD.mixRev(), warm: PD.mixWarm(), limit: PD.mixLimit(), guide: !!PD.guideOn },
+        art: PD.art, photo: !!PD.photo, beat: PD.beat, guideOn: !!PD.guideOn,
+        progPreset: progKeyOf(), pat: PD.pat ? { kick: PD.pat.kick.slice(), snare: PD.pat.snare.slice(), hat: PD.pat.hat.slice() } : null,
+        recorded: !!RECP.buf,
         title: ($('#pdTitle') || {}).value || '', artist: ($('#pdArtist') || {}).value || '',
         titlePos: Object.assign({}, PD.titlePos), hits: PD.hits || null
       }),
@@ -11871,7 +12481,20 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       playProg: playProgression,
       melody: i => playMelody(i),
       melodies: () => melodyPresets().map(m => m.name),
-      playMix: () => { applyMix(); playMelody(Math.min(PD.preset, melodyPresets().length - 1)); },
+      playMix: () => { const r = performMix({ back: true, guide: PD.guideOn, voice: true, karaoke: true }); return { guide: PD.guideOn, voice: !!RECP.buf, beat: PD.beat }; },
+      beat: b => { PD.beat = b; if (b !== 'custom') PD.pat = seqFrom(b); else if (!PD.pat) PD.pat = seqEmpty(); applyBeatUI(); paintSeq(); previewBeat(); return PD.beat; },
+      guide: on => { PD.guideOn = !!on; return PD.guideOn; },
+      recState: () => ({ recorded: !!RECP.buf, recording: !!(RECP.mr && RECP.mr.state === 'recording') }),
+      live: () => ({ nodes: LIVE_AUDIO.size, timers: progTimers.length + pdTimers.length }),
+      stop: () => { stopStudioAudio(); return { nodes: LIVE_AUDIO.size, timers: progTimers.length + pdTimers.length }; },
+      mixPreset: k => { applyMixPreset(k); return { voice: PD.mixVoice(), drum: PD.mixDrum() }; },
+      recStart: () => recVoiceToggle(),
+      recPlay: () => { const c = actx(); if (!c || !RECP.buf) return false; playVoiceBuf(c.currentTime + 0.05); return true; },
+      lyricSync: () => ({
+        syllables: $$('#pdLyricSync .syl').length,
+        now: $$('#pdLyricSync .syl.now').map(x => x.textContent),
+        fill: $$('#pdLyricSync .syl').map(x => x.style.getPropertyValue('--p')).slice(0, 8)
+      }),
       stop: stopAll,
       art: a => { PD.art = a; PD.photo = null; $$('#pdPresets .pd-artbtn').forEach(x => x.classList.toggle('on', x.dataset.art === a)); drawCover(); },
       draw: () => { drawCover(); },
