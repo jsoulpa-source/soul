@@ -1789,6 +1789,7 @@ a{color:inherit}
 .pdk-who b{font-size:15.5px;font-weight:900;color:#4A3524;letter-spacing:-.02em}
 .pdk-who em{font-style:normal;font-size:10.6px;font-weight:800;color:#A08A76}
 .pdk-fire{flex:none;font-size:10.8px;font-weight:900;color:#C05A1E;background:#FFF3E4;border:1px solid #FFDFBA;border-radius:999px;padding:4px 8px}
+.pdk-fire.off{color:#6F8A6B;background:#F3FAF1;border-color:#D8EBD3}
 .pdk-meter{display:flex;align-items:center;gap:8px;margin:10px 0 8px}
 .pdk-track{flex:1;height:10px;border-radius:999px;background:#F2E7DA;overflow:hidden;box-shadow:inset 0 1px 2px rgba(150,100,60,.08)}
 .pdk-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFD15C,#FF9A3D);transition:width .45s ease}
@@ -11353,7 +11354,7 @@ a{color:inherit}
       '<div class="pdk-top">' +
         '<span class="pdk-av">' + avatarSVG(pid) + '</span>' +
         '<span class="pdk-who"><b>' + esc(profileName(pid)) + '</b><em>' + esc(PROFILE[pid].grade) + '</em></span>' +
-        '<span class="pdk-fire">🔥 ' + fire + '일째</span>' +
+        (fire > 0 ? '<span class="pdk-fire">🔥 ' + fire + '일째</span>' : '<span class="pdk-fire off">🌱 시작 전</span>') +
       '</div>' +
       '<div class="pdk-meter"><span class="pdk-track"><i style="width:' + pct + '%"></i></span><span class="pdk-pct">' + n + '/4 완료</span></div>' +
       '<div class="pdk-chips">' + keys.map(function (k) {
