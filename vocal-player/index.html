@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="vocal-player-v5.1-2026-11-29-compose-studio-r3">
-<meta name="app-build" content="vocal-player-v5.1-2026-11-29-compose-studio-r3">
+<meta name="build" content="vocal-player-v5.2-2026-11-29-dual-lrc-paste">
+<meta name="app-build" content="vocal-player-v5.2-2026-11-29-dual-lrc-paste">
 <meta name="theme-color" content="#f7f5fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -122,13 +122,20 @@ h1,h2,p{margin:0}
 .res .tag{font-size:9.5px; font-weight:800; padding:3px 6px; border-radius:6px; white-space:nowrap;
   background:#f2edfb; color:#6b6288}
 .res .tag.enh{background:#f1e2ff; color:#6b21a8; border:1px solid #ddc6fb}
-.pastebox>summary{font-size:12px; color:var(--muted); cursor:pointer; padding:2px 0; list-style:none}
-.pastebox>summary::-webkit-details-marker{display:none}
-.pastebox>summary::before{content:'▸ '; font-size:10px}
-.pastebox[open]>summary::before{content:'▾ '}
-.pastebox textarea{width:100%; margin:8px 0; background:#fdfbff; color:var(--ink); border:1px solid var(--line);
-  border-radius:12px; padding:10px; font-size:12px; line-height:1.5; font-family:ui-monospace,'SFMono-Regular',Menlo,monospace; resize:vertical}
-.pastebox textarea:focus{outline:none; border-color:var(--purple); background:#fff}
+/* v5.2 — 이중 LRC 검색: 출처 배지 (LRCLIB / Megalobiz) */
+.res .tag.src{background:#eef2ff; color:#4338ca; border:1px solid #dbe3ff}
+.res .tag.src.mega{background:#fff0f6; color:#be185d; border:1px solid #fbd5e5}
+/* v5.2 — 📋 LRC 텍스트 붙여넣기 시트 */
+.pastesheet textarea{width:100%; min-height:150px; max-height:40dvh; margin:0; background:#fdfbff; color:var(--ink);
+  border:1px solid var(--line); border-radius:12px; padding:10px; font-size:12px; line-height:1.55;
+  font-family:ui-monospace,'SFMono-Regular',Menlo,monospace; resize:vertical}
+.pastesheet textarea:focus{outline:none; border-color:var(--purple); background:#fff; box-shadow:0 0 0 3px rgba(168,85,247,.14)}
+.pastacts{display:flex; gap:8px}
+.pastacts .btn{flex:0 0 auto; padding:10px 12px; font-size:12.5px}
+.pastacts .btn.primary{flex:1 1 auto}
+.pastnote{font-size:11.5px; min-height:15px; line-height:1.5; color:var(--muted)}
+.pastnote.warn{color:#b42318}
+.pastnote.ok{color:#047857}
 .btn.demo{background:linear-gradient(140deg,#f3e8ff,#fdeef7);
   border-color:#dcc4fb; color:#5b21b6; font-size:13px; padding:11px}
 
@@ -300,6 +307,13 @@ h1,h2,p{margin:0}
 .srcbtn:hover{background:#f2e9ff; border-color:#cdb2f3}
 .srcbtn:active{transform:scale(.97)}
 .srcbtn.sm{flex:0 0 auto; padding:7px 7px; font-size:10.5px; color:#6a6088}
+/* v5.2 — 📋 LRC 텍스트 붙여넣기 버튼 (LRC 넣기 바로 아래) */
+.pastebtn{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; margin-top:6px;
+  padding:9px 10px; border-radius:11px; font-size:12px; font-weight:800; color:#5b21b6; font-family:inherit;
+  background:linear-gradient(140deg,#f7f1ff,#fdf2f8); border:1px solid #e6daf9; transition:.15s}
+.pastebtn:hover{background:#f2e9ff; border-color:#cdb2f3}
+.pastebtn:active{transform:scale(.985)}
+.pastebtn span{font-weight:600; font-size:10.5px; color:#8b7fa8}
 .srcbtn.ask{background:linear-gradient(140deg,#f3e6ff,#fdeef8); border-color:#c9a6f7; color:#5b21b6;
   animation:askPulse 1.7s ease-in-out infinite}
 .srcbtn.save{flex:0 0 auto; color:#fff; border-color:#8b5cf6;
@@ -2061,7 +2075,7 @@ body.focus-mode .top{padding-bottom:0}
     <div class="topctl">
       <button class="minitog" id="homeBtn" type="button" title="모드 선택으로">🏠 <b>홈</b></button>
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
-      <span class="buildtag" id="buildTag">v5.1</span>
+      <span class="buildtag" id="buildTag">v5.2</span>
     </div>
   </header>
 
@@ -2092,7 +2106,8 @@ body.focus-mode .top{padding-bottom:0}
           <div class="dzline">파일을 이 화면에 <b>끌어다 놓아도</b> 열려요</div>
           <div class="hint">MP3 · WAV · M4A · OGG · FLAC · 가사는 .lrc / .txt</div>
         </div>
-        <div class="lrcask" id="p1LrcAsk">🎵 음원은 열렸어요! <b>📄 LRC 파일 열기</b>로 가사를 넣고<br><b>▶ 연습 시작하기</b>를 누르면 칼박 연습이 시작돼요</div>
+        <button class="pastebtn" id="pasteOpen" type="button" title="외부 사이트에서 복사한 LRC 텍스트를 그대로 붙여넣기">📋 LRC 텍스트 붙여넣기<span>복사한 가사를 그대로</span></button>
+        <div class="lrcask" id="p1LrcAsk">🎵 음원은 열렸어요! <b>📄 LRC 넣기</b>나 <b>📋 LRC 텍스트</b>로 가사를 넣고<br><b>▶ 연습 시작하기</b>를 누르면 칼박 연습이 시작돼요</div>
 
         <div class="searchrow">
           <input id="searchInput" type="search" placeholder="노래 검색 (예: Loopy OTL)" autocomplete="off" enterkeyhint="search">
@@ -2100,12 +2115,6 @@ body.focus-mode .top{padding-bottom:0}
         </div>
         <div class="hint" id="searchNote"></div>
         <div class="results" id="results"></div>
-
-        <details class="pastebox" id="pasteBox">
-          <summary>LRC 붙여넣기</summary>
-          <textarea id="lrcText" rows="5" placeholder="[00:12.34]가사 첫 줄&#10;[00:15.00]&lt;00:15.00&gt;단어별 &lt;00:15.40&gt;칼박 싱크"></textarea>
-          <button class="btn primary wide" id="pasteApply">이 가사 적용</button>
-        </details>
 
         <button class="btn demo" id="demoBtn">🎧 데모로 바로 시작 (음원 없이)</button>
         <div class="hint" id="loadSummary" style="text-align:center">음원을 열거나 데모로 시작</div>
@@ -2197,6 +2206,7 @@ body.focus-mode .top{padding-bottom:0}
       </div>
       <div class="srcrow" id="rowLrc">
         <button class="srcbtn" id="srcLrcPick">📄 LRC 넣기</button>
+        <button class="srcbtn sm" id="pasteOpenSm" title="복사한 LRC 텍스트를 붙여넣어 가사로 넣기">📋 붙여넣기</button>
         <button class="srcbtn sm" id="srcLrcSearch">🔍 검색</button>
         <button class="srcbtn sm" id="srcLrcClear" title="가사 초기화 — 음원은 그대로 둡니다" hidden>🗑 가사 초기화</button>
         <button class="srcbtn sm" id="srcLrcUndo" title="방금 비운 가사를 되돌립니다" hidden>↩ 되돌리기</button>
@@ -2335,7 +2345,7 @@ body.focus-mode .top{padding-bottom:0}
       </button>
     </div>
 
-    <div class="hm-foot">v5.1 · 🎛️ 프로듀싱 스튜디오 · 🎶 5단계 화음(집중 모드 듣기·코렉트 판정·상하행) · 🥁 4페이지 책</div>
+    <div class="hm-foot">v5.2 · 🔎 가사 이중 검색(LRCLIB·Megalobiz) · 📋 LRC 텍스트 붙여넣기 · 🎛️ 프로듀싱 · 🎶 5단계 화음 · 🥁 4페이지 책</div>
    </div>
   </div>
 </section>
@@ -2587,6 +2597,20 @@ body.focus-mode .top{padding-bottom:0}
     </div>
     <div class="hint" id="sheetNote">지금 곡의 가사만 바꿔요 · 음원은 그대로 남아요</div>
     <div class="results" id="sheetResults"></div>
+  </div>
+</div>
+
+<div class="sheetwrap" id="pasteSheet" aria-hidden="true">
+  <div class="sheetmask" id="pasteMask"></div>
+  <div class="sheetcard pastesheet" role="dialog" aria-modal="true" aria-label="LRC 텍스트 붙여넣기">
+    <div class="sheethd"><b>📋 LRC 텍스트 붙여넣기</b><button class="sheetx" id="pasteClose" aria-label="닫기">✕</button></div>
+    <textarea id="pasteInput" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off"
+      placeholder="외부 사이트에서 복사해 온 가사를 그대로 붙여넣으세요&#10;&#10;[00:12.34]가사 첫 줄&#10;[00:15.00]두 번째 줄&#10;[00:18.20]&lt;00:18.20&gt;단어별 &lt;00:18.60&gt;칼박 싱크"></textarea>
+    <div class="pastnote" id="pasteNote">[00:12.34]처럼 시간이 붙은 LRC면 돼요 · 단어별 &lt;00:12.50&gt;도 그대로</div>
+    <div class="pastacts">
+      <button class="btn ghost" id="pasteClip" type="button" title="클립보드에서 가져오기">📋 클립보드</button>
+      <button class="btn primary" id="pasteApplyBtn" type="button">적용</button>
+    </div>
   </div>
 </div>
 
@@ -3860,7 +3884,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     lyricsEl.classList.toggle('is-empty', !LRC.lines.length);
     if (!LRC.lines.length) {
       lyricsEl.innerHTML = engine.buffer
-        ? '<div class="empty"><b>가사가 아직 없어요</b><br>위 <b>📄 LRC 넣기</b> · <b>🔍 검색</b> 누르면 바로 넣을 수 있어요</div>'
+        ? '<div class="empty"><b>가사가 아직 없어요</b><br>위 <b>📄 LRC 넣기</b> · <b>📋 붙여넣기</b> · <b>🔍 검색</b> 누르면 바로 넣을 수 있어요</div>'
         : '<div class="empty">🎧 <b>데모로 바로 시작</b>을 누르면<br>드럼·가사 칼박 트래킹을 바로 볼 수 있어요</div>';
       viewportEl.scrollTop = 0;
       autoTop = 0;
@@ -4925,7 +4949,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   /* =====================================================================
-     10. LRCLIB 검색
+     10. 가사 검색 — 이중 검색 (LRCLIB + Megalobiz) · v5.2
+        LRCLIB  : 표준 LRC + 단어별(Enhanced) LRC
+        Megalobiz: 한국곡 수록이 많은 공개 LRC (목록에는 본문이 없어 누를 때 .lrc를 받아온다)
+        두 곳 모두 브라우저 직접 호출 가능 — CORS(Access-Control-Allow-Origin: *) 확인 2026-11-29
      ===================================================================== */
   let searchAbort = null;
 
@@ -4935,62 +4962,169 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       : { q: $('#searchInput'), res: $('#results'), note: $('#searchNote') };
   }
 
+  /* Megalobiz 제목에 붙는 "08. " 같은 트랙 번호·중복 공백 정리 */
+  function cleanMrText(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, ' ').replace(/^\d{1,3}\s*[.\-)]\s*/, '').trim();
+  }
+
+  function searchLRCLIB(q, signal) {
+    const url = 'https://lrclib.net/api/search?q=' + encodeURIComponent(q);
+    return fetch(url, { signal: signal, headers: { 'Accept': 'application/json' } })
+      .then(r => { if (!r.ok) throw new Error('LRCLIB HTTP ' + r.status); return r.json(); })
+      .then(data => {
+        const mapped = (Array.isArray(data) ? data : [])
+          .filter(x => x && (x.syncedLyrics || x.plainLyrics))
+          .slice(0, 10)
+          .map(x => ({
+            source: 'LRCLIB',
+            title: x.trackName || x.name || '',
+            artist: x.artistName || '',
+            duration: x.duration || 0,
+            kind: x.hasWordSync ? '단어별' : (x.syncedLyrics ? '줄 단위' : '가사만'),
+            enh: !!x.hasWordSync,
+            lyrics: x.syncedLyrics || x.plainLyrics || '',
+          }));
+        /* 같은 곡·비슷한 길이(±3초)의 중복 제보는 하나만 — 단어별이 있으면 그걸 남긴다 */
+        const out = [];
+        mapped.forEach(it => {
+          const dup = out.find(o => o.title.toLowerCase() === it.title.toLowerCase() &&
+            o.artist.toLowerCase() === it.artist.toLowerCase() &&
+            Math.abs((o.duration || 0) - (it.duration || 0)) <= 3);
+          if (!dup) out.push(it);
+          else if (it.enh && !dup.enh) Object.assign(dup, it);
+        });
+        return out.slice(0, 6);
+      });
+  }
+
+  function searchMegalobiz(q, signal) {
+    const url = 'https://api.megalobiz.com/api/public/v1/search?q=' + encodeURIComponent(q);
+    return fetch(url, { signal: signal, headers: { 'Accept': 'application/json' } })
+      .then(r => { if (!r.ok) throw new Error('Megalobiz HTTP ' + r.status); return r.json(); })
+      .then(data => {
+        const list = (data && Array.isArray(data.results)) ? data.results : [];
+        const seen = {};
+        const out = [];
+        list.forEach(x => {
+          if (!x || !x.lrc_url) return;
+          const title = cleanMrText(x.title);
+          const artist = cleanMrText(x.artist);
+          if (!title) return;
+          const key = (title + '|' + artist + '|' + Math.round(x.duration || 0)).toLowerCase();
+          if (seen[key]) return;
+          seen[key] = 1;
+          out.push({
+            source: 'Megalobiz', title: title, artist: artist, duration: x.duration || 0,
+            kind: '줄 단위', enh: false, lrcUrl: x.lrc_url,
+          });
+        });
+        return out.slice(0, 5);
+      });
+  }
+
+  function makeResultRow(item) {
+    const b = document.createElement('button');
+    b.className = 'res';
+    b.type = 'button';
+    b.innerHTML = '<div class="rt"><b></b><span></span></div>' +
+      '<span class="tag' + (item.enh ? ' enh' : '') + '">' + item.kind + '</span>' +
+      '<span class="tag src' + (item.source === 'Megalobiz' ? ' mega' : '') + '">' + item.source + '</span>';
+    b.querySelector('.rt b').textContent = item.title || '제목 없음';
+    b.querySelector('.rt span').textContent =
+      (item.artist || '가수 미상') + (item.duration ? ' · ' + fmtTime(item.duration) : '');
+    return b;
+  }
+
+  function acceptSearchedLyrics(txt, item, scope, sc) {
+    applyLyrics(txt, { artist: item.artist, title: item.title });
+    if (!audioFileName) {
+      setTrack(item.title || '가사 불러옴', (item.artist || '') + ' · 음원을 열어 주세요', '가사만', 'line');
+    }
+    sc.res.innerHTML = '';
+    sc.note.textContent = engine.buffer
+      ? '가사를 넣었어요. ▶ 연습 시작하기 로 연습해 보세요.'
+      : '가사를 넣었어요. 이제 🎵 음원(MR)을 넣어 주세요.';
+    if (scope === 'sheet') setTimeout(closeSearchSheet, 420);
+  }
+
+  async function applyResultRow(btn, item, scope, sc) {
+    if (item.source !== 'Megalobiz') {
+      acceptSearchedLyrics(item.lyrics || '', item, scope, sc);
+      return;
+    }
+    /* Megalobiz는 목록에 가사 본문이 없어 결과를 누를 때 .lrc를 한 번 더 받아온다 */
+    const prevHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.style.opacity = '.6';
+    sc.note.textContent = 'Megalobiz에서 ' + (item.title || '가사') + ' 불러오는 중…';
+    const ctl = new AbortController();
+    const timer = setTimeout(() => { try { ctl.abort(); } catch (e) { /* noop */ } }, 9000);
+    try {
+      const r = await fetch(item.lrcUrl, { signal: ctl.signal, headers: { 'Accept': 'text/plain,*/*' } });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const txt = await r.text();
+      if (!txt || !txt.trim()) throw new Error('empty');
+      clearTimeout(timer);
+      acceptSearchedLyrics(txt, item, scope, sc);
+    } catch (e) {
+      clearTimeout(timer);
+      btn.disabled = false;
+      btn.style.opacity = '';
+      btn.innerHTML = prevHtml;
+      sc.note.textContent = 'Megalobiz 가사를 불러오지 못했어요. 다른 결과를 누르거나 📋 LRC 텍스트 붙여넣기로 넣어 주세요.';
+    }
+  }
+
   async function doSearch(scope) {
     const sc = searchScope(scope);
     const q = sc.q.value.trim();
     if (!q) { toast('곡 이름이나 가수 이름을 입력해 주세요'); return; }
-    const res = sc.res;
-    res.innerHTML = '<div class="hint" style="padding:4px 2px">찾는 중…</div>';
+    sc.res.innerHTML = '<div class="hint" style="padding:4px 2px">찾는 중… LRCLIB · Megalobiz</div>';
     sc.note.textContent = '';
-    if (searchAbort) searchAbort.abort();
-    searchAbort = new AbortController();
-    const timer = setTimeout(() => searchAbort && searchAbort.abort(), 9000);
-    try {
-      const url = 'https://lrclib.net/api/search?q=' + encodeURIComponent(q);
-      const r = await fetch(url, { signal: searchAbort.signal, headers: { 'Accept': 'application/json' } });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const data = await r.json();
-      clearTimeout(timer);
-      const list = (Array.isArray(data) ? data : []).filter(x => x.syncedLyrics || x.plainLyrics).slice(0, 8);
-      if (!list.length) {
-        res.innerHTML = '';
-        sc.note.textContent = '결과가 없어요. 영어 아티스트·곡명으로도 검색해 보세요 (예: QWER 고민중독).';
-        return;
-      }
-      res.innerHTML = '';
-      list.forEach(item => {
-        const b = document.createElement('button');
-        b.className = 'res';
-        const synced = !!item.syncedLyrics;
-        const wordSync = !!item.hasWordSync;
-        b.innerHTML = '<div class="rt"><b></b><span></span></div>' +
-          '<span class="tag' + (wordSync ? ' enh' : '') + '">' + (wordSync ? '단어별' : synced ? '줄 단위' : '가사만') + '</span>';
-        b.querySelector('b').textContent = item.trackName || item.name || '제목 없음';
-        b.querySelector('span').textContent = (item.artistName || '') +
-          (item.duration ? ' · ' + fmtTime(item.duration) : '');
-        b.addEventListener('click', () => {
-          const txt = item.syncedLyrics || item.plainLyrics || '';
-          applyLyrics(txt, { artist: item.artistName, title: item.trackName });
-          if (!audioFileName) {
-            setTrack(item.trackName || '가사 불러옴', (item.artistName || '') + ' · 음원을 열어 주세요', '가사만', 'line');
-          }
-          res.innerHTML = '';
-          sc.note.textContent = engine.buffer
-            ? '가사를 넣었어요. ▶ 연습 시작하기 로 연습해 보세요.'
-            : '가사를 넣었어요. 이제 🎵 음원(MR)을 넣어 주세요.';
-          if (scope === 'sheet') setTimeout(closeSearchSheet, 420);
-        });
-        res.appendChild(b);
-      });
-    } catch (e) {
-      clearTimeout(timer);
-      if (e && e.name === 'AbortError') {
-        sc.note.textContent = '검색이 오래 걸려 멈췄어요. 잠시 뒤 다시 시도해 주세요.';
+    if (searchAbort) { try { searchAbort.abort(); } catch (e) { /* noop */ } }
+    const ctl = new AbortController();
+    searchAbort = ctl;
+    const timer = setTimeout(() => { try { ctl.abort(); } catch (e) { /* noop */ } }, 11000);
+    const [lr, mg] = await Promise.allSettled([
+      searchLRCLIB(q, ctl.signal),
+      searchMegalobiz(q, ctl.signal),
+    ]);
+    clearTimeout(timer);
+    if (searchAbort === ctl) searchAbort = null;
+
+    const lrList = lr.status === 'fulfilled' ? lr.value : [];
+    const mgList = mg.status === 'fulfilled' ? mg.value : [];
+    const list = lrList.concat(mgList);
+    const isAbort = e => !!(e && e.name === 'AbortError');
+
+    if (!list.length) {
+      sc.res.innerHTML = '';
+      if (lr.status === 'rejected' && mg.status === 'rejected') {
+        sc.note.textContent = (isAbort(lr.reason) && isAbort(mg.reason))
+          ? '검색이 오래 걸려 멈췄어요. 잠시 뒤 다시 시도해 주세요.'
+          : '가사 검색 두 곳(LRCLIB · Megalobiz)이 응답하지 않았어요(네트워크). 📋 LRC 텍스트 붙여넣기로도 넣을 수 있어요.';
       } else {
-        sc.note.textContent = '검색에 실패했어요(네트워크). LRC 파일을 직접 열거나 붙여넣어도 돼요.';
+        sc.note.textContent = '결과가 없어요. 영어 아티스트·곡명으로도 검색해 보세요 (예: QWER 고민중독).';
       }
-      res.innerHTML = '';
+      return;
     }
+
+    sc.res.innerHTML = '';
+    list.forEach(item => {
+      const b = makeResultRow(item);
+      b.addEventListener('click', () => { applyResultRow(b, item, scope, sc); });
+      sc.res.appendChild(b);
+    });
+
+    const parts = [];
+    if (lrList.length) parts.push('LRCLIB ' + lrList.length);
+    if (mgList.length) parts.push('Megalobiz ' + mgList.length);
+    let note = parts.join(' · ');
+    const down = [];
+    if (lr.status === 'rejected' && !isAbort(lr.reason)) down.push('LRCLIB');
+    if (mg.status === 'rejected') down.push('Megalobiz');
+    if (down.length) note += ' · ' + down.join('·') + ' 지금 응답 없음';
+    sc.note.textContent = note + ' — 누르면 가사가 바로 들어가요';
   }
 
   /* 연습 화면 안에서 바로 쓰는 가사 검색 시트 */
@@ -5006,6 +5140,79 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!w) return;
     w.classList.remove('on');
     w.setAttribute('aria-hidden', 'true');
+  }
+
+  /* =====================================================================
+     10b. 📋 LRC 텍스트 붙여넣기 (v5.2)
+         핸드폰에서 .lrc 파일을 받지 않고, 외부 사이트에서 복사한 가사를 그대로 넣는다.
+         일반 [00:12.34] 가사 · 단어별 <00:12.50> 둘 다 parseLRC가 그대로 받는다.
+     ===================================================================== */
+  const PASTE_GUIDE = '[00:12.34]처럼 시간이 붙은 LRC면 돼요 · 단어별 <00:12.50>도 그대로';
+
+  function setPasteNote(msg, kind) {
+    const n = $('#pasteNote');
+    if (!n) return;
+    n.textContent = msg || PASTE_GUIDE;
+    n.classList.toggle('warn', kind === 'warn');
+    n.classList.toggle('ok', kind === 'ok');
+  }
+
+  function openPasteSheet() {
+    const w = $('#pasteSheet');
+    if (!w) return;
+    w.classList.add('on');
+    w.setAttribute('aria-hidden', 'false');
+    setPasteNote('');
+    setTimeout(() => { try { $('#pasteInput').focus({ preventScroll: true }); } catch (e) { /* noop */ } }, 70);
+  }
+
+  function closePasteSheet() {
+    const w = $('#pasteSheet');
+    if (!w) return;
+    w.classList.remove('on');
+    w.setAttribute('aria-hidden', 'true');
+  }
+
+  async function pasteFromClipboard() {
+    const box = $('#pasteInput');
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('no-clipboard');
+      const t = await navigator.clipboard.readText();
+      if (!t || !t.trim()) { setPasteNote('클립보드가 비어 있어요. 가사를 복사한 뒤 다시 눌러 주세요.', 'warn'); return; }
+      if (box) box.value = t;
+      setPasteNote('클립보드에서 가져왔어요 — 적용을 눌러 주세요.', 'ok');
+    } catch (e) {
+      if (box) { try { box.focus(); } catch (e2) { /* noop */ } }
+      setPasteNote('브라우저가 클립보드 읽기를 막았어요. 위 칸을 길게 눌러 붙여넣어 주세요.', 'warn');
+    }
+  }
+
+  function applyPastedLrc() {
+    const box = $('#pasteInput');
+    const t = (box && box.value ? box.value : '').trim();
+    if (!t) {
+      setPasteNote('아직 비어 있어요. 복사해 온 LRC를 붙여넣고 적용을 눌러 주세요.', 'warn');
+      if (box) { try { box.focus(); } catch (e) { /* noop */ } }
+      return false;
+    }
+    const parsed = parseLRC(t);
+    if (parsed.empty || !parsed.lines.length) {
+      setPasteNote('LRC 형식이 아니에요. [00:12.34] 가사 처럼 앞에 시간이 붙은 텍스트를 붙여넣어 주세요.', 'warn');
+      return false;
+    }
+    if (parsed.plain) {
+      setPasteNote('시간 정보가 없어요. [00:12.34] 처럼 시간이 붙은 LRC여야 칼박 트래킹이 돼요.', 'warn');
+      return false;
+    }
+    const n = parsed.lines.length;
+    const enh = parsed.lines.filter(l => l.words && l.words.length).length;
+    if (!applyLyrics(t, {})) {
+      setPasteNote('가사를 읽지 못했어요. LRC 형식을 확인해 주세요.', 'warn');
+      return false;
+    }
+    setPasteNote(n + '줄' + (enh ? ' · 단어별 ' + enh + '줄' : '') + ' 가사를 넣었어요', 'ok');
+    closePasteSheet();
+    return true;
   }
 
   /* =====================================================================
@@ -6531,11 +6738,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   $('#sheetClose').addEventListener('click', closeSearchSheet);
   $('#sheetMask').addEventListener('click', closeSearchSheet);
 
-  // 붙여넣기
-  $('#pasteApply').addEventListener('click', () => {
-    const t = $('#lrcText').value;
-    if (!t.trim()) { toast('LRC 내용을 붙여넣어 주세요'); return; }
-    applyLyrics(t, {});
+  // 📋 LRC 텍스트 붙여넣기 (v5.2) — 곡 고르기·연습 화면 두 곳에서 같은 시트를 연다
+  ['#pasteOpen', '#pasteOpenSm'].forEach(sel => {
+    const b = $(sel);
+    if (b) b.addEventListener('click', openPasteSheet);
+  });
+  $('#pasteClose').addEventListener('click', closePasteSheet);
+  $('#pasteMask').addEventListener('click', closePasteSheet);
+  $('#pasteApplyBtn').addEventListener('click', () => { applyPastedLrc(); });
+  $('#pasteClip').addEventListener('click', () => { pasteFromClipboard(); });
+  $('#pasteInput').addEventListener('keydown', e => {
+    // 폰 키보드에서 바로 적용할 수 있게 (Enter 단독은 줄바꿈 그대로)
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); applyPastedLrc(); }
   });
 
   // 데모
@@ -6660,6 +6874,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   // 키보드
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('#pasteSheet') && $('#pasteSheet').classList.contains('on')) { closePasteSheet(); return; }
     const sheetOn = $('#searchSheet').classList.contains('on');
     if (e.key === 'Escape' && sheetOn) { closeSearchSheet(); return; }
     if (sheetOn) return;
@@ -6679,7 +6894,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   const NO_POP_SEL = '[data-nopop], .nb-spot, .nb-choice, .nb-gcell, .rt-cell, .nb-simpill, .nb-padbtn, .grv-c, .grv-lg .lg, .hx-key, .hx-v, .pd-snd, .pd-key, ' +
     /* v5.1 — 화음 집중·화음·프로듀싱의 건반·음정 버튼에서는 '뾱'을 아예 내지 않는다 */
     '#hxFocus button, .hx-key, .hx-v, .hx-dirb, .hf-lb, .hf-key, .hf-dirb, .hf-seqb, .hx-opt, .hx-panel .hx-btn, .hx-mel-item, #hxConcepts .cp, .hx-vpad .hx-v, ' +
-    '.pd-bar, .pd-subitem, .pd-melitem';
+    '.pd-bar, .pd-subitem, .pd-melitem, ' +
+    /* v5.2 — LRC 붙여넣기 시트에서는 '뾱' 없이 조용하게 (붙여넣고 적용하는 동안 거슬리지 않게) */
+    '#pasteSheet, #pasteOpen, #pasteOpenSm';
   function isDrumTrigger(t) {
     return !!(t && t.closest && t.closest(NO_POP_SEL));
   }
@@ -6856,9 +7073,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     saveState: () => saveState,
     canPairSave,
     openSearchSheet, closeSearchSheet, doSearch,
+    openPasteSheet, closePasteSheet, applyPastedLrc, pasteFromClipboard,
+    paste: () => {
+      const w = $('#pasteSheet');
+      return { open: !!(w && w.classList.contains('on')), text: ($('#pasteInput') || {}).value || '',
+        note: ($('#pasteNote') || {}).textContent || '' };
+    },
     backup: () => state.lrcBackup,
     PAST, FUT,
-    version: 'vocal-player-v4.0-2026-11-28-harmony',
+    version: 'vocal-player-v5.2-2026-11-29-dual-lrc-paste',
   };
 })();
 </script>
