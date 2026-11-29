@@ -6,7 +6,7 @@
 <title>라이트업 잉글리시 · 5초 회화 챌린지</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<meta name="app-build" content="lightup-english-v14-2026-11-28-tigerdef">
+<meta name="app-build" content="lightup-english-v15-2026-11-30-weekly">
 <meta name="theme-color" content="#F7F4FF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3407,7 +3407,7 @@ body.is-v13open{overflow:hidden}
       </button>
       <button class="v7hcard" type="button" data-v7go="slang" style="--tint:#EAF8F3">
         <span class="v7hcard__i"><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-flame"/></svg></span>
-        <span class="v7hcard__tt"><span class="v7hcard__t">세대별 슬랭</span><span class="v7hcard__d">90s~요즘까지, 지금 쓰는 표현 22개</span></span>
+        <span class="v7hcard__tt"><span class="v7hcard__t">세대별 슬랭</span><span class="v7hcard__d">90s~요즘까지, 지금 쓰는 표현 <span id="slangCount">22</span>개</span></span>
         <span class="v7hcard__g">›</span>
       </button>
       <button class="v7hcard" type="button" data-v7go="accent" style="--tint:#EAF4FD">
@@ -3549,7 +3549,7 @@ body.is-v13open{overflow:hidden}
   <!-- ================= 🔥 슬랭 ================= -->
   <section class="page" id="tab-slang">
     <div class="v7back"><button type="button" data-v7back="study">← 전체 학습</button><span>🔥 세대별 슬랭</span></div>
-    <p class="updnote">🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요!</p>
+    <p class="updnote"><span>🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요! · 이번 주 <b>cooked · sus · rent&nbsp;free</b> 추가</span></p>
     <p class="slintro">드라마·SNS에서 <b>지금</b> 쓰는 말이에요. 세대별로 골라 보고, 예문을 눌러 바로 들어 보세요. 🎧</p>
     <div class="chips" id="eraChips">
       <button class="chip is-on" data-era="all">전체</button>
@@ -4227,7 +4227,16 @@ body.is-v13open{overflow:hidden}
      line:'The movie was mid.', lineKo:'그 영화 별로였어.'},
     {id:'s22', era:'2010s', exp:'vibing', ko:'잘 어울리며 즐기는 중',
      nu:"분위기에 맞춰 즐기고 있는 상태. 'We were just vibing' = 그냥 분위기 즐기고 있었어.",
-     line:'We were just vibing to the music.', lineKo:'우린 그냥 음악에 맞춰 즐기고 있었어.'}
+     line:'We were just vibing to the music.', lineKo:'우린 그냥 음악에 맞춰 즐기고 있었어.'},
+    {id:'s23', era:'2020s', level:2, exp:'cooked', ko:'완전히 끝났다 · 망했다',
+     nu:"회복하기 어려운 상황을 <b>웃으면서</b> 말할 때 써요. 시험·업무·게임에서 'I\'m cooked' = 난 끝났어.",
+     line:"Three deadlines this week — I'm cooked.", lineKo:'이번 주에 마감이 세 개야 — 나 완전 끝났어.'},
+    {id:'s24', era:'2020s', level:1, exp:'sus', ko:'수상한 · 못 믿겠는',
+     nu:"suspicious의 줄임말. 게임 <b>Among Us</b> 이후로 일상어가 됐어요. 'That\'s sus' = 그거 수상해.",
+     line:"That link looks sus — don't click it.", lineKo:'그 링크 수상해 — 누르지 마.'},
+    {id:'s25', era:'2020s', level:3, exp:'rent free', ko:'(머릿속에) 계속 떠오르는',
+     nu:"원래는 <b>live rent free in my head</b> — 월세도 안 내고 내 머리에 산다 → 자꾸 생각나는 것.",
+     line:'That song lives rent free in my head.', lineKo:'그 노래가 자꾸 머릿속에 맴돌아.'}
   ];
   var ERA_LABEL = { '90s': '90s~00s', '2010s': '2010s', '2020s': '2020s+' };
   var ERA_CLS = { '90s': 'e90', '2010s': 'e10', '2020s': 'e20' };
@@ -5476,6 +5485,29 @@ body.is-v13open{overflow:hidden}
             tip: '<b>gotta</b> = have got to' }
         ] }
       ]
+    },
+    {
+      id: 'billie', name: 'Billie Eilish', ko: '빌리 아일리시', flag: '🇺🇸', where: '미국',
+      lang: 'en-US', genre: '인디 팝',
+      songs: [
+        { id: 'be1', title: 'Birds of a Feather', mood: '담담하게 깊은 사랑 고백', x: [
+          { en: 'birds of a feather', ko: '같은 무리의 새 · 닮은 사람끼리', level: 3,
+            say: '버즈 어브 어 페더',
+            tip: '속담 <b>Birds of a feather flock together</b> = 끼리끼리 모여요' },
+          { en: 'stick together', ko: '떨어지지 않고 함께 있다', level: 1,
+            say: '스틱 투게더',
+            tip: '<b>stick together</b> = 뭉쳐서 함께 버티다' },
+          { en: "can't change the weather", ko: '상황을 어쩔 수 없다', level: 3,
+            say: '캔 체인지 더 웨더',
+            tip: '날씨를 바꿀 수 없다 → <b>내 힘 밖의 일</b>이라는 뜻' },
+          { en: 'might not be forever', ko: '영원하지 않을지도 몰라', level: 2,
+            say: '마잇 낫 비 포에버',
+            tip: '<b>might not</b> = ~이 아닐지도 (가능성을 낮게 두는 말)' },
+          { en: "I don't think I could love you more", ko: '더는 더 사랑할 수 없을 것 같아', level: 2,
+            say: '아이 돈 씽크 아이 쿠드 러브 유 모어',
+            tip: "<b>couldn't love you more</b> = 이보다 더 사랑할 수 없다 → 최고로 사랑해" }
+        ] }
+      ]
     }
   ];
 
@@ -5545,6 +5577,18 @@ body.is-v13open{overflow:hidden}
         pt: '현재분사 <b>~ing</b> = "~하는 중"이라 지금 상태를 알려요.' },
       { id: 'vl4', en: 'Nice clutch!', ko: '멋진 클러치였어!', say: '나이스 클러치',
         pt: '<b>clutch</b> = 위기에서 혼자 경기를 뒤집는 플레이.' }
+    ] },
+    { id: 'pkm', name: 'Pokémon', ko: '포켓몬', emo: '⚡', tag: '수집 · 육성 RPG', lines: [
+      { id: 'pk1', en: 'A wild Pikachu appeared!', ko: '야생 피카츄가 나타났다!', level: 1,
+        say: '어 와일드 피카츄 어피어드', pt: '<b>a wild + 동물</b> = 야생의 ~. <b>appear</b> = 나타나다.' },
+      { id: 'pk2', en: "It's super effective!", ko: '효과가 굉장했다!', level: 2,
+        say: '잇츠 수퍼 이펙티브', pt: '<b>effective</b> = 효과가 있는. super가 형용사를 세게 눌러 줘요.' },
+      { id: 'pk3', en: "It's not very effective...", ko: '효과가 별로인 것 같다...', level: 2,
+        say: '잇츠 낫 베리 이펙티브', pt: '<b>not very + 형용사</b> = 그다지 ~하지 않은 — 세게 부정하지 않는 말투.' },
+      { id: 'pk4', en: 'Use Thunderbolt!', ko: '썬더볼트를 써!', level: 1,
+        say: '유즈 썬더볼트', pt: '명령문은 동사원형으로 시작 — <b>Use</b> + 기술 이름.' },
+      { id: 'pk5', en: "Gotta catch 'em all!", ko: '전부 잡아야 해!', level: 1,
+        say: '가라 캐쳄 올', pt: "<b>gotta</b> = got to(해야 해), <b>'em</b> = them의 구어." }
     ] }
   ];
 
@@ -5612,6 +5656,16 @@ body.is-v13open{overflow:hidden}
         pt: '<b>right where + 문장</b> = 바로 그 자리에. 명령문은 동사원형으로 시작.' },
       { id: 'st4', en: "Let's figure this out together.", ko: '같이 해결 방법을 찾아 보자.', say: '렛츠 피겨 디스 아웃 투게더',
         pt: '<b>figure out</b> = 이해하다 · 해결하다. 대명사는 figure it out처럼 사이에 넣어요.' }
+    ] },
+    { id: 'toystory', emo: '🤠', name: 'Toy Story', ko: '토이 스토리', tag: '미국 · 픽사', lang: 'en-US', lines: [
+      { id: 'ty1', en: 'To infinity and beyond!', ko: '무한 그 너머로!', level: 2,
+        say: '투 인피니티 앤 비욘드', pt: '<b>to + 명사</b> = ~을 향해. <b>beyond</b> = 저 너머.' },
+      { id: 'ty2', en: 'You are a toy!', ko: '너는 장난감이야!', level: 1,
+        say: '유 아 어 토이', pt: 'be동사를 또박또박 — 상대의 정체를 못 박는 말투예요.' },
+      { id: 'ty3', en: 'Reach for the sky!', ko: '손을 위로 들어!', level: 1,
+        say: '리치 포 더 스카이', pt: '<b>reach for</b> = ~을 향해 손을 뻗다. 서부극에서 온 협박 문구.' },
+      { id: 'ty4', en: "There's a snake in my boot!", ko: '내 부츠에 뱀이 들어 있어!', level: 2,
+        say: '데어즈 어 스네이크 인 마이 부트', pt: "<b>There's</b> = There is. <b>in my boot</b> = 내 부츠 안에." }
     ] }
   ];
 
@@ -5702,7 +5756,7 @@ body.is-v13open{overflow:hidden}
   /* ---------- 🎵 팝송 영어 ---------- */
   function popExprHtml(x, i) {
     return '<div class="xrow">' +
-      '<p class="xen">' + esc(x.en) + '</p>' +
+      '<p class="xen">' + esc(x.en) + (x.level ? ' <span class="erab">Lv.' + x.level + '</span>' : '') + '</p>' +
       '<p class="xko">' + esc(x.ko) + '</p>' +
       '<p class="xsay">🔗 ' + esc(x.say) + '</p>' +
       (x.tip ? '<p class="xtip">' + x.tip + '</p>' : '') +
@@ -5739,7 +5793,7 @@ body.is-v13open{overflow:hidden}
     var lang = popLangFor(a);
     var alt = (lang === 'en-US') ? a.lang : 'en-US';
     var html =
-      '<p class="updnote">🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요!</p>' +
+      '<p class="updnote"><span>🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요! · 이번 주 <b>Billie Eilish · Birds of a Feather</b> 추가</span></p>' +
       '<p class="secintro">🎵 <b>노래로 배우는 생활 영어</b> — 좋아하는 아티스트를 고르고, 곡을 눌러 오늘 쓸 표현만 골라 들어 보세요. 가사 전체가 아니라 <b>짧은 표현</b>만 담았어요.</p>' +
       '<div class="pgrid">' + POP.map(function (x) {
         return '<button class="ptile' + (x.id === a.id ? ' is-on' : '') + '" data-aid="' + x.id + '" aria-pressed="' + (x.id === a.id ? 'true' : 'false') + '">' +
@@ -5766,7 +5820,7 @@ body.is-v13open{overflow:hidden}
   /* ---------- 🎮 게임 영어 ---------- */
   function gameLineHtml(l, done) {
     return '<article class="gcard' + (done ? ' is-done' : '') + '" data-id="' + l.id + '">' +
-      '<p class="gcard__en">“' + esc(l.en) + '”</p>' +
+      '<p class="gcard__en">“' + esc(l.en) + '”' + (l.level ? ' <span class="erab">Lv.' + l.level + '</span>' : '') + '</p>' +
       '<p class="gcard__ko">' + esc(l.ko) + '</p>' +
       '<p class="gcard__say">🔗 ' + esc(l.say) + '</p>' +
       '<p class="gcard__pt"><b>실전 포인트</b> · ' + l.pt + '</p>' +
@@ -5785,7 +5839,7 @@ body.is-v13open{overflow:hidden}
     var doneMap = store.gameDone || {};
     var doneCount = g.lines.filter(function (l) { return !!doneMap[l.id]; }).length;
     box.innerHTML =
-      '<p class="updnote">🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요!</p>' +
+      '<p class="updnote"><span>🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요! · 이번 주 <b>Pokémon</b> 추가</span></p>' +
       '<p class="secintro">🎮 <b>세계에서 가장 유명한 게임의 한 줄</b> — 게임에서 매일 듣던 그 문장으로 영어 문법과 표현을 익혀요. 한 줄씩 듣고 따라 해 보세요.</p>' +
       '<div class="ggrid">' + GAMES.map(function (x) {
         return '<button class="gtile' + (x.id === g.id ? ' is-on' : '') + '" data-gid="' + x.id + '" aria-pressed="' + (x.id === g.id ? 'true' : 'false') + '">' +
@@ -5809,7 +5863,7 @@ body.is-v13open{overflow:hidden}
   /* ---------- 🎬 영화·드라마 ---------- */
   function movieLineHtml(l, done) {
     return '<article class="gcard' + (done ? ' is-done' : '') + '" data-id="' + l.id + '">' +
-      '<p class="gcard__en">“' + esc(l.en) + '”</p>' +
+      '<p class="gcard__en">“' + esc(l.en) + '”' + (l.level ? ' <span class="erab">Lv.' + l.level + '</span>' : '') + '</p>' +
       '<p class="gcard__ko">' + esc(l.ko) + '</p>' +
       '<p class="gcard__say">🔗 ' + esc(l.say) + '</p>' +
       '<p class="gcard__pt"><b>실전 영어 포인트</b> · ' + l.pt + '</p>' +
@@ -5830,7 +5884,7 @@ body.is-v13open{overflow:hidden}
     var doneMap = store.movieDone || {};
     var doneCount = m.lines.filter(function (l) { return !!doneMap[l.id]; }).length;
     box.innerHTML =
-      '<p class="updnote">🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요!</p>' +
+      '<p class="updnote"><span>🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요! · 이번 주 <b>Toy Story</b> 추가</span></p>' +
       '<p class="secintro">🎬 <b>영화·드라마 명대사로 배우는 실전 영어</b> — 장면을 떠올리며 한 줄씩 듣고 따라 해 보세요. 미국·영국 억양까지 함께 익혀요.</p>' +
       '<div class="mgrid">' + MOVIES.map(function (x) {
         return '<button class="mtile' + (x.id === m.id ? ' is-on' : '') + '" data-mid="' + x.id + '" aria-pressed="' + (x.id === m.id ? 'true' : 'false') + '">' +
@@ -6775,7 +6829,8 @@ body.is-v13open{overflow:hidden}
     var list = SLANG.filter(function (s) { return era === 'all' || s.era === era; });
     wrap.innerHTML = list.map(function (s) {
       return '<article class="slcard" data-sl="' + s.id + '">' +
-        '<div class="slcard__head"><span class="erab ' + ERA_CLS[s.era] + '">' + ERA_LABEL[s.era] + '</span></div>' +
+        '<div class="slcard__head"><span class="erab ' + ERA_CLS[s.era] + '">' + ERA_LABEL[s.era] + '</span>' +
+          (s.level ? '<span class="erab">Lv.' + s.level + '</span>' : '') + '</div>' +
         '<p class="slcard__exp">' + esc(s.exp) + '<small>' + esc(s.ko) + '</small></p>' +
         '<p class="slcard__nu">' + s.nu + '</p>' +
         '<div class="exbox"><p class="exbox__en">“' + esc(s.line) + '”</p><p class="exbox__ko">' + esc(s.lineKo) + '</p></div>' +
@@ -6811,6 +6866,8 @@ body.is-v13open{overflow:hidden}
         noteNorthAmerica('slang:' + (b.closest('.slcard') ? b.closest('.slcard').getAttribute('data-sl') : ''), '🇺🇸');
       });
     }
+    var cnt = document.getElementById('slangCount');
+    if (cnt) cnt.textContent = SLANG.length;
     window.__slang = { list: SLANG, era: function () { return era; }, render: renderSlang };
   })();
 
@@ -9679,18 +9736,18 @@ body.is-v13open{overflow:hidden}
     POP.forEach(function (a) {
       a.songs.forEach(function (s) {
         s.x.forEach(function (l) {
-          out.push({ src: '🎵 ' + a.name + ' · ' + s.title, ko: l.ko, en: l.en, tip: l.tip, say: l.say });
+          out.push({ src: '🎵 ' + a.name + ' · ' + s.title, ko: l.ko, en: l.en, tip: l.tip, say: l.say, level: l.level });
         });
       });
     });
     GAMES.forEach(function (g) {
       g.lines.forEach(function (l) {
-        out.push({ src: '🎮 ' + g.name + ' · ' + g.ko, ko: l.ko, en: l.en, tip: l.pt, say: l.say });
+        out.push({ src: '🎮 ' + g.name + ' · ' + g.ko, ko: l.ko, en: l.en, tip: l.pt, say: l.say, level: l.level });
       });
     });
     MOVIES.forEach(function (m) {
       m.lines.forEach(function (l) {
-        out.push({ src: '🎬 ' + m.name + ' · ' + m.ko, ko: l.ko, en: l.en, tip: l.pt, say: l.say });
+        out.push({ src: '🎬 ' + m.name + ' · ' + m.ko, ko: l.ko, en: l.en, tip: l.pt, say: l.say, level: l.level });
       });
     });
     return out;
