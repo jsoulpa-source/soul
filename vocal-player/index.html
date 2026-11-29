@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="vocal-player-v6.0-2026-11-29-daily-18-go-player-media">
-<meta name="app-build" content="vocal-player-v6.0-2026-11-29-daily-18-go-player-media">
+<meta name="build" content="vocal-player-v6.0.1-2026-11-29-daily-18-go-player-media">
+<meta name="app-build" content="vocal-player-v6.0.1-2026-11-29-daily-18-go-player-media">
 <meta name="theme-color" content="#f7f5fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6444,6 +6444,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       state.demoMode = false;
       state.songId = rec.id;
       state.title = rec.title || '';
+      { const tt = $('#trackTitle'); if (tt) tt.textContent = state.title || '제목 없음'; }   // v6.0 — 음원 없이 저장한 곡도 제목이 바로 보이게
+      updateMediaMeta();
       state.lrcText = rec.lrcText || '';
       state.audioFile = null;
       state.audioMime = rec.mime || '';
