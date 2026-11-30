@@ -14832,7 +14832,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!F.timer) F.timer = setInterval(tick, 150);
     kaPlay();
     mediaSet(it);
-    render();
+    paintItems();
   }
 
   function tick() {
@@ -14852,7 +14852,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     kaStop();
     try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none'; } catch (e) { /* noop */ }
     try { if (window.VP && VP.mediaRefresh) VP.mediaRefresh(); } catch (e) { /* noop */ }
-    render();
+    paintItems();
   }
 
   function pauseNow() {
@@ -14863,7 +14863,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (F.timer) { clearInterval(F.timer); F.timer = 0; }
     kaStop();
     try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; } catch (e) { /* noop */ }
-    render();
+    paintItems();
   }
 
   function resumeNow() {
@@ -14918,6 +14918,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         ? (Math.round(F.speed * 100) / 100 + 'x · 화면을 꺼도 계속')
         : '화면을 꺼도 계속돼요';
     }
+  }
+
+  /* 목록을 다시 그리지 않고 재생 표시만 바꾼다 (스크롤 유지) */
+  function paintItems() {
+    var list = favList();
+    $$('#fvList .fv-item').forEach(function (el, i) {
+      el.classList.toggle('on', i === F.idx);
+      el.classList.toggle('playing', F.on && i === F.idx);
+    });
+    if (F.idx >= list.length) F.idx = Math.max(0, list.length - 1);
+    paintNow();
+    paintButtons();
   }
 
   /* ---------------- 화면 전환 ---------------- */
@@ -15007,7 +15019,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (play) {
         var i = +play.getAttribute('data-fvplay');
         if (F.on || F.devicePaused) startAt(i, F.mode);
-        else { F.idx = i; render(); }
+        else { F.idx = i; paintItems(); }
       }
     });
 
