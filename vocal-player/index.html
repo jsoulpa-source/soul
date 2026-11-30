@@ -3225,6 +3225,83 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .rap-tfill .rap-tpills i{font-style:normal; font-size:9.5px; font-weight:900; color:#6d28d9;
   background:#f5eeff; border:1px solid #e7d8fb; border-radius:999px; padding:4px 9px}
 .rap-tfill .em{font-size:34px}
+
+/* ---------- v7.4c · 진화 · 오각형 · 더 깊이 알기 · 카운트 ---------- */
+.pf-evo{display:block; height:6px; border-radius:999px; background:#f0e8fb; overflow:hidden; margin-top:6px; width:100%; max-width:190px}
+.pf-evo i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#c084fc,#7c3aed); transition:width .55s ease}
+.pf-evotx{display:block; font-size:9.5px; font-weight:800; color:#8b81a8; margin-top:4px}
+.pf-evotx .ev-n{color:#7c3aed; font-weight:900}
+.pf-av.pf-av3{box-shadow:0 0 0 2px #f6d277, 0 12px 24px -16px rgba(201,164,92,.95)}
+.pf-av.pf-av2{box-shadow:0 0 0 2px #e9d5ff, 0 12px 24px -16px rgba(124,58,237,.7)}
+.pf-stats .pf-stat:last-child{grid-column:1 / -1}
+.pf-voice{margin:9px 0 0; font-size:9.5px; font-weight:800; color:#8b81a8; line-height:1.55; word-break:keep-all;
+  background:#fbf7ff; border:1px dashed #e3d5fb; border-radius:12px; padding:8px 10px}
+.pf-voice b{color:#7c3aed}
+.pf-avs{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* 📖 더 깊이 알기 */
+.deep{margin-top:9px}
+.deep-btn{display:flex; align-items:center; gap:6px; width:100%; padding:10px 12px; border-radius:14px;
+  font-size:11px; font-weight:900; color:#6d28d9; background:#fbf7ff; border:1px dashed #d9c2f7}
+.deep-btn i{font-style:normal; margin-left:auto; transition:transform .2s; font-size:10px}
+.deep-btn.on{border-style:solid; background:#f5eeff}
+.deep-btn.on i{transform:rotate(180deg)}
+.deep-body{margin-top:7px; display:flex; flex-direction:column; gap:7px}
+.deep-body[hidden]{display:none}
+.deep-sec{padding:10px 12px; border-radius:14px; background:#fff; border:1px solid #f0e8fb}
+.deep-sec b{display:block; font-size:11px; font-weight:900; color:#3b2a63; margin-bottom:3px}
+.deep-sec p{margin:0; font-size:10.5px; font-weight:700; color:#8b81a8; line-height:1.6; word-break:keep-all}
+.deep-sec p b{display:inline; font-size:inherit; color:#6d28d9; margin:0}
+
+/* 리듬 3단계 — 시범 → 카운트 → 내 차례 */
+.rap-count-big{position:absolute; left:50%; top:63%; transform:translate(-50%,-50%); z-index:38;
+  min-width:150px; padding:12px 20px; border-radius:24px; text-align:center; pointer-events:none;
+  background:rgba(44,32,72,.92); box-shadow:0 24px 46px -22px rgba(20,10,50,.95);
+  opacity:0; transition:opacity .12s ease, transform .12s ease}
+.rap-count-big.on{opacity:1; transform:translate(-50%,-50%) scale(1)}
+.rap-count-big b{display:block; font-size:44px; font-weight:900; line-height:1; color:#fff; letter-spacing:-.04em}
+.rap-count-big span{display:block; margin-top:6px; font-size:11px; font-weight:900; color:#c4b3ee; letter-spacing:-.01em}
+.rap-count-big.demo b{font-size:34px}
+.rap-count-big.demo span{color:#fbcfe8}
+.rap-count-big.go b{color:#f0abfc}
+
+/* ---------- 🎯 싱크 맞추기 ---------- */
+.rap-sync{display:flex; align-items:center; gap:10px; width:100%; text-align:left; margin:0 0 10px;
+  padding:11px 13px; border-radius:18px; background:linear-gradient(150deg,#fff,#f7f2ff 70%,#f2e9ff);
+  border:1px solid #e3d3fb; box-shadow:0 14px 26px -24px rgba(124,58,237,.9)}
+.rap-sync .em{flex:none; width:38px; height:38px; border-radius:13px; display:grid; place-items:center;
+  font-size:19px; background:#f5eeff; border:1px solid #e7d8fb}
+.rap-sync b{display:block; font-size:12.5px; font-weight:900; letter-spacing:-.03em; color:#2c2444}
+.rap-sync b .sbadge{display:inline-block; margin-left:5px; font-size:8px; vertical-align:1px}
+.rap-sync span.db{display:block; font-size:9.5px; font-weight:700; color:#9a8fb5; margin-top:2px}
+.rap-sync .go{margin-left:auto; flex:none; font-size:10.5px; font-weight:900; color:#7c3aed}
+
+.rap-syncm{position:absolute; inset:0; z-index:60; display:flex; align-items:flex-start; justify-content:center;
+  padding:calc(10px + env(safe-area-inset-top)) 12px calc(154px + env(safe-area-inset-bottom));
+  background:linear-gradient(to bottom, rgba(32,22,58,.5) 0%, rgba(32,22,58,.5) 56%, rgba(32,22,58,0) 74%);
+  backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px);
+  pointer-events:none}
+.rap-syncm[hidden]{display:none !important}
+.sm-card{position:relative; pointer-events:auto; width:100%; max-width:420px; padding:16px 15px 14px; border-radius:24px;
+  background:#fff; border:1px solid #ece2fb; box-shadow:0 -20px 50px -20px rgba(30,16,60,.6);
+  display:flex; flex-direction:column; gap:8px}
+.sm-card > b{font-size:15px; font-weight:900; letter-spacing:-.03em; color:#2c2444}
+.sm-card > p{margin:0; font-size:10.5px; font-weight:700; color:#8b81a8; line-height:1.6; word-break:keep-all}
+.sm-card > p b{color:#7c3aed}
+.sm-x{position:absolute; top:10px; right:12px; font-size:13px; color:#a79dc2; padding:4px 6px}
+.sm-big{display:grid; place-items:center; min-height:66px; border-radius:16px; font-size:14px; font-weight:900;
+  color:#fff; background:linear-gradient(150deg,#a855f7,#6d28d9); letter-spacing:-.02em; text-align:center; padding:8px}
+.sm-dots{display:flex; gap:5px; justify-content:center; min-height:10px}
+.sm-dots i{width:10px; height:10px; border-radius:50%; background:#ece3fb; display:block}
+.sm-dots i.on{background:linear-gradient(140deg,#a855f7,#7c3aed)}
+.sm-off{text-align:center; font-size:11px; font-weight:800; color:#8b81a8}
+.sm-off b{color:#7c3aed; font-weight:900}
+.sm-row{display:flex; gap:6px}
+.sm-btn{flex:1; padding:10px 0; border-radius:12px; font-size:11px; font-weight:900; color:#6d28d9;
+  background:#fbf7ff; border:1px solid #e6d9f9}
+.sm-go{width:100%; padding:13px 0; border-radius:15px; font-size:12px; font-weight:900; color:#fff;
+  background:linear-gradient(140deg,#a855f7,#7c3aed); border:1px solid #8b4ff0;
+  box-shadow:0 14px 26px -18px rgba(124,58,237,1)}
 </style>
 </head>
 <body>
@@ -15584,6 +15661,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<span class="kk">🌍 음악 세계관 · ' + L.n + '강</span><b>' + L.title + '</b><span class="s">' + L.sub + '</span></span></div>' +
       '<div class="dlr-lead">' + L.lead + '</div>';
     html += (L.body || []).map((b, i) => '<div class="dlr-sec"><h3><i>' + String(i + 1).padStart(2, '0') + '</i>' + b[0] + '</h3><p>' + b[1] + '</p></div>').join('');
+    const deep = L.deep || (window.__WORLD_DEEP && window.__WORLD_DEEP[L.n]);
+    if (deep && deep.length) {
+      html += '<div class="deep"><button class="deep-btn" type="button" data-deep-toggle aria-expanded="false">📖 더 깊이 알기 <i>▾</i></button>' +
+        '<div class="deep-body" hidden>' + deep.map(d => '<div class="deep-sec"><b>' + d[0] + '</b><p>' + d[1] + '</p></div>').join('') + '</div></div>';
+    }
     if (L.listen && L.listen.length) {
       html += '<div class="dlr-listen"><b>🎧 오늘 귀에 담아 볼 곡</b>' + L.listen.map(l =>
         '<a href="' + ytSearch(l[0], l[1]) + '" target="_blank" rel="noopener noreferrer"><b>' + l[0] + '</b> 〈' + l[1] + '〉<span class="yt">▶ 유튜브</span></a>').join('') + '</div>';
@@ -16311,6 +16393,27 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       <div class="rap-view" id="rapOtl" hidden></div>
     </div>
 
+    <!-- v7.4 · 🎯 싱크 맞추기 -->
+    <div class="rap-syncm" id="rapSyncM" hidden>
+      <div class="sm-card">
+        <button class="sm-x" type="button" data-rap="syncclose" aria-label="닫기">✕</button>
+        <b>🎯 싱크 맞추기</b>
+        <p>6번 <b>똑똑</b> 소리가 나요. 소리에 맞춰 <b>화면 맨 아래 큰 버튼</b>을 눌러요.<br>1·2번은 워밍업이라 빼고 계산해요.</p>
+        <div class="sm-big" id="smBig">아래 버튼으로 시작해요</div>
+        <div class="sm-dots" id="smDots"></div>
+        <div class="sm-off" id="smOff">지금 보정 <b>+0ms</b></div>
+        <div class="sm-row">
+          <button class="sm-btn" type="button" data-rap="syncm10">−10ms</button>
+          <button class="sm-btn" type="button" data-rap="syncp10">+10ms</button>
+          <button class="sm-btn" type="button" data-rap="syncreset">초기화</button>
+        </div>
+        <button class="sm-go" type="button" data-rap="syncgo">▶ 6번 똑똑 시작</button>
+      </div>
+    </div>
+
+    <!-- v7.4 · ⏳ 시범 → 카운트 1·2·3·4 → 내 차례 -->
+    <div class="rap-count-big" id="rapGo" hidden aria-live="polite"><b>1</b><span>카운트</span></div>
+
     <!-- v7.4 · 👍 엄지 탭 바 — 화면 맨 아래 고정 -->
     <div class="rap-dock" id="rapDock" hidden>
       <div class="rd-top"><b id="rapDockLabel">👆 박자에 맞춰 톡톡</b><span id="rapDockSub">화면 아래 고정 · 엄지로 편하게</span></div>
@@ -16544,17 +16647,34 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var bpm = Math.max(40, Math.round((o.bpm || 90) * (o.tempo || 1)));
     var sd = (60 / bpm) / (steps === 12 ? 3 : 4);
     var ci = o.countIn ? 1 : 0, demo = o.demo ? 1 : 0, bars = o.bars || 4;
+    var df = !!o.demoFirst;                    /* 시범 1마디 → 카운트 1·2·3·4 → 내 차례 */
     var feel = (o.feel || 0) / 1000;
     var t0 = A.ctx.currentTime + 0.5;
     var ev = [], tg = [];
     var total = ci + demo + bars;
+    function kindOf(b) {
+      if (df) {
+        if (b < demo) return 'demo';
+        if (b < demo + ci) return 'count';
+        return 'play';
+      }
+      if (b < ci) return 'count';
+      if (b < ci + demo) return 'demo';
+      return 'play';
+    }
     for (var b = 0; b < total; b++) {
       var base = t0 + b * steps * sd;
-      if (b < ci) {
-        for (var q = 0; q < 4; q++) ev.push({ t: base + q * (steps / 4) * sd, k: 'hat', v: q === 0 ? 1.5 : 0.95 });
+      var kind = kindOf(b);
+      if (kind === 'count') {
+        /* v7.4 — 카운트 인: 또렷한 메트로놈 4박 (첫 박은 킥까지) */
+        for (var q = 0; q < 4; q++) {
+          ev.push({ t: base + q * (steps / 4) * sd, k: 'hat', v: q === 0 ? 2.1 : 1.75 });
+          if (q === 0) ev.push({ t: base, k: 'kick', v: 1.15 });
+        }
         continue;
       }
-      var bi = Math.max(0, b - ci - demo);
+      var bi = df ? Math.max(0, b - demo - ci) : Math.max(0, b - ci - demo);
+      if (kind === 'demo') bi = df ? b : bi;
       var arr = (o.anchors && o.anchors.length ? o.anchors : [[]])[bi % (o.anchors && o.anchors.length ? o.anchors.length : 1)];
       var D = o.drums || {};
       for (var i = 0; i < steps; i++) {
@@ -16563,13 +16683,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         if (D.snare && D.snare.indexOf(i) >= 0) ev.push({ t: t + feel, k: 'snare', v: 1 });
         if (D.hat && D.hat.indexOf(i) >= 0) ev.push({ t: t, k: 'hat', v: 1.25 });
       }
-      if (b >= ci + demo && o.targets !== false) {
+      if (kind === 'play' && o.targets !== false) {
         for (var j = 0; j < arr.length; j++) tg.push({ t: base + arr[j] * sd + feel, step: arr[j], bar: bi, hit: false });
       }
     }
     ev.sort(function (a, b2) { return a.t - b2.t; });
     return {
-      t0: t0, sd: sd, steps: steps, ci: ci, demo: demo, bars: bars, total: total,
+      t0: t0, sd: sd, steps: steps, ci: ci, demo: demo, demoFirst: df, bars: bars, total: total,
       events: ev, targets: tg, endT: t0 + total * steps * sd, dur: total * steps * sd
     };
   }
@@ -16594,7 +16714,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!RUN.on) return;
     var A = audio();
     if (!A) { stopRun(); return; }
-    var rel = A.ctx.currentTime - RUN.run.t0;
+    var rel = A.ctx.currentTime - judgeOffset(A.ctx) - RUN.run.t0;
     var idx = Math.floor(rel / RUN.run.sd);
     if (idx !== RUN.last) {
       RUN.last = idx;
@@ -16638,6 +16758,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       setTimeout(function () { try { b.disconnect(); } catch (e) { /* noop */ } }, 220);
     }
     paintStep(-1);
+    var goEl = $('#rapGo'); if (goEl) { goEl.hidden = true; goEl.className = 'rap-count-big'; }
     paintBtns();
   }
 
@@ -16648,12 +16769,43 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (typeof cb === 'function') cb(stats, run, kind);
   }
 
+  /* v7.4 — 폰 스피커·블루투스는 소리가 늦게 들린다(outputLatency).
+     사용자는 '들리는 소리'에 맞춰 치므로, 판정 시각에서 그 지연을 빼야
+     '빠름'으로 쏠리지 않는다. */
+  function latOf(ctx) {
+    if (!ctx) return 0;
+    var l = ctx.outputLatency;
+    if (typeof l !== 'number' || !isFinite(l) || l <= 0) l = ctx.baseLatency || 0;
+    if (!isFinite(l) || l < 0) l = 0;
+    /* 안드로이드 크롬은 outputLatency 를 실제보다 크게(100~200ms) 보고하기도 한다.
+       그대로 빼면 정확한 탭이 '빠름'으로 밀리므로 35ms 로 상한을 둔다. */
+    return Math.min(0.035, l);
+  }
+
+  /* 🎯 싱크 맞추기로 잰 기기 보정값(ms) — 있으면 그것을 우선 쓴다 */
+  function syncSec() {
+    try {
+      var v = localStorage.getItem('yhRapSyncMs');
+      if (v == null) return null;
+      var n = parseFloat(v);
+      if (!isFinite(n)) return null;
+      n = Math.max(-250, Math.min(300, n));
+      return n / 1000;
+    } catch (e) { return null; }
+  }
+  function judgeOffset(ctx) {
+    var sv = syncSec();
+    if (sv != null) return sv;
+    return latOf(ctx);
+  }
+
   /* 탭 판정 — 모든 타격은 같은 AudioContext 시각으로 비교한다 */
   function tapNow() {
+    if (SY.on) { tapSync(); return; }
     if (!RUN.on || !RUN.run) return;
     var A = audio();
     if (!A) return;
-    var t = A.ctx.currentTime;
+    var t = A.ctx.currentTime - judgeOffset(A.ctx);
     var tg = RUN.run.targets, best = null, bd = 0;
     for (var i = 0; i < tg.length; i++) {
       var g = tg[i];
@@ -16668,8 +16820,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var ms = bd * 1000;
     var st = RUN.stats;
     st.n++; st.absSum += Math.abs(ms);
-    if (Math.abs(ms) <= 60) st.perfect++;
-    else if (Math.abs(ms) <= 120) st.good++;
+    if (Math.abs(ms) <= 45) st.perfect++;
+    else if (Math.abs(ms) <= 95) st.good++;
     else if (ms < 0) st.early++;
     else st.late++;
     flashPad((ms > 0 ? '+' : '') + Math.round(ms) + 'ms');
@@ -16806,10 +16958,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!host) return;
     host.innerHTML =
       '<div class="rap-thd"><b>🌍 힙합 세계관</b><span>1970s → 지금</span></div>' +
-      '<div class="rap-tl">' + TIMELINE.map(function (x) {
+      '<div class="rap-tl">' + TIMELINE.map(function (x, ix) {
+        var deep = window.__RAP_DEEP && window.__RAP_DEEP[ix];
         return '<div class="rap-tlrow"><span class="era">' + esc(x.era) + '</span>' +
           '<span class="rail"><i class="dot"></i></span>' +
-          '<div class="rap-tlbody"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></div></div>';
+          '<div class="rap-tlbody"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span>' +
+          (deep && deep.length ? '<div class="deep"><button class="deep-btn" type="button" data-deep-toggle aria-expanded="false">📖 더 깊이 알기 <i>▾</i></button>' +
+            '<div class="deep-body" hidden>' + deep.map(function (d) { return '<div class="deep-sec"><b>' + d[0] + '</b><p>' + d[1] + '</p></div>'; }).join('') + '</div></div>' : '') +
+          '</div></div>';
       }).join('') + '</div>' +
       '<div class="rap-wsec"><b>🕸️ <em>관계도</em> 래퍼 계보</b>' +
       '<div class="rap-lines">' + LINES.map(function (L) {
@@ -16857,7 +17013,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var prog = $('#rapProg');
     if (prog) prog.textContent = total + ' / 18 훈련 완료';
 
-    host.innerHTML = STAGES.map(function (s) {
+    host.innerHTML = syncCard() + STAGES.map(function (s) {
       var d = doneOf(s.n), dc = doneCount(s.n);
       var state = dc === 3 ? 'done' : (s.n <= R.unlocked ? 'now' : 'next');
       var label = dc === 3 ? '✓ 완료' : (s.n < R.unlocked ? '건너뜀' : (s.n === R.unlocked ? '지금 단계' : '도전'));
@@ -16879,6 +17035,122 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         '</div>';
     }).join('') + otlCard();
     if (window.YHFav) YHFav.refresh();
+  }
+
+  /* v7.4 · 🎯 싱크 맞추기 카드 */
+  function syncMs() {
+    try {
+      var v = localStorage.getItem('yhRapSyncMs');
+      if (v == null) return null;
+      var n = parseFloat(v);
+      if (!isFinite(n)) return null;
+      return Math.max(-250, Math.min(300, Math.round(n)));
+    } catch (e) { return null; }
+  }
+  function syncCard() {
+    var ms = syncMs();
+    return '<button class="rap-sync" type="button" data-rap="sync">' +
+      '<span class="em" aria-hidden="true">🎯</span>' +
+      '<span><b>싱크 맞추기 <span class="sbadge">NEW</span></b>' +
+      '<span class="db">' + (ms == null ? '내 폰·에어팟 박자 보정 · 6번 똑똑' :
+        '내 기기 보정 ' + (ms > 0 ? '+' : '') + ms + 'ms · 다시 재기') + '</span></span>' +
+      '<span class="go">열기 →</span></button>';
+  }
+
+  /* ---------------- 🎯 싱크 맞추기 ---------------- */
+  var SY = { open: false, on: false, t0: 0, clicks: [], taps: [], bus: null, timer: 0, lastTap: 0 };
+
+  function paintSync(msg) {
+    var big = $('#smBig'), dots = $('#smDots'), off = $('#smOff');
+    if (big && msg) big.textContent = msg;
+    if (dots) {
+      var h = '';
+      for (var i = 0; i < 6; i++) h += '<i class="' + (SY.taps.length > i ? 'on' : '') + '"></i>';
+      dots.innerHTML = h;
+    }
+    if (off) {
+      var ms = syncMs();
+      off.innerHTML = '지금 보정 <b>' + (ms == null ? '+0' : (ms > 0 ? '+' : '') + ms) + 'ms</b>';
+    }
+  }
+  function openSync() {
+    var m = $('#rapSyncM');
+    if (!m) return;
+    stopRun();
+    SY.open = true; SY.on = false; SY.taps = [];
+    m.hidden = false;
+    dockShow({ label: '🎯 싱크 맞추기', sub: '똑똑 소리에 맞춰 눌러요', pad: '탭', em: '1·2번은 워밍업' });
+    paintSync('아래 버튼으로 시작해요');
+  }
+  function closeSync() {
+    var m = $('#rapSyncM');
+    if (m) m.hidden = true;
+    SY.open = false; SY.on = false;
+    if (SY.timer) { clearTimeout(SY.timer); SY.timer = 0; }
+    if (SY.bus) { try { SY.bus.disconnect(); } catch (e) { /* noop */ } SY.bus = null; }
+    renderHome();
+    syncDock();
+  }
+  function startSync() {
+    var A = audio();
+    if (!A) return;
+    stopRun();
+    if (SY.bus) { try { SY.bus.disconnect(); } catch (e) { /* noop */ } }
+    var bus = A.ctx.createGain();
+    bus.gain.value = 0.95;
+    bus.connect(A.drum && A.drum.connect ? A.drum : A.master);
+    var t0 = A.ctx.currentTime + 0.9, bd = 0.6;              /* 100 BPM */
+    SY.on = true; SY.t0 = t0; SY.clicks = []; SY.taps = []; SY.bus = bus; SY.lastTap = 0;
+    for (var i = 0; i < 6; i++) {
+      var t = t0 + i * bd;
+      SY.clicks.push(t);
+      A.hit('hat', t, i === 0 ? 2.3 : 2.0, bus);
+      if (i === 0) A.hit('kick', t, 1.05, bus);
+    }
+    paintSync('듣고, 소리에 맞춰 눌러요');
+    if (SY.timer) clearTimeout(SY.timer);
+    SY.timer = setTimeout(endSync, (0.9 + 6 * bd + 0.45) * 1000);
+  }
+  function tapSync() {
+    if (!SY.on) return;
+    var A = audio();
+    if (!A) return;
+    var t = A.ctx.currentTime - latOf(A.ctx);                 /* 보정 전 원래 시각 */
+    if (SY.lastTap && Math.abs(t - SY.lastTap) < 0.09) return;  /* 한 번 누른 게 두 번 들어오는 것 방지 */
+    SY.lastTap = t;
+    var bi = -1, bd = 9;
+    for (var i = 0; i < SY.clicks.length; i++) {
+      var d = t - SY.clicks[i];
+      if (Math.abs(d) < Math.abs(bd)) { bd = d; bi = i; }
+    }
+    if (bi < 0 || Math.abs(bd) > 0.5) return;
+    SY.taps.push({ i: bi, ms: bd * 1000 });
+    paintSync((bd * 1000 > 0 ? '+' : '') + Math.round(bd * 1000) + 'ms' +
+      (SY.taps.length <= 2 ? ' (워밍업)' : ''));
+  }
+  function endSync() {
+    if (!SY.on) return;
+    SY.on = false;
+    if (SY.bus) { try { SY.bus.disconnect(); } catch (e) { /* noop */ } SY.bus = null; }
+    var arr = SY.taps.slice(2).map(function (x) { return x.ms; });
+    if (!arr.length) arr = SY.taps.map(function (x) { return x.ms; });
+    if (!arr.length) { paintSync('한 번도 못 셌어요 — 다시 해 볼까요?'); return; }
+    var sum = arr.reduce(function (a, b) { return a + b; }, 0);
+    var val = Math.max(-250, Math.min(300, Math.round(sum / arr.length)));
+    try { localStorage.setItem('yhRapSyncMs', String(val)); } catch (e) { /* noop */ }
+    paintSync('보정 ' + (val > 0 ? '+' : '') + val + 'ms · 이제 0ms에 맞춰요!');
+    paintSync(null);
+  }
+  function syncAdjust(d) {
+    var cur = syncMs();
+    if (cur == null) cur = 0;
+    var val = Math.max(-250, Math.min(300, cur + d));
+    try { localStorage.setItem('yhRapSyncMs', String(val)); } catch (e) { /* noop */ }
+    paintSync('보정 ' + (val > 0 ? '+' : '') + val + 'ms');
+  }
+  function syncReset() {
+    try { localStorage.removeItem('yhRapSyncMs'); } catch (e) { /* noop */ }
+    paintSync('보정을 지웠어요 (0ms)');
   }
 
   /* v7.4 · 🏆 OTL 실전 미션 입구 — LV.6 다음에 */
@@ -16913,13 +17185,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   function syncDock() {
     if (V.view === 'otl') return;                       /* OTL 이 직접 관리 */
+    if (SY.open) { dockShow({ label: '🎯 싱크 맞추기', sub: '똑똑 소리에 맞춰 눌러요', pad: '탭', em: '1·2번은 워밍업' }); return; }
     var on = false, label = '', sub2 = '', tx = '톡톡', em = '';
     if (V.view === 'test' && TST.step === 'rhythm') {
-      on = true; label = '👆 리듬 테스트'; sub2 = '카운트 1·2·3·4 뒤에 두 마디';
+      on = true; label = '👆 내 차례'; sub2 = '시범 → 1·2·3·4 → 똑같이!';
       tx = '톡톡'; em = '지금 들리는 자리에';
     } else if (V.view === 'stage' && V.mode === 'tap') {
-      on = true; label = '🖐️ 손 터치 · LV.' + (V.stage ? V.stage.n : 1);
-      sub2 = R.tempo + 'x · 4마디';
+      on = true; label = '👆 내 차례 · LV.' + (V.stage ? V.stage.n : 1);
+      sub2 = '시범 → 1·2·3·4 → 똑같이!';
       tx = '톡톡'; em = '강세마다 · 손으로 먼저';
     } else if (V.view === 'stage' && V.mode === 'ear') {
       on = true; label = '🎧 귀로만'; sub2 = '그리드는 끝나고 보여 줄게요';
@@ -17020,7 +17293,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function paneTap(s, d) {
     return '<div class="rap-pane" id="rapPaneTap">' +
       gridHtml('rapGrid', s.steps, s.drums, s.anchors) +
-      '<div class="rap-hint">👆 연한 동그라미가 <b>내가 칠 자리</b>예요 · 큰 버튼은 <b>화면 맨 아래</b> 엄지 자리에!</div>' +
+      '<div class="rap-hint">👂 <b>시범 1마디</b> → <b>1·2·3·4</b> → 이제 <b>내 차례</b>! 아래 큰 버튼을 쳐요</div>' +
       '<div class="rap-row">' +
       '<button class="rap-btn primary" type="button" data-rap="tapstart">▶ 시작</button>' +
       '<button class="rap-btn" type="button" data-rap="stop">⏹ 멈춤</button>' +
@@ -17134,6 +17407,42 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       });
     }
     paintCount(idx, steps);
+    paintGo(idx, steps);
+  }
+
+  /* v7.4 — 시범 / 카운트 / 내 차례를 화면 가운데 크게 */
+  function paintGo(idx, steps) {
+    var go = $('#rapGo');
+    if (!go) return;
+    var run = RUN.run;
+    if (!run || !RUN.on) { go.hidden = true; go.className = 'rap-count-big'; return; }
+    var ci = run.ci || 0, demo = run.demo || 0, df = !!run.demoFirst;
+    if (idx < 0) { go.hidden = true; go.className = 'rap-count-big'; return; }
+    var bar = Math.floor(idx / steps), step = idx % steps;
+    var beat = Math.floor(step / (steps / 4));
+    var isDemo = df ? bar < demo : (bar >= ci && bar < ci + demo);
+    var isCount = df ? (bar >= demo && bar < demo + ci) : bar < ci;
+    if (isDemo) {
+      go.hidden = false;
+      go.className = 'rap-count-big demo on';
+      go.innerHTML = '<b>👂 시범</b><span>먼저 보고 들으세요</span>';
+      return;
+    }
+    if (isCount) {
+      go.hidden = false;
+      go.className = 'rap-count-big on';
+      go.innerHTML = '<b>' + (beat + 1) + '</b><span>' + (beat === 3 ? '곧 시작!' : '카운트') + '</span>';
+      return;
+    }
+    var ub = df ? bar - demo - ci : bar - ci - demo;
+    if (ub === 0 && step < (steps / 4)) {
+      go.hidden = false;
+      go.className = 'rap-count-big go on';
+      go.innerHTML = '<b>시작!</b><span>지금부터 채점해요</span>';
+      return;
+    }
+    go.hidden = true;
+    go.className = 'rap-count-big';
   }
 
   function paintCount(idx, steps) {
@@ -17145,15 +17454,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (idx < 0) { el.textContent = '🙈'; el.className = 'rap-count'; return; }
     var bar = Math.floor(idx / steps), step = idx % steps;
     var ci = RUN.run ? RUN.run.ci : 0, demo = RUN.run ? RUN.run.demo : 0;
-    if (bar < ci) {
+    var df = RUN.run ? RUN.run.demoFirst : false;
+    if (df ? bar < demo : (bar >= ci && bar < ci + demo)) {
+      el.textContent = '👂 먼저 들어요';
+      el.className = 'rap-count demo';
+      return;
+    }
+    if (df ? (bar >= demo && bar < demo + ci) : bar < ci) {
       var beat = Math.floor(step / (steps / 4));
       el.textContent = '👂 ' + (beat + 1) + ' · 2 · 3 · 4';
       el.className = 'rap-count count';
-      return;
-    }
-    if (bar < ci + demo) {
-      el.textContent = '👂 먼저 들어요';
-      el.className = 'rap-count demo';
       return;
     }
     var ub = bar - ci - demo;
@@ -17194,7 +17504,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!s) return;
     var run = makeRun({
       bpm: s.bpm, steps: s.steps, drums: s.drums, anchors: s.anchors,
-      bars: 4, countIn: true, tempo: R.tempo, feel: V.feel
+      bars: 4, countIn: true, demo: true, demoFirst: true, tempo: R.tempo, feel: V.feel
     });
     if (!run) return;
     playRun(run, 'tap', function (st) {
@@ -17218,7 +17528,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!s) return;
     var run = makeRun({
       bpm: s.bpm, steps: s.steps, drums: s.drums, anchors: s.anchors,
-      bars: 4, countIn: true, demo: true, tempo: R.tempo, feel: V.feel
+      bars: 4, countIn: true, demo: true, demoFirst: true, tempo: R.tempo, feel: V.feel
     });
     if (!run) return;
     var host = $('#rapEarGrid');
@@ -17494,7 +17804,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         '<div class="rap-tcard">' +
         '<div class="rap-tname">' + esc(t.name) + '<span>' + esc(t.sub) + ' · ' + t.bpm + ' BPM</span></div>' +
         gridHtml('rapTGrid', t.steps, t.drums, t.anchors) +
-        '<div class="rap-hint">👆 톡톡 칠 곳은 <b>화면 맨 아래</b> 큰 버튼이에요 · 카운트 1·2·3·4 뒤 두 마디</div>' +
+        '<div class="rap-hint">👂 <b>시범</b> → <b>1·2·3·4</b> → <b>내 차례</b>! 아래 큰 버튼으로 두 마디</div>' +
         '<button class="rap-btn primary wide" type="button" data-rap="teststart">▶ 카운트 · 시작</button>' +
         '<div class="rap-score" id="rapTScore">' + scoreHtml(
           '<div class="rap-sc-ready"><span class="sr-em" aria-hidden="true">🎯</span><b>긴장 안 해도 돼요</b>' +
@@ -17542,7 +17852,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var t = TESTS[TST.i];
     var run = makeRun({
       bpm: t.bpm, steps: t.steps, drums: t.drums, anchors: t.anchors,
-      bars: 2, countIn: true, tempo: 1
+      bars: 2, countIn: true, demo: true, demoFirst: true, tempo: 1
     });
     if (!run) return;
     playRun(run, 'testr', function (st) {
@@ -17618,6 +17928,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (act === 'test') { openTest(); return; }
     if (act === 'open') { openStage(+el.dataset.st); return; }
     if (act === 'otl') { openRapView('otl'); return; }
+    if (act === 'sync') { openSync(); return; }
+    if (act === 'syncgo') { startSync(); return; }
+    if (act === 'syncclose') { closeSync(); return; }
+    if (act === 'syncm10') { syncAdjust(-10); return; }
+    if (act === 'syncp10') { syncAdjust(10); return; }
+    if (act === 'syncreset') { syncReset(); return; }
     if (act === 'mode') { V.mode = el.dataset.m; stopRun(); paintTabs(); paintPanels(); return; }
     if (act === 'tempo') {
       R.tempo = parseFloat(el.dataset.v) || 1; save();
@@ -17784,7 +18100,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 <section id="profRoot" hidden aria-label="내 프로필">
   <div class="prof-top">
     <button class="rap-pill" id="profClose" type="button">🏠 홈</button>
-    <div class="rap-ttl"><b>👤 내 프로필</b><span>레슨 기록판 · 4축 다이아몬드</span></div>
+    <div class="rap-ttl"><b>👤 내 프로필</b><span>레슨 기록판 · 5축 오각형</span></div>
     <button class="rap-pill" id="profPlayer" type="button">🎵 플레이어</button>
   </div>
   <div class="prof-body" id="profBody"></div>
@@ -17982,6 +18298,138 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 })();
 </script>
 
+<!-- v7.4 · 📖 세계관 심화 이야기 -->
+<script>
+/* =====================================================================
+   v7.4 · 📖 더 깊이 알기 — 세계관 심화 이야기 (데일리 6강 · 랩 아카데미 타임라인)
+   ===================================================================== */
+window.__WORLD_DEEP = {
+  1: [
+    ['영가 → 가스펠, 어떻게 이어졌나',
+     '1860~1900년대 미국 남부의 <b>영가(Spirituals)</b>는 밭에서 부르는 노동요와 교회의 찬송이 섞인 소리였어요. 1920~30년대 전기 녹음기가 보급되면서 <b>게리 데이비스 목사</b> 같은 가스펠 가수들이 처음으로 ‘녹음된 목소리’가 됐고, 그 카리스마가 소울의 문법이 됐어요.'],
+    ['녹음실에서 태어난 소울',
+     '1960년대 <b>스택스(Stax)</b>와 <b>모타운(Motown)</b>은 서로 다른 녹음 철학을 만들었어요. 스택스는 룸 하나에서 밴드가 한 번에 연주하는 ‘라이브 사운드’, 모타운은 리버브와 스트링을 얹은 ‘정제된 사운드’. 지금 듣는 소울의 질감 차이가 여기서 갈렸어요.'],
+    ['귀에 담는 포인트',
+     '소울을 들을 땐 <b>가사의 자음</b>을 들어 보세요. “R-E-S-P-E-C-T”처럼 철자를 하나씩 끊어 부르는 순간이 감정의 정점이에요. 소리만 따라가도 발성의 강약 감각이 열려요.']
+  ],
+  2: [
+    ['블루스가 록이 된 순간',
+     '1940년대 <b>점프 블루스</b>의 빠른 리듬 위에 기타를 크게 걸면서 로큰롤이 생겼어요. <b>척 베리</b>의 두 줄 리프는 기타 하나로도 몸이 움직이게 만드는 ‘최소한의 장치’였고, 그 리프가 지금 록의 문법이 됐어요.'],
+    ['밴드 녹음의 시대',
+     '1960년대 후반부터 <b>멀티트랙 녹음</b>이 자리 잡으면서 밴드는 한 번에 치지 않고 파트를 나눠 쌓았어요. 퀸의 〈Bohemian Rhapsody〉는 오페라 파트를 수십 번 겹쳐 녹음한 결과물이에요. 라이브로는 그대로 재현하기 어려운 이유가 여기 있어요.'],
+    ['귀에 담는 포인트',
+     '록을 부를 때는 <b>고음을 목으로 밀지 말고</b> 몸의 울림을 크게 잡아요. 스틸하트의 고음은 힘보다 ‘버티는 호흡’에서 나와요. 후렴 전에 숨을 어디서 채우는지 먼저 들어 보세요.']
+  ],
+  3: [
+    ['브롱스 블록 파티의 실제 구조',
+     '1973년 <b>DJ 쿨 허크</b>는 드럼 브레이크만 반복 재생했고, <b>코커 라 록</b> 같은 MC가 그 위에 “여기는 브롱스!”를 외쳤어요. 오늘날 랩의 한 마디는 이 ‘파티 사회자’의 말에서 시작됐어요.'],
+    ['샘플링과 저작권의 시대',
+     '1980년대 후반 <b>SP-1200</b> 같은 샘플러가 등장하며 2초의 드럼을 잘라 무한 반복하는 방식이 표준이 됐어요. 이후 샘플 사용료 문제로 <b>인터폴레이션</b>(직접 다시 연주해 녹음하기)이 늘었고, 그래서 90년대 붐뱁은 ‘잘게 썬 질감’이 특징이 됐어요.'],
+    ['귀에 담는 포인트',
+     '랩을 들을 땐 <b>한 마디에 몇 음절이 들어가는지</b> 세어 보세요. 같은 BPM이라도 음절 수가 많으면 촘촘한 플로우, 적으면 여유 있는 플로우예요.']
+  ],
+  4: [
+    ['발라드의 4분 드라마',
+     '발라드는 <b>1절(상황) → 2절(감정) → 브릿지(전환) → 마지막 후렴(터뜨림)</b> 구조를 써요. 브릿지에서 조성을 올리면 같은 멜로디가 ‘결말’처럼 들려요. 이 ‘전조’가 발라드의 대표 장치예요.'],
+    ['크로스오버가 생긴 이유',
+     '클래식과 대중음악을 함께 부르는 크로스오버는 1990년대 <b>일 파보티</b>·<b>사라 브라이트만</b> 이후 대중화됐어요. 성악의 호흡에 마이크의 친밀함을 더한 방식 — 그래서 크로스오버 가수는 ‘작게 부르는 법’을 먼저 익혀요.'],
+    ['귀에 담는 포인트',
+     '마지막 후렴에서 <b>목소리 크기</b>보다 <b>모음의 밝기</b>가 어떻게 달라지는지 들어 보세요. 같은 음이라도 ‘아’가 밝아지면 감정이 커져 들려요.']
+  ],
+  5: [
+    ['빌보드 차트는 어떻게 계산되나',
+     '1958년 시작한 <b>핫 100</b>은 원래 라디오 방송 횟수와 판매량으로 순위를 매겼어요. 2013년부터 <b>스트리밍</b>이 들어오면서 “1회 재생 = 몇 점”으로 환산됐고, 2020년대엔 틱톡·쇼츠에서 터진 곡이 차트에 오르는 일이 흔해졌어요.'],
+    ['30년의 큰 물결',
+     '1990년대는 <b>R&B와 힙합</b>이 팝의 중심으로 올라온 시기, 2000년대는 <b>디지털 다운로드</b>가 차트를 바꾼 시기, 2010년대는 <b>EDM과 라틴</b>, 2020년대는 <b>K-POP과 아프로비츠</b>가 국경을 넘은 시기예요.'],
+    ['귀에 담는 포인트',
+     '차트 1위 곡의 <b>후렴이 시작하는 시간</b>을 재 보세요. 요즘 곡은 30~40초 안에 후렴을 넣어요. 스트리밍 시대의 ‘앞 30초’가 곡의 설계를 바꿔 놓았어요.']
+  ],
+  6: [
+    ['내 이야기를 곡으로 만드는 순서',
+     '① 장면 하나를 고르고(예: 새벽 1시 연습실) → ② 그 장면에서 느낀 감정을 한 단어로 → ③ 그 단어를 반복되는 후렴으로 → ④ 1절에 구체적인 사건을 넣어요. 구체적일수록 듣는 사람이 자기 이야기로 받아들여요.'],
+    ['목소리의 색을 정하는 법',
+     '같은 가사도 <b>숨을 어디서 끊는지</b>에 따라 전혀 다르게 들려요. 말하듯 이어 붙이면 담담하게, 한 음절씩 끊으면 절박하게 들려요. 오늘 메모에 ‘내 목소리의 색’을 적어 두면 다음 곡을 쓸 때 기준이 돼요.'],
+    ['이어 가는 법',
+     '완성하지 않아도 괜찮아요. <b>한 줄만 남겨도 그게 씨앗</b>이에요. 일주일 뒤에 다시 열어 소리 내어 읽어 보고, 살아 있는 줄만 남기면 돼요.']
+  ]
+};
+
+window.__RAP_DEEP = {
+  0: [
+    ['파티가 장르가 되기까지',
+     '1970년대 브롱크스는 고속도로 건설로 동네가 잘리고 실업이 늘던 곳이었어요. 블록 파티는 그 자리에서 사람들을 다시 모으는 장치였고, DJ의 턴테이블 두 대와 MC의 마이크가 무대 전체였어요.'],
+    ['그때의 장비',
+     '당시엔 드럼 머신이 비쌌기 때문에 <b>레코드의 브레이크 구간을 손으로 반복</b>했어요. 두 장의 같은 판을 번갈아 트는 ‘merry-go-round’ 기법이 지금 샘플링의 원형이에요.'],
+    ['귀에 담는 포인트',
+     '초기 힙합은 <b>스네어가 2·4박에 또렷하게</b> 들려요. 그 스네어에 고개를 끄덕이면 이미 그루브를 잡은 거예요.']
+  ],
+  1: [
+    ['스튜디오가 악기가 되다',
+     '1980년대 <b>린 드럼 머신(808)</b>과 샘플러가 보급되면서, 밴드 없이도 곡을 만들 수 있게 됐어요. 이 변화가 이후 30년 힙합 사운드의 방향을 정했어요.'],
+    ['라임이 기술이 되다',
+     '런-DMC의 〈Peter Piper〉처럼 자음을 겹쳐 rhyme scheme을 쌓는 방식이 등장했고, 라임은 ‘말재주’에서 <b>설계된 기술</b>이 됐어요.'],
+    ['귀에 담는 포인트',
+     '한 줄에서 <b>라임이 몇 번 겹치는지</b> 세어 보세요. 3~4번 겹치면 밀도 높은 라임, 1번이면 여운을 남기는 라임이에요.']
+  ],
+  2: [
+    ['골든에라의 조건',
+     '1990년대 동부는 샘플 저작권이 비교적 느슨하던 시기였고, LP 한 장에서 잘게 썬 소리를 여러 겹 쌓는 방식이 유행했어요. 그래서 사운드가 ‘먼지 낀 질감’으로 들려요.'],
+    ['녹음 방식의 차이',
+     '동부는 <b>드럼을 잘게 쪼개 다시 배열</b>했고, 서부는 <b>라이브 밴드의 그루브를 그대로</b> 녹음했어요. 같은 시대인데 리듬의 촉감이 다른 이유예요.'],
+    ['귀에 담는 포인트',
+     '킥과 스네어 사이에 <b>빈 공간</b>이 얼마나 있는지 들어 보세요. 빈틈이 많으면 라임이 들어갈 자리가 넓어요.']
+  ],
+  3: [
+    ['G-펑크와 신스',
+     '서부는 <b>신스 베이스</b>와 느긋한 그루브를 앞세웠어요. 90년대 서부 곡들이 차 안에서 잘 들리는 이유는 저역이 넓고 고역이 부드럽기 때문이에요.'],
+    ['레이백의 원류',
+     '서부 랩은 박자보다 <b>아주 살짝 늦게</b> 말을 얹는 결이 특징이에요. 이 느낌이 오늘날 ‘레이백 +25ms’ 훈련의 뿌리예요.'],
+    ['귀에 담는 포인트',
+     '보컬이 드럼보다 <b>앞에 있는지 뒤에 있는지</b> 느껴 보세요. 뒤에 있으면 여유, 앞에 있으면 긴장이에요.']
+  ],
+  4: [
+    ['믹스테이프 세대',
+     '2000년대는 CD와 인터넷으로 <b>믹스테이프</b>가 퍼지며, 정식 앨범 없이도 이름을 알리는 길이 열렸어요. 이때부터 ‘한 곡 안에 여러 스타일’을 섞는 방식이 표준이 됐어요.'],
+    ['싱잉랩의 확산',
+     '랩과 노래의 경계가 무너지면서 <b>멜로디 라인</b>이 훅의 중심이 됐어요. 훅을 부를 줄 아는 래퍼가 더 큰 무대에 서게 된 시기예요.'],
+    ['귀에 담는 포인트',
+     '훅에서 음정을 <b>얼마나 정확히 잡는지</b> 들어 보세요. 살짝 흘려도 되는 자리와 정확히 잡아야 하는 자리가 나뉘어 있어요.']
+  ],
+  5: [
+    ['808과 하이햇 롤',
+     '트랩은 <b>808 베이스</b>의 긴 서스테인과 <b>하이햇 롤</b>로 공간을 채워요. BPM은 느린데 체감은 빠른 이유가 이 롤 때문이에요.'],
+    ['3연음 플로우',
+     'Migos가 대중화한 <b>트리플렛</b> 플로우는 한 박을 셋으로 쪼개는 방식이에요. 같은 속도에서 더 많은 음절을 넣을 수 있어요.'],
+    ['귀에 담는 포인트',
+     '하이햇이 <b>한 박에 몇 번</b> 울리는지 세어 보세요. 4번이면 16분, 6번이면 16분 트리플렛이에요.']
+  ],
+  6: [
+    ['한국어 랩의 박자',
+     '한국어는 받침이 많아 음절이 무거워요. 그래서 한국 래퍼들은 <b>받침을 다음 음절로 넘기는</b> 방식(연음)으로 속도를 만들어 왔어요.'],
+    ['계보의 흐름',
+     '서태지와 아이들 → 드렁큰타이거 → 다이나믹 듀오·에픽하이 → 비와이·지코 → 루피·창모. 각 세대가 <b>자기 언어로 박자를 다시 짠</b> 역사예요.'],
+    ['귀에 담는 포인트',
+     '같은 문장을 <b>한국어·영어로 번갈아</b> 말해 보세요. 어느 쪽이 더 편한지 알면 내 플로우의 기준이 잡혀요.']
+  ]
+};
+
+
+/* 📖 더 깊이 알기 — 어디서든 data-deep-toggle 버튼이 바로 아래 .deep-body 를 연다 */
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var b = t.closest('[data-deep-toggle]');
+  if (!b) return;
+  var box = b.parentNode;
+  var body = box ? box.querySelector('.deep-body') : null;
+  if (!body) return;
+  var open = body.hidden;
+  body.hidden = !open;
+  b.classList.toggle('on', open);
+  b.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+
+</script>
 <!-- ===================== v7.4 · 프로필 · OTL 실전 미션 · 뒤로가기 ===================== -->
 <script>
 window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sections":[{"id":"intro","em":"🎬","name":"Intro","from":14590,"to":18855,"bars":2,"tip":"무반주에 가까운 오프닝 — 말하듯 또박또박. 여기서 이미 박자는 시작됐어요.","tags":["LV.1 정박 그루브"],"lines":[{"t":14590,"x":"Yeh yeh","sk":"LV.1","skn":"정박 그루브","sh":"한 음절씩 또박","n":[[14633,"Yeh"],[15127,"yeh"]],"g":[0,1],"acc":[0],"rhy":1,"br":1},{"t":15520,"x":"Locked in the stu","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[15587,"Locked"],[16047,"in"],[16266,"the"],[16539,"stu"]],"g":[0,1,1,1],"acc":[0],"rhy":3,"br":0},{"t":16820,"x":"Let's see how it goes","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[16775,"Let's"],[17197,"see"],[17662,"how"],[18041,"it"],[18435,"goes"]],"g":[0,1,1,1,1],"acc":[0,1],"rhy":4,"br":0}]},{"id":"v1a","em":"🚪","name":"Verse 1-A","from":19130,"to":29934,"bars":6,"tip":"8분음표로 한 음절씩 떨어지는 구간 — 어깨로 1·2·3·4를 먼저 느껴요.","tags":["LV.1 정박 그루브","LV.5 레이백"],"lines":[{"t":19130,"x":"어제와 다른 오늘의 날 위해서 (yeh)","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[19190,"어"],[19461,"제"],[19707,"와"],[19948,"다"],[20200,"른"],[20452,"오"],[20719,"늘"],[20957,"의"],[21215,"날"],[21437,"위"],[21729,"해"],[21982,"서"],[22392,"yeh"]],"g":[0,0,0,1,0,1,0,0,1,1,0,0,1],"acc":[0,11],"rhy":12,"br":1},{"t":22890,"x":"목이 넘 말라 누군가 물 좀 줘 (yeh)","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[22868,"목"],[23118,"이"],[23380,"넘"],[23624,"말"],[23858,"라"],[24130,"누"],[24399,"군"],[24717,"가"],[24888,"물"],[25157,"좀"],[25359,"줘"],[25613,"yeh"]],"g":[0,0,1,1,0,1,0,0,1,1,1,1],"acc":[0,6],"rhy":11,"br":0},{"t":26240,"x":"Say what I wanna say","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[26350,"Say"],[26613,"what"],[26942,"I"],[27248,"wanna"],[27571,"say"]],"g":[0,1,1,1,1],"acc":[0,1],"rhy":4,"br":1},{"t":27910,"x":"어서 불을 켜 (yeh)","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[27896,"어"],[28182,"서"],[28543,"불"],[28862,"을"],[29139,"켜"],[29514,"yeh"]],"g":[0,0,1,0,1,1],"acc":[0,4],"rhy":5,"br":0}]},{"id":"hook","em":"🔥","name":"Hook","from":30230,"to":43706,"bars":7,"tip":"후렴 — 16비트로 쪼개졌다가 끝음절을 늘여요. 가장 많이 듣는 8마디.","tags":["LV.2 16비트 쪼개기","LV.3 싱코페이션 엇박"],"lines":[{"t":30230,"x":"Fallin' in tears","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[30544,"Fal"],[30764,"lin'"],[30996,"in"],[31311,"tears"]],"g":[0,0,1,1],"acc":[0,2],"rhy":3,"br":1},{"t":31630,"x":"여기에 남아있는 건 좀 ominous","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[31582,"여"],[31774,"기"],[31999,"에"],[32187,"남"],[32356,"아"],[32614,"있"],[32708,"는"],[32901,"건"],[33102,"좀"],[33311,"om"],[33472,"inous"]],"g":[0,0,0,1,0,0,0,1,1,1,0],"acc":[0,4],"rhy":10,"br":0},{"t":34080,"x":"Cuffed up feelings 갇혀있어","sk":"LV.2","skn":"16비트 쪼개기","sh":"8분·16분 섞어서","n":[[34173,"Cuffed"],[34355,"up"],[34539,"feel"],[34759,"ings"],[34958,"갇"],[35127,"혀"],[35295,"있"],[35525,"어"]],"g":[0,1,1,0,1,0,0,0],"acc":[0,6],"rhy":7,"br":0},{"t":35770,"x":"출처는 anonymous","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[35800,"출"],[36126,"처"],[36475,"는"],[36840,"anon"],[37205,"ymous"]],"g":[0,0,0,1,0],"acc":[0,2],"rhy":4,"br":0},{"t":37860,"x":"What are we here for","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[37855,"What"],[38074,"are"],[38257,"we"],[38479,"here"],[38719,"for"]],"g":[0,1,1,1,1],"acc":[0,3],"rhy":4,"br":1},{"t":38990,"x":"너무 낯설어 Let's get out of here","sk":"LV.2","skn":"16비트 쪼개기","sh":"8분·16분 섞어서","n":[[38965,"너"],[39147,"무"],[39348,"낯"],[39556,"설"],[39724,"어"],[39899,"Let's"],[40114,"get"],[40306,"out"],[40509,"of"],[40707,"here"]],"g":[0,0,1,0,0,1,1,1,1,1],"acc":[0,5],"rhy":9,"br":0},{"t":40930,"x":"Let's get out of here","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[41507,"Let's"],[41916,"get"],[42360,"out"],[42822,"of"],[43286,"here"]],"g":[0,1,1,1,1],"acc":[0,3],"rhy":4,"br":0}]},{"id":"v1b","em":"⚡","name":"Verse 1-B","from":43780,"to":54970,"bars":6,"tip":"제일 빠른 구간 — 3연음과 16분이 번갈아 나와요. 0.6x부터 천천히.","tags":["LV.4 3연음","LV.2 16비트 쪼개기"],"lines":[{"t":43780,"x":"난 이 추운 도시를 피해","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[43770,"난"],[43881,"이"],[44031,"추"],[44153,"운"],[44313,"도"],[44438,"시"],[44582,"를"],[44724,"피"],[44849,"해"]],"g":[0,1,1,0,1,0,0,1,0],"acc":[0,3],"rhy":8,"br":0},{"t":45060,"x":"도피를 택해 떠나갔어","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[45047,"도"],[45349,"피"],[45461,"를"],[45814,"택"],[46028,"해"],[46153,"떠"],[46370,"나"],[46542,"갔"],[46722,"어"]],"g":[0,0,0,1,0,1,0,0,0],"acc":[0,2],"rhy":8,"br":0},{"t":46950,"x":"New city Atlanta","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[47134,"New"],[47224,"city"],[47320,"At"],[47567,"lanta"]],"g":[0,1,1,0],"acc":[0,2],"rhy":3,"br":0},{"t":47730,"x":"난 얘네 눈 피해 달려 Racing","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[47690,"난"],[47877,"얘"],[48024,"네"],[48165,"눈"],[48356,"피"],[48539,"해"],[48662,"달"],[48784,"려"],[49014,"Rac"],[49119,"ing"]],"g":[0,1,0,1,1,0,1,0,1,0],"acc":[0,7],"rhy":9,"br":0},{"t":49350,"x":"Sipping' Dani with my bro, Fani","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[49398,"Sip"],[49547,"ping'"],[49815,"Dani"],[50038,"with"],[50292,"my"],[50510,"bro"],[50829,"Fani"]],"g":[0,0,1,1,1,1,1],"acc":[0,5],"rhy":6,"br":0},{"t":51150,"x":"Cuz I'm muthafuckin' rockstar, Kurt Cobain","sk":"LV.2","skn":"16비트 쪼개기","sh":"8분·16분 섞어서","n":[[51267,"Cuz"],[51397,"I'm"],[51590,"muthaf"],[51755,"uckin'"],[51923,"rock"],[52179,"star"],[52392,"Kurt"],[52619,"Cob"],[52757,"ain"]],"g":[0,1,1,0,1,0,1,1,0],"acc":[0,4],"rhy":8,"br":0},{"t":53110,"x":"My plate 퍼 담아 줘 Chedda","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[53082,"My"],[53188,"plate"],[53357,"퍼"],[53475,"담"],[53817,"아"],[54039,"줘"],[54437,"Ched"],[54550,"da"]],"g":[0,1,1,1,0,1,1,0],"acc":[0,5],"rhy":7,"br":0}]},{"id":"v1c","em":"🏁","name":"Verse 1-C","from":54860,"to":58806,"bars":2,"tip":"마무리 4마디 — 다시 또박또박, 다음 마디로 넘기는 숨을 챙겨요.","tags":["LV.1 정박 그루브","LV.2 16비트 쪼개기"],"lines":[{"t":54860,"x":"Face tattoo, no BIBI","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[54833,"Face"],[55070,"tat"],[55346,"too"],[55510,"no"],[55812,"BIBI"]],"g":[0,1,0,1,1],"acc":[0,3],"rhy":4,"br":0},{"t":56070,"x":"투어를 다녀왔어","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[56025,"투"],[56136,"어"],[56268,"를"],[56494,"다"],[56590,"녀"],[56675,"왔"],[56786,"어"]],"g":[0,0,0,1,0,0,0],"acc":[0,2],"rhy":6,"br":0},{"t":56920,"x":"여러 색깔의 지폐를 세","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[56907,"여"],[57005,"러"],[57125,"색"],[57232,"깔"],[57382,"의"],[57470,"지"],[57624,"폐"],[57700,"를"],[57813,"세"]],"g":[0,0,1,0,0,1,0,0,1],"acc":[0,5],"rhy":8,"br":0},{"t":57980,"x":"새꺄 난","sk":"LV.1","skn":"정박 그루브","sh":"한 음절씩 또박","n":[[57955,"새"],[58180,"꺄"],[58386,"난"]],"g":[0,0,1],"acc":[0],"rhy":2,"br":0}]}]};
@@ -17992,7 +18440,8 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
    v7.4 · 👤 내 프로필 & 레슨 기록판
    · 기기 안(localStorage)에만 저장 — 서버로 아무것도 안 보낸다
    · 프로필마다 데일리·랩·즐겨찾기·OTL 기록을 따로 담는다
-   · 4축 다이아몬드: 지난 기록(점선) vs 지금 내 실력(보라)
+   · 5축 오각형: 지난 기록(점선) vs 지금 내 실력(보라) · 발성 축 포함
+   · 동물 캐릭터 11종 × 3단계 진화(아기 → 연습생 → 마스터)
    ===================================================================== */
 (function () {
   'use strict';
@@ -18006,12 +18455,11 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
   }
   function clamp(n, a, b) { n = Math.round(Number(n) || 0); return n < a ? a : (n > b ? b : n); }
 
-  /* ---------------- 동물 아바타 6종 (파스텔 SVG) ---------------- */
+  /* ---------------- 동물 캐릭터 11종 (파스텔 SVG) ---------------- */
   var AV = [
     {
       id: 'tiger', name: '아기 호랑이',
-      svg: '<svg viewBox="0 0 72 72" aria-hidden="true">' +
-        '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FFF1E1"/>' +
+      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FFF1E1"/>' +
         '<circle cx="20.6" cy="24.6" r="9" fill="#F7B96E"/><circle cx="51.4" cy="24.6" r="9" fill="#F7B96E"/>' +
         '<circle cx="20.6" cy="24.6" r="4.4" fill="#F6A5A0"/><circle cx="51.4" cy="24.6" r="4.4" fill="#F6A5A0"/>' +
         '<circle cx="36" cy="40.4" r="18.8" fill="#F8BC72"/>' +
@@ -18024,12 +18472,86 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
         '<path d="M33.9 44.6h4.2l-2.1 2.9z" fill="#D97C6A"/>' +
         '<path d="M36 47.5v2M36 49.5c-1.3 1.5-3.1 1.5-4.2.2M36 49.5c1.3 1.5 3.1 1.5 4.2.2" stroke="#8A5A2B" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
         '<ellipse cx="23.4" cy="44.6" rx="3.4" ry="2.2" fill="#F6A5A0" opacity=".5"/>' +
-        '<ellipse cx="48.6" cy="44.6" rx="3.4" ry="2.2" fill="#F6A5A0" opacity=".5"/></svg>'
+        '<ellipse cx="48.6" cy="44.6" rx="3.4" ry="2.2" fill="#F6A5A0" opacity=".5"/>'
+    },
+    {
+      id: 'capybara', name: '카피바라',
+      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FBF3E5"/>' +
+        '<circle cx="22" cy="26" r="6.6" fill="#C69A6B"/><circle cx="50" cy="26" r="6.6" fill="#C69A6B"/>' +
+        '<circle cx="22" cy="26" r="3" fill="#E4C29C"/><circle cx="50" cy="26" r="3" fill="#E4C29C"/>' +
+        '<ellipse cx="36" cy="41.4" rx="19" ry="17.4" fill="#C99D6F"/>' +
+        '<ellipse cx="36" cy="47.6" rx="12.2" ry="8.6" fill="#E4C6A3"/>' +
+        '<circle cx="29.4" cy="36.4" r="2.3" fill="#3B2A1C"/><circle cx="42.6" cy="36.4" r="2.3" fill="#3B2A1C"/>' +
+        '<path d="M27.2 33.2c1.4-1 3-1 4.4 0M40.4 33.2c1.4-1 3-1 4.4 0" stroke="#5B4327" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="36" cy="44.4" rx="2.9" ry="2.2" fill="#7A5A38"/>' +
+        '<path d="M36 46.6v1.4M36 48c-1.2 1.4-2.8 1.4-3.8.1M36 48c1.2 1.4 2.8 1.4 3.8.1" stroke="#8A6A46" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="23.6" cy="45" rx="3" ry="1.9" fill="#DFA79A" opacity=".45"/>' +
+        '<ellipse cx="48.4" cy="45" rx="3" ry="1.9" fill="#DFA79A" opacity=".45"/>' +
+        '<circle cx="46" cy="17.6" r="5.4" fill="#F6A93B"/><path d="M44.4 13.6c1.2-1.4 3.4-1.4 4.4.2" stroke="#5E8C3A" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+        '<path d="M46 12.8c-2-2-4.6-1.4-5.6.6 2 1.2 4 1 5.6-.6z" fill="#69A24A"/>'
+    },
+    {
+      id: 'quokka', name: '쿼카',
+      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FDF1E6"/>' +
+        '<circle cx="21.6" cy="25.6" r="7.6" fill="#D9A279"/><circle cx="50.4" cy="25.6" r="7.6" fill="#D9A279"/>' +
+        '<circle cx="21.6" cy="25.6" r="3.4" fill="#F4CDB4"/><circle cx="50.4" cy="25.6" r="3.4" fill="#F4CDB4"/>' +
+        '<circle cx="36" cy="41" r="19" fill="#E0AB84"/>' +
+        '<ellipse cx="36" cy="47.4" rx="9.6" ry="7" fill="#FBE7D6"/>' +
+        '<circle cx="29.6" cy="36.6" r="2.5" fill="#3E2A1B"/><circle cx="42.4" cy="36.6" r="2.5" fill="#3E2A1B"/>' +
+        '<circle cx="30.4" cy="35.8" r=".9" fill="#fff"/><circle cx="43.2" cy="35.8" r=".9" fill="#fff"/>' +
+        '<path d="M33.9 44.2h4.2l-2.1 2.6z" fill="#8A5A3C"/>' +
+        '<path d="M32.4 48.4c2.2 2.6 5 2.6 7.2 0" stroke="#8A5A3C" stroke-width="1.9" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="23.2" cy="43.6" rx="3.6" ry="2.3" fill="#EFA6A0" opacity=".55"/>' +
+        '<ellipse cx="48.8" cy="43.6" rx="3.6" ry="2.3" fill="#EFA6A0" opacity=".55"/>'
+    },
+    {
+      id: 'otter', name: '수달',
+      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#F1F6FA"/>' +
+        '<circle cx="21.8" cy="26" r="7.2" fill="#9E7B5E"/><circle cx="50.2" cy="26" r="7.2" fill="#9E7B5E"/>' +
+        '<circle cx="21.8" cy="26" r="3.2" fill="#D9B99C"/><circle cx="50.2" cy="26" r="3.2" fill="#D9B99C"/>' +
+        '<circle cx="36" cy="41" r="18.6" fill="#B08A69"/>' +
+        '<ellipse cx="36" cy="47.2" rx="11" ry="8" fill="#F6EADA"/>' +
+        '<circle cx="29.6" cy="36.8" r="2.4" fill="#32241A"/><circle cx="42.4" cy="36.8" r="2.4" fill="#32241A"/>' +
+        '<circle cx="30.4" cy="36" r=".85" fill="#fff"/><circle cx="43.2" cy="36" r=".85" fill="#fff"/>' +
+        '<ellipse cx="36" cy="44" rx="3.1" ry="2.3" fill="#5B4130"/>' +
+        '<path d="M36 46.3v1.5M36 47.8c-1.2 1.4-2.8 1.4-3.8.1M36 47.8c1.2 1.4 2.8 1.4 3.8.1" stroke="#7D5C44" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+        '<path d="M18.4 43.6l-6.2-1.4M18.2 46.4l-6.2 1.2M53.6 43.6l6.2-1.4M53.8 46.4l6.2 1.2" stroke="#E3D2C0" stroke-width="1.5" stroke-linecap="round"/>' +
+        '<ellipse cx="23.6" cy="45" rx="3" ry="1.9" fill="#DFA79A" opacity=".4"/>' +
+        '<ellipse cx="48.4" cy="45" rx="3" ry="1.9" fill="#DFA79A" opacity=".4"/>'
+    },
+    {
+      id: 'alpaca', name: '알파카',
+      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FBF4EC"/>' +
+        '<path d="M20 30c-2-8 2-14 6-14 3 0 4 3 4 6" fill="#F3E4D2" stroke="#E0C9B2" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<path d="M52 30c2-8-2-14-6-14-3 0-4 3-4 6" fill="#F3E4D2" stroke="#E0C9B2" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<ellipse cx="36" cy="42" rx="18.4" ry="17.6" fill="#F6E9DA"/>' +
+        '<path d="M24 27c2-4 4-3 4-3M31 24c2-3 5-2 5 0M41 24c1-3 4-3 5 0M48 27c1-3 3-3 4 0" stroke="#E7D5C1" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="36" cy="48" rx="10" ry="7.4" fill="#FFFBF4"/>' +
+        '<circle cx="29.8" cy="38.4" r="2.4" fill="#4A3A2A"/><circle cx="42.2" cy="38.4" r="2.4" fill="#4A3A2A"/>' +
+        '<circle cx="30.6" cy="37.6" r=".85" fill="#fff"/><circle cx="43" cy="37.6" r=".85" fill="#fff"/>' +
+        '<path d="M34.4 45h3.2l-1.6 2.2z" fill="#C99A8A"/>' +
+        '<path d="M34 48.6c1.2 1.3 2.8 1.3 4 0" stroke="#BFA18E" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="23.8" cy="44.6" rx="3.2" ry="2" fill="#EFAFA6" opacity=".45"/>' +
+        '<ellipse cx="48.2" cy="44.6" rx="3.2" ry="2" fill="#EFAFA6" opacity=".45"/>'
+    },
+    {
+      id: 'redpanda', name: '랫서판다',
+      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FDF0EA"/>' +
+        '<circle cx="20.8" cy="25" r="8.2" fill="#C4703E"/><circle cx="51.2" cy="25" r="8.2" fill="#C4703E"/>' +
+        '<circle cx="20.8" cy="25" r="3.6" fill="#F0C6AC"/><circle cx="51.2" cy="25" r="3.6" fill="#F0C6AC"/>' +
+        '<circle cx="36" cy="41" r="18.6" fill="#D8804A"/>' +
+        '<ellipse cx="36" cy="47.4" rx="11" ry="8.2" fill="#FBEADF"/>' +
+        '<path d="M24 33.4c3 1.6 5.4 1.6 7.4.6M48 33.4c-3 1.6-5.4 1.6-7.4.6" stroke="#A85B32" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="29.6" cy="37.6" r="2.5" fill="#3B2418"/><circle cx="42.4" cy="37.6" r="2.5" fill="#3B2418"/>' +
+        '<circle cx="30.4" cy="36.8" r=".9" fill="#fff"/><circle cx="43.2" cy="36.8" r=".9" fill="#fff"/>' +
+        '<ellipse cx="36" cy="44.4" rx="3" ry="2.2" fill="#5B3A28"/>' +
+        '<path d="M36 46.6v1.3M36 47.9c-1.2 1.4-2.8 1.4-3.8.1M36 47.9c1.2 1.4 2.8 1.4 3.8.1" stroke="#8A5A3C" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="23.4" cy="45" rx="3.2" ry="2" fill="#EFA6A0" opacity=".45"/>' +
+        '<ellipse cx="48.6" cy="45" rx="3.2" ry="2" fill="#EFA6A0" opacity=".45"/>'
     },
     {
       id: 'rabbit', name: '토끼',
-      svg: '<svg viewBox="0 0 72 72" aria-hidden="true">' +
-        '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FFF0F7"/>' +
+      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FFF0F7"/>' +
         '<ellipse cx="26" cy="22" rx="5.4" ry="13" fill="#FFFDFE" stroke="#F3D3E4" stroke-width="1.4" transform="rotate(-9 26 22)"/>' +
         '<ellipse cx="46" cy="22" rx="5.4" ry="13" fill="#FFFDFE" stroke="#F3D3E4" stroke-width="1.4" transform="rotate(9 46 22)"/>' +
         '<ellipse cx="26" cy="22" rx="2.6" ry="8.6" fill="#FBD5E6" transform="rotate(-9 26 22)"/>' +
@@ -18040,12 +18562,11 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
         '<path d="M34.6 45.6h2.8l-1.4 2z" fill="#EF8FAF"/>' +
         '<path d="M36 47.6v1.6M36 49.2c-1.1 1.3-2.7 1.3-3.6.1M36 49.2c1.1 1.3 2.7 1.3 3.6.1" stroke="#C98AA4" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
         '<ellipse cx="23.4" cy="46.4" rx="3.4" ry="2.2" fill="#F9BBD3" opacity=".7"/>' +
-        '<ellipse cx="48.6" cy="46.4" rx="3.4" ry="2.2" fill="#F9BBD3" opacity=".7"/></svg>'
+        '<ellipse cx="48.6" cy="46.4" rx="3.4" ry="2.2" fill="#F9BBD3" opacity=".7"/>'
     },
     {
       id: 'cat', name: '고양이',
-      svg: '<svg viewBox="0 0 72 72" aria-hidden="true">' +
-        '<rect x="1" y="1" width="70" height="70" rx="22" fill="#F4EEFF"/>' +
+      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#F4EEFF"/>' +
         '<path d="M18 30l1.6-13 11 6.6z" fill="#E4D6FA"/><path d="M54 30l-1.6-13-11 6.6z" fill="#E4D6FA"/>' +
         '<path d="M21.4 28.4l.9-7.4 6.2 3.8z" fill="#F7C6DA"/><path d="M50.6 28.4l-.9-7.4-6.2 3.8z" fill="#F7C6DA"/>' +
         '<circle cx="36" cy="41" r="18" fill="#FBF7FF" stroke="#E4D6FA" stroke-width="1.4"/>' +
@@ -18054,12 +18575,11 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
         '<path d="M33.4 47.4c1 1.4 4.2 1.4 5.2 0" stroke="#B79DC9" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
         '<path d="M18.6 42.2l6.4 1M18.8 46l6.2.6M53.4 42.2l-6.4 1M53.2 46l-6.2.6" stroke="#C9B6E4" stroke-width="1.5" stroke-linecap="round"/>' +
         '<ellipse cx="25.6" cy="39.2" rx="3.2" ry="2" fill="#F9BBD3" opacity=".65"/>' +
-        '<ellipse cx="46.4" cy="39.2" rx="3.2" ry="2" fill="#F9BBD3" opacity=".65"/></svg>'
+        '<ellipse cx="46.4" cy="39.2" rx="3.2" ry="2" fill="#F9BBD3" opacity=".65"/>'
     },
     {
       id: 'fox', name: '여우',
-      svg: '<svg viewBox="0 0 72 72" aria-hidden="true">' +
-        '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FFF3EA"/>' +
+      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FFF3EA"/>' +
         '<path d="M17.6 31L20 12.6l13 8.4z" fill="#F6B27E"/><path d="M54.4 31L52 12.6l-13 8.4z" fill="#F6B27E"/>' +
         '<path d="M20.4 28.6l1-6.8 6.6 4.2z" fill="#FFE7D6"/><path d="M51.6 28.6l-1-6.8-6.6 4.2z" fill="#FFE7D6"/>' +
         '<path d="M36 23.4c10.4 0 18.6 7.8 18.6 17.4S46.4 58.6 36 58.6 17.4 50.4 17.4 40.8 25.6 23.4 36 23.4z" fill="#F9C69B"/>' +
@@ -18067,12 +18587,11 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
         '<circle cx="29.6" cy="39" r="2.5" fill="#4A3320"/><circle cx="42.4" cy="39" r="2.5" fill="#4A3320"/>' +
         '<circle cx="30.4" cy="38.2" r=".9" fill="#fff"/><circle cx="43.2" cy="38.2" r=".9" fill="#fff"/>' +
         '<path d="M33.9 47.4h4.2l-2.1 2.7z" fill="#4A3320"/>' +
-        '<path d="M36 50.1c-1.2 1.6-3 1.6-4.1.2M36 50.1c1.2 1.6 3 1.6 4.1.2" stroke="#A8794E" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>'
+        '<path d="M36 50.1c-1.2 1.6-3 1.6-4.1.2M36 50.1c1.2 1.6 3 1.6 4.1.2" stroke="#A8794E" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
     },
     {
       id: 'panda', name: '판다',
-      svg: '<svg viewBox="0 0 72 72" aria-hidden="true">' +
-        '<rect x="1" y="1" width="70" height="70" rx="22" fill="#EFF2F9"/>' +
+      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#EFF2F9"/>' +
         '<circle cx="20.6" cy="26" r="8.4" fill="#3B3A44"/><circle cx="51.4" cy="26" r="8.4" fill="#3B3A44"/>' +
         '<circle cx="20.6" cy="26" r="4.2" fill="#6A6878"/><circle cx="51.4" cy="26" r="4.2" fill="#6A6878"/>' +
         '<circle cx="36" cy="41" r="18.4" fill="#FDFDFF" stroke="#E2E5EE" stroke-width="1.3"/>' +
@@ -18083,12 +18602,11 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
         '<ellipse cx="36" cy="47.6" rx="3" ry="2.3" fill="#3B3A44"/>' +
         '<path d="M36 49.9c-1.2 1.6-3 1.6-4 .2M36 49.9c1.2 1.6 3 1.6 4 .2" stroke="#9A98A8" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
         '<ellipse cx="23.4" cy="45.6" rx="3.2" ry="2" fill="#F9BBD3" opacity=".55"/>' +
-        '<ellipse cx="48.6" cy="45.6" rx="3.2" ry="2" fill="#F9BBD3" opacity=".55"/></svg>'
+        '<ellipse cx="48.6" cy="45.6" rx="3.2" ry="2" fill="#F9BBD3" opacity=".55"/>'
     },
     {
       id: 'bear', name: '곰돌이',
-      svg: '<svg viewBox="0 0 72 72" aria-hidden="true">' +
-        '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FBF2E6"/>' +
+      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FBF2E6"/>' +
         '<circle cx="21" cy="25.4" r="8.2" fill="#E7C6A2"/><circle cx="51" cy="25.4" r="8.2" fill="#E7C6A2"/>' +
         '<circle cx="21" cy="25.4" r="4" fill="#F2D9BF"/><circle cx="51" cy="25.4" r="4" fill="#F2D9BF"/>' +
         '<circle cx="36" cy="41" r="18.2" fill="#EFD2B4"/>' +
@@ -18098,13 +18616,52 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
         '<ellipse cx="36" cy="44.6" rx="2.6" ry="2" fill="#6B4B2E"/>' +
         '<path d="M36 46.6v1.6M36 48.2c-1.1 1.4-2.7 1.4-3.6.1M36 48.2c1.1 1.4 2.7 1.4 3.6.1" stroke="#8A6A4C" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
         '<ellipse cx="23.4" cy="44.6" rx="3.4" ry="2.2" fill="#EFAFA6" opacity=".55"/>' +
-        '<ellipse cx="48.6" cy="44.6" rx="3.4" ry="2.2" fill="#EFAFA6" opacity=".55"/></svg>'
+        '<ellipse cx="48.6" cy="44.6" rx="3.4" ry="2.2" fill="#EFAFA6" opacity=".55"/>'
     }
   ];
-  function avatar(id) {
+  function avBase(id) {
     for (var i = 0; i < AV.length; i++) { if (AV[i].id === id) return AV[i]; }
     return AV[0];
   }
+
+  /* ---------------- 3단계 진화 (아기 · 연습생 · 마스터) ---------------- */
+  var STAGES = [
+    { n: 1, em: '🐣', name: '아기', min: 0, max: 150, tip: '젖병 들고 첫 발성 중' },
+    { n: 2, em: '🎧', name: '연습생', min: 150, max: 300, tip: '헤드폰 끼고 매일 연습' },
+    { n: 3, em: '👑', name: '마스터', min: 300, max: 500, tip: '무대 위의 어른' }
+  ];
+  function stageOf(total) {
+    if (total >= 300) return STAGES[2];
+    if (total >= 150) return STAGES[1];
+    return STAGES[0];
+  }
+  function overlay(n) {
+    if (n === 2) {                     /* 연습생 — 헤드폰 */
+      return '<path d="M17.4 41c0-11.2 8.3-19.4 18.6-19.4S54.6 29.8 54.6 41" fill="none" stroke="#7c3aed" stroke-width="3.1" stroke-linecap="round"/>' +
+        '<rect x="12.6" y="36.6" width="9" height="13" rx="4.5" fill="#8b5cf6" stroke="#6d28d9" stroke-width="1"/>' +
+        '<rect x="50.4" y="36.6" width="9" height="13" rx="4.5" fill="#8b5cf6" stroke="#6d28d9" stroke-width="1"/>' +
+        '<circle cx="56" cy="53.5" r="2.2" fill="#a855f7" opacity=".5"/>';
+    }
+    if (n === 3) {                     /* 마스터 — 왕관 + 무대 빛 */
+      return '<circle cx="36" cy="40" r="24" fill="none" stroke="#fbbf24" stroke-width="1.6" opacity=".55"/>' +
+        '<path d="M25.4 22.6l1.4-9.4 5.1 5 4.1-7 4.1 7 5.1-5 1.4 9.4z" fill="#f8d472" stroke="#c9a45c" stroke-width="1.2" stroke-linejoin="round"/>' +
+        '<circle cx="36" cy="17.6" r="1.5" fill="#fff5cf"/>' +
+        '<path d="M12 16l1.4 3.4L17 21l-3.6 1.6L12 26l-1.4-3.4L7 21l3.6-1.6z" fill="#fde68a"/>' +
+        '<path d="M60 24l1 2.6 2.6 1-2.6 1L60 31l-1-2.4-2.6-1 2.6-1z" fill="#fbcfe8"/>' +
+        '<path d="M57 8.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#e9d5ff"/>';
+    }
+    /* 아기 — 쪽쪽이 + 발그레 */
+    return '<ellipse cx="36" cy="50.2" rx="4.6" ry="3.6" fill="#fff" stroke="#e7b7c9" stroke-width="1.5"/>' +
+      '<circle cx="36" cy="50.2" r="1.7" fill="#f2a7c3"/>' +
+      '<path d="M31.4 50.2h-2.8M40.6 50.2h2.8" stroke="#e7b7c9" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<circle cx="22.6" cy="44.4" r="3" fill="#f7a9a2" opacity=".38"/>' +
+      '<circle cx="49.4" cy="44.4" r="3" fill="#f7a9a2" opacity=".38"/>';
+  }
+  function avSvg(id, stage) {
+    var a = avBase(id);
+    return '<svg viewBox="0 0 72 72" aria-hidden="true">' + a.svg + overlay(stage) + '</svg>';
+  }
+  function avName(id) { return avBase(id).name; }
 
   /* ---------------- 저장소 (기기 안) ---------------- */
   var KEY = 'yhProfV74';
@@ -18140,10 +18697,12 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
   }
   function readRap() {
     var o = readJSON('yhRapV73') || {};
-    var train = 0, bestTap = 0, bestEar = 0;
+    var train = 0, lyric = 0, bestTap = 0, bestEar = 0;
     var d = o.done || {};
     Object.keys(d).forEach(function (k) {
-      ['tap', 'lyric', 'ear'].forEach(function (m) { if (d[k] && d[k][m]) train++; });
+      ['tap', 'lyric', 'ear'].forEach(function (m) {
+        if (d[k] && d[k][m]) { train++; if (m === 'lyric') lyric++; }
+      });
     });
     var sc = o.sc || {};
     Object.keys(sc).forEach(function (k) {
@@ -18153,12 +18712,10 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     });
     var place = o.place || null;
     return {
-      train: Math.min(18, train),
+      train: Math.min(18, train), lyric: Math.min(18, lyric),
       lv: place ? clamp(place.lv, 1, 6) : 0,
       ms: place ? clamp(place.ms, 0, 999) : 0,
-      bestTap: clamp(bestTap, 0, 100),
-      bestEar: clamp(bestEar, 0, 100),
-      tested: !!place
+      bestTap: clamp(bestTap, 0, 100), bestEar: clamp(bestEar, 0, 100), tested: !!place
     };
   }
   function readFav() { var a = readJSON('yhFavV72'); return Array.isArray(a) ? a : []; }
@@ -18175,7 +18732,7 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     return { best: clamp(o.best, 0, 100), runs: clamp(o.runs, 0, 999) };
   }
 
-  /* ---------------- 4축 점수 ---------------- */
+  /* ---------------- 5축 점수 ---------------- */
   function axes() {
     var d = readDaily(), rap = readRap(), fav = readFav(), prac = readPractice(), otl = readOtl();
     var favHarm = 0;
@@ -18185,9 +18742,13 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     var f = 100 * (0.28 * Math.min(1, rap.lv / 6) + 0.27 * (rap.train / 18) +
                    0.25 * (otl.best / 100) + 0.20 * (rap.ms ? Math.max(0, 1 - Math.min(rap.ms, 200) / 200) : 0));
     var p = 100 * (0.72 * Math.min(1, d.h / 6) + 0.28 * Math.min(1, favHarm / 3));
+    /* 🗣️ 발성·호흡 — 가사(숨·호흡) 훈련 · 화음/멜리즈마 · OTL · 리듬 연습량 */
+    var v = 100 * (0.40 * Math.min(1, rap.lyric / 12) + 0.22 * Math.min(1, favHarm / 3) +
+                   0.20 * Math.min(1, otl.runs / 6) + 0.18 * Math.min(1, prac / 6));
     var w = 100 * (0.55 * Math.min(1, d.w / 6) + 0.25 * (rap.train / 18) + 0.20 * Math.min(1, fav.length / 8));
-    return { r: clamp(r, 0, 100), f: clamp(f, 0, 100), p: clamp(p, 0, 100), w: clamp(w, 0, 100) };
+    return { r: clamp(r, 0, 100), f: clamp(f, 0, 100), p: clamp(p, 0, 100), v: clamp(v, 0, 100), w: clamp(w, 0, 100) };
   }
+  function totalOf(a) { return a.r + a.f + a.p + a.v + a.w; }
 
   /* ---------------- 프로필 만들기 · 바꾸기 ---------------- */
   function uid() { return 'p' + Date.now().toString(36) + Math.floor(Math.random() * 90 + 10); }
@@ -18230,7 +18791,7 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     saveActive();
     var id = uid();
     DB.list.push({ id: id, name: name || ('프로필 ' + (DB.list.length + 1)), av: AV[DB.list.length % AV.length].id, at: Date.now() });
-    DB.data[id] = { keys: {}, base: { r: 0, f: 0, p: 0, w: 0 }, at: Date.now() };
+    DB.data[id] = { keys: {}, base: { r: 0, f: 0, p: 0, v: 0, w: 0 }, at: Date.now() };
     DB.active = id;
     saveDB();
     NS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* noop */ } });
@@ -18253,68 +18814,76 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     toast('📸 지금 실력을 기준점으로 저장했어요');
   }
 
-  /* ---------------- 다이아몬드 SVG ---------------- */
-  function diamond(cur, base) {
-    var cx = 168, cy = 148, R = 86;
-    var L = [['🥁', '박자', 'top'], ['🎤', '랩', 'right'], ['🎹', '음정', 'bottom'], ['📚', '세계관', 'left']];
-    var keys = ['r', 'f', 'p', 'w'];
-    function pt(i, v) {
-      var a = (-90 + i * 90) * Math.PI / 180;
-      var rad = R * Math.max(0, Math.min(100, v)) / 100;
-      return [cx + Math.cos(a) * rad, cy + Math.sin(a) * rad];
+  /* ---------------- 5축 오각형 ---------------- */
+  var CX = 180, CY = 153, R = 82;
+  var AX = [
+    { k: 'r', em: '🥁', name: '박자·리듬', a: -90, anchor: 'middle', dx: 0, dy: -22 },
+    { k: 'f', em: '🎤', name: '랩·플로우', a: -18, anchor: 'start', dx: 15, dy: -1 },
+    { k: 'p', em: '🎹', name: '음정·화음', a: 54, anchor: 'start', dx: 12, dy: 13 },
+    { k: 'v', em: '🗣️', name: '발성·호흡', a: 126, anchor: 'end', dx: -12, dy: 13 },
+    { k: 'w', em: '📚', name: '세계관·꾸준함', a: 198, anchor: 'end', dx: -15, dy: -1 }
+  ];
+  function pt(i, val) {
+    var a = AX[i].a * Math.PI / 180;
+    var rad = R * Math.max(0, Math.min(100, val)) / 100;
+    return [CX + Math.cos(a) * rad, CY + Math.sin(a) * rad];
+  }
+  function ptsOf(v) {
+    var out = [];
+    for (var i = 0; i < AX.length; i++) {
+      var q = pt(i, v[AX[i].k]);
+      out.push(q[0].toFixed(1) + ',' + q[1].toFixed(1));
     }
-    function ptsOf(v) {
-      var out = [];
-      for (var i = 0; i < 4; i++) {
-        var q = pt(i, v[keys[i]]);
-        out.push(q[0].toFixed(1) + ',' + q[1].toFixed(1));
-      }
-      return out.join(' ');
-    }
+    return out.join(' ');
+  }
+  function radar(cur, base) {
     var grid = '';
-    [25, 50, 75, 100].forEach(function (g) {
+    [20, 40, 60, 80, 100].forEach(function (g) {
       var pts = [];
-      for (var i = 0; i < 4; i++) { var q = pt(i, g); pts.push(q[0].toFixed(1) + ',' + q[1].toFixed(1)); }
+      for (var i = 0; i < AX.length; i++) {
+        var q = pt(i, g);
+        pts.push(q[0].toFixed(1) + ',' + q[1].toFixed(1));
+      }
       grid += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="#eee6fa" stroke-width="1"/>';
     });
     var spokes = '';
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < AX.length; i++) {
       var q2 = pt(i, 100);
-      spokes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + q2[0].toFixed(1) + '" y2="' + q2[1].toFixed(1) +
+      spokes += '<line x1="' + CX + '" y1="' + CY + '" x2="' + q2[0].toFixed(1) + '" y2="' + q2[1].toFixed(1) +
         '" stroke="#efe7fb" stroke-width="1"/>';
     }
     var labels = '';
-    L.forEach(function (l, k) {
-      var x, y, anchor, dy;
-      if (k === 0) { x = cx; y = cy - R - 26; anchor = 'middle'; dy = 0; }
-      else if (k === 2) { x = cx; y = cy + R + 26; anchor = 'middle'; dy = 12; }
-      else if (k === 1) { x = cx + R + 16; y = cy + 4; anchor = 'start'; dy = 0; }
-      else { x = cx - R - 16; y = cy + 4; anchor = 'end'; dy = 0; }
-      labels += '<text x="' + x.toFixed(1) + '" y="' + (y + dy).toFixed(1) + '" text-anchor="' + anchor +
-        '" font-size="11" font-weight="900" fill="#3b2a63">' + l[0] + ' ' + esc(l[1]) + '</text>';
-      var v = cur[keys[k]];
-      labels += '<text x="' + x.toFixed(1) + '" y="' + (y + dy + 16).toFixed(1) + '" text-anchor="' + anchor +
-        '" font-size="13" font-weight="900" fill="#7c3aed">' + v + '<tspan font-size="8" fill="#a79dc2">/100</tspan></text>';
+    AX.forEach(function (ax, k) {
+      var a = ax.a * Math.PI / 180;
+      var lx = CX + Math.cos(a) * (R + 10) + ax.dx;
+      var ly = CY + Math.sin(a) * (R + 10) + ax.dy;
+      labels += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + ax.anchor +
+        '" font-size="10" font-weight="900" fill="#3b2a63">' + ax.em + ' ' + esc(ax.name) + '</text>';
+      var val = cur[ax.k];
+      labels += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 14).toFixed(1) + '" text-anchor="' + ax.anchor +
+        '" font-size="12.5" font-weight="900" fill="' + (val ? '#7c3aed' : '#b9b0cd') + '">' +
+        (val ? val : '준비') + (val ? '<tspan font-size="7.5" fill="#a79dc2">/100</tspan>' : '') + '</text>';
     });
     var dots = '';
-    for (var j = 0; j < 4; j++) {
-      var q3 = pt(j, cur[keys[j]]);
-      dots += '<circle cx="' + q3[0].toFixed(1) + '" cy="' + q3[1].toFixed(1) + '" r="3.6" fill="#fff" stroke="#7c3aed" stroke-width="2.4"/>';
+    for (var j = 0; j < AX.length; j++) {
+      var q3 = pt(j, cur[AX[j].k]);
+      dots += '<circle cx="' + q3[0].toFixed(1) + '" cy="' + q3[1].toFixed(1) + '" r="3.4" fill="#fff" stroke="#7c3aed" stroke-width="2.2"/>';
     }
-    var zero = [cx + ',' + cy, cx + ',' + cy, cx + ',' + cy, cx + ',' + cy].join(' ');
-    return '<svg viewBox="0 0 336 306" role="img" aria-label="4축 다이아몬드 실력 그래프">' +
+    var zero = [];
+    for (var z = 0; z < AX.length; z++) zero.push(CX + ',' + CY);
+    return '<svg viewBox="0 0 360 320" role="img" aria-label="5축 오각형 실력 그래프 — 박자·리듬, 랩·플로우, 음정·화음, 발성·호흡, 세계관·꾸준함">' +
       '<defs><radialGradient id="pfFill" cx="50%" cy="46%" r="60%">' +
       '<stop offset="0%" stop-color="#a855f7" stop-opacity=".62"/><stop offset="100%" stop-color="#7c3aed" stop-opacity=".34"/>' +
       '</radialGradient></defs>' +
       grid + spokes +
-      (base ? '<polygon points="' + ptsOf(base) + '" fill="none" stroke="#b9b0cd" stroke-width="1.8" stroke-dasharray="5 4"/>' : '') +
-      '<polygon id="pfCurPoly" points="' + zero + '" data-to="' + ptsOf(cur) + '" fill="url(#pfFill)" ' +
-      'stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" opacity="0"/>' +
+      (base ? '<polygon points="' + ptsOf(base) + '" fill="none" stroke="#b9b0cd" stroke-width="1.7" stroke-dasharray="5 4"/>' : '') +
+      '<polygon id="pfCurPoly" points="' + zero.join(' ') + '" data-to="' + ptsOf(cur) + '" fill="url(#pfFill)" ' +
+      'stroke="#7c3aed" stroke-width="2.1" stroke-linejoin="round" opacity="0"/>' +
       dots + labels + '</svg>';
   }
 
   /* ---------------- 화면 그리기 ---------------- */
-  var UI = { renaming: false, adding: false };
+  var UI = { renaming: false, adding: false, from: 'home' };
   function paint() {
     var host = $('#profBody');
     if (!host) return;
@@ -18323,21 +18892,34 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     var cur = axes();
     var base = (DB.data[p.id] && DB.data[p.id].base) || null;
     var d = readDaily(), rap = readRap(), fav = readFav(), otl = readOtl();
-    var diff = base ? { r: cur.r - base.r, f: cur.f - base.f, p: cur.p - base.p, w: cur.w - base.w } : null;
-    var grow = diff ? (diff.r + diff.f + diff.p + diff.w) : 0;
+    var tot = totalOf(cur);
+    var st = stageOf(tot);
+    var diff = base ? {
+      r: cur.r - base.r, f: cur.f - base.f, p: cur.p - base.p,
+      v: cur.v - (base.v || 0), w: cur.w - base.w
+    } : null;
+    var grow = diff ? (diff.r + diff.f + diff.p + diff.v + diff.w) : 0;
+    var baseTot = base ? totalOf({ r: base.r, f: base.f, p: base.p, v: base.v || 0, w: base.w }) : 0;
+
+    /* 진화 진행도 */
+    var span = st.max - st.min;
+    var prog = st.n === 3 ? 100 : clamp((tot - st.min) / span * 100, 0, 100);
+    var toNext = st.n === 3 ? 0 : Math.max(0, st.max - tot);
 
     var html = '';
 
-    /* 히어로 */
-    html += '<div class="pf-hero"><div class="pf-av">' + avatar(p.av).svg + '</div>' +
+    /* 히어로 + 진화 */
+    html += '<div class="pf-hero"><div class="pf-av pf-av' + st.n + '">' + avSvg(p.av, st.n) + '</div>' +
       '<div class="hf-tx"><b>' + esc(p.name) + '</b>' +
-      '<span>' + esc(avatar(p.av).name) + ' · 이 기기에만 저장돼요</span>' +
-      '<em>' + (rap.tested ? 'LV.' + rap.lv + ' · 훈련 ' + rap.train + '/18' : '입장 테스트 전 · 훈련 ' + rap.train + '/18') + '</em></div></div>';
+      '<span>' + esc(avName(p.av)) + ' · ' + st.em + ' ' + st.name + '</span>' +
+      '<span class="pf-evo"><i style="width:' + prog.toFixed(0) + '%"></i></span>' +
+      '<span class="pf-evotx">' + (st.n === 3 ? '👑 마스터 완성! · 총 ' + tot + '점' : '다음 진화까지 <span class="ev-n">' + toNext + '점</span> · 총 ' + tot + '점') + '</span>' +
+      '</div></div>';
 
     /* 프로필 전환 */
     html += '<div class="pf-switch">' + DB.list.map(function (x) {
       return '<button class="pf-chip' + (x.id === p.id ? ' on' : '') + '" type="button" data-pf="pick" data-id="' + x.id + '">' +
-        '<span class="pc-av">' + avatar(x.av).svg + '</span>' + esc(x.name) + '</button>';
+        '<span class="pc-av">' + avSvg(x.av, st.n) + '</span>' + esc(x.name) + '</button>';
     }).join('') + '<button class="pf-chip add" type="button" data-pf="add">＋ 새 프로필</button></div>';
 
     if (UI.adding) {
@@ -18346,26 +18928,29 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     }
 
     /* 아바타 고르기 */
-    html += '<div class="pf-sec"><b>🐾 내 아바타</b><span>6마리 중에 골라요</span></div>' +
+    html += '<div class="pf-sec"><b>🐾 내 캐릭터</b><span>' + st.em + ' ' + st.name + ' 단계로 보여요</span></div>' +
       '<div class="pf-avs">' + AV.map(function (a) {
         return '<button class="' + (a.id === p.av ? 'on' : '') + '" type="button" data-pf="av" data-av="' + a.id + '" aria-label="' + esc(a.name) + '">' +
-          '<span class="av-i">' + a.svg + '</span><span class="av-n">' + esc(a.name) + '</span></button>';
+          '<span class="av-i">' + avSvg(a.id, st.n) + '</span><span class="av-n">' + esc(a.name) + '</span></button>';
       }).join('') + '</div>';
 
-    /* 다이아몬드 */
-    html += '<div class="pf-sec"><b>💎 4축 실력 다이아몬드</b><span>지난 기록 → 지금</span></div>' +
+    /* 5축 오각형 */
+    html += '<div class="pf-sec"><b>💎 5축 실력 오각형</b><span>지난 기록 → 지금</span></div>' +
       '<div class="pf-card pf-dia">' +
       '<span class="pf-badge ' + (grow > 0 ? '' : 'zero') + '">' +
-        (base && (base.r + base.f + base.p + base.w) === 0 && grow > 0 ? '💪 첫 기록!' :
-          (grow > 0 ? '+' + grow + '점 성장!' : (base ? '기준점과 같아요' : '기준점 없음'))) + '</span>' +
-      diamond(cur, base) +
+      (baseTot === 0 && grow > 0 ? '💪 첫 기록!' :
+        (grow > 0 ? '+' + grow + '점 성장!' : (base ? '기준점과 같아요' : '기준점 없음'))) + '</span>' +
+      radar(cur, base) +
       '<div class="pf-legend"><span><i class="solid"></i>지금 내 실력</span><span><i></i>지난 기록</span></div>' +
       '<div class="pf-stats">' +
       stat('🥁', '박자·리듬', cur.r, diff ? diff.r : 0) +
       stat('🎤', '랩·플로우', cur.f, diff ? diff.f : 0) +
       stat('🎹', '음정·화음', cur.p, diff ? diff.p : 0) +
+      stat('🗣️', '발성·호흡', cur.v, diff ? diff.v : 0) +
       stat('📚', '세계관·꾸준함', cur.w, diff ? diff.w : 0) +
-      '</div></div>';
+      '</div>' +
+      '<p class="pf-voice">🗣️ <b>발성·호흡</b>은 랩 가사의 숨·호흡 훈련, 화음·멜리즈마 즐겨찾기, OTL 도전으로 자라요. 1:1 발성 레슨도 함께해 보세요!</p>' +
+      '</div>';
 
     /* 레슨 기록 */
     html += '<div class="pf-sec"><b>📋 레슨 기록</b><span>' + (rap.tested ? 'LV.' + rap.lv + ' 시작 레벨' : '테스트 전') + '</span></div>' +
@@ -18373,6 +18958,7 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
       row('📚', '데일리 레슨', '리듬 ' + d.r + '/6 · 화음 ' + d.h + '/6 · 세계관 ' + d.w + '/6', (d.r + d.h + d.w) + '/18') +
       row('🎤', '랩 아카데미', '현재 레벨 LV.' + (rap.lv || 1) + ' · 훈련 ' + rap.train + '/18', rap.tested ? '±' + rap.ms + 'ms' : '테스트 전') +
       row('🏆', 'OTL 실전 미션', otl.best ? '최고 정확도 ' + otl.best + '% · ' + otl.runs + '회 도전' : '루피 〈OTL〉 24마디', otl.best ? otl.best + '%' : '미도전') +
+      row('🗣️', '발성·호흡', '가사(숨·호흡) 훈련 ' + rap.lyric + '/12 · 화음 기록 ' + (fav.length ? '있음' : '없음'), cur.v ? cur.v + '점' : '준비') +
       row('⭐', '즐겨찾기', '리듬 · 화음 · 필인 모아 두기', fav.length + '개') +
       '</div>';
 
@@ -18396,28 +18982,27 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     var badge = dv ? '<i class="' + (dv < 0 ? 'dn' : '') + '">' + (dv > 0 ? '+' : '') + dv + '</i>' : '';
     return '<div class="pf-stat"><span class="ps-e">' + em + '</span><span class="ps-t"><b>' + esc(name) + '</b>' +
       '<span class="pf-meter"><i style="width:' + v + '%"></i></span></span>' +
-      '<span class="ps-v">' + v + badge + '</span></div>';
+      '<span class="ps-v">' + (v ? v : '준비') + badge + '</span></div>';
   }
   function row(em, title, sub, val) {
     return '<div class="pf-row"><span class="pr-e">' + em + '</span><span class="pr-t"><b>' + esc(title) + '</b>' +
       '<span>' + esc(sub) + '</span></span><span class="pr-v">' + esc(val) + '</span></div>';
   }
 
-  /* 다이아몬드가 가운데에서 자라나듯 */
+  /* 오각형이 가운데에서 자라나듯 */
   function animatePoly(cur) {
     var poly = $('#pfCurPoly');
     if (!poly) return;
-    var to = (poly.getAttribute('data-to') || '').split(' ');
-    if (!to.length || to[0] === '') return;
+    var to = (poly.getAttribute('data-to') || '').split(' ').filter(function (x) { return x; });
+    if (!to.length) return;
     var t0 = performance.now(), dur = 620;
     poly.setAttribute('opacity', '1');
     function step(now) {
       var k = Math.min(1, (now - t0) / dur);
       var e = 1 - Math.pow(1 - k, 3);
-      var pts = to.map(function (pair, i) {
+      var pts = to.map(function (pair) {
         var xy = pair.split(',');
-        var bx = 158, by = 140;
-        return (bx + (parseFloat(xy[0]) - bx) * e).toFixed(1) + ',' + (by + (parseFloat(xy[1]) - by) * e).toFixed(1);
+        return (CX + (parseFloat(xy[0]) - CX) * e).toFixed(1) + ',' + (CY + (parseFloat(xy[1]) - CY) * e).toFixed(1);
       });
       poly.setAttribute('points', pts.join(' '));
       if (k < 1) requestAnimationFrame(step);
@@ -18432,9 +19017,11 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     ensure();
     var p = current();
     var cur = axes();
-    var tot = Math.round((cur.r + cur.f + cur.p + cur.w) / 4);
-    el.innerHTML = '<span class="hp-av">' + avatar(p.av).svg + '</span>' +
-      '<span class="hp-tx"><b>' + esc(p.name) + '</b><span>' + esc(avatar(p.av).name) + ' · 실력 ' + tot + '/100</span></span>' +
+    var st = stageOf(totalOf(cur));
+    var tot = Math.round(totalOf(cur) / 5);
+    el.innerHTML = '<span class="hp-av">' + avSvg(p.av, st.n) + '</span>' +
+      '<span class="hp-tx"><b>' + esc(p.name) + ' · ' + st.em + ' ' + st.name + '</b><span>' +
+      esc(avName(p.av)) + ' · 실력 ' + tot + '/100</span></span>' +
       '<span class="hp-go">프로필 ›</span>';
   }
 
@@ -18458,7 +19045,6 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     var r = $('#profRoot');
     if (!r) return;
     ensure();
-    /* 어디서 왔는지 기억해 두고, 닫으면 그 자리로 정확히 돌아간다 */
     UI.from = (window.YHNav && YHNav.key) ? YHNav.key() : 'home';
     try { if (window.VP && VP.rap && VP.rap.stop) VP.rap.stop(); } catch (e) { /* noop */ }
     ['#homeScreen'].forEach(function (s) { var el = $(s); if (el) el.hidden = true; });
@@ -18518,8 +19104,7 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
   function init() {
     var root = $('#profRoot');
     if (root) root.addEventListener('click', onProf);
-    var openers = $$('[data-prof-open]');
-    openers.forEach(function (b) { b.addEventListener('click', open); });
+    $$('[data-prof-open]').forEach(function (b) { b.addEventListener('click', open); });
     var closeBtn = $('#profClose');
     if (closeBtn) closeBtn.addEventListener('click', close);
     var playerBtn = $('#profPlayer');
@@ -18538,15 +19123,20 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     syncHome: syncHome,
     toast: toast,
     axes: axes,
+    avatar: avSvg,
+    stage: function () { var a = axes(); var t = totalOf(a); return { total: t, stage: stageOf(t).n, name: stageOf(t).name }; },
     state: function () {
       ensure();
       var p = current();
+      var a = axes();
+      var st = stageOf(totalOf(a));
       return {
-        active: p.id, name: p.name, av: p.av, list: DB.list.map(function (x) { return { id: x.id, name: x.name, av: x.av }; }),
-        axes: axes(), base: DB.data[p.id] ? DB.data[p.id].base : null
+        active: p.id, name: p.name, av: p.av,
+        list: DB.list.map(function (x) { return { id: x.id, name: x.name, av: x.av }; }),
+        axes: a, total: totalOf(a), stage: st.n, stageName: st.name,
+        base: DB.data[p.id] ? DB.data[p.id].base : null
       };
     },
-    /** 랩·OTL 이 기록을 남긴 뒤 다이아몬드를 새로 그린다 */
     refresh: function () { if ($('#profRoot') && !$('#profRoot').hidden) paint(); syncHome(); }
   };
 
@@ -18732,7 +19322,15 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     built.targets.forEach(function (g) { g.t += start; });
     var dur = (built.to - built.from) / 1000 / O.rate;
     var bus = makeBus(a);
-    if (!(O.el && O.url)) beat(a, bus, t0, ci + dur + 0.5, O.rate);
+    if (!(O.el && O.url)) {
+      /* 카운트 인: 또렷한 4박 → 그 다음부터 비트 */
+      var bd0 = (60 / BPM) / O.rate;
+      for (var q = 0; q < 4; q++) {
+        a.hit('hat', t0 + q * bd0, q === 0 ? 2.1 : 1.75, bus);
+        if (q === 0) a.hit('kick', t0, 1.1, bus);
+      }
+      beat(a, bus, t0 + ci, dur + 0.6, O.rate);
+    }
 
     RUN.on = true;
     RUN.kind = 'challenge';
@@ -18757,9 +19355,10 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     if (!RUN.on) return;
     var a = audio();
     if (!a) { stopAll(); return; }
-    var t = a.ctx.currentTime;
+    var nowT = a.ctx.currentTime;
+    var t = nowT - judgeOffset(a.ctx);
 
-    if (!RUN.started && t >= RUN.t0 - 0.06) {
+    if (!RUN.started && nowT >= RUN.t0 - 0.06) {
       RUN.started = true;
       if (O.el && O.url) {
         try {
@@ -18783,15 +19382,42 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
       break;
     }
     paintLive(t);
-    if (t > RUN.t0 + RUN.dur + 0.45) { finishChallenge(); return; }
+    if (nowT > RUN.t0 + RUN.dur + 0.45 + latOf(a.ctx)) { finishChallenge(); return; }
     RUN.raf = requestAnimationFrame(frame);
+  }
+
+  function latOf(ctx) {
+    if (!ctx) return 0;
+    var l = ctx.outputLatency;
+    if (typeof l !== 'number' || !isFinite(l) || l <= 0) l = ctx.baseLatency || 0;
+    if (!isFinite(l) || l < 0) l = 0;
+    /* 안드로이드 크롬은 outputLatency 를 실제보다 크게(100~200ms) 보고하기도 한다.
+       그대로 빼면 정확한 탭이 '빠름'으로 밀리므로 35ms 로 상한을 둔다. */
+    return Math.min(0.035, l);
+  }
+
+  /* 🎯 싱크 맞추기로 잰 기기 보정값(ms) — 있으면 그것을 우선 쓴다 */
+  function syncSec() {
+    try {
+      var v = localStorage.getItem('yhRapSyncMs');
+      if (v == null) return null;
+      var n = parseFloat(v);
+      if (!isFinite(n)) return null;
+      n = Math.max(-250, Math.min(300, n));
+      return n / 1000;
+    } catch (e) { return null; }
+  }
+  function judgeOffset(ctx) {
+    var sv = syncSec();
+    if (sv != null) return sv;
+    return latOf(ctx);
   }
 
   function tapPad() {
     if (!RUN.on || RUN.kind !== 'challenge') return;
     var a = audio();
     if (!a) return;
-    var t = a.ctx.currentTime;
+    var t = a.ctx.currentTime - judgeOffset(a.ctx);
     var best = null, bd = 0;
     for (var k = RUN.i; k < Math.min(RUN.targets.length, RUN.i + 4); k++) {
       var g = RUN.targets[k];
@@ -18810,8 +19436,8 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     best.hit = true;
     var ms = bd * 1000, st = RUN.stats;
     st.n++; st.absSum += Math.abs(ms);
-    if (Math.abs(ms) <= 60) st.perfect++;
-    else if (Math.abs(ms) <= 120) st.good++;
+    if (Math.abs(ms) <= 45) st.perfect++;
+    else if (Math.abs(ms) <= 95) st.good++;
     else if (ms < 0) st.early++;
     else st.late++;
     RUN.combo++;
@@ -18840,7 +19466,11 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     var now = $('#otlNow'), nxb = $('#otlNx'), ctxEl = $('#otlCtx'), bar = $('#otlBarIn');
     var prog = $('#otlProg'), combo = $('#otlCombo');
     if (!RUN.started) {
-      if (now) now.innerHTML = '👂 카운트 <small>1 · 2 · 3 · 4</small>';
+      var bd1 = (60 / BPM) / RUN.rate;
+      var left = Math.max(0, RUN.t0 - t);
+      var beatN = Math.min(4, Math.max(1, Math.ceil(left / bd1)));
+      if (now) now.innerHTML = '<small>카운트</small> ' + beatN;
+      if (nxb) nxb.innerHTML = '1 · 2 · 3 · 4 → <b>첫 음절!</b>';
     } else if (g) {
       if (now) now.innerHTML = esc(g.w) + ' <small>' + esc(g.ln.skn) + '</small>';
       if (nxb) nxb.innerHTML = '다음 → <b>' + esc(nx ? nx.w : '끝') + '</b>';
