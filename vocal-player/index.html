@@ -9565,7 +9565,6 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         S.layback = +b.dataset.gv || 0;
         renderGroove();
         if (A.playing) restartAudio();
-        try { if (window.VP && VP.playPop) VP.playPop(); } catch (e) {}
       });
     });
 
@@ -11670,7 +11669,6 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
     /* 단계 탭 */
     $$('#hxTabs .hx-tab').forEach(b => b.addEventListener('click', () => {
-      try { if (window.VP && VP.playPop) VP.playPop(); } catch (e) {}
       if (+b.dataset.step !== H.step) setStep(+b.dataset.step);
     }));
 
@@ -11736,7 +11734,6 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const rnbEl = $('#hxMelRnb');
     if (rnbEl) rnbEl.addEventListener('click', melTap);
     $$('#hxMelSpd [data-melspd]').forEach(b => b.addEventListener('click', () => {
-      try { if (window.VP && VP.playPop) VP.playPop(); } catch (e) {}
       H.melSlow = String(b.dataset.melspd) === '0.5';
       if (MELJ.on) { MELJ.timing = melTiming(melRun(), melKindOf(), H.melMode); MELJ.res = new Array(MELJ.timing.length).fill(null); }
       paintMelSpd();
@@ -11746,7 +11743,6 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }));
     /* v5.1 — ① 음정만 / ② R&B 강약·장단 */
     $$('#hxMelMode [data-melmode]').forEach(b => b.addEventListener('click', () => {
-      try { if (window.VP && VP.playPop) VP.playPop(); } catch (e) {}
       H.melMode = +b.dataset.melmode;
       if (MELJ.on) { MELJ.timing = melTiming(melRun(), melKindOf(), H.melMode); MELJ.res = new Array(MELJ.timing.length).fill(null); }
       paintMelMode();
