@@ -2588,8 +2588,8 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 
 .fl-rows{margin-top:10px; display:flex; flex-direction:column; gap:6px}
 .fl-row{display:grid; grid-template-columns:44px minmax(0,1fr); gap:6px; align-items:center}
-.fl-lb{font-size:8px; font-weight:900; color:#9a8fb5; line-height:1.2; text-align:center; letter-spacing:-.04em; white-space:nowrap}
-.fl-lb em{display:block; font-style:normal; font-size:7.5px; color:#bcb3d2; font-weight:800}
+.fl-lb{font-size:9px; font-weight:900; color:#9a8fb5; line-height:1.2; text-align:center; letter-spacing:-.04em; white-space:nowrap}
+.fl-lb em{display:block; font-style:normal; font-size:8px; color:#bcb3d2; font-weight:800}
 .fl-grid{display:grid; grid-template-columns:repeat(16, minmax(0,1fr)); gap:2px}
 .fl-c{position:relative; height:20px; border-radius:5px; background:#f5effc; border:1px solid #ece2fb;
   transition:background .06s ease, outline-color .06s ease}
@@ -10848,6 +10848,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function flInit() {
     flPaint();
     flWire();
+    /* 다른 모듈(⭐ 즐겨찾기 반복)이 같은 필인을 울릴 수 있게 열어 둔다 */
+    if (window.VP) {
+      VP.fill = {
+        open: flOpen,
+        preview: flPreview,
+        play: flStart,
+        stop: flStop,
+        list: () => FILLS.map(f => ({ id: f.id, name: f.name, from: f.from, bpm: f.bpm })),
+        state: () => ({ on: FL.on, cur: FL.cur ? FL.cur.id : null, loop: FL.loop, spd: FL.spd, page: BOOK.page })
+      };
+    }
   }
 
 
