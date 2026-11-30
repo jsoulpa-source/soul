@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="vocal-player-v6.3-2026-11-30-lab-v63-popup">
-<meta name="app-build" content="vocal-player-v6.3-2026-11-30-lab-v63-popup">
+<meta name="build" content="vocal-player-v7.2-2026-11-30-fav-loop">
+<meta name="app-build" content="vocal-player-v7.2-2026-11-30-fav-loop">
 <meta name="theme-color" content="#f7f5fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2445,9 +2445,210 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
   box-shadow:0 6px 14px -8px rgba(124,58,237,.8)}
 .rt-groove .rt-gvhint{font-size:9.5px; font-weight:800; color:#b3a9cc; margin-left:auto}
 @media (max-width:380px){ .rt-groove .rt-gvhint{display:none} }
+
+/* =====================================================================
+   v7.2 — ⭐ 즐겨찾기 (플레이어 두 번째 탭 · 무한 반복)
+   ===================================================================== */
+
+/* ⭐ 토글 — 카드·칩·목록 어디에나 */
+.fav-star{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; flex:none;
+  border-radius:50%; border:1px solid #e9dcfb; background:#fff; color:#c3b6dd; font-size:15px; font-weight:900;
+  line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent; padding:0}
+.fav-star.on{color:#f59e0b; border-color:#fbd88a; background:#fff9e8; box-shadow:0 6px 12px -8px rgba(245,158,11,.9)}
+.fav-star:active{transform:scale(.92)}
+.gcard-hd .fav-star{width:27px; height:27px; font-size:13.5px; margin-left:6px; background:#fffdf7; border-color:#f2e6c8}
+.gcard-hd .fav-star.on{background:#fff6dc}
+.rt-fav{width:32px; height:32px; font-size:15px; padding:0}
+
+/* 화음 칩 아래 ⭐ 한 줄 (같은 칸 수로 나란히) */
+.fav-row{display:grid; gap:5px; margin:-2px 0 0}
+.fav-row.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fav-row.r5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fav-row .fav-star{width:100%; height:25px; border-radius:10px; font-size:11px;
+  color:#c9a45c; background:linear-gradient(180deg,#fffdf6,#fff7e4); border-color:#f3e4c2}
+.fav-row .fav-star.on{color:#b45309; background:linear-gradient(180deg,#fff3cd,#ffe7a3); border-color:#f0c45c}
+
+/* 멜리즈마 줄 ⭐ (재생 버튼 밖에 따로) */
+.hx-mel-row{display:flex; align-items:stretch; gap:6px}
+.hx-mel-row .hx-mel-item{flex:1; min-width:0}
+.hx-mel-row .fav-star.inline{align-self:center; width:30px; height:30px; font-size:13px;
+  background:#fffdf7; border-color:#f3e6c6; color:#c9a45c}
+.hx-mel-row .fav-star.inline.on{background:#fff6dc; color:#b45309}
+
+/* 데일리 레슨 카드 오른쪽 ⭐ / ✓ 두 칸 */
+.dl-act{flex:none; width:50px; display:flex; flex-direction:column; border-left:1px solid #f0e8fb}
+.dl-act .dl-fav{flex:1 1 50%; border:0; border-bottom:1px solid #f0e8fb; background:#fffdf9;
+  font-size:15px; font-weight:900; line-height:1; color:#cfc3e4; padding:0}
+.dl-act .dl-fav.on{color:#f59e0b; background:#fff8e6}
+.dl-act .dl-fav:active{transform:scale(.97)}
+.dl-act .dl-check{flex:1 1 50%; width:auto; border:0; border-left:0; padding:0}
+
+/* 🎵 플레이어 위 2탭 */
+.fv-switch{display:flex; gap:4px; padding:4px; border-radius:16px; flex:none;
+  background:#efe8fc; border:1px solid #e5dafa; box-shadow:inset 0 1px 2px rgba(64,32,130,.06)}
+.fv-tab{flex:1; display:flex; align-items:center; justify-content:center; gap:5px; padding:8px 4px;
+  border-radius:12px; font-size:12.5px; font-weight:800; color:#6f6690; white-space:nowrap}
+.fv-tab.on{background:#fff; color:#5b21b6; box-shadow:0 6px 16px -9px rgba(124,58,237,.75)}
+.fv-tab:active{transform:scale(.985)}
+.fv-cnt{min-width:19px; height:19px; padding:0 5px; border-radius:999px; font-size:10px; font-weight:900;
+  display:inline-flex; align-items:center; justify-content:center; background:#e6dcfa; color:#6d28d9}
+.fv-tab.on .fv-cnt{background:linear-gradient(135deg,#f59e0b,#f472b6); color:#fff}
+.app.fav-mode .pager{display:none !important}
+.app.fav-mode .pages{display:none !important}
+
+/* ⭐ 즐겨찾기 반복 화면 */
+.favroot{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:8px; padding:1px 1px calc(3px + env(safe-area-inset-bottom))}
+.favroot[hidden]{display:none !important}
+.fv-head{flex:none; display:flex; align-items:center; gap:9px; padding:1px 3px 0}
+.fv-head .fv-ttl{flex:1; min-width:0}
+.fv-head b{display:block; font-size:14.5px; font-weight:900; color:#3b2f63; letter-spacing:-.03em}
+.fv-head span{display:block; font-size:10px; font-weight:700; color:#8b81a8}
+.fv-list{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;
+  display:flex; flex-direction:column; gap:7px; padding:1px 1px 6px}
+.fv-list::-webkit-scrollbar{width:0; height:0}
+.fv-item{display:flex; align-items:center; gap:7px; padding:8px 8px 8px 9px; border-radius:16px;
+  border:1.5px solid #ece3fa; background:#fff; box-shadow:0 10px 22px -22px rgba(64,32,130,.8)}
+.fv-item.on{border-color:#c9a6f7; background:linear-gradient(140deg,#fdf8ff,#f6eeff)}
+.fv-item.playing{border-color:#f0c45c; background:linear-gradient(140deg,#fffdf3,#fff6dc);
+  box-shadow:0 12px 24px -18px rgba(201,164,92,.9)}
+.fv-badge{flex:none; font-size:8.5px; font-weight:900; color:#6d28d9; background:#f3ebff;
+  border-radius:8px; padding:5px 6px; white-space:nowrap; letter-spacing:-.02em}
+.fv-item.playing .fv-badge{background:#fff0c9; color:#9a6d0c}
+.fv-tx{flex:1; min-width:0; text-align:left; background:none; border:0; padding:0}
+.fv-tx b{display:block; font-size:12.5px; font-weight:900; color:#3b2f63; letter-spacing:-.03em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fv-tx span{display:block; font-size:9.5px; font-weight:700; color:#8b81a8;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fv-del{flex:none; width:32px; height:32px; border-radius:11px; border:1px solid #f4e1ec;
+  background:#fdf4f9; color:#b34a72; font-size:13px; line-height:1; padding:0}
+.fv-del:active{transform:scale(.94)}
+.fv-empty{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px;
+  text-align:center; padding:16px 18px; border-radius:20px; border:1.5px dashed #e2d3f8;
+  background:linear-gradient(160deg,#fffdfe,#faf5ff)}
+.fv-empty[hidden]{display:none !important}
+.fv-empty .fe-i{font-size:30px; line-height:1}
+.fv-empty b{font-size:13.5px; font-weight:900; color:#4c3a7a}
+.fv-empty span{font-size:10.5px; font-weight:700; color:#9286ad; line-height:1.55; word-break:keep-all}
+.fv-empty button{margin-top:4px; padding:9px 13px; border-radius:12px; font-size:11px; font-weight:900;
+  color:#5b21b6; background:#f4ecff; border:1px solid #dcc7fa}
+.fv-bar{flex:none; display:flex; flex-direction:column; gap:6px; padding:9px 10px;
+  border-radius:18px; border:1px solid #e9dcfb; background:linear-gradient(160deg,#fffdfe,#faf4ff);
+  box-shadow:0 14px 30px -26px rgba(64,32,130,.9)}
+.fv-bar[hidden]{display:none !important}
+.fv-now{display:flex; align-items:center; gap:6px; min-width:0; font-size:10.5px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fv-now span{flex:none; font-size:8.5px; font-weight:900; color:#b45309; background:#fff3cd;
+  border-radius:7px; padding:4px 6px}
+.fv-now b{font-weight:900; color:#3b2a63; overflow:hidden; text-overflow:ellipsis}
+.fv-acts{display:flex; gap:6px}
+.fv-btn{flex:1; min-height:40px; border-radius:13px; font-size:11.5px; font-weight:900;
+  color:#5b21b6; background:#f6f0ff; border:1.5px solid #ddd0f8; letter-spacing:-.03em}
+.fv-btn.on{color:#fff; background:linear-gradient(140deg,#7c3aed,#a855f7); border-color:transparent;
+  box-shadow:0 12px 22px -16px rgba(124,58,237,.95)}
+.fv-btn:active{transform:scale(.985)}
+.fv-bottom{display:flex; align-items:center; gap:6px}
+.fv-spd{display:flex; gap:4px; flex:none}
+.fv-spd button{min-width:40px; height:28px; padding:0 7px; border-radius:9px; font-size:10px; font-weight:900;
+  color:#6a6088; background:#fff; border:1px solid #e6ddf6}
+.fv-spd button.on{color:#fff; background:linear-gradient(135deg,#8b5cf6,#6366f1); border-color:transparent}
+.fv-stop{flex:none; height:28px; padding:0 10px; border-radius:9px; font-size:10px; font-weight:900;
+  color:#b34a72; background:#fdf3f8; border:1px solid #f4dbe8}
+.fv-stop[disabled]{opacity:.45}
+.fv-hint{flex:1; min-width:0; font-size:8.5px; font-weight:800; color:#a79dc2; text-align:right;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 </style>
 </head>
 <body>
+<script>
+/* =====================================================================
+   v7.2 · ⭐ 즐겨찾기 저장소 (localStorage · yhFavV72)
+   리듬 · 화음 · 멜리즈마 연습 아이템을 {id, kind, title, sub, spec} 로 담는다.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var KEY = 'yhFavV72';
+  var items = [];
+  var subs = [];
+
+  function read() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+      if (!raw || !raw.length) return [];
+      return raw.filter(function (it) { return it && it.id && it.kind; });
+    } catch (e) { return []; }
+  }
+  function write() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) { /* noop */ } }
+  function indexOf(id) {
+    for (var i = 0; i < items.length; i++) { if (items[i].id === id) return i; }
+    return -1;
+  }
+  function has(id) { return indexOf(id) >= 0; }
+
+  function paint() {
+    var nodes = document.querySelectorAll('[data-fav]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var on = has(el.getAttribute('data-fav'));
+      el.textContent = on ? '⭐' : '☆';
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      el.setAttribute('aria-label', on ? '즐겨찾기에서 빼기' : '즐겨찾기에 담기');
+    }
+    var cnts = document.querySelectorAll('[data-fav-count]');
+    for (var j = 0; j < cnts.length; j++) { cnts[j].textContent = String(items.length); }
+  }
+
+  function fire() {
+    var list = items.slice();
+    paint();
+    for (var i = 0; i < subs.length; i++) { try { subs[i](list); } catch (e) { /* noop */ } }
+  }
+
+  function add(it) {
+    if (!it || !it.id) return false;
+    if (indexOf(it.id) >= 0) { paint(); return false; }
+    items.push({
+      id: String(it.id),
+      kind: it.kind || 'rhythm',
+      title: it.title || '',
+      sub: it.sub || '',
+      spec: it.spec || {},
+      at: Date.now()
+    });
+    write(); fire(); return true;
+  }
+  function remove(id) {
+    var i = indexOf(id);
+    if (i < 0) return false;
+    items.splice(i, 1);
+    write(); fire(); return true;
+  }
+  function toggle(it) {
+    if (!it || !it.id) return false;
+    if (indexOf(it.id) >= 0) { remove(it.id); return false; }
+    add(it); return true;
+  }
+
+  items = read();
+
+  window.YHFav = {
+    key: KEY,
+    list: function () { return items.slice(); },
+    count: function () { return items.length; },
+    has: has,
+    get: function (id) { var i = indexOf(id); return i < 0 ? null : items[i]; },
+    add: add,
+    remove: remove,
+    toggle: toggle,
+    refresh: paint,
+    onChange: function (fn) { if (typeof fn === 'function') subs.push(fn); },
+    clearAll: function () { items = []; write(); fire(); }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
+  else paint();
+})();
+</script>
 <div class="app" id="app">
 
   <header class="top slim">
@@ -2455,7 +2656,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
     <span class="topspacer"></span>
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
-      <span class="buildtag" id="buildTag">v7.1</span>
+      <span class="buildtag" id="buildTag">v7.2</span>
     </div>
   </header>
 
@@ -2463,6 +2664,11 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
     <button class="tabbtn on" id="tabPick" role="tab" aria-selected="true" data-page="0"><i>📂</i> 곡 고르기</button>
     <button class="tabbtn" id="tabPractice" role="tab" aria-selected="false" data-page="1"><i>🎤</i> 연습</button>
   </nav>
+  <!-- v7.2 · 🎵 플레이어 2탭 (내 음원 / ⭐ 즐겨찾기 반복) -->
+  <div class="fv-switch" id="fvSwitch" role="tablist" aria-label="플레이어 보기">
+    <button class="fv-tab on" type="button" role="tab" aria-selected="true" data-view="mine">🎵 내 음원</button>
+    <button class="fv-tab" type="button" role="tab" aria-selected="false" data-view="fav">⭐ 즐겨찾기 반복 <span class="fv-cnt" id="fvCnt" data-fav-count>0</span></button>
+  </div>
 
   <div class="pages" id="pages">
 
@@ -2662,6 +2868,36 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
     </div>
    </section>
   </div>
+
+  <!-- ===================== v7.2 · ⭐ 즐겨찾기 반복 ===================== -->
+  <section class="favroot" id="favRoot" hidden aria-label="즐겨찾기 반복">
+    <div class="fv-head">
+      <div class="fv-ttl"><b>⭐ 즐겨찾기 반복</b><span>리듬 · 화음 · 멜리즈마를 한 줄로 이어서</span></div>
+    </div>
+    <div class="fv-list" id="fvList"></div>
+    <div class="fv-empty" id="fvEmpty">
+      <span class="fe-i" aria-hidden="true">⭐</span>
+      <b>아직 담은 연습이 없어요</b>
+      <span>🥁 리듬 · 🎹 화음 · 🎶 멜리즈마 화면에서 <b>☆</b> 를 누르면<br>여기에 모여 한 줄로 반복돼요.</span>
+      <button id="fvGoDaily" type="button">📚 데일리 레슨에서 담기</button>
+    </div>
+    <div class="fv-bar" id="fvBar" hidden>
+      <div class="fv-now"><span id="fvNowBadge">⭐</span><b id="fvNowTitle">—</b></div>
+      <div class="fv-acts">
+        <button class="fv-btn" id="fvPlayAll" type="button">▶ 전체 연속 반복</button>
+        <button class="fv-btn" id="fvPlayOne" type="button">🔂 한 곡 무한 반복</button>
+      </div>
+      <div class="fv-bottom">
+        <div class="fv-spd" id="fvSpd" role="group" aria-label="속도">
+          <button type="button" data-fvsp="0.7">0.7x</button>
+          <button type="button" data-fvsp="0.85">0.85x</button>
+          <button type="button" data-fvsp="1" class="on">1.0x</button>
+        </div>
+        <button class="fv-stop" id="fvStop" type="button" disabled>⏹ 정지</button>
+        <span class="fv-hint" id="fvHint">화면을 꺼도 계속돼요</span>
+      </div>
+    </div>
+  </section>
 
   <!-- 두 페이지 어디서든 바로 쓸 수 있게 페이지 밖에 둔다 (inert 영향 없음) -->
   <input type="file" id="audioInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" class="hide">
@@ -3120,6 +3356,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
       <button class="rt-back" id="rtBack" type="button">← 목록</button>
       <div class="rt-lname"><b id="rtLessonTitle">팝 · 발라드</b><span id="rtLessonStep">1단계 · 👀 샘플 듣기</span></div>
       <button class="rt-pill" id="rtLHome" type="button">🏠</button>
+      <button class="fav-star rt-fav" id="rtFavBtn" type="button" data-fav="r:pop" data-ftitle="팝 · 발라드" data-fsub="8비트 기본 · 84 BPM" aria-label="이 리듬 즐겨찾기">☆</button>
     </div>
 
     <div class="rt-lbody">
@@ -7912,6 +8149,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     keepAlive: () => keepAliveEl,
     setPage,
     stopPlayer: stopPlayerNow,
+    mediaRefresh: () => { try { setupMediaSession(); } catch (e) { /* noop */ } },
     heardPos,
     page: () => pageIdx,
     step: () => ({ n: stepNow, level: stepLevel(), hidden: !!($('#p1Step') || {}).hidden,
@@ -8452,7 +8690,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       head.innerHTML =
         '<span class="gcard-em">' + p.emoji + '</span>' +
         '<span class="gcard-tx"><b>' + p.name + '</b><span>' + p.tag + ' · ' + p.bpm + ' BPM</span></span>' +
-        '<span class="gcard-stars">' + badgeText(pr) + '</span>';
+        '<span class="gcard-stars">' + badgeText(pr) + '</span>' +
+        '<span class="fav-star" role="button" tabindex="0" data-fav="r:' + p.id + '"' +
+          ' data-ftitle="' + p.name + '" data-fsub="' + p.tag + ' · ' + p.bpm + ' BPM"' +
+          ' aria-label="' + p.name + ' 즐겨찾기">☆</span>';
       card.appendChild(head);
 
       const songs = document.createElement('div');
@@ -8484,6 +8725,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       card.appendChild(stepsEl);
       host.appendChild(card);
     });
+    if (window.YHFav) YHFav.refresh();
   }
 
   function updateCardBadge() {
@@ -8659,6 +8901,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     buildGrid();
     renderStepUI();
     setStep(S.step);
+    const rtFb = $('#rtFavBtn');
+    if (rtFb) {
+      rtFb.setAttribute('data-fav', 'r:' + p.id);
+      rtFb.setAttribute('data-ftitle', p.name);
+      rtFb.setAttribute('data-fsub', p.tag + ' · ' + p.bpm + ' BPM');
+    }
+    if (window.YHFav) YHFav.refresh();
   }
 
   function backToHub() {
@@ -9720,6 +9969,39 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     });
   }
 
+  /* ===================================================================
+     v7.2 — ⭐ 즐겨찾기 반복용 미리듣기
+     화면(그리드) 없이 장르 패턴 한 벌을 그대로 울린다. 끝나면 알려 준다.
+     =================================================================== */
+  let PVTIMER = 0;
+  function pvStop() {
+    if (PVTIMER) { clearInterval(PVTIMER); PVTIMER = 0; }
+  }
+  function preview(packId, o) {
+    o = o || {};
+    const pack = PACKS.filter(x => x.id === packId)[0];
+    if (!pack) return null;
+    const ctx = ensureCtx();
+    if (!ctx) return null;
+    pvStop();
+    if (A.playing) stopAudio();
+    const speed = Math.max(0.4, Math.min(1.6, o.speed || 1));
+    const lv = LEVELS2[Math.max(0, Math.min(2, (o.level || 3) - 1))] || LEVELS2[2];
+    const bpm = Math.max(35, Math.round(pack.bpm * speed * lv.mul));
+    const stepDur = (60 / bpm) / (pack.steps === 12 ? 3 : 4);
+    const cycles = Math.max(1, Math.min(4, o.cycles || 2));
+    const t0 = ctx.currentTime + 0.12;
+    for (let c = 0; c < cycles; c++) {
+      for (let i = 0; i < pack.steps; i++) {
+        const t = t0 + (c * pack.steps + i) * stepDur;
+        lv.tracks.forEach(id => {
+          if ((pack.pat[id] || []).indexOf(i) >= 0) hit(id, t, 1);
+        });
+      }
+    }
+    return { dur: cycles * pack.steps * stepDur + 0.3, stop: pvStop };
+  }
+
   /* ---------------- 시작 ---------------- */
   function init() {
     wire();
@@ -9729,6 +10011,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         packs: PACKS,
         open: openLesson, back: backToHub, step: setStep, level: n => setLevel(n, { silent: true }),
         play: () => startAudio(0), stop: stopAudio,
+        preview: (packId, o) => preview(packId, o),
         check: doCheck,
         mode: () => ($('#rhythmRoot').hidden ? ($('#homeScreen').hidden ? 'vocal' : 'home') : 'rhythm'),
         home: showHome, vocal: showVocal,
@@ -11065,6 +11348,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     paintMelMode();
     paintMelJudge();
     paintSongsShared();
+    if (window.YHFav) YHFav.refresh();
   }
 
   function melRunList() { return (H.melRnb != null) ? MEL_RNB : melList(); }
@@ -11076,10 +11360,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function melRun() { return melRunList()[melRunIdx()]; }
 
   function melItemHTML(m, i, kind, on) {
-    return '<button class="hx-mel-item' + (on ? ' on' : '') + '" type="button" data-mel-i="' + i + '" data-mel-kind="' + kind + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-      '<span class="mi-em">' + (m.em || '✨') + '</span>' +
-      '<span class="mi-tx"><b>' + esc(m.name) + '</b><span>' + esc(m.desc) + '</span></span>' +
-      '<span class="mi-go">▶ 듣기</span></button>';
+    return '<div class="hx-mel-row">' +
+      '<button class="hx-mel-item' + (on ? ' on' : '') + '" type="button" data-mel-i="' + i + '" data-mel-kind="' + kind + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="mi-em">' + (m.em || '✨') + '</span>' +
+        '<span class="mi-tx"><b>' + esc(m.name) + '</b><span>' + esc(m.desc) + '</span></span>' +
+        '<span class="mi-go">▶ 듣기</span>' +
+      '</button>' +
+      '<span class="fav-star inline" role="button" tabindex="0" data-fav="' +
+        (kind === 'rnb' ? 'mn:' + i : 'm:' + H.mel + ':' + i) + '"' +
+        ' data-ftitle="' + esc(m.name) + '"' +
+        ' data-fsub="' + esc(kind === 'rnb' ? '🔥 R&B 명인 런' : '✨ 멜리즈마 · ' + (CHORDS[H.mel] ? CHORDS[H.mel].label : 'Major')) + '"' +
+        ' aria-label="즐겨찾기">☆</span>' +
+    '</div>';
   }
 
   /* v5.1 — 이전 런의 소리를 빨리 끊어 준다 (타이머만으론 이미 예약된 소리가 남는다) */
@@ -11961,6 +12253,96 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
   }
 
+  /* ===================================================================
+     v7.2 — ⭐ 즐겨찾기 반복용 미리듣기 (화음 · 3·5도 · 멜리즈마 런)
+     화음 화면의 키 조절(반음, H.key)을 그대로 따라 소리 낸다.
+     =================================================================== */
+  const FVBUS = { bus: null };
+  function fvSilence() {
+    if (!FVBUS.bus) return;
+    const b = FVBUS.bus;
+    FVBUS.bus = null;
+    try {
+      const c = AU.ctx;
+      if (c) {
+        b.gain.cancelScheduledValues(c.currentTime);
+        b.gain.setValueAtTime(b.gain.value, c.currentTime);
+        b.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.08);
+      }
+    } catch (e) { /* noop */ }
+    setTimeout(() => { try { b.disconnect(); } catch (e) { /* noop */ } }, 300);
+  }
+  function preview(spec, o) {
+    spec = spec || {};
+    o = o || {};
+    const ctx = ctxOn();
+    if (!ctx) return null;
+    if (BACK.on) { try { backStop(); } catch (e) { /* noop */ } }
+    if (HOLD.on) { try { holdStop(); } catch (e) { /* noop */ } }
+    fvSilence();
+    const speed = Math.max(0.5, Math.min(1.5, o.speed || 1));
+    const base = 60 + (H.key || 0);
+    const bus = ctx.createGain();
+    bus.gain.value = 1;
+    bus.connect(AU.master);
+    FVBUS.bus = bus;
+    const t0 = ctx.currentTime + 0.1;
+    const kind = spec.type || 'chord';
+    let dur = 2.4;
+    if (kind === 'root') {
+      const d = 1.5 / speed;
+      ep(base, t0, d, 1, bus);
+      pad([base], t0, d, 0.6, bus);
+      dur = d + 0.4;
+    } else if (kind === 'interval') {
+      const iv = +spec.interval || 4;
+      const hold = 0.95 / speed;
+      const n1 = base, n2 = base + iv;
+      ep(n1, t0, hold, 1, bus); pad([n1], t0, hold, 0.6, bus);
+      ep(n2, t0 + hold, hold, 1, bus); pad([n2], t0 + hold, hold, 0.55, bus);
+      const tt = t0 + hold * 2;
+      ep(n1, tt, 1.5 / speed, 0.9, bus); ep(n2, tt, 1.5 / speed, 0.9, bus);
+      pad([n1, n2], tt, 1.5 / speed, 0.8, bus);
+      dur = hold * 2 + 1.5 / speed + 0.25;
+    } else if (kind === 'melisma') {
+      const rnb = (spec.rnb != null);
+      const list = rnb ? MEL_RNB : (MEL[spec.chord] || MEL.maj);
+      const idx = Math.max(0, Math.min((spec.idx | 0) || 0, list.length - 1));
+      const m = list[idx];
+      if (!m) { fvSilence(); return null; }
+      const step = 0.72 / speed;
+      let last = 0;
+      m.notes.forEach((n, k) => {
+        const nx = m.notes[k + 1];
+        const at = n[1] * step;
+        let d;
+        if (rnb) {
+          const gap = nx ? Math.max(0.2, nx[1] - n[1]) : 1.1;
+          d = Math.max(0.32, Math.min(1.7, gap * 0.95) * step);
+        } else {
+          d = Math.max(0.45, step * 1.3);
+        }
+        const vel = rnb ? Math.max(0.35, Math.min(1.25, n[2] == null ? 0.9 : n[2])) : 0.92;
+        ep(base + n[0], t0 + at, d, vel, bus);
+        last = Math.max(last, at + d);
+      });
+      pad(chordMidis(base, spec.chord || H.mel, {}), t0 + last + 0.15, 1.2, 0.5, bus);
+      dur = last + 1.1;
+    } else {
+      const ch = spec.chord || 'maj';
+      const tones = chordMidis(base, ch, { 1: true, 3: true, 5: true, 7: true, 9: true });
+      if (!tones.length) { fvSilence(); return null; }
+      const order = (spec.dir === 'down') ? tones.slice().reverse() : tones;
+      const N = 0.9 / speed;
+      order.forEach((m, i) => { ep(m, t0 + i * N, N * 0.95, 0.95, bus); });
+      const bt = t0 + order.length * N;
+      order.forEach(m => { ep(m, bt, 1.5 / speed, 0.9, bus); });
+      pad(order, bt, 1.5 / speed, 0.8, bus);
+      dur = order.length * N + 1.5 / speed + 0.25;
+    }
+    return { dur: dur, stop: fvSilence };
+  }
+
   function init() {
     paintKeys();
     paintFocusKeys();
@@ -12007,6 +12389,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       closeFocus: () => closeFocus(true),
       songs: () => ($('#hxSongs') || {}).innerText || '',
       playRoot: p1Play, both: p2Both, arp: p3Arp, all: p3All,
+      preview: (spec, o) => preview(spec, o),
       hold: which => (HOLD.on ? holdStop() : holdStart(which === 2 ? [H.root] : [H.root], which || 1)),
       back: () => (BACK.on ? backStop() : backStart()),
       key: keyTap,
@@ -13903,16 +14286,25 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       const done = doneOf(DL.track, L.n);
       const tag = (firstLeft && firstLeft.n === L.n)
         ? '<span class="dl-tag">' + (countDone(DL.track) ? '이어서' : (L.read ? '오늘 읽기' : '여기서 시작')) + '</span>' : '';
+      const favId = DL.track === 'rhythm' ? 'dr:' + L.n : (DL.track === 'harmony' ? 'dh:' + L.n : '');
+      const favStar = favId
+        ? '<button class="dl-fav" type="button" data-fav="' + favId + '"' +
+            ' data-ftitle="' + (DL.track === 'rhythm' ? '리듬 ' : '화음 ') + L.n + '강 · ' + L.title + '"' +
+            ' data-fsub="' + L.sub + '" aria-label="' + L.n + '강 즐겨찾기">☆</button>'
+        : '';
       return '<div class="dl-card' + (done ? ' done' : '') + '" data-n="' + L.n + '">' +
         '<button class="dl-main" type="button" data-open="' + L.n + '" aria-label="' + L.n + '강 ' + L.title + (L.read ? ' 읽기' : ' 시작') + '">' +
           '<span class="dl-num">' + (done ? '✓' : L.n) + '</span>' +
           '<span class="dl-tx"><b>' + L.n + '강 · ' + L.title + '</b><span>' + L.sub + '</span>' + tag + '</span>' +
           '<span class="dl-min">' + L.min + '분</span>' +
         '</button>' +
-        '<button class="dl-check" type="button" data-check="' + L.n + '" aria-pressed="' + (done ? 'true' : 'false') +
-          '" aria-label="' + L.n + '강 완료 표시">✓</button>' +
+        '<div class="dl-act">' + favStar +
+          '<button class="dl-check" type="button" data-check="' + L.n + '" aria-pressed="' + (done ? 'true' : 'false') +
+            '" aria-label="' + L.n + '강 완료 표시">✓</button>' +
+        '</div>' +
         '</div>';
     }).join('');
+    if (window.YHFav) YHFav.refresh();
     paintProgress();
   }
 
@@ -14230,6 +14622,463 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     paintProgress();
     const go = (new URLSearchParams(location.search).get('go') || '').toLowerCase();
     if (go === 'player') openPlayerDirect();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+<script>
+/* =====================================================================
+   v7.2 · ⭐ 즐겨찾기 반복 플레이어 — 🎵 플레이어의 두 번째 탭
+   · 🥁 리듬(드럼 패턴) · 🎹 화음/3·5도 · 🎶 멜리즈마 런을 한 줄로 이어 무한 반복
+   · 속도 0.7 / 0.85 / 1.0 · 멜리즈마는 화음 화면의 키 조절(반음)을 그대로 따른다
+   · 잠금화면 MediaSession + 무음 <audio> 로 화면이 꺼져도 계속
+   ===================================================================== */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var BADGE = { rhythm: '🥁 리듬', harmony: '🎹 화음', melisma: '🎶 멜리즈마' };
+  var GAP = 600;                       // 아이템 사이 0.6초
+
+  /* 데일리 레슨 카드 → 반복 재생 스펙 (레슨이 여는 연습을 그대로) */
+  var DLSPEC = {
+    'dr:1': { pack: 'pop', level: 3, cycles: 2 },
+    'dr:2': { pack: 'pop', level: 3, cycles: 2 },
+    'dr:3': { pack: 'pop', level: 3, cycles: 2 },
+    'dr:4': { pack: 'rock', level: 3, cycles: 2 },
+    'dr:5': { pack: 'pop', level: 3, cycles: 2 },
+    'dr:6': { pack: 'rock', level: 3, cycles: 2 },
+    'dh:1': { type: 'root' },
+    'dh:2': { type: 'interval', interval: 4 },
+    'dh:3': { type: 'chord', chord: 'maj' },
+    'dh:4': { type: 'chord', chord: 'maj', dir: 'down' },
+    'dh:5': { type: 'chord', chord: 'maj7' },
+    'dh:6': { type: 'melisma', chord: 'm7', rnb: 0, idx: 0 }
+  };
+
+  var F = {
+    view: 'mine', mode: 'seq', idx: 0, speed: 1,
+    on: false, endAt: 0, timer: 0, handle: null,
+    selfPause: false, devicePaused: false
+  };
+  var ka = null, kaUrl = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function favList() { return (window.YHFav && YHFav.list) ? YHFav.list() : []; }
+
+  function specOf(id) {
+    if (!id) return null;
+    if (id.indexOf('hi:') === 0) {
+      return { kind: 'harmony', spec: { type: 'interval', interval: parseInt(id.slice(3), 10) || 4 } };
+    }
+    if (id.indexOf('h:') === 0) return { kind: 'harmony', spec: { type: 'chord', chord: id.slice(2) } };
+    if (id.indexOf('mn:') === 0) {
+      var r = parseInt(id.slice(3), 10) || 0;
+      return { kind: 'melisma', spec: { type: 'melisma', chord: 'maj', rnb: r, idx: r } };
+    }
+    if (id.indexOf('m:') === 0) {
+      var p = id.split(':');
+      return { kind: 'melisma', spec: { type: 'melisma', chord: p[1] || 'maj', idx: parseInt(p[2], 10) || 0, rnb: null } };
+    }
+    if (id.indexOf('dr:') === 0) {
+      return DLSPEC[id] ? { kind: 'rhythm', spec: DLSPEC[id] } : null;
+    }
+    if (id.indexOf('dh:') === 0) {
+      return DLSPEC[id] ? { kind: 'harmony', spec: DLSPEC[id] } : null;
+    }
+    if (id.indexOf('r:') === 0) return { kind: 'rhythm', spec: { pack: id.slice(2), level: 3, cycles: 2 } };
+    return null;
+  }
+
+  function resolve(el) {
+    if (!el) return null;
+    var id = el.getAttribute('data-fav');
+    var d = specOf(id);
+    if (!d) return null;
+    return {
+      id: id,
+      kind: d.kind,
+      title: el.getAttribute('data-ftitle') || id,
+      sub: el.getAttribute('data-fsub') || '',
+      spec: d.spec
+    };
+  }
+
+  /* ---------------- 무음 <audio> (화면이 꺼져도 세션 유지) ---------------- */
+  function makeKeepAlive() {
+    try {
+      ka = document.createElement('audio');
+      ka.setAttribute('playsinline', '');
+      ka.setAttribute('webkit-playsinline', '');
+      ka.preload = 'auto';
+      ka.style.display = 'none';
+      document.body.appendChild(ka);
+      ka.addEventListener('pause', function () { if (F.on && !F.selfPause) pauseNow(); });
+      ka.addEventListener('play', function () { if (F.devicePaused) resumeNow(); });
+    } catch (e) { ka = null; }
+  }
+  function kaSrc() {
+    if (kaUrl) return kaUrl;
+    try {
+      var sr = 8000, n = sr, ab = new ArrayBuffer(44 + n), dv = new DataView(ab);
+      var put = function (o, s) { for (var i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+      put(0, 'RIFF'); dv.setUint32(4, 36 + n, true); put(8, 'WAVE'); put(12, 'fmt ');
+      dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+      dv.setUint32(24, sr, true); dv.setUint32(28, sr, true);
+      dv.setUint16(32, 1, true); dv.setUint16(34, 8, true);
+      put(36, 'data'); dv.setUint32(40, n, true);
+      for (var i = 0; i < n; i++) dv.setUint8(44 + i, 128);
+      kaUrl = URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
+    } catch (e) { kaUrl = null; }
+    return kaUrl;
+  }
+  function kaPlay() {
+    if (!ka) return;
+    var u = kaSrc();
+    if (!u) return;
+    try {
+      if (ka.src !== u) ka.src = u;
+      ka.loop = true;
+      if (ka.paused) { var p = ka.play(); if (p && p.catch) p.catch(function () { /* noop */ }); }
+    } catch (e) { /* noop */ }
+  }
+  function kaStop() {
+    if (!ka) return;
+    F.selfPause = true;
+    try { ka.pause(); } catch (e) { /* noop */ }
+    setTimeout(function () { F.selfPause = false; }, 150);
+  }
+
+  /* ---------------- 잠금화면 ---------------- */
+  function mediaSet(it) {
+    if (!('mediaSession' in navigator)) return;
+    it = it || {};
+    try {
+      if (window.MediaMetadata) {
+        var art = [];
+        try {
+          art.push({ src: new URL('icon-512.png', location.href).href, sizes: '512x512', type: 'image/png' });
+          art.push({ src: new URL('icon-192.png', location.href).href, sizes: '192x192', type: 'image/png' });
+        } catch (e) { /* noop */ }
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: it.title || '연호 스튜디오',
+          artist: '⭐ 즐겨찾기 반복 · ' + (BADGE[it.kind] || '연호 스튜디오'),
+          album: '연호 스튜디오',
+          artwork: art
+        });
+      }
+      navigator.mediaSession.playbackState = F.on ? 'playing' : 'paused';
+      var set = function (a, fn) { try { navigator.mediaSession.setActionHandler(a, fn); } catch (e) { /* noop */ } };
+      set('play', function () { if (!F.on) startAt(F.idx, F.mode); });
+      set('pause', function () { pauseNow(); });
+      set('stop', function () { stopAll(); });
+      set('nexttrack', function () { startAt(F.idx + 1, F.mode); });
+      set('previoustrack', function () { startAt(F.idx - 1, F.mode); });
+      set('seekto', null); set('seekbackward', null); set('seekforward', null);
+    } catch (e) { /* noop */ }
+  }
+
+  /* ---------------- 재생 ---------------- */
+  function runItem(it) {
+    if (!it) return null;
+    var h = null;
+    try {
+      if (it.kind === 'rhythm') {
+        if (window.VP && VP.rhythm && VP.rhythm.preview) {
+          h = VP.rhythm.preview(it.spec.pack, {
+            level: it.spec.level || 3,
+            speed: F.speed,
+            cycles: it.spec.cycles || 2
+          });
+        }
+      } else if (window.VP && VP.harmony && VP.harmony.preview) {
+        h = VP.harmony.preview(it.spec, { speed: F.speed });
+      }
+    } catch (e) { h = null; }
+    return h;
+  }
+
+  function stopSound() {
+    if (F.handle && F.handle.stop) { try { F.handle.stop(); } catch (e) { /* noop */ } }
+    F.handle = null;
+  }
+
+  function startAt(i, mode) {
+    var list = favList();
+    if (!list.length) { stopAll(); return; }
+    if (mode) F.mode = mode;
+    i = ((i % list.length) + list.length) % list.length;
+    F.idx = i;
+    stopSound();
+    var it = list[i];
+    var h = runItem(it);
+    if (!h) {
+      stopAll();
+      var hh = $('#fvHint');
+      if (hh) hh.textContent = '지금은 재생할 수 없어요';
+      return;
+    }
+    F.handle = h;
+    F.on = true;
+    F.devicePaused = false;
+    F.endAt = performance.now() + (h.dur || 2) * 1000;
+    if (!F.timer) F.timer = setInterval(tick, 150);
+    kaPlay();
+    mediaSet(it);
+    paintItems();
+  }
+
+  function tick() {
+    if (!F.on) return;
+    if (performance.now() < F.endAt + GAP) return;
+    var n = favList().length;
+    if (!n) { stopAll(); return; }
+    if (F.mode === 'one') startAt(F.idx, 'one');
+    else startAt((F.idx + 1) % n, 'seq');
+  }
+
+  function stopAll() {
+    F.on = false;
+    F.devicePaused = false;
+    stopSound();
+    if (F.timer) { clearInterval(F.timer); F.timer = 0; }
+    kaStop();
+    try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none'; } catch (e) { /* noop */ }
+    try { if (window.VP && VP.mediaRefresh) VP.mediaRefresh(); } catch (e) { /* noop */ }
+    paintItems();
+  }
+
+  function pauseNow() {
+    if (!F.on) return;
+    F.devicePaused = true;
+    F.on = false;
+    stopSound();
+    if (F.timer) { clearInterval(F.timer); F.timer = 0; }
+    kaStop();
+    try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; } catch (e) { /* noop */ }
+    paintItems();
+  }
+
+  function resumeNow() {
+    if (!F.devicePaused) return;
+    F.devicePaused = false;
+    startAt(F.idx, F.mode);
+  }
+
+  /* ---------------- 그리기 ---------------- */
+  function render() {
+    var list = favList();
+    var host = $('#fvList'), empty = $('#fvEmpty'), bar = $('#fvBar'), cnt = $('#fvCnt');
+    if (cnt) cnt.textContent = String(list.length);
+    if (!host) return;
+    if (F.idx >= list.length) F.idx = Math.max(0, list.length - 1);
+    host.innerHTML = list.map(function (it, i) {
+      var cls = 'fv-item' + (i === F.idx ? ' on' : '') + (F.on && i === F.idx ? ' playing' : '');
+      return '<div class="' + cls + '" data-fvi="' + i + '">' +
+        '<span class="fv-badge">' + (BADGE[it.kind] || '⭐') + '</span>' +
+        '<button class="fv-tx" type="button" data-fvplay="' + i + '">' +
+          '<b>' + esc(it.title) + '</b><span>' + esc(it.sub || '') + '</span>' +
+        '</button>' +
+        '<button class="fv-del" type="button" data-fvdel="' + esc(it.id) + '" aria-label="즐겨찾기에서 빼기">🗑️</button>' +
+      '</div>';
+    }).join('');
+    if (empty) empty.hidden = list.length > 0;
+    if (bar) bar.hidden = list.length === 0;
+    paintNow();
+    paintButtons();
+  }
+
+  function paintNow() {
+    var list = favList(), it = list[F.idx];
+    var b = $('#fvNowBadge'), t = $('#fvNowTitle');
+    if (b) b.textContent = it ? (BADGE[it.kind] || '⭐') : '⭐';
+    if (t) t.textContent = it ? it.title : '—';
+  }
+
+  function paintButtons() {
+    var a = $('#fvPlayAll'), o = $('#fvPlayOne'), st = $('#fvStop'), hint = $('#fvHint');
+    if (a) {
+      a.classList.toggle('on', F.on && F.mode === 'seq');
+      a.textContent = (F.on && F.mode === 'seq') ? '⏸ 전체 반복 멈춤' : '▶ 전체 연속 반복';
+    }
+    if (o) {
+      o.classList.toggle('on', F.on && F.mode === 'one');
+      o.textContent = (F.on && F.mode === 'one') ? '⏸ 한 곡 멈춤' : '🔂 한 곡 무한 반복';
+    }
+    if (st) st.disabled = !(F.on || F.devicePaused);
+    if (hint) {
+      hint.textContent = (F.on || F.devicePaused)
+        ? (Math.round(F.speed * 100) / 100 + 'x · 화면을 꺼도 계속')
+        : '화면을 꺼도 계속돼요';
+    }
+  }
+
+  /* 목록을 다시 그리지 않고 재생 표시만 바꾼다 (스크롤 유지) */
+  function paintItems() {
+    var list = favList();
+    $$('#fvList .fv-item').forEach(function (el, i) {
+      el.classList.toggle('on', i === F.idx);
+      el.classList.toggle('playing', F.on && i === F.idx);
+    });
+    if (F.idx >= list.length) F.idx = Math.max(0, list.length - 1);
+    paintNow();
+    paintButtons();
+  }
+
+  /* ---------------- 화면 전환 ---------------- */
+  function setView(v) {
+    var fav = v === 'fav';
+    F.view = v;
+    var app = $('#app');
+    if (app) app.classList.toggle('fav-mode', fav);
+    var fr = $('#favRoot');
+    if (fr) fr.hidden = !fav;
+    $$('#fvSwitch .fv-tab').forEach(function (b) {
+      var on = b.getAttribute('data-view') === v;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (fav) {
+      try { if (window.VP && VP.stopPlayer) VP.stopPlayer(); } catch (e) { /* noop */ }
+      render();
+    } else {
+      stopAll();
+    }
+  }
+
+  /* ---------------- ⭐ 버튼 (모든 연습 아이템 공통) ---------------- */
+  function onStar(e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-fav]') : null;
+    if (!el || !window.YHFav) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var it = resolve(el);
+    if (!it) return;
+    YHFav.toggle(it);
+  }
+
+  function addStarRow(afterSel, cls, cells) {
+    var anchor = $(afterSel);
+    if (!anchor || !anchor.parentNode) return;
+    var id = afterSel.replace('#', '') + 'Fav';
+    if ($('#' + id)) return;
+    var row = document.createElement('div');
+    row.className = 'fav-row ' + cls;
+    row.id = id;
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', '이 화음 즐겨찾기');
+    row.innerHTML = cells.map(function (c) {
+      return '<button class="fav-star" type="button" data-fav="' + c.id + '"' +
+        ' data-ftitle="' + esc(c.title) + '" data-fsub="' + esc(c.sub) + '"' +
+        ' aria-label="' + esc(c.title) + ' 즐겨찾기">☆</button>';
+    }).join('');
+    anchor.parentNode.insertBefore(row, anchor.nextSibling);
+  }
+
+  function buildStars() {
+    addStarRow('#hxIntRow', 'r3', [
+      { id: 'hi:4', title: '장3도', sub: '화음 · +4반음' },
+      { id: 'hi:3', title: '단3도', sub: '화음 · +3반음' },
+      { id: 'hi:7', title: '완전5도', sub: '화음 · +7반음' }
+    ]);
+    addStarRow('#hxChordRow', 'r5', [
+      { id: 'h:maj', title: 'Major', sub: '3화음 · 1·3·5' },
+      { id: 'h:min', title: 'Minor', sub: '3화음 · 1·♭3·5' },
+      { id: 'h:maj7', title: 'Maj7', sub: '4화음 · 1·3·5·7' },
+      { id: 'h:m7', title: 'm7', sub: '4화음 · 1·♭3·5·♭7' },
+      { id: 'h:add9', title: 'add9', sub: '1·3·5·9' }
+    ]);
+  }
+
+  function wire() {
+    var sw = $('#fvSwitch');
+    if (sw) sw.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.fv-tab') : null;
+      if (b) setView(b.getAttribute('data-view') || 'mine');
+    });
+
+    var list = $('#fvList');
+    if (list) list.addEventListener('click', function (e) {
+      var del = e.target.closest ? e.target.closest('[data-fvdel]') : null;
+      if (del) {
+        var id = del.getAttribute('data-fvdel');
+        var cur = favList()[F.idx];
+        if (cur && cur.id === id) stopAll();
+        YHFav.remove(id);
+        render();
+        return;
+      }
+      var play = e.target.closest ? e.target.closest('[data-fvplay]') : null;
+      if (play) {
+        var i = +play.getAttribute('data-fvplay');
+        if (F.on || F.devicePaused) startAt(i, F.mode);
+        else { F.idx = i; paintItems(); }
+      }
+    });
+
+    var all = $('#fvPlayAll');
+    if (all) all.addEventListener('click', function () {
+      if (F.on && F.mode === 'seq') { pauseNow(); return; }
+      startAt(F.idx, 'seq');
+    });
+    var one = $('#fvPlayOne');
+    if (one) one.addEventListener('click', function () {
+      if (F.on && F.mode === 'one') { pauseNow(); return; }
+      startAt(F.idx, 'one');
+    });
+    var st = $('#fvStop');
+    if (st) st.addEventListener('click', function () { stopAll(); });
+
+    $$('#fvSpd [data-fvsp]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        F.speed = parseFloat(b.getAttribute('data-fvsp')) || 1;
+        $$('#fvSpd [data-fvsp]').forEach(function (x) { x.classList.toggle('on', x === b); });
+        if (F.on || F.devicePaused) startAt(F.idx, F.mode);
+        else paintButtons();
+      });
+    });
+
+    var go = $('#fvGoDaily');
+    if (go) go.addEventListener('click', function () {
+      setView('mine');
+      var b = $('#modeDaily');
+      if (b) b.click();
+    });
+
+    document.addEventListener('click', onStar, true);
+
+    /* 홈·다른 화면으로 나가면 반복을 멈춘다 */
+    document.addEventListener('click', function (e) {
+      if (!e.target || !e.target.closest) return;
+      if (e.target.closest('#homeBtn, #modeVocal, #modeRhythm, #modeHarmony, #modeProduce, #modeDaily, #modeStudio, #rtHomeBtn, #hxHomeBtn, #pdHomeBtn')) {
+        if (F.on || F.devicePaused) stopAll();
+      }
+    }, true);
+
+    /* 화면이 다시 켜지면 잠금화면 핸들을 우리 것으로 다시 */
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'visible') return;
+      if (!(F.on || F.devicePaused)) return;
+      var it = favList()[F.idx];
+      if (it) mediaSet(it);
+    });
+  }
+
+  function init() {
+    if (!window.YHFav) return;
+    makeKeepAlive();
+    buildStars();
+    wire();
+    render();
+    YHFav.onChange(function () { render(); });
+    YHFav.refresh();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
