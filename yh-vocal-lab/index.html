@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VIP 비밀 발성 연구실 · 잠금</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="theme-color" content="#f7f5fd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="비밀 발성 연구실">
+<style>
+:root{
+  --bg:#f7f5fd; --ink:#1e1a33; --muted:#6b6288; --dim:#a49bbe; --line:#ece6f9; --line2:#ddd3f2;
+  --accent:#7c3aed;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:24px 18px calc(24px + env(safe-area-inset-bottom)); color:var(--ink); font-size:15px; line-height:1.5; letter-spacing:-.012em;
+  font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic',Roboto,sans-serif;
+  background:
+    radial-gradient(680px 420px at 50% -14%, rgba(168,85,247,.14), rgba(168,85,247,0) 62%),
+    radial-gradient(520px 360px at 108% 12%, rgba(59,130,246,.10), rgba(59,130,246,0) 60%),
+    radial-gradient(560px 420px at -12% 88%, rgba(249,115,22,.09), rgba(249,115,22,0) 62%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+}
+h1,p{margin:0}
+.lock{
+  width:100%; max-width:372px; background:#fff; border:1px solid var(--line); border-radius:26px;
+  padding:26px 22px 22px; box-shadow:0 18px 44px rgba(70,45,140,.10), 0 2px 8px rgba(70,45,140,.05);
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+}
+.badge{
+  display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; color:#b31a4d;
+  background:linear-gradient(135deg,#fff1f5,#ffe9f1); border:1px solid #ffd3e0; padding:5px 10px; border-radius:999px;
+}
+.keymark{
+  width:64px; height:64px; border-radius:22px; display:grid; place-items:center; font-size:27px;
+  background:linear-gradient(150deg,#f3ecff,#eaf2ff 60%,#fff3ea); border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 #fff, 0 8px 18px rgba(124,58,237,.10); margin-top:2px;
+}
+h1{font-size:22px; font-weight:900; letter-spacing:-.04em; text-align:center; line-height:1.28}
+h1 span{background:linear-gradient(100deg,#3B82F6,#F97316 40%,#EAB308 68%,#EF4444); -webkit-background-clip:text; background-clip:text; color:transparent}
+.sub{font-size:12.5px; font-weight:600; color:var(--muted); text-align:center}
+.caves{display:flex; gap:5px; flex-wrap:wrap; justify-content:center; margin:2px 0 4px}
+.caves i{width:9px; height:9px; border-radius:50%}
+.caves em{font-style:normal; font-size:10.5px; font-weight:800; color:var(--dim); margin-left:2px}
+form{width:100%; display:flex; flex-direction:column; gap:9px; margin-top:2px}
+.field{position:relative; display:flex; align-items:center}
+.field input{
+  width:100%; min-height:52px; padding:0 52px 0 16px; border-radius:16px; border:1.5px solid var(--line2);
+  background:#fcfaff; color:var(--ink); font-size:17px; font-weight:800; letter-spacing:.16em;
+  font-family:inherit; outline:none; transition:border-color .15s, box-shadow .15s, background .15s;
+}
+.field input::placeholder{letter-spacing:-.01em; font-weight:700; color:#b9b0cf}
+.field input:focus{border-color:#a78bfa; background:#fff; box-shadow:0 0 0 4px rgba(167,139,250,.16)}
+.eye{
+  position:absolute; right:8px; width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+  font-size:15px; color:var(--dim); background:transparent; border:0; cursor:pointer;
+}
+.eye:active{background:#f4f0fd}
+.remember{display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; color:var(--muted); cursor:pointer; padding:2px 2px 0}
+.remember input{
+  appearance:none; -webkit-appearance:none; width:20px; height:20px; border-radius:7px; border:1.5px solid var(--line2);
+  background:#fff; margin:0; position:relative; flex:none; cursor:pointer; transition:background .15s, border-color .15s;
+}
+.remember input:checked{background:linear-gradient(135deg,#8b5cf6,#6366f1); border-color:#7c3aed}
+.remember input:checked::after{content:'✓'; position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:12px; font-weight:900}
+.remember b{color:var(--ink)}
+.go{
+  width:100%; min-height:50px; border-radius:16px; border:0; cursor:pointer; color:#fff; font-size:14.5px; font-weight:900; letter-spacing:-.02em;
+  background:linear-gradient(135deg,#8b5cf6,#6366f1); box-shadow:0 8px 20px rgba(124,58,237,.26);
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; transition:transform .12s ease, opacity .15s;
+  font-family:inherit;
+}
+.go:active{transform:scale(.99)}
+.go:disabled{opacity:.75}
+.msg{min-height:18px; font-size:12px; font-weight:800; text-align:center; color:#be123c; letter-spacing:-.01em}
+.msg.info{color:var(--muted)}
+.msg.ok{color:#047857}
+.lock.shake{animation:shake .32s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.foot{max-width:372px; margin-top:14px; font-size:10.5px; font-weight:700; color:var(--dim); text-align:center; line-height:1.65}
+.foot b{color:#8b82a8}
+@media (max-height:640px){ .keymark{display:none} .lock{padding-top:20px} }
+</style>
+</head>
+<body>
+
+<main class="lock" id="lockCard">
+  <span class="badge">🔐 VIP · 현호 님 전용</span>
+  <div class="keymark">🗝️</div>
+  <h1>비밀 발성 <span>4동굴</span> 연구실</h1>
+  <p class="sub">비밀번호를 넣으면 열려요</p>
+  <div class="caves">
+    <i style="background:#3B82F6"></i><i style="background:#F97316"></i><i style="background:#EAB308"></i><i style="background:#EF4444"></i>
+    <em>상악동 · 전두동 · 접형골동 · 사골동</em>
+  </div>
+
+  <form id="unlockForm" autocomplete="off">
+    <div class="field">
+      <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호" maxlength="32">
+      <button class="eye" id="eye" type="button" aria-label="비밀번호 보기">👁️</button>
+    </div>
+    <label class="remember"><input type="checkbox" id="remember" checked><span><b>이 기기 기억하기</b> · 다음부터 바로 열림</span></label>
+    <button class="go" id="go" type="submit">🔓 열기</button>
+    <div class="msg" id="msg"></div>
+  </form>
+</main>
+
+<div class="foot">
+  <div>🔒 앱 본문은 <b>AES-256-GCM</b>으로 잠겨 있어 비밀번호 없이는 열리지 않아요</div>
+  <div>소리 분석은 100% 이 기기 안에서 · 이 주소는 어디에도 링크하지 않은 비공개 페이지예요</div>
+</div>
+
+<script src="app.enc.js?v=6.3.0"></script>
+<script>
+'use strict';
+(function(){
+  const $ = s => document.querySelector(s);
+  const KEY_STORE = 'yh-lab-key';      // 이 기기 기억하기 (localStorage)
+  const KEY_SESSION = 'yh-lab-session'; // 이 탭에서만 (sessionStorage)
+  const P = window.__YH_LAB;
+
+  const msg = $('#msg'), input = $('#pw'), btn = $('#go'), card = $('#lockCard');
+  const enc = new TextEncoder(), dec = new TextDecoder();
+
+  function b64d(s){
+    const bin = atob(s), out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function b64e(buf){
+    const b = new Uint8Array(buf); let s = '';
+    for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
+  function say(text, kind){ msg.textContent = text || ''; msg.className = 'msg' + (kind ? ' ' + kind : ''); }
+  function noCrypto(){
+    say('이 브라우저에서는 https 주소로만 열 수 있어요.', 'info');
+    btn.disabled = true;
+    return true;
+  }
+
+  async function deriveKey(pw){
+    const base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      {name:'PBKDF2', salt: b64d(P.salt), iterations: P.iter, hash:'SHA-256'},
+      base, {name:'AES-GCM', length:256}, true, ['decrypt']
+    );
+  }
+  async function openWithKey(key){
+    const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv: b64d(P.iv)}, key, b64d(P.ct));
+    return dec.decode(plain);
+  }
+  function showApp(html){
+    say('열었어요', 'ok');
+    try{ document.open('text/html', 'replace'); }
+    catch(e){ document.open(); }
+    document.write(html);
+    document.close();
+  }
+
+  async function unlock(pw, remember){
+    btn.disabled = true; btn.textContent = '🔓 여는 중…'; say('');
+    try{
+      const key = await deriveKey(pw);
+      const html = await openWithKey(key);
+      const exported = b64e(await crypto.subtle.exportKey('raw', key));
+      try{
+        if (remember) localStorage.setItem(KEY_STORE, exported);
+        else { localStorage.removeItem(KEY_STORE); sessionStorage.setItem(KEY_SESSION, exported); }
+      }catch(e){}
+      showApp(html);
+    }catch(err){
+      btn.disabled = false; btn.textContent = '🔓 열기';
+      card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      input.value = ''; input.focus();
+      say(P ? '비밀번호가 달라요. 다시 넣어 주세요.' : '앱 데이터를 불러오지 못했어요.');
+    }
+  }
+
+  async function autoOpen(){
+    let stored = null, fromSession = false;
+    try{
+      stored = localStorage.getItem(KEY_STORE);
+      if (!stored){ stored = sessionStorage.getItem(KEY_SESSION); fromSession = !!stored; }
+    }catch(e){}
+    if (!stored) return false;
+    try{
+      const key = await crypto.subtle.importKey('raw', b64d(stored), 'AES-GCM', true, ['decrypt']);
+      const html = await openWithKey(key);
+      showApp(html);
+      return true;
+    }catch(e){
+      try{ localStorage.removeItem(KEY_STORE); sessionStorage.removeItem(KEY_SESSION); }catch(_){}
+      if (fromSession) return false;
+      say('저장된 잠금 키가 만료됐어요. 비밀번호를 한 번 더 넣어 주세요.', 'info');
+      return false;
+    }
+  }
+
+  $('#unlockForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const pw = input.value.trim();
+    if (!pw){ say('비밀번호를 넣어 주세요.', 'info'); input.focus(); return; }
+    unlock(pw, $('#remember').checked);
+  });
+  $('#eye').addEventListener('click', () => {
+    const on = input.type === 'password';
+    input.type = on ? 'text' : 'password';
+    $('#eye').textContent = on ? '🙈' : '👁️';
+    input.focus();
+  });
+
+  if (!P || !P.ct){ say('앱 데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.', 'info'); btn.disabled = true; return; }
+  if (!window.crypto || !crypto.subtle){ noCrypto(); return; }
+  input.focus();
+  btn.disabled = true;
+  const start = () => { autoOpen().then(opened => { if (!opened) btn.disabled = false; }); };
+  /* 기억된 키로 바로 열 때는 문서 로딩이 끝난 뒤에 바꿔야 document.open('replace')가 먹는다 */
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, {once:true});
+})();
+</script>
+</body>
+</html>
