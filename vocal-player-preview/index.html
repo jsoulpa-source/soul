@@ -2468,10 +2468,12 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
   color:#c9a45c; background:linear-gradient(180deg,#fffdf6,#fff7e4); border-color:#f3e4c2}
 .fav-row .fav-star.on{color:#b45309; background:linear-gradient(180deg,#fff3cd,#ffe7a3); border-color:#f0c45c}
 
-/* 멜리즈마 줄 ⭐ */
-.hx-mel-item .fav-star.inline{width:26px; height:26px; font-size:12px; margin-left:2px;
+/* 멜리즈마 줄 ⭐ (재생 버튼 밖에 따로) */
+.hx-mel-row{display:flex; align-items:stretch; gap:6px}
+.hx-mel-row .hx-mel-item{flex:1; min-width:0}
+.hx-mel-row .fav-star.inline{align-self:center; width:30px; height:30px; font-size:13px;
   background:#fffdf7; border-color:#f3e6c6; color:#c9a45c}
-.hx-mel-item .fav-star.inline.on{background:#fff6dc; color:#b45309}
+.hx-mel-row .fav-star.inline.on{background:#fff6dc; color:#b45309}
 
 /* 데일리 레슨 카드 오른쪽 ⭐ / ✓ 두 칸 */
 .dl-act{flex:none; width:50px; display:flex; flex-direction:column; border-left:1px solid #f0e8fb}
@@ -11358,15 +11360,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function melRun() { return melRunList()[melRunIdx()]; }
 
   function melItemHTML(m, i, kind, on) {
-    return '<button class="hx-mel-item' + (on ? ' on' : '') + '" type="button" data-mel-i="' + i + '" data-mel-kind="' + kind + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-      '<span class="mi-em">' + (m.em || '✨') + '</span>' +
-      '<span class="mi-tx"><b>' + esc(m.name) + '</b><span>' + esc(m.desc) + '</span></span>' +
+    return '<div class="hx-mel-row">' +
+      '<button class="hx-mel-item' + (on ? ' on' : '') + '" type="button" data-mel-i="' + i + '" data-mel-kind="' + kind + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="mi-em">' + (m.em || '✨') + '</span>' +
+        '<span class="mi-tx"><b>' + esc(m.name) + '</b><span>' + esc(m.desc) + '</span></span>' +
+        '<span class="mi-go">▶ 듣기</span>' +
+      '</button>' +
       '<span class="fav-star inline" role="button" tabindex="0" data-fav="' +
         (kind === 'rnb' ? 'mn:' + i : 'm:' + H.mel + ':' + i) + '"' +
         ' data-ftitle="' + esc(m.name) + '"' +
         ' data-fsub="' + esc(kind === 'rnb' ? '🔥 R&B 명인 런' : '✨ 멜리즈마 · ' + (CHORDS[H.mel] ? CHORDS[H.mel].label : 'Major')) + '"' +
         ' aria-label="즐겨찾기">☆</span>' +
-      '<span class="mi-go">▶ 듣기</span></button>';
+    '</div>';
   }
 
   /* v5.1 — 이전 런의 소리를 빨리 끊어 준다 (타이머만으론 이미 예약된 소리가 남는다) */
