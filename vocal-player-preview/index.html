@@ -8692,7 +8692,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         '<span class="gcard-tx"><b>' + p.name + '</b><span>' + p.tag + ' · ' + p.bpm + ' BPM</span></span>' +
         '<span class="gcard-stars">' + badgeText(pr) + '</span>' +
         '<span class="fav-star" role="button" tabindex="0" data-fav="r:' + p.id + '"' +
-          ' data-ftitle="' + p.emoji + ' ' + p.name + '" data-fsub="' + p.tag + ' · ' + p.bpm + ' BPM"' +
+          ' data-ftitle="' + p.name + '" data-fsub="' + p.tag + ' · ' + p.bpm + ' BPM"' +
           ' aria-label="' + p.name + ' 즐겨찾기">☆</span>';
       card.appendChild(head);
 
@@ -8904,7 +8904,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const rtFb = $('#rtFavBtn');
     if (rtFb) {
       rtFb.setAttribute('data-fav', 'r:' + p.id);
-      rtFb.setAttribute('data-ftitle', p.emoji + ' ' + p.name);
+      rtFb.setAttribute('data-ftitle', p.name);
       rtFb.setAttribute('data-fsub', p.tag + ' · ' + p.bpm + ' BPM');
     }
     if (window.YHFav) YHFav.refresh();
