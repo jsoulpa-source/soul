@@ -3196,6 +3196,35 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
   opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease; text-align:center;
   word-break:keep-all}
 .yh-toast.on{opacity:1; transform:translate(-50%,0)}
+
+/* ---------- v7.4b · 화면 채우기 · 칩 정리 · 작은 손질 ---------- */
+.otl-chips.wrap{flex-wrap:wrap; overflow:visible}
+.otl-live{margin-top:6px; font-size:9.5px; font-weight:800; color:#9d8cc9; letter-spacing:-.01em}
+.rap-otl b .sbadge{display:inline-block; margin-left:5px; vertical-align:1px; font-size:8px}
+.rap-tfill{flex:1 1 auto; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:4px; text-align:center; padding:14px 8px; margin:6px 0}
+.rap-tfill > span.em{font-size:26px; line-height:1.1}
+.rap-tfill b{font-size:12px; font-weight:900; color:#3b2a63}
+.rap-tfill span.tx{font-size:10px; font-weight:700; color:#9a8fb5; line-height:1.55; word-break:keep-all; max-width:250px}
+/* 입장 테스트 · 손 터치 · 귀로만 — 카드가 화면 높이를 먹고 내용은 고르게 */
+#rapTest .rap-tcard{flex:1 1 auto; display:flex; flex-direction:column}
+#rapTest .rap-tcard > .rap-score{flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; margin-top:10px}
+#rapTest .rap-tcard.fill{justify-content:flex-start}
+#rapTest .rap-tcard > .rap-tname{margin-bottom:2px}
+#rapTest .rap-tcard > .rap-grid{margin-top:6px}
+#rapTest .rap-tcard > .rap-btn.wide{margin-top:8px}
+/* 채점 카드가 커졌을 때 — 빈 흰 카드 대신 준비 안내 */
+.rap-sc-ready{display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center}
+.rap-sc-ready .sr-em{font-size:24px; line-height:1}
+.rap-sc-ready b{font-size:12px; font-weight:900; color:#3b2a63}
+.rap-sc-ready span{font-size:10px; font-weight:700; color:#9a8fb5; line-height:1.5; word-break:keep-all}
+.otl-tip{margin-top:7px; padding:8px 11px; border-radius:12px; background:#fbf7ff; border:1px solid #ece2fb;
+  font-size:9.5px; font-weight:800; color:#8b81a8; line-height:1.45; word-break:keep-all}
+.otl-tip b{color:#7c3aed}
+.rap-tfill .rap-tpills{display:flex; gap:5px; margin-top:8px; flex-wrap:wrap; justify-content:center}
+.rap-tfill .rap-tpills i{font-style:normal; font-size:9.5px; font-weight:900; color:#6d28d9;
+  background:#f5eeff; border:1px solid #e7d8fb; border-radius:999px; padding:4px 9px}
+.rap-tfill .em{font-size:34px}
 </style>
 </head>
 <body>
@@ -16692,6 +16721,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     });
     var body = $('#rapBody');
     if (body) body.scrollTop = 0;
+    if (name !== 'otl' && window.YHOtl && YHOtl.stop) { try { YHOtl.stop(); } catch (e) { /* noop */ } }
     paintSub();
     syncDock();
   }
@@ -16728,6 +16758,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   function closeRap() {
     stopRun(); recStop(true);
+    if (window.YHOtl && YHOtl.stop) { try { YHOtl.stop(); } catch (e) { /* noop */ } }
     var r = $('#rapRoot');
     if (r) r.hidden = true;
     var b = $('#modeStudio');
@@ -16994,7 +17025,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<button class="rap-btn primary" type="button" data-rap="tapstart">▶ 시작</button>' +
       '<button class="rap-btn" type="button" data-rap="stop">⏹ 멈춤</button>' +
       '</div>' +
-      '<div class="rap-score grow" id="rapTapScore">' + scoreHtml('<b>' + esc(s.tip) + '</b>') + '</div>' +
+      '<div class="rap-score grow" id="rapTapScore">' + scoreHtml(
+        '<div class="rap-sc-ready"><span class="sr-em" aria-hidden="true">🥁</span><b>준비됐어요?</b>' +
+        '<span>' + esc(s.tip) + '</span></div>') + '</div>' +
       '</div>';
   }
 
@@ -17047,7 +17080,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<button class="rap-btn primary" type="button" data-rap="earstart">▶ 시작</button>' +
       '<button class="rap-btn" type="button" data-rap="stop">⏹ 멈춤</button>' +
       '</div>' +
-      '<div class="rap-score grow" id="rapEarScore">' + scoreHtml('먼저 <b>한 마디</b>를 귀로 담아 보세요.') + '</div>' +
+      '<div class="rap-score grow" id="rapEarScore">' + scoreHtml(
+        '<div class="rap-sc-ready"><span class="sr-em" aria-hidden="true">🎧</span><b>귀만 믿어요</b>' +
+        '<span>먼저 <b>한 마디</b>를 귀로 담고, 카운트 뒤 4마디를 그대로 따라 쳐요.</span></div>') + '</div>' +
       '</div>';
   }
 
@@ -17442,6 +17477,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         '<div class="rap-tstep"><span class="n">1</span><div><b>리듬 정확도</b><span>8비트 정박 → 16비트 엇박 → 셋잇단음표, 직접 톡톡 (ms 판정)</span></div></div>' +
         '<div class="rap-tstep"><span class="n">2</span><div><b>영어 발음 & 연음</b><span>짧은 랩 2문장 — 마이크로 말하거나, 없으면 자가 체크</span></div></div>' +
         '<div class="rap-tstep"><span class="n">3</span><div><b>시작 레벨 결정</b><span>이미 되는 단계는 건너뛰고 그 레벨부터 바로</span></div></div>' +
+        '<div class="rap-tfill"><span class="em" aria-hidden="true">🎤</span>' +
+        '<b>1분 30초 · 세 단계면 끝나요</b>' +
+        '<span class="tx">손으로 톡톡 치는 것만으로도 판정해요.<br>결과는 이 기기에만 남고, 언제든 다시 볼 수 있어요.</span>' +
+        '<span class="rap-tpills"><i>🥁 리듬 3문제</i><i>🗣️ 영어 2문장</i><i>🎚️ 시작 레벨</i></span></div>' +
         '<button class="rap-btn primary wide" type="button" data-rap="testgo">✊ 시작</button>' +
         '<button class="rap-btn wide" type="button" data-rap="testskip">건너뛰고 LV.1부터</button>' +
         '</div>';
@@ -17457,7 +17496,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         gridHtml('rapTGrid', t.steps, t.drums, t.anchors) +
         '<div class="rap-hint">👆 톡톡 칠 곳은 <b>화면 맨 아래</b> 큰 버튼이에요 · 카운트 1·2·3·4 뒤 두 마디</div>' +
         '<button class="rap-btn primary wide" type="button" data-rap="teststart">▶ 카운트 · 시작</button>' +
-        '<div class="rap-score" id="rapTScore">' + scoreHtml('긴장 안 해도 돼요 — <b>지금 실력</b>만 보면 돼요.') + '</div>' +
+        '<div class="rap-score" id="rapTScore">' + scoreHtml(
+          '<div class="rap-sc-ready"><span class="sr-em" aria-hidden="true">🎯</span><b>긴장 안 해도 돼요</b>' +
+          '<span>카운트 <b>1·2·3·4</b> 뒤에 두 마디 — 지금 실력만 보면 돼요.</span></div>') + '</div>' +
         '</div>';
       return;
     }
@@ -17943,7 +17984,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
 <!-- ===================== v7.4 · 프로필 · OTL 실전 미션 · 뒤로가기 ===================== -->
 <script>
-window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sections":[{"id":"intro","em":"🎬","name":"Intro","from":14590,"to":18855,"bars":2,"tip":"무반주에 가까운 오프닝 — 말하듯 또박또박. 여기서 이미 박자는 시작됐어요.","tags":["LV.1 정박 그루브"],"lines":[{"t":14590,"x":"Yeh yeh","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[14633,"Yeh"],[15127,"yeh"]],"acc":[0],"rhy":1,"br":1},{"t":15520,"x":"Locked in the stu","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[15587,"Locked"],[16047,"in"],[16266,"the"],[16539,"stu"]],"acc":[0],"rhy":3,"br":0},{"t":16820,"x":"Let's see how it goes","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[16775,"Let's"],[17197,"see"],[17662,"how"],[18041,"it"],[18435,"goes"]],"acc":[0,1],"rhy":4,"br":0}]},{"id":"v1a","em":"🚪","name":"Verse 1-A","from":19130,"to":29934,"bars":6,"tip":"8분음표로 한 음절씩 떨어지는 구간 — 어깨로 1·2·3·4를 먼저 느껴요.","tags":["LV.1 정박 그루브","LV.5 레이백"],"lines":[{"t":19130,"x":"어제와 다른 오늘의 날 위해서 (yeh)","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[19190,"어"],[19461,"제"],[19707,"와"],[19948,"다"],[20200,"른"],[20452,"오"],[20719,"늘"],[20957,"의"],[21215,"날"],[21437,"위"],[21729,"해"],[21982,"서"],[22392,"yeh"]],"acc":[0,11],"rhy":12,"br":1},{"t":22890,"x":"목이 넘 말라 누군가 물 좀 줘 (yeh)","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[22868,"목"],[23118,"이"],[23380,"넘"],[23624,"말"],[23858,"라"],[24130,"누"],[24399,"군"],[24717,"가"],[24888,"물"],[25157,"좀"],[25359,"줘"],[25613,"yeh"]],"acc":[0,6],"rhy":11,"br":0},{"t":26240,"x":"Say what I wanna say","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[26350,"Say"],[26613,"what"],[26942,"I"],[27248,"wanna"],[27571,"say"]],"acc":[0,1],"rhy":4,"br":1},{"t":27910,"x":"어서 불을 켜 (yeh)","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[27896,"어"],[28182,"서"],[28543,"불"],[28862,"을"],[29139,"켜"],[29514,"yeh"]],"acc":[0,4],"rhy":5,"br":0}]},{"id":"hook","em":"🔥","name":"Hook","from":30230,"to":43706,"bars":7,"tip":"후렴 — 16비트로 쪼개졌다가 끝음절을 늘여요. 가장 많이 듣는 8마디.","tags":["LV.2 16비트 쪼개기","LV.3 싱코페이션 엇박"],"lines":[{"t":30230,"x":"Fallin' in tears","sk":"LV.5","skn":"레이백 +ms","sh":"조금 늦게 눕는 결","n":[[30544,"Fal"],[30764,"lin'"],[30996,"in"],[31311,"tears"]],"acc":[0,2],"rhy":3,"br":1},{"t":31630,"x":"여기에 남아있는 건 좀 ominous","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[31582,"여"],[31774,"기"],[31999,"에"],[32187,"남"],[32356,"아"],[32614,"있"],[32708,"는"],[32901,"건"],[33102,"좀"],[33311,"om"],[33472,"inous"]],"acc":[0,4],"rhy":10,"br":0},{"t":34080,"x":"Cuffed up feelings 갇혀있어","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[34173,"Cuffed"],[34355,"up"],[34539,"feel"],[34759,"ings"],[34958,"갇"],[35127,"혀"],[35295,"있"],[35525,"어"]],"acc":[0,6],"rhy":7,"br":0},{"t":35770,"x":"출처는 anonymous","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[35800,"출"],[36126,"처"],[36475,"는"],[36840,"anon"],[37205,"ymous"]],"acc":[0,2],"rhy":4,"br":0},{"t":37860,"x":"What are we here for","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[37855,"What"],[38074,"are"],[38257,"we"],[38479,"here"],[38719,"for"]],"acc":[0,3],"rhy":4,"br":1},{"t":38990,"x":"너무 낯설어 Let's get out of here","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[38965,"너"],[39147,"무"],[39348,"낯"],[39556,"설"],[39724,"어"],[39899,"Let's"],[40114,"get"],[40306,"out"],[40509,"of"],[40707,"here"]],"acc":[0,5],"rhy":9,"br":0},{"t":40930,"x":"Let's get out of here","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[41507,"Let's"],[41916,"get"],[42360,"out"],[42822,"of"],[43286,"here"]],"acc":[0,3],"rhy":4,"br":0}]},{"id":"v1b","em":"⚡","name":"Verse 1-B","from":43780,"to":54970,"bars":6,"tip":"제일 빠른 구간 — 3연음과 16분이 번갈아 나와요. 0.6x부터 천천히.","tags":["LV.4 3연음","LV.2 16비트 쪼개기"],"lines":[{"t":43780,"x":"난 이 추운 도시를 피해","sk":"LV.4","skn":"3연음","sh":"셋으로 쪼개는 결","n":[[43770,"난"],[43881,"이"],[44031,"추"],[44153,"운"],[44313,"도"],[44438,"시"],[44582,"를"],[44724,"피"],[44849,"해"]],"acc":[0,3],"rhy":8,"br":0},{"t":45060,"x":"도피를 택해 떠나갔어","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[45047,"도"],[45349,"피"],[45461,"를"],[45814,"택"],[46028,"해"],[46153,"떠"],[46370,"나"],[46542,"갔"],[46722,"어"]],"acc":[0,2],"rhy":8,"br":0},{"t":46950,"x":"New city Atlanta","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[47134,"New"],[47224,"city"],[47320,"At"],[47567,"lanta"]],"acc":[0,2],"rhy":3,"br":0},{"t":47730,"x":"난 얘네 눈 피해 달려 Racing","sk":"LV.4","skn":"3연음","sh":"셋으로 쪼개는 결","n":[[47690,"난"],[47877,"얘"],[48024,"네"],[48165,"눈"],[48356,"피"],[48539,"해"],[48662,"달"],[48784,"려"],[49014,"Rac"],[49119,"ing"]],"acc":[0,7],"rhy":9,"br":0},{"t":49350,"x":"Sipping' Dani with my bro, Fani","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[49398,"Sip"],[49547,"ping'"],[49815,"Dani"],[50038,"with"],[50292,"my"],[50510,"bro"],[50829,"Fani"]],"acc":[0,5],"rhy":6,"br":0},{"t":51150,"x":"Cuz I'm muthafuckin' rockstar, Kurt Cobain","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[51267,"Cuz"],[51397,"I'm"],[51590,"muthaf"],[51755,"uckin'"],[51923,"rock"],[52179,"star"],[52392,"Kurt"],[52619,"Cob"],[52757,"ain"]],"acc":[0,4],"rhy":8,"br":0},{"t":53110,"x":"My plate 퍼 담아 줘 Chedda","sk":"LV.4","skn":"3연음","sh":"셋으로 쪼개는 결","n":[[53082,"My"],[53188,"plate"],[53357,"퍼"],[53475,"담"],[53817,"아"],[54039,"줘"],[54437,"Ched"],[54550,"da"]],"acc":[0,5],"rhy":7,"br":0}]},{"id":"v1c","em":"🏁","name":"Verse 1-C","from":54860,"to":58806,"bars":2,"tip":"마무리 4마디 — 다시 또박또박, 다음 마디로 넘기는 숨을 챙겨요.","tags":["LV.1 정박 그루브","LV.2 16비트 쪼개기"],"lines":[{"t":54860,"x":"Face tattoo, no BIBI","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[54833,"Face"],[55070,"tat"],[55346,"too"],[55510,"no"],[55812,"BIBI"]],"acc":[0,3],"rhy":4,"br":0},{"t":56070,"x":"투어를 다녀왔어","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[56025,"투"],[56136,"어"],[56268,"를"],[56494,"다"],[56590,"녀"],[56675,"왔"],[56786,"어"]],"acc":[0,2],"rhy":6,"br":0},{"t":56920,"x":"여러 색깔의 지폐를 세","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[56907,"여"],[57005,"러"],[57125,"색"],[57232,"깔"],[57382,"의"],[57470,"지"],[57624,"폐"],[57700,"를"],[57813,"세"]],"acc":[0,5],"rhy":8,"br":0},{"t":57980,"x":"새꺄 난","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[57955,"새"],[58180,"꺄"],[58386,"난"]],"acc":[0],"rhy":2,"br":0}]}]};
+window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sections":[{"id":"intro","em":"🎬","name":"Intro","from":14590,"to":18855,"bars":2,"tip":"무반주에 가까운 오프닝 — 말하듯 또박또박. 여기서 이미 박자는 시작됐어요.","tags":["LV.1 정박 그루브"],"lines":[{"t":14590,"x":"Yeh yeh","sk":"LV.1","skn":"정박 그루브","sh":"한 음절씩 또박","n":[[14633,"Yeh"],[15127,"yeh"]],"g":[0,1],"acc":[0],"rhy":1,"br":1},{"t":15520,"x":"Locked in the stu","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[15587,"Locked"],[16047,"in"],[16266,"the"],[16539,"stu"]],"g":[0,1,1,1],"acc":[0],"rhy":3,"br":0},{"t":16820,"x":"Let's see how it goes","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[16775,"Let's"],[17197,"see"],[17662,"how"],[18041,"it"],[18435,"goes"]],"g":[0,1,1,1,1],"acc":[0,1],"rhy":4,"br":0}]},{"id":"v1a","em":"🚪","name":"Verse 1-A","from":19130,"to":29934,"bars":6,"tip":"8분음표로 한 음절씩 떨어지는 구간 — 어깨로 1·2·3·4를 먼저 느껴요.","tags":["LV.1 정박 그루브","LV.5 레이백"],"lines":[{"t":19130,"x":"어제와 다른 오늘의 날 위해서 (yeh)","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[19190,"어"],[19461,"제"],[19707,"와"],[19948,"다"],[20200,"른"],[20452,"오"],[20719,"늘"],[20957,"의"],[21215,"날"],[21437,"위"],[21729,"해"],[21982,"서"],[22392,"yeh"]],"g":[0,0,0,1,0,1,0,0,1,1,0,0,1],"acc":[0,11],"rhy":12,"br":1},{"t":22890,"x":"목이 넘 말라 누군가 물 좀 줘 (yeh)","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[22868,"목"],[23118,"이"],[23380,"넘"],[23624,"말"],[23858,"라"],[24130,"누"],[24399,"군"],[24717,"가"],[24888,"물"],[25157,"좀"],[25359,"줘"],[25613,"yeh"]],"g":[0,0,1,1,0,1,0,0,1,1,1,1],"acc":[0,6],"rhy":11,"br":0},{"t":26240,"x":"Say what I wanna say","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[26350,"Say"],[26613,"what"],[26942,"I"],[27248,"wanna"],[27571,"say"]],"g":[0,1,1,1,1],"acc":[0,1],"rhy":4,"br":1},{"t":27910,"x":"어서 불을 켜 (yeh)","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[27896,"어"],[28182,"서"],[28543,"불"],[28862,"을"],[29139,"켜"],[29514,"yeh"]],"g":[0,0,1,0,1,1],"acc":[0,4],"rhy":5,"br":0}]},{"id":"hook","em":"🔥","name":"Hook","from":30230,"to":43706,"bars":7,"tip":"후렴 — 16비트로 쪼개졌다가 끝음절을 늘여요. 가장 많이 듣는 8마디.","tags":["LV.2 16비트 쪼개기","LV.3 싱코페이션 엇박"],"lines":[{"t":30230,"x":"Fallin' in tears","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[30544,"Fal"],[30764,"lin'"],[30996,"in"],[31311,"tears"]],"g":[0,0,1,1],"acc":[0,2],"rhy":3,"br":1},{"t":31630,"x":"여기에 남아있는 건 좀 ominous","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[31582,"여"],[31774,"기"],[31999,"에"],[32187,"남"],[32356,"아"],[32614,"있"],[32708,"는"],[32901,"건"],[33102,"좀"],[33311,"om"],[33472,"inous"]],"g":[0,0,0,1,0,0,0,1,1,1,0],"acc":[0,4],"rhy":10,"br":0},{"t":34080,"x":"Cuffed up feelings 갇혀있어","sk":"LV.2","skn":"16비트 쪼개기","sh":"8분·16분 섞어서","n":[[34173,"Cuffed"],[34355,"up"],[34539,"feel"],[34759,"ings"],[34958,"갇"],[35127,"혀"],[35295,"있"],[35525,"어"]],"g":[0,1,1,0,1,0,0,0],"acc":[0,6],"rhy":7,"br":0},{"t":35770,"x":"출처는 anonymous","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[35800,"출"],[36126,"처"],[36475,"는"],[36840,"anon"],[37205,"ymous"]],"g":[0,0,0,1,0],"acc":[0,2],"rhy":4,"br":0},{"t":37860,"x":"What are we here for","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[37855,"What"],[38074,"are"],[38257,"we"],[38479,"here"],[38719,"for"]],"g":[0,1,1,1,1],"acc":[0,3],"rhy":4,"br":1},{"t":38990,"x":"너무 낯설어 Let's get out of here","sk":"LV.2","skn":"16비트 쪼개기","sh":"8분·16분 섞어서","n":[[38965,"너"],[39147,"무"],[39348,"낯"],[39556,"설"],[39724,"어"],[39899,"Let's"],[40114,"get"],[40306,"out"],[40509,"of"],[40707,"here"]],"g":[0,0,1,0,0,1,1,1,1,1],"acc":[0,5],"rhy":9,"br":0},{"t":40930,"x":"Let's get out of here","sk":"LV.5","skn":"레이백 +ms","sh":"길게 늘어지는 결","n":[[41507,"Let's"],[41916,"get"],[42360,"out"],[42822,"of"],[43286,"here"]],"g":[0,1,1,1,1],"acc":[0,3],"rhy":4,"br":0}]},{"id":"v1b","em":"⚡","name":"Verse 1-B","from":43780,"to":54970,"bars":6,"tip":"제일 빠른 구간 — 3연음과 16분이 번갈아 나와요. 0.6x부터 천천히.","tags":["LV.4 3연음","LV.2 16비트 쪼개기"],"lines":[{"t":43780,"x":"난 이 추운 도시를 피해","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[43770,"난"],[43881,"이"],[44031,"추"],[44153,"운"],[44313,"도"],[44438,"시"],[44582,"를"],[44724,"피"],[44849,"해"]],"g":[0,1,1,0,1,0,0,1,0],"acc":[0,3],"rhy":8,"br":0},{"t":45060,"x":"도피를 택해 떠나갔어","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[45047,"도"],[45349,"피"],[45461,"를"],[45814,"택"],[46028,"해"],[46153,"떠"],[46370,"나"],[46542,"갔"],[46722,"어"]],"g":[0,0,0,1,0,1,0,0,0],"acc":[0,2],"rhy":8,"br":0},{"t":46950,"x":"New city Atlanta","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[47134,"New"],[47224,"city"],[47320,"At"],[47567,"lanta"]],"g":[0,1,1,0],"acc":[0,2],"rhy":3,"br":0},{"t":47730,"x":"난 얘네 눈 피해 달려 Racing","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[47690,"난"],[47877,"얘"],[48024,"네"],[48165,"눈"],[48356,"피"],[48539,"해"],[48662,"달"],[48784,"려"],[49014,"Rac"],[49119,"ing"]],"g":[0,1,0,1,1,0,1,0,1,0],"acc":[0,7],"rhy":9,"br":0},{"t":49350,"x":"Sipping' Dani with my bro, Fani","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[49398,"Sip"],[49547,"ping'"],[49815,"Dani"],[50038,"with"],[50292,"my"],[50510,"bro"],[50829,"Fani"]],"g":[0,0,1,1,1,1,1],"acc":[0,5],"rhy":6,"br":0},{"t":51150,"x":"Cuz I'm muthafuckin' rockstar, Kurt Cobain","sk":"LV.2","skn":"16비트 쪼개기","sh":"8분·16분 섞어서","n":[[51267,"Cuz"],[51397,"I'm"],[51590,"muthaf"],[51755,"uckin'"],[51923,"rock"],[52179,"star"],[52392,"Kurt"],[52619,"Cob"],[52757,"ain"]],"g":[0,1,1,0,1,0,1,1,0],"acc":[0,4],"rhy":8,"br":0},{"t":53110,"x":"My plate 퍼 담아 줘 Chedda","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[53082,"My"],[53188,"plate"],[53357,"퍼"],[53475,"담"],[53817,"아"],[54039,"줘"],[54437,"Ched"],[54550,"da"]],"g":[0,1,1,1,0,1,1,0],"acc":[0,5],"rhy":7,"br":0}]},{"id":"v1c","em":"🏁","name":"Verse 1-C","from":54860,"to":58806,"bars":2,"tip":"마무리 4마디 — 다시 또박또박, 다음 마디로 넘기는 숨을 챙겨요.","tags":["LV.1 정박 그루브","LV.2 16비트 쪼개기"],"lines":[{"t":54860,"x":"Face tattoo, no BIBI","sk":"LV.1","skn":"정박 그루브","sh":"8분 또박또박","n":[[54833,"Face"],[55070,"tat"],[55346,"too"],[55510,"no"],[55812,"BIBI"]],"g":[0,1,0,1,1],"acc":[0,3],"rhy":4,"br":0},{"t":56070,"x":"투어를 다녀왔어","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[56025,"투"],[56136,"어"],[56268,"를"],[56494,"다"],[56590,"녀"],[56675,"왔"],[56786,"어"]],"g":[0,0,0,1,0,0,0],"acc":[0,2],"rhy":6,"br":0},{"t":56920,"x":"여러 색깔의 지폐를 세","sk":"LV.2","skn":"16비트 쪼개기","sh":"16분으로 촘촘히","n":[[56907,"여"],[57005,"러"],[57125,"색"],[57232,"깔"],[57382,"의"],[57470,"지"],[57624,"폐"],[57700,"를"],[57813,"세"]],"g":[0,0,1,0,0,1,0,0,1],"acc":[0,5],"rhy":8,"br":0},{"t":57980,"x":"새꺄 난","sk":"LV.1","skn":"정박 그루브","sh":"한 음절씩 또박","n":[[57955,"새"],[58180,"꺄"],[58386,"난"]],"g":[0,0,1],"acc":[0],"rhy":2,"br":0}]}]};
 
 </script>
 <script>
@@ -17970,20 +18011,20 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
     {
       id: 'tiger', name: '아기 호랑이',
       svg: '<svg viewBox="0 0 72 72" aria-hidden="true">' +
-        '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FFF2E2"/>' +
-        '<circle cx="21" cy="25" r="8.6" fill="#F7C489"/><circle cx="51" cy="25" r="8.6" fill="#F7C489"/>' +
-        '<circle cx="21" cy="25" r="4.2" fill="#F7A9A2"/><circle cx="51" cy="25" r="4.2" fill="#F7A9A2"/>' +
-        '<circle cx="36" cy="40" r="18.6" fill="#F9CB93"/>' +
-        '<path d="M36 22.6c1.7 3.9 1.7 6-.2 8.8" stroke="#8A5A2B" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
-        '<path d="M27.4 25.6c1.2 2.9.7 5.2-.8 6.9M44.6 25.6c-1.2 2.9-.7 5.2.8 6.9" stroke="#8A5A2B" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-        '<path d="M17.8 34.4c2.2 1 4 1 5.8.2M54.2 34.4c-2.2 1-4 1-5.8.2" stroke="#8A5A2B" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="36" cy="46.4" rx="11" ry="8.4" fill="#FDEFDD"/>' +
-        '<circle cx="30" cy="37.6" r="2.5" fill="#3E2A17"/><circle cx="42" cy="37.6" r="2.5" fill="#3E2A17"/>' +
-        '<circle cx="30.8" cy="36.8" r=".9" fill="#fff"/><circle cx="42.8" cy="36.8" r=".9" fill="#fff"/>' +
-        '<path d="M33.9 44.4h4.2l-2.1 2.9z" fill="#E27F6B"/>' +
-        '<path d="M36 47.3v2M36 49.3c-1.3 1.5-3.1 1.5-4.2.2M36 49.3c1.3 1.5 3.1 1.5 4.2.2" stroke="#8A5A2B" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="23" cy="44.6" rx="3.6" ry="2.3" fill="#F7A9A2" opacity=".5"/>' +
-        '<ellipse cx="49" cy="44.6" rx="3.6" ry="2.3" fill="#F7A9A2" opacity=".5"/></svg>'
+        '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FFF1E1"/>' +
+        '<circle cx="20.6" cy="24.6" r="9" fill="#F7B96E"/><circle cx="51.4" cy="24.6" r="9" fill="#F7B96E"/>' +
+        '<circle cx="20.6" cy="24.6" r="4.4" fill="#F6A5A0"/><circle cx="51.4" cy="24.6" r="4.4" fill="#F6A5A0"/>' +
+        '<circle cx="36" cy="40.4" r="18.8" fill="#F8BC72"/>' +
+        '<path d="M36 22.4c1.6 3.6 1.6 5.6-.1 8.2" stroke="#7A4A1E" stroke-width="2.3" fill="none" stroke-linecap="round"/>' +
+        '<path d="M28.6 25.6c1.1 2.6.7 4.8-.7 6.4M43.4 25.6c-1.1 2.6-.7 4.8.7 6.4" stroke="#7A4A1E" stroke-width="2.1" fill="none" stroke-linecap="round"/>' +
+        '<path d="M17.6 33.6c2.6 1.2 4.6 1.2 6.6.4M54.4 33.6c-2.6 1.2-4.6 1.2-6.6.4M16.8 40.4c2.4.6 4.2.3 5.8-.4M55.2 40.4c-2.4.6-4.2.3-5.8-.4" stroke="#7A4A1E" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="36" cy="47" rx="10.6" ry="8" fill="#FFF5E8"/>' +
+        '<circle cx="29.8" cy="37.8" r="2.5" fill="#3E2A17"/><circle cx="42.2" cy="37.8" r="2.5" fill="#3E2A17"/>' +
+        '<circle cx="30.6" cy="37" r=".9" fill="#fff"/><circle cx="43" cy="37" r=".9" fill="#fff"/>' +
+        '<path d="M33.9 44.6h4.2l-2.1 2.9z" fill="#D97C6A"/>' +
+        '<path d="M36 47.5v2M36 49.5c-1.3 1.5-3.1 1.5-4.2.2M36 49.5c1.3 1.5 3.1 1.5 4.2.2" stroke="#8A5A2B" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="23.4" cy="44.6" rx="3.4" ry="2.2" fill="#F6A5A0" opacity=".5"/>' +
+        '<ellipse cx="48.6" cy="44.6" rx="3.4" ry="2.2" fill="#F6A5A0" opacity=".5"/></svg>'
     },
     {
       id: 'rabbit', name: '토끼',
@@ -18214,8 +18255,8 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
 
   /* ---------------- 다이아몬드 SVG ---------------- */
   function diamond(cur, base) {
-    var cx = 158, cy = 140, R = 92;
-    var L = [['🥁', '박자·리듬', 'top'], ['🎤', '랩·플로우', 'right'], ['🎹', '음정·화음', 'bottom'], ['📚', '세계관·꾸준함', 'left']];
+    var cx = 168, cy = 148, R = 86;
+    var L = [['🥁', '박자', 'top'], ['🎤', '랩', 'right'], ['🎹', '음정', 'bottom'], ['📚', '세계관', 'left']];
     var keys = ['r', 'f', 'p', 'w'];
     function pt(i, v) {
       var a = (-90 + i * 90) * Math.PI / 180;
@@ -18244,14 +18285,15 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
     }
     var labels = '';
     L.forEach(function (l, k) {
-      var a = (-90 + k * 90) * Math.PI / 180;
-      var x = cx + Math.cos(a) * (R + 26), y = cy + Math.sin(a) * (R + 26);
-      var anchor = k === 0 ? 'middle' : (k === 1 ? 'start' : (k === 2 ? 'middle' : 'end'));
-      var dy = k === 0 ? -2 : (k === 2 ? 12 : 4);
+      var x, y, anchor, dy;
+      if (k === 0) { x = cx; y = cy - R - 26; anchor = 'middle'; dy = 0; }
+      else if (k === 2) { x = cx; y = cy + R + 26; anchor = 'middle'; dy = 12; }
+      else if (k === 1) { x = cx + R + 16; y = cy + 4; anchor = 'start'; dy = 0; }
+      else { x = cx - R - 16; y = cy + 4; anchor = 'end'; dy = 0; }
       labels += '<text x="' + x.toFixed(1) + '" y="' + (y + dy).toFixed(1) + '" text-anchor="' + anchor +
         '" font-size="11" font-weight="900" fill="#3b2a63">' + l[0] + ' ' + esc(l[1]) + '</text>';
       var v = cur[keys[k]];
-      labels += '<text x="' + x.toFixed(1) + '" y="' + (y + dy + 15).toFixed(1) + '" text-anchor="' + anchor +
+      labels += '<text x="' + x.toFixed(1) + '" y="' + (y + dy + 16).toFixed(1) + '" text-anchor="' + anchor +
         '" font-size="13" font-weight="900" fill="#7c3aed">' + v + '<tspan font-size="8" fill="#a79dc2">/100</tspan></text>';
     });
     var dots = '';
@@ -18260,7 +18302,7 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
       dots += '<circle cx="' + q3[0].toFixed(1) + '" cy="' + q3[1].toFixed(1) + '" r="3.6" fill="#fff" stroke="#7c3aed" stroke-width="2.4"/>';
     }
     var zero = [cx + ',' + cy, cx + ',' + cy, cx + ',' + cy, cx + ',' + cy].join(' ');
-    return '<svg viewBox="0 0 316 292" role="img" aria-label="4축 다이아몬드 실력 그래프">' +
+    return '<svg viewBox="0 0 336 306" role="img" aria-label="4축 다이아몬드 실력 그래프">' +
       '<defs><radialGradient id="pfFill" cx="50%" cy="46%" r="60%">' +
       '<stop offset="0%" stop-color="#a855f7" stop-opacity=".62"/><stop offset="100%" stop-color="#7c3aed" stop-opacity=".34"/>' +
       '</radialGradient></defs>' +
@@ -18313,7 +18355,9 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
     /* 다이아몬드 */
     html += '<div class="pf-sec"><b>💎 4축 실력 다이아몬드</b><span>지난 기록 → 지금</span></div>' +
       '<div class="pf-card pf-dia">' +
-      '<span class="pf-badge ' + (grow > 0 ? '' : 'zero') + '">' + (grow > 0 ? '+' + grow + '점 성장!' : (base ? '기준점과 같아요' : '기준점 없음')) + '</span>' +
+      '<span class="pf-badge ' + (grow > 0 ? '' : 'zero') + '">' +
+        (base && (base.r + base.f + base.p + base.w) === 0 && grow > 0 ? '💪 첫 기록!' :
+          (grow > 0 ? '+' + grow + '점 성장!' : (base ? '기준점과 같아요' : '기준점 없음'))) + '</span>' +
       diamond(cur, base) +
       '<div class="pf-legend"><span><i class="solid"></i>지금 내 실력</span><span><i></i>지난 기록</span></div>' +
       '<div class="pf-stats">' +
@@ -18414,12 +18458,15 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
     var r = $('#profRoot');
     if (!r) return;
     ensure();
-    try { if (window.VP && VP.rap && VP.rap.close) VP.rap.close(); } catch (e) { /* noop */ }
+    /* 어디서 왔는지 기억해 두고, 닫으면 그 자리로 정확히 돌아간다 */
+    UI.from = (window.YHNav && YHNav.key) ? YHNav.key() : 'home';
+    try { if (window.VP && VP.rap && VP.rap.stop) VP.rap.stop(); } catch (e) { /* noop */ }
     ['#homeScreen'].forEach(function (s) { var el = $(s); if (el) el.hidden = true; });
     ['#rhythmRoot', '#harmonyRoot', '#produceRoot', '#dailyRoot', '#rapRoot'].forEach(function (s) {
-      var el = $(s); if (el) el.hidden = true ;
+      var el = $(s); if (el) el.hidden = true;
     });
     r.hidden = false;
+    try { if (window.YHNav && YHNav.push) YHNav.push('profile'); } catch (e) { /* noop */ }
     UI.renaming = false; UI.adding = false;
     paint();
     var b = $('#profBody'); if (b) b.scrollTop = 0;
@@ -18427,10 +18474,15 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
   function close() {
     var r = $('#profRoot');
     if (r) r.hidden = true;
-    var h = $('#homeScreen');
-    if (h) h.hidden = false;
-    var st = $('#studioView');
-    if (st && window.YHProfile) window.YHProfile.syncHome();
+    var from = UI.from || 'home';
+    if (window.YHNav && YHNav.force && from !== 'profile') {
+      YHNav.force(from);
+    } else {
+      var h = $('#homeScreen');
+      if (h) h.hidden = false;
+    }
+    syncHome();
+    if (window.YHNav && YHNav.dropProfile) YHNav.dropProfile();
   }
 
   /* ---------------- 이벤트 ---------------- */
@@ -18805,6 +18857,12 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
     }
     if (prog) prog.textContent = RUN.i + ' / ' + RUN.targets.length + ' 음절';
     if (combo) combo.textContent = '🔥 ' + RUN.combo + ' 연속' + (RUN.maxCombo ? ' · 최고 ' + RUN.maxCombo : '');
+    var live = $('#otlLive');
+    if (live && RUN.stats) {
+      live.textContent = 'Perfect ' + RUN.stats.perfect + ' · Good ' + RUN.stats.good +
+        ' · 빠름 ' + RUN.stats.early + ' · 늦음 ' + RUN.stats.late +
+        ' · 평균 ±' + (RUN.stats.n ? Math.round(RUN.stats.absSum / RUN.stats.n) : 0) + 'ms';
+    }
     var padC = $('#pdCombo');
     if (padC) {
       if (RUN.combo > 1) { padC.hidden = false; padC.textContent = '🔥 ' + RUN.combo; }
@@ -18817,7 +18875,7 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
     g.ln.n.forEach(function (n, i) {
       if (i === 0 && g.ln.br) out += '<span class="otl-breath">💨</span>';
       var cls = i === g.ni ? 'on' : '';
-      out += (i && /[A-Za-z]/.test(n[1]) && /[A-Za-z]/.test(g.ln.n[i - 1][1]) ? ' ' : '') +
+      out += ((i && g.ln.g && g.ln.g[i]) ? ' ' : '') +
         '<span class="' + cls + '">' + esc(n[1]) + '</span>';
     });
     return out;
@@ -18871,8 +18929,7 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
     var out = '';
     ln.n.forEach(function (n, i) {
       var s = n[1];
-      var prev = i ? ln.n[i - 1][1] : '';
-      var sep = (i && /[A-Za-z]/.test(s) && /[A-Za-z]/.test(prev)) ? ' ' : '';
+      var sep = (i && ln.g && ln.g[i]) ? ' ' : '';
       var cls = 'otl-syl' + (ln.acc.indexOf(i) >= 0 ? ' acc' : '') + (ln.rhy === i ? ' rhy' : '');
       out += sep + '<span class="' + cls + '">' + esc(s) + '</span>';
     });
@@ -18882,7 +18939,8 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
   function tempoChips(which) {
     var cur = which === 2 ? O.rate : O.rate;
     return '<div class="otl-chips">' + [0.6, 0.7, 0.85, 1].map(function (r) {
-      return '<button class="otl-chip tm' + (cur === r ? ' on' : '') + '" type="button" data-otl="tempo" data-r="' + r + '">' + r + 'x</button>';
+      return '<button class="otl-chip tm' + (cur === r ? ' on' : '') + '" type="button" data-otl="tempo" data-r="' + r + '">' +
+        (r === 1 ? '1.0x' : r + 'x') + '</button>';
     }).join('') + '</div>';
   }
 
@@ -18910,7 +18968,7 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
       '<button class="otl-tab' + (!p1 ? ' on' : '') + '" type="button" data-otl="part" data-p="2">🔥 실전 원테이크</button></div>';
 
     if (p1) {
-      html += '<div class="otl-chips">' + D.sections.map(function (s) {
+      html += '<div class="otl-chips wrap">' + D.sections.map(function (s) {
         return '<button class="otl-chip' + (s.id === O.sec ? ' on' : '') + '" type="button" data-otl="sec1" data-s="' + s.id + '">' + s.em + ' ' + esc(s.name) + '</button>';
       }).join('') + '</div>';
       html += '<div class="otl-sinfo"><div class="si-h"><b>' + sec1.em + ' ' + esc(sec1.name) + '</b>' +
@@ -18918,18 +18976,19 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
         '<p>' + esc(sec1.tip) + '</p>' +
         '<div class="otl-tags">' + sec1.tags.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') + '</div></div>';
       html += tempoChips(1);
+      html += '<div class="otl-tip">🎧 줄을 누르면 <b>그 줄만</b> — 음원이 없으면 비트와 음절 또각 소리로 들려줘요</div>';
       html += '<div class="otl-lines">' + sec1.lines.map(function (ln, i) {
         return '<button class="otl-ln" type="button" data-otl="line" data-s="' + sec1.id + '" data-li="' + i + '">' +
           '<span class="ln-sk">' + esc(ln.sk) + '</span>' +
           '<span class="ln-bd"><span class="ln-tx">' + (ln.br ? '<span class="otl-breath">💨 숨</span>' : '') + sylHtml(ln) + '</span>' +
-          '<span class="ln-note">' + esc(ln.skn) + ' · ' + esc(ln.sh) + ' · 줄을 누르면 들려줘요</span></span>' +
+          '<span class="ln-note">' + esc(ln.skn) + ' · ' + esc(ln.sh) + '</span></span>' +
           '<span class="ln-go">▶</span></button>';
       }).join('') + '</div>';
       html += fileRow();
       html += '<p class="otl-note">루피 〈OTL〉 학습용 발췌(24마디)예요 · 가사 저작권은 원저작자에게 있고,<br>' +
         '이 앱은 음원을 담거나 배포하지 않아요. 개인 연습용으로만 써 주세요.</p>';
     } else {
-      html += '<div class="otl-chips">' + ['all'].concat(D.sections.map(function (s) { return s.id; })).map(function (id) {
+      html += '<div class="otl-chips wrap">' + ['all'].concat(D.sections.map(function (s) { return s.id; })).map(function (id) {
         var s = id === 'all' ? { em: '🎧', name: '전체 24마디' } : secOf(id);
         return '<button class="otl-chip' + (id === O.sec2 ? ' on' : '') + '" type="button" data-otl="sec2" data-s="' + id + '">' + s.em + ' ' + esc(s.name) + '</button>';
       }).join('') + '</div>';
@@ -18941,6 +19000,7 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
         '<div class="otl-ctxline" id="otlCtx"></div>' +
         '<div class="otl-bar"><i id="otlBarIn"></i></div>' +
         '<div class="otl-combo" id="otlCombo">🔥 0 연속</div>' +
+        '<div class="otl-live" id="otlLive">Perfect 0 · Good 0 · 빠름 0 · 늦음 0</div>' +
         '</div>' +
         '<div class="rap-row"><button class="rap-btn primary" type="button" data-otl="start">▶ 시작</button>' +
         '<button class="rap-btn" type="button" data-otl="stop">⏹ 멈춤</button></div>' +
@@ -19065,7 +19125,10 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
       return {
         part: O.part, sec: O.sec, sec2: O.sec2, rate: O.rate, running: RUN.on,
         i: RUN.i, total: RUN.targets.length, stats: RUN.stats,
-        best: ST.best, runs: ST.runs, music: !!O.url
+        best: ST.best, runs: ST.runs, music: !!O.url,
+        audioTime: O.el ? Math.round(O.el.currentTime * 100) / 100 : 0,
+        audioPaused: O.el ? !!O.el.paused : null,
+        audioRate: O.el ? O.el.playbackRate : 0
       };
     },
     start: startChallenge,
@@ -19082,9 +19145,9 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
 <script>
 /* =====================================================================
    v7.4 · 📱 안드로이드 뒤로가기 (◀) 한 칸씩 + 홈 종료 확인
-   · 화면이 깊어질 때마다 history.pushState
-   · popstate → 한 단계만 위로 (모달 → 메뉴 → 홈)
-   · 홈에서 한 번 더 누르면 종료 안내(2.5초 안에 또 누르면 종료)
+   · 화면은 앱이 직접 기억한다(우리 스택). 브라우저 history 에는 '가드' 한 칸만
+     늘 세워 두어, 뒤로가기를 눌러도 앱이 꺼지지 않고 popstate 로만 들어온다.
+   · 홈에서 뒤로 → "한 번 더 누르시면 종료됩니다" 안내, 2.5초 안에 또 누르면 종료.
    ===================================================================== */
 (function () {
   'use strict';
@@ -19095,10 +19158,8 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
     if (!el || el.hidden) return false;
     return el.getClientRects().length > 0;
   }
-  function rapView() {
-    try {
-      if (window.VP && VP.rap && VP.rap.state) return VP.rap.state();
-    } catch (e) { /* noop */ }
+  function rapState() {
+    try { if (window.VP && VP.rap && VP.rap.state) return VP.rap.state(); } catch (e) { /* noop */ }
     return null;
   }
 
@@ -19106,7 +19167,7 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
   function key() {
     if (vis('#profRoot')) return 'profile';
     if (vis('#rapRoot')) {
-      var st = rapView() || {};
+      var st = rapState() || {};
       var v = st.view || 'home';
       return v === 'home' ? 'rap' : ('rap:' + v + (v === 'stage' ? ':' + (st.stage || 1) : ''));
     }
@@ -19122,8 +19183,7 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
     if (!k || k === 'home') return 0;
     if (k === 'studio' || k === 'profile' || k === 'daily' || k === 'rhythm' ||
         k === 'harmony' || k === 'produce') return 1;
-    if (k === 'lab') return 2;
-    if (k === 'rap') return 2;
+    if (k === 'lab' || k === 'rap') return 2;
     if (k.indexOf('rap:') === 0) return 3;
     return 1;
   }
@@ -19144,10 +19204,7 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
   }
 
   /* ---------------- 이동 ---------------- */
-  var suppressUntil = 0;
-  function suppress(ms) { suppressUntil = Date.now() + (ms || 420); }
   function clickSel(sel) { var b = $(sel); if (b) { try { b.click(); } catch (e) { /* noop */ } } }
-
   function closeProf() { if (vis('#profRoot')) clickSel('#profClose'); }
   function closeRap() {
     if (vis('#rapRoot') && window.VP && VP.rap && VP.rap.close) {
@@ -19155,16 +19212,25 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
     }
   }
   function closeLab() { if (vis('#labw')) clickSel('#labwClose'); }
+  /* 리듬·화음·프로듀싱·데일리처럼 화면을 덮는 연습장을 닫는다 */
+  function hideRoots() {
+    try { if (window.VP && VP.rhythm && VP.rhythm.stop) VP.rhythm.stop(); } catch (e) { /* noop */ }
+    ['#rhythmRoot', '#harmonyRoot', '#produceRoot', '#dailyRoot'].forEach(function (sel) {
+      var el = $(sel); if (el) el.hidden = true;
+    });
+    var bar = $('#dlBar'); if (bar) bar.hidden = true;
+    document.body.classList.remove('dl-bar-on');
+  }
 
   function goTo(k) {
-    suppress();
+    if (!k) return;
+    closeLab();
     if (k === 'profile') {
-      closeRap(); closeLab();
       if (window.YHProfile) YHProfile.open();
       return;
     }
-    if (k === 'lab') return;                       /* 다시 열 수 없음 — 그대로 둔다 */
-    closeProf(); closeLab();
+    if (k === 'lab') return;                       /* 다시 열 수 없음 */
+    closeProf();
     if (k.indexOf('rap') === 0) {
       if (k === 'rap') {
         if (window.VP && VP.rap) { VP.rap.open(); VP.rap.home(); }
@@ -19180,8 +19246,8 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
       return;
     }
     closeRap();
-    if (k === 'home') { clickSel('#homeBtn'); return; }
-    if (k === 'studio') { clickSel('#modeStudio'); return; }
+    if (k === 'home') { hideRoots(); clickSel('#homeBtn'); return; }
+    if (k === 'studio') { hideRoots(); clickSel('#modeStudio'); return; }
     if (k === 'daily') { clickSel('#modeDaily'); return; }
     if (k === 'rhythm') { clickSel('#modeRhythm'); return; }
     if (k === 'harmony') { clickSel('#modeHarmony'); return; }
@@ -19189,53 +19255,77 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
     clickSel('#homeBtn');
   }
 
-  /* ---------------- 홈 종료 확인 ---------------- */
-  var guardAt = 0;
-  function guardExit() {
-    var now = Date.now();
-    if (now - guardAt < 2600) {
-      guardAt = 0;
-      toast('🐯 연호 스튜디오를 종료합니다', 1400);
-      try { history.go(-2); } catch (e) { /* noop */ }
-      return;
+  /* ---------------- 앱 스택 ---------------- */
+  var stack = [];
+  var last = '';
+  var expecting = 0;
+  var exitAt = 0;
+  var GUARD = { yh: 1 };
+
+  function arm() { try { history.pushState(GUARD, ''); } catch (e) { /* noop */ } }
+
+  function onChange(k) {
+    if (k === last) return;
+    var dk = depth(k), dl = depth(last);
+    if (!stack.length) stack.push(k);
+    else if (dk >= dl) stack.push(k);
+    else {
+      while (stack.length > 1 && depth(stack[stack.length - 1]) > dk) stack.pop();
+      if (stack[stack.length - 1] !== k) {
+        if (depth(stack[stack.length - 1]) === dk) stack[stack.length - 1] = k;
+        else stack.push(k);
+      }
     }
-    guardAt = now;
-    toast('◀ 한 번 더 누르시면 연호 스튜디오가 종료됩니다. 오늘도 수고 많으셨습니다 🐯💜', 2500);
-    try { history.pushState({ k: 'home', guard: 1 }, ''); } catch (e) { /* noop */ }
+    last = k;
   }
 
-  /* ---------------- popstate ---------------- */
-  window.addEventListener('popstate', function (e) {
-    if (Date.now() < suppressUntil) return;
-    var cur = key();
-    var k = (e.state && e.state.k) || 'home';
-    if (k !== cur && depth(k) < depth(cur)) { goTo(k); return; }
-    if (k !== cur && depth(k) > depth(cur)) { goTo(k); return; }
-    /* 같은 화면(또는 홈)에서 뒤로 → 종료 확인 */
-    guardExit();
+  function upOne() {
+    if (stack.length > 1) {
+      stack.pop();
+      var target = stack[stack.length - 1] || 'home';
+      last = target;
+      goTo(target);
+      return true;
+    }
+    return false;
+  }
+
+  window.addEventListener('popstate', function () {
+    /* 우리가 부른 history 이동은 무시 */
+    if (expecting > 0) { expecting--; last = key(); arm(); return; }
+
+    /* 홈에서 한 번 더 → 종료 */
+    if (stack.length <= 1) {
+      if (Date.now() - exitAt < 2600) {
+        exitAt = 0;
+        expecting = 1;
+        try { history.go(-1); } catch (e) { /* noop */ }
+        return;
+      }
+      exitAt = Date.now();
+      /* 가드를 다시 세워 앱이 꺼지지 않게 */
+      arm();
+      last = key();
+      toast('◀ 한 번 더 누르시면 연호 스튜디오가 종료됩니다. 오늘도 수고 많으셨습니다 🐯💜', 2500);
+      return;
+    }
+
+    arm();                     /* 한 칸 위로 가도 다시 뒤로가기를 붙잡는다 */
+    if (!upOne()) { last = key(); }
   });
 
-  /* ---------------- 화면이 바뀌면 history 한 칸 ---------------- */
-  var last = '';
   function tick() {
     var k = key();
     if (k === last) return;
-    if (!last) { last = k; return; }
-    if (Date.now() < suppressUntil) { last = k; return; }
-    var dk = depth(k), dl = depth(last);
-    last = k;
-    if (dk >= dl) {
-      try { history.pushState({ k: k }, ''); } catch (e) { /* noop */ }
-    } else {
-      suppress(500);
-      try { history.go(-(dl - dk)); } catch (e) { /* noop */ }
-    }
+    onChange(k);
   }
 
   function init() {
-    try { history.replaceState({ k: key() }, ''); } catch (e) { /* noop */ }
     last = key();
-    setInterval(tick, 140);
+    stack = [last];
+    try { history.replaceState(GUARD, ''); } catch (e) { /* noop */ }
+    arm();
+    setInterval(tick, 120);
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') last = key();
     });
@@ -19244,9 +19334,13 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":24,"sectio
   window.YHNav = {
     key: key,
     depth: depth,
-    go: goTo,
+    go: function (k) { if (k && k === key()) return; goTo(k); },
+    force: goTo,
     toast: toast,
-    state: function () { return { key: key(), last: last, guardAt: guardAt }; }
+    push: function () { arm(); },
+    dropProfile: function () { /* 가드 방식에서는 필요 없음 */ },
+    silence: function () { /* 가드 방식에서는 필요 없음 */ },
+    state: function () { return { key: key(), last: last, stack: stack.slice(), exitAt: exitAt }; }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
