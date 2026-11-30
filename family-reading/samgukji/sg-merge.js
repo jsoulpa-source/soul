@@ -5,6 +5,7 @@
      가족 Firebase 의 samgukji_episodes 노드에 새 회차가 올라오면
      GET 으로 읽어 화수(ep) 순서로 합칩니다.
    · 읽기 전용입니다. 이 파일에는 Firebase 에 쓰는 코드가 없습니다.
+   · 회차에 실려 오는 quiz(객관식 문제)도 함께 정리해서 넘겨 줍니다.
    · 인터넷이 없거나 노드가 비어 있어도 로컬 1화는 늘 그대로 보입니다.
 
    쓰는 쪽:  window.SG_MERGE.episodes() / .cast() / .refresh() / .ready
@@ -58,6 +59,46 @@
     };
   }
 
+  /* 회차에 함께 실려 오는 객관식 퀴즈 — 문제·보기 4개·정답·해설.
+     Firebase 는 배열을 {0:{...},1:{...}} 로 줄 때도 있어서 두 모양 다 받습니다. */
+  function asList(v) {
+    if (Array.isArray(v)) return v;
+    if (v && typeof v === 'object') {
+      return Object.keys(v).sort(function (a, b) { return (Number(a) || 0) - (Number(b) || 0); })
+        .map(function (k) { return v[k]; });
+    }
+    return [];
+  }
+  function answerIndex(v, options) {
+    if (typeof v === 'number' && isFinite(v)) return Math.round(v) | 0;
+    var t = str(v).trim();
+    if (!t) return -1;
+    if (/^[0-9]+$/.test(t)) return parseInt(t, 10) | 0;
+    if (/^[A-Da-d]$/.test(t)) return t.toUpperCase().charCodeAt(0) - 65;
+    for (var i = 0; i < options.length; i++) if (options[i] === t) return i;
+    return -1;
+  }
+  function quizOf(list) {
+    var out = [];
+    asList(list).forEach(function (q) {
+      if (!q || typeof q !== 'object') return;
+      var question = str(q.question || q.q || q.title || q.text).trim();
+      var options = asList(q.options || q.choices || q.answers || q.items)
+        .map(function (o) { return str(o && typeof o === 'object' ? (o.text || o.label || o.value) : o).trim(); })
+        .filter(function (o) { return !!o; });
+      if (!question || options.length < 2) return;
+      var ai = answerIndex(q.answerIndex != null ? q.answerIndex : (q.answer != null ? q.answer : q.correct), options);
+      if (ai < 0 || ai >= options.length) return;
+      out.push({
+        question: question,
+        options: options,
+        answerIndex: ai,
+        explanation: str(q.explanation || q.explain || q.desc || q.why || q.note).trim()
+      });
+    });
+    return out;
+  }
+
   function episodeOf(v, key) {
     if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
     var raw = v.panels || v.cuts || v.images || v.frames || v.pages;
@@ -78,7 +119,8 @@
       cover: imgSrc(v.cover || v.coverImg || (v.hero && v.hero.img) || ''),
       panels: panels,
       people: Array.isArray(v.people) ? v.people : [],
-      next: (v.next && typeof v.next === 'object') ? v.next : null
+      next: (v.next && typeof v.next === 'object') ? v.next : null,
+      quiz: quizOf(v.quiz || v.quizzes || v.questions)
     };
   }
 
@@ -181,6 +223,7 @@
     episodes: function () { return state.episodes; },
     cast: function () { return state.cast; },
     normalize: collect,
+    quiz: quizOf,
     merge: mergeEpisodes
   };
 })(window);
