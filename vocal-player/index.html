@@ -2587,8 +2587,8 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .fl-fav{width:30px; height:30px; font-size:14px}
 
 .fl-rows{margin-top:10px; display:flex; flex-direction:column; gap:6px}
-.fl-row{display:grid; grid-template-columns:30px minmax(0,1fr); gap:6px; align-items:center}
-.fl-lb{font-size:8px; font-weight:900; color:#9a8fb5; line-height:1.15; text-align:center; letter-spacing:-.02em}
+.fl-row{display:grid; grid-template-columns:44px minmax(0,1fr); gap:6px; align-items:center}
+.fl-lb{font-size:8px; font-weight:900; color:#9a8fb5; line-height:1.2; text-align:center; letter-spacing:-.04em; white-space:nowrap}
 .fl-lb em{display:block; font-style:normal; font-size:7.5px; color:#bcb3d2; font-weight:800}
 .fl-grid{display:grid; grid-template-columns:repeat(16, minmax(0,1fr)); gap:2px}
 .fl-c{position:relative; height:20px; border-radius:5px; background:#f5effc; border:1px solid #ece2fb;
@@ -2746,6 +2746,14 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .gr-c.cur{background:#7c3aed; border-color:#6d28d9}
 .gr-c.tap.cur{background:#db2777; border-color:#be185d}
 .gr-c.on.cur{background:#5b21b6}
+.gr-c{position:relative}
+.gr-c.on::after{content:''; position:absolute; left:50%; top:50%; width:6px; height:6px; margin:-3px 0 0 -3px;
+  border-radius:50%; background:#a78bfa}
+.gr-c.on[data-row="kick"]::after{background:#f43f5e}
+.gr-c.on[data-row="snare"]::after{background:#8b5cf6}
+.gr-c.on[data-row="hat"]::after{background:#f59e0b}
+.gr-c.cur::after{background:#fff}
+.gr-c.tap.on::after{display:none}
 .rap-hint{margin-top:7px; font-size:10px; font-weight:700; color:#9a8fb5; text-align:center; line-height:1.5}
 .rap-hint b{color:#7c3aed}
 
@@ -16049,13 +16057,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       anchors: [[0, 4, 8, 12]],
       tip: '강세는 1 · 2 · 3 · 4 네 번. 그 사이는 힘을 빼고 흘려요.',
       ko: [
-        { bar: 0, text: '하나 · 둘 · 셋 · 넷 · *어깨로 *둥둥 · ~' },
-        { bar: 1, text: '*발끝은 *가볍게 · 숨은 *크게 · *쿵쿵 · ~' }
+        { bar: 0, text: '하나 · 둘 · 셋 · 넷 · *어깨로 #둥둥 · ~' },
+        { bar: 1, text: '*발끝은 *가볍게 · 숨은 *크게 · #쿵쿵 · ~' }
       ],
       en: [
-        { bar: 0, text: 'One · two · three · four · *bounce on the *floor · ~',
+        { bar: 0, text: 'One · two · three · four · *bounce on the #floor · ~',
           guide: '원 · 투 · 쓰리 · 포 · 바운스 온 더 플로어', link: 'bounce on → <b>바운손</b>', words: ['one', 'two', 'three', 'four', 'bounce', 'floor'] },
-        { bar: 1, text: '*Kick the snare · and bring it *back for *more · ~',
+        { bar: 1, text: '*Kick the snare · and bring it *back for #more · ~',
           guide: '킥 더 스네어 · 앤 브링 잇 백 포 모어', link: 'bring it → <b>브링잇</b>', words: ['kick', 'snare', 'bring', 'back', 'more'] }
       ]
     },
@@ -16068,13 +16076,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       anchors: [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]],
       tip: '16칸을 한 칸도 빼먹지 말고 — 속도보다 간격이 먼저예요.',
       ko: [
-        { bar: 0, text: '*따라라라 · 한 칸도 *안 *빼고 · ~' },
-        { bar: 1, text: '천천히 *해도 · *박자는 *맞고 · ~' }
+        { bar: 0, text: '*따라라라 · 한 칸도 *안 #빼고 · ~' },
+        { bar: 1, text: '천천히 *해도 · *박자는 #맞고 · ~' }
       ],
       en: [
-        { bar: 0, text: '*Tip-tap-tip-tap · *every syllable *in the *gap · ~',
+        { bar: 0, text: '*Tip-tap-tip-tap · *every syllable *in the #gap · ~',
           guide: '팁 탭 팁 탭 · 에브리 실러블 인 더 갭', link: 'in the → <b>인더</b>', words: ['tip', 'tap', 'every', 'syllable', 'gap'] },
-        { bar: 1, text: '*Slow is fine · just *keep it on the *map · ~',
+        { bar: 1, text: '*Slow is fine · just *keep it on the #map · ~',
           guide: '슬로우 이즈 파인 · 저스트 킵 잇 온 더 맵', link: 'keep it → <b>킵핏</b>', words: ['slow', 'fine', 'keep', 'map'] }
       ]
     },
@@ -16087,13 +16095,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       anchors: [[0, 3, 4, 6, 10, 12]],
       tip: '정박은 미끼예요. 살짝 비켜서 들어가고, 1박에는 꼭 돌아와요.',
       ko: [
-        { bar: 0, text: '*치고 *들어가 · *박 *사이로 *비켜서 · ~' },
-        { bar: 1, text: '*정박은 *미끼 · *쉼표 *뒤에 *숨어서 · ~' }
+        { bar: 0, text: '*치고 *들어가 · *박 *사이로 #비켜서 · ~' },
+        { bar: 1, text: '*정박은 *미끼 · *쉼표 *뒤에 #숨어서 · ~' }
       ],
       en: [
-        { bar: 0, text: '*Skip the beat · *sneak in from the *side · ~',
+        { bar: 0, text: '*Skip the beat · *sneak in from the #side · ~',
           guide: '스킵 더 비트 · 스닉 인 프롬 더 사이드', link: 'from the → <b>프롬더</b>', words: ['skip', 'beat', 'sneak', 'side'] },
-        { bar: 1, text: 'The rest is the *rhythm · the pause is the *ride · ~',
+        { bar: 1, text: 'The rest is the *rhythm · the pause is the #ride · ~',
           guide: '더 레스트 이즈 더 리듬 · 더 포즈 이즈 더 라이드', link: 'is the → <b>이즈더</b>', words: ['rest', 'rhythm', 'pause', 'ride'] }
       ]
     },
@@ -16106,13 +16114,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       anchors: [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]],
       tip: '트리플렛은 "빠-라-빠" 세 글자. 혀는 가볍게, 숨은 짧게 끊어요.',
       ko: [
-        { bar: 0, text: '*빠라빠 · 빠라빠 · *셋으로 *굴려 · ~' },
-        { bar: 1, text: '숨은 *짧게 · 혀는 *가볍게 · *끝을 *올려 · ~' }
+        { bar: 0, text: '*빠라빠 · 빠라빠 · *셋으로 #굴려 · ~' },
+        { bar: 1, text: '숨은 *짧게 · 혀는 *가볍게 · *끝을 #올려 · ~' }
       ],
       en: [
-        { bar: 0, text: '*Trip-pa-let · trip-pa-let · *three in a *row · ~',
+        { bar: 0, text: '*Trip-pa-let · trip-pa-let · *three in a #row · ~',
           guide: '트립 파 렛 · 트립 파 렛 · 쓰리 인 어 로우', link: 'in a → <b>이너</b>', words: ['trip', 'pa', 'let', 'three', 'row'] },
-        { bar: 1, text: '*Tongue light · breath tight · let the *hi-hat *go · ~',
+        { bar: 1, text: '*Tongue light · breath tight · let the *hi-hat #go · ~',
           guide: '텅 라이트 · 브레스 타이트 · 렛 더 하이햇 고우', link: 'let the → <b>렛더</b>', words: ['tongue', 'light', 'breath', 'tight', 'go'] }
       ]
     },
@@ -16125,13 +16133,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       anchors: [[0, 4, 8, 10, 12]],
       tip: '레이백은 게으름이 아니라 여유예요. 하이햇은 정박, 킥·스네어만 살짝 뒤로.',
       ko: [
-        { bar: 0, text: '*살짝 *뒤로 · *느긋하게 *끌어 · ~' },
-        { bar: 1, text: '앞으로 *밀면 · *급하게 *밀어 · ~' }
+        { bar: 0, text: '*살짝 *뒤로 · *느긋하게 #끌어 · ~' },
+        { bar: 1, text: '앞으로 *밀면 · *급하게 #밀어 · ~' }
       ],
       en: [
-        { bar: 0, text: '*Lean back · twenty-five *late · that is the *pocket · ~',
+        { bar: 0, text: '*Lean back · twenty-five *late · that is the #pocket · ~',
           guide: '린 백 · 트웬티 파이브 레이트 · 댓 이즈 더 파킷', link: 'that is → <b>댓이즈</b>', words: ['lean', 'back', 'twenty', 'five', 'late', 'pocket'] },
-        { bar: 1, text: '*Push ahead · when you want the *rocket · ~',
+        { bar: 1, text: '*Push ahead · when you want the #rocket · ~',
           guide: '푸시 어헤드 · 웬 유 원트 더 라킷', link: 'want the → <b>원트더</b>', words: ['push', 'ahead', 'want', 'rocket'] }
       ]
     },
@@ -16144,13 +16152,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       anchors: [[0, 4, 8, 12], [0, 2, 4, 6, 8, 10, 12, 14]],
       tip: '첫 마디는 정박, 둘째 마디는 두 배. 언어가 바뀌어도 1박은 같은 자리예요.',
       ko: [
-        { bar: 0, text: '*한 *마디 *안에 · *여덟 *박을 *넣어 · ~' },
-        { bar: 1, text: '한국어 *다음에 *영어로 · *경계 *없이 *이어 · ~' }
+        { bar: 0, text: '*한 *마디 *안에 · *여덟 *박을 #넣어 · ~' },
+        { bar: 1, text: '한국어 *다음에 *영어로 · *경계 *없이 #이어 · ~' }
       ],
       en: [
-        { bar: 0, text: '*Double it up · switch the *tongue, do not *stop · ~',
+        { bar: 0, text: '*Double it up · switch the *tongue, do not #stop · ~',
           guide: '더블 잇 업 · 스위치 더 텅, 돈 스탑', link: 'switch the → <b>스위치더</b>', words: ['double', 'switch', 'tongue', 'stop'] },
-        { bar: 1, text: '*Korean to English · one breath, one *drop · ~',
+        { bar: 1, text: '*Korean to English · one breath, one #drop · ~',
           guide: '코리안 투 잉글리시 · 원 브레스, 원 드랍', link: 'one breath → <b>원브레스</b>', words: ['korean', 'english', 'breath', 'drop'] }
       ]
     }
@@ -16347,15 +16355,19 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   /* ---------------- 가사 도우미 (강세 · 라임 · 숨) ---------------- */
   function tokens(text) {
-    return String(text).split('·').map(function (raw) {
-      var t = raw.trim();
-      if (!t) return null;
-      if (t === '~') return { breath: true };
-      var kind = '';
-      if (t.charAt(0) === '*') { kind = 'acc'; t = t.slice(1).trim(); }
-      else if (t.charAt(0) === '#') { kind = 'rhy'; t = t.slice(1).trim(); }
-      return { w: t, kind: kind };
-    }).filter(Boolean);
+    var out = [];
+    String(text).split('·').forEach(function (chunk) {
+      chunk.split(/\s+/).forEach(function (raw) {
+        var t = raw.trim();
+        if (!t) return;
+        if (t === '~' || t === '[~]') { out.push({ breath: true }); return; }
+        var kind = '';
+        if (t.charAt(0) === '*') { kind = 'acc'; t = t.slice(1); }
+        else if (t.charAt(0) === '#') { kind = 'rhy'; t = t.slice(1); }
+        if (t) out.push({ w: t, kind: kind });
+      });
+    });
+    return out;
   }
   function lyrHtml(line) {
     return tokens(line.text).map(function (t) {
@@ -17111,7 +17123,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<span class="em">🎤</span>' +
       '<b>당신의 시작 레벨은 <em>LV.' + lv + '</em></b>' +
       '<span>리듬 평균 ±' + (R.place ? R.place.ms : 0) + 'ms · 착지 ' + (R.place ? R.place.hit : 0) + '% · 영어 ' + (R.place ? R.place.eng : 0) + '%</span>' +
-      '<p>' + (lv > 1 ? 'LV.1 ~ LV.' + (lv - 1) + '은 <b>건너뜀</b>으로 표시했어요. 언제든 다시 열 수 있어요.' : '기초부터 차근차근 — 6단계면 충분해요.') + '</p>' +
+      '<p>' + (lv === 2 ? 'LV.1은 <b>건너뜀</b>으로 표시했어요. 언제든 다시 열 수 있어요.' : lv > 2 ? 'LV.1 ~ LV.' + (lv - 1) + '은 <b>건너뜀</b>으로 표시했어요. 언제든 다시 열 수 있어요.' : '기초부터 차근차근 — 6단계면 충분해요.') + '</p>' +
       '<button class="rap-btn primary wide" type="button" data-rap="startlv">LV.' + lv + '부터 시작</button>' +
       '<button class="rap-btn wide" type="button" data-rap="startall">LV.1부터 모두 보기</button>' +
       '</div>';
