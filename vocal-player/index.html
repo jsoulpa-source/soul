@@ -17223,6 +17223,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 /* 카드가 화면을 다 먹지 않게 (소개 카드 .fill 은 그대로) */
 #rapRoot.rfl .rap-tcard:not(.fill){flex:0 0 auto}
 #rapRoot.rfl .rap-score{flex:0 0 auto}
+
+/* 5단계 계획표 */
+#rapRoot.rfl .rfl-plan{gap:6px}
+#rapRoot.rfl .rfl-plan div{padding:6px 8px; border-radius:11px; background:#fff; border:1px solid #f0e8fb}
+#rapRoot.rfl .rfl-plan div.on{border-color:#cdb0f3; background:#fbf7ff}
+#rapRoot.rfl .rfl-plan div.on i{color:#fff; background:linear-gradient(150deg,#b07cf7,#7c3aed)}
+#rapRoot.rfl .rfl-plan div.done i{color:#15803d; background:#eafaf0}
+#rapRoot.rfl .rfl-plan em{margin-left:auto; font-style:normal; font-size:9px; font-weight:900; color:#a79dc2}
+#rapRoot.rfl .rfl-plan div.done em{color:#15803d}
+#rapRoot.rfl .rfl-plan div.on em{color:#7c3aed}
 </style>
 
   <!-- ===================== v8.0 · 🥁 랩 박자 훈련소 ===================== -->
@@ -19177,9 +19187,19 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         : '<div class="rap-sc-in"><div class="rap-sc-ready"><span class="sr-em" aria-hidden="true">🎯</span>' +
           '<b>긴장 안 해도 돼요</b><span>카운트 <b>1·2·3·4</b> 뒤에 두 마디 — 지금 실력만 보면 돼요.</span></div></div>') +
       '</div></div>' +
-      '<p class="rfl-hintline" style="margin-top:10px">🎯 5단계 중 <b>' + (PT.i + 1) + '단계</b> — 다 끝나면 시작 레벨과 함께 ⭐ XP·🎵 코인이 들어와요</p>';
+      '<p class="rfl-hintline" style="margin-top:10px">🎯 5단계 중 <b>' + (PT.i + 1) + '단계</b> — 다 끝나면 시작 레벨과 함께 ⭐ XP·🎵 코인이 들어와요</p>' +
+      planList();
     var sc = $('#rflTestStaff');
     if (sc) sc.appendChild(NOTE.renderBar({ pat: p, idx: 0 }, { lyric: DB.lyric, color: patColor(p), showBeats: false }).svg);
+  }
+
+  function planList() {
+    return '<div class="rfl-plan" style="margin-top:12px">' + PT_STEPS.map(function (s, i) {
+      var r = PT.runs[i];
+      var cls = r ? 'done' : (i === PT.i ? 'on' : '');
+      return '<div class="' + cls + '"><i>' + (i + 1) + '</i>' + esc(s.name) +
+        '<em>' + (r ? r.acc + '%' : s.bpm + ' BPM') + '</em></div>';
+    }).join('') + '</div>';
   }
 
   function startTestStep() {
