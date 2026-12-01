@@ -1,7 +1,7 @@
 /* 연호 스튜디오 — 서비스워커
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
-   → 아이콘·매니페스트·3D 동물 아바타를 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v7.5-2026-12-01-focus-shop';
+   → 아이콘·매니페스트·3D 동물 아바타·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
+const CACHE = 'yh-studio-v8.0-2026-12-01-flow-trainer';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -18,13 +18,31 @@ const PETS = [
   'img/pet-alpaca.webp'
 ];
 
+/* v8.0 · 🎤 레전드 아티스트 사진 (360×420 webp · 합계 약 260KB) */
+const ARTISTS = [
+  'img/artists/nas.webp',
+  'img/artists/tupac.webp',
+  'img/artists/eminem.webp',
+  'img/artists/kendrick.webp',
+  'img/artists/jayz.webp',
+  'img/artists/snoop.webp',
+  'img/artists/drdre.webp',
+  'img/artists/laurynhill.webp',
+  'img/artists/jcole.webp',
+  'img/artists/rakim.webp',
+  'img/artists/tigerjk.webp',
+  'img/artists/dynamicduo.webp',
+  'img/artists/beenzino.webp',
+  'img/artists/loopy.webp'
+];
+
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   e.waitUntil((async function () {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.map(function (p) {
+      await Promise.all(PETS.concat(ARTISTS).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }
