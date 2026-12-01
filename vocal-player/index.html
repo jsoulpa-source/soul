@@ -18690,7 +18690,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       }
     }
     var pad = t.closest('.rap-pad');
-    if (pad) { e.preventDefault(); tapNow(); return; }
+    if (pad) {
+      e.preventDefault();
+      /* v7.5 — 포인터 탭은 pointerdown 이 이미 처리한다. 여기서는 키보드(Enter)만 (detail 0) */
+      if (e.detail === 0) tapNow();
+      return;
+    }
     var el = t.closest('[data-rap]');
     if (!el) return;
     var act = el.getAttribute('data-rap');
