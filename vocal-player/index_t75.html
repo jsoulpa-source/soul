@@ -3469,7 +3469,12 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
   border:1px solid #8b4ff0; box-shadow:0 24px 44px -24px rgba(124,58,237,1), inset 0 1px 0 rgba(255,255,255,.35);
   transition:transform .07s ease, filter .1s ease}
 .sm-pad:active{transform:scale(.985); filter:brightness(1.07)}
-.sm-pad em{font-style:normal; font-size:12px; font-weight:800; color:rgba(255,255,255,.84); letter-spacing:-.02em}
+.sm-pad span{display:block; line-height:1.1}
+.sm-pad em{display:block; margin-top:9px; font-style:normal; font-size:12.5px; font-weight:800;
+  color:rgba(255,255,255,.86); letter-spacing:-.02em; line-height:1.25}
+.sm-tip{margin-top:4px; padding:12px 13px; border-radius:16px; background:#fff; border:1px dashed #dccbf7;
+  font-size:12px; font-weight:800; color:#8b81a8; line-height:1.6; text-align:center; word-break:keep-all}
+.sm-tip b{color:#7c3aed}
 .sm-pad.on{animation:smPadPulse 1.15s ease-in-out infinite}
 @keyframes smPadPulse{0%,100%{box-shadow:0 24px 44px -24px rgba(124,58,237,1), inset 0 1px 0 rgba(255,255,255,.35)}
   50%{box-shadow:0 24px 54px -18px rgba(168,85,247,1), inset 0 1px 0 rgba(255,255,255,.55)}}
@@ -3493,7 +3498,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .rf-main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center;
   justify-content:center; gap:10px; text-align:center; padding:4px 2px}
 .rf-big{font-size:52px; font-weight:900; letter-spacing:-.05em; color:#2c2444; line-height:1}
-.rf-big.sm{font-size:30px}
+.rf-big.sm{font-size:34px; line-height:1.15}
 .rf-big em{font-style:normal; color:#7c3aed}
 .rf-sub{font-size:14px; font-weight:800; color:#8b81a8; line-height:1.5}
 .rf-sub b{color:#7c3aed}
@@ -3510,6 +3515,9 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .rf-kr{font-size:12.5px; font-weight:800; color:#a79dc2; line-height:1.45; word-break:keep-all}
 .rf-tl{flex:none}
 .rf-acts{display:flex; gap:7px; margin-top:12px; width:100%; max-width:330px}
+.rf-meta{display:flex; align-items:center; gap:7px; justify-content:center; margin-top:8px; flex-wrap:wrap}
+.rf-meta span{font-size:11.5px; font-weight:900; color:#7c3aed; background:#fff; border:1px solid #ecdffb;
+  border-radius:999px; padding:5px 10px}
 .rf-acts .rap-btn{flex:1}
 
 /* 두 줄 타임라인 — 👂 정답 vs 👆 내 탭 */
@@ -3554,8 +3562,9 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .rap-tok.cur.rhy{background:linear-gradient(140deg,#fb7185,#db2777);
   box-shadow:0 10px 18px -12px rgba(219,39,119,.95)}
 .rap-breath.cur{color:#fff; background:linear-gradient(140deg,#22d3ee,#0891b2); border-color:#0891b2}
-.otl-syl.cur{background:linear-gradient(140deg,#a855f7,#7c3aed); color:#fff; transform:translateY(-3px) scale(1.12);
-  animation:rapPop .3s ease; border-radius:7px; padding:0 3px}
+.otl-syl.cur{display:inline-block; background:linear-gradient(140deg,#a855f7,#7c3aed); color:#fff;
+  transform:translateY(-2px); animation:rapPop .3s ease; border-radius:8px; padding:0 4px; margin:0 1px;
+  box-shadow:0 8px 16px -10px rgba(124,58,237,.95)}
 
 /* ---------- 6) 입장 테스트 — 영어 발음 & 연음 (가운데·큰 글씨·안내) ---------- */
 .rap-enline{display:block; text-align:center; font-size:18px; font-weight:800; color:#2c2444;
@@ -3616,11 +3625,14 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .pf-items{position:absolute; inset:-6px; pointer-events:none; z-index:3}
 .pf-items i{position:absolute; font-style:normal; font-size:19px; line-height:1;
   filter:drop-shadow(0 3px 6px rgba(20,8,40,.45))}
-.it-glasses{left:50%; top:44%; transform:translate(-50%,-50%); font-size:22px}
-.it-headset{left:50%; top:2%; transform:translate(-50%,0)}
-.it-chain{left:50%; top:86%; transform:translate(-50%,-50%); font-size:17px}
-.it-guitar{left:2%; top:56%; transform:translateY(-50%); font-size:20px}
-.it-crown{left:100%; top:-8%; transform:translate(-100%,0); font-size:21px}
+.it-glasses{left:50%; top:37%; transform:translate(-50%,-50%); font-size:27px}
+.it-headset{left:50%; top:1%; transform:translate(-50%,0); font-size:23px}
+.it-chain{left:50%; top:79%; transform:translate(-50%,-50%); font-size:20px}
+.it-guitar{left:-2%; top:58%; transform:translateY(-50%); font-size:24px}
+.it-crown{left:76%; top:-9%; font-size:24px}
+/* 무대 위 진화 배지는 작게 (그림을 가리지 않게) */
+.pf-stage .pet-bd{width:30%; height:30%; min-width:18px; min-height:18px; font-size:11px;
+  right:-3%; bottom:-1%}
 .pf-coin{position:absolute; right:9px; top:9px; z-index:4; font-size:11px; font-weight:900; color:#7a4d05;
   background:linear-gradient(140deg,#fff6dc,#fde3a2); border:1px solid #efcf85; border-radius:999px;
   padding:5px 10px; box-shadow:0 8px 16px -10px rgba(146,102,20,.9)}
@@ -16764,6 +16776,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <div class="sm-big idle" id="smBig">준비! <b>1 · 2 · 3 · 4</b> 카운트 뒤 6번 똑똑<small>아래 큰 버튼을 누르면 시작해요</small></div>
         <div class="sm-dots" id="smDots"></div>
         <div class="sm-off" id="smOff">지금 보정 <b>+0ms</b></div>
+        <div class="sm-tip">🎧 이어폰·블루투스 낀 채로 · 소리에 맞춰 <b>6번</b><br>1·2번은 워밍업이라 빼고 계산해요</div>
         <button class="sm-skip" id="smSkip" type="button" data-rap="syncskip" hidden>이미 맞췄어요 · 건너뛰기 →</button>
         <div class="sm-row">
           <button class="sm-btn" type="button" data-rap="syncm10">−10ms</button>
@@ -16894,7 +16907,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         [0, 2, 4, 7, 8, 11, 13, 15]
       ],
       motifNames: ['쉼표 뒤 2개', '16분 두 개 묶음', '점8분 + 16분', '당김음 8분'],
-      tip: '한 칸씩 다 치지 않아요 — 쉬는 자리를 세면서 **리듬**을 타요.',
+      tip: '한 칸씩 다 치지 않아요 — 쉬는 자리를 세면서 리듬을 타요.',
       ko: [
         { bar: 0, text: '*따라라라 · 한 칸도 *안 #빼고 · ~' },
         { bar: 1, text: '천천히 *해도 · *박자는 #맞고 · ~' }
@@ -17241,6 +17254,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function tapNow() {
     if (SY.on) { tapSync(); return; }
     if (!RUN.on || !RUN.run) return;
+    /* v7.5 — 같은 누름이 pointerdown·click 두 번 들어와도 한 번만 세게 */
+    var nowMs = Date.now();
+    if (nowMs - (RUN.tapGuard || 0) < 70) return;
+    RUN.tapGuard = nowMs;
     var A = audio();
     if (!A) return;
     var t = A.ctx.currentTime - judgeOffset(A.ctx);
@@ -17742,7 +17759,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var m = $('#rfMode');
     if (m) m.textContent = label || '🎤 집중 모드';
     var main = $('#rfMain');
-    if (main) main.innerHTML = '<span class="rf-kicker">준비</span><div class="rf-big sm">▶ 를 눌러요</div>';
+    if (main) main.innerHTML = '<span class="rf-kicker">준비</span><div class="rf-big sm">곧 시작해요…</div>';
     var tl = $('#rfTl');
     if (tl) tl.innerHTML = (kind === 'lyric' || kind === 'otl') ? '' : tl2Html();
     syncDock();
@@ -17827,10 +17844,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var ub = df ? bar - demo - ci : bar - ci - demo;
       key = 'p' + ub + '-' + beat;
       html = '<span class="rf-kicker go">👆 내 차례</span>' +
-        '<div class="rf-big sm">' + (ub + 1) + '마디 <em>' + beat + '</em></div>' +
-        '<div class="rf-sub">모티프를 그대로 — <b>톡톡</b></div>';
+        '<div class="rf-big sm">' + (ub + 1) + '마디 <em>' + beat + '박</em></div>' +
+        '<div class="rf-sub">모티프를 그대로 — <b>톡톡</b></div>' +
+        '<div class="rf-meta" id="rfMeta"></div>';
     }
     if (FOC.key !== key) { FOC.key = key; main.innerHTML = html; }
+    var meta = $('#rfMeta');
+    if (meta && RUN.stats) {
+      var sm = RUN.stats;
+      meta.innerHTML = '<span>🎯 ' + (sm.perfect + sm.good) + ' 히트</span>' +
+        '<span>💜 ' + sm.perfect + ' PERFECT</span>' +
+        '<span>⏱ ±' + (sm.n ? Math.round(sm.absSum / sm.n) : 0) + 'ms</span>';
+    }
   }
 
   /* 🗣️ 가사 통통 하이라이트 — 한 음절씩 튀면서 색이 바뀐다 */
