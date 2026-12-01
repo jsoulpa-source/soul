@@ -3360,6 +3360,10 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .rap-pad em{font-size:11.5px}
 .rap-pad.thumb{font-size:19px; min-height:104px}
 .rap-pad.thumb em{font-size:12px}
+/* v7.5 — 패드 안 두 줄이 붙어 보이던 것: 줄 간격을 확실히 */
+.rap-pad.thumb{gap:5px}
+.rap-pad span{display:block; line-height:1.06}
+.rap-pad em{display:block; margin-top:5px; line-height:1.25}
 .rap-btn{font-size:13px}
 .rap-btn.small{font-size:12px}
 .rap-sc span{font-size:10.5px}
@@ -18690,7 +18694,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       }
     }
     var pad = t.closest('.rap-pad');
-    if (pad) { e.preventDefault(); tapNow(); return; }
+    if (pad) {
+      e.preventDefault();
+      /* v7.5 — 포인터 탭은 pointerdown 이 이미 처리한다. 여기서는 키보드(Enter)만 (detail 0) */
+      if (e.detail === 0) tapNow();
+      return;
+    }
     var el = t.closest('[data-rap]');
     if (!el) return;
     var act = el.getAttribute('data-rap');
