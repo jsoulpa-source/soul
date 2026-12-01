@@ -1,6 +1,47 @@
-/* 칼박 보컬 연습 플레이어 — 서비스워커
-   캐시를 두지 않고 그대로 네트워크로 보낸다(앱을 고치면 새로고침만으로 바로 반영).
-   홈 화면에 추가/앱 설치가 되도록 등록만 담당한다. */
-self.addEventListener('install', function () { self.skipWaiting(); });
-self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
-self.addEventListener('fetch', function () { /* 기본 네트워크 요청 그대로 */ });
+/* 연호 스튜디오 — 서비스워커
+   캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
+   → 아이콘·매니페스트·3D 동물 아바타를 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
+const CACHE = 'yh-studio-v7.4.1-2026-12-01-3d-pets';
+
+/* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
+const PETS = [
+  'img/pet-tiger.webp',
+  'img/pet-cat.webp',
+  'img/pet-dog.webp',
+  'img/pet-bunny.webp',
+  'img/pet-capybara.webp',
+  'img/pet-panda.webp',
+  'img/pet-quokka.webp',
+  'img/pet-redpanda.webp',
+  'img/pet-otter.webp',
+  'img/pet-penguin.webp',
+  'img/pet-alpaca.webp'
+];
+
+self.addEventListener('install', function (e) {
+  self.skipWaiting();
+  e.waitUntil((async function () {
+    try {
+      const c = await caches.open(CACHE);
+      /* 하나가 실패해도 설치가 멈추지 않게 */
+      await Promise.all(PETS.map(function (p) {
+        return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
+      }));
+    } catch (err) { /* noop */ }
+  })());
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil((async function () {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    } catch (err) { /* noop */ }
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('fetch', function (e) {
+  /* 오프라인이면 미리 받아 둔 그림·화면을, 온라인이면 최신을 그대로 */
+  if (self.navigator && self.navigator.onLine === false) {
+    e.respondWith(caches.match(e.request).then(function (hit) { return hit || fetch(e.request); }));
+  }
+});
