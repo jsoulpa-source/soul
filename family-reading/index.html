@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="독서불꽃">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-build" content="family-reading-v8-2026-11-29-reading-order">
+<meta name="app-build" content="family-reading-v9-2026-11-30-samgukji-quiz">
 <style>
 /* ============ 기본 ============ */
 :root{
@@ -1624,6 +1624,46 @@ a{color:inherit}
 .sg-cta-hint{margin:0;text-align:center;font-size:10.8px;font-weight:700;color:#AC9180;line-height:1.55;word-break:keep-all}
 .sg-empty{padding:22px 14px;text-align:center;font-size:12.6px;font-weight:800;color:#A08870;background:#FFFDF7;
   border:1.5px dashed #E4D0B0;border-radius:18px;line-height:1.6;word-break:keep-all}
+/* 📖 오늘의 삼국지 퀴즈 — 회차 맨 아래 객관식 2문제 */
+.sg-quiz{margin-top:20px;padding:14px 13px 15px;border-radius:20px;background:linear-gradient(180deg,#FFFDF6,#FFF6E7);
+  border:1px solid #EFD9B8;box-shadow:0 10px 24px rgba(150,110,60,.10)}
+.sg-quiz[hidden]{display:none}
+.sg-qhead{display:flex;align-items:flex-start;gap:9px;padding:0 2px}
+.sg-qhead .ico{flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:18px;
+  background:linear-gradient(180deg,#FFE9C8,#FBD9A9);border:1px solid #EFC98E}
+.sg-qhead h3{margin:0;font-size:14.6px;font-weight:900;letter-spacing:-.03em;color:#7A4622;word-break:keep-all}
+.sg-qhead p{margin:2px 0 0;font-size:11.2px;font-weight:800;color:#9A7A55;line-height:1.5;word-break:keep-all}
+.sg-qscore{flex:0 0 auto;margin-left:auto;padding:4px 9px;border-radius:999px;background:#FFF3DC;border:1px solid #EFD9B4;
+  font-size:10.8px;font-weight:900;color:#8A6440;white-space:nowrap}
+.sg-qscore.perfect{background:linear-gradient(180deg,#DCF3E3,#C6EBD3);border-color:#A9D9BA;color:#2F6B4C}
+.sg-qlist{list-style:none;display:grid;gap:11px;margin:12px 0 0;padding:0}
+.sg-q{padding:12px 12px 11px;border-radius:16px;background:#fff;border:1px solid #EED9B8;box-shadow:0 3px 0 rgba(140,90,59,.06)}
+.sg-qtext{margin:0 0 9px;display:flex;gap:7px;font-size:13.4px;font-weight:900;line-height:1.55;color:#3C2C1E;
+  letter-spacing:-.02em;word-break:keep-all}
+.sg-qno{flex:0 0 auto;width:20px;height:20px;margin-top:1px;border-radius:50%;display:grid;place-items:center;
+  font-size:11px;font-weight:900;color:#fff;background:linear-gradient(180deg,#F5A86B,#E8874C)}
+.sg-opts{display:grid;gap:6px}
+.sg-opt{position:relative;display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;cursor:pointer;
+  padding:9px 11px;border-radius:12px;background:#FFFDF8;border:1.5px solid #EBD6B4;color:#4A3524;
+  font:inherit;font-size:12.6px;font-weight:800;line-height:1.5;word-break:keep-all;transition:background .15s,border-color .15s,opacity .15s}
+.sg-opt:active{transform:scale(.99)}
+.sg-okey{flex:0 0 auto;width:18px;height:18px;margin-top:1px;border-radius:50%;display:grid;place-items:center;
+  font-size:10.2px;font-weight:900;color:#9A7448;background:#FBF0DE;border:1px solid #EBD6B4}
+.sg-opt.correct{background:#E9F8EE;border-color:#8FD3A8;color:#22623F}
+.sg-opt.correct .sg-okey{background:#5FBE84;border-color:#5FBE84;color:#fff}
+.sg-opt.wrong{background:#FDECEC;border-color:#F0A9A9;color:#9B3535}
+.sg-opt.wrong .sg-okey{background:#E77878;border-color:#E77878;color:#fff}
+.sg-opt.dim{opacity:.5}
+.sg-opt.locked{cursor:default}
+.sg-exp{margin-top:9px;padding:10px 11px;border-radius:12px;background:#EFF6EA;border:1px dashed #C3DEB7;
+  font-size:11.9px;font-weight:800;line-height:1.62;color:#38603A;word-break:keep-all}
+.sg-exp[hidden]{display:none}
+.sg-exp b{display:inline-flex;align-items:center;gap:4px;margin-bottom:3px;font-size:11px;color:#2F6B4C}
+.sg-exp p{margin:0}
+.sg-exp .again{margin-top:7px;border:0;background:transparent;padding:0;font:inherit;font-size:10.8px;font-weight:900;
+  color:#7C8B6A;text-decoration:underline;cursor:pointer}
+.sg-qdone{margin:11px 2px 0;text-align:center;font-size:12px;font-weight:900;color:#8A4E22}
+.sg-qdone[hidden]{display:none}
 @media (min-width:620px){
   .sg-wrap{max-width:540px;margin:0 auto}
   .sg-title{font-size:22px}
@@ -2228,6 +2268,9 @@ a{color:inherit}
         <div class="sg-flow" id="sg-flow">
           <p class="sg-empty">🍑 오늘의 삼국지를 펼치는 중이에요…</p>
         </div>
+
+        <!-- 회차 맨 아래 — 그날 만화 내용을 확인하는 객관식 퀴즈 (Firebase quiz 데이터가 있을 때만) -->
+        <section class="sg-quiz" id="sg-quiz" aria-label="오늘의 삼국지 퀴즈" hidden></section>
 
         <div class="sg-end" id="sg-end"></div>
 
@@ -5183,7 +5226,9 @@ a{color:inherit}
      · 실시간 : fetch 스트림(Accept: text/event-stream) — Firebase REST 스트리밍.
                 EventSource는 Accept 헤더를 바꿀 수 없어 Firebase가 스트림을 열어 주지 않으므로
                 fetch로 직접 읽고, 막히면 4초 폴링으로 조용히 내려갑니다.
-     · 쓰기   : 바뀐 곳만 PATCH(다중 경로 업데이트) — 두 기기가 서로의 기록을 덮어쓰지 않게.
+     · 쓰기   : 이 앱이 가진 키만 골라 PATCH(다중 경로 업데이트) — 두 기기가 서로의 기록을 덮어쓰지 않게.
+                방 전체를 PUT 하는 일은 없습니다. samgukji_episodes 처럼 다른 곳이 올리는
+                노드는 읽기 전용이라 절대 지우거나 고치지 않습니다.
      설정은 localStorage에 남겨 두어 앱을 다시 열어도 그대로 이어집니다. */
   window.__firebaseAdapter = (function () {
     var LS_KEY = 'kidsReadingFirebase.v1';
@@ -5289,6 +5334,24 @@ a{color:inherit}
       });
     }
 
+    /* ---------- 남의 노드는 건드리지 않기 ----------
+       민정 님 피클이 samgukji_episodes 에 회차(그림·퀴즈)를 올려 줍니다.
+       이 앱이 아는 데이터가 아니므로, 방을 통째로 덮어쓰거나(PUT) 없는 키를 지우면
+       연재분이 사라집니다. 그래서 읽기 전용 노드는 늘 빼고, 이 앱이 가진 키만 씁니다. */
+    var READ_ONLY_ROOTS = { samgukji_episodes: 1 };
+    function isReadOnlyPath(path) {
+      var head = String(path || '').split('/')[0];
+      return !!READ_ONLY_ROOTS[head];
+    }
+    function ownOnly(o) {
+      var out = {};
+      Object.keys(o || {}).forEach(function (k) {
+        if (READ_ONLY_ROOTS[k]) return;
+        out[k] = o[k];
+      });
+      return out;
+    }
+
     /* ---------- 쓰기 ---------- */
     function request(method, body) {
       return fetch(endpoint(), {
@@ -5311,29 +5374,38 @@ a{color:inherit}
       var next;
       try { next = JSON.parse(raw); } catch (e) { return; }
       if (!next || typeof next !== 'object') return;
+      /* 이 앱이 가진 키만 — 남의 노드(samgukji_episodes)는 후보에서 아예 빼 둡니다. */
+      var mine = ownOnly(next);
+      /* 서버에 이미 있던, 이 앱이 아는 키하고만 견줍니다.
+         이 앱이 모르는 키는 비교 대상에 없으니 '지우기(null)'가 만들어지지 않습니다. */
+      var base = {};
+      Object.keys(mine).forEach(function (k) {
+        if (mirror && Object.prototype.hasOwnProperty.call(mirror, k) && !isReadOnlyPath(k)) base[k] = mirror[k];
+      });
       var diff = {};
-      if (mirror) diffPaths(mirror, next, '', diff);
+      diffPaths(base, mine, '', diff);
       Object.keys(diff).forEach(function (k) { if (k === '_meta' || k.indexOf('_meta/') === 0) delete diff[k]; });
       var keys = Object.keys(diff);
-      var full = !mirror || keys.length > 240;
-      if (full) { diff = {}; diffPaths({}, next, '', diff); }
+      var full = !mirror || !Object.keys(base).length || keys.length > 240;
+      if (full) { diff = {}; diffPaths({}, mine, '', diff); }
       var body = {}, bad = false;
       Object.keys(diff).forEach(function (k) {
+        if (isReadOnlyPath(k)) { bad = true; return; }
         if (/[.#$\[\]]/.test(k)) { bad = true; return; }
         body[k] = diff[k];
       });
-      var method = 'PATCH';
-      if (full || bad) { method = 'PUT'; body = next; }
-      body = body || {};
-      if (method === 'PATCH') {
-        body['_meta/updatedAt'] = nowISO();
-        body['_meta/updatedBy'] = deviceTag();
-      } else {
-        body._meta = Object.assign({}, (body._meta && typeof body._meta === 'object') ? body._meta : {}, { updatedAt: nowISO(), updatedBy: deviceTag() });
+      if (bad) {
+        /* 경로에 못 쓰는 글자가 섞였을 때도 방 뿌리 PUT 은 금지 —
+           이 앱의 키만 통째로 담아 PATCH 합니다(남의 노드는 그대로 남습니다). */
+        body = {};
+        Object.keys(mine).forEach(function (k) { if (!isReadOnlyPath(k)) body[k] = mine[k]; });
       }
+      body = body || {};
+      body['_meta/updatedAt'] = nowISO();
+      body['_meta/updatedBy'] = deviceTag();
       if (!Object.keys(body).length) return;
       writing = true;
-      request(method, body).then(function () {
+      request('PATCH', body).then(function () {
         writing = false;
         info.writes++;
         info.lastSyncAt = nowISO();
@@ -11540,6 +11612,7 @@ a{color:inherit}
      · 그림·대사는 samgukji/episodes-data.js 에 들어 있는 1화(12컷)를 그대로 씁니다.
      · 가족 Firebase 의 samgukji_episodes 노드에 새 회차가 생기면 읽어서(GET)
        화수 순서로 합쳐 보여 줍니다. → 이 코드에는 Firebase 로 쓰는 부분이 없습니다.
+     · 회차에 quiz(객관식 문제·보기·정답·해설)가 실려 오면 만화 맨 아래에 퀴즈로 그립니다.
      · 인터넷이 없거나 노드가 비어 있어도 기본 1화는 늘 깔끔하게 보입니다. */
   var SG_LS = 'kidsreading.samgukji.v1';
   var sg = { ep: 0, idx: 0, io: null, dataAt: 0 };
@@ -11676,6 +11749,25 @@ a{color:inherit}
     }
     if (flow) flow.innerHTML = h;
 
+    /* 회차 맨 아래 — 그날 만화 퀴즈 (quiz 데이터가 없는 회차는 통째로 숨김) */
+    var qbox = document.getElementById('sg-quiz');
+    if (qbox) {
+      var qh = sgQuizHTML(ep);
+      if (qh) {
+        qbox.innerHTML = qh;
+        qbox.hidden = false;
+        (ep.quiz || []).forEach(function (q, qi) {
+          var li = qbox.querySelector('.sg-q[data-sg-q="' + qi + '"]');
+          var p = sgQuizPicks(ep.no)[qi];
+          if (li && p != null) sgQuizPaintQ(li, q, p);
+        });
+        sgQuizPaintScore(ep);
+      } else {
+        qbox.innerHTML = '';
+        qbox.hidden = true;
+      }
+    }
+
     /* 끝 — 인물 돋보기 + 다음 화 예고 */
     var eh = '<div class="sg-done"><span>🎉</span><div>제' + ep.no + '화 「' + sgEsc(ep.title) + '」를 끝까지 읽었어요!</div></div>';
     if (ep.people && ep.people.length) {
@@ -11700,6 +11792,131 @@ a{color:inherit}
 
     sgPaint(ep);
     sgObserve(ep);
+  }
+
+  /* ---------- 📖 회차 퀴즈 (문제 · 보기 4개 · 정답 · 해설) ----------
+     민정 님이 Firebase samgukji_episodes 의 각 회차에 함께 실어 주는 quiz 데이터를 그대로 그립니다.
+     푼 결과는 회차·사람별로 이 기기에 저장해 두었다가 다시 열어도 그대로 보여 줍니다.
+     (Firebase 에는 아무것도 쓰지 않습니다 — 회차 노드는 읽기 전용이에요.) */
+  function sgEpNow() {
+    var eps = sgData().eps || [], i;
+    for (i = 0; i < eps.length; i++) if (eps[i].no === sg.ep) return eps[i];
+    return eps[0] || null;
+  }
+  function sgQuizPicks(no) {
+    var o = sgStore();
+    var mine = (o.quiz && o.quiz[sgWho()] && o.quiz[sgWho()][String(no)]) || {};
+    var p = mine.picked;
+    return (p && typeof p === 'object') ? p : {};
+  }
+  function sgQuizPick(no, qi, oi) {
+    sgStoreSet(function (o) {
+      o.quiz = (o.quiz && typeof o.quiz === 'object') ? o.quiz : {};
+      var who = sgWho();
+      o.quiz[who] = (o.quiz[who] && typeof o.quiz[who] === 'object') ? o.quiz[who] : {};
+      var rec = (o.quiz[who][String(no)] && typeof o.quiz[who][String(no)] === 'object') ? o.quiz[who][String(no)] : {};
+      rec.picked = (rec.picked && typeof rec.picked === 'object') ? rec.picked : {};
+      rec.picked[qi] = oi;
+      rec.at = new Date().toISOString();
+      o.quiz[who][String(no)] = rec;
+    });
+  }
+  function sgQuizClear(no, qi) {
+    sgStoreSet(function (o) {
+      var who = sgWho();
+      var rec = o.quiz && o.quiz[who] && o.quiz[who][String(no)];
+      if (!rec || !rec.picked) return;
+      try { delete rec.picked[qi]; } catch (e) { /* noop */ }
+    });
+  }
+  function sgQuizScore(ep) {
+    var picks = sgQuizPicks(ep.no), done = 0, right = 0;
+    (ep.quiz || []).forEach(function (q, i) {
+      if (picks[i] == null) return;
+      done++;
+      if (Number(picks[i]) === q.answerIndex) right++;
+    });
+    return { done: done, right: right, total: (ep.quiz || []).length };
+  }
+  function sgQuizHTML(ep) {
+    var qs = ep.quiz || [];
+    if (!qs.length) return '';
+    var picks = sgQuizPicks(ep.no), sc = sgQuizScore(ep);
+    var h = '<div class="sg-qhead"><span class="ico">📖</span>' +
+              '<div><h3>오늘의 삼국지 퀴즈</h3>' +
+              '<p>오늘 읽은 만화에서 ' + qs.length + '문제! 보기를 눌러 답해 보세요</p></div>' +
+              '<span class="sg-qscore" id="sg-qscore">' + (sc.done ? sc.right : 0) + ' / ' + sc.total + '</span>' +
+            '</div><ol class="sg-qlist">';
+    qs.forEach(function (q, qi) {
+      var picked = picks[qi];
+      var answered = picked != null;
+      h += '<li class="sg-q" data-sg-q="' + qi + '">' +
+             '<p class="sg-qtext"><span class="sg-qno">' + (qi + 1) + '</span><span>' + sgEsc(q.question) + '</span></p>' +
+             '<div class="sg-opts">';
+      q.options.forEach(function (opt, oi) {
+        var cls = 'sg-opt' + (answered ? ' locked' : '');
+        if (answered) {
+          if (oi === q.answerIndex) cls += ' correct';
+          else if (oi === Number(picked)) cls += ' wrong';
+          else cls += ' dim';
+        }
+        h += '<button class="' + cls + '" type="button" data-sg-q="' + qi + '" data-sg-o="' + oi + '"' +
+             (answered ? ' aria-disabled="true"' : '') + '>' +
+             '<span class="sg-okey">' + (oi < 26 ? String.fromCharCode(65 + oi) : (oi + 1)) + '</span>' +
+             '<span class="sg-otext" data-sg-t="1">' + sgEsc(opt) + '</span></button>';
+      });
+      h += '</div><div class="sg-exp"' + (answered ? '' : ' hidden') + '></div></li>';
+    });
+    h += '</ol><p class="sg-qdone" id="sg-qdone" hidden></p>';
+    return h;
+  }
+  /* 한 문제만 그 자리에서 칠합니다 — 다시 그리지 않아 스크롤이 튀지 않게 */
+  function sgQuizPaintQ(li, q, picked) {
+    if (!li || !q) return;
+    var answered = picked != null;
+    var opts = li.querySelectorAll('.sg-opt'), i;
+    for (i = 0; i < opts.length; i++) {
+      var b = opts[i], oi = Number(b.getAttribute('data-sg-o'));
+      var txt = b.querySelector('.sg-otext');
+      var base = b.getAttribute('data-sg-base');
+      if (base == null) { base = txt ? txt.textContent : ''; b.setAttribute('data-sg-base', base); }
+      if (txt) txt.textContent = base;
+      b.className = 'sg-opt';
+      b.removeAttribute('aria-disabled');
+      if (answered) {
+        b.setAttribute('aria-disabled', 'true');
+        if (oi === q.answerIndex) { b.className += ' correct locked'; if (txt) txt.textContent = base + ' ✓'; }
+        else if (oi === Number(picked)) { b.className += ' wrong locked'; if (txt) txt.textContent = base + ' ✗'; }
+        else b.className += ' dim locked';
+      }
+    }
+    var exp = li.querySelector('.sg-exp');
+    if (!exp) { exp = document.createElement('div'); exp.className = 'sg-exp'; li.appendChild(exp); }
+    if (!answered) { exp.hidden = true; exp.innerHTML = ''; return; }
+    var ok = Number(picked) === q.answerIndex;
+    exp.hidden = false;
+    exp.innerHTML = '<b>' + (ok ? '✅ 정답이에요!' : '💡 정답은 「' + sgEsc(q.options[q.answerIndex]) + '」') + '</b>' +
+      (q.explanation ? '<p>' + sgEsc(q.explanation) + '</p>' : '') +
+      '<button class="again" type="button" data-sg-again="' + li.getAttribute('data-sg-q') + '">🔄 다시 풀기</button>';
+  }
+  function sgQuizPaintScore(ep) {
+    var root = document.getElementById('sg-quiz');
+    if (!root || !ep) return;
+    var sc = sgQuizScore(ep);
+    var chip = document.getElementById('sg-qscore');
+    if (chip) {
+      chip.textContent = (sc.done ? sc.right : 0) + ' / ' + sc.total;
+      chip.className = 'sg-qscore' + ((sc.total && sc.done === sc.total && sc.right === sc.total) ? ' perfect' : '');
+    }
+    var done = document.getElementById('sg-qdone');
+    if (!done) return;
+    if (sc.total && sc.done === sc.total) {
+      done.hidden = false;
+      done.textContent = '🎉 오늘의 퀴즈 ' + sc.total + '문제를 다 풀었어요!' + (sc.right === sc.total ? ' 전부 맞았어요! 👏' : '');
+    } else {
+      done.hidden = true;
+      done.textContent = '';
+    }
   }
 
   function sgObserve(ep) {
@@ -11730,6 +11947,28 @@ a{color:inherit}
     root.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
+      var ag = t.closest('[data-sg-again]');
+      if (ag) {
+        var qa = Number(ag.getAttribute('data-sg-again'));
+        var ea = sgEpNow();
+        if (!ea || !ea.quiz || !ea.quiz[qa]) return;
+        sgQuizClear(ea.no, qa);
+        sgQuizPaintQ(ag.closest('.sg-q'), ea.quiz[qa], null);
+        sgQuizPaintScore(ea);
+        return;
+      }
+      var ob = t.closest('[data-sg-o]');
+      if (ob) {
+        if (ob.classList.contains('locked')) return;
+        var qn = Number(ob.getAttribute('data-sg-q'));
+        var on = Number(ob.getAttribute('data-sg-o'));
+        var eq = sgEpNow();
+        if (!eq || !eq.quiz || !eq.quiz[qn]) return;
+        sgQuizPick(eq.no, qn, on);
+        sgQuizPaintQ(ob.closest('.sg-q'), eq.quiz[qn], on);
+        sgQuizPaintScore(eq);
+        return;
+      }
       var eb = t.closest('[data-sg-ep]');
       if (eb) {
         var no = Number(eb.getAttribute('data-sg-ep')) || 0;
