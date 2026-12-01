@@ -20041,6 +20041,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     wire();
     renderHome();
     showView('home');
+    /* ?go=rap — 홈 화면에 추가해 두고 누르면 바로 훈련소로 (플레이어 ?go=player 와 같은 결) */
+    try {
+      var go = (new URLSearchParams(location.search).get('go') || '').toLowerCase();
+      if (go === 'rap' || go === 'flow' || go === 'trainer') setTimeout(openRap, 60);
+    } catch (e) { /* noop */ }
   }
 
   window.VP = window.VP || {};
