@@ -3625,11 +3625,12 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .pf-items{position:absolute; inset:-6px; pointer-events:none; z-index:3}
 .pf-items i{position:absolute; font-style:normal; font-size:19px; line-height:1;
   filter:drop-shadow(0 3px 6px rgba(20,8,40,.45))}
-.it-glasses{left:50%; top:37%; transform:translate(-50%,-50%); font-size:27px}
-.it-headset{left:50%; top:1%; transform:translate(-50%,0); font-size:23px}
-.it-chain{left:50%; top:79%; transform:translate(-50%,-50%); font-size:20px}
-.it-guitar{left:-2%; top:58%; transform:translateY(-50%); font-size:24px}
-.it-crown{left:76%; top:-9%; font-size:24px}
+/* .pf-items i 보다 우선하도록 선택자를 .pf-items .it-* 로 (아이템이 작게 그려지던 문제) */
+.pf-items .it-glasses{left:50%; top:36%; transform:translate(-50%,-50%); font-size:34px}
+.pf-items .it-headset{left:50%; top:0; transform:translate(-50%,0); font-size:26px}
+.pf-items .it-chain{left:50%; top:80%; transform:translate(-50%,-50%); font-size:22px}
+.pf-items .it-guitar{left:-4%; top:58%; transform:translateY(-50%); font-size:28px}
+.pf-items .it-crown{left:74%; top:-11%; font-size:28px}
 /* 무대 위 진화 배지는 작게 (그림을 가리지 않게) */
 .pf-stage .pet-bd{width:30%; height:30%; min-width:18px; min-height:18px; font-size:11px;
   right:-3%; bottom:-1%}
