@@ -759,9 +759,9 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:3px solid var(
 /* =====================================================================
    v2.4 · 🏠 모드 선택 홈 + 🥁 리듬 연습
    ===================================================================== */
-.home{position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center;
+.home{position:fixed; inset:0; z-index:300; display:flex; align-items:flex-start; justify-content:center;
   padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
-  overflow:auto; overscroll-behavior:contain;
+  overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
   background:
     radial-gradient(680px 420px at 50% -10%, rgba(168,85,247,.20), rgba(168,85,247,0) 62%),
     radial-gradient(520px 360px at 108% 12%, rgba(236,72,153,.14), rgba(236,72,153,0) 60%),
@@ -1279,8 +1279,10 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:3px solid var(
   clip:rect(0 0 0 0); white-space:nowrap; border:0}
 
 /* ---------- 홈 엠블럼 ---------- */
+/* v8.0.1 — 세로 가운데 정렬 대신 margin:auto — 내용이 화면보다 길어도
+   위쪽(연호 스튜디오 아치 · 호랑이 머리)이 잘리지 않고 그대로 스크롤된다 */
 .home .hm-in{width:100%; max-width:430px; display:flex; flex-direction:column; align-items:center;
-  gap:9px; padding:0}
+  gap:9px; padding:0; margin:auto}
 @media (min-width:720px){ .home .hm-in{max-width:470px} }
 
 .home .hm-emblem{position:relative; width:100%; display:flex; flex-direction:column; align-items:center;
@@ -2348,6 +2350,15 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
   border:1px solid #efe6d4; box-shadow:0 12px 26px -18px rgba(90,60,140,.5), inset 0 1px 0 #fff;
 }
 .home .hm-links .hlt{display:flex; align-items:center; gap:6px; font-size:9.5px; font-weight:900; letter-spacing:.02em; color:#8a7a58; padding:0 2px 1px}
+/* v8.0.1 — 안내 머리줄을 접기·펼치기 버튼으로 (기본은 접힘) */
+.home .hm-links button.hlt{width:100%; border:0; background:none; font-family:inherit; text-align:left; cursor:pointer;
+  padding:3px 2px 4px; -webkit-tap-highlight-color:transparent}
+.home .hm-links button.hlt:active{opacity:.7}
+.home .hm-links .hlt-ch{font-style:normal; font-size:9px; line-height:1; color:#b09a6d;
+  transition:transform .18s ease; transform-origin:50% 45%}
+.home .hm-links[data-open="1"] .hlt-ch{transform:rotate(180deg)}
+.home .hm-links .hml-body{display:flex; flex-direction:column; gap:6px}
+.home .hm-links[data-open="0"] .hml-body{display:none}
 .home .hm-links .hlt::after{content:''; flex:1; height:1px; background:linear-gradient(90deg,rgba(200,164,92,.45),rgba(200,164,92,0))}
 .home .hm-link{display:flex; align-items:center; gap:9px; min-height:44px; padding:0 11px; border-radius:13px;
   text-decoration:none; color:inherit; background:#fff; border:1px solid #ece3f6;
@@ -3588,7 +3599,13 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .pf-hero2{display:flex; flex-direction:column; gap:8px; padding:10px; border-radius:22px; background:#fff;
   border:1px solid #ece2fb; box-shadow:0 16px 30px -26px rgba(64,32,130,.75)}
 .pf-stage{position:relative; height:152px; border-radius:16px; overflow:hidden; display:grid; place-items:center;
+  --pf-pet:124px;
   border:1px solid #e7dbfa; transition:background .3s ease}
+/* 폴드·태블릿처럼 넓은 무대에서는 펫도 같이 키운다 (아이템은 같은 박스 기준이라 그대로 붙어 있음) */
+@media (min-width:560px){
+  .pf-stage{height:198px; --pf-pet:158px}
+  .pf-stage .pet-bd{width:30%; height:30%; min-width:22px; min-height:22px; font-size:13px}
+}
 .pf-stage::after{content:''; position:absolute; left:0; right:0; bottom:0; height:34%; pointer-events:none;
   background:linear-gradient(to top, rgba(20,10,40,.30), rgba(20,10,40,0))}
 .st-room{background:
@@ -3622,19 +3639,21 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
   animation:goldPulse 3.4s ease-in-out infinite}
 @keyframes lzr{from{transform:translateX(-14px) rotate(-1.2deg)}to{transform:translateX(14px) rotate(1.2deg)}}
 @keyframes goldPulse{0%,100%{opacity:.85}50%{opacity:1}}
-.pf-petwrap{position:relative; z-index:2; width:118px; height:118px; display:grid; place-items:center}
-.pf-stage .pf-av{width:112px; height:112px; border-radius:26px; border:0; background:transparent;
+.pf-petwrap{position:relative; z-index:2; width:var(--pf-pet); height:var(--pf-pet); display:grid; place-items:center}
+.pf-stage .pf-av{width:calc(var(--pf-pet) - 4px); height:calc(var(--pf-pet) - 4px); border-radius:26px; border:0; background:transparent;
   box-shadow:none; overflow:visible}
 .pf-stage .pf-av.pf-av2,.pf-stage .pf-av.pf-av3{box-shadow:none}
-.pf-items{position:absolute; inset:-6px; pointer-events:none; z-index:3}
+/* v8.0.1 — 장착 아이템은 무대 전체가 아니라 ‘펫 고정 박스(--pf-pet)’ 기준(%).
+   화면이 390이든 폴드 768이든 펫과 아이템의 거리가 늘 같다. */
+.pf-items{position:absolute; inset:0; pointer-events:none; z-index:3}
 .pf-items i{position:absolute; font-style:normal; font-size:19px; line-height:1;
   filter:drop-shadow(0 3px 6px rgba(20,8,40,.45))}
 /* .pf-items i 보다 우선하도록 선택자를 .pf-items .it-* 로 (아이템이 작게 그려지던 문제) */
-.pf-items .it-glasses{left:50%; top:36%; transform:translate(-50%,-50%); font-size:34px}
-.pf-items .it-headset{left:50%; top:0; transform:translate(-50%,0); font-size:26px}
-.pf-items .it-chain{left:50%; top:80%; transform:translate(-50%,-50%); font-size:22px}
-.pf-items .it-guitar{left:-4%; top:58%; transform:translateY(-50%); font-size:28px}
-.pf-items .it-crown{left:74%; top:-11%; font-size:28px}
+.pf-items .it-glasses{left:50%; top:29%; transform:translate(-50%,-50%); font-size:calc(var(--pf-pet) * .30)}
+.pf-items .it-headset{left:50%; top:13%; transform:translate(-50%,-50%); font-size:calc(var(--pf-pet) * .23)}
+.pf-items .it-chain{left:50%; top:60%; transform:translate(-50%,-50%); font-size:calc(var(--pf-pet) * .17)}
+.pf-items .it-guitar{left:9%; top:63%; transform:translate(-50%,-50%); font-size:calc(var(--pf-pet) * .25)}
+.pf-items .it-crown{left:50%; top:1%; transform:translate(-50%,-50%); font-size:calc(var(--pf-pet) * .24)}
 /* 무대 위 진화 배지는 작게 (그림을 가리지 않게) */
 .pf-stage .pet-bd{width:30%; height:30%; min-width:18px; min-height:18px; font-size:11px;
   right:-3%; bottom:-1%}
@@ -3778,7 +3797,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.0</span>
+      <span class="buildtag" id="buildTag">v8.0.1</span>
     </div>
   </header>
 
@@ -4114,20 +4133,23 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
       <div class="hm-tip">💡 홈 화면에 추가하면 앱처럼 열려요 — 주소 끝에 <b>?go=player</b> 를 붙여 저장하면 누르자마자 플레이어!</div>
     </div>
 
-    <!-- v6.1 · 📍 연호 스튜디오 안내 · 레슨 문의 (네이버 1순위 → 구글) -->
-    <div class="hm-links" id="hmLinks" aria-label="연호 스튜디오 안내와 레슨 문의">
-      <div class="hlt">📍 연호 스튜디오 안내 · 레슨 문의</div>
+    <!-- v6.1 · 📍 연호 스튜디오 안내 · 레슨 문의 (네이버 1순위 → 구글)
+         v8.0.1 — 기본은 접힘. 머리줄을 누르면 네이버 · 구글 플레이스가 펼쳐진다 -->
+    <div class="hm-links" id="hmLinks" data-open="0" aria-label="연호 스튜디오 안내와 레슨 문의">
+      <button class="hlt" id="hmLinksT" type="button" aria-expanded="false" aria-controls="hmLinksBody">📍 연호 스튜디오 안내 · 레슨 문의<i class="hlt-ch" aria-hidden="true">▼</i></button>
+      <div class="hml-body" id="hmLinksBody">
       <a class="hm-link naver" href="https://naver.me/FzSE5UYm" target="_blank" rel="noopener">
         <i aria-hidden="true">📍</i><b>네이버 플레이스</b><span>전화 · 레슨 문의 ›</span>
       </a>
       <a class="hm-link google" href="https://share.google/PFbTiAA7LF1qyAWVW" target="_blank" rel="noopener">
         <i aria-hidden="true">🗺️</i><b>구글 플레이스</b><span>지도 · 길찾기 ›</span>
       </a>
+      </div>
     </div>
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.0 · 🥁 랩 박자 훈련소 · 🎯 사전 레벨 테스트 · 🎤 레전드 아티스트 · 🌍 힙합 세계관</div>
+    <div class="hm-foot">v8.0.1 · 🥁 랩 박자 훈련소 · 🎯 사전 레벨 테스트 · 🎤 레전드 아티스트 · 🌍 힙합 세계관</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -4480,11 +4502,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
       <div class="rt-nextrow"><button class="rt-btn ghost" id="rtP3Prev" type="button">← ② 기둥</button><button class="rt-btn wide primary" id="rtP3Next" type="button">④ 장르별 6종 곡 연습 →</button></div>
     </div>
     <div class="rt-pg" id="rtP4" data-pg="4">
-      <div class="rt-pghd"><span class="num">4</span><div class="tx"><b>🎵 장르별 6종 곡 연습</b><span>① 샘플 듣기 → ② 보고 따라 찍기 → ③ 귀로 찍기</span></div></div>
-<div class="rt-lead">
-      <span class="rt-lead-ico">🐯</span>
-      <div><b>장르를 골라 3단계로!</b><span>① 샘플 듣기 → ② 보고 따라 찍기 → ③ 귀로 듣고 찍기</span></div>
-    </div>
+      <div class="rt-pghd"><span class="num">4</span><div class="tx"><b>🎵 장르별 6종 곡 연습</b><span>① 원곡·리듬 듣기 → ② 악보 보고 치기 → ③ 귀로만 맞추기</span></div></div>
       <div class="rt-cards" id="rtCards"></div>
 <p class="rt-note">🔊 소리는 이 기기에서 직접 만들어요 · 진행은 이 기기에 저장돼요<br>예시 곡의 ▶ 유튜브는 새 탭에서 열려요</p>
       <div class="rt-nextrow"><button class="rt-btn ghost" id="rtP4Prev" type="button">← ③ 킥 장르</button><button class="rt-btn wide primary" id="rtP4Next" type="button">⑤ 필수 필인 →</button></div>
@@ -10917,6 +10935,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     nbStop();
     stopAudio();
     try { flStop(); } catch (e) { /* noop */ }
+    /* v8.0.1 — 마지막 페이지(⑤ 필수 필인)까지 왔으면 리듬 코스는 끝까지 한 것 */
+    if (n === BOOK.max) {
+      try { document.dispatchEvent(new CustomEvent('yh:rhythm-lastpage')); } catch (e) { /* noop */ }
+    }
     return n;
   }
 
@@ -15773,7 +15795,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         start() { openRhythm(); if (VP.rhythm) { VP.rhythm.open('pop', 1); tap('#rtSpeed .rt-sp[data-sp="0.7"]'); } }
       },
       {
-        n: 4, em: '🦶', title: '킥 위치만 바꿔 보는 록·R&B', sub: '기둥은 그대로, 킥만 옮기기', min: 5,
+        n: 4, em: '🦶', title: "킥의 위치로 정해지는 '장르'", sub: '기둥은 그대로, 킥만 옮기기', min: 5,
         goal: '하이햇·스네어 기둥은 고정한 채 킥 위치만 바꿔 장르 느낌을 만들어요.',
         bar: '킥 칩을 눌러 록·힙합·하우스로 바꿔 보기',
         how: ['킥 칩(팝 · 록 · 힙합 · 하우스)을 하나씩 눌러 보세요.', '기둥(하이햇·스네어)이 그대로인데 킥만 옮겨도 완전히 다른 곡처럼 들려요.', '마음에 드는 그루브를 찾았으면 ✓ 완료!'],
@@ -16069,6 +16091,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function showBar(L) {
     const bar = $('#dlBar');
     if (!bar) return;
+    /* v8.0.1 — 🥁 리듬 연습에는 하단 플로팅 바를 띄우지 않는다.
+       (✕ 가 홈/뒤로가기로 오해되던 문제 · 레슨 중 완료 팝업도 없앰)
+       리듬 완료는 ⑤ 필인까지 다 했을 때 자동으로 기록된다. */
+    if (DL.track === 'rhythm') {
+      bar.hidden = true;
+      document.body.classList.remove('dl-bar-on');
+      return;
+    }
     $('#dlBarEm').textContent = L.em;
     $('#dlBarTitle').textContent = (DL.track === 'rhythm' ? '리듬 ' : '화음 ') + L.n + '강 · ' + L.title;
     $('#dlBarMission').textContent = L.bar;
@@ -16164,6 +16194,25 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); };
 
     on('#modeDaily', 'click', showDaily);
+
+    /* v8.0.1 · 📍 연호 스튜디오 안내 · 레슨 문의 — 기본은 접힘, 머리줄을 누르면 펼침 */
+    const lnkWrap = $('#hmLinks'), lnkHead = $('#hmLinksT');
+    if (lnkWrap && lnkHead) lnkHead.addEventListener('click', () => {
+      const open = lnkWrap.getAttribute('data-open') === '1';
+      lnkWrap.setAttribute('data-open', open ? '0' : '1');
+      lnkHead.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+
+    /* v8.0.1 · 🥁 리듬 — ⑤ 필인까지 다 하면 그 레슨을 완료로 기록 (하단 바 없이) */
+    document.addEventListener('yh:rhythm-lastpage', () => {
+      const a = DL.active;
+      if (!a || a.track !== 'rhythm') return;
+      if (doneOf('rhythm', a.n)) return;
+      markDone('rhythm', a.n, true);
+      try {
+        if (window.YHNav && YHNav.toast) YHNav.toast('🎉 리듬 ' + a.n + '강 — 필인까지 다 했어요! 완료로 기록했어요', 2600);
+      } catch (e) { /* noop */ }
+    });
     on('#modeStudio', 'click', showStudio);
     on('#studioBack', 'click', resetHomeView);
     on('#dlHomeBtn', 'click', () => {
@@ -17233,6 +17282,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 #rapRoot.rfl .rfl-plan em{margin-left:auto; font-style:normal; font-size:9px; font-weight:900; color:#a79dc2}
 #rapRoot.rfl .rfl-plan div.done em{color:#15803d}
 #rapRoot.rfl .rfl-plan div.on em{color:#7c3aed}
+
+/* ---------- v8.0.1 · 사전 레벨 테스트 — 단계별 결과 + 🔄 다시 하기 ---------- */
+.rap-btn.again{color:#7c3aed; background:#fbf7ff; border:1.5px dashed #d9c6f8}
+.rap-btn.again:active{background:#f4ecff}
+.rap-sres{margin-top:8px; padding:13px 12px 14px; border-radius:16px; text-align:center;
+  background:linear-gradient(160deg,#fbf7ff,#fff 62%); border:1px solid #ece0fb;
+  box-shadow:0 12px 26px -24px rgba(88,44,160,.9)}
+.rap-sres .em{display:block; font-size:26px; line-height:1; margin-bottom:2px}
+.rap-sres > b{display:block; font-size:14px; font-weight:900; color:#2c2444; letter-spacing:-.03em}
+.rap-sres > b em{font-style:normal; color:#7c3aed}
+.rap-sres > span{display:block; margin-top:5px; font-size:10px; font-weight:800; color:#9a8fb5; line-height:1.55}
 </style>
 
   <!-- ===================== v8.0 · 🥁 랩 박자 훈련소 ===================== -->
@@ -19119,10 +19179,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     { pid: 'p09', bpm: 96, name: '3연음', sub: '한 박에 셋', why: '트랩·스윙의 기본 결' },
     { pid: 'p13', bpm: 88, name: '3-3-2 트레실로', sub: '셋 · 셋 · 둘', why: '랩에서 제일 많이 쓰는 싱코페이션' }
   ];
-  var PT = { i: 0, runs: [], started: false };
+  var PT = { i: 0, runs: [], started: false, res: null };   /* res — 방금 끝난 단계의 결과(다시 하기·다음 단계) */
 
   function openTest() {
-    PT.i = 0; PT.runs = []; PT.started = false;
+    PT.i = 0; PT.runs = []; PT.started = false; PT.res = null;
     renderTest();
     showView('test');
   }
@@ -19166,7 +19226,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
     if (PT.i >= PT_STEPS.length) { renderTestResult(); return; }
     var st = PT_STEPS[PT.i], p = byId(st.pid);
-    var prev = PT.runs[PT.runs.length - 1];
+    var res = PT.res;
+    if (res) { renderTestStageResult(st, res); return; }
+    var prev = PT.runs[PT.i - 1];
     host.innerHTML =
       '<div class="rap-thd"><b>리듬 ' + (PT.i + 1) + ' / ' + PT_STEPS.length + '</b><span>' + st.bpm + ' BPM</span></div>' +
       testDots(PT.i) +
@@ -19175,6 +19237,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<div class="rfl-no" id="rflTestStaff"></div>' +
       '<div class="rfl-hintline">👂 <b>시범</b> → <b>1·2·3·4</b> → <b>내 차례 2마디</b></div>' +
       '<button class="rap-btn primary wide" type="button" data-rfl="ptstep" style="margin-top:9px">▶ 시작</button>' +
+      '<button class="rap-btn again wide" type="button" data-rfl="ptagain" style="margin-top:6px">🔄 이 단계 다시 하기</button>' +
       '<div class="rap-score" style="margin-top:8px" id="rflTestScore">' +
       (prev
         ? '<div class="rap-sc-in"><div class="rap-sc">' +
@@ -19193,6 +19256,32 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (sc) sc.appendChild(NOTE.renderBar({ pat: p, idx: 0 }, { lyric: DB.lyric, color: patColor(p), showBeats: false }).svg);
   }
 
+  /* v8.0.1 — 한 단계가 끝나면 바로 다음으로 넘어가지 않고, 이 단계 결과를 먼저 보여 준다.
+     시작을 놓쳤거나 손이 미끄러졌으면 여기서 바로 '다시 하기'로 그 단계만 다시 한다. */
+  function renderTestStageResult(st, r) {
+    var host = $('#rapTest');
+    if (!host) return;
+    var last = PT.i + 1 >= PT_STEPS.length;
+    var nxt = PT_STEPS[PT.i + 1];
+    var em = r.acc >= 86 ? '🎉' : r.acc >= 70 ? '👏' : '🥁';
+    host.innerHTML =
+      '<div class="rap-thd"><b>리듬 ' + (PT.i + 1) + ' / ' + PT_STEPS.length + '</b><span>' + esc(st.name) + ' 끝!</span></div>' +
+      testDots(PT.i + 1) +
+      '<div class="rap-tcard" style="margin-top:9px">' +
+      '<div class="rfl-tstepname"><b>' + esc(st.name) + '</b><span>' + esc(st.sub) + ' · ' + esc(st.why) + '</span></div>' +
+      '<div class="rap-sres">' +
+      '<span class="em" aria-hidden="true">' + em + '</span>' +
+      '<b>이 단계 정확도 <em>' + r.acc + '%</em></b>' +
+      '<span>Perfect ' + r.perfect + ' · Good ' + r.good + ' · 빠름 ' + r.fast + ' · 늦음 ' + r.slow + '<br>평균 ±' + (r.ms >= 999 ? '—' : r.ms + 'ms') + ' · ' +
+      (r.acc >= 86 ? '아주 좋아요!' : r.acc >= 70 ? '좋아요, 이대로 가요' : '천천히 해도 괜찮아요') + '</span>' +
+      '</div>' +
+      '<button class="rap-btn primary wide" type="button" data-rfl="ptnext" style="margin-top:9px">' +
+      (last ? '🏁 결과 보기' : '▶ 다음 단계 — ' + esc(nxt.name)) + '</button>' +
+      '<button class="rap-btn again wide" type="button" data-rfl="ptagain" style="margin-top:6px">🔄 이 단계 다시 하기</button>' +
+      '</div>' +
+      planList();
+  }
+
   function planList() {
     return '<div class="rfl-plan" style="margin-top:12px">' + PT_STEPS.map(function (s, i) {
       var r = PT.runs[i];
@@ -19209,12 +19298,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var show = { kind: 'test', id: 'pt', title: st.name, meta: '사전 레벨 테스트 · ' + (PT.i + 1) + '/' + PT_STEPS.length, slots: slots };
     launch(show, {
       bpm: st.bpm, testMode: true, onDone: function (r) {
-        PT.runs.push({
+        PT.runs[PT.i] = {
           acc: r.accR, ms: r.hits ? Math.round(Math.abs(r.avg)) : 999,
           hit: r.total ? Math.round((r.hits / r.total) * 100) : 0,
           perfect: r.counts.perfect, good: r.counts.good, fast: r.counts.fast, slow: r.counts.slow
-        });
-        PT.i++;
+        };
+        PT.res = PT.runs[PT.i];          /* 단계 결과 화면 → 다음 / 다시 하기 */
         renderTest();
         showView('test');
       }
@@ -19934,7 +20023,21 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         renderHome();
         showView('home');
         return;
-      case 'ptstart': PT.started = true; PT.i = 0; PT.runs = []; renderTest(); return;
+      case 'ptstart': PT.started = true; PT.i = 0; PT.runs = []; PT.res = null; renderTest(); return;
+      case 'ptnext':
+        PT.res = null;
+        PT.i++;
+        renderTest();
+        showView('test');
+        return;
+      case 'ptagain': {
+        /* 그 단계만 처음부터 — 기록도 지우고 바로 다시 시작 */
+        try { delete PT.runs[PT.i]; } catch (e) { PT.runs.length = PT.i; }
+        PT.res = null;
+        renderTest();
+        startTestStep();
+        return;
+      }
       case 'ptstep': startTestStep(); return;
       case 'ptskip':
         DB.place = null; save(); renderTest(); showView('home'); renderHome();
