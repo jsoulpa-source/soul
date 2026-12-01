@@ -1,7 +1,7 @@
 /* 연호 스튜디오 — 서비스워커
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
-   → 아이콘·매니페스트·3D 동물 아바타·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.0.1-2026-12-02-qa-fix';
+   → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
+const CACHE = 'yh-studio-v8.1-2026-12-02-band-singers';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -36,13 +36,34 @@ const ARTISTS = [
   'img/artists/loopy.webp'
 ];
 
+/* v8.1 · 🎤 오리지널 싱어 8종 (320×400 webp · 합계 약 145KB) */
+const SINGERS = [
+  'img/singers/noah.webp',
+  'img/singers/roa.webp',
+  'img/singers/leo.webp',
+  'img/singers/sera.webp',
+  'img/singers/fred.webp',
+  'img/singers/julian.webp',
+  'img/singers/soul.webp',
+  'img/singers/eden.webp'
+];
+
+/* v8.1 · 🎸 밴드 멤버 5명 (320×400 webp · 합계 약 110KB) */
+const BAND = [
+  'img/band/drummer.webp',
+  'img/band/guitarist.webp',
+  'img/band/bassist.webp',
+  'img/band/keyboardist.webp',
+  'img/band/chorus.webp'
+];
+
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   e.waitUntil((async function () {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(ARTISTS).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }
