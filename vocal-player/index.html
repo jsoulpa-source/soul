@@ -3665,6 +3665,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .pf-hf2 span{display:block; font-size:11.5px; font-weight:800; color:#9a8fb5; margin-top:3px}
 .pf-hf2 .pf-evo{max-width:100%; margin-top:7px}
 .pf-hf2 .pf-evotx{font-size:11px; margin-top:5px}
+.pf-hf2 .pf-evotx .ev-n{display:inline; font-size:11px; color:#7c3aed; font-weight:900}
 .shop-tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin-bottom:9px}
 .shop-tab{padding:10px 3px; border-radius:12px; font-size:12px; font-weight:900; color:#6d28d9;
   background:#fff; border:1px solid #e6d9f9; letter-spacing:-.03em; white-space:nowrap}
@@ -3696,6 +3697,274 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .sw-item{position:absolute; inset:0; display:grid; place-items:center; font-size:24px;
   filter:drop-shadow(0 3px 5px rgba(20,8,40,.35))}
 .shop-c .shop-sw .pf-coin{display:none}
+
+/* =====================================================================
+   v8.1 — 🎤 오리지널 싱어 8종 · 🎸 밴드 5명 · 팝업 · 홈 말풍선
+   ===================================================================== */
+
+/* ---------- 공용 팝업 (YHModal) ---------- */
+.yh-mask{position:fixed; inset:0; z-index:780; display:flex; align-items:flex-end; justify-content:center;
+  background:rgba(30,18,58,.44); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
+  opacity:0; transition:opacity .18s ease}
+.yh-mask[hidden]{display:none !important}
+.yh-mask.on{opacity:1}
+.yhm-card{position:relative; width:100%; max-width:560px; max-height:calc(100dvh - 26px);
+  background:#fff; border-radius:26px 26px 0 0; border:1px solid #ece2fb;
+  display:flex; flex-direction:column; transform:translateY(22px);
+  transition:transform .24s cubic-bezier(.2,.9,.3,1); box-shadow:0 -22px 54px -22px rgba(30,16,60,.6)}
+.yh-mask.on .yhm-card{transform:none}
+@media (min-width:700px){ .yh-mask{align-items:center} .yhm-card{border-radius:26px; margin:18px} }
+.yhm-hd{display:flex; align-items:center; gap:10px; padding:15px 16px 10px; flex:none}
+.yhm-hd b{flex:1; min-width:0; font-size:15px; font-weight:900; color:#2c2444; letter-spacing:-.03em}
+.yhm-x{flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+  font-size:13px; color:#8b81a8; background:#f7f3fd; border:1px solid #efe6fc}
+.yhm-body{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 16px 12px; display:flex; flex-direction:column; gap:9px}
+.yhm-body > *{flex:none}
+.yhm-foot{flex:none; padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid #f3ecff; background:linear-gradient(0deg,#fcfaff,#fff)}
+.yhm-ok{width:100%; padding:15px; border-radius:16px; font-size:14.5px; font-weight:900; color:#fff;
+  background:linear-gradient(140deg,#a855f7,#7c3aed); border:1px solid #8b4ff0;
+  box-shadow:0 14px 26px -18px rgba(124,58,237,.95)}
+.yhm-ok:active{transform:scale(.99)}
+.yhm-note{margin:2px 0 0; font-size:10px; font-weight:800; color:#a79dc2; line-height:1.55;
+  text-align:center; word-break:keep-all}
+
+/* ---------- 🎤 캐릭터 (싱어 8종 + 아기 호랑이) ---------- */
+.chr{display:block; width:100%; height:100%}
+.chr img{display:block; width:100%; height:100%; object-fit:contain; object-position:50% 100%;
+  -webkit-user-drag:none; user-select:none}
+.chr-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.chr-cell{position:relative; padding:7px 4px 8px; border-radius:18px; background:#fbf9ff;
+  border:1px solid #f0e8fb; display:flex; flex-direction:column; align-items:center; gap:4px}
+.chr-cell.on{border-color:#b98ff0; background:#fbf3ff; box-shadow:0 14px 24px -22px rgba(124,58,237,.95)}
+.chr-cell .ci{height:92px; display:grid; place-items:end center; width:100%}
+.chr-cell .ci .chr{height:92px; width:auto}
+.chr-cell b{font-size:10.5px; font-weight:900; color:#2c2444; letter-spacing:-.02em}
+.chr-cell span{font-size:8.5px; font-weight:800; color:#a79dc2; text-align:center; line-height:1.25}
+.chr-cell.on b{color:#6d28d9}
+.chr-cell .ck{position:absolute; top:6px; right:7px; font-size:9px; font-weight:900; color:#fff;
+  background:linear-gradient(140deg,#a855f7,#7c3aed); border-radius:999px; padding:2px 6px; opacity:0}
+.chr-cell.on .ck{opacity:1}
+@media (min-width:560px){ .chr-cell .ci{height:112px} .chr-cell .ci .chr{height:112px} }
+
+/* ---------- 👤 프로필 — 밴드 무대 ---------- */
+.pf-bandcard{display:flex; flex-direction:column; gap:9px; padding:10px; border-radius:24px; background:#fff;
+  border:1px solid #ece2fb; box-shadow:0 18px 34px -28px rgba(64,32,130,.85)}
+.pf-stage.pf-band{position:relative; height:clamp(262px, 72vw, 320px); border-radius:18px;
+  overflow:hidden; border:1px solid #e7dbfa; display:block; padding:0}
+@media (min-width:560px){ .pf-stage.pf-band{height:372px} }
+.pf-fig{position:absolute; display:block; transform-origin:50% 100%}
+.pf-fig img{display:block; height:100%; width:auto; object-fit:contain; object-position:50% 100%;
+  -webkit-user-drag:none; user-select:none; filter:drop-shadow(0 10px 16px rgba(16,6,36,.42))}
+.pf-fig.bm-drummer{left:1%; top:2%; height:40%; z-index:1}
+.pf-fig.bm-key{right:1%; top:5%; height:35%; z-index:1}
+.pf-fig.bm-chorus{left:15%; bottom:10%; height:40%; z-index:2}
+.pf-fig.bm-guitar{left:0; bottom:1%; height:46%; z-index:3}
+.pf-fig.bm-bass{right:0; bottom:1%; height:46%; z-index:3}
+.pf-lead{position:absolute; left:50%; bottom:0; height:60%; transform:translateX(-50%); z-index:4}
+.pf-lead img{display:block; height:100%; width:auto; object-fit:contain; object-position:50% 100%;
+  -webkit-user-drag:none; user-select:none; filter:drop-shadow(0 12px 18px rgba(16,6,36,.45))}
+.pf-lead .pf-stg{position:absolute; right:-2px; bottom:0; font-size:calc(clamp(262px,72vw,320px) * .052);
+  width:1.8em; height:1.8em; border-radius:999px; display:grid; place-items:center; font-style:normal;
+  background:#fff; border:1px solid #eee4fc; box-shadow:0 4px 10px -6px rgba(64,32,130,.7)}
+.pf-stage.pf-band .pf-coin{position:absolute; left:50%; right:auto; top:8px; width:max-content;
+  transform:translateX(-50%); z-index:6}
+.pf-emptyband{position:absolute; left:50%; bottom:8px; transform:translateX(-50%); z-index:5;
+  font-size:9.5px; font-weight:900; color:#fff; background:rgba(44,32,72,.55); border-radius:999px;
+  padding:5px 11px; white-space:nowrap; backdrop-filter:blur(3px)}
+.pf-hf2{padding:0 3px 1px}
+.pf-hf2 b{display:block; font-size:17px; font-weight:900; letter-spacing:-.03em; color:#2c2444}
+.pf-hf2 span{display:block; font-size:11.5px; font-weight:800; color:#9a8fb5; margin-top:3px}
+.pf-hf2 .pf-evo{max-width:100%; margin-top:7px}
+.pf-hf2 .pf-evotx{font-size:11px; margin-top:5px}
+.pf-hf2 .pf-evotx .ev-n{display:inline; font-size:11px; color:#7c3aed; font-weight:900}
+
+/* 프로필 메뉴 4개 */
+.pf-menu4{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.pf-mbtn{display:flex; flex-direction:column; align-items:flex-start; gap:3px; padding:13px 13px 12px;
+  border-radius:18px; background:#fff; border:1px solid #e9dcfb; text-align:left;
+  box-shadow:0 12px 24px -26px rgba(64,32,130,.9); transition:transform .14s}
+.pf-mbtn em{font-style:normal; font-size:16px; line-height:1}
+.pf-mbtn b{font-size:12px; font-weight:900; color:#3b2a63; letter-spacing:-.03em; line-height:1.25}
+.pf-mbtn span{font-size:9px; font-weight:800; color:#a79dc2; letter-spacing:-.02em}
+.pf-mbtn:active{transform:scale(.98)}
+.pf-mbtn.prim{background:linear-gradient(150deg,#fdf8ff,#f5ecff); border-color:#dfc9fb}
+
+/* ---------- 🛍️ 샵 (밴드 멤버 탭) ---------- */
+.shop-mem{display:flex; align-items:center; gap:9px; padding:8px; border-radius:16px; background:#fbf9ff;
+  border:1px solid #f0e8fb}
+.shop-mem.on{border-color:#b98ff0; background:#fbf3ff; box-shadow:0 12px 24px -22px rgba(124,58,237,.95)}
+.shop-mem .sm-fig{flex:none; position:relative; width:52px; height:66px; display:grid; place-items:end center;
+  border-radius:12px; background:radial-gradient(120% 100% at 50% 20%, #fff, #f4eeff 76%); overflow:hidden}
+.shop-mem .sm-fig img{height:64px; width:auto; object-fit:contain}
+.shop-mem .sm-tx{flex:1; min-width:0}
+.shop-mem .sm-tx b{display:block; font-size:12px; font-weight:900; color:#2c2444; letter-spacing:-.02em}
+.shop-mem .sm-tx span{display:block; font-size:9.5px; font-weight:800; color:#9d8fb8; margin-top:2px}
+.shop-mem .sm-b{flex:none; padding:9px 11px; border-radius:11px; font-size:11px; font-weight:900; color:#fff;
+  background:linear-gradient(140deg,#a855f7,#7c3aed); border:1px solid #8b4ff0; white-space:nowrap}
+.shop-mem .sm-b.own{color:#6d28d9; background:#f5eeff; border-color:#dcc7fa}
+.shop-mem .sm-b.eq{color:#15803d; background:#f1fdf5; border-color:#c9f0d8}
+.shop-mem .sm-b.no{color:#a79dc2; background:#f4f1f8; border-color:#e8e3f0}
+.shop-legend{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
+.shop-legend .sl-coin{font-size:11.5px; font-weight:900; color:#7a4d05; background:linear-gradient(140deg,#fff6dc,#fde3a2);
+  border:1px solid #efcf85; border-radius:999px; padding:5px 10px}
+.shop-legend .sl-n{font-size:10px; font-weight:800; color:#9d8fb8}
+
+/* ---------- 🏠 홈 — 고른 캐릭터 + 말풍선 ---------- */
+.home .hm-char{position:relative; z-index:2; display:flex; flex-direction:column; align-items:center;
+  width:100%; transform-origin:50% 100%; animation:hmBreath 5.4s ease-in-out infinite}
+@keyframes hmBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.015)}}
+@media (prefers-reduced-motion:reduce){ .home .hm-char{animation:none} }
+.home .hm-fig{height:clamp(152px, 43vw, 198px); display:flex; align-items:flex-end; justify-content:center}
+@media (max-height:820px){ .home .hm-fig{height:clamp(140px, 38vw, 176px)} }
+@media (max-height:700px){ .home .hm-fig{height:136px} }
+@media (min-width:700px) and (min-height:1000px){ .home .hm-fig{height:262px} }
+.home .hm-char .hm-mascot{width:auto; height:100%; max-width:none; display:block; object-fit:contain;
+  filter:drop-shadow(0 16px 26px rgba(124,58,237,.30)); animation:hmFloat 4.8s ease-in-out infinite;
+  -webkit-user-drag:none; user-select:none; cursor:pointer}
+.home .hm-bubble{position:relative; margin-top:7px; max-width:min(92%,320px); padding:10px 15px;
+  border-radius:15px; background:#fff; border:1px solid #ecdefb; cursor:pointer;
+  font-size:11.5px; font-weight:900; color:#4c2a6b; letter-spacing:-.02em; text-align:center;
+  box-shadow:0 14px 26px -24px rgba(64,32,130,.95); animation:bubIn .32s cubic-bezier(.2,.9,.3,1) both;
+  word-break:keep-all}
+.home .hm-bubble::before{content:''; position:absolute; top:-7px; left:50%; margin-left:-7px; width:12px; height:12px;
+  background:#fff; border-left:1px solid #ecdefb; border-top:1px solid #ecdefb;
+  transform:rotate(45deg); border-radius:3px 0 0 0}
+.home .hm-bubble:active{transform:scale(.985)}
+@keyframes bubIn{from{opacity:0; transform:translateY(-6px) scale(.95)}to{opacity:1; transform:none}}
+
+/* ---------- 🥁 리듬 — 단계 정리 · 팝업 · 전환 ---------- */
+.rt-substeps{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.rt-substep{display:flex; flex-direction:column; gap:2px; padding:11px 9px; border-radius:14px;
+  background:#fff; border:1px solid #e6d9f9; font-size:11px; font-weight:900; color:#7c3aed; text-align:left}
+.rt-substep span{font-size:8.5px; font-weight:800; color:#a79dc2; letter-spacing:-.02em}
+.rt-substep.on{background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b4ff0; color:#fff;
+  box-shadow:0 12px 22px -18px rgba(124,58,237,.95)}
+.rt-substep.on span{color:rgba(255,255,255,.86)}
+.rt-sub{display:flex; flex-direction:column; gap:10px}
+.rt-sub[hidden]{display:none !important}
+.rt-big-say{display:flex; align-items:center; gap:8px; padding:11px 13px; border-radius:15px;
+  background:linear-gradient(150deg,#f7f2ff,#fff); border:1px solid #e7dbfa;
+  font-size:12.5px; font-weight:900; color:#3b2a63; line-height:1.45; letter-spacing:-.02em; word-break:keep-all}
+.rt-big-say .em{font-size:19px; line-height:1}
+.rt-big-say b{color:#7c3aed}
+.rt-infobtn{display:flex; align-items:center; gap:7px; width:100%; padding:11px 13px; border-radius:14px;
+  background:#f8f4ff; border:1px dashed #d9c6f7; font-size:11.5px; font-weight:900; color:#6d28d9; text-align:left}
+.rt-infobtn i{font-style:normal; margin-left:auto; font-size:10px; color:#a79dc2}
+.rt-info-card{display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:16px;
+  background:#f8fbff; border:1px solid #dbe6fb}
+.rt-info-card b{font-size:12.5px; font-weight:900; color:#1e3a8a; letter-spacing:-.02em}
+.rt-info-card p{margin:0; font-size:11.5px; font-weight:700; color:#41547a; line-height:1.62; word-break:keep-all}
+.rt-info-card p b{font-size:inherit; color:#1d4ed8}
+.rt-info-row{display:flex; flex-wrap:wrap; gap:5px}
+.rt-info-pill{display:inline-flex; align-items:center; gap:4px; font-size:9.5px; font-weight:900;
+  color:#1e3a8a; background:#fff; border:1px solid #d5e5ff; border-radius:999px; padding:4px 8px}
+.rt-info-pill i{width:7px; height:7px; border-radius:50%; display:block}
+.rt-nextrow{display:flex; gap:8px; margin-top:8px; padding-bottom:8px; align-items:stretch}
+.rt-navcard{flex:1; min-height:70px; border-radius:18px; padding:12px 15px; display:flex; flex-direction:column;
+  justify-content:center; gap:3px; text-align:left; background:#fff; border:1px solid #e6d9f9;
+  box-shadow:0 12px 24px -26px rgba(64,32,130,.95); transition:transform .15s}
+.rt-navcard b{font-size:15px; font-weight:900; letter-spacing:-.03em; color:#4c1d95}
+.rt-navcard span{font-size:10px; font-weight:800; color:#a79dc2; letter-spacing:-.02em}
+.rt-navcard.next{background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b4ff0;
+  box-shadow:0 16px 28px -20px rgba(124,58,237,.95)}
+.rt-navcard.next b{color:#fff}
+.rt-navcard.next span{color:rgba(255,255,255,.88)}
+.rt-navcard:active{transform:scale(.985)}
+.rt-navcard.only{flex:1 1 100%}
+/* 단계 전환 — 부드러운 디졸브 */
+.rt-pg.pg-out{opacity:0; transform:translateY(6px); filter:blur(2.5px);
+  transition:opacity .18s ease, transform .18s ease, filter .18s ease}
+.rt-pg.pg-in{animation:pgFadeIn .3s cubic-bezier(.2,.85,.3,1) both}
+.rt-sub.pg-out{opacity:0; transform:translateY(6px); filter:blur(2.5px);
+  transition:opacity .18s ease, transform .18s ease, filter .18s ease}
+.rt-sub.pg-in{animation:pgFadeIn .3s cubic-bezier(.2,.85,.3,1) both}
+@keyframes pgFadeIn{from{opacity:0; transform:translateY(9px); filter:blur(3px)}
+  to{opacity:1; transform:none; filter:none}}
+@media (prefers-reduced-motion:reduce){
+  .rt-pg.pg-out,.rt-sub.pg-out{opacity:1; transform:none; filter:none; transition:none}
+  .rt-pg.pg-in,.rt-sub.pg-in{animation:none}
+}
+/* ④ 6종 장르 카드 — 붕~ 떠서 쏙 */
+#rtCards{transition:opacity .3s ease}
+#rtHub.gen-out #rtCards .gcard:not(.lift){filter:blur(7px); opacity:.32; transition:filter .3s ease, opacity .3s ease}
+#rtHub.gen-out::after{content:''; position:absolute; inset:0; z-index:0; background:rgba(249,247,254,.35);
+  backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); pointer-events:none; border-radius:16px}
+#rtCards .gcard.lift{position:relative; z-index:8; transform:translateY(-9px) scale(1.035);
+  box-shadow:0 34px 64px -26px rgba(124,58,237,.8), 0 0 0 2px rgba(168,85,247,.35);
+  border-color:#c9a9f2; transition:transform .3s cubic-bezier(.2,.9,.3,1), box-shadow .3s ease, border-color .3s}
+#rtCards .gcard{transition:transform .2s ease, box-shadow .2s ease}
+.rt-lesson.gen-in{animation:lssIn .36s cubic-bezier(.2,.85,.3,1) both}
+@keyframes lssIn{from{opacity:0; transform:scale(.965); filter:blur(4px)}to{opacity:1; transform:none; filter:none}}
+@media (prefers-reduced-motion:reduce){ .rt-lesson.gen-in{animation:none} }
+/* ② 기둥 — 스네어 줄 시인성 */
+.nb-gcell.snare.beat24{border-color:#c4b5fd; background:#f2ecff;
+  box-shadow:inset 0 0 0 1px rgba(139,92,246,.22)}
+.nb-gcell.snare.beat24::after{content:'·'; display:block; font-size:10px; font-weight:900; color:#a78bfa;
+  line-height:24px}
+.nb-gcell.snare.pulse{animation:snPulse .42s ease-out}
+@keyframes snPulse{0%{background:#a78bfa; box-shadow:0 0 0 0 rgba(139,92,246,.6)}
+  70%{background:#8b5cf6; box-shadow:0 0 0 9px rgba(139,92,246,0)}
+  100%{box-shadow:none}}
+.nb-snarehint{grid-column:1 / -1; display:flex; align-items:center; gap:5px; margin-top:5px;
+  font-size:9.5px; font-weight:900; color:#7c3aed; letter-spacing:-.02em; line-height:1.3}
+.nb-beats.beats-strong span{font-size:9.5px; color:#a78bfa; font-weight:900}
+/* ---------- v8.1 · 화음 — 실전 ①②③ 흐름 · 팝업 뽀용 ---------- */
+.hx-flow{display:flex; align-items:center; gap:4px; flex-wrap:wrap; padding:9px 10px; border-radius:14px;
+  background:linear-gradient(150deg,#faf6ff,#fff); border:1px solid #ece0fb}
+.hx-flow span{display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:900; color:#6d28d9;
+  background:#fff; border:1px solid #e3d3fb; border-radius:999px; padding:5px 9px; letter-spacing:-.02em}
+.hx-flow i{font-style:normal; font-size:10px; color:#c4b3ee; font-weight:900}
+.yhm-card.bounce{animation:yhmBounce .44s cubic-bezier(.34,1.56,.64,1) both}
+/* 4 실전 — 난이도 4단계 · 가이드 토글 */
+.hx-lvls{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin:2px 0 6px}
+.hx-lvls button{display:flex; flex-direction:column; align-items:center; gap:1px; padding:9px 2px; border-radius:12px;
+  background:#fff; border:1px solid #e6d9f9; color:#7c3aed}
+.hx-lvls button b{font-size:11px; font-weight:900; letter-spacing:-.03em}
+.hx-lvls button span{font-size:8px; font-weight:800; color:#a79dc2; letter-spacing:-.03em}
+.hx-lvls button.on{background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b4ff0; color:#fff;
+  box-shadow:0 12px 22px -18px rgba(124,58,237,.95)}
+.hx-lvls button.on span{color:rgba(255,255,255,.86)}
+.hx-guide{display:flex; align-items:center; justify-content:center; gap:5px; width:100%; padding:9px;
+  border-radius:12px; font-size:10.5px; font-weight:900; color:#8b81a8; background:#f8f5fd;
+  border:1px dashed #e3d3fb; margin-bottom:7px}
+.hx-guide b{color:#a79dc2}
+.hx-guide.on{color:#6d28d9; background:#f5eeff; border-style:solid; border-color:#dcc7fa}
+.hx-guide.on b{color:#7c3aed}
+
+/* ---------- v8.1 · 화음 4 실전 — 파트 카드 · 채점 그래프 ---------- */
+.hx-samples{display:flex; flex-direction:column; gap:7px; margin:2px 0 4px}
+.hx-smp{padding:9px 10px; border-radius:14px; background:#fff; border:1px solid #ece0fb}
+.hx-smp.on{border-color:#c9a9f2; background:#fbf6ff; box-shadow:0 12px 22px -22px rgba(124,58,237,.95)}
+.hx-smp-h{display:flex; align-items:center; gap:6px}
+.hx-smp-h b{flex:none; font-size:9.5px; font-weight:900; color:#7c3aed; background:#f3e8ff;
+  border-radius:999px; padding:2px 7px}
+.hx-smp-h span{font-size:11px; font-weight:900; color:#3b2a63; letter-spacing:-.02em}
+.hx-smp-b{display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:7px}
+.hx-smp-b button{padding:10px 4px; border-radius:11px; font-size:10px; font-weight:900; color:#6d28d9;
+  background:#faf7ff; border:1px solid #e3d3fb; letter-spacing:-.02em}
+.hx-smp-b button.primary{color:#fff; background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b4ff0}
+.hx-runwrap{display:block}
+.hx-run{padding:11px 12px; border-radius:16px; background:linear-gradient(160deg,#fbf7ff,#fff);
+  border:1px solid #e7dbfa}
+.hx-run-h{display:flex; align-items:center; gap:8px}
+.hx-run-h b{flex:1; min-width:0; font-size:11.5px; font-weight:900; color:#3b2a63; letter-spacing:-.02em}
+.hx-score{font-size:21px; font-weight:900; color:#7c3aed; letter-spacing:-.04em; line-height:1}
+.hx-score small{font-size:9px; font-weight:900; color:#a79dc2; margin-left:1px}
+.hx-run-sub{font-size:10px; font-weight:800; color:#8b81a8; margin-top:4px}
+.hx-chart{display:block; width:100%; height:auto; margin-top:6px}
+.hx-run-lg{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; font-size:8.5px; font-weight:800; color:#8b81a8}
+.hx-run-lg span{display:inline-flex; align-items:center; gap:3px}
+.hx-run-lg i{width:7px; height:7px; border-radius:50%; display:block}
+.hx-runwait{font-size:10px; font-weight:800; color:#a79dc2; text-align:center; padding:10px;
+  border-radius:12px; background:#fbf8ff; border:1px dashed #e7dbfa}
+
+@keyframes yhmBounce{0%{transform:translateY(26px) scale(.94)}60%{transform:translateY(-4px) scale(1.012)}
+  100%{transform:none}}
+@media (prefers-reduced-motion:reduce){ .yhm-card.bounce{animation:none} }
+
+
 </style>
 </head>
 <body>
@@ -3797,7 +4066,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.0.1</span>
+      <span class="buildtag" id="buildTag">v8.1</span>
     </div>
   </header>
 
@@ -4064,7 +4333,10 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
           </text>
         </svg>
       </h1>
-      <img class="hm-mascot" id="hmMascot" alt="연호 스튜디오 마스코트 — 기타를 든 아기호랑이" draggable="false">
+      <div class="hm-char" id="hmChar">
+        <div class="hm-fig"><img class="hm-mascot" id="hmMascot" alt="연호 스튜디오 캐릭터" draggable="false"></div>
+      </div>
+      <div class="hm-bubble" id="hmBubble" role="status" aria-live="polite"><span id="hmBubbleTx">Mic check. Ready? 🎤</span></div>
       <div class="hm-angry" id="hmAngry" role="status" aria-live="polite">어흥!! 🐯💢 여기 아니라고 했잖아!!</div>
     </div>
 
@@ -4149,7 +4421,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.0.1 · 🥁 랩 박자 훈련소 · 🎯 사전 레벨 테스트 · 🎤 레전드 아티스트 · 🌍 힙합 세계관</div>
+    <div class="hm-foot">v8.1 · 🎤 싱어 8종 · 🎸 밴드 5명 · 🛍️ 밴드 샵 · 🎤 레전드 아티스트</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -4385,16 +4657,17 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 
   <div class="rt-book" id="rtHub">
     <div class="rt-pg on" id="rtP1" data-pg="1">
-      <div class="rt-pghd"><span class="num">1</span><div class="tx"><b>🐯 왕초보 드럼 입문</b><span>드럼 소리와 자세부터 — 쿵 · 짝 · 치 / 충 · 착 · 퍽 · 쾅</span></div></div>
-<div class="nb-kit" id="nbKit">
+      <div class="rt-pghd"><span class="num">1</span><div class="tx"><b>🐯 왕초보 드럼 입문</b><span>드럼 소리부터 — 쿵 · 짝 · 치</span></div></div>
+      <div class="nb-kit" id="nbKit">
           <img src="data:image/webp;base64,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" alt="아기호랑이가 앉아 있는 3피스 드럼 세트 — 왼쪽 하이햇, 오른쪽 스네어, 가운데 킥" draggable="false">
           <button class="nb-spot hat" type="button" data-drum="hat" data-nopop aria-label="하이햇(치!) — 오른손, 소리 듣기"><span class="nb-pill"><span>🟡 하이햇 <b class="gu">(치!)</b></span><i>오른손</i></span></button>
           <button class="nb-spot snare" type="button" data-drum="snare" data-nopop aria-label="스네어(짝!) — 왼손, 소리 듣기"><span class="nb-pill"><span>🟣 스네어 <b class="gu">(짝!)</b></span><i>왼손</i></span></button>
           <button class="nb-spot kick" type="button" data-drum="kick" data-nopop aria-label="킥(쿵!) — 오른발, 소리 듣기"><span class="nb-pill"><span>🔴 킥 <b class="gu">(쿵!)</b></span><i>오른발</i></span></button>
         </div>
-<div class="nb-say" id="nbSay"><span class="nbs-i">👆</span><span>드럼 그림의 <b>킥 · 스네어 · 하이햇</b>을 콕 눌러 보세요. <b>쿵 · 짝 · 치</b> — 입으로 읽으면서 들으면 훨씬 쉬워요!</span></div>
-<div class="nb-step" id="nbS1">
-          <div class="nb-sh"><span class="nb-num">1</span><b>👂 소리 & 자세 구분하기</b><span class="nb-score" id="nbQuizScore">0 / 0</span></div>
+      <div class="nb-say" id="nbSay"><span class="nbs-i">👆</span><span>드럼 그림의 <b>킥 · 스네어 · 하이햇</b>을 콕 눌러 보세요.</span></div>
+      <div class="rt-big-say"><span class="em">👂</span><span>소리 <b>3개만</b> 구분하면 시작! <b>쿵 · 짝 · 치</b></span></div>
+      <div class="nb-step" id="nbS1">
+          <div class="nb-sh"><b>소리 구분 · 3문제</b><span class="nb-score" id="nbQuizScore">0 / 0</span></div>
           <button class="nb-btn primary" id="nbQuizPlay" type="button" data-nopop>🔊 소리 듣기</button>
           <div class="nb-q" id="nbQuizQ">방금 들린 소리는 뭘까요?</div>
           <div class="nb-choices" id="nbChoices">
@@ -4405,7 +4678,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
           <div class="nb-fb" id="nbQuizFb"></div>
           <button class="nb-btn primary" id="nbQuizNext" type="button" data-goto="2" hidden>② 리듬의 기둥 세우기 →</button>
 
-          <!-- v3.1 — 🤝 동시 타격 귀 열기 (단독 vs 킥+하이햇 vs 스네어+하이햇) -->
+          <!-- v3.1 — 🤝 동시 타격 귀 열기 -->
           <div class="nb-sim" id="nbSim">
             <div class="nb-sim-h">
               <span class="em">🤝</span>
@@ -4428,37 +4701,34 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
               <button class="nb-padbtn" type="button" data-pad="kicksnare" data-nopop aria-label="퍽 — 킥과 스네어를 동시에"><b>퍽</b><span>🔴🟣<br>킥+스네어</span></button>
               <button class="nb-padbtn" type="button" data-pad="all" data-nopop aria-label="쾅 — 셋 다 동시에"><b>쾅</b><span>🔴🟣🟡<br>셋 다</span></button>
             </div>
-            <div class="nb-kdesc" style="text-align:center">👆 <b>두 손가락</b>으로 두 버튼을 같이 눌러 보세요 — 소리가 <b>겹쳐서</b> 납니다</div>
             <div class="nb-fb" id="nbSimFb"></div>
           </div>
         </div>
-      <div class="rt-nextrow"><button class="rt-btn wide primary" id="rtP1Next" type="button">② 리듬의 기둥 세우기 →</button></div>
+      <button class="rt-infobtn" type="button" data-rtinfo="1">📖 자세히 알아보기 — 드럼 소리와 자세<i>›</i></button>
+      <div class="rt-nextrow"><button class="rt-navcard next only" id="rtP1Next" type="button"><b>다음 →</b><span>② 리듬의 기둥 세우기</span></button></div>
     </div>
+
     <div class="rt-pg" id="rtP2" data-pg="2">
-      <div class="rt-pghd"><span class="num">2</span><div class="tx"><b>🧱 리듬의 기둥 세우기</b><span>하이햇 + 스네어 — 이 두 줄이 곡을 떠받쳐요</span></div></div>
-      <div class="rt-explain" id="rtPillarExplain">
-        <div class="ex-h"><span class="em">🧱</span><b>기둥이 뭐예요?</b><span>처음이면 여기부터</span></div>
-        <p>드럼은 <b>건물</b>과 같아요. 곡 전체를 떠받치는 <b>두 줄의 기둥</b>이 먼저 있고, 그 위에 킥이나 장식이 얹혀요.<br>
-        기둥은 딱 두 가지예요 — <b>하이햇(치!)</b>이 시계추처럼 계속 쪼개지고, <b>스네어(짝!)</b>가 2박·4박에서 받쳐 줘요.</p>
-        <div class="ex-row">
-          <span class="ex-pill"><i style="background:#f59e0b"></i>🟡 하이햇 = 계속 치!</span>
-          <span class="ex-pill"><i style="background:#8b5cf6"></i>🟣 스네어 = 2·4박 짝!</span>
-          <span class="ex-pill"><i style="background:#f43f5e"></i>🔴 킥 = 나중에 얹기</span>
-        </div>
-        <p style="color:#6b7ea8">먼저 <b>한 번에 하나씩</b>(쿵·치·짝·치) 워밍업하고, 그다음 하이햇과 스네어를 <b>겹쳐</b> 봐요. 겹치는 자리는 입으로 <b>착!</b></p>
+      <div class="rt-pghd"><span class="num">2</span><div class="tx"><b>🧱 리듬의 기둥 세우기</b><span>하이햇 + 스네어 — 두 줄이 곡을 떠받쳐요</span></div></div>
+
+      <div class="rt-substeps" id="rtP2Steps" role="tablist" aria-label="기둥 2단계">
+        <button class="rt-substep on" type="button" role="tab" aria-selected="true" data-sub="1"><span>2-1</span>🌱 한 글자씩 워밍업</button>
+        <button class="rt-substep" type="button" role="tab" aria-selected="false" data-sub="2"><span>2-2</span>🧱 기둥 겹쳐서 치기</button>
       </div>
-<div class="nb-step" id="nbS2">
-          <div class="nb-sh"><span class="nb-num">2</span><b>🧱 리듬의 기둥 세우기</b><em>하이햇 + 스네어</em></div>
 
-          <!-- v3.2 — 🌱 동시 타격 없이 한 글자씩 (쿵 · 치 · 짝 · 치) 워밍업 -->
-          <div class="nb-warm" id="nbWarm">
-            <div class="nb-sh"><b>🌱 먼저 한 글자씩 워밍업</b><em>쿵 · 치 · 짝 · 치</em></div>
-            <div class="nb-kdesc">아직은 <b>한 번에 하나씩만!</b> 입으로 <b>쿵 · 치 · 짝 · 치</b> 하고 읽으면서 들어 보세요.</div>
-            <div class="grv" id="grvWarm"></div>
-            <button class="nb-btn primary" id="nbWarmPlay" type="button" data-nopop>▶ 워밍업 듣기</button>
-          </div>
+      <div class="rt-sub" id="rtP2A">
+        <div class="rt-big-say"><span class="em">🌱</span><span>한 번에 <b>하나씩만</b> — <b>쿵 · 치 · 짝 · 치</b></span></div>
+        <div class="nb-warm" id="nbWarm">
+          <div class="grv" id="grvWarm"></div>
+          <button class="nb-btn primary" id="nbWarmPlay" type="button" data-nopop>▶ 워밍업 듣기</button>
+        </div>
+        <button class="rt-infobtn" type="button" data-rtinfo="2">📖 자세히 알아보기 — 기둥이 뭐예요?<i>›</i></button>
+        <div class="rt-nextrow"><button class="rt-navcard next only" id="rtP2ToB" type="button"><b>다음 →</b><span>2-2 · 기둥 겹쳐서 치기</span></button></div>
+      </div>
 
-          <div class="nb-kdesc">워밍업이 됐으면 이제 <b>겹쳐서!</b> 하이햇은 <b>계속 쪼개서</b> 치고, 스네어는 <b>2·4박에 짝!</b> 겹치는 자리는 입으로 <b>착!</b></div>
+      <div class="rt-sub" id="rtP2B" hidden>
+        <div class="rt-big-say"><span class="em">🧱</span><span>하이햇은 <b>계속 치</b>, 스네어는 <b>2·4박에 짝!</b></span></div>
+        <div class="nb-step" id="nbS2">
           <div class="nb-speed" id="nbSpeed2" role="group" aria-label="기초 2 속도">
             <span class="nbs-l">🐢 속도</span>
             <button class="nb-spd" type="button" data-spd="0.5" data-nopop>0.5x</button>
@@ -4467,21 +4737,23 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
             <span class="nbs-hint">처음엔 0.7배로 천천히!</span>
           </div>
           <div class="nb-grid" id="nbPillar"></div>
-          <div class="nb-beats" id="nbPillarBeats"></div>
+          <div class="nb-beats beats-strong" id="nbPillarBeats"></div>
           <div class="grv" id="grvPillar"></div>
           <div class="nb-row">
             <button class="nb-btn" id="nbPillarPlay" type="button" data-nopop>▶ 기둥 듣기</button>
             <button class="nb-btn primary" id="nbPillarCheck" type="button">✅ 확인하기</button>
           </div>
-          <div class="nb-fb" id="nbPillarFb">스네어 자리(2·4박)를 톡톡 찍고 확인해 보세요</div>
+          <div class="nb-fb" id="nbPillarFb">스네어 줄의 2·4박 자리를 톡톡 찍고 확인해 보세요</div>
         </div>
-      <div class="rt-nextrow"><button class="rt-btn ghost" id="rtP2Prev" type="button">← ① 입문</button><button class="rt-btn wide primary" id="rtP2Next" type="button">③ 킥으로 장르 바꾸기 →</button></div>
+        <button class="rt-infobtn" type="button" data-rtinfo="2">📖 자세히 알아보기 — 기둥이 뭐예요?<i>›</i></button>
+        <div class="rt-nextrow"><button class="rt-navcard" id="rtP2ToA" type="button"><b>← 이전</b><span>2-1 · 한 글자씩 워밍업</span></button><button class="rt-navcard next" id="rtP2Next" type="button"><b>다음 →</b><span>③ 킥으로 장르 바꾸기</span></button></div>
+      </div>
     </div>
+
     <div class="rt-pg" id="rtP3" data-pg="3">
       <div class="rt-pghd"><span class="num">3</span><div class="tx"><b>🦶 킥 위치로 장르 바꾸기</b><span>기둥은 그대로 — 킥만 옮기면 팝 · 힙합 · 하우스</span></div></div>
-<div class="nb-step" id="nbS3">
-          <div class="nb-sh"><span class="nb-num">3</span><b>🦶 킥 위치로 장르 바꾸기</b><em>하이햇·스네어는 그대로</em></div>
-          <div class="nb-kdesc">기둥은 고정! <b>킥만 어디에 놓느냐</b>로 팝 · 힙합 · 하우스가 갈라져요.</div>
+      <div class="rt-big-say"><span class="em">🦶</span><span>기둥은 고정! <b>킥만</b> 옮기면 장르가 바뀝니다</span></div>
+      <div class="nb-step" id="nbS3">
           <div class="nb-speed" id="nbSpeed3" role="group" aria-label="기초 3 속도">
             <span class="nbs-l">🐢 속도</span>
             <button class="nb-spd" type="button" data-spd="0.5" data-nopop>0.5x</button>
@@ -4499,13 +4771,14 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
           <div class="nb-kdesc" id="nbKickDesc"></div>
           <button class="nb-btn primary" id="nbKickPlay" type="button" data-nopop>▶ 들어 보기</button>
         </div>
-      <div class="rt-nextrow"><button class="rt-btn ghost" id="rtP3Prev" type="button">← ② 기둥</button><button class="rt-btn wide primary" id="rtP3Next" type="button">④ 장르별 6종 곡 연습 →</button></div>
+      <button class="rt-infobtn" type="button" data-rtinfo="3">📖 자세히 알아보기 — 킥 위치와 장르<i>›</i></button>
+      <div class="rt-nextrow"><button class="rt-navcard" id="rtP3Prev" type="button"><b>← 이전</b><span>② 리듬의 기둥 세우기</span></button><button class="rt-navcard next" id="rtP3Next" type="button"><b>다음 →</b><span>④ 장르별 6종 곡 연습</span></button></div>
     </div>
     <div class="rt-pg" id="rtP4" data-pg="4">
       <div class="rt-pghd"><span class="num">4</span><div class="tx"><b>🎵 장르별 6종 곡 연습</b><span>① 원곡·리듬 듣기 → ② 악보 보고 치기 → ③ 귀로만 맞추기</span></div></div>
       <div class="rt-cards" id="rtCards"></div>
 <p class="rt-note">🔊 소리는 이 기기에서 직접 만들어요 · 진행은 이 기기에 저장돼요<br>예시 곡의 ▶ 유튜브는 새 탭에서 열려요</p>
-      <div class="rt-nextrow"><button class="rt-btn ghost" id="rtP4Prev" type="button">← ③ 킥 장르</button><button class="rt-btn wide primary" id="rtP4Next" type="button">⑤ 필수 필인 →</button></div>
+      <div class="rt-nextrow"><button class="rt-navcard" id="rtP4Prev" type="button"><b>← 이전</b><span>③ 킥으로 장르 바꾸기</span></button><button class="rt-navcard next" id="rtP4Next" type="button"><b>다음 →</b><span>⑤ 필수 필인</span></button></div>
     </div>
     <!-- v7.3 · 🥁 필수 필인 (5페이지) -->
     <div class="rt-pg" id="rtP5" data-pg="5">
@@ -4536,7 +4809,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
       </div>
       <div class="fl-list" id="flList"></div>
       <p class="rt-note">필인은 <b>끝이 아니라 다음 1박의 시작</b>이에요 · ⭐를 누르면 <b>즐겨찾기 반복</b>에서도 이어져요</p>
-      <div class="rt-nextrow"><button class="rt-btn ghost" id="rtP5Prev" type="button">← ④ 곡 연습</button></div>
+      <div class="rt-nextrow"><button class="rt-navcard only" id="rtP5Prev" type="button"><b>← 이전</b><span>④ 장르별 6종 곡 연습</span></button></div>
     </div>
   </div>
 
@@ -10164,6 +10437,28 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     x.appendChild(b);
   }
 
+  /* v8.1 — ④ 장르 카드: 붕~ 떠오르고 배경은 블러로 물러나며 무대로 빨려 들어간다 */
+  function genreEnter(card, fn) {
+    const hub = $('#rtHub');
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!card || !hub || reduce) { fn(); return; }
+    if (card._busy) return;
+    card._busy = true;
+    card.classList.add('lift');
+    hub.classList.add('gen-out');
+    setTimeout(() => {
+      fn();
+      const les = $('#rtLesson');
+      if (les) {
+        les.classList.add('gen-in');
+        setTimeout(() => les.classList.remove('gen-in'), 420);
+      }
+      hub.classList.remove('gen-out');
+      card.classList.remove('lift');
+      card._busy = false;
+    }, 300);
+  }
+
   function openLesson(id, step) {
     const p = PACKS.filter(x => x.id === id)[0];
     if (!p) return;
@@ -10750,6 +11045,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const g = $('#nbPillar'); if (!g) return;
     g.innerHTML = '';
     [['하이햇', 'hat', PILLAR_HAT, true], ['스네어', 'snare', PILLAR_SNARE, false]].forEach(row => {
+      /* v8.1 — 스네어 줄 바로 위에 무엇을 채우는지 한 줄 안내 */
+      if (row[1] === 'snare') {
+        const hint = document.createElement('div');
+        hint.className = 'nb-snarehint';
+        hint.innerHTML = '👇 스네어 줄에서 <b>2·4박</b> 자리를 톡톡 눌러 채워 보세요!';
+        g.appendChild(hint);
+      }
       const lab = document.createElement('span');
       lab.className = 'nb-glab'; lab.textContent = row[0];
       g.appendChild(lab);
@@ -10761,6 +11063,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         b.dataset.row = row[1];
         if (!row[3]) b.setAttribute('aria-label', '스네어 ' + (Math.floor(i / 2) + 1) + '박 ' + (i % 2 ? '뒷' : '앞') + '칸');
         if (!row[3] && NBP.user[i]) b.classList.add('mine');
+        if (!row[3] && PILLAR_SNARE.indexOf(i) >= 0) b.classList.add('beat24');
         if (row[3]) b.disabled = true;
         g.appendChild(b);
       }
@@ -10830,6 +11133,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       bpm: 84 * NBSPD.speed, loops: 4, name: 'pillar',
       draw: i => {
         $$('#nbPillar .nb-gcell').forEach(b => b.classList.toggle('play', +b.dataset.i === i));
+        /* v8.1 — 2·4박 스네어 칸을 보라색으로 함께 반짝 (보고 듣고 같이) */
+        if (PILLAR_SNARE.indexOf(i) >= 0) {
+          const sc = $('#nbPillar .nb-gcell.snare[data-i="' + i + '"]');
+          if (sc) { sc.classList.remove('pulse'); void sc.offsetWidth; sc.classList.add('pulse'); }
+        }
         grvNow('grvPillar', i);
       }
     });
@@ -10920,6 +11228,25 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const o = opts || {};
     n = Math.max(1, Math.min(BOOK.max, n | 0));
     if (n === BOOK.page && !o.force) return BOOK.page;
+    /* v8.1 — 단계 사이 부드러운 디졸브 (200ms 페이드 아웃 → 페이드 인) */
+    const prev = $('#rtHub .rt-pg.on');
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prev && !reduce && !o.instant) {
+      if (BOOK.fading) return BOOK.page;
+      BOOK.fading = true;
+      prev.classList.add('pg-out');
+      setTimeout(() => {
+        prev.classList.remove('pg-out');
+        apply();
+        const now = $('#rtHub .rt-pg.on');
+        if (now) { now.classList.add('pg-in'); setTimeout(() => now.classList.remove('pg-in'), 340); }
+        BOOK.fading = false;
+      }, 180);
+      return n;
+    }
+    apply();
+    return n;
+    function apply() {
     BOOK.page = n;
     $$('#rtHub .rt-pg').forEach(pg => {
       const on = +pg.dataset.pg === n;
@@ -10939,7 +11266,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (n === BOOK.max) {
       try { document.dispatchEvent(new CustomEvent('yh:rhythm-lastpage')); } catch (e) { /* noop */ }
     }
-    return n;
+    try { document.dispatchEvent(new CustomEvent('yh:rhythm-page', { detail: { page: n } })); } catch (e) { /* noop */ }
+    }
   }
 
   (function wireBookSwipe() {
@@ -11153,7 +11481,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         if (!card) return;
         const stepBtn = e.target.closest('.gstep');
         const step = stepBtn ? +stepBtn.dataset.step : 1;
-        if (stepBtn || e.target.closest('[data-open]')) openLesson(card.dataset.pack, step);
+        if (stepBtn || e.target.closest('[data-open]')) genreEnter(card, () => openLesson(card.dataset.pack, step));
       });
     }
 
@@ -11706,16 +12034,6 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     <button class="hx-tab" type="button" role="tab" aria-selected="false" data-step="5">5️⃣ ✨멜리즈마</button>
   </div>
 
-  <!-- v5.0 — 초보자용 화음 개념 스트립 (누르면 그 화음이 울려요) -->
-  <div class="hx-concepts" id="hxConcepts" role="group" aria-label="화음 개념 — 누르면 소리">
-    <button class="cp" type="button" data-cp="4" data-nopop><b>장3도</b><span>밝고 달콤</span><em>+4반음</em></button>
-    <button class="cp" type="button" data-cp="3" data-nopop><b>단3도</b><span>쓸쓸·슬픔</span><em>+3반음</em></button>
-    <button class="cp" type="button" data-cp="7" data-nopop><b>완전5도</b><span>단단한 기둥</span><em>+7반음</em></button>
-    <button class="cp" type="button" data-cp="11" data-nopop><b>7th</b><span>세련·몽글</span><em>+10/11</em></button>
-    <button class="cp" type="button" data-cp="14" data-nopop><b>9th</b><span>풍성·세련</span><em>+14반음</em></button>
-  </div>
-  <div class="hx-cpnote" id="hxCpNote">화음은 <b>기준음 위에 다른 음을 얹는 것</b> — 간격이 다르면 기분도 달라져요 · 카드를 누르면 소리!</div>
-
   <div class="hx-body" id="hxBody">
 
     <!-- 실시간 음정 미터 -->
@@ -11746,6 +12064,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       </div>
     </div>
 
+    <button class="rt-infobtn" type="button" data-hxinfo="1">📖 더 깊이 알기 — 기준음 잡기<i>›</i></button>
+
     <!-- 1단계 -->
     <div class="hx-panel" id="hxP1" role="tabpanel" aria-label="1단계 기준음">
       <div class="hx-h">🎯 기준음 딱 꽂기<em>유니즌</em></div>
@@ -11764,16 +12084,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <button class="hx-btn" id="hxP1Hold" type="button" aria-pressed="false">🔁 계속 들으며 맞추기</button>
       </div>
       <div class="hx-fb" id="hxP1Fb">레벨이 올라가도 좋아요 — 지금은 <b>도(C4)</b>부터!</div>
-      <div class="hx-defcard" id="hxDef1">
-        <div class="dc-h">🎵 화음 한눈에 — 무엇을 왜 쓸까?</div>
-        <div class="dc-row"><b>장3도 <i>+4</i></b><span>밝고 달콤한 <em>‘행복’</em> — 팝·발라드 코러스의 기본</span></div>
-        <div class="dc-row"><b>단3도 <i>+3</i></b><span>쓸쓸하고 여린 <em>‘슬픔’</em> — 발라드·R&B 감성</span></div>
-        <div class="dc-row"><b>완전5도 <i>+7</i></b><span>흐트러지지 않는 <em>단단한 기둥</em> — 록·코러스 마무리</span></div>
-        <div class="dc-row"><b>7th <i>+10/11</i></b><span>세련되고 <em>몽글몽글</em> — 재즈·R&B·시티팝</span></div>
-        <div class="dc-row"><b>9th <i>+14</i></b><span>공간이 넓어지는 <em>풍성함</em> — 최신 팝·발라드 텐션</span></div>
-        <div class="dc-foot">도(반음)는 <b>건반 한 칸</b>이에요. 3도=3~4칸, 5도=7칸, 9th=14칸 위.</div>
-      </div>
-      <button class="hx-btn" type="button" data-next="2">다음 · 🛡️ 3도·5도 화음 →</button>
+      <div class="rt-nextrow"><button class="rt-navcard next only" type="button" data-next="2"><b>다음 →</b><span>2 · 🛡️ 3도·5도 화음</span></button></div>
     </div>
 
     <!-- 2단계 -->
@@ -11797,13 +12108,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       <div class="hx-fb" id="hxP2Fb">‘원음만’을 누르면 기준음이 계속 울려요. 화음 위에 올라타 보세요!</div>
       <div class="hx-seq" id="hxSeq2" aria-live="polite"></div>
       <button class="hx-btn pink" id="hxP2Test" type="button">🎤 따라 부르기 테스트 — 집중 모드</button>
-      <button class="hx-btn" type="button" data-next="3">다음 · 🧱 코드 쌓기 →</button>
+      <div class="rt-nextrow"><button class="rt-navcard" type="button" data-hxprev="2"><b>← 이전</b><span>2 · 🛡️ 3도·5도 화음</span></button><button class="rt-navcard next" type="button" data-next="3"><b>다음 →</b><span>3 · 🧱 코드 쌓기</span></button></div>
     </div>
 
     <!-- 3단계 -->
     <div class="hx-panel" id="hxP3" hidden role="tabpanel" aria-label="3단계 코드 쌓기">
       <div class="hx-h">🧱 코드 쌓기<em>3화음 → 7th · 9th</em></div>
-      <div class="hx-sub">구성음이 하나씩 쌓여 코드가 돼요. <b>음이름을 눌러</b> 켜고 끄며 확인하고, 차례로·동시에로 완성해 보세요.</div>
+      <div class="hx-sub">음이름을 눌러 켜고 끄며 — <b>차례로 → 동시에</b></div>
       <div class="hx-row r5" id="hxChordRow">
         <button class="hx-opt on" type="button" data-chord="maj">Major<small>1·3·5</small></button>
         <button class="hx-opt" type="button" data-chord="min">Minor<small>1·♭3·5</small></button>
@@ -11830,13 +12141,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       <div class="hx-fb" id="hxP3Fb">지금 코드: C Major (1·3·5)</div>
       <div class="hx-seq" id="hxSeq3" aria-live="polite"></div>
       <button class="hx-btn pink" id="hxP3Test" type="button">🎤 따라 부르기 테스트 — 집중 모드</button>
-      <button class="hx-btn" type="button" data-next="4">다음 · 🎤 실전 화음 →</button>
+      <div class="rt-nextrow"><button class="rt-navcard" type="button" data-hxprev="3"><b>← 이전</b><span>3 · 🧱 코드 쌓기</span></button><button class="rt-navcard next" type="button" data-next="4"><b>다음 →</b><span>4 · 🎤 실전 화음</span></button></div>
     </div>
 
     <!-- 4단계 -->
     <div class="hx-panel" id="hxP4" hidden role="tabpanel" aria-label="4단계 실전 화음">
       <div class="hx-h">🎤 실전 멜로디 위 자유 화음<em>4마디</em></div>
-      <div class="hx-sub">세 블록만 따라가면 돼요 — <b>① 장르·BPM → ② 4마디 코드 → ③ 반주 시작</b></div>
+      <div class="hx-flow"><span>① 장르 · BPM</span><i>→</i><span>② 4마디 코드</span><i>→</i><span>③ 반주 시작</span></div>
 
       <div class="hx-block">
         <div class="hb-h"><span class="n">1</span><b>장르 · BPM</b><em>템포는 천천히부터</em></div>
@@ -11858,7 +12169,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       </div>
 
       <div class="hx-block">
-        <div class="hb-h"><span class="n">3</span><b>반주 시작 · 내 화음 녹음</b><em>3도·5도·7th 아무거나</em></div>
+        <div class="hb-h"><span class="n">3</span><b>반주 위에 내 화음</b><em>먼저 듣고 → 따라 부르기</em></div>
+        <div class="hx-lvls" id="hxLevels" role="group" aria-label="화음 난이도 — 4단계">
+          <button class="on" type="button" data-hxlv="1" aria-pressed="true"><b>1음</b><span>버티기</span></button>
+          <button type="button" data-hxlv="2" aria-pressed="false"><b>2음</b><span>이어가기</span></button>
+          <button type="button" data-hxlv="3" aria-pressed="false"><b>3음</b><span>화음</span></button>
+          <button type="button" data-hxlv="4" aria-pressed="false"><b>4음</b><span>실전 코러스</span></button>
+        </div>
+        <button class="hx-guide on" id="hxGuide" type="button" aria-pressed="true">🔈 가이드 소리 <b>ON</b></button>
+        <div class="hx-samples" id="hxSamples"></div>
         <div class="hx-row r2">
           <button class="hx-btn primary" id="hxP4Play" type="button">▶ 반주 시작</button>
           <button class="hx-btn" id="hxP4Rec" type="button">🎙️ 녹음해서 합쳐 듣기</button>
@@ -11866,14 +12185,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <button class="hx-btn" id="hxP4Mix" type="button" hidden>🎧 내 화음 + 반주 다시 듣기</button>
         <div class="hx-fb" id="hxP4Fb">마이크가 켜져 있으면 내 화음이 반주 위에 겹쳐 들려요.</div>
       </div>
-      <button class="hx-btn" type="button" data-next="5">다음 · ✨ 멜리즈마 →</button>
+
+      <div class="hx-runwrap" id="hxRunResult"></div>
+      <div class="rt-nextrow"><button class="rt-navcard" type="button" data-hxprev="4"><b>← 이전</b><span>4 · 🎤 실전 화음</span></button><button class="rt-navcard next" type="button" data-next="5"><b>다음 →</b><span>5 · ✨ 멜리즈마</span></button></div>
     </div>
 
     <!-- 5단계 · v5.0 멜리즈마 -->
     <div class="hx-panel" id="hxP5" hidden role="tabpanel" aria-label="5단계 멜리즈마">
       <div class="hx-h">✨ 멜리즈마<em>애드리브 · 런</em></div>
-      <div class="hx-sub">한 음을 길게 끄는 대신 <b>여러 음을 미끄러지듯</b> 꾸미는 게 멜리즈마예요.
-        코드에 잘 어울리는 런을 골라 듣고, 마이크로 따라 불러 보세요.</div>
+      <div class="hx-sub"><b>여러 음을 미끄러지듯</b> 꾸미기 — 런을 고르고 따라 불러요</div>
       <div class="hx-row r5" id="hxMelChordRow">
         <button class="hx-opt on" type="button" data-mel="maj">Major<small>1·3·5</small></button>
         <button class="hx-opt" type="button" data-mel="min">Minor<small>1·♭3·5</small></button>
@@ -11903,7 +12223,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       <div class="hx-mels" id="hxMelRnb"></div>
       <div class="hx-fb" id="hxP5Fb">샘플을 누르면 음정 흐름이 그려지며 들려요</div>
       <button class="hx-btn pink" id="hxP5Test" type="button">🎤 이 런을 따라 불러 보기</button>
-      <button class="hx-btn" type="button" data-next="1">← 다시 1단계로</button>
+      <div class="rt-nextrow"><button class="rt-navcard" type="button" data-hxprev="4"><b>← 이전</b><span>4 · 🎤 실전 화음</span></button><button class="rt-navcard next" type="button" data-next="1"><b>처음으로 →</b><span>1 · 기준음</span></button></div>
     </div>
 
     <!-- 터치 건반 (공용 · 예시 곡보다 위) -->
@@ -12706,8 +13026,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!MIC.on || !MIC.an || !AU.ctx) return;
     MIC.an.getFloatTimeDomainData(MIC.buf);
     const r = pitchOf(MIC.buf, AU.ctx.sampleRate);
-    if (r.f > 0) { MIC.hist.push(r.f); if (MIC.hist.length > 5) MIC.hist.shift(); }
-    else MIC.hist.length = 0;
+    if (r.f > 0) {
+      MIC.hist.push(r.f); if (MIC.hist.length > 5) MIC.hist.shift();
+      /* v8.1 — 4 실전 채점용: 내 목소리를 시각과 함께 담아 둔다 */
+      if (RUN.on) { RUN.buf.push([performance.now(), r.f]); if (RUN.buf.length > 4000) RUN.buf.shift(); }
+    } else MIC.hist.length = 0;
     showPitch(MIC.hist.length ? micMedian() : 0, true);
   }
 
@@ -13149,6 +13472,197 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     el.innerHTML = L.chords.map((ch, i) =>
       '<div class="hx-bar' + (i === bi ? ' now' : '') + '">' + nm(ch.root) +
       '<small>' + CHORDS[ch.type].label + '</small></div>').join('');
+  }
+
+  /* ==================================================================
+     v8.1 — 🎤 4 실전 · 난이도 4단계 × 파트 3종
+       1음 버티기 → 2음 이어가기 → 3음 화음 → 4음 실전 코러스
+       가이드 소리 ON/OFF · 반주에 맞춰 부르고 → 점수 + 목표/내 음 그래프
+     ================================================================== */
+  const SAMPLE = {
+    part: null,
+    offs: [4, -3, 7],
+    names: ['위 3도 파트', '아래 3도 파트', '5도 파트'],
+    subs: ['밝은 코러스', '포근한 화음', '단단한 기둥']
+  };
+  const LV = { cur: 1 };
+  const GUIDE = { on: true };
+  const RUN = { on: false, buf: [], evs: [], perf0: 0, tAudio0: 0, dur: 0 };
+
+  function partCards() {
+    return SAMPLE.names.map((n, i) =>
+      '<div class="hx-smp' + (SAMPLE.part === i ? ' on' : '') + '" data-part="' + i + '">' +
+      '<div class="hx-smp-h"><b>샘플 ' + (i + 1) + '</b><span>' + n + ' · ' + SAMPLE.subs[i] + '</span></div>' +
+      '<div class="hx-smp-b">' +
+      '<button type="button" data-smpplay="' + i + '">🔊 내 파트 먼저 듣기</button>' +
+      '<button class="primary" type="button" data-smprun="' + i + '">🎤 원음 반주에 맞춰 부르기</button>' +
+      '</div></div>').join('');
+  }
+  function paintSamples() {
+    const el = $('#hxSamples');
+    if (el) el.innerHTML = partCards();
+    const box = $('#hxLevels');
+    if (box) {
+      Array.prototype.forEach.call(box.querySelectorAll('[data-hxlv]'), b => {
+        const on = +b.getAttribute('data-hxlv') === LV.cur;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    const g = $('#hxGuide');
+    if (g) {
+      g.classList.toggle('on', GUIDE.on);
+      g.setAttribute('aria-pressed', GUIDE.on ? 'true' : 'false');
+      g.innerHTML = '🔈 가이드 소리 <b>' + (GUIDE.on ? 'ON' : 'OFF') + '</b>';
+    }
+  }
+
+  /* 단계별 목표 음 — 1음 버티기 / 2음 이어가기 / 3음 화음 / 4음 실전 */
+  function levelEvents(L, offs, reps, t0, bd, beat) {
+    const evs = [];
+    for (let rep = 0; rep < reps; rep++) {
+      for (let bi = 0; bi < 4; bi++) {
+        const bt = t0 + (rep * 4 + bi) * bd;
+        const notes = L.mel.filter(p => p[0] >= bi * 4 && p[0] < bi * 4 + 4);
+        if (!notes.length) continue;
+        if (LV.cur <= 1) {
+          evs.push({ t: bt, midi: notes[0][1] + offs, dur: beat * 3.9, guide: true });
+        } else {
+          const pick = notes.slice(0, Math.min(LV.cur === 2 ? 2 : LV.cur === 3 ? 3 : 99, notes.length));
+          const per = (beat * 4) / pick.length;
+          pick.forEach((p, k) => evs.push({ t: bt + k * per, midi: p[1] + offs, dur: per * 0.95, guide: false }));
+        }
+      }
+    }
+    return evs;
+  }
+
+  /* 내 파트(가이드 화음)만 먼저 듣기 — 4마디 × 2번 */
+  function playPart(kind) {
+    if (!ctxOn()) return;
+    backStop();
+    SAMPLE.part = kind;
+    paintSamples();
+    const c = AU.ctx, beat = 60 / H.bpm, bd = beat * 4, L = loopDef();
+    const offs = SAMPLE.offs[kind] || 0;
+    const t0 = c.currentTime + 0.15;
+    const evs = levelEvents(L, offs, 2, t0, bd, beat);
+    for (let rep = 0; rep < 2; rep++) {
+      for (let bi = 0; bi < 4; bi++) scheduleBar(bi, t0 + (rep * 4 + bi) * bd, beat);
+    }
+    evs.forEach(ev => {
+      ep(ev.midi, ev.t, Math.min(1.6, ev.dur), 0.9);
+      ep(ev.midi, ev.t + Math.min(ev.dur, 1.2) * 0.55, Math.min(1.2, ev.dur * 0.5), 0.55);
+    });
+    setFb('#hxP4Fb', '🔊 <b>' + LV_NAME() + ' · 샘플 ' + (kind + 1) + ' ' + SAMPLE.names[kind] + '</b> — 이 선을 귀로 먼저 외워 보세요');
+  }
+  function LV_NAME() {
+    return ['1음 버티기', '2음 이어가기', '3음 화음', '4음 실전 코러스'][LV.cur - 1] || '1음 버티기';
+  }
+
+  function hzToMidi(f) { return 69 + 12 * Math.log2(f / 440); }
+
+  /* 원음 반주 + 4박 카운트인 → 내 파트를 부르며 실시간 채점 */
+  async function runPart(kind) {
+    if (!ctxOn()) return;
+    SAMPLE.part = kind;
+    paintSamples();
+    if (!MIC.on) {
+      const ok = await micStart();
+      if (!ok) { setFb('#hxP4Fb', '🎤 마이크를 켜야 채점할 수 있어요 — 권한을 허용해 주세요', 'warn'); return; }
+    }
+    backStop();
+    const c = AU.ctx, beat = 60 / H.bpm, bd = beat * 4, L = loopDef();
+    const offs = SAMPLE.offs[kind] || 0;
+    const reps = 2;
+    const t0 = c.currentTime + beat * 4 + 0.25;
+    for (let i = 0; i < 4; i++) ep(79, c.currentTime + beat * i + 0.05, 0.1, 0.5);
+    const evs = levelEvents(L, offs, reps, t0, bd, beat);
+    for (let rep = 0; rep < reps; rep++) {
+      for (let bi = 0; bi < 4; bi++) scheduleBar(bi, t0 + (rep * 4 + bi) * bd, beat);
+    }
+    /* 가이드 소리 ON이면 내 파트를 작게 같이 들려준다 */
+    if (GUIDE.on) evs.forEach(ev => ep(ev.midi, ev.t, Math.min(1.5, ev.dur), 0.42));
+    RUN.on = true;
+    RUN.buf = [];
+    RUN.evs = evs;
+    RUN.tAudio0 = t0;
+    RUN.perf0 = performance.now() + (t0 - c.currentTime) * 1000;
+    RUN.dur = reps * 4 * bd;
+    const res = $('#hxRunResult');
+    if (res) res.innerHTML = '<div class="hx-runwait">🎤 부르는 중… 8마디가 끝나면 점수와 그래프가 나와요</div>';
+    for (let i = 0; i < 4; i++) {
+      setTimeout(() => {
+        if (!RUN.on) return;
+        setFb('#hxP4Fb', '🥁 <b>' + (i + 1) + '</b> · ' + (i === 3 ? '이제 시작!' : '준비…'));
+      }, Math.max(0, (t0 - c.currentTime - beat * (4 - i)) * 1000));
+    }
+    setTimeout(() => {
+      if (!RUN.on) return;
+      RUN.on = false;
+      judgeRun(kind);
+    }, Math.max(200, (t0 - c.currentTime + RUN.dur + 0.2) * 1000));
+  }
+
+  function judgeRun(kind) {
+    const evs = RUN.evs || [];
+    const buf = (RUN.buf || []).map(x => ({ t: x[0], m: hzToMidi(x[1]) }));
+    const points = evs.map((ev, i) => {
+      const startPerf = RUN.perf0 + (ev.t - RUN.tAudio0) * 1000;
+      const endPerf = startPerf + ev.dur * 1000;
+      const got = buf.filter(x => x.t >= startPerf && x.t <= endPerf).map(x => x.m);
+      let med = null;
+      if (got.length) { got.sort((a, b) => a - b); med = got[Math.floor(got.length / 2)]; }
+      const diff = (med == null) ? 99 : Math.abs(med - ev.midi);
+      const acc = (med == null) ? 0 : (diff <= 0.5 ? 1 : diff <= 1 ? 0.55 : diff <= 2 ? 0.2 : 0);
+      return { i: i, at: ev.t - RUN.tAudio0, midi: ev.midi, got: med, diff: diff, acc: acc };
+    });
+    const score = points.length ? Math.round(100 * points.reduce((s, p) => s + p.acc, 0) / points.length) : 0;
+    const good = points.filter(p => p.diff <= 0.5).length;
+    const res = $('#hxRunResult');
+    if (res) res.innerHTML = runReport(score, good, points.length, points, kind);
+    setFb('#hxP4Fb', '🎧 ' + LV_NAME() + ' · 샘플 ' + (kind + 1) + ' <b>' + score + '점</b> — ' + good + '/' + points.length + '개 음이 딱 맞았어요');
+  }
+
+  function runReport(score, good, total, points, kind) {
+    const rank = score >= 85 ? '🏆 환상적!' : score >= 65 ? '👏 좋아요!' : score >= 40 ? '💪 가까워요' : '🌱 천천히';
+    const W = 330, Hh = 132, padL = 22, padR = 8, padT = 10, padB = 16;
+    const tMax = Math.max(1, points.length ? points[points.length - 1].at + 0.45 : 1);
+    const vals = [];
+    points.forEach(p => { vals.push(p.midi); if (p.got != null) vals.push(p.got); });
+    if (!vals.length) vals.push(60, 67);
+    let lo = Math.min.apply(null, vals) - 2, hi = Math.max.apply(null, vals) + 2;
+    if (hi - lo < 7) { const m = (hi + lo) / 2; lo = m - 3.5; hi = m + 3.5; }
+    const X = t => padL + (Math.max(0, t) / tMax) * (W - padL - padR);
+    const Y = m => padT + (1 - (m - lo) / (hi - lo)) * (Hh - padT - padB);
+    let svg = '<svg class="hx-chart" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="목표 화음 음정과 내가 부른 음정 그래프">';
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + (i / 4) * (Hh - padT - padB);
+      svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#f1eafc" stroke-width="1"/>';
+    }
+    let tp = '';
+    points.forEach((p, i) => {
+      const x1 = X(p.at), x2 = X(i + 1 < points.length ? points[i + 1].at : tMax), y = Y(p.midi);
+      tp += (i === 0 ? 'M' : 'L') + x1.toFixed(1) + ' ' + y.toFixed(1) + ' L' + x2.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+    });
+    svg += '<path d="' + tp + '" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>';
+    points.forEach(p => {
+      if (p.got == null) return;
+      const col = p.diff <= 0.5 ? '#10b981' : p.diff <= 1 ? '#f59e0b' : '#ef4444';
+      svg += '<circle cx="' + X(p.at + 0.16).toFixed(1) + '" cy="' + Y(p.got).toFixed(1) + '" r="3.4" fill="' + col + '"/>';
+    });
+    svg += '<text x="' + padL + '" y="' + (Hh - 3) + '" font-size="8" fill="#a79dc2" font-weight="800">0</text>';
+    svg += '<text x="' + (W - padR) + '" y="' + (Hh - 3) + '" font-size="8" fill="#a79dc2" font-weight="800" text-anchor="end">' + Math.round(tMax) + '박</text>';
+    svg += '</svg>';
+    return '<div class="hx-run">' +
+      '<div class="hx-run-h"><b>🎧 ' + LV_NAME() + ' · ' + SAMPLE.names[kind] + '</b>' +
+      '<span class="hx-score">' + score + '<small>점</small></span></div>' +
+      '<div class="hx-run-sub">' + rank + ' · 목표 음 <b>' + good + '/' + total + '</b>개가 딱 맞았어요</div>' +
+      svg +
+      '<div class="hx-run-lg"><span><i style="background:#7c3aed"></i>목표 화음</span>' +
+      '<span><i style="background:#10b981"></i>딱 맞음</span><span><i style="background:#f59e0b"></i>살짝</span>' +
+      '<span><i style="background:#ef4444"></i>벗어남</span></div>' +
+      '</div>';
   }
 
   /* ---------------- 녹음 ---------------- */
@@ -13650,11 +14164,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     } catch (e) { /* noop */ }
     setStep(H.step);
     FOCUS.dismissedAt = 0;
-    /* v5.0 — 화음 화면에 들어오면 마이크 자동 켜기 (권한 거부 시 건반 모드) */
-    setTimeout(() => {
-      const r = $('#harmonyRoot');
-      if (r && !r.hidden && !MIC.on) micStart();
-    }, 320);
+    /* v8.1 — 화음 화면에 들어왔다고 마이크를 저절로 켜지 않는다.
+       켜는 건 오직 사용자가 🎤 마이크 켜기를 눌렀을 때만. */
   }
 
   /* ---------------- 이벤트 ---------------- */
@@ -13685,18 +14196,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (+b.dataset.step !== H.step) setStep(+b.dataset.step);
     }));
 
-    /* v5.0 — 개념 카드: 누르면 그 화음이 울린다 */
-    $$('#hxConcepts .cp').forEach(b => b.addEventListener('click', () => {
-      const semi = +b.dataset.cp;
+    /* v5.0 — 개념 카드: 누르면 그 화음이 울린다 (v8.1 — 📖 팝업 안에서도) */
+    document.addEventListener('click', e => {
+      const el = (e.target && e.target.closest) ? e.target.closest('[data-cp]') : null;
+      if (!el) return;
+      const semi = +el.dataset.cp;
       const c = ctxOn(); if (!c) return;
-      b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 210);
+      el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 210);
       const t = c.currentTime + 0.04;
       ep(H.root, t, 1.2, 1);
       ep(H.root + semi, t + 0.95, 1.2, 0.95);
       pad([H.root, H.root + semi], t + 0.95, 1.4, 0.7);
       const fb = $('#hxCpNote');
-      if (fb) fb.innerHTML = '<b>' + nm(H.root) + ' → ' + nm(H.root + semi) + '</b> · ' + b.querySelector('b').textContent + ' — ' + b.querySelector('span').textContent;
-    }));
+      const bEl = el.querySelector('b'), spEl = el.querySelector('span');
+      if (fb) fb.innerHTML = '<b>' + nm(H.root) + ' → ' + nm(H.root + semi) + '</b> · ' +
+        (bEl ? bEl.textContent : '') + ' — ' + (spEl ? spEl.textContent : '');
+    });
 
     /* v5.0 — 집중 팝아웃 · 테스트 */
     on('#hxFocusClose', 'click', () => closeFocus());
@@ -13863,6 +14378,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
     /* 다음 단계 */
     $$('[data-next]').forEach(b => b.addEventListener('click', () => setStep(+b.dataset.next)));
+    $$('[data-hxprev]').forEach(b => b.addEventListener('click', () => setStep(+b.dataset.hxprev)));
 
     /* 4단계 */
     $$('#hxLoopRow [data-loop]').forEach(b => b.addEventListener('click', () => {
@@ -13877,6 +14393,25 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (BACK.on) backStart();
     }));
     on('#hxP4Play', 'click', () => { if (BACK.on) backStop(); else backStart(); });
+    /* v8.1 — 4 실전: 난이도 4단계 · 가이드 토글 · 내 파트 카드 */
+    paintSamples();
+    const lvBox = $('#hxLevels');
+    if (lvBox) lvBox.addEventListener('click', e => {
+      const b = e.target.closest('[data-hxlv]');
+      if (!b) return;
+      LV.cur = +b.getAttribute('data-hxlv') || 1;
+      paintSamples();
+    });
+    on('#hxGuide', 'click', () => { GUIDE.on = !GUIDE.on; paintSamples(); });
+    const smp = $('#hxSamples');
+    if (smp) smp.addEventListener('click', e => {
+      const pl = e.target.closest('[data-smpplay]');
+      const rn = e.target.closest('[data-smprun]');
+      const card = e.target.closest('[data-part]');
+      if (pl) { playPart(+pl.getAttribute('data-smpplay')); return; }
+      if (rn) { runPart(+rn.getAttribute('data-smprun')); return; }
+      if (card) { SAMPLE.part = +card.getAttribute('data-part'); paintSamples(); }
+    });
     on('#hxP4Rec', 'click', recToggle);
     on('#hxP4Mix', 'click', playMix);
 
@@ -16094,7 +16629,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.0.1 — 🥁 리듬 연습에는 하단 플로팅 바를 띄우지 않는다.
        (✕ 가 홈/뒤로가기로 오해되던 문제 · 레슨 중 완료 팝업도 없앰)
        리듬 완료는 ⑤ 필인까지 다 했을 때 자동으로 기록된다. */
-    if (DL.track === 'rhythm') {
+    if (DL.track === 'rhythm' || DL.track === 'harmony') {
       bar.hidden = true;
       document.body.classList.remove('dl-bar-on');
       return;
@@ -20568,11 +21103,9 @@ document.addEventListener('click', function (e) {
 
 <script>
 /* =====================================================================
-   v7.4 · 👤 내 프로필 & 레슨 기록판
+   v8.1 · 👤 내 프로필 — 오리지널 싱어 8종 + 🎸 밴드 5명 무대
    · 기기 안(localStorage)에만 저장 — 서버로 아무것도 안 보낸다
-   · 프로필마다 데일리·랩·즐겨찾기·OTL 기록을 따로 담는다
-   · 5축 오각형: 지난 기록(점선) vs 지금 내 실력(보라) · 발성 축 포함
-   · 동물 캐릭터 11종 × 3단계 진화(아기 → 연습생 → 마스터)
+   · 메인 뷰는 밴드 무대 + 프로필 전환 + 메뉴 4개 (모두 팝업)
    ===================================================================== */
 (function () {
   'use strict';
@@ -20586,38 +21119,53 @@ document.addEventListener('click', function (e) {
   }
   function clamp(n, a, b) { n = Math.round(Number(n) || 0); return n < a ? a : (n > b ? b : n); }
 
-  /* ---------------- 동물 캐릭터 11종 ---------------- */
-  /* ==========================================================================
-     v7.4.1 · 3D 동물 아바타 11종 — 라이트업 잉글리시에서 그대로 이식 (2026-12-01)
-     · EVIE & MJ(개인 캐릭터)는 빼고 동물 11종만
-     · 손에 들었던 응원 폼폼은 🎤 마이크로 바꿔 그린 그림 (img/pet-*.webp · 256×256 · 투명 배경)
-     · 진화 3단계(🐣 아기 → 🎧 연습생 → 👑 마스터)는 그림 위 모서리 배지 + 테두리로
-     ========================================================================== */
-  var AV = [
-    { id: 'tiger',    name: '아기 호랑이',    pet: 'pet-tiger' },
-    { id: 'cat',      name: '뽀짝 치즈 고양이', pet: 'pet-cat' },
-    { id: 'dog',      name: '포근 강아지',    pet: 'pet-dog' },
-    { id: 'bunny',    name: '몽글 토끼',      pet: 'pet-bunny' },
-    { id: 'capybara', name: '카피바라',       pet: 'pet-capybara' },
-    { id: 'panda',    name: '말랑 판다',      pet: 'pet-panda' },
-    { id: 'quokka',   name: '웃는 쿼카',      pet: 'pet-quokka' },
-    { id: 'redpanda', name: '말랑 레서판다',  pet: 'pet-redpanda' },
-    { id: 'otter',    name: '조개 든 수달',   pet: 'pet-otter' },
-    { id: 'penguin',  name: '뽀짝 아기 펭귄', pet: 'pet-penguin' },
-    { id: 'alpaca',   name: '몽실 알파카',    pet: 'pet-alpaca' }
+  /* ==================================================================
+     🎤 캐릭터 — 오리지널 8등신 싱어 8종 + 아기 호랑이
+     ================================================================== */
+  var CHAR = [
+    { id: 'tiger',  name: '아기 호랑이', tag: '스튜디오 마스코트', img: 'img/pet-tiger.webp' },
+    { id: 'noah',   name: '노아 Noah',  tag: '감성 팝 보컬',      img: 'img/singers/noah.webp' },
+    { id: 'roa',    name: '로아 Roa',   tag: '시크 K-POP 싱어',   img: 'img/singers/roa.webp' },
+    { id: 'leo',    name: '레오 Leo',   tag: '댄스 보컬',         img: 'img/singers/leo.webp' },
+    { id: 'sera',   name: '세라 Sera',  tag: '파워풀 디바',       img: 'img/singers/sera.webp' },
+    { id: 'fred',   name: '프레드 Fred', tag: '록 스타',          img: 'img/singers/fred.webp' },
+    { id: 'julian', name: '줄리안 Julian', tag: '로큰롤 퍼포머',  img: 'img/singers/julian.webp' },
+    { id: 'soul',   name: '소울 Soul',  tag: '맑은 보컬 소녀',    img: 'img/singers/soul.webp' },
+    { id: 'eden',   name: '이든 Eden',  tag: '리듬 보컬',         img: 'img/singers/eden.webp' }
   ];
-  /* v7.4.1 — 예전 저장(토끼·여우·곰)도 새 그림으로 이어지게 */
-  var AV_ALIAS = { rabbit: 'bunny', fox: 'dog', bear: 'panda', rat: 'redpanda' };
-  function avBase(id) {
-    id = AV_ALIAS[id] || id;
-    for (var i = 0; i < AV.length; i++) { if (AV[i].id === id) return AV[i]; }
-    return AV[0];
+  /* 예전 동물 아바타 저장은 아기 호랑이로 잇는다 */
+  var ALIAS = {
+    cat: 'tiger', dog: 'tiger', bunny: 'tiger', capybara: 'tiger', panda: 'tiger',
+    quokka: 'tiger', redpanda: 'tiger', otter: 'tiger', penguin: 'tiger', alpaca: 'tiger',
+    rabbit: 'tiger', fox: 'tiger', bear: 'tiger', rat: 'tiger'
+  };
+  function charOf(id) {
+    id = ALIAS[id] || id;
+    for (var i = 0; i < CHAR.length; i++) { if (CHAR[i].id === id) return CHAR[i]; }
+    return CHAR[0];
+  }
+  function chrImg(id, cls) {
+    var c = charOf(id);
+    return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="' + c.img + '" alt="' + esc(c.name) + '" decoding="async"></span>';
+  }
+
+  /* 🎸 밴드 멤버 5명 */
+  var BAND = [
+    { id: 'drummer',     name: '드러머 카일',      em: '🥁', pos: 'drummer', price: 120, d: '무대 뒤에서 박자를 잡아요' },
+    { id: 'guitarist',   name: '기타리스트 제이',  em: '🎸', pos: 'guitar',  price: 90,  d: '리프로 무대를 채워요' },
+    { id: 'bassist',     name: '베이시스트 빈',    em: '🎸', pos: 'bass',    price: 90,  d: '저음을 단단히 받쳐요' },
+    { id: 'keyboardist', name: '키보디스트 유나',  em: '🎹', pos: 'key',     price: 80,  d: '화음과 분위기를 얹어요' },
+    { id: 'chorus',      name: '코러스 하린',      em: '🎤', pos: 'chorus',  price: 70,  d: '옆에서 화음을 받쳐요' }
+  ];
+  function bandOf(id) {
+    for (var i = 0; i < BAND.length; i++) { if (BAND[i].id === id) return BAND[i]; }
+    return null;
   }
 
   /* ---------------- 3단계 진화 (아기 · 연습생 · 마스터) ---------------- */
   var STAGES = [
-    { n: 1, em: '🐣', name: '아기', min: 0, max: 150, tip: '젖병 들고 첫 발성 중' },
-    { n: 2, em: '🎧', name: '연습생', min: 150, max: 300, tip: '헤드폰 끼고 매일 연습' },
+    { n: 1, em: '🐣', name: '아기', min: 0, max: 150, tip: '첫 발성 중' },
+    { n: 2, em: '🎧', name: '연습생', min: 150, max: 300, tip: '매일 연습 중' },
     { n: 3, em: '👑', name: '마스터', min: 300, max: 500, tip: '무대 위의 어른' }
   ];
   function stageOf(total) {
@@ -20625,16 +21173,10 @@ document.addEventListener('click', function (e) {
     if (total >= 150) return STAGES[1];
     return STAGES[0];
   }
-  var STAGE_BD = { 1: '🐣', 2: '🎧', 3: '👑' };
-  function avSvg(id, stage) {
-    var a = avBase(id), n = stage || 1;
-    return '<span class="pet" data-st="' + n + '">' +
-      '<img class="pet-img" src="img/' + a.pet + '.webp" alt="" width="256" height="256" decoding="async">' +
-      '<i class="pet-bd" aria-hidden="true">' + (STAGE_BD[n] || '🐣') + '</i></span>';
-  }
-  function avName(id) { return avBase(id).name; }
 
-  /* ---------------- 저장소 (기기 안) ---------------- */
+  /* ==================================================================
+     저장소 — 프로필 (기기 안)
+     ================================================================== */
   var KEY = 'yhProfV74';
   var NS = ['yhDailyV6', 'yhRapV73', 'yhFavV72', 'vpRhythmV24', 'yhOtlV74', 'yhFlowV80'];
   var DB = { v: 1, active: '', list: [], data: {} };
@@ -20666,7 +21208,6 @@ document.addEventListener('click', function (e) {
     function c(t) { var m = o[t] || {}; return Object.keys(m).filter(function (k) { return !!m[k]; }).length; }
     return { r: Math.min(6, c('rhythm')), h: Math.min(6, c('harmony')), w: Math.min(6, c('world')) };
   }
-  /* v8.0 · 🥁 랩 박자 훈련소 (yhFlowV80) 기록 */
   function readFlow() {
     var o = readJSON('yhFlowV80') || {};
     var st = o.st || {}, pats = 0, tests = 0, stars = 0, best = 0;
@@ -20702,14 +21243,13 @@ document.addEventListener('click', function (e) {
     var place = o.place || null;
     var fl = readFlow();
     var lvOld = place ? clamp(place.lv, 1, 6) : 0;
-    var lvNew = fl.lv ? fl.lv * 2 : 0;                 /* LV.1~3 → 6축 눈금으로 */
+    var lvNew = fl.lv ? fl.lv * 2 : 0;
     var ms = 999;
     if (place) ms = Math.min(ms, clamp(place.ms, 0, 999));
     if (fl.placed) ms = Math.min(ms, fl.ms);
     return {
       train: Math.min(18, Math.max(train, fl.pats + fl.tests)), lyric: Math.min(18, lyric),
-      lv: Math.max(lvOld, lvNew),
-      ms: ms === 999 ? 0 : ms,
+      lv: Math.max(lvOld, lvNew), ms: ms === 999 ? 0 : ms,
       bestTap: Math.max(clamp(bestTap, 0, 100), fl.best), bestEar: clamp(bestEar, 0, 100),
       tested: !!(place || fl.placed)
     };
@@ -20738,7 +21278,6 @@ document.addEventListener('click', function (e) {
     var f = 100 * (0.28 * Math.min(1, rap.lv / 6) + 0.27 * (rap.train / 18) +
                    0.25 * (otl.best / 100) + 0.20 * (rap.ms ? Math.max(0, 1 - Math.min(rap.ms, 200) / 200) : 0));
     var p = 100 * (0.72 * Math.min(1, d.h / 6) + 0.28 * Math.min(1, favHarm / 3));
-    /* 🗣️ 발성·호흡 — 가사(숨·호흡) 훈련 · 화음/멜리즈마 · OTL · 리듬 연습량 */
     var v = 100 * (0.40 * Math.min(1, rap.lyric / 12) + 0.22 * Math.min(1, favHarm / 3) +
                    0.20 * Math.min(1, otl.runs / 6) + 0.18 * Math.min(1, prac / 6));
     var w = 100 * (0.55 * Math.min(1, d.w / 6) + 0.25 * (rap.train / 18) + 0.20 * Math.min(1, fav.length / 8));
@@ -20746,7 +21285,97 @@ document.addEventListener('click', function (e) {
   }
   function totalOf(a) { return a.r + a.f + a.p + a.v + a.w; }
 
-  /* ---------------- 프로필 만들기 · 바꾸기 ---------------- */
+  /* ==================================================================
+     🎵 코인 — 연습 기록에서 계산 (소급 포함)
+     ================================================================== */
+  var COIN_START = 120;
+  function earnedCoins() {
+    var n = 0;
+    var rap = readJSON('yhRapV73') || {};
+    var d = rap.done || {}, done = 0, full = 0;
+    Object.keys(d).forEach(function (k) {
+      var x = d[k] || {}, c = (x.tap ? 1 : 0) + (x.lyric ? 1 : 0) + (x.ear ? 1 : 0);
+      done += c;
+      if (c === 3) full++;
+    });
+    n += done * 8 + full * 25;
+    if (rap.place) n += 20;
+    var flow = readJSON('yhFlowV80') || {};
+    var fst = flow.st || {}, fn = 0, fstars = 0;
+    Object.keys(fst).forEach(function (k) {
+      var r = fst[k] || {};
+      if (!r.stars) return;
+      fn += (k.charAt(0) === 't') ? 2 : 1;
+      fstars += Math.min(3, +r.stars || 0);
+    });
+    n += fn * 9 + fstars * 2;
+    if (flow.place) n += 20;
+    var otl = readJSON('yhOtlV74') || {};
+    n += clamp(otl.runs, 0, 500) * 15;
+    if (+otl.best >= 80) n += 30;
+    var daily = readJSON('yhDailyV6') || {};
+    ['rhythm', 'harmony', 'world'].forEach(function (t) {
+      var m = daily[t] || {};
+      n += Object.keys(m).filter(function (k) { return !!m[k]; }).length * 5;
+    });
+    return n;
+  }
+
+  /* ==================================================================
+     🛍️ 무대 · 조명 · 밴드 상태
+     ================================================================== */
+  var STAGE_LIST = [
+    { id: 'room', em: '🏠', name: '방구석 연습실', price: 0, d: '이불 위에서도 무대는 무대', cls: 'st-room' },
+    { id: 'club', em: '🌃', name: '홍대 인디 클럽', price: 60, d: '보라 조명 · 좁고 뜨거운 무대', cls: 'st-club' },
+    { id: 'festival', em: '🎪', name: '야외 페스티벌', price: 140, d: '밤하늘 아래 큰 무대', cls: 'st-festival' },
+    { id: 'dome', em: '🏟️', name: '돔 스타디움', price: 260, d: '수만 명 앞 — 마지막 무대', cls: 'st-dome' }
+  ];
+  var LIGHT_LIST = [
+    { id: 'basic', em: '💡', name: '기본 조명', price: 0, d: '따뜻한 연습실 불빛', cls: 'l-basic' },
+    { id: 'pin', em: '🔦', name: '네온 핀조명', price: 40, d: '보라·핑크 두 줄기', cls: 'l-pin' },
+    { id: 'laser', em: '🌀', name: '무빙 레이저', price: 90, d: '좌우로 흔들리는 빔', cls: 'l-laser' },
+    { id: 'gold', em: '🌟', name: '골든 스포트라이트', price: 160, d: '머리 위 한 줄기 금빛', cls: 'l-gold' }
+  ];
+
+  var SHOP_KEY = 'yhCoinsV75';
+  var SDB = { spent: 0, own: {}, eq: { stage: 'room', light: 'basic', members: [] } };
+  (function loadShop() {
+    try {
+      var o = JSON.parse(localStorage.getItem(SHOP_KEY) || '{}');
+      if (o && typeof o === 'object') {
+        SDB.spent = Math.max(0, +o.spent || 0);
+        SDB.own = (o.own && typeof o.own === 'object') ? o.own : {};
+        if (o.eq) {
+          SDB.eq.stage = o.eq.stage || 'room';
+          SDB.eq.light = o.eq.light || 'basic';
+          SDB.eq.members = Array.isArray(o.eq.members) ? o.eq.members.slice(0, 5) : [];
+        }
+      }
+    } catch (e) { /* noop */ }
+    SDB.own.stage = Array.isArray(SDB.own.stage) ? SDB.own.stage : ['room'];
+    SDB.own.light = Array.isArray(SDB.own.light) ? SDB.own.light : ['basic'];
+    SDB.own.member = Array.isArray(SDB.own.member) ? SDB.own.member : [];
+    if (SDB.own.stage.indexOf('room') < 0) SDB.own.stage.push('room');
+    if (SDB.own.light.indexOf('basic') < 0) SDB.own.light.push('basic');
+    SDB.eq.members = SDB.eq.members.filter(function (id) { return SDB.own.member.indexOf(id) >= 0; });
+  })();
+  function saveShop() { try { localStorage.setItem(SHOP_KEY, JSON.stringify(SDB)); } catch (e) { /* noop */ } }
+
+  function coinTotal() { return Math.max(0, COIN_START + earnedCoins() - SDB.spent); }
+  function findIn(list, id) {
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) return list[i]; }
+    return null;
+  }
+  function owns(kind, id) { return (SDB.own[kind] || []).indexOf(id) >= 0; }
+  function stageDef() { return findIn(STAGE_LIST, SDB.eq.stage) || STAGE_LIST[0]; }
+  function lightDef() { return findIn(LIGHT_LIST, SDB.eq.light) || LIGHT_LIST[0]; }
+  function bandOnStage() {
+    return BAND.filter(function (b) { return SDB.eq.members.indexOf(b.id) >= 0; });
+  }
+
+  /* ==================================================================
+     프로필 만들기 · 바꾸기
+     ================================================================== */
   function uid() { return 'p' + Date.now().toString(36) + Math.floor(Math.random() * 90 + 10); }
   function current() {
     for (var i = 0; i < DB.list.length; i++) { if (DB.list[i].id === DB.active) return DB.list[i]; }
@@ -20762,6 +21391,9 @@ document.addEventListener('click', function (e) {
     }
     if (!current()) { DB.active = DB.list[0].id; saveDB(); }
     if (!DB.data[DB.active]) DB.data[DB.active] = { keys: snapshotKeys(), base: null, at: Date.now() };
+    var p = current();
+    if (p && ALIAS[p.av]) p.av = ALIAS[p.av];
+    if (p && !charOf(p.av)) p.av = 'tiger';
   }
   function saveActive() {
     if (!DB.active || !DB.data[DB.active]) return;
@@ -20786,20 +21418,23 @@ document.addEventListener('click', function (e) {
   function addProfile(name) {
     saveActive();
     var id = uid();
-    DB.list.push({ id: id, name: name || ('프로필 ' + (DB.list.length + 1)), av: AV[DB.list.length % AV.length].id, at: Date.now() });
+    DB.list.push({ id: id, name: name || ('프로필 ' + (DB.list.length + 1)), av: CHAR[DB.list.length % CHAR.length].id, at: Date.now() });
     DB.data[id] = { keys: {}, base: { r: 0, f: 0, p: 0, v: 0, w: 0 }, at: Date.now() };
     DB.active = id;
     saveDB();
     NS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* noop */ } });
     location.reload();
   }
-  function setAvatar(aid) {
+  function setChar(cid) {
     var p = current();
     if (!p) return;
-    p.av = aid;
+    if (!charOf(cid)) return;
+    p.av = charOf(cid).id;
     saveDB();
     paint();
-    if (window.YHProfile) window.YHProfile.syncHome();
+    if (MODAL === 'char') refreshModal();
+    syncHome();
+    toast('🎤 ' + charOf(cid).name + ' — 무대에 섰어요');
   }
   function setBase() {
     if (!DB.data[DB.active]) return;
@@ -20807,6 +21442,7 @@ document.addEventListener('click', function (e) {
     DB.data[DB.active].baseAt = Date.now();
     saveDB();
     paint();
+    if (MODAL === 'radar') refreshModal();
     toast('📸 지금 실력을 기준점으로 저장했어요');
   }
 
@@ -20849,7 +21485,7 @@ document.addEventListener('click', function (e) {
         '" stroke="#efe7fb" stroke-width="1"/>';
     }
     var labels = '';
-    AX.forEach(function (ax, k) {
+    AX.forEach(function (ax) {
       var a = ax.a * Math.PI / 180;
       var lx = CX + Math.cos(a) * (R + 10) + ax.dx;
       var ly = CY + Math.sin(a) * (R + 10) + ax.dy;
@@ -20877,9 +21513,33 @@ document.addEventListener('click', function (e) {
       'stroke="#7c3aed" stroke-width="2.1" stroke-linejoin="round" opacity="0"/>' +
       dots + labels + '</svg>';
   }
+  function stat(em, name, val, diff) {
+    var d = diff ? (diff > 0 ? '+' + diff : diff < 0 ? String(diff) : '') : '';
+    return '<div class="pf-stat"><span class="ps-e">' + em + '</span><span class="ps-t"><b>' + name + '</b>' +
+      '<span class="pf-meter"><i style="width:' + clamp(val, 0, 100) + '%"></i></span></span>' +
+      '<span class="ps-v">' + val + (d ? '<i class="' + (d.charAt(0) === '-' ? 'dn' : '') + '">' + d + '</i>' : '') + '</span></div>';
+  }
+  function row(em, title, sub, val) {
+    return '<div class="pf-row"><span class="pr-e">' + em + '</span><span class="pr-t"><b>' + title + '</b><span>' + sub + '</span></span>' +
+      '<span class="pr-v">' + val + '</span></div>';
+  }
 
-  /* ---------------- 화면 그리기 ---------------- */
+  /* ==================================================================
+     메인 화면
+     ================================================================== */
   var UI = { renaming: false, adding: false, from: 'home' };
+  var MODAL = '';
+
+  function bandFigureHtml() {
+    var on = bandOnStage();
+    if (!on.length) {
+      return '<span class="pf-emptyband">🛍️ 밴드 멤버를 영입해 무대를 채워 보세요</span>';
+    }
+    return on.map(function (b) {
+      return '<span class="pf-fig bm-' + b.pos + '"><img src="img/band/' + b.id + '.webp" alt="' + esc(b.name) + '" decoding="async"></span>';
+    }).join('');
+  }
+
   function paint() {
     var host = $('#profBody');
     if (!host) return;
@@ -20890,30 +21550,28 @@ document.addEventListener('click', function (e) {
     var d = readDaily(), rap = readRap(), fav = readFav(), otl = readOtl();
     var tot = totalOf(cur);
     var st = stageOf(tot);
-    var diff = base ? {
-      r: cur.r - base.r, f: cur.f - base.f, p: cur.p - base.p,
-      v: cur.v - (base.v || 0), w: cur.w - base.w
-    } : null;
-    var grow = diff ? (diff.r + diff.f + diff.p + diff.v + diff.w) : 0;
     var baseTot = base ? totalOf({ r: base.r, f: base.f, p: base.p, v: base.v || 0, w: base.w }) : 0;
-
-    /* 진화 진행도 */
     var span = st.max - st.min;
     var prog = st.n === 3 ? 100 : clamp((tot - st.min) / span * 100, 0, 100);
     var toNext = st.n === 3 ? 0 : Math.max(0, st.max - tot);
+    var sd = stageDef(), ld = lightDef();
+    var bal = coinTotal();
+    var cnt = bandOnStage().length;
+    var c = charOf(p.av);
 
     var html = '';
 
-    /* 히어로 — 내 무대(무대 · 조명 · 아이템) + 진화 */
-    html += '<div class="pf-hero2">' +
-      '<div class="pf-stage st-room" id="pfStage">' +
-      '<div class="pf-lights l-basic" id="pfLights"></div>' +
-      '<div class="pf-petwrap"><div class="pf-av pf-av' + st.n + '" id="pfAv">' + avSvg(p.av, st.n) + '</div>' +
-      '<div class="pf-items" id="pfItems"></div></div>' +
-      '<span class="pf-coin" id="pfCoin">🎵 0</span>' +
+    /* 히어로 — 밴드 무대 */
+    html += '<div class="pf-bandcard">' +
+      '<div class="pf-stage pf-band ' + sd.cls + '" id="pfStage">' +
+      '<div class="pf-lights ' + ld.cls + '" id="pfLights"></div>' +
+      bandFigureHtml() +
+      '<div class="pf-lead" id="pfAv"><img src="' + c.img + '" alt="' + esc(c.name) + '" decoding="async">' +
+      '<i class="pf-stg" aria-hidden="true">' + st.em + '</i></div>' +
+      '<span class="pf-coin" id="pfCoin">🎵 ' + bal + '</span>' +
       '</div>' +
       '<div class="pf-hf2"><b>' + esc(p.name) + '</b>' +
-      '<span>' + esc(avName(p.av)) + ' · ' + st.em + ' ' + st.name + ' 단계</span>' +
+      '<span>' + esc(c.name) + ' · ' + st.em + ' ' + st.name + ' 단계 · 밴드 ' + cnt + '/5</span>' +
       '<span class="pf-evo"><i style="width:' + prog.toFixed(0) + '%"></i></span>' +
       '<span class="pf-evotx">' + (st.n === 3 ? '👑 마스터 완성! · 총 ' + tot + '점' : '다음 진화까지 <span class="ev-n">' + toNext + '점</span> · 총 ' + tot + '점') + '</span>' +
       '</div></div>';
@@ -20921,7 +21579,7 @@ document.addEventListener('click', function (e) {
     /* 프로필 전환 */
     html += '<div class="pf-switch">' + DB.list.map(function (x) {
       return '<button class="pf-chip' + (x.id === p.id ? ' on' : '') + '" type="button" data-pf="pick" data-id="' + x.id + '">' +
-        '<span class="pc-av">' + avSvg(x.av, st.n) + '</span>' + esc(x.name) + '</button>';
+        '<span class="pc-av">' + chrImg(x.av) + '</span>' + esc(x.name) + '</button>';
     }).join('') + '<button class="pf-chip add" type="button" data-pf="add">＋ 새 프로필</button></div>';
 
     if (UI.adding) {
@@ -20929,74 +21587,21 @@ document.addEventListener('click', function (e) {
         '<button class="pf-btn primary" type="button" data-pf="addgo" style="flex:none;padding:11px 14px">만들기</button></div>';
     }
 
-    /* 아바타 고르기 */
-    html += '<div class="pf-sec"><b>🐾 내 캐릭터</b><span>' + st.em + ' ' + st.name + ' 단계로 보여요</span></div>' +
-      '<div class="pf-avs">' + AV.map(function (a) {
-        return '<button class="' + (a.id === p.av ? 'on' : '') + '" type="button" data-pf="av" data-av="' + a.id + '" aria-label="' + esc(a.name) + '">' +
-          '<span class="av-i">' + avSvg(a.id, st.n) + '</span><span class="av-n">' + esc(a.name) + '</span></button>';
-      }).join('') + '</div>';
-
-    /* 5축 오각형 */
-    html += '<div class="pf-sec"><b>💎 5축 실력 오각형</b><span>지난 기록 → 지금</span></div>' +
-      '<div class="pf-card pf-dia">' +
-      '<span class="pf-badge ' + (grow > 0 ? '' : 'zero') + '">' +
-      (baseTot === 0 && grow > 0 ? '💪 첫 기록!' :
-        (grow > 0 ? '+' + grow + '점 성장!' : (base ? '기준점과 같아요' : '기준점 없음'))) + '</span>' +
-      radar(cur, base) +
-      '<div class="pf-legend"><span><i class="solid"></i>지금 내 실력</span><span><i></i>지난 기록</span></div>' +
-      '<div class="pf-stats">' +
-      stat('🥁', '박자·리듬', cur.r, diff ? diff.r : 0) +
-      stat('🎤', '랩·플로우', cur.f, diff ? diff.f : 0) +
-      stat('🎹', '음정·화음', cur.p, diff ? diff.p : 0) +
-      stat('🗣️', '발성·호흡', cur.v, diff ? diff.v : 0) +
-      stat('📚', '세계관·꾸준함', cur.w, diff ? diff.w : 0) +
-      '</div>' +
-      '<p class="pf-voice">🗣️ <b>발성·호흡</b>은 랩 가사의 숨·호흡 훈련, 화음·멜리즈마 즐겨찾기, OTL 도전으로 자라요. 1:1 발성 레슨도 함께해 보세요!</p>' +
+    /* 메뉴 4개 */
+    html += '<div class="pf-menu4">' +
+      '<button class="pf-mbtn prim" type="button" data-pfmodal="char"><em>🎤</em><b>캐릭터 바꾸기</b><span>싱어 8종 + 아기 호랑이</span></button>' +
+      '<button class="pf-mbtn" type="button" data-pfmodal="shop"><em>🛍️</em><b>무대 · 조명 · 밴드 샵</b><span>🎵 코인으로 영입</span></button>' +
+      '<button class="pf-mbtn" type="button" data-pfmodal="radar"><em>💎</em><b>5축 실력 오각형</b><span>지난 기록 → 지금</span></button>' +
+      '<button class="pf-mbtn" type="button" data-pfmodal="log"><em>📋</em><b>레슨 기록판</b><span>데일리 · 랩 · OTL</span></button>' +
       '</div>';
 
-    /* 레슨 기록 */
-    html += '<div class="pf-sec"><b>📋 레슨 기록</b><span>' + (rap.tested ? 'LV.' + rap.lv + ' 시작 레벨' : '테스트 전') + '</span></div>' +
-      '<div class="pf-card">' +
-      row('📚', '데일리 레슨', '리듬 ' + d.r + '/6 · 화음 ' + d.h + '/6 · 세계관 ' + d.w + '/6', (d.r + d.h + d.w) + '/18') +
-      row('🥁', '랩 박자 훈련소', '시작 레벨 LV.' + Math.ceil((rap.lv || 2) / 2) + ' · 완료 ' + rap.train + '/27', rap.tested ? '±' + rap.ms + 'ms' : '테스트 전') +
-      row('🏆', 'OTL 실전 미션', otl.best ? '최고 정확도 ' + otl.best + '% · ' + otl.runs + '회 도전' : '루피 〈OTL〉 24마디', otl.best ? otl.best + '%' : '미도전') +
-      row('🗣️', '발성·호흡', '가사(숨·호흡) 훈련 ' + rap.lyric + '/12 · 화음 기록 ' + (fav.length ? '있음' : '없음'), cur.v ? cur.v + '점' : '준비') +
-      row('⭐', '즐겨찾기', '리듬 · 화음 · 필인 모아 두기', fav.length + '개') +
-      '</div>';
-
-    /* 🛍️ 무대 · 조명 · 아이템 샵 */
-    html += '<div id="pfShop">' + (window.YHShop ? YHShop.html() : '') + '</div>';
-
-    /* 버튼 */
-    html += '<div class="pf-acts">' +
-      '<button class="pf-btn primary" type="button" data-pf="base">📸 현재 실력을 기준점으로 저장</button>' +
-      '<button class="pf-btn" type="button" data-pf="rename" style="flex:none;padding:11px 12px">✏️ 이름</button>' +
-      '</div>';
-    if (UI.renaming) {
-      html += '<div class="pf-form"><input id="pfRename" type="text" maxlength="10" value="' + esc(p.name) + '" aria-label="이름 바꾸기">' +
-        '<button class="pf-btn primary" type="button" data-pf="renamego" style="flex:none;padding:11px 14px">저장</button></div>';
-    }
     html += '<p class="otl-note">이 기록은 이 기기(브라우저 저장소)에만 남아요 · 로그인 없이 쓰는 앱이라 서버로 보내지 않아요</p>';
 
     host.innerHTML = html;
-    if (window.YHShop) { try { YHShop.decorate(); } catch (e) { /* noop */ } }
-    animatePoly(cur);
-    syncHome();
+    animateRadar();
   }
 
-  function stat(em, name, v, dv) {
-    var badge = dv ? '<i class="' + (dv < 0 ? 'dn' : '') + '">' + (dv > 0 ? '+' : '') + dv + '</i>' : '';
-    return '<div class="pf-stat"><span class="ps-e">' + em + '</span><span class="ps-t"><b>' + esc(name) + '</b>' +
-      '<span class="pf-meter"><i style="width:' + v + '%"></i></span></span>' +
-      '<span class="ps-v">' + (v ? v : '준비') + badge + '</span></div>';
-  }
-  function row(em, title, sub, val) {
-    return '<div class="pf-row"><span class="pr-e">' + em + '</span><span class="pr-t"><b>' + esc(title) + '</b>' +
-      '<span>' + esc(sub) + '</span></span><span class="pr-v">' + esc(val) + '</span></div>';
-  }
-
-  /* 오각형이 가운데에서 자라나듯 */
-  function animatePoly(cur) {
+  function animateRadar() {
     var poly = $('#pfCurPoly');
     if (!poly) return;
     var to = (poly.getAttribute('data-to') || '').split(' ').filter(function (x) { return x; });
@@ -21016,19 +21621,239 @@ document.addEventListener('click', function (e) {
     requestAnimationFrame(step);
   }
 
-  /* ---------------- 홈 프로필 칩 ---------------- */
-  function syncHome() {
-    var el = $('#hmProf');
+  /* ==================================================================
+     팝업 내용
+     ================================================================== */
+  function charModalBody() {
+    var p = current();
+    var h = '<div class="chr-grid">' + CHAR.map(function (c) {
+      return '<button class="chr-cell' + (c.id === p.av ? ' on' : '') + '" type="button" data-char="' + c.id + '" aria-pressed="' + (c.id === p.av ? 'true' : 'false') + '">' +
+        '<span class="ck">✓</span><span class="ci">' + chrImg(c.id) + '</span>' +
+        '<b>' + esc(c.name) + '</b><span>' + esc(c.tag) + '</span></button>';
+    }).join('') + '</div>' +
+      '<p class="yhm-note">고른 캐릭터가 홈 화면과 무대의 <b>메인 보컬</b>이 돼요. 오리지널 캐릭터 8종 + 아기 호랑이.</p>';
+    if (UI.renaming) {
+      h += '<div class="pf-form"><input id="pfRename" type="text" maxlength="10" value="' + esc(p.name) + '" aria-label="이름 바꾸기">' +
+        '<button class="pf-btn primary" type="button" data-pf="renamego" style="flex:none;padding:11px 14px">저장</button></div>';
+    } else {
+      h += '<button class="pf-btn" type="button" data-pf="rename" style="padding:12px">✏️ 프로필 이름 바꾸기 — ' + esc(p.name) + '</button>';
+    }
+    return h;
+  }
+
+  /* ---------------- 🛍️ 샵 ---------------- */
+  var SHOP_TAB = 'stage';
+  function shopTabCount(kind) {
+    return kind === 'stage' ? STAGE_LIST.length : kind === 'light' ? LIGHT_LIST.length : BAND.length;
+  }
+  function shopBody() {
+    var bal = coinTotal();
+    var tabs = [['stage', '🏟️ 무대'], ['light', '💡 조명'], ['member', '🎸 밴드 멤버']].map(function (t) {
+      return '<button class="shop-tab' + (SHOP_TAB === t[0] ? ' on' : '') + '" type="button" data-shop="tab" data-k="' + t[0] + '">' + t[1] + '</button>';
+    }).join('');
+    var inner = '';
+    if (SHOP_TAB === 'member') {
+      inner = BAND.map(function (b) {
+        var own = owns('member', b.id);
+        var eq = SDB.eq.members.indexOf(b.id) >= 0;
+        var btn;
+        if (eq) btn = '<button class="sm-b eq" type="button" data-shop="uneq" data-k="member" data-id="' + b.id + '">✓ 무대에 있음</button>';
+        else if (own) btn = '<button class="sm-b own" type="button" data-shop="eq" data-k="member" data-id="' + b.id + '">무대에 세우기</button>';
+        else if (bal >= b.price) btn = '<button class="sm-b" type="button" data-shop="buy" data-k="member" data-id="' + b.id + '">🎵 ' + b.price + ' 영입</button>';
+        else btn = '<button class="sm-b no" type="button" data-shop="buy" data-k="member" data-id="' + b.id + '">🎵 ' + b.price + ' · 코인 부족</button>';
+        return '<div class="shop-mem' + (eq ? ' on' : '') + '">' +
+          '<span class="sm-fig"><img src="img/band/' + b.id + '.webp" alt="" decoding="async"></span>' +
+          '<span class="sm-tx"><b>' + b.em + ' ' + esc(b.name) + '</b><span>' + esc(b.d) + '</span></span>' + btn + '</div>';
+      }).join('');
+    } else {
+      var list = SHOP_TAB === 'stage' ? STAGE_LIST : LIGHT_LIST;
+      inner = '<div class="shop-grid">' + list.map(function (it) {
+        var own = owns(SHOP_TAB, it.id);
+        var eq = SDB.eq[SHOP_TAB] === it.id;
+        var btn;
+        if (eq) btn = '<button class="shop-b eq" type="button" data-shop="uneq" data-k="' + SHOP_TAB + '" data-id="' + it.id + '">✓ 사용 중</button>';
+        else if (own) btn = '<button class="shop-b own" type="button" data-shop="eq" data-k="' + SHOP_TAB + '" data-id="' + it.id + '">장착하기</button>';
+        else if (bal >= it.price) btn = '<button class="shop-b" type="button" data-shop="buy" data-k="' + SHOP_TAB + '" data-id="' + it.id + '">🎵 ' + it.price + ' 사기</button>';
+        else btn = '<button class="shop-b no" type="button" data-shop="buy" data-k="' + SHOP_TAB + '" data-id="' + it.id + '">🎵 ' + it.price + ' · 코인 부족</button>';
+        var sw = SHOP_TAB === 'stage'
+          ? '<div class="shop-sw ' + it.cls + '"><span class="sw-stage"><i></i></span></div>'
+          : '<div class="shop-sw st-club"><span class="sw-light ' + it.cls + '"></span></div>';
+        return '<div class="shop-c' + (eq ? ' on' : '') + '">' + sw +
+          '<span class="shop-n">' + it.em + ' ' + esc(it.name) + '</span>' +
+          '<span class="shop-d">' + esc(it.d) + '</span>' + btn + '</div>';
+      }).join('') + '</div>';
+    }
+    return '<div class="shop-legend"><span class="sl-n">' + (SHOP_TAB === 'member' ? '영입한 멤버는 무대에 함께 서요' : '무대·조명은 한 번에 하나') + '</span>' +
+      '<span class="sl-coin">🎵 ' + bal + '</span></div>' +
+      '<div class="pf-card"><div class="shop-tabs">' + tabs + '</div>' + inner +
+      '<p class="shop-hint">🎵 코인은 랩 박자 훈련소 · 사전 레벨 테스트 · 데일리 레슨으로 쌓여요.<br>' +
+      '이미 한 기록도 소급해서 들어갔어요. 밴드 멤버는 최대 5명까지 무대에 세울 수 있어요.</p></div>';
+  }
+
+  function radarBody() {
+    var cur = axes(), p = current();
+    var base = (DB.data[p.id] && DB.data[p.id].base) || null;
+    var diff = base ? {
+      r: cur.r - base.r, f: cur.f - base.f, p: cur.p - base.p,
+      v: cur.v - (base.v || 0), w: cur.w - base.w
+    } : null;
+    var grow = diff ? (diff.r + diff.f + diff.p + diff.v + diff.w) : 0;
+    var baseTot = base ? totalOf({ r: base.r, f: base.f, p: base.p, v: base.v || 0, w: base.w }) : 0;
+    return '<div class="pf-card pf-dia">' +
+      '<span class="pf-badge ' + (grow > 0 ? '' : 'zero') + '">' +
+      (baseTot === 0 && grow > 0 ? '💪 첫 기록!' :
+        (grow > 0 ? '+' + grow + '점 성장!' : (base ? '기준점과 같아요' : '기준점 없음'))) + '</span>' +
+      radar(cur, base) +
+      '<div class="pf-legend"><span><i class="solid"></i>지금 내 실력</span><span><i></i>지난 기록</span></div>' +
+      '<div class="pf-stats">' +
+      stat('🥁', '박자·리듬', cur.r, diff ? diff.r : 0) +
+      stat('🎤', '랩·플로우', cur.f, diff ? diff.f : 0) +
+      stat('🎹', '음정·화음', cur.p, diff ? diff.p : 0) +
+      stat('🗣️', '발성·호흡', cur.v, diff ? diff.v : 0) +
+      stat('📚', '세계관·꾸준함', cur.w, diff ? diff.w : 0) +
+      '</div>' +
+      '<p class="pf-voice">🗣️ <b>발성·호흡</b>은 랩 가사의 숨·호흡 훈련, 화음·멜리즈마 즐겨찾기, OTL 도전으로 자라요.</p>' +
+      '</div>' +
+      '<button class="pf-btn primary" type="button" data-pf="base" style="padding:13px">📸 현재 실력을 기준점으로 저장</button>';
+  }
+
+  function logBody() {
+    var cur = axes(), d = readDaily(), rap = readRap(), fav = readFav(), otl = readOtl();
+    return '<div class="pf-card">' +
+      row('📚', '데일리 레슨', '리듬 ' + d.r + '/6 · 화음 ' + d.h + '/6 · 세계관 ' + d.w + '/6', (d.r + d.h + d.w) + '/18') +
+      row('🥁', '랩 박자 훈련소', '시작 레벨 LV.' + Math.ceil((rap.lv || 2) / 2) + ' · 완료 ' + rap.train + '/27', rap.tested ? '±' + rap.ms + 'ms' : '테스트 전') +
+      row('🏆', 'OTL 실전 미션', otl.best ? '최고 정확도 ' + otl.best + '% · ' + otl.runs + '회 도전' : '루피 〈OTL〉 24마디', otl.best ? otl.best + '%' : '미도전') +
+      row('🗣️', '발성·호흡', '가사(숨·호흡) 훈련 ' + rap.lyric + '/12 · 화음 기록 ' + (fav.length ? '있음' : '없음'), cur.v ? cur.v + '점' : '준비') +
+      row('⭐', '즐겨찾기', '리듬 · 화음 · 필인 모아 두기', fav.length + '개') +
+      '</div>';
+  }
+
+  function modalBody(kind) {
+    if (kind === 'char') return charModalBody();
+    if (kind === 'shop') return shopBody();
+    if (kind === 'radar') return radarBody();
+    if (kind === 'log') return logBody();
+    return '';
+  }
+  var MODAL_TITLE = {
+    char: '🎤 캐릭터 바꾸기',
+    shop: '🛍️ 무대 · 조명 · 밴드 샵',
+    radar: '💎 5축 실력 오각형',
+    log: '📋 레슨 기록판'
+  };
+  function openModal(kind) {
+    if (!window.YHModal) return;
+    MODAL = kind;
+    window.YHModal.open({
+      title: MODAL_TITLE[kind] || '', body: modalBody(kind), ok: '✅ OK',
+      onClose: function () { MODAL = ''; UI.renaming = false; },
+      onMount: function () {
+        if (kind === 'radar') animateRadar();
+        if (kind === 'char' && UI.renaming) { var i = $('#pfRename'); if (i) setTimeout(function () { i.focus(); }, 120); }
+      }
+    });
+  }
+  function refreshModal() {
+    if (!MODAL || !window.YHModal) return;
+    window.YHModal.setBody(modalBody(MODAL), function () {
+      if (MODAL === 'radar') animateRadar();
+      if (MODAL === 'char' && UI.renaming) { var i = $('#pfRename'); if (i) i.focus(); }
+    });
+  }
+
+  /* ---------------- 🛍️ 사기 · 장착 ---------------- */
+  function shopBuy(kind, id) {
+    var it = kind === 'member' ? bandOf(id) : findIn(kind === 'stage' ? STAGE_LIST : LIGHT_LIST, id);
+    if (!it || owns(kind, id)) return;
+    var bal = coinTotal();
+    if (bal < it.price) { toast('🎵 코인이 ' + (it.price - bal) + '개 모자라요 — 연습하면 쌓여요!'); return; }
+    SDB.spent += it.price;
+    SDB.own[kind] = SDB.own[kind] || [];
+    SDB.own[kind].push(id);
+    if (kind === 'member') {
+      if (SDB.eq.members.length < 5) SDB.eq.members.push(id);
+    } else {
+      SDB.eq[kind] = id;
+    }
+    saveShop();
+    toast(kind === 'member' ? '🎸 ' + it.name + ' 영입! 무대에 섰어요' : '🛍️ ' + it.name + ' 샀어요! (-' + it.price + ' 🎵)');
+    paint();
+    refreshModal();
+  }
+  function shopEquip(kind, id) {
+    if (!owns(kind, id)) return;
+    if (kind === 'member') {
+      if (SDB.eq.members.indexOf(id) >= 0) return;
+      if (SDB.eq.members.length >= 5) { toast('무대에는 5명까지 설 수 있어요'); return; }
+      SDB.eq.members.push(id);
+    } else {
+      SDB.eq[kind] = id;
+    }
+    saveShop();
+    paint();
+    refreshModal();
+  }
+  function shopUnequip(kind, id) {
+    if (kind === 'member') {
+      SDB.eq.members = SDB.eq.members.filter(function (x) { return x !== id; });
+    } else if (kind === 'stage' && id !== 'room') {
+      SDB.eq.stage = 'room';
+    } else if (kind === 'light' && id !== 'basic') {
+      SDB.eq.light = 'basic';
+    }
+    saveShop();
+    paint();
+    refreshModal();
+  }
+
+  /* ---------------- 홈 ---------------- */
+  var LINES = [
+    '비트 준비됐어. 편하게 가자 🥁',
+    '목 풀렸으면 바로 가자 🎤',
+    'Mic check. Ready? 🎤',
+    'Feel the groove. 🎧',
+    "Let's lock in. 🥁",
+    'Your stage, your pace. 🎶',
+    'On the mic. 🎙️',
+    'Ready when you are. ✨'
+  ];
+  var lineIdx = -1;
+  function pickLine() {
+    var i = Math.floor(Math.random() * LINES.length);
+    if (LINES.length > 1 && i === lineIdx) i = (i + 1) % LINES.length;
+    lineIdx = i;
+    return LINES[i];
+  }
+  function showLine() {
+    var el = $('#hmBubbleTx');
     if (!el) return;
+    var b = $('#hmBubble');
+    el.textContent = pickLine();
+    if (b) {
+      b.style.animation = 'none';
+      void b.offsetWidth;
+      b.style.animation = '';
+    }
+  }
+  function syncHome() {
     ensure();
     var p = current();
     var cur = axes();
     var st = stageOf(totalOf(cur));
     var tot = Math.round(totalOf(cur) / 5);
-    el.innerHTML = '<span class="hp-av">' + avSvg(p.av, st.n) + '</span>' +
-      '<span class="hp-tx"><b>' + esc(p.name) + ' · ' + st.em + ' ' + st.name + '</b><span>' +
-      esc(avName(p.av)) + ' · 실력 ' + tot + '/100</span></span>' +
-      '<span class="hp-go">프로필 ›</span>';
+    var c = charOf(p.av);
+    var img = $('#hmMascot');
+    if (img) {
+      if (img.getAttribute('src') !== c.img) img.setAttribute('src', c.img);
+      img.alt = '연호 스튜디오 메인 캐릭터 — ' + c.name;
+    }
+    var el = $('#hmProf');
+    if (el) {
+      el.innerHTML = '<span class="hp-av">' + chrImg(p.av) + '</span>' +
+        '<span class="hp-tx"><b>' + esc(p.name) + ' · ' + st.em + ' ' + st.name + '</b><span>' +
+        esc(c.name) + ' · 실력 ' + tot + '/100</span></span>' +
+        '<span class="hp-go">프로필 ›</span>';
+    }
   }
 
   /* ---------------- 토스트 ---------------- */
@@ -21081,11 +21906,12 @@ document.addEventListener('click', function (e) {
   function onProf(e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    var mb = t.closest('[data-pfmodal]');
+    if (mb) { openModal(mb.getAttribute('data-pfmodal')); return; }
     var el = t.closest('[data-pf]');
     if (!el) return;
     var act = el.getAttribute('data-pf');
     if (act === 'pick') { activate(el.getAttribute('data-id')); return; }
-    if (act === 'av') { setAvatar(el.getAttribute('data-av')); return; }
     if (act === 'base') { setBase(); return; }
     if (act === 'add') { UI.adding = true; UI.renaming = false; paint(); var i = $('#pfNewName'); if (i) i.focus(); return; }
     if (act === 'addgo') {
@@ -21095,7 +21921,7 @@ document.addEventListener('click', function (e) {
       addProfile(nm);
       return;
     }
-    if (act === 'rename') { UI.renaming = true; UI.adding = false; paint(); var j = $('#pfRename'); if (j) j.focus(); return; }
+    if (act === 'rename') { UI.renaming = true; refreshModal(); return; }
     if (act === 'renamego') {
       var inp2 = $('#pfRename');
       var nm2 = inp2 ? inp2.value.trim() : '';
@@ -21103,13 +21929,34 @@ document.addEventListener('click', function (e) {
       if (nm2 && p) { p.name = nm2; saveDB(); }
       UI.renaming = false;
       paint();
+      refreshModal();
       return;
+    }
+  }
+
+  /* 팝업 안 클릭 */
+  function onModal(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var ch = t.closest('[data-char]');
+    if (ch) { setChar(ch.getAttribute('data-char')); return; }
+    var sh = t.closest('[data-shop]');
+    if (sh) {
+      var act = sh.getAttribute('data-shop');
+      var kind = sh.getAttribute('data-k');
+      var id = sh.getAttribute('data-id');
+      if (act === 'tab') { SHOP_TAB = kind || 'stage'; refreshModal(); return; }
+      if (act === 'buy') { shopBuy(kind, id); return; }
+      if (act === 'eq') { shopEquip(kind, id); return; }
+      if (act === 'uneq') { shopUnequip(kind, id); return; }
     }
   }
 
   function init() {
     var root = $('#profRoot');
     if (root) root.addEventListener('click', onProf);
+    var mBody = $('#yhModalBody');
+    if (mBody) mBody.addEventListener('click', onModal);
     $$('[data-prof-open]').forEach(function (b) { b.addEventListener('click', open); });
     var closeBtn = $('#profClose');
     if (closeBtn) closeBtn.addEventListener('click', close);
@@ -21118,8 +21965,18 @@ document.addEventListener('click', function (e) {
       close();
       var b = $('#modeVocal'); if (b) b.click();
     });
+    var bub = $('#hmBubble');
+    if (bub) bub.addEventListener('click', showLine);
     ensure();
     syncHome();
+    showLine();
+    /* 홈이 다시 보일 때마다 인사 한 줄 새로 */
+    var homeEl = $('#homeScreen');
+    if (homeEl && window.MutationObserver) {
+      new MutationObserver(function () {
+        if (!homeEl.hidden) showLine();
+      }).observe(homeEl, { attributes: true, attributeFilter: ['hidden', 'class'] });
+    }
   }
 
   window.YHProfile = {
@@ -21129,8 +21986,9 @@ document.addEventListener('click', function (e) {
     syncHome: syncHome,
     toast: toast,
     axes: axes,
-    avatar: avSvg,
-    stage: function () { var a = axes(); var t = totalOf(a); return { total: t, stage: stageOf(t).n, name: stageOf(t).name }; },
+    avatar: chrImg,
+    chars: CHAR,
+    band: BAND,
     state: function () {
       ensure();
       var p = current();
@@ -21140,269 +21998,34 @@ document.addEventListener('click', function (e) {
         active: p.id, name: p.name, av: p.av,
         list: DB.list.map(function (x) { return { id: x.id, name: x.name, av: x.av }; }),
         axes: a, total: totalOf(a), stage: st.n, stageName: st.name,
-        base: DB.data[p.id] ? DB.data[p.id].base : null
+        base: DB.data[p.id] ? DB.data[p.id].base : null,
+        band: SDB.eq.members.slice(), coins: coinTotal()
       };
     },
-    refresh: function () { if ($('#profRoot') && !$('#profRoot').hidden) paint(); syncHome(); }
+    refresh: function () {
+      if ($('#profRoot') && !$('#profRoot').hidden) paint();
+      syncHome();
+    }
+  };
+
+  /* 다른 화면에서 코인만 읽어 갈 때 */
+  window.YHShop = {
+    html: function () { return shopBody(); },
+    decorate: function () { /* v8.1 — 무대는 paint()가 그린다 */ },
+    total: coinTotal,
+    earned: earnedCoins,
+    sync: function () { return 0; },
+    state: function () {
+      return { bal: coinTotal(), spent: SDB.spent, own: SDB.own, eq: SDB.eq, tab: SHOP_TAB, members: bandOnStage() };
+    },
+    buy: shopBuy, equip: shopEquip, unequip: shopUnequip,
+    stages: STAGE_LIST, lights: LIGHT_LIST, band: BAND
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
 
-</script>
-<script>
-/* =====================================================================
-   v7.5 · 🛍️ 무대 · 조명 · 아이템 샵  +  🎵 음표 코인 (yhCoinsV75)
-   · 코인은 이 기기 안(localStorage)에서만 계산해요 — 서버로 보내지 않아요.
-   · 코인 = 시작 코인 120 + 지금까지 연습 기록으로 번 코인 − 쓴 코인
-     (기록에서 매번 다시 계산하므로, 이미 쌓인 기록에도 소급해서 들어가요)
-   ===================================================================== */
-(function () {
-  'use strict';
-
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-
-  var START = 120;                       /* 첫 코인 — 샵을 바로 구경하고 하나 사 볼 수 있게 */
-  var KEY = 'yhCoinsV75';
-
-  var STAGES = [
-    { id: 'room', em: '🏠', name: '방구석 연습실', price: 0, d: '이불 위에서도 무대는 무대', cls: 'st-room' },
-    { id: 'club', em: '🌃', name: '홍대 인디 클럽', price: 60, d: '보라 조명 · 좁고 뜨거운 무대', cls: 'st-club' },
-    { id: 'festival', em: '🎪', name: '야외 페스티벌', price: 140, d: '밤하늘 아래 큰 무대', cls: 'st-festival' },
-    { id: 'dome', em: '🏟️', name: '돔 스타디움', price: 260, d: '수만 명 앞 — 마지막 무대', cls: 'st-dome' }
-  ];
-  var LIGHTS = [
-    { id: 'basic', em: '💡', name: '기본 조명', price: 0, d: '따뜻한 연습실 불빛', cls: 'l-basic' },
-    { id: 'pin', em: '🔦', name: '네온 핀조명', price: 40, d: '보라·핑크 두 줄기', cls: 'l-pin' },
-    { id: 'laser', em: '🌀', name: '무빙 레이저', price: 90, d: '좌우로 흔들리는 빔', cls: 'l-laser' },
-    { id: 'gold', em: '🌟', name: '골든 스포트라이트', price: 160, d: '머리 위 한 줄기 금빛', cls: 'l-gold' }
-  ];
-  var ITEMS = [
-    { id: 'glasses', em: '🕶️', name: '선글라스', price: 30, d: '무대에서도 눈은 감고', pos: 'it-glasses' },
-    { id: 'headset', em: '🎧', name: '스튜디오 헤드셋', price: 50, d: '모니터링은 귀로', pos: 'it-headset' },
-    { id: 'chain', em: '📿', name: '골드 체인', price: 70, d: '반짝 — 목걸이 한 줄', pos: 'it-chain' },
-    { id: 'guitar', em: '🎸', name: '일렉기타', price: 110, d: '옆에 세워 둔 내 기타', pos: 'it-guitar' },
-    { id: 'crown', em: '👑', name: '킹 크라운', price: 200, d: '마스터의 마지막 조각', pos: 'it-crown' }
-  ];
-
-  var DB = { spent: 0, own: {}, eq: { stage: 'room', light: 'basic', items: [] } };
-  (function load() {
-    try {
-      var o = JSON.parse(localStorage.getItem(KEY) || '{}');
-      if (o && typeof o === 'object') {
-        DB.spent = Math.max(0, +o.spent || 0);
-        DB.own = (o.own && typeof o.own === 'object') ? o.own : {};
-        if (o.eq) {
-          DB.eq.stage = o.eq.stage || 'room';
-          DB.eq.light = o.eq.light || 'basic';
-          DB.eq.items = Array.isArray(o.eq.items) ? o.eq.items.slice(0, 3) : [];
-        }
-      }
-    } catch (e) { /* noop */ }
-    DB.own.stage = Array.isArray(DB.own.stage) ? DB.own.stage : ['room'];
-    DB.own.light = Array.isArray(DB.own.light) ? DB.own.light : ['basic'];
-    DB.own.item = Array.isArray(DB.own.item) ? DB.own.item : [];
-    if (DB.own.stage.indexOf('room') < 0) DB.own.stage.push('room');
-    if (DB.own.light.indexOf('basic') < 0) DB.own.light.push('basic');
-  })();
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* noop */ } }
-
-  function readJSON(k) {
-    try { var v = localStorage.getItem(k); return v == null ? null : JSON.parse(v); } catch (e) { return null; }
-  }
-  function num(n, a, b) { n = Math.round(Number(n) || 0); return n < a ? a : (n > b ? b : n); }
-  function find(list, id) {
-    for (var i = 0; i < list.length; i++) { if (list[i].id === id) return list[i]; }
-    return null;
-  }
-
-  /* ---------------- 코인 — 연습 기록에서 계산 (소급 포함) ---------------- */
-  function earned() {
-    var n = 0;
-    var rap = readJSON('yhRapV73') || {};
-    var d = rap.done || {}, done = 0, full = 0;
-    Object.keys(d).forEach(function (k) {
-      var x = d[k] || {}, c = (x.tap ? 1 : 0) + (x.lyric ? 1 : 0) + (x.ear ? 1 : 0);
-      done += c;
-      if (c === 3) full++;
-    });
-    n += done * 8 + full * 25;                       /* 훈련 한 칸 8 · 한 단계 완주 보너스 25 */
-    if (rap.place) n += 20;                          /* 입장 테스트 통과 */
-    var flow = readJSON('yhFlowV80') || {};
-    var fst = flow.st || {}, fn = 0, fstars = 0;
-    Object.keys(fst).forEach(function (k) {
-      var r = fst[k] || {};
-      if (!r.stars) return;
-      fn += (k.charAt(0) === 't') ? 2 : 1;              /* 콤보 테스트 = 패턴 2개 몫 */
-      fstars += Math.min(3, +r.stars || 0);
-    });
-    n += fn * 9 + fstars * 2;                           /* 랩 박자 훈련소 — 패턴 9 · 별 2 */
-    if (flow.place) n += 20;                            /* 사전 레벨 테스트 완료 */
-    var otl = readJSON('yhOtlV74') || {};
-    n += num(otl.runs, 0, 500) * 15;                 /* OTL 원테이크 1회 15 */
-    if (+otl.best >= 80) n += 30;
-    var daily = readJSON('yhDailyV6') || {};
-    ['rhythm', 'harmony', 'world'].forEach(function (t) {
-      var m = daily[t] || {};
-      n += Object.keys(m).filter(function (k) { return !!m[k]; }).length * 5;   /* 데일리 한 강 5 */
-    });
-    return n;
-  }
-  function total() { return Math.max(0, START + earned() - DB.spent); }
-
-  /* ---------------- 그리기 ---------------- */
-  var TAB = 'stage';
-  function listOf(kind) { return kind === 'stage' ? STAGES : kind === 'light' ? LIGHTS : ITEMS; }
-  function owns(kind, id) { return (DB.own[kind] || []).indexOf(id) >= 0; }
-
-  function swatch(kind, it) {
-    if (kind === 'stage') {
-      return '<div class="shop-sw ' + it.cls + '"><span class="sw-stage"><i></i></span></div>';
-    }
-    if (kind === 'light') {
-      return '<div class="shop-sw st-club"><span class="sw-light ' + it.cls + '"></span></div>';
-    }
-    return '<div class="shop-sw st-room"><span class="sw-item">' + it.em + '</span></div>';
-  }
-
-  function html() {
-    var bal = total();
-    var list = listOf(TAB);
-    var cards = list.map(function (it) {
-      var own = owns(TAB, it.id);
-      var eqd = (TAB === 'item') ? DB.eq.items.indexOf(it.id) >= 0 : DB.eq[TAB] === it.id;
-      var btn;
-      if (eqd) {
-        btn = '<button class="shop-b eq" type="button" data-shop="uneq" data-k="' + TAB + '" data-id="' + it.id + '">✓ 사용 중</button>';
-      } else if (own) {
-        btn = '<button class="shop-b own" type="button" data-shop="eq" data-k="' + TAB + '" data-id="' + it.id + '">장착하기</button>';
-      } else if (bal >= it.price) {
-        btn = '<button class="shop-b" type="button" data-shop="buy" data-k="' + TAB + '" data-id="' + it.id + '">🎵 ' + it.price + ' 사기</button>';
-      } else {
-        btn = '<button class="shop-b no" type="button" data-shop="buy" data-k="' + TAB + '" data-id="' + it.id + '">🎵 ' + it.price + ' · 코인 부족</button>';
-      }
-      return '<div class="shop-c' + (eqd ? ' on' : '') + '">' + swatch(TAB, it) +
-        '<span class="shop-n">' + it.em + ' ' + it.name + '</span>' +
-        '<span class="shop-d">' + it.d + '</span>' + btn + '</div>';
-    }).join('');
-    var tabs = [['stage', '🏟️ 무대'], ['light', '💡 조명'], ['item', '🕶️ 아이템']].map(function (t) {
-      return '<button class="shop-tab' + (TAB === t[0] ? ' on' : '') + '" type="button" data-shop="tab" data-k="' + t[0] + '">' + t[1] + '</button>';
-    }).join('');
-    return '<div class="pf-sec"><b>🛍️ 무대 · 조명 · 아이템 샵</b><span class="shop-coin">🎵 ' + bal + '</span></div>' +
-      '<div class="pf-card"><div class="shop-tabs">' + tabs + '</div>' +
-      '<div class="shop-grid">' + cards + '</div>' +
-      '<p class="shop-hint">🎵 코인은 랩 박자 훈련소 · 사전 레벨 테스트 · 데일리 레슨으로 쌓여요.<br>' +
-      '이미 한 기록도 소급해서 들어갔어요. 무대·조명은 한 번에 하나, 아이템은 3개까지.</p></div>';
-  }
-
-  /* 프로필 히어로 무대에 무대·조명·아이템을 입힌다 */
-  function decorate() {
-    var st = $('#pfStage');
-    if (!st) return;
-    var sdef = find(STAGES, DB.eq.stage) || STAGES[0];
-    st.className = 'pf-stage ' + sdef.cls;
-    var ldef = find(LIGHTS, DB.eq.light) || LIGHTS[0];
-    var lbox = $('#pfLights');
-    if (lbox) lbox.className = 'pf-lights ' + ldef.cls;
-    var box = $('#pfItems');
-    if (box) {
-      box.innerHTML = DB.eq.items.map(function (id) {
-        var it = find(ITEMS, id);
-        return it ? '<i class="' + it.pos + '" title="' + it.name + '">' + it.em + '</i>' : '';
-      }).join('');
-    }
-    var c = $('#pfCoin');
-    if (c) c.textContent = '🎵 ' + total();
-  }
-
-  function repaint() {
-    if (window.YHProfile && YHProfile.paint && $('#profRoot') && !$('#profRoot').hidden) { YHProfile.paint(); return; }
-    decorate();
-  }
-  function toast(msg) {
-    if (window.YHProfile && YHProfile.toast) { YHProfile.toast(msg); return; }
-    try { console.log(msg); } catch (e) { /* noop */ }
-  }
-
-  /* ---------------- 사기 · 장착 ---------------- */
-  function buy(kind, id) {
-    var it = find(listOf(kind), id);
-    if (!it || owns(kind, id)) return;
-    var bal = total();
-    if (bal < it.price) { toast('🎵 코인이 ' + (it.price - bal) + '개 모자라요 — 연습하면 쌓여요!'); return; }
-    DB.spent += it.price;
-    DB.own[kind] = DB.own[kind] || [];
-    DB.own[kind].push(id);
-    if (kind === 'item') {
-      DB.eq.items = DB.eq.items.concat([id]).slice(0, 3);
-    } else {
-      DB.eq[kind] = id;
-    }
-    save();
-    toast('🛍️ ' + it.name + ' 샀어요! (-' + it.price + ' 🎵)');
-    repaint();
-  }
-  function equip(kind, id) {
-    if (!owns(kind, id)) return;
-    if (kind === 'item') {
-      if (DB.eq.items.indexOf(id) >= 0) return;
-      DB.eq.items = DB.eq.items.concat([id]).slice(0, 3);
-    } else {
-      DB.eq[kind] = id;
-    }
-    save();
-    repaint();
-  }
-  function unequip(kind, id) {
-    if (kind === 'item') {
-      DB.eq.items = DB.eq.items.filter(function (x) { return x !== id; });
-    } else if (kind === 'stage' && id !== 'room') {
-      DB.eq.stage = 'room';
-    } else if (kind === 'light' && id !== 'basic') {
-      DB.eq.light = 'basic';
-    }
-    save();
-    repaint();
-  }
-
-  function onClick(e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    var el = t.closest('[data-shop]');
-    if (!el) return;
-    var act = el.getAttribute('data-shop');
-    var kind = el.getAttribute('data-k');
-    var id = el.getAttribute('data-id');
-    if (act === 'tab') { TAB = kind || 'stage'; repaint(); return; }
-    if (act === 'buy') { buy(kind, id); return; }
-    if (act === 'eq') { equip(kind, id); return; }
-    if (act === 'uneq') { unequip(kind, id); return; }
-  }
-
-  var LAST = null;
-  window.YHShop = {
-    html: html,
-    decorate: decorate,
-    total: total,
-    earned: earned,
-    /* 방금 번 코인 — 결과 화면에서 "+N 🎵" 로 알려 주려고 */
-    sync: function () {
-      var b = total();
-      if (LAST == null) { LAST = b; return 0; }
-      var d = Math.max(0, b - LAST);
-      LAST = b;
-      return d;
-    },
-    state: function () { return { bal: total(), spent: DB.spent, own: DB.own, eq: DB.eq, tab: TAB }; },
-    stages: STAGES, lights: LIGHTS, items: ITEMS
-  };
-
-  LAST = total();
-  document.addEventListener('click', onClick);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate);
-  else setTimeout(decorate, 0);
-})();
 </script>
 
 
@@ -21610,6 +22233,304 @@ document.addEventListener('click', function (e) {
   else init();
 })();
 
+</script>
+<!-- ===================== v8.1 · 공용 팝업 (캐릭터·샵·오각형·기록판·리듬 설명) ===================== -->
+<div class="yh-mask" id="yhMask" hidden>
+  <div class="yhm-card" role="dialog" aria-modal="true" aria-labelledby="yhModalTitle" aria-describedby="yhModalBody">
+    <div class="yhm-hd"><b id="yhModalTitle">팝업</b><button class="yhm-x" id="yhModalX" type="button" aria-label="닫기">✕</button></div>
+    <div class="yhm-body" id="yhModalBody"></div>
+    <div class="yhm-foot"><button class="yhm-ok" id="yhModalOk" type="button">✅ OK</button></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   v8.1 · 공용 팝업 — 캐릭터 · 샵 · 오각형 · 기록판 · 리듬 설명
+   · YHModal.open({title, body, ok, onMount, onOk, onClose})
+   · YHModal.setBody(html, onMount)
+   ===================================================================== */
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var mask = $('#yhMask'), tEl = $('#yhModalTitle'), bEl = $('#yhModalBody');
+  var okEl = $('#yhModalOk'), xEl = $('#yhModalX'), cardEl = $('.yhm-card');
+  if (!mask || !bEl) return;
+
+  var CUR = null, prevFocus = null, hideT = 0, openAt = 0;
+
+  function doClose() {
+    clearTimeout(hideT);
+    mask.classList.remove('on');
+    hideT = setTimeout(function () { mask.hidden = true; }, 200);
+    var c = CUR;
+    CUR = null;
+    try { if (c && c.onClose) c.onClose(); } catch (e) { /* noop */ }
+    try { document.body.classList.remove('modal-on'); } catch (e) { /* noop */ }
+    if (prevFocus && prevFocus.focus) { try { prevFocus.focus(); } catch (e) { /* noop */ } }
+  }
+
+  function open(o) {
+    o = o || {};
+    clearTimeout(hideT);
+    prevFocus = document.activeElement;
+    CUR = o;
+    tEl.textContent = o.title || '';
+    if (cardEl) cardEl.className = 'yhm-card' + (o.cls ? ' ' + o.cls : '');
+    bEl.innerHTML = o.body || '';
+    okEl.textContent = o.ok || '✅ OK';
+    mask.hidden = false;
+    openAt = Date.now();
+    requestAnimationFrame(function () { mask.classList.add('on'); });
+    try { document.body.classList.add('modal-on'); } catch (e) { /* noop */ }
+    bEl.scrollTop = 0;
+    if (o.onMount) { try { o.onMount(bEl); } catch (e) { /* noop */ } }
+    setTimeout(function () { try { okEl.focus({ preventScroll: true }); } catch (e) { /* noop */ } }, 220);
+  }
+
+  function setBody(html, onMount) {
+    bEl.innerHTML = html || '';
+    if (onMount) { try { onMount(bEl); } catch (e) { /* noop */ } }
+    else if (CUR && CUR.onMount) { try { CUR.onMount(bEl); } catch (e) { /* noop */ } }
+  }
+
+  function ok() {
+    if (!CUR) return;
+    var r = CUR.onOk ? CUR.onOk() : undefined;
+    if (r === false) return;
+    doClose();
+  }
+
+  okEl.addEventListener('click', ok);
+  xEl.addEventListener('click', doClose);
+  mask.addEventListener('click', function (e) {
+    if (e.target === mask && Date.now() - openAt > 180) doClose();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !mask.hidden) { e.stopPropagation(); doClose(); }
+  }, true);
+
+  window.YHModal = { open: open, close: doClose, setBody: setBody, isOpen: function () { return !mask.hidden; } };
+})();
+</script>
+
+<script>
+/* =====================================================================
+   v8.1 · 리듬 — ② 기둥 2단계 전환 · 📖 자세히 알아보기 팝업
+   ===================================================================== */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var SUB = 1;
+
+  function subGo(n, instant) {
+    var a = $('#rtP2A'), b = $('#rtP2B');
+    if (!a || !b) return;
+    n = (n === 2) ? 2 : 1;
+    $$('#rtP2Steps .rt-substep').forEach(function (x) {
+      var on = +x.getAttribute('data-sub') === n;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (SUB === n && a.hidden === (n === 1)) { SUB = n; return; }
+    var from = n === 1 ? b : a;
+    var to = n === 1 ? a : b;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    SUB = n;
+    function apply() {
+      to.hidden = false;
+      from.hidden = true;
+      to.classList.add('pg-in');
+      setTimeout(function () { to.classList.remove('pg-in'); }, 340);
+    }
+    if (instant || reduce || from.hidden) { apply(); return; }
+    from.classList.add('pg-out');
+    setTimeout(function () { from.classList.remove('pg-out'); apply(); }, 170);
+  }
+
+  /* ---------------- 📖 자세히 알아보기 ---------------- */
+  var INFO = {
+    1: {
+      t: '📖 드럼 소리와 자세',
+      body:
+        '<div class="rt-info-card"><b>드럼은 세 가지 소리로 시작해요</b>' +
+        '<p><b>킥(쿵!)</b>은 오른발, <b>스네어(짝!)</b>는 왼손, <b>하이햇(치!)</b>은 오른손이에요. ' +
+        '소리를 먼저 구분하고, 그다음 손발을 움직이면 훨씬 쉬워요.</p>' +
+        '<div class="rt-info-row"><span class="rt-info-pill"><i style="background:#f43f5e"></i>🔴 킥 = 쿵! · 오른발</span>' +
+        '<span class="rt-info-pill"><i style="background:#8b5cf6"></i>🟣 스네어 = 짝! · 왼손</span>' +
+        '<span class="rt-info-pill"><i style="background:#f59e0b"></i>🟡 하이햇 = 치! · 오른손</span></div></div>' +
+        '<div class="rt-info-card"><b>두 손이 같이 떨어지면 — 동시 타격</b>' +
+        '<p><b>충</b>은 킥+하이햇, <b>착</b>은 스네어+하이햇, <b>퍽</b>은 킥+스네어, <b>쾅</b>은 셋 다예요. ' +
+        '한 칸에 소리가 두 개 겹쳐 나는 것뿐이라, 입으로 <b>충 · 착 · 퍽 · 쾅</b> 하고 읽으면 금방 익어요.</p></div>' +
+        '<div class="rt-info-card"><b>자세 하나만</b>' +
+        '<p>팔로 치지 말고 <b>손목을 채찍처럼</b> 톡 떨어뜨려요. 어깨에 힘을 빼고, 발은 킥 페달 위에 가볍게.</p></div>'
+    },
+    2: {
+      t: '📖 기둥이 뭐예요?',
+      body:
+        '<div class="rt-info-card"><b>드럼은 건물과 같아요</b>' +
+        '<p>곡 전체를 떠받치는 <b>두 줄의 기둥</b>이 먼저 있고, 그 위에 킥이나 장식이 얹혀요. ' +
+        '기둥은 딱 두 가지 — <b>하이햇(치!)</b>이 시계추처럼 계속 쪼개지고, <b>스네어(짝!)</b>가 2박·4박에서 받쳐 줘요.</p>' +
+        '<div class="rt-info-row"><span class="rt-info-pill"><i style="background:#f59e0b"></i>🟡 하이햇 = 계속 치!</span>' +
+        '<span class="rt-info-pill"><i style="background:#8b5cf6"></i>🟣 스네어 = 2·4박 짝!</span>' +
+        '<span class="rt-info-pill"><i style="background:#f43f5e"></i>🔴 킥 = 나중에 얹기</span></div></div>' +
+        '<div class="rt-info-card"><b>왜 두 단계로 나눠서 해요?</b>' +
+        '<p>먼저 <b>한 번에 하나씩</b>(쿵·치·짝·치) 워밍업하고, 그다음 하이햇과 스네어를 <b>겹쳐</b> 봐요. ' +
+        '겹치는 자리는 입으로 <b>착!</b> — 이 한 글자가 기둥의 전부예요.</p></div>'
+    },
+    3: {
+      t: '📖 킥 위치와 장르',
+      body:
+        '<div class="rt-info-card"><b>기둥은 그대로, 킥만 옮겨요</b>' +
+        '<p>하이햇은 계속 쪼개지고 스네어는 2·4박에 그대로 있어요. 그 위에서 <b>킥을 어디에 놓느냐</b>로 장르가 갈라져요.</p></div>' +
+        '<div class="rt-info-card"><b>🎵 팝 · 발라드</b><p>킥이 <b>1·3박</b>에 쿵—쿵. 가장 기본이자 팝·발라드의 심장이에요.</p></div>' +
+        '<div class="rt-info-card"><b>🎧 힙합</b><p>킥이 <b>살짝 늦게 툭!</b> 1박 · 2박 뒤 · 3박 뒤 · 4박 앞 — 엇박의 맛이에요.</p></div>' +
+        '<div class="rt-info-card"><b>💃 하우스</b><p>킥이 <b>네 번 모두</b> 쿵-쿵-쿵-쿵! 클럽의 심장이에요.</p></div>'
+    }
+  };
+  function openInfo(k) {
+    var it = INFO[k];
+    if (!it || !window.YHModal) return;
+    window.YHModal.open({
+      title: it.t,
+      body: it.body,
+      ok: '✅ OK'
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var sub = t.closest('[data-sub]');
+    if (sub) { subGo(+sub.getAttribute('data-sub')); return; }
+    if (t.closest('#rtP2ToB')) { subGo(2); return; }
+    if (t.closest('#rtP2ToA')) { subGo(1); return; }
+    var info = t.closest('[data-rtinfo]');
+    if (info) { openInfo(info.getAttribute('data-rtinfo')); return; }
+  });
+
+  document.addEventListener('yh:rhythm-page', function (e) {
+    if (!e || !e.detail) return;
+    if (e.detail.page === 2) subGo(1, true);
+  });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { subGo(1, true); });
+  else subGo(1, true);
+})();
+</script>
+
+<script>
+/* =====================================================================
+   v8.1 · 🎶 화음 — 📖 더 깊이 알기 (이론은 팝업에만, 화면은 연습만)
+   · 지금 단계에 맞는 설명이 열린다 · 뽀용~ 스프링 팝업 (소리 없음)
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var COMMON =
+    '<div class="rt-info-card"><b>화음은 — 기준음 위에 다른 음을 얹는 것</b>' +
+    '<p>같은 멜로디라도 <b>어떤 간격으로 얹느냐</b>에 따라 기분이 완전히 달라져요. ' +
+    '아래 카드를 누르면 지금 기준음 위에 그 간격이 바로 울려요.</p></div>' +
+    '<div class="hx-concepts" role="group" aria-label="화음 개념 — 누르면 소리">' +
+    '<button class="cp" type="button" data-cp="4" data-nopop><b>장3도</b><span>밝고 달콤</span><em>+4반음</em></button>' +
+    '<button class="cp" type="button" data-cp="3" data-nopop><b>단3도</b><span>쓸쓸·슬픔</span><em>+3반음</em></button>' +
+    '<button class="cp" type="button" data-cp="7" data-nopop><b>완전5도</b><span>단단한 기둥</span><em>+7반음</em></button>' +
+    '<button class="cp" type="button" data-cp="11" data-nopop><b>7th</b><span>세련·몽글</span><em>+10/11</em></button>' +
+    '<button class="cp" type="button" data-cp="14" data-nopop><b>9th</b><span>풍성·세련</span><em>+14반음</em></button>' +
+    '</div>' +
+    '<div class="hx-cpnote" id="hxCpNote">카드를 누르면 <b>기준음 → 그 간격</b> 순서로 울려요.</div>' +
+    '<div class="hx-defcard">' +
+    '<div class="dc-h">🎵 화음 한눈에 — 무엇을 왜 쓸까?</div>' +
+    '<div class="dc-row"><b>장3도 <i>+4</i></b><span>밝고 달콤한 <em>‘행복’</em> — 팝·발라드 코러스의 기본</span></div>' +
+    '<div class="dc-row"><b>단3도 <i>+3</i></b><span>쓸쓸하고 여린 <em>‘슬픔’</em> — 발라드·R&amp;B 감성</span></div>' +
+    '<div class="dc-row"><b>완전5도 <i>+7</i></b><span>흐트러지지 않는 <em>단단한 기둥</em> — 록·코러스 마무리</span></div>' +
+    '<div class="dc-row"><b>7th <i>+10/11</i></b><span>세련되고 <em>몽글몽글</em> — 재즈·R&amp;B·시티팝</span></div>' +
+    '<div class="dc-row"><b>9th <i>+14</i></b><span>공간이 넓어지는 <em>풍성함</em> — 최신 팝·발라드 텐션</span></div>' +
+    '<div class="dc-foot">도(반음)는 <b>건반 한 칸</b>이에요. 3도=3~4칸, 5도=7칸, 9th=14칸 위.</div>' +
+    '</div>';
+
+  var STEP = {
+    1: {
+      name: '기준음 잡기',
+      body: '<div class="rt-info-card"><b>1단계 — 기준음(유니즌)</b>' +
+        '<p>기준음 하나를 정해 두고 <b>같은 음</b>을 내는 연습이에요. 모든 화음은 여기서 출발해요. ' +
+        '초록불이 켜지면 딱 맞은 것 — ±센트가 좁을수록 귀가 정확해진 거예요.</p>' +
+        '<p>키를 내리면 더 편하게, 올리면 더 조여요. 목이 편한 키에서 시작해 보세요.</p></div>'
+    },
+    2: {
+      name: '3도 · 5도 화음',
+      body: '<div class="rt-info-card"><b>2단계 — 원음에 안 휩쓸리기</b>' +
+        '<p>기준음이 계속 울리면 목이 자연스럽게 <b>원음으로 끌려가요</b>. 그걸 버티는 게 이 단계의 전부예요. ' +
+        '‘원음만 들으며 버티기’를 켜고 <b>3도 위</b>에 올라타 보세요.</p>' +
+        '<p>상행(도→미)으로 익힌 뒤 <b>하행(미→도)</b>으로 내려오면 실제 곡에서 쓰는 형태가 돼요.</p></div>'
+    },
+    3: {
+      name: '코드 쌓기',
+      body: '<div class="rt-info-card"><b>3단계 — 3화음에서 7th · 9th로</b>' +
+        '<p>구성음이 하나씩 쌓이면 코드가 돼요. Major(1·3·5)를 먼저 완성하고, 익숙해지면 Maj7 · m7 · add9로 늘려 가요.</p>' +
+        '<p><b>차례로 쌓기</b>로 각 음의 자리를 귀에 넣고, <b>동시에 울리기</b>로 화음의 색을 들어 보세요.</p></div>'
+    },
+    4: {
+      name: '실전 화음',
+      body: '<div class="rt-info-card"><b>4단계 — 4마디 반주 위에서</b>' +
+        '<p>① 장르·BPM을 고르고 → ② 4마디 코드 진행을 확인하고 → ③ 반주를 켜요. ' +
+        '반주가 돌면 <b>3도·5도·7th 아무거나</b> 얹어도 화음이 돼요.</p>' +
+        '<p>마이크가 켜져 있으면 내 화음이 반주 위에 겹쳐 들려요. 녹음해서 다시 들어 보면 어디서 흔들렸는지 바로 보여요.</p></div>'
+    },
+    5: {
+      name: '멜리즈마',
+      body: '<div class="rt-info-card"><b>5단계 — 애드리브 · 런</b>' +
+        '<p>한 음을 길게 끄는 대신 <b>여러 음을 미끄러지듯</b> 꾸미는 게 멜리즈마예요. ' +
+        '런은 코드의 구성음을 지나가야 어색하지 않아요.</p>' +
+        '<p>0.5x로 음정만 먼저 익히고, 익숙해지면 R&amp;B 강약·장단 모드로 넘어가요. 3.0x는 완성 후의 놀이예요.</p></div>'
+    }
+  };
+
+  function activeStep() {
+    var on = document.querySelector('#hxTabs .hx-tab.on[data-step]');
+    var n = on ? +on.getAttribute('data-step') : 1;
+    return (n >= 1 && n <= 5) ? n : 1;
+  }
+
+  function labelFor(n) {
+    var st = STEP[n] || STEP[1];
+    return '📖 더 깊이 알기 — ' + st.name;
+  }
+
+  function syncLabel() {
+    var btn = document.querySelector('[data-hxinfo]');
+    if (!btn) return;
+    var n = activeStep();
+    var txt = labelFor(n);
+    if (btn.getAttribute('data-label') === txt) return;
+    btn.setAttribute('data-label', txt);
+    btn.innerHTML = txt + '<i>›</i>';
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var btn = t.closest('[data-hxinfo]');
+    if (!btn) return;
+    if (!window.YHModal) return;
+    var n = activeStep();
+    var st = STEP[n] || STEP[1];
+    window.YHModal.open({
+      title: '📖 더 깊이 알기 — ' + st.name,
+      body: st.body + COMMON,
+      ok: '✅ OK',
+      cls: 'bounce'
+    });
+  });
+
+  /* 탭이 바뀌면 버튼 이름도 그 단계로 */
+  var tabs = document.querySelector('#hxTabs');
+  if (tabs && window.MutationObserver) {
+    new MutationObserver(syncLabel).observe(tabs, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncLabel);
+  else syncLabel();
+})();
 </script>
 </body>
 </html>
