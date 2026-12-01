@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="vocal-player-v7.4-2026-12-01-profile-otl">
-<meta name="app-build" content="vocal-player-v7.4-2026-12-01-profile-otl">
+<meta name="build" content="vocal-player-v7.4.1-2026-12-01-3d-pets">
+<meta name="app-build" content="vocal-player-v7.4.1-2026-12-01-3d-pets">
 <meta name="theme-color" content="#f7f5fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3178,6 +3178,29 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
   padding:10px 12px; font-size:12.5px; font-family:inherit; color:#2c2444}
 .pf-form input:focus{outline:none; border-color:#a855f7; box-shadow:0 0 0 3px rgba(168,85,247,.16)}
 
+/* ---------- v7.4.1 · 3D 동물 아바타 (라이트업 잉글리시 이식) ---------- */
+.pet{position:relative; display:block; width:100%; height:100%}
+.pet .pet-img{display:block; width:100%; height:100%; object-fit:contain; -webkit-user-drag:none; user-select:none}
+.pet .pet-bd{position:absolute; right:0; bottom:0; width:48%; height:48%; min-width:13px; min-height:13px;
+  border-radius:999px; display:grid; place-items:center; font-style:normal; font-size:12px; line-height:1;
+  background:#fff; border:1px solid #eee4fc; box-shadow:0 3px 9px -5px rgba(64,32,130,.65)}
+.pet[data-st="3"] .pet-bd{background:linear-gradient(140deg,#fffbef,#fde9b0); border-color:#f0d491}
+.pet[data-st="2"] .pet-bd{background:linear-gradient(140deg,#fbf6ff,#efe2ff); border-color:#e2d0fb}
+/* 파스텔 카드 위에 3D 그림이 떠 보이게 */
+.pf-av{background:radial-gradient(120% 100% at 50% 22%, #fff9fe, #f6f1ff 72%)}
+.pf-av .pet-bd{font-size:15px}
+.pf-avs .av-i{background:radial-gradient(120% 100% at 50% 24%, #fffafd, #f7f2ff 74%); border-radius:13px}
+.pf-avs .av-i .pet-bd{font-size:10px; width:46%; height:46%}
+.pf-avs button.on .av-i{box-shadow:inset 0 0 0 1.5px #dcc6fb}
+.pf-switch .pc-av{background:linear-gradient(140deg,#f7f1ff,#fdf5ff)}
+.pf-switch .pc-av .pet-bd{display:none}
+.hm-prof .hp-av{background:radial-gradient(120% 100% at 50% 24%, #fffafd, #f4eeff 74%)}
+.hm-prof .hp-av .pet-bd{font-size:8px; min-width:9px; min-height:9px; border-width:0; box-shadow:none}
+/* 마스터 무대빛 — 테두리 링은 기존 규칙이 맡고, 안쪽에 은은한 금빛만 */
+.pf-av{position:relative}
+.pf-av.pf-av3{background:radial-gradient(120% 100% at 50% 20%, #fffdf4, #fdf2d8 74%)}
+.pf-av.pf-av2{background:radial-gradient(120% 100% at 50% 20%, #fffbff, #f2e8ff 74%)}
+
 /* 홈 화면 프로필 칩 */
 .hm-prof{display:flex; align-items:center; gap:8px; width:100%; margin-top:9px; padding:8px 10px;
   border-radius:16px; background:#fff; border:1px solid #ece2fb; text-align:left;
@@ -3403,7 +3426,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v7.4</span>
+      <span class="buildtag" id="buildTag">v7.4.1</span>
     </div>
   </header>
 
@@ -3752,7 +3775,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v7.4 · 📚 데일리 18강 · 🎤 랩 아카데미 · 🏆 OTL 실전 미션 · 👤 내 프로필 · 🔒 잠금화면 컨트롤</div>
+    <div class="hm-foot">v7.4.1 · 📚 데일리 18강 · 🎤 랩 아카데미 · 🏆 OTL 실전 미션 · 👤 내 프로필 · 🔒 잠금화면 컨트롤</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -18455,171 +18478,30 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
   }
   function clamp(n, a, b) { n = Math.round(Number(n) || 0); return n < a ? a : (n > b ? b : n); }
 
-  /* ---------------- 동물 캐릭터 11종 (파스텔 SVG) ---------------- */
+  /* ---------------- 동물 캐릭터 11종 ---------------- */
+  /* ==========================================================================
+     v7.4.1 · 3D 동물 아바타 11종 — 라이트업 잉글리시에서 그대로 이식 (2026-12-01)
+     · EVIE & MJ(개인 캐릭터)는 빼고 동물 11종만
+     · 손에 들었던 응원 폼폼은 🎤 마이크로 바꿔 그린 그림 (img/pet-*.webp · 256×256 · 투명 배경)
+     · 진화 3단계(🐣 아기 → 🎧 연습생 → 👑 마스터)는 그림 위 모서리 배지 + 테두리로
+     ========================================================================== */
   var AV = [
-    {
-      id: 'tiger', name: '아기 호랑이',
-      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FFF1E1"/>' +
-        '<circle cx="20.6" cy="24.6" r="9" fill="#F7B96E"/><circle cx="51.4" cy="24.6" r="9" fill="#F7B96E"/>' +
-        '<circle cx="20.6" cy="24.6" r="4.4" fill="#F6A5A0"/><circle cx="51.4" cy="24.6" r="4.4" fill="#F6A5A0"/>' +
-        '<circle cx="36" cy="40.4" r="18.8" fill="#F8BC72"/>' +
-        '<path d="M36 22.4c1.6 3.6 1.6 5.6-.1 8.2" stroke="#7A4A1E" stroke-width="2.3" fill="none" stroke-linecap="round"/>' +
-        '<path d="M28.6 25.6c1.1 2.6.7 4.8-.7 6.4M43.4 25.6c-1.1 2.6-.7 4.8.7 6.4" stroke="#7A4A1E" stroke-width="2.1" fill="none" stroke-linecap="round"/>' +
-        '<path d="M17.6 33.6c2.6 1.2 4.6 1.2 6.6.4M54.4 33.6c-2.6 1.2-4.6 1.2-6.6.4M16.8 40.4c2.4.6 4.2.3 5.8-.4M55.2 40.4c-2.4.6-4.2.3-5.8-.4" stroke="#7A4A1E" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="36" cy="47" rx="10.6" ry="8" fill="#FFF5E8"/>' +
-        '<circle cx="29.8" cy="37.8" r="2.5" fill="#3E2A17"/><circle cx="42.2" cy="37.8" r="2.5" fill="#3E2A17"/>' +
-        '<circle cx="30.6" cy="37" r=".9" fill="#fff"/><circle cx="43" cy="37" r=".9" fill="#fff"/>' +
-        '<path d="M33.9 44.6h4.2l-2.1 2.9z" fill="#D97C6A"/>' +
-        '<path d="M36 47.5v2M36 49.5c-1.3 1.5-3.1 1.5-4.2.2M36 49.5c1.3 1.5 3.1 1.5 4.2.2" stroke="#8A5A2B" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="23.4" cy="44.6" rx="3.4" ry="2.2" fill="#F6A5A0" opacity=".5"/>' +
-        '<ellipse cx="48.6" cy="44.6" rx="3.4" ry="2.2" fill="#F6A5A0" opacity=".5"/>'
-    },
-    {
-      id: 'capybara', name: '카피바라',
-      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FBF3E5"/>' +
-        '<circle cx="22" cy="26" r="6.6" fill="#C69A6B"/><circle cx="50" cy="26" r="6.6" fill="#C69A6B"/>' +
-        '<circle cx="22" cy="26" r="3" fill="#E4C29C"/><circle cx="50" cy="26" r="3" fill="#E4C29C"/>' +
-        '<ellipse cx="36" cy="41.4" rx="19" ry="17.4" fill="#C99D6F"/>' +
-        '<ellipse cx="36" cy="47.6" rx="12.2" ry="8.6" fill="#E4C6A3"/>' +
-        '<circle cx="29.4" cy="36.4" r="2.3" fill="#3B2A1C"/><circle cx="42.6" cy="36.4" r="2.3" fill="#3B2A1C"/>' +
-        '<path d="M27.2 33.2c1.4-1 3-1 4.4 0M40.4 33.2c1.4-1 3-1 4.4 0" stroke="#5B4327" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="36" cy="44.4" rx="2.9" ry="2.2" fill="#7A5A38"/>' +
-        '<path d="M36 46.6v1.4M36 48c-1.2 1.4-2.8 1.4-3.8.1M36 48c1.2 1.4 2.8 1.4 3.8.1" stroke="#8A6A46" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="23.6" cy="45" rx="3" ry="1.9" fill="#DFA79A" opacity=".45"/>' +
-        '<ellipse cx="48.4" cy="45" rx="3" ry="1.9" fill="#DFA79A" opacity=".45"/>' +
-        '<circle cx="46" cy="17.6" r="5.4" fill="#F6A93B"/><path d="M44.4 13.6c1.2-1.4 3.4-1.4 4.4.2" stroke="#5E8C3A" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
-        '<path d="M46 12.8c-2-2-4.6-1.4-5.6.6 2 1.2 4 1 5.6-.6z" fill="#69A24A"/>'
-    },
-    {
-      id: 'quokka', name: '쿼카',
-      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FDF1E6"/>' +
-        '<circle cx="21.6" cy="25.6" r="7.6" fill="#D9A279"/><circle cx="50.4" cy="25.6" r="7.6" fill="#D9A279"/>' +
-        '<circle cx="21.6" cy="25.6" r="3.4" fill="#F4CDB4"/><circle cx="50.4" cy="25.6" r="3.4" fill="#F4CDB4"/>' +
-        '<circle cx="36" cy="41" r="19" fill="#E0AB84"/>' +
-        '<ellipse cx="36" cy="47.4" rx="9.6" ry="7" fill="#FBE7D6"/>' +
-        '<circle cx="29.6" cy="36.6" r="2.5" fill="#3E2A1B"/><circle cx="42.4" cy="36.6" r="2.5" fill="#3E2A1B"/>' +
-        '<circle cx="30.4" cy="35.8" r=".9" fill="#fff"/><circle cx="43.2" cy="35.8" r=".9" fill="#fff"/>' +
-        '<path d="M33.9 44.2h4.2l-2.1 2.6z" fill="#8A5A3C"/>' +
-        '<path d="M32.4 48.4c2.2 2.6 5 2.6 7.2 0" stroke="#8A5A3C" stroke-width="1.9" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="23.2" cy="43.6" rx="3.6" ry="2.3" fill="#EFA6A0" opacity=".55"/>' +
-        '<ellipse cx="48.8" cy="43.6" rx="3.6" ry="2.3" fill="#EFA6A0" opacity=".55"/>'
-    },
-    {
-      id: 'otter', name: '수달',
-      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#F1F6FA"/>' +
-        '<circle cx="21.8" cy="26" r="7.2" fill="#9E7B5E"/><circle cx="50.2" cy="26" r="7.2" fill="#9E7B5E"/>' +
-        '<circle cx="21.8" cy="26" r="3.2" fill="#D9B99C"/><circle cx="50.2" cy="26" r="3.2" fill="#D9B99C"/>' +
-        '<circle cx="36" cy="41" r="18.6" fill="#B08A69"/>' +
-        '<ellipse cx="36" cy="47.2" rx="11" ry="8" fill="#F6EADA"/>' +
-        '<circle cx="29.6" cy="36.8" r="2.4" fill="#32241A"/><circle cx="42.4" cy="36.8" r="2.4" fill="#32241A"/>' +
-        '<circle cx="30.4" cy="36" r=".85" fill="#fff"/><circle cx="43.2" cy="36" r=".85" fill="#fff"/>' +
-        '<ellipse cx="36" cy="44" rx="3.1" ry="2.3" fill="#5B4130"/>' +
-        '<path d="M36 46.3v1.5M36 47.8c-1.2 1.4-2.8 1.4-3.8.1M36 47.8c1.2 1.4 2.8 1.4 3.8.1" stroke="#7D5C44" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-        '<path d="M18.4 43.6l-6.2-1.4M18.2 46.4l-6.2 1.2M53.6 43.6l6.2-1.4M53.8 46.4l6.2 1.2" stroke="#E3D2C0" stroke-width="1.5" stroke-linecap="round"/>' +
-        '<ellipse cx="23.6" cy="45" rx="3" ry="1.9" fill="#DFA79A" opacity=".4"/>' +
-        '<ellipse cx="48.4" cy="45" rx="3" ry="1.9" fill="#DFA79A" opacity=".4"/>'
-    },
-    {
-      id: 'alpaca', name: '알파카',
-      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FBF4EC"/>' +
-        '<path d="M20 30c-2-8 2-14 6-14 3 0 4 3 4 6" fill="#F3E4D2" stroke="#E0C9B2" stroke-width="1.4" stroke-linecap="round"/>' +
-        '<path d="M52 30c2-8-2-14-6-14-3 0-4 3-4 6" fill="#F3E4D2" stroke="#E0C9B2" stroke-width="1.4" stroke-linecap="round"/>' +
-        '<ellipse cx="36" cy="42" rx="18.4" ry="17.6" fill="#F6E9DA"/>' +
-        '<path d="M24 27c2-4 4-3 4-3M31 24c2-3 5-2 5 0M41 24c1-3 4-3 5 0M48 27c1-3 3-3 4 0" stroke="#E7D5C1" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="36" cy="48" rx="10" ry="7.4" fill="#FFFBF4"/>' +
-        '<circle cx="29.8" cy="38.4" r="2.4" fill="#4A3A2A"/><circle cx="42.2" cy="38.4" r="2.4" fill="#4A3A2A"/>' +
-        '<circle cx="30.6" cy="37.6" r=".85" fill="#fff"/><circle cx="43" cy="37.6" r=".85" fill="#fff"/>' +
-        '<path d="M34.4 45h3.2l-1.6 2.2z" fill="#C99A8A"/>' +
-        '<path d="M34 48.6c1.2 1.3 2.8 1.3 4 0" stroke="#BFA18E" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="23.8" cy="44.6" rx="3.2" ry="2" fill="#EFAFA6" opacity=".45"/>' +
-        '<ellipse cx="48.2" cy="44.6" rx="3.2" ry="2" fill="#EFAFA6" opacity=".45"/>'
-    },
-    {
-      id: 'redpanda', name: '랫서판다',
-      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FDF0EA"/>' +
-        '<circle cx="20.8" cy="25" r="8.2" fill="#C4703E"/><circle cx="51.2" cy="25" r="8.2" fill="#C4703E"/>' +
-        '<circle cx="20.8" cy="25" r="3.6" fill="#F0C6AC"/><circle cx="51.2" cy="25" r="3.6" fill="#F0C6AC"/>' +
-        '<circle cx="36" cy="41" r="18.6" fill="#D8804A"/>' +
-        '<ellipse cx="36" cy="47.4" rx="11" ry="8.2" fill="#FBEADF"/>' +
-        '<path d="M24 33.4c3 1.6 5.4 1.6 7.4.6M48 33.4c-3 1.6-5.4 1.6-7.4.6" stroke="#A85B32" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
-        '<circle cx="29.6" cy="37.6" r="2.5" fill="#3B2418"/><circle cx="42.4" cy="37.6" r="2.5" fill="#3B2418"/>' +
-        '<circle cx="30.4" cy="36.8" r=".9" fill="#fff"/><circle cx="43.2" cy="36.8" r=".9" fill="#fff"/>' +
-        '<ellipse cx="36" cy="44.4" rx="3" ry="2.2" fill="#5B3A28"/>' +
-        '<path d="M36 46.6v1.3M36 47.9c-1.2 1.4-2.8 1.4-3.8.1M36 47.9c1.2 1.4 2.8 1.4 3.8.1" stroke="#8A5A3C" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="23.4" cy="45" rx="3.2" ry="2" fill="#EFA6A0" opacity=".45"/>' +
-        '<ellipse cx="48.6" cy="45" rx="3.2" ry="2" fill="#EFA6A0" opacity=".45"/>'
-    },
-    {
-      id: 'rabbit', name: '토끼',
-      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FFF0F7"/>' +
-        '<ellipse cx="26" cy="22" rx="5.4" ry="13" fill="#FFFDFE" stroke="#F3D3E4" stroke-width="1.4" transform="rotate(-9 26 22)"/>' +
-        '<ellipse cx="46" cy="22" rx="5.4" ry="13" fill="#FFFDFE" stroke="#F3D3E4" stroke-width="1.4" transform="rotate(9 46 22)"/>' +
-        '<ellipse cx="26" cy="22" rx="2.6" ry="8.6" fill="#FBD5E6" transform="rotate(-9 26 22)"/>' +
-        '<ellipse cx="46" cy="22" rx="2.6" ry="8.6" fill="#FBD5E6" transform="rotate(9 46 22)"/>' +
-        '<circle cx="36" cy="42" r="18" fill="#FFFDFE" stroke="#F3D3E4" stroke-width="1.4"/>' +
-        '<circle cx="30" cy="40" r="2.4" fill="#4A3350"/><circle cx="42" cy="40" r="2.4" fill="#4A3350"/>' +
-        '<circle cx="30.8" cy="39.2" r=".85" fill="#fff"/><circle cx="42.8" cy="39.2" r=".85" fill="#fff"/>' +
-        '<path d="M34.6 45.6h2.8l-1.4 2z" fill="#EF8FAF"/>' +
-        '<path d="M36 47.6v1.6M36 49.2c-1.1 1.3-2.7 1.3-3.6.1M36 49.2c1.1 1.3 2.7 1.3 3.6.1" stroke="#C98AA4" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="23.4" cy="46.4" rx="3.4" ry="2.2" fill="#F9BBD3" opacity=".7"/>' +
-        '<ellipse cx="48.6" cy="46.4" rx="3.4" ry="2.2" fill="#F9BBD3" opacity=".7"/>'
-    },
-    {
-      id: 'cat', name: '고양이',
-      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#F4EEFF"/>' +
-        '<path d="M18 30l1.6-13 11 6.6z" fill="#E4D6FA"/><path d="M54 30l-1.6-13-11 6.6z" fill="#E4D6FA"/>' +
-        '<path d="M21.4 28.4l.9-7.4 6.2 3.8z" fill="#F7C6DA"/><path d="M50.6 28.4l-.9-7.4-6.2 3.8z" fill="#F7C6DA"/>' +
-        '<circle cx="36" cy="41" r="18" fill="#FBF7FF" stroke="#E4D6FA" stroke-width="1.4"/>' +
-        '<path d="M28 35.6c.9-1.6 3.1-1.6 4 0M40 35.6c.9-1.6 3.1-1.6 4 0" stroke="#4A3A63" stroke-width="1.9" fill="none" stroke-linecap="round"/>' +
-        '<path d="M34.6 43.6h2.8l-1.4 2z" fill="#EFA3BE"/>' +
-        '<path d="M33.4 47.4c1 1.4 4.2 1.4 5.2 0" stroke="#B79DC9" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
-        '<path d="M18.6 42.2l6.4 1M18.8 46l6.2.6M53.4 42.2l-6.4 1M53.2 46l-6.2.6" stroke="#C9B6E4" stroke-width="1.5" stroke-linecap="round"/>' +
-        '<ellipse cx="25.6" cy="39.2" rx="3.2" ry="2" fill="#F9BBD3" opacity=".65"/>' +
-        '<ellipse cx="46.4" cy="39.2" rx="3.2" ry="2" fill="#F9BBD3" opacity=".65"/>'
-    },
-    {
-      id: 'fox', name: '여우',
-      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FFF3EA"/>' +
-        '<path d="M17.6 31L20 12.6l13 8.4z" fill="#F6B27E"/><path d="M54.4 31L52 12.6l-13 8.4z" fill="#F6B27E"/>' +
-        '<path d="M20.4 28.6l1-6.8 6.6 4.2z" fill="#FFE7D6"/><path d="M51.6 28.6l-1-6.8-6.6 4.2z" fill="#FFE7D6"/>' +
-        '<path d="M36 23.4c10.4 0 18.6 7.8 18.6 17.4S46.4 58.6 36 58.6 17.4 50.4 17.4 40.8 25.6 23.4 36 23.4z" fill="#F9C69B"/>' +
-        '<path d="M36 46.6c5.6 0 10.4 3.2 10.4 7.4S41.6 60.4 36 60.4 25.6 57.6 25.6 54s4.8-7.4 10.4-7.4z" fill="#FFF3E8"/>' +
-        '<circle cx="29.6" cy="39" r="2.5" fill="#4A3320"/><circle cx="42.4" cy="39" r="2.5" fill="#4A3320"/>' +
-        '<circle cx="30.4" cy="38.2" r=".9" fill="#fff"/><circle cx="43.2" cy="38.2" r=".9" fill="#fff"/>' +
-        '<path d="M33.9 47.4h4.2l-2.1 2.7z" fill="#4A3320"/>' +
-        '<path d="M36 50.1c-1.2 1.6-3 1.6-4.1.2M36 50.1c1.2 1.6 3 1.6 4.1.2" stroke="#A8794E" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
-    },
-    {
-      id: 'panda', name: '판다',
-      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#EFF2F9"/>' +
-        '<circle cx="20.6" cy="26" r="8.4" fill="#3B3A44"/><circle cx="51.4" cy="26" r="8.4" fill="#3B3A44"/>' +
-        '<circle cx="20.6" cy="26" r="4.2" fill="#6A6878"/><circle cx="51.4" cy="26" r="4.2" fill="#6A6878"/>' +
-        '<circle cx="36" cy="41" r="18.4" fill="#FDFDFF" stroke="#E2E5EE" stroke-width="1.3"/>' +
-        '<ellipse cx="29" cy="38.6" rx="5.4" ry="6.2" fill="#3B3A44" transform="rotate(-14 29 38.6)"/>' +
-        '<ellipse cx="43" cy="38.6" rx="5.4" ry="6.2" fill="#3B3A44" transform="rotate(14 43 38.6)"/>' +
-        '<circle cx="29.6" cy="38.8" r="2.4" fill="#fff"/><circle cx="42.4" cy="38.8" r="2.4" fill="#fff"/>' +
-        '<circle cx="30" cy="39.4" r="1.3" fill="#2A2933"/><circle cx="42" cy="39.4" r="1.3" fill="#2A2933"/>' +
-        '<ellipse cx="36" cy="47.6" rx="3" ry="2.3" fill="#3B3A44"/>' +
-        '<path d="M36 49.9c-1.2 1.6-3 1.6-4 .2M36 49.9c1.2 1.6 3 1.6 4 .2" stroke="#9A98A8" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="23.4" cy="45.6" rx="3.2" ry="2" fill="#F9BBD3" opacity=".55"/>' +
-        '<ellipse cx="48.6" cy="45.6" rx="3.2" ry="2" fill="#F9BBD3" opacity=".55"/>'
-    },
-    {
-      id: 'bear', name: '곰돌이',
-      svg: '<rect x="1" y="1" width="70" height="70" rx="22" fill="#FBF2E6"/>' +
-        '<circle cx="21" cy="25.4" r="8.2" fill="#E7C6A2"/><circle cx="51" cy="25.4" r="8.2" fill="#E7C6A2"/>' +
-        '<circle cx="21" cy="25.4" r="4" fill="#F2D9BF"/><circle cx="51" cy="25.4" r="4" fill="#F2D9BF"/>' +
-        '<circle cx="36" cy="41" r="18.2" fill="#EFD2B4"/>' +
-        '<ellipse cx="36" cy="47.4" rx="9.4" ry="6.8" fill="#FBEEDF"/>' +
-        '<circle cx="30" cy="38.4" r="2.4" fill="#4A3320"/><circle cx="42" cy="38.4" r="2.4" fill="#4A3320"/>' +
-        '<circle cx="30.8" cy="37.6" r=".85" fill="#fff"/><circle cx="42.8" cy="37.6" r=".85" fill="#fff"/>' +
-        '<ellipse cx="36" cy="44.6" rx="2.6" ry="2" fill="#6B4B2E"/>' +
-        '<path d="M36 46.6v1.6M36 48.2c-1.1 1.4-2.7 1.4-3.6.1M36 48.2c1.1 1.4 2.7 1.4 3.6.1" stroke="#8A6A4C" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="23.4" cy="44.6" rx="3.4" ry="2.2" fill="#EFAFA6" opacity=".55"/>' +
-        '<ellipse cx="48.6" cy="44.6" rx="3.4" ry="2.2" fill="#EFAFA6" opacity=".55"/>'
-    }
+    { id: 'tiger',    name: '아기 호랑이',    pet: 'pet-tiger' },
+    { id: 'cat',      name: '뽀짝 치즈 고양이', pet: 'pet-cat' },
+    { id: 'dog',      name: '포근 강아지',    pet: 'pet-dog' },
+    { id: 'bunny',    name: '몽글 토끼',      pet: 'pet-bunny' },
+    { id: 'capybara', name: '카피바라',       pet: 'pet-capybara' },
+    { id: 'panda',    name: '말랑 판다',      pet: 'pet-panda' },
+    { id: 'quokka',   name: '웃는 쿼카',      pet: 'pet-quokka' },
+    { id: 'redpanda', name: '말랑 레서판다',  pet: 'pet-redpanda' },
+    { id: 'otter',    name: '조개 든 수달',   pet: 'pet-otter' },
+    { id: 'penguin',  name: '뽀짝 아기 펭귄', pet: 'pet-penguin' },
+    { id: 'alpaca',   name: '몽실 알파카',    pet: 'pet-alpaca' }
   ];
+  /* v7.4.1 — 예전 저장(토끼·여우·곰)도 새 그림으로 이어지게 */
+  var AV_ALIAS = { rabbit: 'bunny', fox: 'dog', bear: 'panda', rat: 'redpanda' };
   function avBase(id) {
+    id = AV_ALIAS[id] || id;
     for (var i = 0; i < AV.length; i++) { if (AV[i].id === id) return AV[i]; }
     return AV[0];
   }
@@ -18635,31 +18517,12 @@ window.__OTL74={"song":"루피 (Loopy) — OTL","bpm":132,"totalBars":23,"sectio
     if (total >= 150) return STAGES[1];
     return STAGES[0];
   }
-  function overlay(n) {
-    if (n === 2) {                     /* 연습생 — 헤드폰 */
-      return '<path d="M17.4 41c0-11.2 8.3-19.4 18.6-19.4S54.6 29.8 54.6 41" fill="none" stroke="#7c3aed" stroke-width="3.1" stroke-linecap="round"/>' +
-        '<rect x="12.6" y="36.6" width="9" height="13" rx="4.5" fill="#8b5cf6" stroke="#6d28d9" stroke-width="1"/>' +
-        '<rect x="50.4" y="36.6" width="9" height="13" rx="4.5" fill="#8b5cf6" stroke="#6d28d9" stroke-width="1"/>' +
-        '<circle cx="56" cy="53.5" r="2.2" fill="#a855f7" opacity=".5"/>';
-    }
-    if (n === 3) {                     /* 마스터 — 왕관 + 무대 빛 */
-      return '<circle cx="36" cy="40" r="24" fill="none" stroke="#fbbf24" stroke-width="1.6" opacity=".55"/>' +
-        '<path d="M25.4 22.6l1.4-9.4 5.1 5 4.1-7 4.1 7 5.1-5 1.4 9.4z" fill="#f8d472" stroke="#c9a45c" stroke-width="1.2" stroke-linejoin="round"/>' +
-        '<circle cx="36" cy="17.6" r="1.5" fill="#fff5cf"/>' +
-        '<path d="M12 16l1.4 3.4L17 21l-3.6 1.6L12 26l-1.4-3.4L7 21l3.6-1.6z" fill="#fde68a"/>' +
-        '<path d="M60 24l1 2.6 2.6 1-2.6 1L60 31l-1-2.4-2.6-1 2.6-1z" fill="#fbcfe8"/>' +
-        '<path d="M57 8.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#e9d5ff"/>';
-    }
-    /* 아기 — 쪽쪽이 + 발그레 */
-    return '<ellipse cx="36" cy="50.2" rx="4.6" ry="3.6" fill="#fff" stroke="#e7b7c9" stroke-width="1.5"/>' +
-      '<circle cx="36" cy="50.2" r="1.7" fill="#f2a7c3"/>' +
-      '<path d="M31.4 50.2h-2.8M40.6 50.2h2.8" stroke="#e7b7c9" stroke-width="1.6" stroke-linecap="round"/>' +
-      '<circle cx="22.6" cy="44.4" r="3" fill="#f7a9a2" opacity=".38"/>' +
-      '<circle cx="49.4" cy="44.4" r="3" fill="#f7a9a2" opacity=".38"/>';
-  }
+  var STAGE_BD = { 1: '🐣', 2: '🎧', 3: '👑' };
   function avSvg(id, stage) {
-    var a = avBase(id);
-    return '<svg viewBox="0 0 72 72" aria-hidden="true">' + a.svg + overlay(stage) + '</svg>';
+    var a = avBase(id), n = stage || 1;
+    return '<span class="pet" data-st="' + n + '">' +
+      '<img class="pet-img" src="img/' + a.pet + '.webp" alt="" width="256" height="256" decoding="async">' +
+      '<i class="pet-bd" aria-hidden="true">' + (STAGE_BD[n] || '🐣') + '</i></span>';
   }
   function avName(id) { return avBase(id).name; }
 
