@@ -3797,7 +3797,6 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
   transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .pf-stage.pf-band[data-cam="close"]{--cam-s:1.12; --cam-y:1.2%; --bg-s:1.16}
 .pf-stage.pf-band[data-cam="full"]{--cam-s:1; --cam-y:0%; --bg-s:1}
-.pf-stage.pf-band[data-cam="drone"]{--cam-s:.66; --cam-y:6.5%; --bg-s:1.04}
 /* 사진 무대 — 무대 조명은 카메라와 따로 넓게 깔린다 (작은 박스에 잘린 빛 테두리 방지) */
 .pf-stage.pf-band.st-photo .pf-lights{opacity:.8}
 .pf-stage.pf-band.st-photo{background:#0a0518; border-color:rgba(48,30,84,.65);
@@ -3850,10 +3849,10 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
   -webkit-user-drag:none; user-select:none; filter:drop-shadow(0 8px 14px rgba(16,6,36,.4))}
 /* 실제 콘서트 대형 — 뒤(작게·높이)에서 앞(크게·낮게)으로. 발은 모두 무대 바닥에 */
 .pf-fig.bm-drummer{left:48%; bottom:25%; height:49%; z-index:2}
-.pf-fig.bm-key{left:77%; bottom:17%; height:51%; z-index:2}
+.pf-fig.bm-key{left:70%; bottom:17%; height:51%; z-index:2}
 .pf-fig.bm-chorus{left:30%; bottom:12.5%; height:52%; z-index:3}
 .pf-fig.bm-guitar{left:12%; bottom:5%; height:55%; z-index:4}
-.pf-fig.bm-bass{left:88.5%; bottom:5%; height:55%; z-index:4}
+.pf-fig.bm-bass{left:88%; bottom:5%; height:55%; z-index:4}
 .pf-lead{position:absolute; left:50%; bottom:2%; height:63%; transform:translateX(-50%); z-index:5}
 .pf-lead img{display:block; height:100%; width:auto; object-fit:contain; object-position:50% 100%;
   -webkit-user-drag:none; user-select:none; filter:drop-shadow(0 12px 18px rgba(16,6,36,.45))}
@@ -3863,9 +3862,6 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
   background:radial-gradient(50% 50% at 50% 50%, rgba(4,1,12,.78), rgba(4,1,12,.28) 58%, rgba(4,1,12,0) 78%)}
 .pf-stage.pf-band .pf-coin{position:absolute; right:7px; left:auto; top:7px; width:max-content;
   transform:none; z-index:6; font-size:10px; padding:4px 9px}
-.pf-emptyband{position:absolute; left:10px; bottom:9px; z-index:6;
-  font-size:9px; font-weight:900; color:rgba(255,255,255,.88); background:rgba(44,32,72,.55); border-radius:999px;
-  padding:5px 10px; white-space:nowrap; backdrop-filter:blur(3px)}
 .pf-hf2{padding:0 3px 1px}
 .pf-hf2 b{display:block; font-size:17px; font-weight:900; letter-spacing:-.03em; color:#2c2444}
 .pf-hf2 span{display:block; font-size:11.5px; font-weight:800; color:#9a8fb5; margin-top:3px}
@@ -17977,22 +17973,39 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
    2026-12-02 · 민정님 요청 반영
    ====================================================================== */
 
-/* ---------- 🛸 드론샷 — 무대 8종 전용 원경 배경 + 그 무대 자리에 작게 서는 인물 (v8.5) ---------- */
-/* 배경은 무대마다 따로 그린 진짜 원경 사진(--st-drone)을 꽉 채워 쓰고,
-   인물은 그 사진 속 무대 위치(--dr-x, --dr-y)로 옮겨 통째로 줄여 세운다. */
-.pf-stage.pf-band[data-cam="drone"]{--cam-s:1; --cam-y:0%; --bg-s:1}
-.pf-stage.pf-band[data-cam="drone"] .pf-bg{
-  background-image:var(--st-drone, var(--st-bg));
-  background-size:cover; background-position:50% 50%; transform:none;
-  filter:saturate(1.05) brightness(1)}
+/* ---------- 🛸 드론샷 — 끊기지 않는 카메라 줌아웃 (v8.6) ---------- */
+/* 가까이 ↔ 무대 전체는 카메라가 인물을 축으로 당겼다 놓는다. 드론샷도 같은 축을 쓴다.
+   인물은 화면 정중앙에 그대로 서 있고(pf-cam 의 x 이동 없음), 카메라만 뒤로 빠지면서
+   (--cam-s 만큼 축소) 넓은 원경 배경이 펼쳐진다.
+   원경 사진은 무대 중심이 (50%, 62%)에 오도록 미리 잘라 두어, 인물 발밑과 무대가 겹친다. */
+.pf-stage.pf-band[data-cam="drone"]{--cam-s:var(--dr-s, .4); --cam-y:calc(2% - 37% * var(--dr-s, .4)); --bg-s:1}
 .pf-stage.pf-band[data-cam="drone"] .pf-cam{
-  transform-origin:50% 100%;
-  transform:translate(calc(var(--dr-x, 50%) - 50%), calc(var(--dr-s, .2) * 2% - (100% - var(--dr-y, 62%))))
-    scale(var(--dr-s, .2))}
+  transition-duration:1.05s; transition-timing-function:cubic-bezier(.5,.04,.2,1)}
+/* 드론샷에서 돌아올 때도 같은 카메라가 천천히 들어온다 */
+.pf-stage.pf-band[data-cam="close"] .pf-cam,
+.pf-stage.pf-band[data-cam="full"] .pf-cam{transition-duration:.62s; transition-timing-function:cubic-bezier(.4,.06,.2,1)}
+/* 원경 배경은 한 장 더 얹어 부드럽게 드러난다 (사진이 툭 바뀌지 않게) */
+.pf-bg::after{content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:var(--st-drone, none); background-size:cover; background-position:50% 62%;
+  background-repeat:no-repeat; opacity:0; transform:scale(1.1); transform-origin:50% 62%;
+  transition:opacity .66s ease, transform 1.05s cubic-bezier(.5,.04,.2,1)}
+.pf-stage.pf-band[data-cam="drone"] .pf-bg::after{opacity:1; transform:none}
+/* 앱을 열 때 이미 드론샷이면 카메라가 움직이지 않고 그 자리에서 시작한다 */
+.pf-stage.pf-noanim .pf-cam,
+.pf-stage.pf-noanim .pf-bg,
+.pf-stage.pf-noanim .pf-bg::after,
+.pf-stage.pf-noanim .pf-floor,
+.pf-stage.pf-noanim .pf-riser{transition:none !important}
+/* 드론샷에서는 사진 속 무대가 바닥이라 CSS 무대 바닥·리이저는 걷어 낸다 */
+.pf-floor{transition:opacity .45s ease}
+.pf-stage.pf-band[data-cam="drone"] .pf-floor,
+.pf-stage.pf-band[data-cam="drone"] .pf-riser{opacity:0}
+.pf-riser{transition:opacity .45s ease}
 .pf-stage.pf-band[data-cam="drone"] .pf-lights{opacity:.32}
 /* 드론샷에서만 — 인물이 사진에 붙어 보이도록 살짝 어둡고 따뜻하게 */
 .pf-stage.pf-band[data-cam="drone"] .pf-fig img,
 .pf-stage.pf-band[data-cam="drone"] .pf-lead img{filter:drop-shadow(0 2px 3px rgba(6,2,14,.55))}
+@media (prefers-reduced-motion:reduce){ .pf-bg::after{transition:none} }
 
 /* ---------- 🎬 홈 — 무대 창(캐릭터 창을 크게) ---------- */
 .home .hm-stagewin{position:relative; width:100%; height:clamp(266px, 72vw, 330px);
@@ -21716,24 +21729,24 @@ document.addEventListener('click', function (e) {
   /* ==================================================================
      🛍️ 무대 · 조명 · 밴드 상태
      ================================================================== */
-  /* v8.2 — 🏟️ KOF 스타일 리얼 콘서트 무대 8종 */
+  /* v8.6 — 🛸 드론샷 배경(무대 중심을 화면 정중앙에 맞춰 자른 원경)과 인물 크기(s) */
   var STAGE_LIST = [
     { id: 'yeonnam', em: '🏠', name: '연남동 작업실', price: 0, d: '기타 앰프 · 무드등 · 창밖 연남동 야경', img: 'img/stages/yeonnam.webp',
-      drone: { img: 'img/stages/yeonnam-drone.webp', x: 24, y: 66, s: 0.30 } },
+      drone: { img: 'img/stages/yeonnam-drone.webp', s: 0.46 } },
     { id: 'hongdae', em: '🎸', name: '홍대 걷고 싶은 거리', price: 60, d: '가로등 아래 버스킹 · 폰으로 찍는 사람들', img: 'img/stages/hongdae.webp',
-      drone: { img: 'img/stages/hongdae-drone.webp', x: 52, y: 67, s: 0.24 } },
+      drone: { img: 'img/stages/hongdae-drone.webp', s: 0.44 } },
     { id: 'yonsei', em: '🎓', name: '신촌 Y대 대동제', price: 90, d: '캠퍼스 축제 무대 · 파랑보라 조명 · 함성', img: 'img/stages/yonsei.webp',
-      drone: { img: 'img/stages/yonsei-drone.webp', x: 50, y: 58, s: 0.20 } },
+      drone: { img: 'img/stages/yonsei-drone.webp', s: 0.32 } },
     { id: 'mnet', em: '📺', name: '상암 M-LIVE 음악방송', price: 150, d: '대형 LED 화면 · 광택 바닥 · 카메라 조명', img: 'img/stages/mnet.webp',
-      drone: { img: 'img/stages/mnet-drone.webp', x: 50, y: 56, s: 0.22 } },
+      drone: { img: 'img/stages/mnet-drone.webp', s: 0.44 } },
     { id: 'haeundae', em: '🏖️', name: '부산 해운대 특설 무대', price: 220, d: '해운대 노을 · 파도 · 부산 야경', img: 'img/stages/haeundae.webp',
-      drone: { img: 'img/stages/haeundae-drone.webp', x: 57, y: 72, s: 0.19 } },
+      drone: { img: 'img/stages/haeundae-drone.webp', s: 0.44 } },
     { id: 'songdo', em: '🔥', name: '송도 락·힙합 페스티벌', price: 300, d: '레이저 · 불꽃 · 수만 명의 함성', img: 'img/stages/songdo.webp',
-      drone: { img: 'img/stages/songdo-drone.webp', x: 50, y: 53, s: 0.17 } },
+      drone: { img: 'img/stages/songdo-drone.webp', s: 0.40 } },
     { id: 'gocheok', em: '🏟️', name: '고척 돔 스타디움', price: 380, d: '돔 안을 가득 채운 응원봉 물결', img: 'img/stages/gocheok.webp',
-      drone: { img: 'img/stages/gocheok-drone.webp', x: 49, y: 55, s: 0.18 } },
+      drone: { img: 'img/stages/gocheok-drone.webp', s: 0.42 } },
     { id: 'mars', em: '🚀', name: '화성 퍼스트 콘서트', price: 480, d: '붉은 화성 · 별과 지구가 뜬 하늘', img: 'img/stages/mars.webp',
-      drone: { img: 'img/stages/mars-drone.webp', x: 50, y: 70, s: 0.16 } }
+      drone: { img: 'img/stages/mars-drone.webp', s: 0.40 } }
   ];
   var LIGHT_LIST = [
     { id: 'basic', em: '💡', name: '기본 조명', price: 0, d: '따뜻한 연습실 불빛', cls: 'l-basic' },
@@ -21780,17 +21793,17 @@ document.addEventListener('click', function (e) {
   function owns(kind, id) { return (SDB.own[kind] || []).indexOf(id) >= 0; }
   function stageDef() { return findIn(STAGE_LIST, SDB.eq.stage) || STAGE_LIST[0]; }
   function lightDef() { return findIn(LIGHT_LIST, SDB.eq.light) || LIGHT_LIST[0]; }
-  /* v8.5 · 무대 배경 변수 — 일반 사진 + 🛸 드론샷 전용 원경 사진과 인물 앵커(x%, 발높이 y%, 크기) */
+  /* v8.6 · 무대 배경 변수 — 일반 사진 + 🛸 드론샷 원경 사진과 인물 크기 */
   function droneOf(sd) {
     if (!sd) return null;
     if (sd.drone) return sd.drone;
-    return { img: String(sd.img).replace(/\.webp$/, '-drone.webp'), x: 50, y: 62, s: 0.2 };
+    return { img: String(sd.img).replace(/\.webp$/, '-drone.webp'), s: 0.4 };
   }
   function stageVars(sd) {
     var d = droneOf(sd) || {};
     return '--st-bg:url(&quot;' + sd.img + '&quot;);' +
       '--st-drone:url(&quot;' + (d.img || sd.img) + '&quot;);' +
-      '--dr-x:' + (d.x || 50) + '%;--dr-y:' + (d.y || 62) + '%;--dr-s:' + (d.s || 0.2) + ';';
+      '--dr-s:' + (d.s || 0.4) + ';';
   }
   function bandOnStage() {
     return BAND.filter(function (b) { return SDB.eq.members.indexOf(b.id) >= 0; });
@@ -21961,9 +21974,6 @@ document.addEventListener('click', function (e) {
 
   function bandFigureHtml() {
     var on = bandOnStage();
-    if (!on.length) {
-      return '<span class="pf-emptyband">🛍️ 밴드를 채워 보세요</span>';
-    }
     return on.map(function (b) {
       return '<span class="pf-fig bm-' + b.pos + '"><img src="img/band/' + b.id + '.webp" alt="' + esc(b.name) + '" decoding="async"></span>';
     }).join('');
@@ -22430,18 +22440,25 @@ document.addEventListener('click', function (e) {
     }
     return out;
   }
+  var stageSyncFirst = true;
   function syncHomeStage() {
     var w = $('#hmStage');
     if (!w) return;
     var p = current();
+    /* 처음 그릴 때는 전환 애니메이션 없이 (저장된 카메라 시점 그대로) */
+    if (stageSyncFirst) {
+      stageSyncFirst = false;
+      w.classList.add('pf-noanim');
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { w.classList.remove('pf-noanim'); });
+      });
+    }
     if (!p) return;
     var sd = stageDef(), ld = lightDef();
     var dr = droneOf(sd) || {};
     w.style.setProperty('--st-bg', 'url("' + sd.img + '")');
     w.style.setProperty('--st-drone', 'url("' + (dr.img || sd.img) + '")');
-    w.style.setProperty('--dr-x', (dr.x || 50) + '%');
-    w.style.setProperty('--dr-y', (dr.y || 62) + '%');
-    w.style.setProperty('--dr-s', String(dr.s || 0.2));
+    w.style.setProperty('--dr-s', String(dr.s || 0.4));
     var lg = $('#hmStageLights');
     if (lg) lg.className = 'pf-lights ' + (ld.cls || 'l-basic');
     var band = bandOnStage();
