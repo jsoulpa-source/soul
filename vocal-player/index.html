@@ -1287,13 +1287,17 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:3px solid var(
 
 .home .hm-emblem{position:relative; width:100%; display:flex; flex-direction:column; align-items:center;
   min-width:0}
-.home .hm-arch-h1{margin:0; width:100%; display:flex; justify-content:center; line-height:0}
-.home .hm-arch{position:relative; z-index:3; width:100%; max-width:min(404px, 95vw); height:auto;
-  display:block; margin-bottom:-80px; overflow:visible; pointer-events:none}
-.hm-archtx{font-family:inherit; font-size:30px; font-weight:900; letter-spacing:-.01em;
-  fill:#4c2a6b; paint-order:stroke fill; stroke:#fffafd; stroke-width:6; stroke-linejoin:round;
-  stroke-linecap:round}
-@media (min-width:720px){ .hm-archtx{font-size:31px} }
+/* v8.2 — 곡선 아치 대신 VOICE ART 바로 아래 깔끔한 직선 타이틀 (캐릭터 머리와 겹치지 않게) */
+.home .hm-title-h1{position:relative; z-index:3; margin:8px 0 0; width:100%; line-height:1;
+  display:flex; justify-content:center}
+.home .hm-title{display:block; font-size:clamp(18px, 5.2vw, 22px); font-weight:900; letter-spacing:-.035em;
+  white-space:nowrap; color:#3b2a63; transition:filter .17s ease;
+  background:linear-gradient(112deg,#2f2547 0%,#5b3f9e 56%,#8b6fc9 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+/* 🔐 비밀 연구실 — 5번 두드리면 반짝 */
+.home .hm-title.tick{filter:drop-shadow(0 0 9px rgba(180,140,255,.95)) brightness(1.15)}
+@media (min-width:700px) and (min-height:1000px){ .home .hm-title{font-size:25px} }
+@media (min-width:900px) and (max-height:1000px){ .home .hm-title{font-size:23px} }
 .home .hm-mascot{position:relative; z-index:2; display:block; width:clamp(134px, 44vw, 176px); height:auto;
   filter:drop-shadow(0 16px 26px rgba(124,58,237,.30)); animation:hmFloat 4.8s ease-in-out infinite;
   -webkit-user-drag:none; user-select:none}
@@ -3755,6 +3759,42 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .pf-stage.pf-band{position:relative; height:clamp(262px, 72vw, 320px); border-radius:18px;
   overflow:hidden; border:1px solid #e7dbfa; display:block; padding:0}
 @media (min-width:560px){ .pf-stage.pf-band{height:372px} }
+/* =====================================================================
+   v8.2 — 🏟️ KOF 리얼 무대 8종 · 🎥 프로필 무대 카메라 3종
+   ===================================================================== */
+/* 배경 사진 (cover) — 카메라 뷰에 따라 조금씩 당겼다 놓는다 */
+.pf-bg{position:absolute; inset:0; z-index:0; background-image:var(--st-bg); background-size:cover;
+  background-position:50% 60%; background-repeat:no-repeat;
+  transform:scale(var(--bg-s,1)); transform-origin:50% 58%;
+  transition:transform .45s cubic-bezier(.22,1,.36,1)}
+/* 무대 위 바닥·조명·밴드·보컬은 한 덩어리로 움직인다 */
+.pf-cam{position:absolute; inset:0; z-index:1;
+  transform:translateY(var(--cam-y,0)) scale(var(--cam-s,1)); transform-origin:50% 60%;
+  transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.pf-stage.pf-band[data-cam="close"]{--cam-s:1.12; --cam-y:1.2%; --bg-s:1.16}
+.pf-stage.pf-band[data-cam="full"]{--cam-s:1; --cam-y:0%; --bg-s:1}
+.pf-stage.pf-band[data-cam="drone"]{--cam-s:.66; --cam-y:6.5%; --bg-s:1.04}
+/* 사진 무대 — 무대 조명은 카메라와 따로 넓게 깔린다 (작은 박스에 잘린 빛 테두리 방지) */
+.pf-stage.pf-band.st-photo .pf-lights{opacity:.8}
+.pf-stage.pf-band.st-photo{background:#0a0518; border-color:rgba(48,30,84,.65);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.pf-stage.pf-band.st-photo .pf-floor{display:none}
+.pf-stage.pf-band.st-photo::after{height:26%; background:linear-gradient(to top, rgba(10,4,24,.42), rgba(10,4,24,0))}
+@media (prefers-reduced-motion:reduce){ .pf-bg,.pf-cam{transition:none} }
+/* 🎥 카메라 토글 — 무대 왼쪽 위 유리 알약 */
+.pf-camtog{position:absolute; left:7px; top:7px; z-index:7; display:flex; gap:2px; padding:3px;
+  border-radius:999px; background:rgba(12,6,26,.5); border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px);
+  box-shadow:0 10px 22px -16px rgba(0,0,0,.95)}
+.pf-cam-btn{padding:6px 8px; border:0; border-radius:999px; background:transparent;
+  font-size:9px; font-weight:900; letter-spacing:-.04em; color:rgba(255,255,255,.74);
+  white-space:nowrap; transition:background .2s ease, color .2s ease}
+.pf-cam-btn.on{color:#fff; background:linear-gradient(140deg,#b388ff,#7c3aed);
+  box-shadow:0 6px 14px -8px rgba(124,58,237,.95)}
+.pf-cam-btn:active{transform:scale(.97)}
+/* 🏪 샵 미리보기 — 진짜 무대 사진 썸네일 */
+.shop-sw.st-photo{height:74px; background-size:cover; background-position:50% 58%; background-repeat:no-repeat;
+  border-color:rgba(60,38,100,.35)}
 /* 무대 바닥 — 뒤에서 앞으로 내려오는 마루(원근) */
 .pf-stage.pf-band.st-club::before,
 .pf-stage.pf-band.st-room::before{display:none}
@@ -3794,8 +3834,8 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .pf-fig::after,.pf-lead::after{content:''; position:absolute; left:50%; bottom:-1.5%; width:76%; height:6.5%;
   transform:translateX(-50%); border-radius:50%; pointer-events:none; z-index:-1;
   background:radial-gradient(50% 50% at 50% 50%, rgba(4,1,12,.78), rgba(4,1,12,.28) 58%, rgba(4,1,12,0) 78%)}
-.pf-stage.pf-band .pf-coin{position:absolute; left:50%; right:auto; top:8px; width:max-content;
-  transform:translateX(-50%); z-index:6}
+.pf-stage.pf-band .pf-coin{position:absolute; right:7px; left:auto; top:7px; width:max-content;
+  transform:none; z-index:6; font-size:10px; padding:4px 9px}
 .pf-emptyband{position:absolute; left:10px; bottom:9px; z-index:6;
   font-size:9px; font-weight:900; color:rgba(255,255,255,.88); background:rgba(44,32,72,.55); border-radius:999px;
   padding:5px 10px; white-space:nowrap; backdrop-filter:blur(3px)}
@@ -3889,7 +3929,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .shop-legend .sl-n{font-size:10px; font-weight:800; color:#9d8fb8}
 
 /* ---------- 🏠 홈 — 고른 캐릭터 + 말풍선 ---------- */
-.home .hm-char{position:relative; z-index:2; display:flex; flex-direction:column; align-items:center;
+.home .hm-char{position:relative; z-index:2; margin-top:20px; display:flex; flex-direction:column; align-items:center;
   width:100%; transform-origin:50% 100%; animation:hmBreath 5.4s ease-in-out infinite}
 @keyframes hmBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.015)}}
 @media (prefers-reduced-motion:reduce){ .home .hm-char{animation:none} }
@@ -4143,7 +4183,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.1.1</span>
+      <span class="buildtag" id="buildTag">v8.2</span>
     </div>
   </header>
 
@@ -4401,14 +4441,9 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
    <div class="hm-id" id="hmHero">
     <div class="hm-emblem">
       <div class="hm-slogan" aria-hidden="true">V O I C E&#160;&#160;&#160;A R T</div>
-      <h1 class="hm-arch-h1">
+      <h1 class="hm-title-h1">
         <span class="a11y">연호 스튜디오</span>
-        <svg class="hm-arch" viewBox="0 0 360 112" role="img" aria-label="연호 스튜디오" focusable="false">
-          <defs><path id="hmArcPath" d="M6 104 Q180 -14 354 104" fill="none"></path></defs>
-          <text class="hm-archtx" text-anchor="middle">
-            <textPath href="#hmArcPath" text-anchor="middle" startOffset="50%">연 호&#160;&#160;스 튜 디 오</textPath>
-          </text>
-        </svg>
+        <span class="hm-title" aria-hidden="true">연호 스튜디오</span>
       </h1>
       <div class="hm-char" id="hmChar">
         <div class="hm-fig"><img class="hm-mascot" id="hmMascot" alt="연호 스튜디오 캐릭터" draggable="false"></div>
@@ -4416,9 +4451,6 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
       <div class="hm-bubble" id="hmBubble" role="status" aria-live="polite"><span id="hmBubbleTx">Mic check. Ready? 🎤</span></div>
       <div class="hm-angry" id="hmAngry" role="status" aria-live="polite">본인의 캐릭터는 절대 건들지 마세요! 🙅</div>
     </div>
-
-    <div class="hm-gold entry" id="hmGold" role="button" tabindex="0" aria-label="YH STUDIO">YH STUDIO</div>
-    <div class="hm-tag">박자 · 리듬 · 화음 · 프로듀싱 올인원</div>
    </div>
 
    <div class="hm-tiles-wrap" id="homeMain">
@@ -4479,7 +4511,6 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
     <div class="hm-quick">
       <a class="hm-qlink" id="quickPlayer" href="?go=player">🎵 플레이어 바로 열기 <span aria-hidden="true">→</span></a>
       <button class="hm-prof" id="hmProf" type="button" data-prof-open aria-label="내 프로필 열기"></button>
-      <div class="hm-tip">💡 홈 화면에 추가하면 앱처럼 열려요 — 주소 끝에 <b>?go=player</b> 를 붙여 저장하면 누르자마자 플레이어!</div>
     </div>
 
     <!-- v6.1 · 📍 연호 스튜디오 안내 · 레슨 문의 (네이버 1순위 → 구글)
@@ -4498,7 +4529,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.1.1 · 🎤 싱어 8종 · 🎸 밴드 5명 · 🛍️ 밴드 샵 · 📖 스토리 카드</div>
+    <div class="hm-foot">v8.2 · 🎤 싱어 8종 · 🎸 밴드 5명 · 🏟️ 무대 8종 · 📖 스토리 카드</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -20935,21 +20966,20 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
   }
 
-  /* --- 진짜 입구: YH STUDIO 5번 연속 두드림 --- */
+  /* --- 진짜 입구: 홈 상단 연호 스튜디오(또는 맨 아래 Voice Art · YH Studio) 5번 연속 두드림 --- */
   let taps = 0, tapAt = 0;
   function tapEntry(){
     const now = Date.now();
     if (now - tapAt > 1700) taps = 0;
     taps += 1; tapAt = now;
-    const g = $('#hmGold');
+    const g = document.querySelector('.hm-title');
     if (g){ g.classList.add('tick'); setTimeout(() => g.classList.remove('tick'), 170); }
     if (taps >= 5){ taps = 0; openModal(); }
   }
-  const gold = $('#hmGold');
-  if (gold){
-    gold.addEventListener('click', e => { e.preventDefault(); tapEntry(); });
-    gold.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapEntry(); } });
-  }
+  Array.prototype.forEach.call(document.querySelectorAll('.hm-title, .vh-sign'), function (el) {
+    el.addEventListener('click', e => { e.preventDefault(); tapEntry(); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapEntry(); } });
+  });
 
   /* --- 자유 연습실 ‘발성’ 타일: 힌트 없는 안내 팝업 --- */
   let hintT = 0;
@@ -21477,11 +21507,16 @@ document.addEventListener('click', function (e) {
   /* ==================================================================
      🛍️ 무대 · 조명 · 밴드 상태
      ================================================================== */
+  /* v8.2 — 🏟️ KOF 스타일 리얼 콘서트 무대 8종 */
   var STAGE_LIST = [
-    { id: 'room', em: '🏠', name: '방구석 연습실', price: 0, d: '이불 위에서도 무대는 무대', cls: 'st-room' },
-    { id: 'club', em: '🌃', name: '홍대 인디 클럽', price: 60, d: '보라 조명 · 좁고 뜨거운 무대', cls: 'st-club' },
-    { id: 'festival', em: '🎪', name: '야외 페스티벌', price: 140, d: '밤하늘 아래 큰 무대', cls: 'st-festival' },
-    { id: 'dome', em: '🏟️', name: '돔 스타디움', price: 260, d: '수만 명 앞 — 마지막 무대', cls: 'st-dome' }
+    { id: 'yeonnam', em: '🏠', name: '연남동 작업실', price: 0, d: '기타 앰프 · 무드등 · 창밖 연남동 야경', img: 'img/stages/yeonnam.webp' },
+    { id: 'hongdae', em: '🎸', name: '홍대 걷고 싶은 거리', price: 60, d: '가로등 아래 버스킹 · 폰으로 찍는 사람들', img: 'img/stages/hongdae.webp' },
+    { id: 'yonsei', em: '🎓', name: '신촌 Y대 대동제', price: 90, d: '캠퍼스 축제 무대 · 파랑보라 조명 · 함성', img: 'img/stages/yonsei.webp' },
+    { id: 'mnet', em: '📺', name: '상암 M-LIVE 음악방송', price: 150, d: '대형 LED 화면 · 광택 바닥 · 카메라 조명', img: 'img/stages/mnet.webp' },
+    { id: 'haeundae', em: '🏖️', name: '부산 해운대 특설 무대', price: 220, d: '해운대 노을 · 파도 · 부산 야경', img: 'img/stages/haeundae.webp' },
+    { id: 'songdo', em: '🔥', name: '송도 락·힙합 페스티벌', price: 300, d: '레이저 · 불꽃 · 수만 명의 함성', img: 'img/stages/songdo.webp' },
+    { id: 'gocheok', em: '🏟️', name: '고척 돔 스타디움', price: 380, d: '돔 안을 가득 채운 응원봉 물결', img: 'img/stages/gocheok.webp' },
+    { id: 'mars', em: '🚀', name: '화성 퍼스트 콘서트', price: 480, d: '붉은 화성 · 별과 지구가 뜬 하늘', img: 'img/stages/mars.webp' }
   ];
   var LIGHT_LIST = [
     { id: 'basic', em: '💡', name: '기본 조명', price: 0, d: '따뜻한 연습실 불빛', cls: 'l-basic' },
@@ -21505,10 +21540,16 @@ document.addEventListener('click', function (e) {
         }
       }
     } catch (e) { /* noop */ }
-    SDB.own.stage = Array.isArray(SDB.own.stage) ? SDB.own.stage : ['room'];
+    SDB.own.stage = Array.isArray(SDB.own.stage) ? SDB.own.stage : ['yeonnam'];
     SDB.own.light = Array.isArray(SDB.own.light) ? SDB.own.light : ['basic'];
     SDB.own.member = Array.isArray(SDB.own.member) ? SDB.own.member : [];
-    if (SDB.own.stage.indexOf('room') < 0) SDB.own.stage.push('room');
+    /* v8.2 — 예전 4종 무대를 새 리얼 무대로 옮겨 준다 (산 기록은 그대로 유지) */
+    var SMIG = { room: 'yeonnam', club: 'hongdae', festival: 'songdo', dome: 'gocheok' };
+    SDB.own.stage = SDB.own.stage.map(function (s) { return SMIG[s] || s; })
+      .filter(function (s, i, a) { return a.indexOf(s) === i; });
+    SDB.eq.stage = SMIG[SDB.eq.stage] || SDB.eq.stage;
+    if (SDB.own.stage.indexOf('yeonnam') < 0) SDB.own.stage.push('yeonnam');
+    if (SDB.own.stage.indexOf(SDB.eq.stage) < 0) SDB.eq.stage = 'yeonnam';
     if (SDB.own.light.indexOf('basic') < 0) SDB.own.light.push('basic');
     SDB.eq.members = SDB.eq.members.filter(function (id) { return SDB.own.member.indexOf(id) >= 0; });
   })();
@@ -21699,6 +21740,34 @@ document.addEventListener('click', function (e) {
     }).join('');
   }
 
+  /* 🎥 무대 카메라 — 🎤 가까이 / 🎸 무대 전체 / 🛸 드론샷 (선택은 기기에 기억) */
+  var CAM_KEY = 'yhCamViewV82';
+  var CAM_VIEWS = [['close', '🎤 가까이'], ['full', '🎸 무대 전체'], ['drone', '🛸 드론샷']];
+  function camView() {
+    var v = 'full';
+    try { v = localStorage.getItem(CAM_KEY) || 'full'; } catch (e) { /* noop */ }
+    return (v === 'close' || v === 'drone') ? v : 'full';
+  }
+  function camToggleHtml(cur) {
+    return CAM_VIEWS.map(function (v) {
+      var on = v[0] === cur;
+      return '<button class="pf-cam-btn' + (on ? ' on' : '') + '" type="button" data-cam="' + v[0] + '"' +
+        ' aria-pressed="' + (on ? 'true' : 'false') + '">' + v[1] + '</button>';
+    }).join('');
+  }
+  function setCam(v) {
+    var st = $('#pfStage');
+    if (!st) return;
+    if (v !== 'close' && v !== 'full' && v !== 'drone') v = 'full';
+    st.setAttribute('data-cam', v);
+    $$('.pf-cam-btn', st).forEach(function (b) {
+      var on = b.getAttribute('data-cam') === v;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    try { localStorage.setItem(CAM_KEY, v); } catch (e) { /* noop */ }
+  }
+
   function paint() {
     var host = $('#profBody');
     if (!host) return;
@@ -21720,14 +21789,20 @@ document.addEventListener('click', function (e) {
 
     var html = '';
 
-    /* 히어로 — 밴드 무대 */
+    /* 히어로 — 밴드 무대 (v8.2: 진짜 무대 사진 + 카메라 3종) */
+    var cam = camView();
     html += '<div class="pf-bandcard">' +
-      '<div class="pf-stage pf-band ' + sd.cls + '" id="pfStage">' +
-      '<div class="pf-floor" aria-hidden="true"></div>' +
+      '<div class="pf-stage pf-band st-photo" id="pfStage" data-cam="' + cam + '"' +
+      ' style="--st-bg:url(&quot;' + sd.img + '&quot;)">' +
+      '<div class="pf-bg" aria-hidden="true"></div>' +
       '<div class="pf-lights ' + ld.cls + '" id="pfLights"></div>' +
+      '<div class="pf-cam" id="pfCam">' +
+      '<div class="pf-floor" aria-hidden="true"></div>' +
       '<div class="pf-riser" aria-hidden="true"' + (SDB.eq.members.indexOf('drummer') < 0 ? ' hidden' : '') + '></div>' +
       bandFigureHtml() +
       '<div class="pf-lead" id="pfAv"><img src="' + c.img + '" alt="' + esc(c.name) + '" decoding="async"></div>' +
+      '</div>' +
+      '<div class="pf-camtog" role="group" aria-label="무대 카메라 시점">' + camToggleHtml(cam) + '</div>' +
       '<span class="pf-coin" id="pfCoin">🎵 ' + bal + '</span>' +
       '</div>' +
       '<div class="pf-hf2"><b>' + esc(p.name) + '</b>' +
@@ -21759,7 +21834,7 @@ document.addEventListener('click', function (e) {
           '</div>' : '') +
       '</div>' +
       '<button class="pf-mbtn" type="button" data-pfmodal="radar"><em>💎</em><b>5축 실력 오각형</b><span>지난 기록 → 지금</span></button>' +
-      '<button class="pf-mbtn" type="button" data-pfmodal="log"><em>📋</em><b>레슨 기록판</b><span>데일리 · 랩 · OTL</span></button>' +
+      '<button class="pf-mbtn" type="button" data-pfmodal="log"><em>📋</em><b>레슨 기록판</b><span>데일리 · 랩 박자 훈련소</span></button>' +
       '</div>';
 
     html += '<p class="otl-note">이 기록은 이 기기(브라우저 저장소)에만 남아요 · 로그인 없이 쓰는 앱이라 서버로 보내지 않아요</p>';
@@ -21850,7 +21925,7 @@ document.addEventListener('click', function (e) {
         else if (bal >= it.price) btn = '<button class="shop-b" type="button" data-shop="buy" data-k="' + SHOP_TAB + '" data-id="' + it.id + '">🎵 ' + it.price + ' 사기</button>';
         else btn = '<button class="shop-b no" type="button" data-shop="buy" data-k="' + SHOP_TAB + '" data-id="' + it.id + '">🎵 ' + it.price + ' · 코인 부족</button>';
         var sw = SHOP_TAB === 'stage'
-          ? '<div class="shop-sw ' + it.cls + '"><span class="sw-stage"><i></i></span></div>'
+          ? '<div class="shop-sw st-photo" style="background-image:url(&quot;' + it.img.replace('/stages/', '/stages/th/') + '&quot;)"></div>'
           : '<div class="shop-sw st-club"><span class="sw-light ' + it.cls + '"></span></div>';
         return '<div class="shop-c' + (eq ? ' on' : '') + '">' + sw +
           '<span class="shop-n">' + it.em + ' ' + esc(it.name) + '</span>' +
@@ -21893,11 +21968,10 @@ document.addEventListener('click', function (e) {
   }
 
   function logBody() {
-    var cur = axes(), d = readDaily(), rap = readRap(), fav = readFav(), otl = readOtl();
+    var cur = axes(), d = readDaily(), rap = readRap(), fav = readFav();
     return '<div class="pf-card">' +
       row('📚', '데일리 레슨', '리듬 ' + d.r + '/6 · 화음 ' + d.h + '/6 · 세계관 ' + d.w + '/6', (d.r + d.h + d.w) + '/18') +
       row('🥁', '랩 박자 훈련소', '시작 레벨 LV.' + Math.ceil((rap.lv || 2) / 2) + ' · 완료 ' + rap.train + '/27', rap.tested ? '±' + rap.ms + 'ms' : '테스트 전') +
-      row('🏆', 'OTL 실전 미션', otl.best ? '최고 정확도 ' + otl.best + '% · ' + otl.runs + '회 도전' : '루피 〈OTL〉 24마디', otl.best ? otl.best + '%' : '미도전') +
       row('🗣️', '발성·호흡', '가사(숨·호흡) 훈련 ' + rap.lyric + '/12 · 화음 기록 ' + (fav.length ? '있음' : '없음'), cur.v ? cur.v + '점' : '준비') +
       row('⭐', '즐겨찾기', '리듬 · 화음 · 필인 모아 두기', fav.length + '개') +
       '</div>';
@@ -21972,8 +22046,8 @@ document.addEventListener('click', function (e) {
   function shopUnequip(kind, id) {
     if (kind === 'member') {
       SDB.eq.members = SDB.eq.members.filter(function (x) { return x !== id; });
-    } else if (kind === 'stage' && id !== 'room') {
-      SDB.eq.stage = 'room';
+    } else if (kind === 'stage' && id !== 'yeonnam') {
+      SDB.eq.stage = 'yeonnam';
     } else if (kind === 'light' && id !== 'basic') {
       SDB.eq.light = 'basic';
     }
@@ -22092,6 +22166,8 @@ document.addEventListener('click', function (e) {
     }
     var mb = t.closest('[data-pfmodal]');
     if (mb) { openModal(mb.getAttribute('data-pfmodal')); return; }
+    var cb = t.closest('.pf-cam-btn');
+    if (cb) { e.preventDefault(); setCam(cb.getAttribute('data-cam')); return; }
     var el = t.closest('[data-pf]');
     if (!el) return;
     var act = el.getAttribute('data-pf');
