@@ -22339,7 +22339,7 @@ document.addEventListener('click', function (e) {
     var ghosts = false;
     var showBand = band;
     var riser = $('#hmStageRiser');
-    if (riser) riser.hidden = false;
+    if (riser) riser.hidden = !showBand.some(function (b) { return b.pos === 'drummer'; });
     var bf = $('#hmBandFigs');
     if (bf) {
       bf.innerHTML = showBand.map(function (b) {
