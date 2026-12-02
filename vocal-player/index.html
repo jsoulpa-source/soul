@@ -3184,6 +3184,30 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .pf-row .pr-t span{display:block; font-size:9.5px; font-weight:800; color:#9a8fb5; margin-top:2px}
 .pf-row .pr-v{flex:none; font-size:11px; font-weight:900; color:#7c3aed}
 
+/* ---------- v8.4 · 📋 레슨 기록판 — 파트별 「연습하러 가기」 ---------- */
+.lg-sum{display:flex; align-items:center; gap:5px; flex-wrap:wrap; padding:9px 11px; border-radius:15px;
+  background:linear-gradient(140deg,#fdf9ff,#f4ecff); border:1px solid #e9dcfb}
+.lg-sum b{font-size:10.5px; font-weight:900; color:#3b2a63; letter-spacing:-.03em}
+.lg-sum span{font-size:9px; font-weight:800; color:#8b81a8}
+.lg-grp{display:block; margin:1px 2px -3px; font-size:9.5px; font-weight:900; color:#a79dc2; letter-spacing:-.02em}
+.lg-list{display:flex; flex-direction:column; gap:6px}
+.lg-part{display:flex; align-items:center; gap:8px; width:100%; padding:8px 9px; border-radius:15px;
+  background:#fff; border:1px solid #eee3fc; text-align:left; font-family:inherit;
+  box-shadow:0 8px 18px -20px rgba(64,32,130,.9); transition:transform .12s, border-color .16s, background .16s}
+.lg-part:active{transform:scale(.985); border-color:#d9c6f8; background:#fbf7ff}
+.lg-part .lp-e{flex:none; width:28px; height:28px; border-radius:9px; display:grid; place-items:center;
+  font-size:14px; background:#fbf7ff; border:1px solid #f0e7fd}
+.lg-part .lp-t{flex:1; min-width:0}
+.lg-part .lp-t b{display:block; font-size:11px; font-weight:900; color:#2c2444; letter-spacing:-.03em}
+.lg-part .lp-t span{display:block; font-size:9px; font-weight:800; color:#9a8fb5; margin-top:1px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lg-part .lp-bar{display:block; height:3px; border-radius:999px; background:#f1eafc; overflow:hidden; margin-top:4px}
+.lg-part .lp-bar b{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#c084fc,#7c3aed)}
+.lg-part .lp-go{flex:none; display:flex; align-items:center; gap:2px; padding:6px 8px; border-radius:10px;
+  font-size:9px; font-weight:900; color:#fff; letter-spacing:-.04em; white-space:nowrap;
+  background:linear-gradient(140deg,#a855f7,#7c3aed); box-shadow:0 8px 16px -12px rgba(124,58,237,.95)}
+.lg-part .lp-go em{font-style:normal; font-size:9px}
+
 .pf-acts{display:flex; gap:6px; margin-top:2px}
 .pf-btn{flex:1; padding:11px 8px; border-radius:14px; font-size:11px; font-weight:900; color:#6d28d9;
   background:#fff; border:1px solid #e6d9f9; box-shadow:0 1px 2px rgba(64,32,130,.05)}
@@ -4186,7 +4210,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.2</span>
+      <span class="buildtag" id="buildTag">v8.4</span>
     </div>
   </header>
 
@@ -4540,7 +4564,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.3 · 🎤 싱어 8종 · 🎸 밴드 5명 · 🏟️ 무대 8종 · 🎬 무대 창</div>
+    <div class="hm-foot">v8.4 · 📋 기록판 파트별 연습 바로가기 · 🎤 싱어 8종 · 🎸 밴드 5명</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -22160,14 +22184,73 @@ document.addEventListener('click', function (e) {
       '<button class="pf-btn primary" type="button" data-pf="base" style="padding:13px">📸 현재 실력을 기준점으로 저장</button>';
   }
 
+  /* v8.4 · 레슨 기록판 — 파트마다 「연습하러 가기 →」 로 그 연습 화면에 바로 */
+  function logPart(k, em, title, sub, pct) {
+    return '<button class="lg-part" type="button" data-go-part="' + k + '" aria-label="' + esc(title) + ' 연습하러 가기">' +
+      '<span class="lp-e">' + em + '</span>' +
+      '<span class="lp-t"><b>' + esc(title) + '</b><span>' + sub + '</span>' +
+        (pct == null ? '' : '<i class="lp-bar"><b style="width:' + clamp(pct, 0, 100).toFixed(0) + '%"></b></i>') +
+      '</span>' +
+      '<span class="lp-go">연습하러 가기<em>→</em></span></button>';
+  }
   function logBody() {
-    var cur = axes(), d = readDaily(), rap = readRap(), fav = readFav();
-    return '<div class="pf-card">' +
-      row('📚', '데일리 레슨', '리듬 ' + d.r + '/6 · 화음 ' + d.h + '/6 · 세계관 ' + d.w + '/6', (d.r + d.h + d.w) + '/18') +
-      row('🥁', '랩 박자 훈련소', '시작 레벨 LV.' + Math.ceil((rap.lv || 2) / 2) + ' · 완료 ' + rap.train + '/27', rap.tested ? '±' + rap.ms + 'ms' : '테스트 전') +
-      row('🗣️', '발성·호흡', '가사(숨·호흡) 훈련 ' + rap.lyric + '/12 · 화음 기록 ' + (fav.length ? '있음' : '없음'), cur.v ? cur.v + '점' : '준비') +
-      row('⭐', '즐겨찾기', '리듬 · 화음 · 필인 모아 두기', fav.length + '개') +
+    var d = readDaily(), rap = readRap(), fav = readFav();
+    var rapDone = rap.train, rapTot = 27;
+    try {
+      var st = (window.VP && VP.rap && VP.rap.state) ? VP.rap.state() : null;
+      var data = (window.VP && VP.rap && VP.rap.data) ? VP.rap.data() : null;
+      if (st && data && data.patterns) {
+        rapTot = data.patterns.length + ((data.tests && data.tests.length) || 0);
+        rapDone = +st.done || 0;
+      }
+    } catch (e) { /* noop */ }
+    var lv = Math.min(6, Math.max(1, Math.ceil((rap.lv || 2) / 2)));
+    var total = d.r + d.h + d.w;
+    return '<div class="lg-sum"><b>🎯 파트를 누르면 바로 그 연습으로 가요</b>' +
+      '<span>데일리 ' + total + '/18 · 랩 ' + rapDone + '/' + rapTot + ' · 즐겨찾기 ' + fav.length + '개</span></div>' +
+      '<div class="lg-grp">📚 데일리 레슨 · 하루 5분</div>' +
+      '<div class="lg-list">' +
+      logPart('rhythm', '🥁', '리듬', '데일리 리듬 ' + d.r + '/6 · 드럼 3단계 · 귀로 찍기', d.r / 6 * 100) +
+      logPart('harmony', '🎶', '화음', '데일리 화음 ' + d.h + '/6 · 멜리즈마 · 실시간 음정', d.h / 6 * 100) +
+      logPart('world', '🌍', '세계관', '데일리 세계관 ' + d.w + '/6 · 음악 이야기 읽기', d.w / 6 * 100) +
+      '</div>' +
+      '<div class="lg-grp">🎛️ 자유 연습실 · 내 속도로</div>' +
+      '<div class="lg-list">' +
+      logPart('rap', '🎧', '랩 박자 훈련소', 'LV.' + lv + ' · 완료 ' + rapDone + '/' + rapTot + (rap.tested ? ' · ±' + rap.ms + 'ms' : ' · 테스트 전'), rapDone / Math.max(1, rapTot) * 100) +
+      logPart('breath', '🗣️', '발성·호흡', '가사(숨·호흡) ' + rap.lyric + '/12 · 내 음원·가사로', rap.lyric / 12 * 100) +
+      logPart('produce', '🎹', '프로듀싱', '작곡 체험 5단계 · 자켓 앨범 만들기', null) +
+      logPart('fav', '⭐', '즐겨찾기', '리듬 · 화음 · 필인 모아 두기 ' + fav.length + '개', null) +
       '</div>';
+  }
+
+  /* ---------------- 📋 기록판 → 그 파트 연습 화면으로 바로 ---------------- */
+  function partClick(sel) { var b = $(sel); if (b) { try { b.click(); } catch (e) { /* noop */ } } }
+  function enterPart(k) {
+    var go = (window.YHNav && YHNav.go) ? YHNav.go : null;
+    function nav(name) { if (go) go(name); }
+    if (k === 'rhythm' || k === 'harmony' || k === 'world') {
+      nav('daily');
+      setTimeout(function () { partClick('#dailyRoot .dl-tab[data-track="' + k + '"]'); }, 140);
+      return;
+    }
+    if (k === 'rap') { nav('rap'); return; }
+    if (k === 'produce') { nav('produce'); return; }
+    if (k === 'breath' || k === 'fav') {
+      nav('home');
+      setTimeout(function () {
+        partClick('#modeVocal');
+        if (k === 'fav') setTimeout(function () { partClick('#fvSwitch .fv-tab[data-view="fav"]'); }, 120);
+      }, 90);
+      return;
+    }
+  }
+  function goPart(k) {
+    if (!k) return;
+    try { if (window.YHModal && YHModal.isOpen()) YHModal.close(); } catch (e) { /* noop */ }
+    setTimeout(function () {
+      try { if ($('#profRoot') && !$('#profRoot').hidden && window.YHProfile) YHProfile.close(); } catch (e) { /* noop */ }
+      setTimeout(function () { try { enterPart(k); } catch (e) { /* noop */ } }, 100);
+    }, 240);
   }
 
   function modalBody(kind) {
@@ -22475,6 +22558,8 @@ document.addEventListener('click', function (e) {
   function onModal(e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    var gop = t.closest('[data-go-part]');
+    if (gop) { e.preventDefault(); goPart(gop.getAttribute('data-go-part')); return; }
     var mcb = t.closest('.pf-cam-btn');
     if (mcb) { e.preventDefault(); setCam(mcb.getAttribute('data-cam'), mcb); return; }
     var sh = t.closest('[data-shop]');
