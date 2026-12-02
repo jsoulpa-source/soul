@@ -22335,8 +22335,9 @@ document.addEventListener('click', function (e) {
     var lg = $('#hmStageLights');
     if (lg) lg.className = 'pf-lights ' + (ld.cls || 'l-basic');
     var band = bandOnStage();
-    var ghosts = band.length === 0;
-    var showBand = ghosts ? BAND : band;
+    /* 밴드를 아직 영입하지 않았으면 무대에는 리드와 함께 부르는 멤버만 (유령 인물은 그리지 않는다) */
+    var ghosts = false;
+    var showBand = band;
     var riser = $('#hmStageRiser');
     if (riser) riser.hidden = false;
     var bf = $('#hmBandFigs');
