@@ -1,7 +1,7 @@
 /* 연호 스튜디오 — 서비스워커
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.8.1-2026-12-03-stage3';
+const CACHE = 'yh-studio-v8.9-2026-12-03-singers10';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -36,7 +36,7 @@ const ARTISTS = [
   'img/artists/loopy.webp'
 ];
 
-/* v8.1 · 🎤 오리지널 싱어 8종 (320×400 webp · 합계 약 145KB) */
+/* v8.1 · 🎤 오리지널 싱어 10종 (640×800 webp · 합계 약 400KB) */
 const SINGERS = [
   'img/singers/noah.webp',
   'img/singers/roa.webp',
@@ -45,7 +45,9 @@ const SINGERS = [
   'img/singers/fred.webp',
   'img/singers/julian.webp',
   'img/singers/soul.webp',
-  'img/singers/eden.webp'
+  'img/singers/eden.webp',
+  'img/singers/seoyeon.webp',
+  'img/singers/ren.webp'
 ];
 
 /* v8.1 · 🎸 밴드 멤버 5명 (320×400 webp · 합계 약 110KB) */

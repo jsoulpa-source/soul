@@ -3759,11 +3759,13 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .yhm-note{margin:2px 0 0; font-size:10px; font-weight:800; color:#a79dc2; line-height:1.55;
   text-align:center; word-break:keep-all}
 
-/* ---------- 🎤 캐릭터 (오리지널 싱어 8종 · 기본 이든) ---------- */
+/* ---------- 🎤 캐릭터 (오리지널 싱어 10종 · 기본 이든) ---------- */
 .chr{display:block; width:100%; height:100%}
 .chr img{display:block; width:100%; height:100%; object-fit:contain; object-position:50% 100%;
   -webkit-user-drag:none; user-select:none}
 .chr-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+/* 짝이 안 맞는 마지막 한 칸은 가운데로 (10종 → 3+3+3+1) */
+.chr-grid > .chr-cell:last-child:nth-child(3n+1){grid-column:2}
 .chr-cell{position:relative; padding:7px 4px 8px; border-radius:18px; background:#fbf9ff;
   border:1px solid #f0e8fb; display:flex; flex-direction:column; align-items:center; gap:4px}
 .chr-cell.on{border-color:#b98ff0; background:#fbf3ff; box-shadow:0 14px 24px -22px rgba(124,58,237,.95)}
@@ -4220,7 +4222,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.8</span>
+      <span class="buildtag" id="buildTag">v8.9</span>
     </div>
   </header>
 
@@ -4574,7 +4576,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.8 · 🛸 무대 8종 드론샷 · 🗺️ 연구실 지도 🔊 사인파 · 📋 기록판 바로가기 · 🎤 싱어 8종</div>
+    <div class="hm-foot">v8.9 · 🎤 싱어 10종 (한복 서연 · 시부야 렌) · 🛸 무대 8종 드론샷 · 🗺️ 연구실 지도 🔊 사인파 · 📋 기록판 바로가기</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -21459,7 +21461,7 @@ document.addEventListener('click', function (e) {
 
 <script>
 /* =====================================================================
-   v8.1 · 👤 내 프로필 — 오리지널 싱어 8종 + 🎸 밴드 5명 무대
+   v8.1 · 👤 내 프로필 — 오리지널 싱어 10종 + 🎸 밴드 5명 무대
    · 기기 안(localStorage)에만 저장 — 서버로 아무것도 안 보낸다
    · 메인 뷰는 밴드 무대 + 프로필 전환 + 메뉴 4개 (모두 팝업)
    ===================================================================== */
@@ -21476,7 +21478,7 @@ document.addEventListener('click', function (e) {
   function clamp(n, a, b) { n = Math.round(Number(n) || 0); return n < a ? a : (n > b ? b : n); }
 
   /* ==================================================================
-     🎤 캐릭터 — 오리지널 8등신 싱어 8종 (기본 주인공 이든 · v8.7)
+     🎤 캐릭터 — 오리지널 8등신 싱어 10종 (기본 주인공 이든 · v8.9)
      ================================================================== */
   var CHAR = [
     { id: 'eden',   name: '이든 Eden',  tag: '리듬 보컬',         img: 'img/singers/eden.webp' },
@@ -21486,7 +21488,9 @@ document.addEventListener('click', function (e) {
     { id: 'sera',   name: '세라 Sera',  tag: '파워풀 디바',       img: 'img/singers/sera.webp' },
     { id: 'fred',   name: '프레드 Fred', tag: '록 스타',          img: 'img/singers/fred.webp' },
     { id: 'julian', name: '줄리안 Julian', tag: '로큰롤 퍼포머',  img: 'img/singers/julian.webp' },
-    { id: 'soul',   name: '소울 Soul',  tag: '맑은 보컬 소녀',    img: 'img/singers/soul.webp' }
+    { id: 'soul',   name: '소울 Soul',  tag: '맑은 보컬 소녀',    img: 'img/singers/soul.webp' },
+    { id: 'seoyeon', name: '서연 Seoyeon', tag: '한복 퓨전 보컬',   img: 'img/singers/seoyeon.webp' },
+    { id: 'ren',    name: '렌 Ren',      tag: '일렉트로 서브컬처', img: 'img/singers/ren.webp' }
   ];
   /* v8.7 — 예전에 저장된 동물 아바타(호랑이 포함)는 모두 이든으로 잇는다 */
   var ALIAS = {
@@ -21522,7 +21526,7 @@ document.addEventListener('click', function (e) {
      국적 · 나이 · 출신 · 포지션/특기 · 한 줄 스토리
      ================================================================== */
   var STORY = {
-    /* --- 오리지널 싱어 9종 --- */
+    /* --- 오리지널 싱어 · 마스코트 --- */
     tiger:  { flag: '🇰🇷', nat: '대한민국', age: '3살', from: '서울 연남동 연습실',
               pos: '스튜디오 마스코트 · 응원 · 박자 감시',
               line: '어흥 대신 “쿵·치·짝·치”를 먼저 외워 버린 아기 호랑이.' },
@@ -21550,6 +21554,12 @@ document.addEventListener('click', function (e) {
     eden:   { flag: '🇰🇷', nat: '대한민국', age: '10세', from: '경남 진주',
               pos: '메인 보컬 · 박수 리듬 · 흥 폭발',
               line: '진주 장터에서도 무릎을 두드려 박자를 만들어요.' },
+    seoyeon: { flag: '🇰🇷', nat: '대한민국', age: '25세', from: '전주 → 서울',
+              pos: '메인 보컬 · 국악 퓨전 · 한복 소울',
+              line: '판소리 한 장단을 소울로 풀어내면 무대가 잠깐 조용해져요.' },
+    ren:    { flag: '🇯🇵', nat: '일본', age: '23세', from: '도쿄 시부야 → 서울',
+              pos: '메인 보컬 · 시부야계 일렉트로 · 서브컬처 퍼포먼스',
+              line: '헤드폰을 쓴 채로도 객석의 숨소리를 먼저 듣고 있어요.' },
     /* --- 밴드 멤버 5명 --- */
     drummer:     { flag: '🇺🇸', nat: '미국', age: '27세', from: '시카고 → 서울',
                    pos: '드럼 · 박자·필인·무대의 심장',
@@ -22120,7 +22130,7 @@ document.addEventListener('click', function (e) {
 
     /* 메뉴 4개 */
     html += '<div class="pf-menu4">' +
-      '<button class="pf-mbtn prim" type="button" data-pfmodal="char"><em>🎤</em><b>캐릭터 바꾸기</b><span>오리지널 싱어 8종</span></button>' +
+      '<button class="pf-mbtn prim" type="button" data-pfmodal="char"><em>🎤</em><b>캐릭터 바꾸기</b><span>오리지널 싱어 10종</span></button>' +
       '<div class="pf-tipwrap">' +
         '<button class="pf-mbtn" type="button" data-pfmodal="shop"><em>🛍️</em><b>무대 · 조명 · 밴드 샵</b><span>🎵 코인으로 영입</span></button>' +
         (bandTipOn() ?
@@ -22170,7 +22180,7 @@ document.addEventListener('click', function (e) {
         '<b>' + esc(c.name) + '</b><span>' + esc(c.tag) + '</span></button>';
     }).join('') + '</div>' +
       '<div class="sc-wrap" id="chrStory" aria-live="polite">' + charStoryHtml(p.av) + '</div>' +
-      '<p class="yhm-note">고른 캐릭터가 홈 화면과 무대의 <b>메인 보컬</b>이 돼요. 오리지널 캐릭터 8종.</p>';
+      '<p class="yhm-note">고른 캐릭터가 홈 화면과 무대의 <b>메인 보컬</b>이 돼요. 오리지널 캐릭터 10종.</p>';
     if (UI.renaming) {
       h += '<div class="pf-form"><input id="pfRename" type="text" maxlength="10" value="' + esc(p.name) + '" aria-label="이름 바꾸기">' +
         '<button class="pf-btn primary" type="button" data-pf="renamego" style="flex:none;padding:11px 14px">저장</button></div>';
