@@ -3103,7 +3103,7 @@ function drawCube(){
     const v = d.vowel;
     if (v && v.applied > 0.02 && v.target === 'sphen'){
       vh.hidden = false;
-      vh.innerHTML = '🎙️ <b>‘오’ 보정</b> — 위 비율은 나비굴(접형골동)로 옮겨 담고, 아래 절대값은 대역 크기 그대로예요';
+      vh.innerHTML = '🎙️ <b>‘오’ 보정</b> — 위 비율은 나비굴로 옮겨 담고, 아래 절대값은 대역 크기 그대로예요';
     } else if (v && v.applied > 0.02 && v.target === 'max'){
       vh.hidden = false;
       vh.innerHTML = '🎙️ <b>‘어’ 보정</b> — 위 비율은 상악동 쪽에 조금 더 싣고, 아래 절대값은 대역 크기 그대로예요';
@@ -6453,7 +6453,7 @@ function renderMap(){
   if (lg){
     lg.innerHTML = CAVES.map((c, i) =>
       '<button type="button" data-cave="' + i + '" class="on" aria-pressed="true"><span class="tg" aria-hidden="true"><b></b></span><i style="background:' + c.color + '"></i>' +
-      '<span class="nm">' + (i === 2 ? '나비굴(접형골동)' : (i === 3 ? '휘슬(사골동)' : c.name)) + '</span></button>').join('') +
+      '<span class="nm">' + (i === 2 ? '나비굴' : (i === 3 ? '휘슬' : c.name)) + '</span></button>').join('') +
       '<button type="button" class="vx-db' + (mapDb.on ? ' on' : '') + '" data-dbline="1" aria-pressed="' + (mapDb.on ? 'true' : 'false') + '" aria-label="목표 dB 곡선 보기"><span class="tg" aria-hidden="true"><b></b></span><i></i><span class="nm">목표 dB 곡선</span></button>';
     if (!lg.__bound){
       lg.__bound = true;
@@ -6472,7 +6472,7 @@ function renderMap(){
       '<span class="bd"><span class="t">' + title + '</span><span class="s">' + note + '</span></span></div>';
     tr.innerHTML =
       '<div class="mtrk"><div class="mtrk-hd"><b>낮은 음 → 높은 음</b><span>상악 → 전두 → 나비 → 휘슬</span></div>' +
-        step('1', '#3B82F6', '상악동 <em>1옥 도 131Hz ~ 2옥 솔 392Hz</em>', '저역을 받는 첫 동굴이에요 · 이 구간에도 휘슬(사골동)이 5~9% 얇게 깔려 있어요 · 3옥 파♯(740Hz)까지만 발성되고 3옥 솔(784Hz)부터는 소리가 나지 않아요') +
+        step('1', '#3B82F6', '상악동 <em>1옥 도 131Hz ~ 2옥 솔 392Hz</em>', '저역을 받는 첫 동굴이에요 · 이 구간에도 휘슬이 5~9% 얇게 깔려 있어요 · 3옥 파♯(740Hz)까지만 발성되고 3옥 솔(784Hz)부터는 소리가 나지 않아요') +
         step('2', '#F97316', '전두동 <em>2옥 파♯~솔 370~392Hz 바통 → 3옥 도~솔 523~784Hz 전성기</em>', '392Hz에서 상악동과 바통을 교차한 뒤 3옥 솔까지 선명한 벨팅 전성기예요 · 3옥 라♯(932Hz) 위로는 급격히 감쇠해 4옥 미(1,319Hz)부터 소리가 나지 않아요') +
         step('3', '#EAB308', '나비굴(접형골동) <em>3옥 파♯ 740Hz 바통 → 3옥 솔~4옥 미 784~1,319Hz 전성기</em>', '1옥타브부터 16~20% 깔려 있다가 740Hz에서 상악동이 사라지며 주도권을 이어받아요 · 두툼하고 둥근 고음 전성기 뒤 5옥 근접(~2,000Hz)에서 소멸해요') +
         step('4', '#EF4444', '휘슬(사골동) <em>3옥 라♯ 932Hz 바통 → 5옥 미 2,637Hz+ 단독</em>', '932Hz에서 전두동으로부터 바통을 넘겨받아 4옥 도에서 43%, 5옥 미에서 99%로 휘슬 단독이 되어 이어져요 · 1옥 저음부터 5옥 위까지 가장 넓은 음역이에요') +
