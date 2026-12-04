@@ -167,14 +167,14 @@
   }
   #toastMessage.show{opacity:1;transform:translate(-50%,0);}
 
+  /* 화면 고정 배지 — 도안을 가리지 않도록 오른쪽 아래 구석(도구 패널 손잡이 줄)에 작게 */
   #lockedFloatingBanner{
-    position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:96;display:none;align-items:center;gap:10px;
-    padding:9px 12px 9px 16px;border-radius:999px;background:rgba(244,63,94,.96);color:#fff;font-size:12.5px;font-weight:900;
-    box-shadow:0 12px 26px rgba(244,63,94,.36);white-space:nowrap;animation:lockRing 2.2s infinite;
+    position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(5px + env(safe-area-inset-bottom));
+    left:auto;top:auto;transform:none;z-index:96;display:none;padding:0;background:none;box-shadow:none;
+    white-space:nowrap;pointer-events:none;
   }
-  #lockedFloatingBanner.show{display:flex;}
-  #bannerUnlockBtn{border:none;border-radius:999px;background:#fff;color:#F43F5E;font-weight:900;font-size:11.5px;padding:6px 12px;cursor:pointer;}
-  @keyframes lockRing{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.45);}50%{box-shadow:0 0 0 12px rgba(244,63,94,0);}}
+  #lockedFloatingBanner.show{display:block;}
+  #lockedFloatingBanner > *{pointer-events:auto;}
 
   /* ============ 하단 도구 패널 ============ */
   #bottomControlPanel{
@@ -330,12 +330,18 @@
   .cd-bar{width:min(280px,72vw);height:10px;border-radius:999px;background:#EDE9FE;overflow:hidden;margin-top:4px;}
   .cd-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#C4B5FD,#8B5CF6);transition:width 2.6s linear;}
 
-  /* 길게 눌러 잠금 해제 */
-  #bannerUnlockBtn{position:relative;overflow:hidden;border:none;border-radius:999px;background:#fff;color:#F43F5E;font-family:inherit;font-weight:900;font-size:11.5px;padding:7px 13px;cursor:pointer;touch-action:none;min-width:104px;}
-  #bannerUnlockBtn .fill{position:absolute;inset:0;width:0;background:#FFE4E6;transition:width .1s linear;pointer-events:none;}
-  #bannerUnlockBtn .txt{position:relative;z-index:1;}
-  #bannerUnlockBtn.holding{box-shadow:inset 0 0 0 2px #FDA4AF;}
-  #bannerHint{font-size:10.5px;font-weight:800;opacity:.85;white-space:nowrap;}
+  /* 길게 눌러 잠금 해제 (구석 배지 버튼) */
+  #bannerUnlockBtn{
+    position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;
+    border:none;border-radius:999px;cursor:pointer;font-family:inherit;font-weight:900;font-size:11px;letter-spacing:-.2px;
+    color:#fff;background:linear-gradient(135deg,#FB7185,#F43F5E);touch-action:none;
+    box-shadow:0 3px 10px rgba(244,63,94,.30), inset 0 0 0 1.5px rgba(255,255,255,.5);
+  }
+  #bannerUnlockBtn .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.45);z-index:0;transition:width .1s linear;pointer-events:none;}
+  #bannerUnlockBtn .ico,#bannerUnlockBtn .txt,#bannerUnlockBtn .hint{position:relative;z-index:1;}
+  #bannerUnlockBtn .ico{font-size:12px;line-height:1;display:grid;place-items:center;color:#fff;}
+  #bannerUnlockBtn .hint{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.26);}
+  #bannerUnlockBtn.holding{box-shadow:0 0 0 2px rgba(244,63,94,.35), inset 0 0 0 2px #fff;}
 
   /* ============ 좁은 화면 ============ */
   @media (max-width:900px){
@@ -366,6 +372,7 @@
     .row-top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
     .row-top::-webkit-scrollbar{display:none;}
     #doneFab{min-height:50px;font-size:13.5px;padding:0 15px;border-radius:18px;}
+    #bannerUnlockBtn{height:28px;padding:0 10px;font-size:10.5px;}
   }
   @media (max-width:520px){
     .slider-hint{display:none;}
@@ -383,6 +390,8 @@
     .btn{padding:0 10px;min-width:42px;}
     #lockBtnText{display:none;}
     #lockToggleBtn,#brightenBtn{padding:0 10px;min-width:42px;}
+    #bannerUnlockBtn .hint{display:none;}
+    #bannerUnlockBtn{height:26px;padding:0 9px;gap:5px;}
     .brand-titles{overflow:hidden;}
   }
   @media (min-width:1024px) and (min-height:700px){
@@ -459,12 +468,6 @@
     <div id="dropOverlay">
       <div style="font-size:42px">🖼️</div>
       <div>여기에 사진을 놓으면 도안으로 바뀌어요</div>
-    </div>
-
-    <div id="lockedFloatingBanner">
-      <span>🔒 화면 고정됨</span>
-      <span id="bannerHint">해제는 1초 꾹!</span>
-      <button id="bannerUnlockBtn" type="button"><span class="fill"></span><span class="txt">1초 꾹 눌러 해제</span></button>
     </div>
 
     <div id="welcomeCard">
@@ -585,6 +588,16 @@
       </div>
     </div>
   </section>
+
+  <!-- 화면 고정 배지 — 오른쪽 아래 구석 (도안·캔버스를 가리지 않음) -->
+  <div id="lockedFloatingBanner">
+    <button id="bannerUnlockBtn" type="button" title="1초 꾹 누르면 화면 고정이 풀려요" aria-label="화면 고정됨 — 1초 꾹 누르면 해제">
+      <span class="fill"></span>
+      <span class="ico"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><rect x="3.6" y="10.2" width="16.8" height="11" rx="3.2" fill="currentColor"/><path d="M7.6 10.2V7.9a4.4 4.4 0 0 1 8.8 0v2.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      <span class="txt">화면 고정됨</span>
+      <span class="hint">1초 꾹</span>
+    </button>
+  </div>
 </div>
 
 <!-- ================= 도안 고르기 시트 ================= -->
@@ -1489,7 +1502,7 @@
     }
     if (!v) state.boostSetWhileLocked = false;
 
-    showToast(v ? '🔒 화면을 고정했어요. 자물쇠를 1초 꾹 누르면 풀려요' : '🔓 화면 잠금을 풀었어요', 2800);
+    showToast(v ? '🔒 화면을 고정했어요. 오른쪽 아래 🔒를 1초 꾹 누르면 풀려요' : '🔓 화면 잠금을 풀었어요', 2800);
     sfx.tap();
     setTimeout(resizeCanvas, 330);
   }
