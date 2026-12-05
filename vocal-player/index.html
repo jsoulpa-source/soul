@@ -23287,6 +23287,8 @@ document.addEventListener('click', function (e) {
       if (h) h.hidden = false;
     }
     syncHome();
+    /* v8.16 — 프로필에서 홈으로 돌아올 때 캐릭터가 다시 한 번 튀어나와 자리 잡는다 */
+    try { if (!$('#homeScreen') || !$('#homeScreen').hidden) springLead(); } catch (e) { /* noop */ }
     if (window.YHNav && YHNav.dropProfile) YHNav.dropProfile();
   }
 
