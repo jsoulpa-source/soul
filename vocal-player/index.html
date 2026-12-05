@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.23-2026-12-07-real-singer-clips-history-mic-channels">
-<meta name="app-build" content="v8.23-2026-12-07-real-singer-clips-history-mic-channels">
+<meta name="build" content="v8.24-2026-12-07-celeb-sequence-axis-stamps">
+<meta name="app-build" content="v8.24-2026-12-07-celeb-sequence-axis-stamps">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3045,6 +3045,121 @@ html[data-theme="light"] .v9s-note{color:#8a7bab}
 
 
 
+
+
+/* ===== v8.24 · 완료 연출 (광선·카운트업·불꽃·결과 카드) ===== */
+.celeb2{position:relative; width:100%; max-width:390px; margin:auto; padding:6px 0 2px; text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:2px; min-height:320px}
+.cb-rays{position:absolute; left:50%; top:38%; width:520px; height:520px; margin:-260px 0 0 -260px;
+  border-radius:50%; pointer-events:none; opacity:0;
+  background:repeating-conic-gradient(from 0deg, rgba(244,214,143,.16) 0deg 7deg, rgba(244,214,143,0) 7deg 20deg);
+  -webkit-mask-image:radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 46%, transparent 68%);
+  mask-image:radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 46%, transparent 68%);
+  animation:cbRays 9s linear infinite}
+@keyframes cbRays{to{transform:rotate(360deg)}}
+.cb-char{width:132px; height:132px; border-radius:50%; overflow:hidden; margin-top:4px;
+  border:2px solid rgba(244,214,143,.6); box-shadow:0 18px 44px -22px rgba(0,0,0,.8), 0 0 0 8px rgba(244,214,143,.08);
+  transform:translateY(18px) scale(.86); opacity:0}
+.cb-char img{width:100%; height:100%; object-fit:cover; display:block}
+.celeb2 .cb-k{font-size:11px; font-weight:900; letter-spacing:.14em; color:#f4d68f; opacity:0; margin-top:8px}
+.cb-num{font-size:64px; line-height:.98; font-weight:900; letter-spacing:-.06em; color:#fbe9b8;
+  font-variant-numeric:tabular-nums; min-width:2.2ch; text-shadow:0 6px 26px rgba(244,214,143,.35);
+  opacity:0}
+.cb-lb{font-size:10px; font-weight:900; letter-spacing:.16em; color:#cbb98f; opacity:0}
+.cb-flames{display:flex; gap:7px; margin-top:10px; opacity:0}
+.cb-fl i{display:block; width:22px; height:26px; border-radius:10px 10px 12px 12px;
+  background:rgba(255,255,255,.10); border:1px solid rgba(244,214,143,.28); position:relative}
+.cb-fl i::after{content:""; position:absolute; inset:4px; border-radius:8px; background:rgba(255,255,255,.06)}
+.cb-flames.all .cb-fl.on i{background:linear-gradient(180deg,#ffe9a8,#f0a93c); border-color:#f4d68f;
+  box-shadow:0 0 14px rgba(244,214,143,.45); animation:cbFlame .26s ease-out both; animation-delay:calc(var(--i) * 80ms)}
+.cb-flames.all .cb-fl.today i{animation:cbFlaPop .42s ease-out both; animation-delay:.62s}
+@keyframes cbFlame{from{transform:scale(.7); opacity:.2}to{transform:scale(1); opacity:1}}
+@keyframes cbFlaPop{0%{transform:scale(.8)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+.cb-next{margin-top:10px; font-size:12.5px; font-weight:900; color:#e8dcc0; opacity:0; min-height:18px}
+.cb-next b{color:#fbe9b8}
+.cb-card{width:100%; margin-top:12px; border-radius:20px; padding:12px 13px 11px; text-align:left;
+  background:var(--d-study,#fbf7ee); border:1px solid rgba(201,164,78,.34); color:#2a2016;
+  box-shadow:0 28px 60px -34px rgba(0,0,0,.7); opacity:0; transform:translateY(26px)}
+.cb-card.in{animation:cbCardUp .34s cubic-bezier(.2,.9,.3,1) both}
+@keyframes cbCardUp{to{opacity:1; transform:translateY(0)}}
+.cbch{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.cbch b{font-size:12px; font-weight:900; color:#8a5a12}
+.cbch span{font-size:9px; font-weight:900; color:#5f5040}
+.cb-rows{display:flex; flex-direction:column; gap:5px; margin-top:8px}
+.cb-row{display:grid; grid-template-columns:64px 1fr 30px; align-items:center; gap:7px}
+.cb-row span{font-size:10px; font-weight:900; color:#3b2f22}
+.cb-row i{display:block; height:7px; border-radius:999px; background:rgba(120,90,60,.16); overflow:hidden}
+.cb-row i b{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#d8b969,#8a5a12)}
+.cb-row em{font-style:normal; font-size:10px; font-weight:900; text-align:right; color:#8a5a12;
+  font-variant-numeric:tabular-nums}
+.cb-btns{display:flex; gap:7px; margin-top:11px}
+.cb-btns button{flex:1; min-height:44px; border-radius:13px; font-family:inherit; font-size:13.5px;
+  font-weight:900; cursor:pointer; border:1px solid #e0bd63}
+.cb-share{background:rgba(255,255,255,.7); color:#5a4415}
+.cb-ok{background:linear-gradient(150deg,#fbe9b8,#e2bf6a); color:#2a1d05}
+.celeb2.on .cb-k{animation:cbFade .5s ease-out .35s both}
+.celeb2.on .cb-num{animation:cbFade .45s ease-out .55s both}
+.celeb2.on .cb-lb{animation:cbFade .45s ease-out .8s both}
+.celeb2.on .cb-flames{animation:cbFade .4s ease-out 1.5s both}
+.celeb2.on .cb-next{animation:cbFade .4s ease-out 2.35s both}
+.celeb2.on .cb-char{animation:cbCharUp .7s cubic-bezier(.2,.9,.25,1) .05s both}
+.celeb2.on .cb-rays{animation:cbRaysIn .8s ease-out both, cbRays 12s linear 0.8s infinite}
+@keyframes cbFade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+@keyframes cbCharUp{to{opacity:1; transform:translateY(0) scale(1)}}
+@keyframes cbRaysIn{from{opacity:0}to{opacity:1}}
+#dailyRoot .dlv9-celeb{background:rgba(8,5,22,.86) !important; backdrop-filter:blur(6px)}
+@media (prefers-reduced-motion: reduce){
+  .celeb2 *{animation:none !important}
+  .celeb2 .cb-k,.celeb2 .cb-num,.celeb2 .cb-lb,.cb-flames,.cb-next{opacity:1 !important}
+  .celeb2 .cb-char{opacity:1 !important; transform:none !important}
+}
+@media (max-width:559px){
+  .celeb2{min-height:300px}
+  .cb-num{font-size:56px}
+  .cb-char{width:116px; height:116px}
+  .cb-fl i{width:19px; height:23px}
+}
+@media (min-width:560px) and (max-height:560px){
+  .celeb2{min-height:0; padding:0}
+  .cb-char{width:84px; height:84px}
+  .cb-num{font-size:44px}
+  .cb-rays{width:420px; height:420px; margin:-210px 0 0 -210px}
+}
+/* ===== v8.24 · 5축 도장 — 완료/진행/미완료를 형태로 ===== */
+#dailyRoot .dlv9-axis{position:relative; overflow:visible}
+#dailyRoot .dlv9-axis.done{
+  background:linear-gradient(150deg,#fbe9b8,#e2bf6a 62%,#d3a94f) !important;
+  border-color:#e0bd63 !important;
+  box-shadow:inset 0 2px 6px rgba(120,80,10,.22), 0 8px 18px -14px rgba(120,80,10,.7) !important}
+#dailyRoot .dlv9-axis.done .axt b,
+#dailyRoot .dlv9-axis.done .axt span,
+#dailyRoot .dlv9-axis.done .axgo{color:#2a1d05 !important}
+#dailyRoot .dlv9-axis.done .axr svg .bgc{stroke:rgba(90,60,10,.35) !important}
+#dailyRoot .dlv9-axis.done .axr svg .fgc{stroke:#2a1d05 !important}
+#dailyRoot .dlv9-axis.done .axr em{filter:grayscale(.1)}
+.axstamp{position:absolute; top:-7px; right:-5px; width:18px; height:18px; border-radius:50%;
+  display:grid; place-items:center; font-size:11px; font-weight:900; color:#2a1d05;
+  background:radial-gradient(circle at 34% 30%, #fff7dd, #e6c477 70%, #c9a44e);
+  border:1.5px solid rgba(120,80,10,.55); transform:rotate(-9deg);
+  box-shadow:0 2px 6px -2px rgba(120,80,10,.55), inset 0 1px 0 rgba(255,255,255,.7)}
+.axsc{position:absolute; left:6px; bottom:4px; font-size:9px; font-weight:900; color:#3a2a06;
+  font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+.axprog{position:absolute; top:5px; right:6px; font-style:normal; font-size:8.5px; font-weight:900;
+  color:var(--d-emph, #f4d68f); background:var(--d-card2, rgba(255,255,255,.06)); border-radius:999px;
+  padding:1px 5px; border:1px solid var(--d-line2, rgba(160,132,246,.42))}
+#dailyRoot .dlv9-axis.now{border-style:dashed !important; border-color:var(--d-emph, #f4d68f) !important;
+  background:var(--d-card2, rgba(255,255,255,.06)) !important}
+#dailyRoot .dlv9-axis.todo{border-style:solid !important; background:transparent !important}
+#dailyRoot .dlv9-axes.all-done{outline:1.5px solid rgba(201,164,78,.75); outline-offset:3px; border-radius:16px}
+.dlv9-crown{display:block; text-align:center; font-size:11px; font-weight:900; letter-spacing:-.02em;
+  color:var(--d-emph, #f4d68f); margin:2px 0 4px}
+@keyframes stampIn{0%{transform:scale(1.16) rotate(-6deg); opacity:.2}60%{transform:scale(.97) rotate(-9deg); opacity:1}100%{transform:scale(1) rotate(-9deg)}}
+.dlv9-axis.stamp-in .axstamp{animation:stampIn .16s ease-out 1 both}
+@media (prefers-reduced-motion: reduce){ .dlv9-axis.stamp-in .axstamp{animation:none} }
+@media (max-width:559px){
+  .axstamp{width:16px; height:16px; font-size:10px; top:-6px; right:-4px}
+  .axsc{font-size:8px; left:5px; bottom:3px}
+}
 /* ===== v8.23 · 읽는 종이의 은은한 문양 (2~3%) — 글자 아래 레이어 ===== */
 #dailyRoot #dlV9 .th-card, #dailyRoot #dlV9 .qz, #dailyRoot #dlV9 .qfb, #dailyRoot #dlV9 .sg-mini,
 #dailyRoot #dlV9 .tap-pad, #dailyRoot #dlV9 .sum, #dailyRoot #dlV9 .wq-src,
@@ -3160,6 +3275,10 @@ html[data-theme="light"] .v9s-note{color:#8a7bab}
   border:1px solid var(--line2, #d7c9f2); background:var(--card, #fff);
   box-shadow:0 10px 26px -18px rgba(40,20,90,.8)}
 .g-theme.on .g-pan{display:flex}
+.g-snd{flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
+  font-size:11px; line-height:1; border:1px solid var(--line2, #d7c9f2); background:var(--card2, #fbf9ff);
+  color:var(--ink, #1f1933)}
+.g-snd[aria-pressed="false"]{opacity:.45}
 .g-nm{font-size:9px; font-weight:900; letter-spacing:-.02em; color:var(--ink, #1f1933); white-space:nowrap}
 .g-sl{-webkit-appearance:none; appearance:none; width:104px; height:4px; border-radius:999px; outline:none; cursor:pointer;
   background:linear-gradient(90deg,#110c22 0 25%,#1a120c 25% 50%,#0a1a12 50% 75%,#f37021 75% 100%)}
@@ -7369,7 +7488,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.23</span>
+      <span class="buildtag" id="buildTag">v8.24</span>
     </div>
   </header>
 
@@ -7812,7 +7931,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.23 · 📚 데일리 v9 · 🌍 월드팝 · 🎤 실제 가수 클립</div>
+    <div class="hm-foot">v8.24 · 📚 데일리 v9 · 🎤 실제 가수 클립 · 🏅 5축 도장</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -8018,7 +8137,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
           <div class="dlv9-tip" id="dlV9Tip">오늘은 <b>음정</b>부터 — 이론 1장 듣고 바로 퀴즈 5문제!</div>
         </div>
 
-        <nav class="dlv9-axes" id="dlV9Axes" aria-label="오늘의 축"></nav>
+        <span class="dlv9-crown" id="dlV9AxesCrown" hidden>👑 오늘 5축 완주</span><nav class="dlv9-axes" id="dlV9Axes" aria-label="오늘의 축"></nav>
       </div>
 
       <div class="dlv9-week">
@@ -20802,6 +20921,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     midis.forEach(function (m, i) { tone(m, dur || 1.0, t0 + i * (gap || 0.62), gain); });
   }
   function sfx(kind) {
+    /* v8.24 — 기계음 대신 나무·펠트·골드 벨 (yhSfx) */
+    var map = { ok: 'confirm', no: 'wrong', clear: 'complete', week: 'complete', tap: 'tap', modal: 'modal' };
+    if (window.YH_SFX && map[kind]) { window.YH_SFX.play(map[kind]); return; }
     var c = actx(); if (!c) return;
     var t0 = c.currentTime + 0.02;
     if (kind === 'ok') { [76, 83].forEach(function (m, i) { tone(m, 0.5, t0 + i * 0.11, 0.75); }); }
@@ -20889,24 +21011,39 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var tx = $('#dlV9WeekTx'); if (tx) tx.textContent = n + '/7' + (n >= 7 ? ' 🏆' : '');
   }
   /* ------------------------------------------------------------------ 축 리스트 */
+  /* v8.24 — 오늘 완료한 축에 '도장'을 찍는다 (색 밝기가 아니라 형태로) */
+  var AXDONE = {};
   function paintAxes() {
     var host = $('#dlV9Axes'); if (!host) return;
     var api = window.__DLV9;
+    var allDone = AXES.every(function (a) { return axisScore(a.id) >= 60; });
     var html = AXES.map(function (a) {
       var sc = axisScore(a.id), ready = a.ready;
-      var cls = !ready ? 'todo' : (sc >= 60 ? 'done' : (sc > 0 ? 'half' : 'todo'));
-      if (ready && sc < 60 && (api && api.inAxisNow === a.id)) cls += ' now';
+      var done = ready && sc >= 60;
+      var cls = !ready ? 'todo' : (done ? 'done' : (sc > 0 ? 'half' : 'todo'));
+      if (ready && !done && (api && api.inAxisNow === a.id)) cls += ' now';
+      var fresh = done && !AXDONE[a.id];
+      AXDONE[a.id] = done;
+      if (fresh) cls += ' stamp-in';
       var C = 2 * Math.PI * 10.6;
       var dash = ready ? (C * Math.min(100, sc) / 100).toFixed(1) : 0;
       var ring = '<span class="axr"><svg viewBox="0 0 26 26"><circle class="bgc" cx="13" cy="13" r="10.6"/>' +
         (ready ? '<circle class="fgc" cx="13" cy="13" r="10.6" stroke-dasharray="' + dash + ' ' + C.toFixed(1) + '"/>' : '') +
         '</svg><em>' + a.em + '</em></span>';
-      var sub = !ready ? '준비 중' : (sc >= 60 ? '완료 · ' + sc + '점' : (sc > 0 ? '이어서 · ' + sc + '점' : '오늘 시작'));
-      return '<button class="dlv9-axis ' + cls + (ready ? '' : ' lock') + '" type="button" data-axis="' + a.id + '" title="' + a.name + '">' + ring +
+      var sub = !ready ? '준비 중' : (done ? '완료' : (sc > 0 ? '이어서' : '오늘 시작'));
+      var nowN = (api && api.solved) ? api.solved : 0;
+      var prog = (ready && !done && api && api.inAxisNow === a.id) ? '<i class="axprog">' + nowN + '/5</i>' : '';
+      var stamp = done ? '<span class="axstamp" aria-hidden="true">✓</span>' : '';
+      return '<button class="dlv9-axis ' + cls + (ready ? '' : ' lock') + '" type="button" data-axis="' + a.id +
+        '" title="' + a.name + '" aria-label="' + a.name + (done ? ' 오늘 완료 ' + sc + '점' : '') + '">' +
+        ring + stamp + prog +
         '<span class="axt"><b>' + (a.shortName || a.name) + '</b><span>' + sub + '</span></span>' +
         (ready ? '<span class="axgo">→</span>' : '') + '</button>';
     }).join('');
     host.innerHTML = html;
+    host.classList.toggle('all-done', allDone);
+    var crown = $('#dlV9AxesCrown');
+    if (crown) crown.hidden = !allDone;
   }
 
   /* ---------------- v8.22 · 좁은 화면 3단 홈 ---------------- */
@@ -23249,28 +23386,148 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
     host.innerHTML = html;
   }
-  function showCeleb(rec) {
-    var sub = $('#dlV9CelebSub');
-    if (sub) {
-      var parts = AXES.map(function (a) {
-        var v = axisScore(a.id);
-        return a.em + ' ' + a.name + ' <b>' + v + '</b>';
-      }).join(' · ');
-      sub.innerHTML = parts + '<br>연속 <b>' + S.streak + '일</b> — 골드 링이 하나 쌓였어요.';
+  /* =========================================================================
+     v8.24 · 완료 연출 — 0.0 광선·캐릭터 / 0.6 카운트업 / 1.6 불꽃 7칸 /
+     2.4 내일 안내 / 2.6 결과 카드(읽는 종이) 슬라이드 업. 어디든 탭하면 결과로.
+     ========================================================================= */
+  var CELEB = { t: [], done: false, rec: null };
+  function celebClear() {
+    (CELEB.t || []).forEach(function (x) { clearTimeout(x); });
+    CELEB.t = [];
+  }
+  function celebFlames(host) {
+    var mon = mondayOf(new Date()), today = todayKey();
+    var html = '';
+    for (var i2 = 0; i2 < 7; i2++) {
+      var d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i2);
+      var k = dstr(d), on = dayDone(k), isToday = k === today, future = k > today;
+      html += '<i class="cb-fl' + (on ? ' on' : '') + (isToday ? ' today' : '') + (future ? ' future' : '') +
+        '" style="--i:' + i2 + '"></i>';
     }
+    host.innerHTML = html;
+  }
+  function celebCardHtml() {
+    var total = 0;
+    var rows = AXES.map(function (a) {
+      var v = axisScore(a.id); total += v;
+      return '<div class="cb-row"><span>' + a.em + ' ' + a.name + '</span>' +
+        '<i><b style="width:' + Math.min(100, v) + '%"></b></i><em>' + v + '</em></div>';
+    }).join('');
+    return '<div class="cbch"><b>오늘 5축</b><span>' + total + '점 · 골드 링 +1</span></div>' +
+      '<div class="cb-rows">' + rows + '</div>' +
+      '<div class="cb-btns"><button class="cb-share" id="cbShare" type="button">공유</button>' +
+      '<button class="cb-ok" id="cbOk" type="button">확인</button></div>';
+  }
+  function celebFinish(instant) {
+    if (CELEB.done) return;
+    CELEB.done = true;
+    celebClear();
     var box = $('#dlV9Celeb');
+    if (!box) return;
+    var n = CELEB.n || 0, next = n + 1;
+    var num = $('#cbNum'); if (num) num.textContent = String(n);
+    var nx = $('#cbNext'); if (nx) nx.innerHTML = '내일도 하면 <b>' + next + '일</b>';
+    var fl = $('#cbFlames'); if (fl) fl.classList.add('all');
+    var card = $('#cbCard');
+    if (card && !card.innerHTML) card.innerHTML = celebCardHtml();
+    if (card) card.classList.add('in');
+    var btns = $('#cbBtns'); if (btns) btns.remove();
+    var share = $('#cbShare'), ok = $('#cbOk');
+    if (share) share.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var txt = '연호 스튜디오 — 오늘 ' + n + '일 연속 학습을 채웠어요! 🎙️';
+      try {
+        if (navigator.share) { navigator.share({ title: '연호 스튜디오', text: txt, url: location.href }).catch(function () {}); return; }
+      } catch (e2) { /* noop */ }
+      try {
+        if (navigator.clipboard) navigator.clipboard.writeText(txt + ' ' + location.href);
+        toast('공유 문구를 복사했어요');
+      } catch (e3) { toast('공유할 수 없어요'); }
+    });
+    if (ok) ok.addEventListener('click', function (e) {
+      e.stopPropagation();
+      box.hidden = true;
+      paintHome();
+      maybeWeekPop();
+    });
+    if (!instant) sfx('clear');
+  }
+  function showCeleb(rec) {
+    celebClear();
+    CELEB.done = false;
+    CELEB.rec = rec;
+    var box = $('#dlV9Celeb');
+    if (!box) return;
+    var n = S.streak || calcStreak() || 1;
+    CELEB.n = n;
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* noop */ }
+    box.innerHTML = '<div class="celeb2" id="celeb2">' +
+        '<div class="cb-rays" aria-hidden="true"></div>' +
+        '<div class="cb-char"><img src="img/singers/eden-wink.webp" alt="이든" decoding="async"></div>' +
+        '<b class="cb-k">오늘 완료</b>' +
+        '<div class="cb-num" id="cbNum">0</div>' +
+        '<span class="cb-lb">연속 학습</span>' +
+        '<div class="cb-flames" id="cbFlames"></div>' +
+        '<p class="cb-next" id="cbNext"></p>' +
+        '<div class="cb-card" id="cbCard"></div>' +
+      '</div>';
     box.hidden = false;
-    confetti($('#dlV9Conf'));
-    sfx('clear');
-    var go = $('#dlV9CelebGo');
-    if (go && !go.__b) {
-      go.__b = 1;
-      go.addEventListener('click', function () {
+    celebFlames($('#cbFlames'));
+    if (reduce) { celebFinish(true); return; }
+    try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) { /* noop */ }
+    box.classList.remove('on');
+    void box.offsetWidth;
+    box.classList.add('on');
+    /* 카운트업 0 → n */
+    var num = $('#cbNum');
+    var t0 = 600, dur = 820;
+    CELEB.t.push(setTimeout(function () {
+      var start = performance.now();
+      (function tick() {
+        var k = Math.min(1, (performance.now() - start) / dur);
+        var e2 = 1 - Math.pow(1 - k, 3);
+        if (num) num.textContent = String(Math.round(n * e2));
+        if (k < 1 && !CELEB.done) requestAnimationFrame(tick);
+        else if (num) num.textContent = String(n);
+      })();
+    }, t0));
+    /* 불꽃 차례로 */
+    CELEB.t.push(setTimeout(function () {
+      var fl = $('#cbFlames'); if (fl) fl.classList.add('all');
+    }, 1600));
+    /* 내일 안내 */
+    CELEB.t.push(setTimeout(function () {
+      var nx = $('#cbNext'); if (nx) nx.innerHTML = '내일도 하면 <b>' + (n + 1) + '일</b>';
+    }, 2380));
+    /* 결과 카드 */
+    CELEB.t.push(setTimeout(function () {
+      var card = $('#cbCard');
+      if (card && !card.innerHTML) card.innerHTML = celebCardHtml();
+      if (card) card.classList.add('in');
+      confetti($('#dlV9Conf'));
+      var share = $('#cbShare'), ok = $('#cbOk');
+      if (share) share.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var txt = '연호 스튜디오 — 오늘 ' + n + '일 연속 학습을 채웠어요! 🎙️';
+        try {
+          if (navigator.share) { navigator.share({ title: '연호 스튜디오', text: txt, url: location.href }).catch(function () {}); return; }
+        } catch (e2) { /* noop */ }
+        try {
+          if (navigator.clipboard) navigator.clipboard.writeText(txt + ' ' + location.href);
+          toast('공유 문구를 복사했어요');
+        } catch (e3) { toast('공유할 수 없어요'); }
+      });
+      if (ok) ok.addEventListener('click', function (e) {
+        e.stopPropagation();
         box.hidden = true;
         paintHome();
         maybeWeekPop();
       });
-    }
+      CELEB.done = true;
+    }, 2620));
+    /* 어디든 탭 → 즉시 결과 */
+    box.onclick = function () { celebFinish(true); };
   }
   function maybeWeekPop() {
     var mon = mondayOf(new Date()), n = 0, d;
@@ -23430,6 +23687,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     },
     logState: function () { return JSON.parse(JSON.stringify(S.log)); },
     openStat: function (tab) { openStat(); paintStat(tab || 'penta'); return true; },
+    celebrate: function () { showCeleb(todayRec(true)); return true; },
     histInfo: function () { return { tab: STAT.tab, series: histSeries(14) }; },
     calDay: function (k) { paintCalDay(k); var h = $('#dlCalDay'); return h ? h.textContent : ''; },
     levelSet: function (n) { S.level = Math.max(1, Math.min(4, +n || 1)); save(); return S.level; },
@@ -30931,8 +31189,124 @@ document.addEventListener('click', function (e) {
   <div class="g-pan" id="gThemePan">
     <span class="g-nm" id="gThemeName">다크</span>
     <input class="g-sl" id="gThemeSl" type="range" min="0" max="100" step="1" value="0" aria-label="테마 5단">
+    <button class="g-snd" id="gSndBtn" type="button" aria-pressed="true" title="효과음 켜기/끄기" aria-label="효과음 켜기/끄기">🔊</button>
   </div>
 </div>
+
+<script id="yhSfx">
+/* =========================================================================
+   v8.24 · UI 효과음 — 기계음 대신 '조용한 나무·펠트·골드 벨'
+     · 전용 버스(sfxBus) → 마스터, 전체 레벨 낮게(-6dB)
+     · 작은 방: 2탭 딜레이(37ms·61ms) + 피드백 .25, wet 10%  (컨볼루션 없이 가볍게)
+     · 같은 소리 60ms 안 겹침 · 끄면 localStorage('yhSfxOff')
+   ========================================================================= */
+(function () {
+  'use strict';
+  if (window.YH_SFX) return;
+  var A = { ctx: null, bus: null, wet: null, last: {}, off: false };
+  try { A.off = localStorage.getItem('yhSfxOff') === '1'; } catch (e) { /* noop */ }
+
+  function ctx() {
+    if (A.ctx) { if (A.ctx.state === 'suspended') { try { A.ctx.resume(); } catch (e) { /* noop */ } } return A.ctx; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { A.ctx = new AC(); } catch (e) { return null; }
+    A.bus = A.ctx.createGain(); A.bus.gain.value = 0.5;         /* -6dB */
+    A.wet = A.ctx.createGain(); A.wet.gain.value = 0.10;
+    var d1 = A.ctx.createDelay(0.5), d2 = A.ctx.createDelay(0.5), fb = A.ctx.createGain();
+    d1.delayTime.value = 0.037; d2.delayTime.value = 0.061; fb.gain.value = 0.25;
+    var lp = A.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200;
+    A.bus.connect(A.ctx.destination);
+    A.bus.connect(d1); d1.connect(d2); d2.connect(fb); fb.connect(d1);
+    d1.connect(lp); d2.connect(lp); lp.connect(A.wet); A.wet.connect(A.ctx.destination);
+    return A.ctx;
+  }
+
+  function voice(freq, t, dur, gain, harm, lp) {
+    var c = A.ctx;
+    var o1 = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain();
+    o1.type = 'sine'; o1.frequency.value = freq;
+    o2.type = 'sine'; o2.frequency.value = freq * (harm && harm.ratio || 2);
+    var g2 = c.createGain(); g2.gain.value = harm && harm.amp != null ? harm.amp : 0.02;
+    var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp || 2600;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(f); f.connect(A.bus);
+    try { o1.start(t); o2.start(t); o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05); } catch (e) { /* noop */ }
+  }
+
+  function noiseWhoosh(t) {
+    var c = A.ctx, n = Math.floor(c.sampleRate * 0.18);
+    var buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    var src = c.createBufferSource(); src.buffer = buf;
+    var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+    bp.frequency.setValueAtTime(300, t); bp.frequency.linearRampToValueAtTime(800, t + 0.18);
+    var g = c.createGain(); g.gain.value = 0.03;
+    src.connect(bp); bp.connect(g); g.connect(A.bus);
+    try { src.start(t); } catch (e) { /* noop */ }
+  }
+
+  var LIB = {
+    tap: function (t) { voice(392, t, 0.16, 0.13, { ratio: 2, amp: 0.015 }, 2400); },
+    tap2: function (t) { voice(348, t, 0.13, 0.11, { ratio: 2, amp: 0.014 }, 2200); },
+    modal: function (t) { voice(311, t, 0.12, 0.09, { ratio: 2, amp: 0.01 }, 2000); },
+    confirm: function (t) { voice(523.25, t, 0.26, 0.14, { ratio: 2, amp: 0.02 }, 3000); voice(659.25, t + 0.03, 0.28, 0.12, { ratio: 2, amp: 0.02 }, 3000); },
+    wrong: function (t) { voice(196, t, 0.22, 0.12, { ratio: 2, amp: 0.008 }, 1200); },
+    complete: function (t) {
+      [784, 1046.5, 1318.5].forEach(function (f, i) { voice(f, t + i * 0.09, 1.0 + i * 0.08, 0.10, { ratio: 2, amp: 0.012 }, 5200); });
+    },
+    whoosh: function (t) { noiseWhoosh(t); }
+  };
+
+  function play(kind, opts) {
+    if (A.off) return false;
+    if (!LIB[kind]) return false;
+    var c = ctx(); if (!c) return false;
+    var now = performance.now();
+    if (A.last[kind] && now - A.last[kind] < 60) return false;
+    A.last[kind] = now;
+    try { LIB[kind](c.currentTime + 0.006); } catch (e) { return false; }
+    return true;
+  }
+
+  window.YH_SFX = {
+    play: play,
+    on: function () { return !A.off; },
+    toggle: function () {
+      A.off = !A.off;
+      try { localStorage.setItem('yhSfxOff', A.off ? '1' : '0'); } catch (e) { /* noop */ }
+      var b = document.getElementById('gSndBtn');
+      if (b) { b.textContent = A.off ? '🔇' : '🔊'; b.setAttribute('aria-pressed', A.off ? 'false' : 'true'); }
+      if (!A.off) play('tap');
+      return !A.off;
+    },
+    sync: function () {
+      var b = document.getElementById('gSndBtn');
+      if (b) { b.textContent = A.off ? '🔇' : '🔊'; b.setAttribute('aria-pressed', A.off ? 'false' : 'true'); }
+    }
+  };
+
+  /* 버튼 탭음 — 연습용 악기(드럼·화음 건반)는 건드리지 않는다 */
+  var SEL = '.qz-play,.qz-sing,.qz-alt,.qz-opt,.th-go,.th-eg button,.qfb-go,.sum-go,' +
+    '.dlv9-axis,.v9s-tab,.v9s-x,.v9c-day,.v9c-hd button,.dlv9-tab,.rt-pill,.pl-pill,' +
+    '.qd,.v7-pill,.dlb-done,.seats button,.shop-buy';
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (!b) return;
+    if (b.closest('[data-drum]') || b.hasAttribute('data-drum')) return;
+    if (b.classList.contains('v9s-x') || b.classList.contains('v9c-hd') || b.id === 'dlCalX') { play('modal'); return; }
+    play('tap');
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    window.YH_SFX.sync();
+    var b = document.getElementById('gSndBtn');
+    if (b) b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); window.YH_SFX.toggle(); });
+  });
+})();
+</script>
 <script id="yhMicUtil">
 /* =========================================================================
    v8.23 · 마이크 채널 유틸
