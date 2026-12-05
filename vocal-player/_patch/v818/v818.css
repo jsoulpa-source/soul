@@ -1,0 +1,311 @@
+/* =========================================================================
+   v8.18 · 🌙 다크모드(기본) 밸런스 · 홈 4타일 가시성 · 아이폰 감성 아이콘 ·
+           프로듀싱 상하 배치 · 가로 모드
+   · v8.17 VIP 규칙 뒤에 붙어 같은 선택자(:not(#vh817))로 덮어쓴다.
+   ========================================================================= */
+
+/* ---------------------------------------------------------------- 0. 토큰 */
+html[data-theme="vip"]:not(#vh817){
+  --bg:#151029; --bg2:#1c1640; --card:#241b4b; --card2:#2b2157;
+  --line:#3b2f6c; --line2:#4d3f86;
+  --ink:#f5efff; --muted:#c8bdea; --dim:#a196c8;
+}
+/* 전체 톤 — 검정에 가깝던 바탕을 미드나잇 인디고로 한 단계 올린다 */
+html[data-theme="vip"]:not(#vh817) body{
+  background:
+    radial-gradient(780px 470px at 50% -12%, rgba(255,214,120,.16) 0%, rgba(255,214,120,0) 62%),
+    radial-gradient(560px 380px at 104% 8%, rgba(178,102,255,.20) 0%, rgba(178,102,255,0) 60%),
+    radial-gradient(700px 520px at -8% 88%, rgba(112,72,214,.24) 0%, rgba(112,72,214,0) 62%),
+    linear-gradient(178deg,#1d1642 0%,#181239 38%,#110d2b 100%)
+}
+html[data-theme="vip"]:not(#vh817) .home{
+  background:
+    radial-gradient(620px 400px at 50% -6%, rgba(255,214,120,.18), rgba(255,214,120,0) 62%),
+    radial-gradient(520px 380px at 104% 12%, rgba(236,72,153,.14), rgba(236,72,153,0) 60%),
+    radial-gradient(560px 420px at -6% 92%, rgba(138,92,246,.26), rgba(138,92,246,0) 62%),
+    #151029
+}
+html[data-theme="vip"]:not(#vh817) #rhythmRoot,
+html[data-theme="vip"]:not(#vh817) #harmonyRoot,
+html[data-theme="vip"]:not(#vh817) #produceRoot,
+html[data-theme="vip"]:not(#vh817) #rapRoot,
+html[data-theme="vip"]:not(#vh817) #dailyRoot{
+  background:
+    radial-gradient(620px 400px at 50% -8%, rgba(255,214,120,.12), rgba(255,214,120,0) 62%),
+    radial-gradient(460px 320px at 106% 6%, rgba(178,102,255,.20), rgba(178,102,255,0) 60%),
+    #151029 !important
+}
+html[data-theme="vip"]:not(#vh817) .card{
+  background:#241b4b; border-color:#3b2f6c;
+  box-shadow:0 18px 38px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06)
+}
+
+/* ------------------------------------------------------ 1. 홈 4가지 타일 */
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd{
+  border:1.5px solid rgba(242,212,136,.30);
+  background:linear-gradient(158deg,#2f2559 0%,#281f4e 52%,#211a44 100%);
+  box-shadow:0 22px 42px -28px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.12),
+             0 0 26px -14px rgba(242,212,136,.55)
+}
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd.daily{
+  border-color:rgba(242,212,136,.40);
+  background:linear-gradient(158deg,#332a60 0%,#2b2356 55%,#231c4a 100%);
+  box-shadow:0 22px 42px -26px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.14),
+             0 0 30px -12px rgba(242,212,136,.55)
+}
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd.studio{
+  border-color:rgba(255,145,190,.38);
+  background:linear-gradient(158deg,#3a2457 0%,#301f4d 55%,#261a45 100%);
+  box-shadow:0 22px 42px -26px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.13),
+             0 0 30px -13px rgba(255,145,190,.55)
+}
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd.lab{
+  border-color:rgba(242,212,136,.52);
+  background:radial-gradient(120% 100% at 28% 0%, #453168 0%, #34255a 54%, #251c48 100%);
+  box-shadow:0 22px 42px -24px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.16),
+             0 0 34px -12px rgba(242,212,136,.6)
+}
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd.player{
+  border-color:rgba(140,180,255,.38);
+  background:linear-gradient(158deg,#292759 0%,#232250 55%,#1e1c46 100%);
+  box-shadow:0 22px 42px -26px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.13),
+             0 0 30px -13px rgba(140,180,255,.55)
+}
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd .qd-i{
+  background:radial-gradient(circle at 30% 22%, rgba(255,255,255,.30), rgba(255,255,255,.10) 72%);
+  border:1px solid rgba(255,255,255,.26);
+  box-shadow:0 12px 22px -16px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.28)
+}
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd.daily .qd-i{
+  background:radial-gradient(circle at 30% 22%, rgba(255,238,196,.34), rgba(255,214,120,.12) 72%); border-color:rgba(242,212,136,.44)}
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd.studio .qd-i{
+  background:radial-gradient(circle at 30% 22%, rgba(255,214,232,.32), rgba(255,145,190,.12) 72%); border-color:rgba(255,163,201,.44)}
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd.lab .qd-i{
+  background:radial-gradient(circle at 30% 22%, rgba(255,240,205,.34), rgba(242,212,136,.14) 72%); border-color:rgba(242,212,136,.52)}
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd.player .qd-i{
+  background:radial-gradient(circle at 30% 22%, rgba(214,232,255,.32), rgba(140,180,255,.12) 72%); border-color:rgba(150,190,255,.44)}
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd b{
+  color:#fff; text-shadow:0 1px 14px rgba(0,0,0,.45)
+}
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd .qd-n{
+  font-size:10px; padding:2.5px 9px; border-width:1px;
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset
+}
+html[data-theme="vip"]:not(#vh817) .home .hm-quad .qd .qd-lock{
+  background:rgba(20,12,40,.55); border-color:rgba(242,212,136,.6)
+}
+
+/* -------------------------------------------------- 2. 홈 나머지 · 토글 */
+html[data-theme="vip"]:not(#vh817) .theme-tog{
+  color:#2a1d05; background:linear-gradient(150deg,#f8e6b4,#e2bf6a);
+  border-color:#e2bf6a; box-shadow:0 10px 22px -14px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.6);
+  font-weight:900
+}
+html[data-theme="vip"]:not(#vh817) .hm-links .hlt{color:#e6dbff; border-color:#3b2f6c; background:#241b4b}
+html[data-theme="vip"]:not(#vh817) .vh-sign b{color:#f0d18a}
+html[data-theme="vip"]:not(#vh817) .vh-sign span{color:#b6a9d8}
+html[data-theme="vip"]:not(#vh817) .hm-foot{color:#b0a3d4}
+
+/* --------------------------------------------- 3. 자유 연습실(스튜디오) */
+html[data-theme="vip"]:not(#vh817) .home .stu-row.rap,
+html[data-theme="vip"]:not(#vh817) .home .stu-row{
+  border-color:#3b2f6c; background:linear-gradient(150deg,#2a2152,#241c48);
+  box-shadow:0 16px 32px -26px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.10)
+}
+html[data-theme="vip"]:not(#vh817) .home .stu-row.rap{
+  border-color:rgba(242,212,136,.34);
+  background:linear-gradient(150deg,#2f2559,#261d4b)
+}
+html[data-theme="vip"]:not(#vh817) .home .stu-row .si{
+  background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.18), rgba(255,255,255,.05) 74%);
+  border-color:rgba(255,255,255,.20)
+}
+html[data-theme="vip"]:not(#vh817) .home .stu-row .stx b{color:#f7f2ff}
+html[data-theme="vip"]:not(#vh817) .home .stu-row .stx span{color:#b3a6d6}
+html[data-theme="vip"]:not(#vh817) .home .stu-row .sgo{color:#f2d488}
+html[data-theme="vip"]:not(#vh817) .home .stu-h b{color:#f7f2ff}
+
+/* ----------------------------------------------------- 4. 프로듀싱 2카드 */
+/* 민정 님 — 하단이 비어 보이니 작곡 체험 / 자켓 앨범을 위아래 큰 카드로 */
+html[data-theme="vip"]:not(#vh817) .pd-choice{
+  display:flex; flex-direction:column; gap:12px; margin-top:6px;
+  flex:1 1 auto; min-height:min(62dvh, 480px)
+}
+html[data-theme="vip"]:not(#vh817) .pd-choice .pd-card{
+  flex:1 1 0; min-height:132px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; gap:7px;
+  padding:20px 18px; border-radius:26px;
+  border:1.5px solid rgba(242,212,136,.34);
+  background:linear-gradient(140deg,#322862 0%,#2a2154 52%,#221b48 100%);
+  box-shadow:0 26px 46px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.14),
+             0 0 34px -16px rgba(242,212,136,.5)
+}
+html[data-theme="vip"]:not(#vh817) .pd-choice .pd-card.cover{
+  border-color:rgba(255,145,190,.38);
+  background:linear-gradient(140deg,#3a2358 0%,#2f1f4e 52%,#251a46 100%);
+  box-shadow:0 26px 46px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.13),
+             0 0 34px -16px rgba(255,145,190,.5)
+}
+html[data-theme="vip"]:not(#vh817) .pd-choice .pd-card .pc-em{
+  font-size:36px; line-height:1; flex:none; margin-bottom:2px;
+  width:68px; height:68px; border-radius:21px; display:grid; place-items:center;
+  background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.26), rgba(255,255,255,.08) 74%);
+  border:1px solid rgba(255,255,255,.24)
+}
+html[data-theme="vip"]:not(#vh817) .pd-choice .pd-card .pc-t{
+  font-size:19px; color:#fff; margin-top:0; text-shadow:0 1px 16px rgba(0,0,0,.4)
+}
+html[data-theme="vip"]:not(#vh817) .pd-choice .pd-card .pc-d{
+  font-size:11px; color:#c6b9e8; line-height:1.5; max-width:24em}
+html[data-theme="vip"]:not(#vh817) .pd-choice .pd-card .pc-go{
+  margin:8px 0 0; flex:none;
+  font-size:12px; padding:10px 18px; border-radius:999px;
+  color:#2a1d05; background:linear-gradient(150deg,#f8e6b4,#e2bf6a);
+  box-shadow:0 12px 22px -14px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.6)
+}
+html[data-theme="vip"]:not(#vh817) .pd-choice .pd-card.cover .pc-go{
+  color:#2a1d05; background:linear-gradient(150deg,#ffd9ea,#f4a3c6)
+}
+html[data-theme="vip"]:not(#vh817) .pd-hint{color:#b3a6d6}
+
+/* ------------------------------------------------- 5. 데일리 · 리듬 · 화음 */
+html[data-theme="vip"]:not(#vh817) .dl-tab{
+  background:#241b4b; border-color:#3b2f6c; color:#c9bcea;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px
+}
+html[data-theme="vip"]:not(#vh817) .dl-tab.on{
+  background:linear-gradient(150deg,#8b5cf6,#a855f7); border-color:#a855f7; color:#fff
+}
+html[data-theme="vip"]:not(#vh817) .rt-pill,
+html[data-theme="vip"]:not(#vh817) .rap-pill{
+  background:#241b4b; border-color:#3b2f6c; color:#e6dbff
+}
+html[data-theme="vip"]:not(#vh817) .rt-ttl b,
+html[data-theme="vip"]:not(#vh817) .rap-ttl b{color:#f7f2ff}
+html[data-theme="vip"]:not(#vh817) .rt-ttl span,
+html[data-theme="vip"]:not(#vh817) .rap-ttl span{color:#b3a6d6}
+
+/* -------------------------------------------------- 6-1. 남은 카드들 톤 올리기 */
+/* v8.17 자동 생성이 거의 검정(#110d1a)으로 내려 둔 목록 카드 — 배경과 구분되게 */
+html[data-theme="vip"]:not(#vh817) .dl-card,
+html[data-theme="vip"]:not(#vh817) .nb-choice,
+html[data-theme="vip"]:not(#vh817) .nb-simpill,
+html[data-theme="vip"]:not(#vh817) .nb-pill,
+html[data-theme="vip"]:not(#vh817) .hx-song,
+html[data-theme="vip"]:not(#vh817) .hx-panel,
+html[data-theme="vip"]:not(#vh817) .rt-pg{
+  background:linear-gradient(150deg,#2a2152,#241c48); border-color:#3b2f6c;
+}
+html[data-theme="vip"]:not(#vh817) .dl-card .dl-num{
+  color:#f2d488; background:#3a2c6b; border-color:#4a3d80
+}
+html[data-theme="vip"]:not(#vh817) .dl-card.done{
+  background:linear-gradient(150deg,#1f2f4a,#1b2743); border-color:#2f5c46
+}
+
+/* ------------------------------------------------------- 6. 아이폰 아이콘 */
+/* 🏠 → SF Symbols 집 아이콘 (버튼 안쪽) */
+.sf-house{width:14px; height:14px; display:inline-block !important; vertical-align:-2px; margin-right:4px;
+  fill:currentColor; filter:drop-shadow(0 1px 2px rgba(20,10,40,.35))}
+.sf-house .sf-hd{fill:currentColor; opacity:.32}
+html[data-theme="vip"]:not(#vh817) .minitog .sf-house,
+html[data-theme="vip"]:not(#vh817) .rt-pill .sf-house,
+html[data-theme="vip"]:not(#vh817) .rap-pill .sf-house{color:#f2d488}
+html:not([data-theme="vip"]) .minitog .sf-house,
+html:not([data-theme="vip"]) .rt-pill .sf-house,
+html:not([data-theme="vip"]) .rap-pill .sf-house{color:#7c3aed}
+
+/* 리듬 · 화음 · 세계관 — 어두운 배경에서도 또렷한 배지형 아이콘 */
+.sf-em{display:inline-grid !important; place-items:center; width:19px; height:19px; border-radius:7px;
+  vertical-align:-4px; margin-right:3px; flex:none;
+  box-shadow:0 2px 6px -3px rgba(10,4,30,.7), inset 0 1px 0 rgba(255,255,255,.35)}
+.sf-em svg{display:block; width:13px; height:13px}
+.sf-em.rhythm{background:linear-gradient(160deg,#ffd7c2,#ff8f66)}
+.sf-em.harmony{background:linear-gradient(160deg,#c9f6ff,#63c8f5)}
+.sf-em.world{background:linear-gradient(160deg,#d3f9e4,#5fd39b)}
+html[data-theme="vip"]:not(#vh817) .dl-tab .sf-em,
+html[data-theme="vip"]:not(#vh817) .rt-ttl .sf-em{box-shadow:0 0 12px -3px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-theme="vip"]:not(#vh817) .dl-tab.on .sf-em{box-shadow:0 0 14px -2px rgba(255,255,255,.55)}
+
+/* ------------------------------------------------------- 7. 자켓 · 기타 */
+html[data-theme="vip"]:not(#vh817) .pd-acc-h{background:linear-gradient(150deg,#2b2157,#241b4b); border-color:#3b2f6c}
+html[data-theme="vip"]:not(#vh817) .pd-acc-h b{color:#f2d488}
+html[data-theme="vip"]:not(#vh817) details.yhd,
+html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; border-color:#3b2f6c; color:#e6dbff}
+
+/* ------------------------------------------------ 8. 호랑이 팝업 없애기 */
+.tigerpop, #tigerPop{display:none !important; visibility:hidden !important}
+
+/* --------------------------------------------------------- 9. 가로 모드 */
+@media (orientation:landscape) and (max-height:560px){
+  /* 홈 — 무대(왼쪽) · 4타일(오른쪽) 2단, 위에서부터 자연스럽게 */
+  .home{align-items:flex-start; padding-top:calc(8px + env(safe-area-inset-top));
+    padding-bottom:10px; overflow-y:auto}
+  .home .hm-in{max-width:min(1000px,100%); flex-direction:row; align-items:flex-start;
+    justify-content:center; gap:18px; margin:0 auto}
+  .home .hm-id{flex:1 1 44%; max-width:430px}
+  .home .hm-tiles-wrap{flex:1 1 52%; max-width:none}
+  .home .hm-emblem{gap:2px}
+  .home .hm-slogan{font-size:9px}
+  .home .hm-title{font-size:17px}
+  .home .hm-stagewin{height:min(52vh,210px); margin-top:6px}
+  .home .hm-quad{max-width:none !important; gap:8px; margin-top:0; align-content:start}
+  .home .hm-tiles-wrap{margin-top:36px}
+  .home .hm-quad .qd{aspect-ratio:auto !important; min-height:84px !important; height:auto !important;
+    padding:8px 6px; border-radius:18px; gap:3px}
+  .home .hm-quad .qd .qd-i{width:40px; height:40px; border-radius:13px; padding:7px}
+  .home .hm-quad .qd b{font-size:13px}
+  .home .hm-quad .qd .qd-n{font-size:8.5px; padding:1.5px 7px}
+  .home .hm-links, .home .vh-sign{display:none}
+  .home .hm-foot{font-size:9px; padding-top:0}
+  .home .theme-tog{position:fixed; top:6px; right:8px; z-index:30; padding:5px 10px; font-size:9.5px}
+
+  /* 화면 전체가 잘리지 않게 — 세로로 스크롤 허용 */
+  #dailyRoot, #rhythmRoot, #harmonyRoot, #produceRoot, #rapRoot{
+    overflow-y:auto; -webkit-overflow-scrolling:touch}
+  .rt-top, .pd-top, .rap-top, .hx-top{padding-top:calc(6px + env(safe-area-inset-top))}
+
+  /* 자유 연습실 — 두 칸으로 */
+  .home .hm-studio{max-width:none}
+  .home #studioView:not([hidden]){
+    display:grid !important; grid-template-columns:1fr 1fr; gap:10px; align-items:start; width:100%
+  }
+  .home #studioView .stu-h{grid-column:1 / -1}
+  .home .stu-row{padding:10px 12px}
+  .home #studioView .stu-row{width:100%}
+  .home .stu-row .si{width:42px; height:42px; border-radius:13px}
+  .home .stu-row .stx b{font-size:14px}
+  .home .stu-row .stx span{font-size:10px; margin-top:1px}
+
+  /* 데일리 레슨 — 목록도 두 칸으로 */
+  .dl-list{display:grid !important; grid-template-columns:1fr 1fr; grid-auto-rows:118px;
+    gap:9px; align-content:start}
+  .dl-card{height:118px; max-height:118px !important; min-height:0 !important; overflow:hidden}
+
+  /* 프로듀싱 — 상하 대신 좌우(가로에서는 한 화면에) */
+  .pd-choice{display:grid !important; grid-template-columns:1fr 1fr; gap:10px;
+    min-height:0 !important; flex:0 0 auto}
+  .pd-choice .pd-card{
+    flex:0 0 auto; min-height:0; padding:12px 12px; gap:2px; border-radius:20px; overflow:hidden;
+    display:grid !important; grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-rows:auto auto; align-items:center; column-gap:10px; row-gap:2px; text-align:left}
+  .pd-choice .pd-card .pc-em{grid-row:1 / span 2; grid-column:1;
+    width:42px; height:42px; border-radius:13px; font-size:21px; margin:0}
+  .pd-choice .pd-card .pc-t{grid-row:1; grid-column:2; align-self:end; font-size:14px}
+  .pd-choice .pd-card .pc-d{grid-row:2; grid-column:2; align-self:start; font-size:9px; line-height:1.35}
+  .pd-choice .pd-card .pc-go{grid-row:1 / span 2; grid-column:3; margin:0; padding:7px 12px; font-size:10px}
+
+  /* 데일리 · 리듬 · 화음 · 랩 — 본문이 스크롤되고 하단 바가 겹치지 않게 */
+  .dl-tabs{padding-bottom:4px}
+  .dl-tab{padding:8px 3px}
+  .rt-hub, .hx-hub, .rfl-body, .pd-body{min-height:0}
+  .dl-read{height:100dvh; overflow-y:auto}
+}
+
+/* 아주 낮은 가로 화면(높이 400 미만) */
+@media (orientation:landscape) and (max-height:400px){
+  .home .hm-stagewin{height:min(48vh,168px)}
+  .home .hm-quad .qd{min-height:80px}
+  .home .hm-quad .qd .qd-i{width:34px; height:34px; padding:6px}
+  .home .hm-quad .qd b{font-size:12px}
+}
