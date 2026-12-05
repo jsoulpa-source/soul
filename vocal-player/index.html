@@ -2204,7 +2204,6 @@ body.focus-mode .top{padding-bottom:0}
 .home .hm-big.studio .bgo{color:#e9b9cf}
 
 /* 홈 하단 바로가기 */
-.home .hm-quick{display:flex; flex-direction:column; align-items:center; gap:5px; width:100%; max-width:430px; margin-top:1px}
 .home .hm-qlink{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:900; color:#6d28d9;
   background:#fff; border:1px solid #e6d9f9; border-radius:999px; padding:9px 14px; text-decoration:none;
   box-shadow:0 10px 24px -20px rgba(64,32,130,.8)}
@@ -2401,7 +2400,6 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 }
 @media (max-height:700px){
   .home .hm-big .btx span{display:none}
-  .home .hm-quick .hm-tip{display:none}
   .home .stu-row{padding:9px 11px}
   .home .stu-row .si{width:36px; height:36px; font-size:18px}
 }
@@ -2425,19 +2423,30 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .home .hm-gold.entry:active{transform:scale(.96)}
 .home .hm-gold.tick{text-shadow:0 1px 0 #fffdf5, 0 0 12px rgba(232,200,130,.75)}
 
-/* 아기 호랑이 — 눌렀을 때 말풍선 */
+/* 캐릭터 — 눌렀을 때 말풍선 (v8.15 — 위치는 JS가 머리 오른쪽으로 잡는다) */
 .home .hm-emblem #hmMascot{cursor:pointer}
 .home .hm-angry{
-  position:absolute; z-index:9; left:8px; top:45px; transform:scale(.6); transform-origin:0 0;
-  padding:6px 11px; border-radius:14px; font-size:11px; font-weight:900; letter-spacing:-.03em;
+  position:absolute; z-index:9; left:0; top:0;
+  padding:7px 12px; border-radius:14px; font-size:11px; font-weight:900; letter-spacing:-.03em;
   width:max-content; max-width:min(52%, 230px); white-space:normal; text-align:left; line-height:1.3;
   color:#7f1d3a; background:linear-gradient(160deg,#fff6f8,#ffe9ef); border:1.5px solid #ffc9d8;
   box-shadow:0 10px 24px rgba(190,18,60,.18); opacity:0; pointer-events:none;
-  transition:opacity .16s ease, transform .22s cubic-bezier(.2,.9,.3,1.3);
+  transition:opacity .16s ease, transform .2s cubic-bezier(.2,.9,.3,1.3);
 }
-.home .hm-angry.on{opacity:1; transform:scale(1)}
-.home .hm-angry::after{content:''; position:absolute; left:30px; bottom:-6px; width:10px; height:10px;
-  transform:rotate(45deg); background:#ffe9ef; border-right:1.5px solid #ffc9d8; border-bottom:1.5px solid #ffc9d8}
+.home .hm-angry.on{opacity:1; transform:none}
+/* 말풍선 꼬리 — 말풍선 왼쪽에서 캐릭터 머리 꼭대기로 정확히 (SVG·좌표는 JS)
+   말풍선보다 아래 z-index라 이음매가 가려진다 */
+.home .hm-angry-tail{position:absolute; inset:0; z-index:8; width:100%; height:100%; overflow:visible;
+  pointer-events:none; opacity:0; transition:opacity .16s ease}
+.home .hm-angry-tail.on{opacity:1}
+.home .hm-angry-tail path{fill:#fff8fa; stroke:#ffc9d8; stroke-width:1.5; stroke-linejoin:round}
+/* 한 번만 스치는 힌트 — 캐릭터 위 「👆 두 번 탭」 */
+.home .hm-taphint{position:absolute; z-index:9; left:0; top:0; display:inline-flex; align-items:center;
+  gap:3px; padding:4px 8px; border-radius:999px; font-size:9px; font-weight:900; letter-spacing:-.03em;
+  color:#f6edff; background:rgba(28,14,50,.52); border:1px solid rgba(255,255,255,.20);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity .3s ease}
+.home .hm-taphint.on{opacity:1}
 @keyframes hmShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-5px) rotate(-3deg)}35%{transform:translateX(5px) rotate(3deg)}55%{transform:translateX(-4px) rotate(-2deg)}75%{transform:translateX(3px) rotate(1.5deg)}}
 .home .hm-mascot.shake{animation:hmShake .5s ease}
 
@@ -3330,23 +3339,11 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .pf-avs button.on .av-i{box-shadow:inset 0 0 0 1.5px #dcc6fb}
 .pf-switch .pc-av{background:linear-gradient(140deg,#f7f1ff,#fdf5ff)}
 .pf-switch .pc-av .pet-bd{display:none}
-.hm-prof .hp-av{background:radial-gradient(120% 100% at 50% 24%, #fffafd, #f4eeff 74%)}
-.hm-prof .hp-av .pet-bd{font-size:8px; min-width:9px; min-height:9px; border-width:0; box-shadow:none}
 /* 마스터 무대빛 — 테두리 링은 기존 규칙이 맡고, 안쪽에 은은한 금빛만 */
 .pf-av{position:relative}
 .pf-av.pf-av3{background:radial-gradient(120% 100% at 50% 20%, #fffdf4, #fdf2d8 74%)}
 .pf-av.pf-av2{background:radial-gradient(120% 100% at 50% 20%, #fffbff, #f2e8ff 74%)}
 
-/* 홈 화면 프로필 칩 */
-.hm-prof{display:flex; align-items:center; gap:8px; width:100%; margin-top:9px; padding:8px 10px;
-  border-radius:16px; background:#fff; border:1px solid #ece2fb; text-align:left;
-  box-shadow:0 12px 24px -26px rgba(64,32,130,.9)}
-.hm-prof .hp-av{flex:none; width:34px; height:34px; border-radius:11px; overflow:hidden}
-.hm-prof .hp-av svg{display:block; width:100%; height:100%}
-.hm-prof .hp-tx{flex:1; min-width:0}
-.hm-prof .hp-tx b{display:block; font-size:11.5px; font-weight:900; color:#2c2444}
-.hm-prof .hp-tx span{display:block; font-size:9.5px; font-weight:800; color:#9a8fb5}
-.hm-prof .hp-go{flex:none; font-size:10px; font-weight:900; color:#7c3aed}
 
 /* ---------- 하단 토스트 (뒤로가기 안내) ---------- */
 .yh-toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%,14px);
@@ -4069,29 +4066,6 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
   border:1px solid #efcf85; border-radius:999px; padding:5px 10px}
 .shop-legend .sl-n{font-size:10px; font-weight:800; color:#9d8fb8}
 
-/* ---------- 🏠 홈 — 고른 캐릭터 + 말풍선 ---------- */
-.home .hm-char{position:relative; z-index:2; margin-top:20px; display:flex; flex-direction:column; align-items:center;
-  width:100%; transform-origin:50% 100%; animation:hmBreath 5.4s ease-in-out infinite}
-@keyframes hmBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.015)}}
-@media (prefers-reduced-motion:reduce){ .home .hm-char{animation:none} }
-.home .hm-fig{height:clamp(152px, 43vw, 198px); display:flex; align-items:flex-end; justify-content:center}
-@media (max-height:820px){ .home .hm-fig{height:clamp(140px, 38vw, 176px)} }
-@media (max-height:700px){ .home .hm-fig{height:136px} }
-@media (min-width:700px) and (min-height:1000px){ .home .hm-fig{height:262px} }
-.home .hm-char .hm-mascot{width:auto; height:100%; max-width:none; display:block; object-fit:contain;
-  filter:drop-shadow(0 16px 26px rgba(124,58,237,.30)); animation:hmFloat 4.8s ease-in-out infinite;
-  -webkit-user-drag:none; user-select:none; cursor:pointer}
-.home .hm-bubble{position:relative; margin-top:7px; max-width:min(92%,320px); padding:10px 15px;
-  border-radius:15px; background:#fff; border:1px solid #ecdefb; cursor:pointer;
-  font-size:11.5px; font-weight:900; color:#4c2a6b; letter-spacing:-.02em; text-align:center;
-  box-shadow:0 14px 26px -24px rgba(64,32,130,.95); animation:bubIn .32s cubic-bezier(.2,.9,.3,1) both;
-  word-break:keep-all}
-.home .hm-bubble::before{content:''; position:absolute; top:-7px; left:50%; margin-left:-7px; width:12px; height:12px;
-  background:#fff; border-left:1px solid #ecdefb; border-top:1px solid #ecdefb;
-  transform:rotate(45deg); border-radius:3px 0 0 0}
-.home .hm-bubble:active{transform:scale(.985)}
-@keyframes bubIn{from{opacity:0; transform:translateY(-6px) scale(.95)}to{opacity:1; transform:none}}
-
 /* ---------- 🥁 리듬 — 단계 정리 · 팝업 · 전환 ---------- */
 .rt-substeps{display:grid; grid-template-columns:1fr 1fr; gap:6px}
 .rt-substep{display:flex; flex-direction:column; gap:2px; padding:11px 9px; border-radius:14px;
@@ -4336,7 +4310,7 @@ details.yhd .yhd-b>p{margin:0; font-size:11.5px; font-weight:700; color:#5b5378;
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.14.1</span>
+      <span class="buildtag" id="buildTag">v8.15</span>
     </div>
   </header>
 
@@ -4640,18 +4614,21 @@ details.yhd .yhd-b>p{margin:0; font-size:11.5px; font-weight:700; color:#5b5378;
           <button class="hm-stagecap" id="hmStageCap" type="button" aria-label="풀 밴드 무대 보기">
             <span id="hmStageCapTx">🏟️ 무대</span><em>풀 밴드</em>
           </button>
-          <!-- v8.11 — 캐릭터가 혼내는 말풍선은 무대 안쪽 왼쪽 여백 (얼굴을 가리지 않게) -->
+          <!-- 캐릭터가 혼내는 말풍선 — v8.15부터 머리 오른쪽 + 꼬리가 머리에 (위치는 JS) -->
+          <!-- v8.15 — 말풍선 꼬리(머리로) · 캐릭터 두 번 탭 힌트 -->
+          <svg class="hm-angry-tail" id="hmAngryTail" aria-hidden="true" focusable="false"><path id="hmAngryTailPath" d=""/></svg>
+          <span class="hm-taphint" id="hmTaphint" aria-hidden="true">👆 두 번 탭</span>
           <div class="hm-angry" id="hmAngry" role="status" aria-live="polite">본인의 캐릭터는 절대 건들지 마세요! 🙅</div>
         </div>
       </div>
-      <div class="hm-bubble" id="hmBubble" role="status" aria-live="polite"><span id="hmBubbleTx">Mic check. Ready? 🎤</span></div>
     </div>
    </div>
 
    <div class="hm-tiles-wrap" id="homeMain">
-    <div class="hm-duo">
-      <button class="dq daily" id="modeDaily" type="button" aria-label="데일리 레슨 열기">
-        <span class="dq-i" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- v8.15 — 2×2 정사각 타일: 데일리 · 자유 연습실 · 특허 발성 · 플레이어 -->
+    <div class="hm-quad" id="homeQuad">
+      <button class="qd daily" id="modeDaily" type="button" aria-label="데일리 레슨 열기">
+        <span class="qd-i" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <linearGradient id="i0a" x1="9" y1="16" x2="39" y2="34" gradientUnits="userSpaceOnUse">
       <stop stop-color="#FBF7FF"/><stop offset=".55" stop-color="#E7DBFA"/><stop offset="1" stop-color="#CFBCF0"/>
@@ -4667,10 +4644,10 @@ details.yhd .yhd-b>p{margin:0; font-size:11.5px; font-weight:700; color:#5b5378;
   <path d="M30.6 12.4v9.8l2.1-1.7 2.1 1.7v-11c-1.4.1-2.8.5-4.2 1.2z" fill="url(#i0g)" opacity=".92"/>
 </svg></span>
         <b>데일리 레슨</b>
-        <span class="dq-n" id="dailyChip">0/18</span>
+        <span class="qd-n" id="dailyChip">0/18</span>
       </button>
-      <button class="dq studio" id="modeStudio" type="button" aria-label="자유 연습실 열기">
-        <span class="dq-i" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <button class="qd studio" id="modeStudio" type="button" aria-label="자유 연습실 열기">
+        <span class="qd-i" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <linearGradient id="i0b" x1="9" y1="12" x2="39" y2="38" gradientUnits="userSpaceOnUse">
       <stop stop-color="#FCF8FF"/><stop offset=".55" stop-color="#EFE4FB"/><stop offset="1" stop-color="#D9C8F4"/>
@@ -4691,13 +4668,51 @@ details.yhd .yhd-b>p{margin:0; font-size:11.5px; font-weight:700; color:#5b5378;
   <rect x="29" y="34.2" width="4" height="2.6" rx="1.3" fill="url(#i0c)"/>
 </svg></span>
         <b>자유 연습실</b>
-        <span class="dq-n">5가지 도구</span>
+        <span class="qd-n">5가지 도구</span>
       </button>
-    </div>
-
-    <div class="hm-quick">
-      <a class="hm-qlink" id="quickPlayer" href="?go=player">🎵 플레이어 바로 열기 <span aria-hidden="true">→</span></a>
-      <button class="hm-prof" id="hmProf" type="button" data-prof-open aria-label="내 프로필 열기"></button>
+      <button class="qd lab" id="modeLabTile" type="button" aria-label="특허 발성 — VIP 비밀 발성 연구실 (VIP 코드 필요)">
+        <span class="qd-i" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="q5a" x1="17" y1="6" x2="31" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCF1D8"/><stop offset=".5" stop-color="#E7CE9C"/><stop offset="1" stop-color="#C8A45C"/>
+    </linearGradient>
+    <linearGradient id="q5b" x1="13" y1="24" x2="35" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EFE4FB"/><stop offset="1" stop-color="#A98BE0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="22" r="17.4" stroke="#E4CE9A" stroke-width="1" stroke-dasharray="2.4 3.4" opacity=".55"/>
+  <rect x="17.6" y="7.2" width="12.8" height="18.6" rx="6.4" fill="url(#q5a)" stroke="#C8A45C" stroke-width="1.1"/>
+  <path d="M20.4 11.2h7.2M20.2 14.2h7.6M20.2 17.2h7.6" stroke="#B98F45" stroke-width=".9" opacity=".55" stroke-linecap="round"/>
+  <path d="M14.4 21.2c0 5.4 4.3 9.7 9.6 9.7s9.6-4.3 9.6-9.7" stroke="url(#q5b)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M24 30.9v4" stroke="url(#q5b)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M19.4 38.2c2.6 1.3 6.6 1.3 9.2 0" stroke="url(#q5b)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="35.4" cy="12.6" r="6" fill="#251a3d" stroke="#E8CD96" stroke-width="1.3"/>
+  <rect x="32.8" y="12.2" width="5.2" height="4.2" rx="1.3" fill="#E8CD96"/>
+  <path d="M34.2 12.2v-1.4a1.2 1.2 0 0 1 2.4 0v1.4" stroke="#E8CD96" stroke-width="1.25" stroke-linecap="round"/>
+</svg></span>
+        <b>특허 발성</b>
+        <span class="qd-lock" aria-hidden="true">🔒</span>
+        <span class="qd-n">VIP 코드</span>
+      </button>
+      <a class="qd player" id="quickPlayer" href="?go=player" aria-label="뮤직 플레이어 열기">
+        <span class="qd-i" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="q6a" x1="12" y1="12" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3ECFF"/><stop offset=".55" stop-color="#DCCFF8"/><stop offset="1" stop-color="#C4B2EE"/>
+    </linearGradient>
+    <linearGradient id="q6g" x1="18" y1="18" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6E6C0"/><stop offset="1" stop-color="#C9A45C"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="25" r="15" fill="url(#q6a)" stroke="#B49BE0" stroke-width="1.3"/>
+  <circle cx="24" cy="25" r="9.6" stroke="#C7B4EA" stroke-width="1" opacity=".85"/>
+  <circle cx="24" cy="25" r="3.6" fill="url(#q6g)"/>
+  <path d="M36.4 8.8v10.6" stroke="#C9A45C" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="33.6" cy="19.8" rx="3.1" ry="2.4" transform="rotate(-18 33.6 19.8)" fill="url(#q6g)"/>
+</svg></span>
+        <b>플레이어</b>
+        <span class="qd-n">내 MR · A-B</span>
+      </a>
     </div>
 
     <!-- v6.1 · 📍 연호 스튜디오 안내 · 레슨 문의 (네이버 1순위 → 구글)
@@ -4716,7 +4731,7 @@ details.yhd .yhd-b>p{margin:0; font-size:11.5px; font-weight:700; color:#5b5378;
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.11 · 🎤 싱어 10종 · 🛸 무대 8종 · 📋 기록판</div>
+    <div class="hm-foot">v8.15 · 🎤 싱어 10종 · 🛸 무대 8종 · 📋 기록판</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -17189,6 +17204,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       } catch (e) { /* noop */ }
     });
     on('#modeStudio', 'click', showStudio);
+    /* v8.15 — 🔐 특허 발성 타일 → VIP 비밀 발성 연구실 모달 (코드 흐름 그대로) */
+    on('#modeLabTile', 'click', function () {
+      if (window.__LABAPP && __LABAPP.openModal) { __LABAPP.openModal(); return; }
+      /* 아직 준비 전이면 5번 두드림과 같은 길로 */
+      var t = document.querySelector('.hm-title');
+      if (t) { for (var i = 0; i < 5; i++) t.click(); }
+    });
     on('#studioBack', 'click', resetHomeView);
     on('#dlHomeBtn', 'click', () => {
       backToDaily();
@@ -18387,29 +18409,57 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 .home .hm-stagecap em{font-style:normal; color:#fcd34d}
 /* 홈 상단 — 무대 창이 주인공이라 타이틀은 한 줄로 낮춘다 */
 .home .hm-emblem .hm-title-h1{margin:6px 0 0}
-.home .hm-emblem .hm-bubble{margin-top:9px}
 
-/* ---------- 🧩 홈 — 좌우 버튼 두 개 (설명 문구 없이) ---------- */
-.home .hm-duo{display:grid; grid-template-columns:1fr 1fr; gap:9px;
-  width:100%; max-width:430px; margin-top:1px}
-.home .hm-duo .dq{position:relative; display:flex; flex-direction:column; align-items:center;
-  justify-content:center; gap:6px; padding:14px 8px 12px; border-radius:22px;
+/* ---------- 🧩 홈 — 2×2 정사각 타일 (데일리 · 자유 연습실 · 특허 발성 · 플레이어) ---------- */
+.home .hm-quad{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; max-width:430px;
+  margin-top:2px}
+.home .hm-quad .qd{position:relative; aspect-ratio:1 / 1; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:5px; padding:10px 8px; border-radius:22px; text-align:center;
+  text-decoration:none; color:inherit; overflow:hidden;
   border:1px solid #e7dcfa; background:linear-gradient(150deg,#fff,#f8f3ff);
   box-shadow:0 16px 30px -26px rgba(64,32,130,.85), inset 0 1px 0 #fff;
   transition:transform .15s, box-shadow .15s}
-.home .hm-duo .dq:active{transform:scale(.97)}
-.home .hm-duo .dq .dq-i{width:44px; height:44px; border-radius:15px; display:grid; place-items:center;
-  padding:9px; background:radial-gradient(circle at 30% 24%, #fff, #f1e6ff 74%);
-  border:1px solid #eadcfb}
-.home .hm-duo .dq .dq-i svg{display:block; width:100%; height:100%;
+.home .hm-quad .qd:active{transform:scale(.97)}
+.home .hm-quad .qd .qd-i{width:64px; height:64px; border-radius:21px; display:grid; place-items:center;
+  padding:11px; background:radial-gradient(circle at 30% 24%, #fff, #f1e6ff 74%);
+  border:1px solid #eadcfb; box-shadow:0 10px 18px -16px rgba(86,56,140,.65)}
+.home .hm-quad .qd .qd-i svg{display:block; width:100%; height:100%;
   filter:drop-shadow(0 1px 1.5px rgba(86,56,140,.18))}
-.home .hm-duo .dq b{font-size:14px; font-weight:900; letter-spacing:-.04em; color:#3b2a63; line-height:1.2}
-.home .hm-duo .dq .dq-n{font-size:9px; font-weight:900; color:#7c3aed;
+.home .hm-quad .qd b{font-size:15px; font-weight:900; letter-spacing:-.045em; color:#3b2a63; line-height:1.15}
+.home .hm-quad .qd .qd-n{font-size:9.5px; font-weight:900; color:#7c3aed;
   background:#f4ecff; border:1px solid #e6d6fb; border-radius:999px; padding:2px 8px;
   letter-spacing:-.02em; white-space:nowrap}
-.home .hm-duo .dq.studio{background:linear-gradient(150deg,#fff,#fff6fb); border-color:#f6dcea}
-.home .hm-duo .dq.studio .dq-i{background:radial-gradient(circle at 30% 24%, #fff, #ffe9f3 74%); border-color:#fbd9e8}
-.home .hm-duo .dq.studio .dq-n{color:#be185d; background:#fdeef5; border-color:#f8cfe0}
+.home .hm-quad .qd.studio{background:linear-gradient(150deg,#fff,#fff6fb); border-color:#f6dcea}
+.home .hm-quad .qd.studio .qd-i{background:radial-gradient(circle at 30% 24%, #fff, #ffe9f3 74%); border-color:#fbd9e8}
+.home .hm-quad .qd.studio .qd-n{color:#be185d; background:#fdeef5; border-color:#f8cfe0}
+.home .hm-quad .qd.player{background:linear-gradient(150deg,#fff,#f3f9ff); border-color:#dbe8fa}
+.home .hm-quad .qd.player .qd-i{background:radial-gradient(circle at 30% 24%, #fff, #e9f3ff 74%); border-color:#d7e6fb}
+.home .hm-quad .qd.player .qd-n{color:#2563eb; background:#eff6ff; border-color:#d7e6fb}
+/* 🔐 특허 발성 — 연구실 모달과 같은 남색 바탕 × 골드 */
+.home .hm-quad .qd.lab{border:1px solid rgba(220,190,130,.58);
+  background:radial-gradient(120% 100% at 28% 0%, #3a2a5e 0%, #2b1d47 54%, #1d1533 100%);
+  box-shadow:0 20px 34px -24px rgba(20,10,40,.85), inset 0 1px 0 rgba(255,255,255,.10)}
+.home .hm-quad .qd.lab .qd-i{background:linear-gradient(160deg,rgba(236,214,164,.26),rgba(168,139,250,.18));
+  border:1px solid rgba(220,190,130,.46); box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.home .hm-quad .qd.lab b{background:linear-gradient(100deg,#f4e3b6,#c8a45c 55%,#f0dfae);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+.home .hm-quad .qd.lab .qd-n{color:#f2dfb2; background:rgba(255,255,255,.07); border-color:rgba(220,190,130,.36)}
+.home .hm-quad .qd .qd-lock{position:absolute; top:9px; right:9px; width:22px; height:22px; border-radius:8px;
+  display:grid; place-items:center; font-size:10px; line-height:1;
+  background:rgba(255,255,255,.10); border:1px solid rgba(220,190,130,.42)}
+/* 좁고 낮은 폰 — 무대를 조금 줄여 4칸 타일·안내·푸터까지 한 화면에 */
+@media (max-height:900px) and (max-width:600px){
+  .home .hm-in{gap:7px}
+  .home .hm-stagewin{height:clamp(236px, 64vw, 300px); margin-top:12px}
+  .home .hm-quad{gap:9px}
+}
+@media (max-height:760px){
+  .home .hm-quad{gap:8px}
+  .home .hm-quad .qd{border-radius:20px; gap:4px}
+  .home .hm-quad .qd .qd-i{width:46px; height:46px; border-radius:15px; padding:8px}
+  .home .hm-quad .qd b{font-size:13px}
+}
+
 
 /* ---------- 🎬 풀 밴드 무대 (팝업 · 홈 캡션) ---------- */
 .pf-fullbtn{display:flex; align-items:center; justify-content:center; gap:5px; margin-top:7px;
@@ -21572,16 +21622,42 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     let i = Math.floor(Math.random() * POKE_LINES.length);
     if (POKE_LINES.length > 1 && i === pokeLine) i = (i + 1) % POKE_LINES.length;
     pokeLine = i;
-    b.textContent = POKE_LINES[i];
-    b.classList.add('on');
+    if (window.YHStageBubble) window.YHStageBubble.show(POKE_LINES[i]);
+    else { b.textContent = POKE_LINES[i]; b.classList.add('on'); }
     if (m){ m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake'); }
     try { if (window.VP && VP.playPop) VP.playPop(); } catch (e) {}
     try{ if (navigator.vibrate) navigator.vibrate([18, 30, 12]); }catch(e){}
     clearTimeout(angerT);
-    angerT = setTimeout(() => { b.classList.remove('on'); if (m) m.classList.remove('shake'); }, 2100);
+    angerT = setTimeout(() => {
+      if (window.YHStageBubble) window.YHStageBubble.hide(); else b.classList.remove('on');
+      if (m) m.classList.remove('shake');
+    }, 2100);
+  }
+  /* v8.15 — 한 번 탭은 혼내기(기존), 두 번 탭(330ms 안)은 내 프로필 */
+  let chTapAt = 0, chTapTmr = 0;
+  function openProfileByTap(){
+    chTapAt = 0; clearTimeout(chTapTmr); chTapTmr = 0;
+    try { if (window.YHTapHint) YHTapHint.dismiss(); } catch (e) {}
+    try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+    try { if (window.YHProfile && YHProfile.open) YHProfile.open(); } catch (e) {}
+  }
+  function charTap(){
+    const now = Date.now();
+    if (now - chTapAt < 330){ openProfileByTap(); return; }
+    chTapAt = now;
+    clearTimeout(chTapTmr);
+    chTapTmr = setTimeout(() => { chTapAt = 0; charPoke(); }, 300);
   }
   const mascot = $('#hmMascot');
-  if (mascot) mascot.addEventListener('click', charPoke);
+  if (mascot){
+    mascot.addEventListener('click', charTap);
+    /* 데스크톱 — dblclick 도 같은 곳으로 (이미 열렸으면 그대로) */
+    mascot.addEventListener('dblclick', e => {
+      e.preventDefault();
+      const r = $('#profRoot');
+      if (r && r.hidden) openProfileByTap();
+    });
+  }
 
   /* --- 버튼들 --- */
   const go = $('#labmGo'); if (go) go.addEventListener('click', unlock);
@@ -22789,34 +22865,142 @@ document.addEventListener('click', function (e) {
   }
 
   /* ---------------- 홈 ---------------- */
-  var LINES = [
-    '비트 준비됐어. 편하게 가자 🥁',
-    '목 풀렸으면 바로 가자 🎤',
-    'Mic check. Ready? 🎤',
-    'Feel the groove. 🎧',
-    "Let's lock in. 🥁",
-    'Your stage, your pace. 🎶',
-    'On the mic. 🎙️',
-    'Ready when you are. ✨'
-  ];
-  var lineIdx = -1;
-  function pickLine() {
-    var i = Math.floor(Math.random() * LINES.length);
-    if (LINES.length > 1 && i === lineIdx) i = (i + 1) % LINES.length;
-    lineIdx = i;
-    return LINES[i];
+  /* ===================================================================
+     v8.15 — 🎭 무대 말풍선 · 👆 두 번 탭
+     말풍선은 캐릭터 머리 오른쪽 위에 두고, 꼬리가 머리 꼭대기에 닿는다.
+     무대 8종 · 카메라 3종 · 캐릭터 10종 · 화면 폭이 달라도 실제 머리 위치를
+     재서 잡으므로 어긋나지 않는다.
+     =================================================================== */
+  var HINT_KEY = 'yhDblHintV815';
+  var HINT_N = 'yhDblHintN815';
+
+  /* 캐릭터 그림마다 머리 중심이 조금씩 달라서 실측값을 쓴다 (가로 비율) */
+  var HEAD_X = { eden: 0.49, noah: 0.48, roa: 0.41, leo: 0.53, sera: 0.49, fred: 0.49,
+                 julian: 0.47, soul: 0.50, seoyeon: 0.50, ren: 0.49 };
+  function stageHead() {
+    var st = $('#hmStage'), img = $('#hmLead img');
+    if (!st || !img || !img.getBoundingClientRect) return null;
+    var sr = st.getBoundingClientRect(), ir = img.getBoundingClientRect();
+    if (!sr.width || !ir.width) return null;
+    var hx = 0.49;
+    try { var p = current(); hx = HEAD_X[charOf(p.av).id] || 0.49; } catch (e) { /* noop */ }
+    return {
+      st: sr,
+      x: ir.left - sr.left + ir.width * hx,     /* 머리 가운데 */
+      y: ir.top - sr.top + ir.height * 0.03,    /* 머리 꼭대기 */
+      w: ir.width, h: ir.height
+    };
   }
-  function showLine() {
-    var el = $('#hmBubbleTx');
-    if (!el) return;
-    var b = $('#hmBubble');
-    el.textContent = pickLine();
-    if (b) {
-      b.style.animation = 'none';
-      void b.offsetWidth;
-      b.style.animation = '';
+  /* 무대 위 유리 알약(카메라 칩 · 무대 이름)을 가리지 않을 아래 한계 */
+  function stageUiBottom(sr) {
+    var y = 0;
+    [$('#hmCamTog'), $('#hmStageCap')].forEach(function (el) {
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      if (r.width) y = Math.max(y, r.bottom - sr.top + 5);
+    });
+    return y || 40;
+  }
+  function placePoke() {
+    var hp = stageHead();
+    var b = $('#hmAngry');
+    if (!hp || !b) return;
+    var sr = hp.st;
+    /* 폭 — 머리 오른쪽부터 무대 오른쪽 끝까지 (좁으면 말풍선이 줄고, 얼굴은 덮지 않는다) */
+    var want = hp.x + hp.w * 0.235 + 4;        /* 얼굴 오른쪽 바깥에서 시작 */
+    var avail = sr.width - 7 - want;
+    b.style.maxWidth = Math.round(Math.min(232, Math.max(92, avail))) + 'px';
+    var bw = b.offsetWidth, bh = b.offsetHeight;
+    var left = want;
+    if (left + bw > sr.width - 7) left = Math.max(6, sr.width - 7 - bw);
+    var top = hp.y - bh - 8;                    /* 머리 꼭대기 8px 위 */
+    var minTop = stageUiBottom(sr);             /* 칩·알약 줄 아래 */
+    if (top < minTop) top = minTop;
+    if (top + bh > sr.height - 8) top = Math.max(minTop, sr.height - 8 - bh);
+    b.style.left = Math.round(left) + 'px';
+    b.style.top = Math.round(top) + 'px';
+    /* 꼬리 — 말풍선에서 가장 가까운 변에서 머리 쪽으로 (SVG)
+       말풍선이 머리 위·옆 어디에 있든, 머리 끝을 정확히 가리킨다 */
+    var path = $('#hmAngryTailPath');
+    if (path) {
+      var tx = Math.max(8, Math.min(sr.width - 8, hp.x + hp.w * 0.05));
+      var ty = Math.max(8, Math.min(sr.height - 8, hp.y + hp.h * 0.02));
+      var R = { l: left, t: top, r: left + bw, b: top + bh };
+      var ax, ay;
+      var inX = tx > R.l + 2 && tx < R.r - 2, inY = ty > R.t + 2 && ty < R.b - 2;
+      if (inX && inY) { ax = tx; ay = R.b; }                 /* 머리가 말풍선 안쪽에 겹치면 아래로 */
+      else if (inY) { ax = (tx < R.l) ? R.l : R.r; ay = ty; } /* 옆 */
+      else { ax = Math.max(R.l + 14, Math.min(R.r - 14, tx)); ay = (ty < R.t) ? R.t : R.b; } /* 위·아래 */
+      var dx = tx - ax, dy = ty - ay;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ux = dx / len, uy = dy / len;
+      var px = -uy, py = ux;                                  /* 수직 방향 */
+      var half = Math.min(9, Math.max(6, bw * 0.055));
+      var b1x = ax + px * half, b1y = ay + py * half;
+      var b2x = ax - px * half, b2y = ay - py * half;
+      var mx = ax + ux * len * 0.45, my = ay + uy * len * 0.45;
+      path.setAttribute('d',
+        'M' + b1x.toFixed(1) + ',' + b1y.toFixed(1) +
+        ' Q' + (mx + px * 1.6).toFixed(1) + ',' + (my + py * 1.6).toFixed(1) + ' ' + tx.toFixed(1) + ',' + ty.toFixed(1) +
+        ' Q' + (mx - px * 1.6).toFixed(1) + ',' + (my - py * 1.6).toFixed(1) + ' ' + b2x.toFixed(1) + ',' + b2y.toFixed(1) + ' Z');
     }
+    return { left: left, top: top, bw: bw, bh: bh, hp: hp };
   }
+  function tapHintLeft() {
+    try {
+      if (localStorage.getItem(HINT_KEY) === '1') return false;
+      var n = parseInt(localStorage.getItem(HINT_N) || '0', 10) || 0;
+      return n <= 3;                         /* 처음 세 번만 조용히 알려 준다 */
+    } catch (e) { return true; }
+  }
+  function countTapHintVisit() {
+    try {
+      var n = parseInt(localStorage.getItem(HINT_N) || '0', 10) || 0;
+      localStorage.setItem(HINT_N, String(n + 1));
+    } catch (e) { /* noop */ }
+  }
+  function placeTapHint() {
+    var hp = stageHead(), h = $('#hmTaphint');
+    if (!hp || !h) return;
+    var hw = h.offsetWidth, hh = h.offsetHeight;
+    var left = Math.max(6, Math.min(hp.st.width - hw - 6, hp.x - hw / 2));
+    var top = Math.max(6, hp.y - hh - 8);          /* 머리 바로 위 */
+    h.style.left = Math.round(left) + 'px';
+    h.style.top = Math.round(top) + 'px';
+  }
+  function showTapHint() {
+    var h = $('#hmTaphint');
+    if (!h || !tapHintLeft()) return;
+    placeTapHint();
+    h.classList.add('on');
+    clearTimeout(h._t);
+    h._t = setTimeout(function () { h.classList.remove('on'); }, 5400);
+  }
+  function dismissTapHint() {
+    try { localStorage.setItem(HINT_KEY, '1'); } catch (e) { /* noop */ }
+    var h = $('#hmTaphint');
+    if (h) { clearTimeout(h._t); h.classList.remove('on'); }
+  }
+  /* 다른 화면(발성 연구실 스크립트)에서 말풍선을 띄울 때 쓰는 입구 */
+  window.YHStageBubble = {
+    place: placePoke,
+    show: function (text) {
+      var b = $('#hmAngry'), t = $('#hmAngryTail');
+      if (!b) return;
+      if (text != null) b.textContent = text;
+      var h = $('#hmTaphint'); if (h) h.classList.remove('on');
+      placePoke();
+      b.classList.add('on');
+      if (t) t.classList.add('on');
+    },
+    hide: function () {
+      var b = $('#hmAngry'), t = $('#hmAngryTail');
+      if (b) b.classList.remove('on');
+      if (t) t.classList.remove('on');
+    }
+  };
+  window.YHTapHint = { show: showTapHint, hide: function () { var h = $('#hmTaphint'); if (h) h.classList.remove('on'); }, dismiss: dismissTapHint };
+
   /* 🎬 홈 무대 창 — 무대 사진 · 조명 · 밴드 (v8.3 / v8.7 — 안 산 게스트는 세우지 않는다) */
   /* v8.7 — 내 캐릭터 혼자 서고, 샵에서 영입한 밴드만 한 명씩 합류한다. */
   var stageSyncFirst = true;
@@ -22878,13 +23062,10 @@ document.addEventListener('click', function (e) {
       img.alt = '연호 스튜디오 메인 캐릭터 — ' + c.name;
     }
     try { syncHomeStage(); } catch (e) { /* noop */ }
-    var el = $('#hmProf');
-    if (el) {
-      el.innerHTML = '<span class="hp-av">' + chrImg(p.av) + '</span>' +
-        '<span class="hp-tx"><b>' + esc(p.name) + ' · ' + st.em + ' ' + st.name + '</b><span>' +
-        esc(c.name) + ' · 실력 ' + tot + '/100</span></span>' +
-        '<span class="hp-go">프로필 ›</span>';
-    }
+    /* 무대·캐릭터가 바뀌면 말풍선·힌트도 새 머리 위치로 (전환 애니메이션 뒤 한 번 더) */
+    try { placePoke(); placeTapHint(); } catch (e) { /* noop */ }
+    clearTimeout(syncHome._t);
+    syncHome._t = setTimeout(function () { try { placePoke(); placeTapHint(); } catch (e) { /* noop */ } }, 520);
   }
 
   /* ---------------- 토스트 ---------------- */
@@ -23034,8 +23215,6 @@ document.addEventListener('click', function (e) {
       close();
       var b = $('#modeVocal'); if (b) b.click();
     });
-    var bub = $('#hmBubble');
-    if (bub) bub.addEventListener('click', showLine);
     /* 🎬 홈 무대 캡션 → 풀 밴드 무대 */
     var cap = $('#hmStageCap');
     if (cap) {
@@ -23051,17 +23230,26 @@ document.addEventListener('click', function (e) {
       if (b.closest && (b.closest('#profRoot') || b.closest('#yhModalBody'))) return;
       e.preventDefault();
       setCam(b.getAttribute('data-cam'), b);
+      /* 카메라가 바뀌면(전환 .45s) 말풍선·힌트를 새 머리 위치로 */
+      setTimeout(function () { try { placePoke(); placeTapHint(); } catch (err) { /* noop */ } }, 60);
+      setTimeout(function () { try { placePoke(); placeTapHint(); } catch (err) { /* noop */ } }, 520);
     }, false);
     ensure();
     syncHome();
-    showLine();
-    /* 홈이 다시 보일 때마다 인사 한 줄 새로 */
-    var homeEl = $('#homeScreen');
-    if (homeEl && window.MutationObserver) {
-      new MutationObserver(function () {
-        if (!homeEl.hidden) showLine();
-      }).observe(homeEl, { attributes: true, attributeFilter: ['hidden', 'class'] });
+    /* 화면 폭·회전이 바뀌면 말풍선·힌트 위치 다시 */
+    var reT = 0;
+    function replaceAll() {
+      clearTimeout(reT);
+      reT = setTimeout(function () {
+        try { if ($('#hmAngry') && $('#hmAngry').classList.contains('on')) placePoke(); } catch (e) { /* noop */ }
+        try { placeTapHint(); } catch (e) { /* noop */ }
+      }, 90);
     }
+    window.addEventListener('resize', replaceAll);
+    window.addEventListener('orientationchange', replaceAll);
+    /* 캐릭터 두 번 탭 힌트 — 처음 세 번만 조용히 */
+    countTapHintVisit();
+    setTimeout(showTapHint, 900);
   }
 
   window.YHProfile = {
