@@ -76,7 +76,7 @@
   }
 
   function decoIcons() {
-    var SEL = ['.dl-tab', '.rt-ttl b', '.rap-ttl b', '#dlrTop', '.home .stu-row .stx b'];
+    var SEL = ['.dl-tab', '.rt-ttl b', '.rap-ttl b', '#dlrTop', '.home .stu-row .stx b', '.rap-wsec > b'];
     for (var s = 0; s < SEL.length; s++) {
       var list = document.querySelectorAll(SEL[s]);
       for (var i = 0; i < list.length; i++) decoOne(list[i]);
