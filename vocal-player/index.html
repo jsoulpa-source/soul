@@ -21616,6 +21616,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     '지금 발성 연습 중이에요 🤫',
     '손가락 말고 숨을 쓰세요 🌬️'
   ];
+  /* 탭하자마자 반응(살짝 흔들 + 톡) — 말풍선은 한 번 탭이 확정되면 */
+  function pokeFeedback(){
+    const m = $('#hmMascot');
+    if (m){ m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake'); }
+    try { if (window.VP && VP.playPop) VP.playPop(); } catch (e) {}
+    try{ if (navigator.vibrate) navigator.vibrate([18, 30, 12]); }catch(e){}
+  }
   function charPoke(){
     const b = $('#hmAngry'), m = $('#hmMascot');
     if (!b) return;
@@ -21624,9 +21631,6 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     pokeLine = i;
     if (window.YHStageBubble) window.YHStageBubble.show(POKE_LINES[i]);
     else { b.textContent = POKE_LINES[i]; b.classList.add('on'); }
-    if (m){ m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake'); }
-    try { if (window.VP && VP.playPop) VP.playPop(); } catch (e) {}
-    try{ if (navigator.vibrate) navigator.vibrate([18, 30, 12]); }catch(e){}
     clearTimeout(angerT);
     angerT = setTimeout(() => {
       if (window.YHStageBubble) window.YHStageBubble.hide(); else b.classList.remove('on');
@@ -21645,8 +21649,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const now = Date.now();
     if (now - chTapAt < 330){ openProfileByTap(); return; }
     chTapAt = now;
+    pokeFeedback();
     clearTimeout(chTapTmr);
-    chTapTmr = setTimeout(() => { chTapAt = 0; charPoke(); }, 300);
+    chTapTmr = setTimeout(() => { chTapAt = 0; charPoke(); }, 260);
   }
   const mascot = $('#hmMascot');
   if (mascot){
