@@ -244,6 +244,9 @@ html[data-theme="vip"]:not(#vh817) .pd-acc-h b{color:#f2d488}
 html[data-theme="vip"]:not(#vh817) details.yhd,
 html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; border-color:#3b2f6c; color:#e6dbff}
 
+/* hidden 이 CSS display 규칙에 지지 않게 (자켓 화면에서 시작 카드가 비쳐 보이던 문제) */
+.pd-choice[hidden], #pdChoice[hidden], #pdCoverStudio[hidden], #pdCompose[hidden]{display:none !important}
+
 /* ------------------------------------------------ 8. 호랑이 팝업 없애기 */
 .tigerpop, #tigerPop{display:none !important; visibility:hidden !important}
 
@@ -311,6 +314,24 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
   .dl-tab{padding:8px 3px}
   .rt-hub, .hx-hub, .rfl-body, .pd-body{min-height:0}
   .dl-read{height:100dvh; overflow-y:auto}
+
+  /* 뮤직 플레이어 — 가로에서는 안내문(foot)을 접어 연습 화면을 넓게 */
+  .app{gap:6px; padding:calc(7px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom))}
+  .app .foot{display:none}
+  .top.slim{padding:0 2px}
+
+  /* 자켓 앨범 — 미리보기(왼쪽) · 설정(오른쪽) 2단 */
+  #pdCoverStudio:not([hidden]){
+    display:grid !important; grid-template-columns:minmax(0,44%) minmax(0,1fr);
+    column-gap:10px; align-content:start; align-items:start}
+  #pdCoverStudio .pd-h{grid-column:1 / -1}
+  #pdCoverStudio .pd-canvas-wrap{
+    grid-column:1; grid-row:2 / span 60; position:sticky; top:0;
+    padding-top:0; background:transparent; max-width:calc(100dvh - 128px); margin:0 auto}
+  #pdCoverStudio .pd-canvas-wrap canvas{
+    width:100% !important; height:auto !important; max-height:calc(100dvh - 96px); object-fit:contain}
+  #pdCoverStudio .pd-sec{grid-column:2}
+  #pdCoverStudio .pd-pin{display:none}
 }
 
 /* 아주 낮은 가로 화면(높이 400 미만) */
