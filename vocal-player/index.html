@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.22-2026-12-06-daily-v9-stage2-all-axes-worldpop">
-<meta name="app-build" content="v8.22-2026-12-06-daily-v9-stage2-all-axes-worldpop">
+<meta name="build" content="v8.23-2026-12-07-real-singer-clips-history-mic-channels">
+<meta name="app-build" content="v8.23-2026-12-07-real-singer-clips-history-mic-channels">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2946,6 +2946,324 @@ html[data-theme="light"] .v9s-rt span{color:#8a7bab}
 html[data-theme="light"] .v9s-num{color:#a97a18}
 .v9s-note{margin:10px 0 0; font-size:9px; font-weight:800; color:#a99cc6; line-height:1.5; text-align:center}
 html[data-theme="light"] .v9s-note{color:#8a7bab}
+
+/* =========================================================================
+   v8.23 · UI 대비
+     ① 이론 카드 본문 · 퀴즈 해설 · 피드백의 인라인 강조를 '골드'로 통일
+        (색은 조광기가 --d-emph 로 매 단계 대비 4.5:1 이상이 되게 계산해 준다)
+     ② 능력치·기록 모달을 달력 모달과 같은 조광기 톤으로 (혼자 흰 배경 금지)
+   ========================================================================= */
+#dailyRoot #dlV9 .th-p b, #dailyRoot #dlV9 .th-p strong, #dailyRoot #dlV9 .th-p em, #dailyRoot #dlV9 .th-p .hl,
+#dailyRoot #dlV9 .qfb p b, #dailyRoot #dlV9 .qfb p strong, #dailyRoot #dlV9 .qfb p em,
+#dailyRoot #dlV9 .qz-hint b, #dailyRoot #dlV9 .sum p b, #dailyRoot #dlV9 .wq-src p b,
+#dailyRoot #dlV9 .th-eg b, #dailyRoot #dlV9 .th-go b{
+  color: var(--d-emph, #f4d68f) !important; font-weight: 900
+}
+#dailyRoot #dlV9 .qz-q b, #dailyRoot #dlV9 .qz-q strong{color: var(--d-ink, #f4eeff) !important}
+#dailyRoot #dlV9 .th-h, #dailyRoot #dlV9 .th-h b{color: var(--d-ink, #f4eeff) !important}
+#dailyRoot #dlV9 .th-card{background: var(--d-card) !important; border-color: var(--d-line) !important;
+  box-shadow: 0 24px 60px -40px rgba(0,0,0,.55) !important}
+#dailyRoot #dlV9 .th-p{color: var(--d-mut) !important}
+#dailyRoot #dlV9 .th-fig{background: linear-gradient(180deg, rgba(124,58,237,.10), rgba(13,10,30,0)) !important;
+  border-color: var(--d-line) !important}
+#dailyRoot #dlV9 .th-eg button{background: var(--d-card2) !important; border-color: var(--d-line2) !important;
+  color: var(--d-ink) !important}
+#dailyRoot #dlV9 .th-kick{color: #2a1d05 !important}
+/* ── 능력치 모달 · 기록 탭 ───────────────────────────────────────────── */
+#dailyRoot #dlV9 .v9s-card{color: var(--d-ink, #f4eeff) !important; border-color: var(--d-line2, #e6d5b0) !important;
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgba(244,214,143,.20), rgba(244,214,143,0) 66%),
+    var(--d-play, linear-gradient(180deg,#221850,#120e2c)) !important;
+  box-shadow: 0 36px 80px -30px rgba(0,0,0,.6) !important}
+#dailyRoot #dlV9 .v9s-hd b{color: var(--d-gold, #fbe9b8) !important}
+#dailyRoot #dlV9 .v9s-x{background: var(--d-card, rgba(255,255,255,.06)) !important; color: var(--d-ink) !important;
+  border-color: var(--d-line2) !important}
+#dailyRoot #dlV9 .v9s-grid{stroke: var(--d-line2, rgba(196,162,255,.2)) !important}
+#dailyRoot #dlV9 .v9s-axis{stroke: var(--d-line, rgba(196,162,255,.18)) !important}
+#dailyRoot #dlV9 .v9s-fill{stroke: var(--d-gold, #f4d68f) !important}
+#dailyRoot #dlV9 .v9s-lb{fill: var(--d-mut, #b7a9de) !important}
+#dailyRoot #dlV9 .v9s-lv{fill: var(--d-emph, #f4d68f) !important}
+#dailyRoot #dlV9 .v9s-sum b{color: var(--d-gold, #fbe9b8) !important}
+#dailyRoot #dlV9 .v9s-sum b small, #dailyRoot #dlV9 .v9s-sum span{color: var(--d-mut) !important}
+#dailyRoot #dlV9 .v9s-chip{color: var(--d-emph) !important; background: var(--d-card2) !important;
+  border-color: var(--d-line2) !important}
+#dailyRoot #dlV9 .v9s-rt b{color: var(--d-ink) !important}
+#dailyRoot #dlV9 .v9s-rt span{color: var(--d-mut) !important}
+#dailyRoot #dlV9 .v9s-bar{background: var(--d-line, rgba(180,152,255,.16)) !important}
+#dailyRoot #dlV9 .v9s-num{color: var(--d-emph) !important}
+#dailyRoot #dlV9 .v9s-num small{color: var(--d-mut) !important}
+#dailyRoot #dlV9 .v9s-note{color: var(--d-mut) !important}
+#dailyRoot #dlV9 .v9s-tab{background: var(--d-card) !important; color: var(--d-mut) !important;
+  border-color: var(--d-line2) !important}
+#dailyRoot #dlV9 .v9s-tab.on{background: linear-gradient(150deg,#fbe9b8,#e2bf6a) !important; color: #2a1d05 !important;
+  border-color: #e0bd63 !important}
+#dailyRoot #dlV9 .v9h-hd b{color: var(--d-gold) !important}
+#dailyRoot #dlV9 .v9h-hd span{color: var(--d-mut) !important}
+#dailyRoot #dlV9 .v9h-grid{stroke: var(--d-line2) !important}
+#dailyRoot #dlV9 .v9h-tick, #dailyRoot #dlV9 .v9h-x{fill: var(--d-mut) !important}
+#dailyRoot #dlV9 .v9h-line{stroke: var(--d-emph) !important}
+#dailyRoot #dlV9 .v9h-dot{fill: var(--d-emph) !important; stroke: var(--d-card) !important}
+#dailyRoot #dlV9 .v9h-dot.today{fill: var(--d-card) !important; stroke: var(--d-emph) !important}
+#dailyRoot #dlV9 .v9h-sp{stroke: var(--d-emph) !important}
+#dailyRoot #dlV9 .v9h-sdot{fill: var(--d-emph) !important}
+#dailyRoot #dlV9 .v9h-name, #dailyRoot #dlV9 .v9h-tr b{color: var(--d-ink) !important}
+#dailyRoot #dlV9 .v9h-nums{color: var(--d-mut) !important}
+#dailyRoot #dlV9 .v9h-nums b, #dailyRoot #dlV9 .v9h-tr .tot{color: var(--d-emph) !important}
+#dailyRoot #dlV9 .v9h-empty{border-color: var(--d-line2) !important; color: var(--d-mut) !important}
+#dailyRoot #dlV9 .v9h-empty b{color: var(--d-emph) !important}
+#dailyRoot #dlV9 .v9h-tbl{border-color: var(--d-line) !important}
+#dailyRoot #dlV9 .v9h-tr{border-top-color: var(--d-line) !important; color: var(--d-mut) !important}
+#dailyRoot #dlV9 .v9h-th{background: var(--d-card2) !important; color: var(--d-gold) !important}
+/* ── 축하 팝업도 같은 톤 ───────────────────────────────────────────── */
+#dailyRoot #dlV9 .celeb-card{background:
+    radial-gradient(80% 60% at 50% 0%, rgba(244,214,143,.24), rgba(244,214,143,0) 66%),
+    var(--d-play, linear-gradient(180deg,#221850,#120e2c)) !important;
+  border-color: var(--d-line2) !important}
+#dailyRoot #dlV9 .celeb-tx b{color: var(--d-gold) !important}
+#dailyRoot #dlV9 .celeb-tx p{color: var(--d-mut) !important}
+/* ========================================================================= */
+
+
+/* ===== v8.23 · 테마 5단 (조광기 = 테마 스냅) ===== */
+#dailyRoot #dlV9{
+  --v9-ink: var(--d-ink); --v9-mut: var(--d-mut); --v9-dim: var(--d-dim);
+  --v9-card: var(--d-card); --v9-card2: var(--d-card2);
+  --v9-line: var(--d-line); --v9-line2: var(--d-line2);
+  --v9-gold: var(--d-gold); --v9-gold2: var(--d-gold2); --v9-lilac: var(--d-emph);
+}
+.dl-dim-n{font-size:8.5px; font-weight:900; letter-spacing:-.02em; padding:2px 6px; border-radius:999px;
+  color:var(--d-gold, #f4d68f); border:1px solid var(--d-line2, rgba(160,132,246,.42));
+  background:var(--d-card2, rgba(255,255,255,.06)); white-space:nowrap}
+@media (max-width:559px) and (orientation:portrait){
+  .dl-dim-n{font-size:8px; padding:1px 5px}
+  .dl-dim input[type=range]{width:44px}
+}
+/* 테마가 바뀌는 순간에만 220ms 스르륵 */
+#dailyRoot.dim-swap *:not(input){transition:color .22s ease, background-color .22s ease,
+  border-color .22s ease, fill .22s ease, stroke .22s ease}
+
+
+
+
+/* ===== v8.23 · 읽는 종이의 은은한 문양 (2~3%) — 글자 아래 레이어 ===== */
+#dailyRoot #dlV9 .th-card, #dailyRoot #dlV9 .qz, #dailyRoot #dlV9 .qfb, #dailyRoot #dlV9 .sg-mini,
+#dailyRoot #dlV9 .tap-pad, #dailyRoot #dlV9 .sum, #dailyRoot #dlV9 .wq-src,
+#dailyRoot #dlV9 .v9s-card, #dailyRoot #dlV9 .v9c-card, #dailyRoot #dlV9 .v9c-sum, #dailyRoot #dlV9 .v9c-medal,
+#dailyRoot #dlV9 .v9c-daysum, #dailyRoot #dlV9 .v9h-empty{
+  background-image: var(--d-paper, none) !important;
+  background-size: var(--d-paper-size, 6px 6px) !important;
+  background-repeat: repeat !important;
+  background-color: var(--d-study, #fbf7ee) !important;
+  box-shadow: inset 0 0 0 1px rgba(201,164,78,.16), 0 26px 60px -42px rgba(24,16,8,.62) !important;
+  border-color: rgba(201,164,78,.28) !important;
+}
+#dailyRoot #dlV9 .v9s-card, #dailyRoot #dlV9 .v9c-card{
+  box-shadow: inset 0 0 0 1px rgba(201,164,78,.18), 0 34px 74px -34px rgba(24,16,8,.6) !important;
+  border-color: rgba(201,164,78,.34) !important;
+}
+/* ========================================================================= */
+/* =========================================================================
+   v8.23 · 읽는 종이 (고정)
+     테마는 '껍데기'(배경·무대·헤더·모달 바깥)에만. 이론·퀴즈·해설·능력치·
+     기록·달력·가수 클립 같은 '읽는 표면'은 어떤 테마에서도 크림 페이퍼로 고정.
+   ========================================================================= */
+#dailyRoot #dlV9 .qz{background-color: var(--d-study, #fbf7ee) !important;
+  border: 1px solid var(--d-study-line, rgba(120,90,60,.2)) !important; border-radius: 20px;
+  padding: 13px 13px 15px !important; margin: 8px 0 0 !important;
+  box-shadow: 0 26px 60px -40px rgba(25,16,8,.6)}
+#dailyRoot #dlV9 .qz.qz-sing-wrap{margin-top: 10px !important}
+#dailyRoot #dlV9 .qz .qz-q, #dailyRoot #dlV9 .qz .qz-q b, #dailyRoot #dlV9 .qz .qz-q strong{color: var(--d-study-ink, #2a2016) !important}
+#dailyRoot #dlV9 .qz .qz-q small{color: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .qz .qz-note, #dailyRoot #dlV9 .qz .qz-hint, #dailyRoot #dlV9 .qz .qz-tips span{color: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .qz .qz-hint b{color: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .qz .qz-kick span:first-child{color:#2a1d05 !important}
+#dailyRoot #dlV9 .qz .qz-kick span:last-child{color: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .qz .qz-meter{background: rgba(120,90,60,.14) !important}
+#dailyRoot #dlV9 .qz .qz-meter b{background: linear-gradient(90deg,#c9a44e,#8a5a12) !important}
+#dailyRoot #dlV9 .qz .qz-alt{color: var(--d-study-mut, #5f5040) !important; border-color: var(--d-study-line, rgba(120,90,60,.2)) !important}
+#dailyRoot #dlV9 .qz .qz-ch{color: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .qz .qz-play{color:#2a1d05 !important}
+/* 능력치 · 기록 · 달력 — 테마와 무관한 크림 페이퍼 */
+#dailyRoot #dlV9 .v9s-card, #dailyRoot #dlV9 .v9c-card{
+  color: var(--d-study-ink, #2a2016) !important; border-color: var(--d-study-line, rgba(120,90,60,.2)) !important;
+  background-image: var(--d-paper, none),
+    radial-gradient(80% 50% at 50% 0%, rgba(255,255,255,.62), rgba(255,255,255,0) 72%) !important;
+  background-size: var(--d-paper-size, 6px 6px), auto !important;
+  background-repeat: repeat, no-repeat !important;
+  background-color: var(--d-study, #fbf7ee) !important;
+  box-shadow: 0 34px 74px -34px rgba(28,18,8,.62) !important}
+#dailyRoot #dlV9 .v9s-hd b, #dailyRoot #dlV9 .v9c-hd b{color: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9s-x, #dailyRoot #dlV9 .v9c-hd button{background: rgba(255,255,255,.72) !important;
+  color: var(--d-study-ink, #2a2016) !important; border-color: var(--d-study-line, rgba(120,90,60,.2)) !important}
+#dailyRoot #dlV9 .v9s-grid{stroke: rgba(120,90,60,.16) !important}
+#dailyRoot #dlV9 .v9s-axis{stroke: rgba(120,90,60,.14) !important}
+#dailyRoot #dlV9 .v9s-fill{fill: rgba(201,164,78,.22) !important; stroke: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9s-lb{fill: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .v9s-lv{fill: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9s-sum b{color: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9s-sum b small, #dailyRoot #dlV9 .v9s-sum span{color: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .v9s-chip{color: var(--d-study-emph, #8a5a12) !important; background: rgba(255,255,255,.6) !important;
+  border-color: var(--d-study-line, rgba(120,90,60,.2)) !important}
+#dailyRoot #dlV9 .v9s-rt b, #dailyRoot #dlV9 .v9h-name, #dailyRoot #dlV9 .v9h-tr b{color: var(--d-study-ink, #2a2016) !important}
+#dailyRoot #dlV9 .v9s-rt span, #dailyRoot #dlV9 .v9h-nums, #dailyRoot #dlV9 .v9s-note{color: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .v9s-bar{background: rgba(120,90,60,.14) !important}
+#dailyRoot #dlV9 .v9s-bar i{background: linear-gradient(90deg,#d8b969,#8a5a12) !important}
+#dailyRoot #dlV9 .v9s-num, #dailyRoot #dlV9 .v9h-nums b, #dailyRoot #dlV9 .v9h-tr .tot{color: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9s-tab{background: rgba(255,255,255,.66) !important; color: var(--d-study-mut, #5f5040) !important;
+  border-color: var(--d-study-line, rgba(120,90,60,.2)) !important}
+#dailyRoot #dlV9 .v9s-tab.on{background: linear-gradient(150deg,#fbe9b8,#e2bf6a) !important; color:#2a1d05 !important;
+  border-color:#e0bd63 !important}
+#dailyRoot #dlV9 .v9h-hd b{color: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9h-hd span{color: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .v9h-grid{stroke: rgba(120,90,60,.16) !important}
+#dailyRoot #dlV9 .v9h-tick, #dailyRoot #dlV9 .v9h-x{fill: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .v9h-line{stroke: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9h-dot{fill: var(--d-study-emph, #8a5a12) !important; stroke: #fff !important}
+#dailyRoot #dlV9 .v9h-dot.today{fill: #fff !important; stroke: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9h-sp{stroke: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9h-sdot{fill: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9h-empty{border-color: var(--d-study-line, rgba(120,90,60,.2)) !important;
+  color: var(--d-study-mut, #5f5040) !important; background: rgba(255,255,255,.55) !important}
+#dailyRoot #dlV9 .v9h-empty b{color: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9h-tbl{border-color: var(--d-study-line, rgba(120,90,60,.2)) !important}
+#dailyRoot #dlV9 .v9h-tr{border-top-color: var(--d-study-line, rgba(120,90,60,.2)) !important;
+  color: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .v9h-th{background: rgba(201,164,78,.16) !important; color: var(--d-study-emph, #8a5a12) !important}
+/* 달력 내부 */
+#dailyRoot #dlV9 .v9c-sum, #dailyRoot #dlV9 .v9c-medal, #dailyRoot #dlV9 .v9c-daysum{
+  background: rgba(255,255,255,.62) !important; border-color: var(--d-study-line, rgba(120,90,60,.2)) !important}
+#dailyRoot #dlV9 .v9c-sum-l b, #dailyRoot #dlV9 .v9c-medal-h b, #dailyRoot #dlV9 .v9c-ds-h b, #dailyRoot #dlV9 .v9c-ms b{
+  color: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9c-sum-l span, #dailyRoot #dlV9 .v9c-ms, #dailyRoot #dlV9 .v9c-medal p, #dailyRoot #dlV9 .v9c-ds-h span,
+#dailyRoot #dlV9 .v9c-wd span, #dailyRoot #dlV9 .v9c-ds-row span, #dailyRoot #dlV9 .v9c-ds-none{
+  color: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .v9c-day i{border-color: rgba(120,90,60,.2) !important}
+#dailyRoot #dlV9 .v9c-day b{color: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .v9c-day.done i{background: linear-gradient(150deg,#fbe9b8,#d9b25c) !important; border-color:#e0bd63 !important}
+#dailyRoot #dlV9 .v9c-day.done b{color:#2a1d05 !important}
+#dailyRoot #dlV9 .v9c-day.today{box-shadow: 0 0 0 2px rgba(138,90,18,.5) !important}
+#dailyRoot #dlV9 .v9c-day.today b{color: var(--d-study-emph, #8a5a12) !important}
+#dailyRoot #dlV9 .v9c-medals span{border-color: rgba(120,90,60,.2) !important; color: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .v9c-ds-row i{background: rgba(120,90,60,.16) !important}
+#dailyRoot #dlV9 .v9c-ds-row i b{background: linear-gradient(90deg,#d8b969,#8a5a12) !important}
+#dailyRoot #dlV9 .v9c-ds-row em{color: var(--d-study-ink, #2a2016) !important}
+#dailyRoot #dlV9 .v9c-bar{background: rgba(120,90,60,.16) !important}
+/* ========================================================================= */
+/* ===== v8.23 · 앱 공통 테마 스위처 (오른쪽 위) ===== */
+.g-theme{position:fixed; right:10px; top:calc(env(safe-area-inset-top, 0px) + 60px); z-index:860;
+  display:flex; align-items:center; gap:5px; flex-direction:row-reverse}
+.g-tg{flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
+  font-size:13px; line-height:1; border:1px solid var(--line2, #d7c9f2); background:var(--card, #fff);
+  color:var(--ink, #1f1933); box-shadow:0 8px 20px -14px rgba(40,20,90,.75)}
+.g-tg:active{transform:scale(.96)}
+.g-pan{display:none; align-items:center; gap:6px; padding:5px 10px 5px 9px; border-radius:999px;
+  border:1px solid var(--line2, #d7c9f2); background:var(--card, #fff);
+  box-shadow:0 10px 26px -18px rgba(40,20,90,.8)}
+.g-theme.on .g-pan{display:flex}
+.g-nm{font-size:9px; font-weight:900; letter-spacing:-.02em; color:var(--ink, #1f1933); white-space:nowrap}
+.g-sl{-webkit-appearance:none; appearance:none; width:104px; height:4px; border-radius:999px; outline:none; cursor:pointer;
+  background:linear-gradient(90deg,#110c22 0 25%,#1a120c 25% 50%,#0a1a12 50% 75%,#f37021 75% 100%)}
+.g-sl::-webkit-slider-thumb{-webkit-appearance:none; width:15px; height:15px; border-radius:50%; background:#fff;
+  border:2px solid var(--ink, #1f1933); box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.g-sl::-moz-range-thumb{width:15px; height:15px; border-radius:50%; background:#fff; border:2px solid var(--ink, #1f1933)}
+@media (max-width:559px){ .g-sl{width:92px} .g-theme{top:calc(env(safe-area-inset-top, 0px) + 56px); right:8px} }
+/* ===== v8.23 · 테마 질감 · 학습 카드 종이 표면 ===== */
+#dailyRoot{background-attachment:scroll,scroll,scroll}
+.dl-tex{flex:none; width:22px; height:22px; border-radius:8px; cursor:pointer; font-family:inherit;
+  font-size:10px; line-height:1; border:1px solid var(--d-line2, rgba(160,132,246,.42));
+  background:var(--d-card2, rgba(255,255,255,.06)); color:var(--d-gold, #f4d68f)}
+.dl-tex[aria-pressed="false"]{opacity:.42}
+/* 학습 카드는 테마와 무관하게 '밝은 종이' — 읽기 편한 대비 유지, 질감은 넣지 않는다 */
+#dailyRoot #dlV9 .th-card, #dailyRoot #dlV9 .qz-opt, #dailyRoot #dlV9 .qfb, #dailyRoot #dlV9 .tap-pad,
+#dailyRoot #dlV9 .sg-mini, #dailyRoot #dlV9 .sum, #dailyRoot #dlV9 .wq-src, #dailyRoot #dlV9 .th-eg button,
+#dailyRoot #dlV9 .qz-name{background: var(--d-study, #fbf7ee) !important;
+  border-color: var(--d-study-line, rgba(120,90,60,.22)) !important; color: var(--d-study-ink, #2a2016) !important}
+#dailyRoot #dlV9 .th-h, #dailyRoot #dlV9 .th-h b, #dailyRoot #dlV9 .qz-q, #dailyRoot #dlV9 .qfb-h b,
+#dailyRoot #dlV9 .sum h2, #dailyRoot #dlV9 .sg-mini b, #dailyRoot #dlV9 .qz-name b{color: var(--d-study-ink, #2a2016) !important}
+#dailyRoot #dlV9 .th-p, #dailyRoot #dlV9 .qz-hint, #dailyRoot #dlV9 .qz-note, #dailyRoot #dlV9 .qfb p,
+#dailyRoot #dlV9 .sum p, #dailyRoot #dlV9 .qz-tips span, #dailyRoot #dlV9 .sg-mini span, #dailyRoot #dlV9 .wq-src p,
+#dailyRoot #dlV9 .qz-q small, #dailyRoot #dlV9 .qfb-h span{color: var(--d-study-mut, #5f5040) !important}
+#dailyRoot #dlV9 .th-p b, #dailyRoot #dlV9 .th-p strong, #dailyRoot #dlV9 .th-p em, #dailyRoot #dlV9 .th-p .hl,
+#dailyRoot #dlV9 .qfb p b, #dailyRoot #dlV9 .qfb p strong, #dailyRoot #dlV9 .qz-hint b,
+#dailyRoot #dlV9 .sum p b, #dailyRoot #dlV9 .wq-src p b, #dailyRoot #dlV9 .th-eg b{
+  color: var(--d-study-emph, #8a5a12) !important; font-weight: 900}
+#dailyRoot #dlV9 .th-kick{color:#2a1d05 !important}
+#dailyRoot #dlV9 .th-eg button{color: var(--d-study-ink, #2a2016) !important}
+#dailyRoot #dlV9 .qz-opt b, #dailyRoot #dlV9 .qz-opt em{color: var(--d-study-ink, #2a2016) !important}
+#dailyRoot #dlV9 .qz-opt.sub em{color: var(--d-study-mut, #5f5040) !important}
+/* ===== v8.23 · 기록 탭 — 14일 그래프 · 축별 미니 그래프 · 표 ===== */
+.v9s-tabs{display:flex; gap:5px; margin-top:9px}
+.v9s-tab{flex:1; min-height:34px; border-radius:11px; border:1px solid rgba(244,214,143,.35);
+  background:rgba(255,255,255,.06); color:#c9bfe6; font-family:inherit; font-size:11.5px; font-weight:900;
+  letter-spacing:-.02em; cursor:pointer}
+.v9s-tab.on{background:linear-gradient(150deg,#fbe9b8,#e2bf6a); color:#2a1d05; border-color:#e0bd63}
+html[data-theme="light"] .v9s-tab{background:#fff; color:#7d6c9e; border-color:#ecdfc6}
+html[data-theme="light"] .v9s-tab.on{background:linear-gradient(150deg,#fbe9b8,#e2bf6a); color:#2a1d05; border-color:#e0bd63}
+.v9h-hd{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:10px 0 3px}
+.v9h-hd b{font-size:12px; font-weight:900; color:#fbe9b8; letter-spacing:-.02em}
+.v9h-hd span{font-size:8.5px; font-weight:800; color:#a99cc6}
+html[data-theme="light"] .v9h-hd b{color:#7a5410}
+html[data-theme="light"] .v9h-hd span{color:#8a7bab}
+.v9h-chart{display:block; width:100%; height:auto}
+.v9h-grid{stroke:rgba(196,162,255,.18); stroke-width:1}
+html[data-theme="light"] .v9h-grid{stroke:rgba(120,90,190,.16)}
+.v9h-tick,.v9h-x{font-size:7.5px; font-weight:800; fill:#a99cc6}
+html[data-theme="light"] .v9h-tick,html[data-theme="light"] .v9h-x{fill:#8a7bab}
+.v9h-line{fill:none; stroke:#f4d68f; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+.v9h-area{fill:rgba(244,214,143,.10); stroke:none}
+.v9h-dot{fill:#fbe9b8; stroke:#8a6a18; stroke-width:.8}
+.v9h-dot.today{fill:#fff; stroke:#e0bd63; stroke-width:1.7}
+.v9h-empty{margin:7px 0 2px; padding:13px 10px; border-radius:14px; text-align:center;
+  border:1px dashed rgba(244,214,143,.42); font-size:10.5px; font-weight:800; line-height:1.55; color:#c9bfe6}
+.v9h-empty b{color:#fbe9b8}
+html[data-theme="light"] .v9h-empty{border-color:#e6d5b0; color:#7d6c9e}
+html[data-theme="light"] .v9h-empty b{color:#7a5410}
+.v9h-axes{display:flex; flex-direction:column; gap:7px; margin-top:9px}
+.v9h-row{display:grid; grid-template-columns:40px 1fr 104px; align-items:center; gap:7px}
+.v9h-name{font-size:10.5px; font-weight:900; color:#f4eeff; letter-spacing:-.03em}
+html[data-theme="light"] .v9h-name{color:#3a2a60}
+.v9h-spark{display:block; width:100%; height:22px}
+.v9h-sp{fill:none; stroke:#c4a2ff; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round}
+.v9h-sdot{fill:#c4a2ff}
+.v9h-nums{text-align:right; font-size:8px; font-weight:800; color:#a99cc6; line-height:1.5; white-space:nowrap}
+.v9h-nums b{font-size:10px; color:#f4d68f; font-variant-numeric:tabular-nums}
+html[data-theme="light"] .v9h-nums{color:#8a7bab}
+html[data-theme="light"] .v9h-nums b{color:#a97a18}
+.v9h-tbl{margin-top:9px; border-radius:12px; overflow:hidden; border:1px solid rgba(160,132,246,.22)}
+.v9h-tr{display:grid; grid-template-columns:1.5fr .8fr .7fr .7fr; align-items:center; gap:4px;
+  padding:6px 8px; font-size:9.5px; font-weight:800; color:#cfc4ee; border-top:1px solid rgba(160,132,246,.14)}
+.v9h-tr:first-child{border-top:0}
+.v9h-th{background:rgba(244,214,143,.10); color:#f4d68f; font-size:8.5px; letter-spacing:.02em}
+.v9h-tr b{font-weight:900; color:#f4eeff; font-variant-numeric:tabular-nums}
+.v9h-tr .tot{color:#f4d68f; font-weight:900; font-variant-numeric:tabular-nums}
+html[data-theme="light"] .v9h-tr{color:#5c4f7d; border-top-color:#eee4f8}
+html[data-theme="light"] .v9h-th{background:#fdf3d8; color:#a97a18}
+html[data-theme="light"] .v9h-tr b{color:#3a2a60}
+html[data-theme="light"] .v9h-tr .tot{color:#a97a18}
+/* ===== v8.23 · 달력 — 날짜 탭 요약 ===== */
+.v9c-daysum{margin-top:10px; padding:10px 11px; border-radius:15px; border:1px solid var(--d-line,rgba(244,214,143,.3));
+  background:var(--d-card2,rgba(244,214,143,.08))}
+.v9c-ds-h{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.v9c-ds-h b{font-size:12px; font-weight:900; color:var(--d-gold,#fbe9b8)}
+.v9c-ds-h span{font-size:8.5px; font-weight:800; color:var(--d-mut,#b7a9de); text-align:right}
+.v9c-ds-none{margin:8px 0 0; font-size:10px; font-weight:800; color:var(--d-mut,#b7a9de); text-align:center}
+.v9c-ds-rows{display:flex; flex-direction:column; gap:4px; margin-top:7px}
+.v9c-ds-row{display:grid; grid-template-columns:52px 1fr 34px; align-items:center; gap:6px}
+.v9c-ds-row span{font-size:9px; font-weight:900; color:var(--d-mut,#b7a9de)}
+.v9c-ds-row i{display:block; height:7px; border-radius:999px; background:rgba(160,132,246,.18); overflow:hidden}
+.v9c-ds-row i b{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#c4a2ff,#f4d68f)}
+.v9c-ds-row em{font-style:normal; font-size:9.5px; font-weight:900; text-align:right;
+  color:var(--d-ink,#f4eeff); font-variant-numeric:tabular-nums}
+/* ===== v8.23 · 실제 가수 카드 · 마이크 채널 칩 ===== */
+.sg-mini.sg-real{gap:9px; align-items:center}
+.sg-em{flex:none; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; font-size:18px;
+  background:rgba(244,214,143,.16); border:1px solid rgba(244,214,143,.4)}
+.sg-mini.sg-real>div{flex:1; min-width:0}
+.sg-tag{flex:none; font-style:normal; font-size:9px; font-weight:900; padding:4px 8px; border-radius:999px;
+  color:#2a1d05; background:linear-gradient(150deg,#fbe9b8,#e2bf6a)}
+#dailyRoot .sg-em{background:rgba(244,214,143,.16) !important; border-color:var(--d-line2) !important}
+.qz-ch{display:block; margin-top:5px; font-size:9px; font-weight:900; letter-spacing:-.01em;
+  color:var(--d-gold,#f4d68f); text-align:center}
 /* ===== v8.22 · 테마 조광기 슬라이더 ===== */
 .dl-dim{flex:none; display:flex; align-items:center; gap:5px; padding:5px 9px; border-radius:999px;
   border:1px solid var(--d-line2, rgba(160,132,246,.42)); background:var(--d-card, rgba(255,255,255,.06))}
@@ -6948,6 +7266,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 }
 
 </style>
+<script src="audio/singer-clips.js"></script>
 </head>
 <body>
 <script>
@@ -7050,7 +7369,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.22</span>
+      <span class="buildtag" id="buildTag">v8.23</span>
     </div>
   </header>
 
@@ -7493,7 +7812,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.22 · 📚 데일리 v9 · 🌍 월드팝 · 🎤 싱어 10종</div>
+    <div class="hm-foot">v8.23 · 📚 데일리 v9 · 🌍 월드팝 · 🎤 실제 가수 클립</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -7646,7 +7965,8 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
   <div class="rt-top">
     <button class="rt-pill" id="dlHomeBtn" type="button">🏠 홈</button>
     <div class="rt-ttl"><b>📚 데일리 레슨</b><span>이론 1장 → 바로 퀴즈</span></div>
-    <div class="dl-dim" id="dlDimWrap" role="group" aria-label="화면 밝기 조절"><i aria-hidden="true">🌙</i><input id="dlDim" type="range" min="0" max="100" step="1" value="0" aria-label="화면 밝기 0(다크)~100(라이트)"><i aria-hidden="true">☀️</i><b id="dlDimVal">0</b></div>
+    <div class="dl-dim" id="dlDimWrap" role="group" aria-label="화면 밝기 조절"><i aria-hidden="true">🌙</i><input id="dlDim" type="range" min="0" max="100" step="1" value="0" aria-label="화면 밝기 0(다크)~100(라이트)"><i aria-hidden="true">☀️</i><b id="dlDimVal">0</b><span class="dl-dim-n" id="dlDimName">다크</span>
+      <button class="dl-tex" id="dlTexBtn" type="button" aria-pressed="true" title="가죽·종이 질감 켜기/끄기" aria-label="질감 켜기/끄기">✦</button></div>
   </div>
   <!-- ===================== v8.21 · 📚 데일리 레슨 v9 ===================== -->
   <div id="dlV9">
@@ -7770,6 +8090,10 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     <div class="dlv9-stat" id="dlv9Stat" hidden>
       <div class="v9s-card" role="dialog" aria-modal="true" aria-label="능력치">
         <div class="v9s-hd"><b>📊 능력치</b><button class="v9s-x" id="dlv9StatX" type="button" aria-label="닫기">✕</button></div>
+        <div class="v9s-tabs" role="tablist" aria-label="능력치 보기">
+          <button class="v9s-tab on" id="v9sTabPenta" type="button" role="tab" aria-selected="true">🕸️ 오각형</button>
+          <button class="v9s-tab" id="v9sTabHist" type="button" role="tab" aria-selected="false">📈 기록</button>
+        </div>
         <div class="v9s-body" id="dlv9StatBody"></div>
       </div>
     </div>
@@ -9052,7 +9376,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function makeVocalCut(ctx) {
     const input = ctx.createGain();
     const output = ctx.createGain();
+    /* v8.23 — 모노 음원이 들어와도 좌우에 같은 소리로 퍼지게 (채널 분리 앞에서 업믹스) */
+    input.channelCount = 2;
+    input.channelCountMode = 'explicit';
+    input.channelInterpretation = 'speakers';
     const splitter = ctx.createChannelSplitter(2);
+    /* ChannelSplitter·Merger 는 규격상 'discrete' 고정 — 업믹스는 위 input 에서 이미 끝냈다 */
     input.connect(splitter);
 
     // ① 저음 통로 (≤200Hz)
@@ -9127,6 +9456,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     };
     return vc;
   }
+  try { window.__YH_MAKECUT = makeVocalCut; } catch (e) { /* noop */ }   /* v8.23 채널 회귀 검증용 */
 
   /* 좌우가 사실상 같은(모노 · 듀얼 모노) 음원인지 — 상쇄 경로를 켜면 통째로 사라지기 때문 */
   function detectMonoLike(buf) {
@@ -16366,9 +16696,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* ---------------- 마이크 · 피치 검출 ---------------- */
   const MIC = { on: false, stream: null, src: null, an: null, buf: null, raf: 0, last: 0, hist: [] };
 
-  function micUI(on) {
+  function micUI(on, chLabel) {
+    if (chLabel) MIC.chLabel = chLabel;
     const tx = $('#hxMicTx'), btn = $('#hxMicBtn');
-    if (tx) tx.textContent = on ? '🎤 마이크 켜짐 — 소리를 내 보세요' : '🎤 마이크를 켜면 내 음정이 여기에 떠요';
+    const chTx = (on && MIC.chLabel) ? ' · ' + MIC.chLabel : '';
+    if (tx) tx.textContent = on ? ('🎤 마이크 켜짐 — 소리를 내 보세요' + chTx) : '🎤 마이크를 켜면 내 음정이 여기에 떠요';
     if (btn) {
       const lb = $('#hxMicLb'), cap = $('#hxMicCap');
       if (lb) lb.textContent = on ? '듣는 중' : '켜기';
@@ -16450,9 +16782,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       return false;
     }
     try {
-      const st = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true }
-      });
+      const got = await window.YH_MIC.open({ echo: true, ns: false, agc: true });
+      const st = got.stream;
       const c = ctxOn();
       if (!c) { st.getTracks().forEach(t => { try { t.stop(); } catch (e) { /* noop */ } }); return false; }
       MIC.stream = st;
@@ -16462,8 +16793,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       MIC.an.smoothingTimeConstant = 0;
       MIC.src.connect(MIC.an);
       MIC.buf = new Float32Array(MIC.an.fftSize);
-      MIC.on = true; MIC.hist.length = 0;
-      micUI(true);
+      MIC.on = true; MIC.hist.length = 0; MIC.chLabel = got.label;
+      micUI(true, got.label);
       micLoop();
       return true;
     } catch (e) {
@@ -18691,7 +19022,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   function playVoiceBuf(when) {
     const c = AU.ctx; if (!c || !RECP.buf) return;
-    const src = c.createBufferSource(); src.buffer = RECP.buf;
+    /* v8.23 — 모노 녹음은 좌우 같은 소리로. 한쪽 무음 파일도 양쪽에서 들리게 */
+    const buf = window.YH_MIC ? window.YH_MIC.playable(c, RECP.buf) : RECP.buf;
+    const src = c.createBufferSource(); src.buffer = buf;
+    src.channelInterpretation = 'speakers';
     const g = c.createGain(); g.gain.value = 0.95;
     src.connect(g); g.connect(AU.voiceBus || AU.vocalBus || AU.master); trackAudio(src);
     try { src.start(when || (c.currentTime + 0.06)); } catch (e) { /* noop */ }
@@ -18705,8 +19039,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       return;
     }
     try {
-      const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, autoGainControl: true } });
+      const got = await window.YH_MIC.open({ echo: true, ns: false, agc: true });
+      const st = got.stream;
       const c = actx(); if (!c) return;
+      RECP.ch = got.channels; RECP.chLabel = got.label;
       const mr = new MediaRecorder(st);
       RECP.mr = mr; RECP.stream = st; RECP.chunks = [];
       mr.ondataavailable = e => { if (e.data && e.data.size) RECP.chunks.push(e.data); };
@@ -18716,7 +19052,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       const durMs = ((m ? m.notes[m.notes.length - 1][1] : 16) + 2) * (60 / 78) * 1000 + 500;
       playMelody(PD.preset || 0, true);
       if (btn) { btn.classList.add('on'); btn.textContent = '⏹ 녹음 끝내기'; }
-      recNote('🔴 녹음 중 — 가이드 멜로디를 따라 불러 보세요!');
+      recNote('🔴 녹음 중 — 가이드 멜로디를 따라 불러 보세요! · ' + got.label);
       clearTimeout(RECP.timer);
       RECP.timer = setTimeout(() => { try { if (RECP.mr && RECP.mr.state === 'recording') RECP.mr.stop(); } catch (e) { /* noop */ } }, durMs);
     } catch (e) {
@@ -18762,8 +19098,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       return;
     }
     try {
-      const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, autoGainControl: true } });
+      const got = await window.YH_MIC.open({ echo: true, ns: false, agc: true });
+      const st = got.stream;
       const c = actx(); if (!c) return;
+      PD.hum.ch = got.channels; PD.hum.chLabel = got.label;
       PD.hum.stream = st;
       const src = c.createMediaStreamSource(st);
       const an = c.createAnalyser(); an.fftSize = 1024;
@@ -18788,7 +19126,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         try { mr.start(); } catch (e) { mr = null; }
       }
       if (btn) { btn.classList.add('on'); btn.textContent = '⏹ 흥얼거리기 끝'; }
-      const n = $('#pdHumNote'); if (n) n.textContent = '🔴 흥얼거리는 동안 음정이 움직여요 — 8마디 정도 불러 보세요';
+      const n = $('#pdHumNote'); if (n) n.textContent = '🔴 흥얼거리는 동안 음정이 움직여요 — 8마디 정도 불러 보세요 · ' + got.label;
       const loop = () => {
         if (!PD.hum.analyser) return;
         PD.hum.analyser.getFloatTimeDomainData(PD.hum.buf);
@@ -20288,16 +20626,31 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     { id: 'voice',  name: '발성', em: '🎤', ready: true },
     { id: 'world',  name: '세계관', em: '🌍', ready: true }
   ];
-  var LVNAME = { 1: '기초', 2: '세븐스·나인스', 3: '하향·멜리즈마', 4: '복합·전조' };
+  /* v8.23 — 난이도 이름은 축마다 다르다 (음정 축에 화음 용어가 뜨지 않게) */
+  var LVNAME = {
+    pitch:  { 1: '반음·온음', 2: '옥타브', 3: '넓은 도약', 4: '조옮김' },
+    chord:  { 1: '장3화음', 2: '세븐스·나인스', 3: '전위·하향', 4: '전조·복합' },
+    rhythm: { 1: '8분', 2: '당김음', 3: '16분', 4: '고스트 스네어·복합' },
+    voice:  { 1: '지정 음', 2: '성량·공명', 3: '4동굴 비중', 4: '가수 클립 여린→초고음' },
+    world:  { 1: 'L1 난이도', 2: 'L2 난이도', 3: 'L3 난이도', 4: 'L4 난이도' }
+  };
+  function lvName(axis, lv) {
+    var m = LVNAME[axis];
+    return (m && m[lv]) ? m[lv] : ('L' + lv);
+  }
   var KO = ['도', '도♯', '레', '레♯', '미', '파', '파♯', '솔', '솔♯', '라', '라♯', '시'];
   var NAT = [0, 2, 4, 5, 7, 9, 11];
 
   /* ------------------------------------------------------------------ 저장 */
-  var S = { v: 1, level: 1, days: {}, streak: 0, lastDone: '', weekPopped: '' };
+  var S = { v: 2, level: 1, days: {}, log: {}, streak: 0, lastDone: '', weekPopped: '' };
+  var BAK = KEY + '.bak-v822';           /* v8.23 로그 마이그레이션 전 원본 백업 키 */
+  var hadLog = false, rawStore = '';
   try {
-    var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+    rawStore = localStorage.getItem(KEY) || '';
+    var o = JSON.parse(rawStore || 'null');
     if (o && typeof o === 'object') {
       if (o.days && typeof o.days === 'object') S.days = o.days;
+      if (o.log && typeof o.log === 'object') { S.log = o.log; hadLog = true; }
       S.level = Math.min(4, Math.max(1, +o.level || 1));
       S.streak = Math.max(0, +o.streak || 0);
       S.lastDone = typeof o.lastDone === 'string' ? o.lastDone : '';
@@ -20305,6 +20658,27 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
   } catch (e) { /* noop */ }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* noop */ } }
+  /* v8.23 — 예전(days) 기록을 일자별 로그로 옮긴다. 원본은 백업 키에 한 번만 남긴다. */
+  function migrateLog() {
+    if (hadLog) return false;
+    var keys = Object.keys(S.days || {}), n = 0;
+    keys.forEach(function (k) {
+      var r = S.days[k]; if (!r || !r.axis) return;
+      var L = {}, any = false;
+      AX5.forEach(function (id) {
+        var v = Math.round(+r.axis[id] || 0);
+        if (v > 0) { L[id] = v; any = true; }
+      });
+      if (!any) return;
+      L.tries = 1; L.level = '';
+      S.log[k] = L; n++;
+    });
+    if (n) {
+      try { if (rawStore && !localStorage.getItem(BAK)) localStorage.setItem(BAK, rawStore); } catch (e) { /* noop */ }
+      save();
+    }
+    return n > 0;
+  }
 
   function dstr(d) {
     d = d || new Date();
@@ -20326,6 +20700,37 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function axisScore(id, date) {
     var r = recOf(date || todayKey());
     return r && r.axis && +r.axis[id] ? +r.axis[id] : 0;
+  }
+  /* ---------------- v8.23 · 일자별 점수 로그 ----------------
+     S.log['2026-12-06'] = { pitch:95, chord:100, rhythm:100, voice:77, world:100,
+                             level:'L2', tries:3, n:{pitch:1,...} }   (축 점수는 그날 최고) */
+  function logAxis(id, date) {
+    var L = S.log[date || todayKey()];
+    return L && +L[id] ? +L[id] : 0;
+  }
+  function logTotal(date) {
+    var t = 0;
+    AX5.forEach(function (id) { t += logAxis(id, date); });
+    return t;
+  }
+  function logTries(date) {
+    var L = S.log[date || todayKey()];
+    return L && +L.tries ? +L.tries : 0;
+  }
+  function logLevel(date) {
+    var L = S.log[date || todayKey()];
+    return (L && L.level) ? String(L.level) : '';
+  }
+  function writeLog(axis, score) {
+    var k = todayKey(), L = S.log[k];
+    if (!L) L = S.log[k] = { tries: 0 };
+    L[axis] = Math.max(Math.round(+L[axis] || 0), Math.round(score));
+    L.tries = Math.round(+L.tries || 0) + 1;
+    if (!L.n) L.n = {};
+    L.n[axis] = Math.round(+L.n[axis] || 0) + 1;
+    L.level = 'L' + S.level;
+    var ks = Object.keys(S.log).sort();
+    while (ks.length > 400) { delete S.log[ks.shift()]; }   /* 400일만 보관 */
   }
   function isDone(date) { var r = recOf(date); return !!(r && r.done); }
   function readyAxes() { return AXES.filter(function (a) { return a.ready; }); }
@@ -20644,17 +21049,142 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       labs + '</svg>' +
       '<div class="v9s-sum">' +
       '<b>' + total + '<small>점</small></b><span>오늘 5축 합계</span>' +
-      '<div class="v9s-chip">L' + S.level + ' · ' + (LVNAME[S.level] || '') + '</div>' +
+      '<div class="v9s-chip">난이도 L' + S.level + '</div>' +
       '<div class="v9s-chip">연속 ' + calcStreak() + '일</div>' +
       '</div></div>' +
       '<div class="v9s-rows">' + rows + '</div>' +
       '<p class="v9s-note">축마다 0~100 · 60 이상이면 오늘 클리어. 5축 모두 60이면 그날 데일리 완료!</p>';
   }
+
+  /* ---------------- v8.23 · 📈 기록 (14일 추이) ---------------- */
+  var STAT = { tab: 'penta' };
+  var WDKO = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function histSeries(n) {
+    var out = [], base = new Date();
+    for (var i = n - 1; i >= 0; i--) {
+      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() - i);
+      var k = dstr(d), axes = {}, any = false;
+      AX5.forEach(function (id) {
+        var v = logAxis(id, k) || axisScore(id, k);
+        axes[id] = v; if (v > 0) any = true;
+      });
+      out.push({ k: k, d: d, axes: axes, total: any ? logTotal(k) || (function () {
+        var t = 0; AX5.forEach(function (id) { t += axes[id]; }); return t;
+      })() : null,
+        level: logLevel(k), tries: logTries(k) || (any ? 1 : 0), has: any });
+    }
+    return out;
+  }
+
+  function lineChart(series) {
+    var W = 300, H = 124, x0 = 24, x1 = 294, y0 = 10, y1 = 98;
+    var n = series.length;
+    function X(i) { return n <= 1 ? (x0 + x1) / 2 : x0 + i * (x1 - x0) / (n - 1); }
+    function Y(v) { return y0 + (1 - Math.max(0, Math.min(500, v)) / 500) * (y1 - y0); }
+    var g = '';
+    [0, 250, 500].forEach(function (v) {
+      g += '<line class="v9h-grid" x1="' + x0 + '" y1="' + Y(v).toFixed(1) + '" x2="' + x1 + '" y2="' + Y(v).toFixed(1) + '"/>';
+      g += '<text class="v9h-tick" x="' + (x0 - 3) + '" y="' + (Y(v) + 2.6).toFixed(1) + '" text-anchor="end">' + v + '</text>';
+    });
+    var segs = '', dots = '';
+    for (var i = 0; i < n; i++) {
+      var a = series[i], b = series[i + 1];
+      if (a.total != null && b && b.total != null) {
+        segs += '<line class="v9h-line" x1="' + X(i).toFixed(1) + '" y1="' + Y(a.total).toFixed(1) +
+          '" x2="' + X(i + 1).toFixed(1) + '" y2="' + Y(b.total).toFixed(1) + '"/>';
+      }
+      if (a.total != null) {
+        dots += '<circle class="v9h-dot' + (i === n - 1 ? ' today' : '') + '" cx="' + X(i).toFixed(1) +
+          '" cy="' + Y(a.total).toFixed(1) + '" r="' + (i === n - 1 ? 3.2 : 2.2) + '"/>';
+      }
+    }
+    /* x축 — 처음·가운데·오늘 */
+    var xs = '';
+    [0, Math.floor((n - 1) / 2), n - 1].forEach(function (i, j) {
+      var s2 = series[i]; if (!s2) return;
+      var anchor = j === 0 ? 'start' : (j === 2 ? 'end' : 'middle');
+      xs += '<text class="v9h-x" x="' + X(i).toFixed(1) + '" y="' + (y1 + 14) + '" text-anchor="' + anchor + '">' +
+        (s2.d.getMonth() + 1) + '/' + s2.d.getDate() + '</text>';
+    });
+    return '<svg class="v9h-chart" viewBox="0 0 ' + W + ' ' + (H + 4) + '" role="img" aria-label="최근 14일 총점 그래프">' +
+      g + segs + dots + xs + '</svg>';
+  }
+
+  function sparkline(series, id) {
+    var W = 96, H = 22, n = series.length, pts = [], segs = '', dots = '', prev = null;
+    function X(i) { return n <= 1 ? W / 2 : i * (W - 2) / (n - 1) + 1; }
+    function Y(v) { return H - 2 - (Math.max(0, Math.min(100, v)) / 100) * (H - 4); }
+    for (var i = 0; i < n; i++) {
+      var v = series[i].has ? series[i].axes[id] : null;
+      if (v == null) { prev = null; continue; }
+      if (prev != null) {
+        segs += '<line class="v9h-sp" x1="' + X(i - 1).toFixed(1) + '" y1="' + Y(prev).toFixed(1) +
+          '" x2="' + X(i).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/>';
+      }
+      dots += '<circle class="v9h-sdot" cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="1.5"/>';
+      prev = v;
+    }
+    return '<svg class="v9h-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      segs + dots + '</svg>';
+  }
+
+  function histHtml() {
+    var series = histSeries(14);
+    var withData = series.filter(function (x) { return x.total != null; });
+    var last = null;
+    AX5.forEach(function (id) { if (logAxis(id) || axisScore(id)) last = series[series.length - 1]; });
+    var html = '';
+
+    if (withData.length < 2) {
+      html += '<div class="v9h-empty">아직 그래프를 그릴 만큼 쌓이지 않았어요.<br>' +
+        '<b>내일부터 그래프가 그려져요.</b><br>오늘 한 축부터 차근차근 채워 보세요.</div>';
+    } else {
+      html += '<div class="v9h-hd"><b>📈 최근 14일 총점</b><span>' + withData.length + '일 기록 · 500점 만점</span></div>';
+      html += lineChart(series);
+    }
+
+    /* 축별 미니 그래프 + 최근 / 14일 평균 / 최고 */
+    html += '<div class="v9h-hd"><b>축별 추이</b><span>최근값 · 14일 평균 · 최고</span></div><div class="v9h-axes">';
+    html += AX5.map(function (id) {
+      var vals = series.filter(function (x) { return x.has; }).map(function (x) { return x.axes[id]; });
+      var recent = vals.length ? vals[vals.length - 1] : 0;
+      var avg = vals.length ? Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) : 0;
+      var best = vals.length ? Math.max.apply(null, vals) : 0;
+      var em = (AXES.filter(function (x) { return x.id === id; })[0] || {}).em || '';
+      return '<div class="v9h-row"><span class="v9h-name">' + em + ' ' + (AXLONG[id] || id) + '</span>' +
+        sparkline(series, id) +
+        '<span class="v9h-nums"><b>' + recent + '</b> · ' + avg + ' · ' + best + '</span></div>';
+    }).join('');
+    html += '</div>';
+
+    /* 최근 기록 표 — 최근 10일 */
+    var rows = series.filter(function (x) { return x.total != null; }).slice(-10).reverse();
+    if (rows.length) {
+      html += '<div class="v9h-hd"><b>최근 기록</b><span>그날 최고 점수</span></div>';
+      html += '<div class="v9h-tbl"><div class="v9h-tr v9h-th"><span>날짜</span><span>총점</span><span>레벨</span><span>시도</span></div>' +
+        rows.map(function (x) {
+          return '<div class="v9h-tr"><b>' + (x.d.getMonth() + 1) + '/' + x.d.getDate() + ' ' + WDKO[x.d.getDay()] + '</b>' +
+            '<span class="tot">' + x.total + '</span><span>' + (x.level || '—') + '</span><span>' + (x.tries || '—') + '</span></div>';
+        }).join('') + '</div>';
+    }
+    html += '<p class="v9s-note">축 점수는 그날 가장 잘한 점수 · 시도는 그날 끝까지 푼 축 수예요.</p>';
+    return html;
+  }
+
+  function paintStat(tab) {
+    STAT.tab = tab || STAT.tab;
+    var body = $('#dlv9StatBody');
+    if (body) body.innerHTML = (STAT.tab === 'hist') ? histHtml() : statHtml();
+    var p = $('#v9sTabPenta'), h = $('#v9sTabHist');
+    if (p) { p.classList.toggle('on', STAT.tab !== 'hist'); p.setAttribute('aria-selected', STAT.tab === 'hist' ? 'false' : 'true'); }
+    if (h) { h.classList.toggle('on', STAT.tab === 'hist'); h.setAttribute('aria-selected', STAT.tab === 'hist' ? 'true' : 'false'); }
+  }
+
   function openStat() {
     var box = $('#dlv9Stat');
     if (!box) return;
-    var body = $('#dlv9StatBody');
-    if (body) body.innerHTML = statHtml();
+    paintStat(STAT.tab);
     box.hidden = false;
   }
   function closeStat() {
@@ -20666,6 +21196,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (card) card.addEventListener('click', function () { actx(); openStat(); });
     var info = $('#v9nInfo');
     if (info) info.addEventListener('click', function () { actx(); openStat(); });
+    var tp = $('#v9sTabPenta'), th = $('#v9sTabHist');
+    if (tp) tp.addEventListener('click', function () { paintStat('penta'); });
+    if (th) th.addEventListener('click', function () { paintStat('hist'); });
     var x = $('#dlv9StatX');
     if (x) x.addEventListener('click', closeStat);
     var box = $('#dlv9Stat');
@@ -20681,88 +21214,290 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     b.setAttribute('aria-label', v === 'vip' ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
   }
   /* ---------------- v8.22 · 데일리 테마 조광기 (0 다크 ~ 100 라이트) ---------------- */
-  var DIM = { v: 0 };
+  var DIM = { v: 0, t: -1, tm: 0 };
   function mix3(a, b, t) {
     return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   }
   function rgbOf(c) { return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; }
   function rgbaOf(c, a) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a + ')'; }
   function smooth(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  /* v8.23 — 강조 글자 골드를 지금 배경에서 읽히는 밝기로 맞춘다 (WCAG 대비) */
+  function linC(c) { c = c / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function lumOf(c) { return 0.2126 * linC(c[0]) + 0.7152 * linC(c[1]) + 0.0722 * linC(c[2]); }
+  function contrastOf(a, b) {
+    var la = lumOf(a), lb = lumOf(b), hi = Math.max(la, lb), lo = Math.min(la, lb);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
+  /* ==========================================================================
+     v8.23 · 테마 5단 — 조광기를 그라데이션 대신 '테마 스냅'으로
+       0 다크 · 25 코냑 · 50 포레스트 · 75 오렌지 · 100 화이트
+     ========================================================================== */
+  var THEMES = [
+    { at: 0, id: "dark", name: "다크",
+      bg1: [17, 12, 34], bg2: [32, 21, 66], card: [31, 23, 74], cardA: 0.8, card2: [41, 31, 94], card2A: 0.92,
+      line: [160, 132, 246], lineA: 0.26, line2A: 0.42, ink: [244, 238, 255], mut: [183, 169, 222], dim: [141, 128, 184],
+      gold: [244, 214, 143], gold2: [201, 164, 78], accent: [255, 143, 143],
+      play1: [13, 10, 30], play2: [18, 14, 44], stageGold: 0.22, glow: "96,58,190",
+      paper: 'radial-gradient(circle at 1px 1px, rgba(120,135,170,.10) 1px, rgba(120,135,170,0) 1.5px)', paperSize: '6px 6px', paperInk: 'rgba(120,135,170,.10)',
+      tex: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='150' height='150' filter='url(%23n)' opacity='0.042'/></svg>\")",
+      texSize: "150px 150px",
+      study: [251, 247, 238], studyInk: [42, 32, 22], studyMut: [95, 80, 64], studyEmph: [138, 90, 18], studyLine: "rgba(120,90,60,.22)" },
+    { at: 25, id: "cognac", name: "코냑",
+      bg1: [26, 18, 12], bg2: [45, 31, 20], card: [58, 39, 25], cardA: 0.84, card2: [74, 50, 31], card2A: 0.92,
+      line: [214, 178, 120], lineA: 0.22, line2A: 0.4, ink: [246, 236, 217], mut: [205, 184, 150], dim: [164, 138, 104],
+      gold: [232, 201, 138], gold2: [185, 143, 69], accent: [176, 64, 48],
+      play1: [18, 12, 8], play2: [26, 18, 11], stageGold: 0.2, glow: "120,78,40",
+      paper: 'radial-gradient(circle at 1px 1px, rgba(120,85,40,.11) 1px, rgba(120,85,40,0) 1.5px)', paperSize: '6px 6px', paperInk: 'rgba(120,85,40,.11)',
+      tex: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='128' height='128' filter='url(%23g)' opacity='0.05'/><g fill='none' stroke='%23ffe9c4' stroke-opacity='0.038' stroke-width='1'><rect x='10.5' y='10.5' width='43' height='43' rx='4'/><rect x='74.5' y='74.5' width='43' height='43' rx='4'/><path d='M64 10 V118 M10 64 H118'/></g></svg>\")",
+      texSize: "128px 128px",
+      study: [251, 247, 238], studyInk: [42, 32, 22], studyMut: [95, 80, 64], studyEmph: [138, 90, 18], studyLine: "rgba(120,90,60,.22)" },
+    { at: 50, id: "forest", name: "포레스트",
+      bg1: [10, 26, 18], bg2: [19, 41, 28], card: [22, 50, 35], cardA: 0.86, card2: [28, 64, 44], card2A: 0.92,
+      line: [196, 214, 170], lineA: 0.2, line2A: 0.38, ink: [242, 243, 228], mut: [188, 201, 173], dim: [146, 161, 132],
+      gold: [223, 196, 106], gold2: [185, 152, 74], accent: [179, 53, 44],
+      play1: [7, 18, 12], play2: [11, 28, 19], stageGold: 0.18, glow: "34,92,60",
+      paper: 'radial-gradient(circle at 1px 1px, rgba(95,110,80,.11) 1px, rgba(95,110,80,0) 1.5px)', paperSize: '6px 6px', paperInk: 'rgba(95,110,80,.11)',
+      tex: "repeating-linear-gradient(0deg, rgba(255,255,255,.030) 0 1px, rgba(255,255,255,0) 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.024) 0 1px, rgba(255,255,255,0) 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, rgba(255,255,255,0) 1px 18px)",
+      texSize: "auto, auto, auto",
+      study: [250, 248, 240], studyInk: [34, 40, 30], studyMut: [86, 96, 80], studyEmph: [122, 84, 14], studyLine: "rgba(90,110,80,.22)" },
+    { at: 75, id: "orange", name: "오렌지",
+      bg1: [243, 231, 215], bg2: [234, 217, 195], card: [255, 250, 242], cardA: 0.95, card2: [255, 253, 248], card2A: 1,
+      line: [150, 110, 70], lineA: 0.22, line2A: 0.38, ink: [58, 36, 23], mut: [122, 95, 74], dim: [155, 127, 102],
+      gold: [201, 87, 29], gold2: [168, 74, 24], accent: [179, 53, 44],
+      play1: [250, 241, 229], play2: [255, 250, 242], stageGold: 0.4, glow: "243,112,33",
+      paper: 'radial-gradient(circle at 1px 1px, rgba(140,95,55,.11) 1px, rgba(140,95,55,0) 1.5px)', paperSize: '6px 6px', paperInk: 'rgba(140,95,55,.11)',
+      tex: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='130' height='130'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='130' height='130' filter='url(%23g)' opacity='0.05'/><g fill='none' stroke='%23fff8ea' stroke-opacity='0.5' stroke-width='1'><rect x='3.5' y='3.5' width='123' height='123' rx='10'/></g></svg>\")",
+      texSize: "130px 130px",
+      study: [255, 252, 246], studyInk: [51, 34, 15], studyMut: [104, 82, 58], studyEmph: [150, 66, 12], studyLine: "rgba(150,110,70,.22)" },
+    { at: 100, id: "ivory", name: "아이보리",
+      bg1: [246, 243, 252], bg2: [255, 253, 248], card: [255, 255, 255], cardA: 0.96, card2: [252, 248, 255], card2A: 1,
+      line: [150, 122, 200], lineA: 0.28, line2A: 0.44, ink: [36, 26, 58], mut: [106, 92, 140], dim: [138, 123, 171],
+      gold: [184, 137, 31], gold2: [201, 164, 78], accent: [214, 69, 69],
+      play1: [251, 249, 255], play2: [244, 239, 255], stageGold: 0.45, glow: "168,85,247",
+      paper: 'radial-gradient(circle at 1px 1px, rgba(120,110,100,.09) 1px, rgba(120,110,100,0) 1.5px)', paperSize: '6px 6px', paperInk: 'rgba(120,110,100,.09)',
+      tex: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23p)' opacity='0.030'/></svg>\"), repeating-linear-gradient(0deg, rgba(90,70,50,.018) 0 1px, rgba(90,70,50,0) 1px 5px)",
+      texSize: "120px 120px, auto",
+      study: [255, 255, 255], studyInk: [36, 26, 58], studyMut: [96, 84, 128], studyEmph: [138, 101, 21], studyLine: "rgba(128,98,214,.18)" }
+  ];
+  var SNAP = 7;                       /* 지점 ±7 안에서만 넘어간다 */
+  /* v8.23 — 질감 스위치: 사용자가 끌 수 있고, 저사양·투명도 줄이기 설정에서는 자동으로 끈다 */
+  function texOn() {
+    try { if (localStorage.getItem('yhDailyTex') === 'off') return false; } catch (e) { /* noop */ }
+    try { if (window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce)').matches) return false; } catch (e) { /* noop */ }
+    try { if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) return false; } catch (e) { /* noop */ }
+    return true;
+  }
+  function toggleTex() {
+    var on = texOn();
+    try { localStorage.setItem('yhDailyTex', on ? 'off' : 'on'); } catch (e) { /* noop */ }
+    applyDim(DIM.v, false);
+    return !on;
+  }
+  function nearestTheme(v) {
+    var best = 0, bd = 1e9;
+    THEMES.forEach(function (t, i) { var d = Math.abs(v - t.at); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  function themeIndex(v, cur) {
+    var i = nearestTheme(v);
+    if (Math.abs(v - THEMES[i].at) <= SNAP) return i;
+    return (cur == null || cur < 0) ? i : cur;      /* 중간 구간은 직전 테마 유지 */
+  }
 
   function applyDim(v, save) {
     v = Math.max(0, Math.min(100, Math.round(v || 0)));
     DIM.v = v;
-    var t = v / 100;
-    var bw = Math.pow(t, 0.6);                    /* 배경은 중간에서 빠르게 밝아진다 */
-    var inkT = smooth(0.30, 0.42, t);             /* 글자는 S자로 한 번만 넘어간다 */
     var host = $('#dailyRoot');
     if (!host) return;
+    var idx = themeIndex(v, DIM.t);
+    var changed = (DIM.t !== idx);
+    DIM.t = idx;
+    var T = THEMES[idx];
 
-    var bg1 = mix3([17, 12, 34], [246, 243, 252], bw);
-    var bg2 = mix3([32, 21, 66], [255, 253, 248], bw);
-    var card = mix3([31, 23, 74], [255, 255, 255], bw);
-    var card2 = mix3([41, 31, 94], [252, 248, 255], bw);
-    var line = mix3([160, 132, 246], [150, 122, 200], bw);
-    var line2 = mix3([160, 132, 246], [168, 138, 216], bw);
-    var ink = mix3([244, 238, 255], [36, 26, 58], inkT);
-    var mut = mix3([183, 169, 222], [106, 92, 140], inkT);
-    var dim = mix3([141, 128, 184], [150, 136, 176], inkT);
-    var gold = mix3([244, 214, 143], [184, 137, 31], inkT);
-    var gold2 = mix3([201, 164, 78], [184, 137, 31], inkT);
-    var stage = t < 0.5
-      ? 'radial-gradient(70% 46% at 50% 6%, rgba(244,214,143,' + (0.20 - 0.14 * t * 2) + '), rgba(244,214,143,0) 66%),' +
-        'radial-gradient(120% 70% at 50% 118%, rgba(96,58,190,' + (0.45 - 0.3 * t * 2) + '), rgba(96,58,190,0) 62%),' +
-        'linear-gradient(170deg,' + rgbOf(mix3([36, 27, 71], [214, 206, 232], bw)) + ',' + rgbOf(mix3([13, 10, 30], [246, 241, 255], bw)) + ')'
-      : 'radial-gradient(70% 46% at 50% 6%, rgba(244,214,143,' + (0.42 - 0.24 * t) + '), rgba(244,214,143,0) 66%),' +
-        'linear-gradient(170deg,' + rgbOf(mix3([36, 27, 71], [255, 253, 247], bw)) + ',' + rgbOf(mix3([13, 10, 30], [238, 231, 255], bw)) + ')';
+    function rgba(c, a) {
+      return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a + ')';
+    }
+    var darkish = lumOf(T.card) < 0.42;
+    var gold = T.gold, gold2 = T.gold2;
 
     host.style.setProperty('--d-bg-grad',
-      'radial-gradient(620px 400px at 50% -8%, rgba(168,85,247,' + (0.20 - 0.12 * bw) + '), rgba(168,85,247,0) 62%),' +
-      'linear-gradient(170deg,' + rgbOf(bg1) + ',' + rgbOf(bg2) + ')');
-    host.style.setProperty('--d-card', rgbaOf(card, (0.80 + 0.14 * bw).toFixed(2)));
-    host.style.setProperty('--d-card2', rgbaOf(card2, (0.90 + 0.08 * bw).toFixed(2)));
-    host.style.setProperty('--d-line', rgbaOf(line, (0.26 + 0.04 * bw).toFixed(2)));
-    host.style.setProperty('--d-line2', rgbaOf(line2, (0.42 + 0.02 * bw).toFixed(2)));
-    host.style.setProperty('--d-ink', rgbOf(ink));
-    host.style.setProperty('--d-mut', rgbOf(mut));
-    host.style.setProperty('--d-dim', rgbOf(dim));
+      'radial-gradient(620px 400px at 50% -8%, rgba(' + T.glow + ',' + T.stageGold + '), rgba(' + T.glow + ',0) 62%),' +
+      'linear-gradient(170deg,' + rgbOf(T.bg1) + ',' + rgbOf(T.bg2) + ')');
+    host.style.setProperty('--d-card', rgba(T.card, T.cardA));
+    host.style.setProperty('--d-card2', rgba(T.card2, T.card2A));
+    host.style.setProperty('--d-line', rgba(T.line, T.lineA));
+    host.style.setProperty('--d-line2', rgba(T.line, T.line2A));
+    host.style.setProperty('--d-ink', rgbOf(T.ink));
+    host.style.setProperty('--d-mut', rgbOf(T.mut));
+    host.style.setProperty('--d-dim', rgbOf(T.dim));
     host.style.setProperty('--d-gold', rgbOf(gold));
     host.style.setProperty('--d-gold2', rgbOf(gold2));
-    host.style.setProperty('--d-stage', stage);
+    host.style.setProperty('--d-accent', rgbOf(T.accent));
+    host.style.setProperty('--d-stage',
+      'radial-gradient(70% 46% at 50% 6%, ' + rgba(gold, T.stageGold + .06) + ', ' + rgba(gold, 0) + ' 66%),' +
+      'linear-gradient(170deg,' + rgbOf(mix3(T.bg1, T.card, .20)) + ',' + rgbOf(T.bg1) + ')');
     host.style.setProperty('--d-play',
-      'radial-gradient(620px 380px at 50% -10%, rgba(244,214,143,' + (0.13 + 0.25 * bw) + '), rgba(244,214,143,0) 64%),' +
-      'linear-gradient(178deg,' + rgbOf(mix3([13, 10, 30], [251, 249, 255], bw)) + ',' + rgbOf(mix3([18, 14, 44], [244, 239, 255], bw)) + ')');
-    host.style.setProperty('--d-active-ink', '#2a1d05');
-    host.style.setProperty('--d-shadow', bw > 0.5 ? '0 14px 30px -24px rgba(90,60,140,.45)' : '0 14px 30px -24px rgba(0,0,0,.85)');
-    host.setAttribute('data-dim', String(v));
+      'radial-gradient(620px 380px at 50% -10%, ' + rgba(gold, .17) + ', ' + rgba(gold, 0) + ' 64%),' +
+      'linear-gradient(178deg,' + rgbOf(T.play1) + ',' + rgbOf(T.play2) + ')');
+    host.style.setProperty('--d-active-ink', darkish ? '#2a1d05' : '#fffaf0');
+    host.style.setProperty('--d-shadow', darkish
+      ? '0 14px 30px -24px rgba(0,0,0,.85)' : '0 14px 30px -24px rgba(90,60,140,.45)');
+    /* 강조 글자 — 이 테마 카드 배경과 4.5:1 이상이 되게 골드의 밝기를 민다 */
+    var emph = gold.slice();
+    var toward = darkish ? [255, 250, 235] : [40, 24, 0];
+    var guard = 0;
+    while (contrastOf(emph, T.card) < 4.6 && guard++ < 18) emph = mix3(emph, toward, 0.12);
+    host.style.setProperty('--d-emph', rgbOf(emph));
+    host.style.setProperty('--d-emph-num', String(Math.round(contrastOf(emph, T.card) * 10) / 10));
 
-    var bgp = $('#dailyRoot').style;
-    bgp.setProperty('background', 'var(--d-bg-grad)', 'important');
-    try { host.style.color = rgbOf(ink); } catch (e) { /* noop */ }
+    host.setAttribute('data-dim', String(v));
+    host.setAttribute('data-theme-dim', T.id);
+    /* v8.23 — 테마 질감을 배경 위에 2~4%로 얹는다 (학습 카드 안쪽에는 넣지 않는다) */
+    var useTex = texOn();
+    host.style.setProperty('--d-tex', useTex && T.tex ? T.tex : 'none');
+    host.style.setProperty('--d-tex-size', useTex && T.texSize ? T.texSize : 'auto');
+    host.style.setProperty('background-image', 'var(--d-tex), ' + host.style.getPropertyValue('--d-bg-grad'), 'important');
+    host.style.setProperty('background-size', 'var(--d-tex-size), auto, auto', 'important');
+    host.style.setProperty('background-repeat', 'repeat, no-repeat, no-repeat', 'important');
+    host.style.setProperty('background-color', 'transparent', 'important');
+    /* v8.23 — 데일리 밖 화면도 같은 테마를 쓰도록 앱 공통 팔레트에 같은 값을 심는다 */
+    var root = document.documentElement;
+    root.setAttribute('data-theme-dim', T.id);
+    root.style.setProperty('--bg', rgbOf(T.bg1));
+    root.style.setProperty('--bg2', rgbOf(mix3(T.bg1, [255, 255, 255], .16)));
+    root.style.setProperty('--card', rgba(T.card, Math.max(.94, T.cardA)));
+    root.style.setProperty('--card2', rgbOf(T.card2));
+    root.style.setProperty('--line', rgba(T.line, .24));
+    root.style.setProperty('--line2', rgba(T.line, .40));
+    root.style.setProperty('--ink', rgbOf(T.ink));
+    root.style.setProperty('--muted', rgbOf(T.mut));
+    root.style.setProperty('--dim', rgbOf(T.dim));
+    root.style.setProperty('--lilac', rgbOf(darkish ? T.gold : T.accent));
+    root.style.setProperty('--purple', rgbOf(T.gold2));
+    root.style.setProperty('--pink', rgbOf(T.accent));
+    root.style.setProperty('--theme-gold', rgbOf(T.gold));
+    root.style.setProperty('--theme-ink', rgbOf(T.ink));
+    try {
+      document.body.style.setProperty('background',
+        'radial-gradient(760px 460px at 50% -12%, ' + rgba(T.gold, darkish ? .10 : .14) + ', ' + rgba(T.gold, 0) + ' 62%),' +
+        'radial-gradient(560px 380px at 104% 8%, ' + rgba(T.accent, .07) + ', ' + rgba(T.accent, 0) + ' 60%),' +
+        rgbOf(T.bg1), 'important');
+    } catch (e) { /* noop */ }
+    var gsl = $('#gThemeSl'), gnm = $('#gThemeName');
+    if (gsl && +gsl.value !== v) gsl.value = v;
+    if (gnm) gnm.textContent = T.name;
+    host.style.setProperty('--d-study', rgbOf(T.study));
+    host.style.setProperty('--d-study-ink', rgbOf(T.studyInk));
+    host.style.setProperty('--d-study-mut', rgbOf(T.studyMut));
+    host.style.setProperty('--d-study-line', T.studyLine);
+    var sEmph = T.studyEmph.slice(), sTow = [30, 18, 0], sg = 0;
+    while (contrastOf(sEmph, T.study) < 4.8 && sg++ < 18) sEmph = mix3(sEmph, sTow, 0.12);
+    host.style.setProperty('--d-study-emph', rgbOf(sEmph));
+    if (T.paper) {
+      host.style.setProperty('--d-paper', T.paper);
+      host.style.setProperty('--d-paper-size', T.paperSize || '6px 6px');
+      host.style.setProperty('--d-paper-ink', T.paperInk || 'rgba(120,90,60,.1)');
+    }
+    host.style.setProperty('--d-study-ratio', String(Math.round(contrastOf(sEmph, T.study) * 10) / 10));
+    var tb = $('#dlTexBtn');
+    if (tb) tb.setAttribute('aria-pressed', useTex ? 'true' : 'false');
+    try { host.style.color = rgbOf(T.ink); } catch (e) { /* noop */ }
+
+    if (changed) {
+      host.classList.add('dim-swap');
+      clearTimeout(DIM.tm);
+      DIM.tm = setTimeout(function () { host.classList.remove('dim-swap'); }, 280);
+    }
 
     var sl = $('#dlDim');
     if (sl && +sl.value !== v) sl.value = v;
     var tx = $('#dlDimVal');
     if (tx) tx.textContent = String(v);
+    var nm = $('#dlDimName');
+    if (nm) nm.textContent = T.name;
+    host.style.setProperty('--d-theme-name', T.name);
+    var tb2 = $('#dlTexBtn');
+    if (tb2) tb2.setAttribute('aria-pressed', texOn() ? 'true' : 'false');
     if (save) { try { localStorage.setItem('yhDailyDim', String(v)); } catch (e) { /* noop */ } }
   }
   function loadDim() {
     var v = 0;
     try { v = parseInt(localStorage.getItem('yhDailyDim') || '0', 10) || 0; } catch (e) { v = 0; }
-    DIM.v = Math.max(0, Math.min(100, v));
-    applyDim(DIM.v, false);
+    v = Math.max(0, Math.min(100, v));
+    /* v8.23 — 예전 중간값(12·37…)은 가장 가까운 테마 지점으로 스냅해 저장한다 */
+    var idx = nearestTheme(v), snap = THEMES[idx].at;
+    DIM.t = idx;
+    DIM.v = snap;
+    applyDim(snap, snap !== v);
   }
+
+  /* v8.23 — 오른쪽 위 공통 테마 스위처 (모든 화면 공통 · 같은 저장 키) */
+  function wireGlobalTheme() {
+    var box = $('#gTheme'), tg = $('#gThemeTg'), sl = $('#gThemeSl');
+    if (!box || !tg || !sl) return;
+    var hideT = 0;
+    function sync() {
+      var t = window.__YH_DIM ? window.__YH_DIM.get() : 0;
+      sl.value = String(t);
+      var nm = $('#gThemeName');
+      var T = THEMES[nearestTheme(t)];
+      if (nm) nm.textContent = T ? T.name : '';
+    }
+    tg.addEventListener('click', function (e) {
+      e.preventDefault();
+      var on = !box.classList.contains('on');
+      box.classList.toggle('on', on);
+      tg.setAttribute('aria-expanded', on ? 'true' : 'false');
+      sync();
+      clearTimeout(hideT);
+      if (on) hideT = setTimeout(function () { box.classList.remove('on'); tg.setAttribute('aria-expanded', 'false'); }, 6000);
+    });
+    sl.addEventListener('input', function () {
+      if (window.__YH_DIM) window.__YH_DIM.set(+sl.value, true);
+      sync();
+      clearTimeout(hideT);
+      hideT = setTimeout(function () { box.classList.remove('on'); tg.setAttribute('aria-expanded', 'false'); }, 6000);
+    });
+    sync();
+  }
+  document.addEventListener('DOMContentLoaded', wireGlobalTheme);
+  if (document.readyState !== 'loading') setTimeout(wireGlobalTheme, 0);
 
   function wireDim() {
     var sl = $('#dlDim');
     if (sl) sl.addEventListener('input', function () { applydimSafe(+sl.value); });
     function applydimSafe(v) { applyDim(v, true); }
+    var tb = $('#dlTexBtn');
+    if (tb) tb.addEventListener('click', function (e) { e.preventDefault(); toggleTex(); });
   }
 
   window.__YH_DIM = {
     set: function (v, save) { applyDim(v, save !== false); return DIM.v; },
     get: function () { return DIM.v; },
-    load: function () { loadDim(); return DIM.v; }
+    load: function () { loadDim(); return DIM.v; },
+    /* v8.23 — 지금 단계에서 강조 글자/카드 대비가 얼마인지 (검증용) */
+    info: function () {
+      var host = $('#dailyRoot'); if (!host) return null;
+      var cs = getComputedStyle(host);
+      var em = cs.getPropertyValue('--d-emph').trim();
+      var cd = cs.getPropertyValue('--d-card').trim();
+      function rgb(t) {
+        var m = String(t).match(/rgba?\(([^)]+)\)/); if (!m) return null;
+        var p = m[1].split(',').map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1];
+      }
+      var e = rgb(em);
+      var c = rgb(cd) || [31, 23, 74, 1];
+      var bg = [c[0] * c[3] + 15 * (1 - c[3]), c[1] * c[3] + 11 * (1 - c[3]), c[2] * c[3] + 30 * (1 - c[3])];
+      var ratio = e ? Math.round(contrastOf(e, bg) * 10) / 10 : 0;
+      return { dim: DIM.v, theme: cs.getPropertyValue('--d-theme-name').trim() || '',
+        emph: em, card: cd, ratio: ratio, ink: cs.getPropertyValue('--d-ink').trim(),
+        note: cs.getPropertyValue('--d-emph-num').trim(),
+        study: cs.getPropertyValue('--d-study').trim(), studyEmph: cs.getPropertyValue('--d-study-emph').trim(),
+        studyRatio: cs.getPropertyValue('--d-study-ratio').trim(),
+        tex: cs.getPropertyValue('--d-tex').trim().slice(0, 42), texSize: cs.getPropertyValue('--d-tex-size').trim(),
+        themeId: host.getAttribute('data-theme-dim') };
+    }
   };
   /* ---------------- v8.22 · 월간 학습 달력 ---------------- */
   var CAL = { m: null };
@@ -20834,6 +21569,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '</div>' +
       '<div class="v9c-wd">' + ['일', '월', '화', '수', '목', '금', '토'].map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>' +
       '<div class="v9c-grid">' + cells + '</div>' +
+      '<div class="v9c-daysum" id="dlCalDay"><p class="v9c-ds-none">날짜를 누르면 그날 5축 점수가 보여요</p></div>' +
       '<div class="v9c-medal">' +
         '<div class="v9c-medal-h"><b>' + (medal ? medal.em + ' ' + medal.name : '🌱 시작') + '</b>' +
           '<span>이번 달 <b>' + doneCount + '일</b> 완료</span></div>' +
@@ -20860,6 +21596,36 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (x) x.addEventListener('click', closeCal);
     var box = $('#dlv9Cal');
     if (box) box.addEventListener('click', function (e) { if (e.target === box) closeCal(); });
+    var body = $('#dlCalBody');
+    if (body) body.addEventListener('click', function (e) {
+      var day = e.target.closest ? e.target.closest('.v9c-day') : null;
+      if (!day) return;
+      paintCalDay(day.getAttribute('data-k'));
+    });
+  }
+  /* v8.23 — 달력에서 고른 날의 5축 점수 */
+  function paintCalDay(k) {
+    var host = $('#dlCalDay');
+    if (!host || !k) return;
+    var d = parseD(k);
+    var head = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WDKO[d.getDay()] + ')';
+    var vals = {}, any = false, tot = 0;
+    AX5.forEach(function (id) {
+      var v = logAxis(id, k) || axisScore(id, k);
+      vals[id] = v; if (v > 0) any = true; tot += v;
+    });
+    if (!any) {
+      host.innerHTML = '<div class="v9c-ds-h"><b>' + head + '</b></div><p class="v9c-ds-none">기록 없음</p>';
+      return;
+    }
+    var rows = AX5.map(function (id) {
+      var em = (AXES.filter(function (x) { return x.id === id; })[0] || {}).em || '';
+      return '<div class="v9c-ds-row"><span>' + em + ' ' + (AXLONG[id] || id) + '</span>' +
+        '<i><b style="width:' + Math.min(100, vals[id]) + '%"></b></i><em>' + vals[id] + '</em></div>';
+    }).join('');
+    var tries = logTries(k), lv = logLevel(k);
+    host.innerHTML = '<div class="v9c-ds-h"><b>' + head + '</b><span>총 ' + tot + '점' +
+      (lv ? ' · ' + lv : '') + ' · ' + (tries || 1) + '회</span></div><div class="v9c-ds-rows">' + rows + '</div>';
   }
   function paintHome() {
     var rec = todayRec(false);
@@ -20867,7 +21633,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var total = vals.reduce(function (a, b) { return a + b; }, 0);
     var sc = $('#dlV9Score'); if (sc) sc.innerHTML = total + '<small>점</small>';
     var lv = $('#dlV9Lv'); if (lv) lv.textContent = 'L' + S.level;
-    var lvn = $('#dlV9LvName'); if (lvn) lvn.textContent = LVNAME[S.level] || '';
+    var lvn = $('#dlV9LvName'); if (lvn) lvn.textContent = '난이도 L' + S.level;
     S.streak = calcStreak();
     var st = $('#dlV9Streak'); if (st) st.innerHTML = S.streak + '<small>일</small>';
     ringSvg(S.streak);
@@ -21282,6 +22048,78 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return q;
   }
 
+  /* ---------------- v8.23 · 실제 가수 보컬 클립 ----------------
+     10명 × 4단계(여린·중간·벨팅·초고음) = 40클립 + 휘슬.
+     음원은 audio/singer-clips.js (window.YH_SINGER_CLIPS · 22,050Hz 모노 MP3 64kbps). */
+  /* 클립 메타는 스크립트 로드 순서와 무관하게 그때그때 읽는다 */
+  var SG_ORDER = ['bieber', 'ariana', 'bruno', 'pavarotti', 'mariah', 'kr1', 'kr2', 'kr3', 'kr4', 'kr5'];
+  var SG_WHISTLE = ['mariah', 'ariana', 'pavarotti'];       /* 최고 음역대 · 휘슬 */
+  var SG_EM = { bieber: '👑', ariana: '👑', bruno: '👑', pavarotti: '👑', mariah: '👑',
+    kr1: '🇰🇷', kr2: '🇰🇷', kr3: '🇰🇷', kr4: '🇰🇷', kr5: '🇰🇷' };
+  var CLIP = { buf: {}, src: null, id: '' };
+
+  function b64ToArrayBuffer(b64) {
+    var bin = atob(b64), n = bin.length, u = new Uint8Array(n);
+    for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i);
+    return u.buffer;
+  }
+  function clipBuf(id) {
+    if (CLIP.buf[id]) return Promise.resolve(CLIP.buf[id]);
+    var c = actx(); if (!c) return Promise.resolve(null);
+    var raw = (window.YH_SINGER_CLIPS || {})[id];
+    if (!raw) return Promise.resolve(null);
+    return new Promise(function (res) {
+      var ab = b64ToArrayBuffer(raw), p;
+      try {
+        p = c.decodeAudioData(ab, function (b) { CLIP.buf[id] = b; res(b); }, function () { res(null); });
+      } catch (e) { res(null); return; }
+      if (p && p.then) p.then(function (b) { CLIP.buf[id] = b; res(b); }).catch(function () { res(null); });
+    });
+  }
+  function stopClip() {
+    if (CLIP.src) {
+      try { CLIP.src.stop(0); } catch (e) { /* noop */ }
+      try { CLIP.src.disconnect(); } catch (e2) { /* noop */ }
+    }
+    CLIP.src = null; CLIP.id = '';
+  }
+  /* 원곡 보컬 클립 재생 — 마이크 권한과 무관하게 언제든 다시 들을 수 있다 */
+  function playSingerClip(q) {
+    var c = actx(); if (!c) return false;
+    var id = q && q.clipId;
+    if (!id) {
+      if (q && q.singer) singerPhrase(q.singer, null, 0.64);
+      return true;
+    }
+    if (q && Q.cur && Q.cur !== q) return false;
+    stopClip();
+    clipBuf(id).then(function (b) {
+      if (!b) { if (q && q.singer) singerPhrase(q.singer, null, 0.64); return; }
+      if (q && Q.cur && Q.cur !== q) return;
+      var src = c.createBufferSource();
+      src.buffer = (window.YH_MIC ? window.YH_MIC.playable(c, b) : b);   /* 모노 → 좌우 같은 소리 */
+      src.channelInterpretation = 'speakers';
+      var g = c.createGain(); g.gain.value = 0.95;
+      src.connect(g); g.connect(c.destination);
+      CLIP.src = src; CLIP.id = id;
+      src.onended = function () { if (CLIP.src === src) { CLIP.src = null; CLIP.id = ''; } };
+      try { src.start(); } catch (e) { /* noop */ }
+    });
+    return true;
+  }
+  function singerMeta(id) { var m = (window.YH_SINGER_META || {})[id]; return m || { name: id, song: '', voc: '', stages: [] }; }
+  /* 레벨이 오르면 조금씩 어려워진다 — L1 여린·중간 / L2 벨팅 / L3 초고음 / L4 휘슬·최고음역 */
+  function singerPick(lv, rnd, ex) {
+    var pool = (lv >= 4) ? SG_WHISTLE.slice() : SG_ORDER.slice();
+    var cand = pool.filter(function (id) { return !(ex && ex[id]); });
+    if (!cand.length) cand = pool;
+    var id = cand[Math.floor(rnd() * cand.length)];
+    var st = (lv <= 1) ? (rnd() < 0.5 ? 0 : 1) : (lv === 2 ? 2 : 3);
+    var m = singerMeta(id);
+    var stage = (m.stages && m.stages[st]) || { short: '중간', nm: '중음역대 처리', sh: [25, 25, 25, 25], db: -20 };
+    return { id: id, st: st, m: m, stage: stage };
+  }
+
   /* ---------------- 발성 문제 만들기 ---------------- */
   var VOICE_NOTES = {
     1: [60, 62, 64, 65, 67],
@@ -21289,14 +22127,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     3: [55, 57, 59, 60, 62, 64, 65, 67, 69, 71],
     4: [48, 50, 53, 55, 57, 59, 60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 77, 78]
   };
-  function buildVoiceQ(type, lv, rnd) {
+  function buildVoiceQ(type, lv, rnd, ex) {
     if (type === 'singer') {
-      var sg = SINGERS[Math.floor(rnd() * SINGERS.length)];
-      var q = { axis: 'voice', type: 'singer', diff: lv, singer: sg, tries: 0, score: 0 };
-      q.prompt = '<b>' + sg.name + '</b>의 목소리를 듣고 그 색으로 따라 불러 보세요';
-      q.sub = '‘' + sg.vowel + '—’ 로 3초. 음 높이는 ' + nameOf(sg.note) + ' 근처';
-      q.explain = sg.name + '은 <b>' + CAVE[caveOf(sg.mix)] + '</b>이 두꺼운 소리예요. ' +
-        '비중 ' + sg.mix.join(' : ') + '% — 그 느낌으로 따라 불러 보세요.';
+      var pk = singerPick(lv, rnd, ex);
+      var m = pk.m, st = pk.stage;
+      var q = { axis: 'voice', type: 'singer', diff: lv, tries: 0, score: 0,
+        sid: pk.id, stageIdx: pk.st, stage: st, sh: st.sh.slice(),
+        clipId: pk.id + '-' + (pk.st + 1),
+        singer: { id: pk.id, name: m.name || pk.id } };
+      q.prompt = '<b>' + m.name + '</b>의 <b>' + st.short + '</b> 소리를 듣고, 같은 색으로 따라 불러 보세요';
+      q.sub = (m.song ? '‘' + m.song + '’ · ' : '') + st.nm + ' · ‘아—’ 3초';
+      q.explain = m.name + ' · ' + st.nm + '은 <b>' + CAVE[caveOf(st.sh)] + '</b>이 가장 두꺼운 소리예요. ' +
+        '4동굴 비중 ' + st.sh.map(function (v) { return Math.round(v); }).join(' : ') + '% — 그 색으로 ‘아—’.';
       return q;
     }
     if (type === 'vquiz') {
@@ -21354,11 +22196,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       return shuffled(out, rnd);
     }
     if (axis === 'voice') {
+      var ex = {};
+      var sp1 = buildVoiceQ('singer', lv, rnd, ex); ex[sp1.sid] = 1;
+      var sp2 = buildVoiceQ('singer', lv, rnd, ex);
+      out.push(buildVoiceQ('note', lv, rnd));      /* 지정 음 내기 2 */
+      out.push(sp1);                                /* 가수 따라내기 2 */
       out.push(buildVoiceQ('note', lv, rnd));
-      out.push(buildVoiceQ('singer', lv, rnd));
-      out.push(buildVoiceQ('note', lv, rnd));
-      out.push(buildVoiceQ('singer', lv, rnd));
-      out.push(buildVoiceQ('vquiz', lv, rnd));
+      out.push(sp2);
+      out.push(buildVoiceQ('vquiz', lv, rnd));      /* 발성 상식 1 */
       return shuffled(out, rnd);
     }
     if (axis === 'world') {
@@ -21477,7 +22322,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   /* ------------------------------------------------------------------ 화면 상태 */
   var Q = { on: false, axis: null, queue: [], cur: null, solved: 0, scores: [], first: 0, busy: false, noMic: false, cover: false, lastOk: null };
-  var MIC = { stream: null, src: null, an: null, buf: null, freq: null, iv: 0, samples: [], bands: [], dbs: [], live: 0, open: false, listening: false };
+  var MIC = { stream: null, src: null, an: null, buf: null, freq: null, iv: 0, samples: [], bands: [], dbs: [], live: 0, open: false, listening: false, ch: 0, chLabel: '' };
 
   function openPlay() { $('#dlV9Play').hidden = false; }
   function closePlay() {
@@ -21551,7 +22396,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         '<b>성량(dB)</b>은 너무 작지도 크지도 않게, 편안하게 유지해요.',
         '소리는 <b>네 구역</b>에 나뉘어 울려요 — 상악 400~600 · 나비 600~900 · 전두 1.4~2.5k · 휘슬 2.5~5k Hz. 가수마다 두꺼운 구역이 달라요.'
       ],
-      eg: [['ref', '🔊 기준음(2옥 도)'], ['singer', '🔊 가수 목소리 예시'], ['mix', '🔊 내 목표 4동굴 비중']],
+      eg: [['ref', '🔊 기준음(2옥 도)'], ['singer', '🔊 실제 가수 (저스틴 비버)'], ['mix', '🔊 내 목표 4동굴 비중']],
       fig: 'voice'
     }
   };
@@ -21675,7 +22520,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
           else { drumHit(k, null, 1); setTimeout(function () { drumHit('kwang', null, 0.5); }, 380); }
         } else if (axis === 'voice') {
           if (k === 'ref') tone(60, 1.2, null, 1);
-          else if (k === 'singer') singerPhrase(SINGERS[2], null, 0.64);
+          else if (k === 'singer') playSingerClip({ clipId: 'bieber-1' });
           else { var sg = SINGERS[0]; singerVoice(60, '아', VOICE_TARGET, null, 1.6, 0.85); }
         }
       });
@@ -21707,6 +22552,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<button class="qz-sing" id="qzSing" type="button" aria-label="마이크로 내 보기 (3초)">' +
       '<span class="qs-mic">🎤</span><b>내 보기</b><small>3초</small></button>' +
       '<div class="qz-meter" id="qzMeter"><b></b><i id="qzNeedle"></i></div>' +
+      '<span class="qz-ch" id="qzCh" hidden></span>' +
       '<span class="qz-hint" id="qzHint">누르고 <b>‘아—’</b> 하고 3초만 유지해 주세요.</span>' +
       '<div class="qz-tips"><span>🎤 입에서 한 뼘</span><span>🌬 숨은 넉넉히</span><span>⏱ 3초 유지</span></div>' +
       '</div><button class="qz-alt" id="qzNoMic" type="button">마이크 없이 넘어가기</button></div>';
@@ -21721,15 +22567,21 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<div class="tap-dots" id="qzTapDots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>';
   }
   function singerHtml(q) {
-    var sg = q.singer;
-    return '<div class="qz qz-sing-wrap">' + qKick('🎙️ 가수 따라내기', '4동굴 · dB') +
-      '<div class="sg-mini"><img src="img/singers/' + sg.id + '.webp" alt="' + sg.name + '"><div><b>' + sg.em + ' ' + sg.name + '</b><span>' + CAVE[caveOf(sg.mix)] + '이 두꺼운 목소리</span></div></div>' +
+    var m = singerMeta(q.sid), st = q.stage || { short: '', nm: '' };
+    return '<div class="qz qz-sing-wrap">' + qKick('🎙️ 가수 따라내기', '4동굴 70% · dB 30%') +
+      '<div class="sg-mini sg-real">' +
+        '<span class="sg-em">' + (SG_EM[q.sid] || '🎙️') + '</span>' +
+        '<div><b>' + (m.name || '') + '</b><span>' +
+          (m.song ? '‘' + m.song + '’ · ' : '') + st.nm + (m.voc ? ' · ' + m.voc : '') + '</span></div>' +
+        '<em class="sg-tag">' + st.short + '</em>' +
+      '</div>' +
       '<h2 class="qz-q">' + q.prompt + '<small>' + q.sub + '</small></h2>' +
-      '<div class="qz-listen"><button class="qz-play" id="qzPlay" type="button">🔊 다시 듣기</button>' +
-      '<span class="qz-note" id="qzNote">가수 소리 → 같은 색으로 ‘아—’</span></div>' +
+      '<div class="qz-listen"><button class="qz-play" id="qzPlay" type="button">▶ 원곡 보컬 듣기</button>' +
+      '<span class="qz-note" id="qzNote">1.5초 · 몇 번이든 다시 들을 수 있어요</span></div>' +
       '<div class="qz-mic">' +
       '<button class="qz-sing" id="qzSing" type="button"><span class="qs-mic">🎤</span><b>따라 부르기</b><small>3초</small></button>' +
       '<div class="qz-meter" id="qzMeter"><b></b><i id="qzNeedle"></i></div>' +
+      '<span class="qz-ch" id="qzCh" hidden></span>' +
       '<span class="qz-hint" id="qzHint">가수와 같은 <b>공명 색</b>으로 3초 — 음 높이는 크게 상관없어요.</span>' +
       '<div class="qz-tips"><span>🌬 숨은 넉넉히</span><span>🎯 편안한 세기</span><span>⏱ 3초 유지</span></div>' +
       '</div><button class="qz-alt" id="qzNoMic" type="button">마이크 없이 ‘어느 동굴?’ 문제로</button></div>';
@@ -21793,9 +22645,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       tone(60, 0.8, c.currentTime + 0.05, 0.7);
       setTimeout(function () { if (Q.cur === q) tone(q.midi, 1.3, null, 1); }, 850);
     } else if (q.type === 'singer') {
-      singerPhrase(q.singer, null, 0.64);
+      playSingerClip(q);
     } else if (q.type === 'scolor') {
-      singerPhrase(q.singer, null, 0.64);
+      playSingerClip(q);
     }
     return true;
   }
@@ -21942,15 +22794,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function convertVoiceNoMic(q) {
     Q.noMic = true;
     if (q.type === 'singer') {
-      var sg = q.singer;
-      var ansIdx = caveOf(sg.mix);
-      var opts = shuffled([0, 1, 2, 3], mulberry32(seedOf(todayKey() + sg.id)));
-      var nq = { axis: 'voice', type: 'scolor', diff: q.diff, singer: sg, tries: q.tries || 0, score: 0 };
-      nq.options = opts.map(function (i) { return { label: CAVE[i], sub: BANDS[i][0] + '~' + BANDS[i][1] + (BANDS[i][1] >= 1000 ? ' Hz' : ' Hz') }; });
+      var m = singerMeta(q.sid), st = q.stage || { sh: [25, 25, 25, 25], nm: '' };
+      var ansIdx = caveOf(q.sh || st.sh);
+      var opts = shuffled([0, 1, 2, 3], mulberry32(seedOf(todayKey() + (q.sid || '') + (q.stageIdx || 0))));
+      var nq = { axis: 'voice', type: 'scolor', diff: q.diff, tries: q.tries || 0, score: 0,
+        sid: q.sid, stage: q.stage, sh: (q.sh || st.sh).slice(), clipId: q.clipId,
+        singer: q.singer };
+      nq.options = opts.map(function (i) { return { label: CAVE[i], sub: BANDS[i][0] + '~' + BANDS[i][1] + ' Hz' }; });
       nq.ans = opts.indexOf(ansIdx);
-      nq.prompt = sg.name + '의 목소리 — <b>어느 동굴</b>이 가장 두꺼울까요?';
-      nq.sub = '소리를 듣고 골라요';
-      nq.explain = sg.name + '은 <b>' + CAVE[ansIdx] + '</b>이 두꺼운 소리예요. 비중 ' + sg.mix.join(' : ') + '%.';
+      nq.prompt = (m.name || '') + '의 목소리 — <b>어느 동굴</b>이 가장 두꺼울까요?';
+      nq.sub = st.nm + ' · 소리를 듣고 골라요';
+      nq.explain = (m.name || '') + ' · ' + st.nm + '은 <b>' + CAVE[ansIdx] + '</b>이 두꺼운 소리예요. 비중 ' +
+        (q.sh || st.sh).map(function (v) { return Math.round(v); }).join(' : ') + '%.';
       return nq;
     }
     var rnd = mulberry32(seedOf(todayKey() + '|vq|' + (q.midi || 0)));
@@ -21972,7 +22827,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return { acc: Math.round(0.6 * p + 0.2 * d + 0.2 * m), pitch: Math.round(p), dbs: Math.round(d), mix: Math.round(m), cents: cents, db: db };
   }
   function judgeSingerAcc(q, cents, db, ratios) {
-    var m = ratios ? ratioSim(ratios, q.singer.mix) : 0;
+    var target = q.sh || (q.stage && q.stage.sh) || [25, 25, 25, 25];
+    var m = ratios ? ratioSim(ratios, target) : 0;
     var d = dbSim(db);
     return { acc: Math.round(0.7 * m + 0.3 * d), pitch: 0, dbs: Math.round(d), mix: Math.round(m), cents: cents, db: db };
   }
@@ -22093,6 +22949,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   /* ------------------------------------------------------------------ 마이크 */
   function stopMic(full) {
+    stopClip();
     if (MIC.iv) { clearInterval(MIC.iv); MIC.iv = 0; }
     MIC.listening = false;
     if (full) {
@@ -22103,15 +22960,24 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var m = $('#qzMeter'); if (m) m.classList.remove('live');
   }
 
+  /* v8.23 — 실제 들어온 채널 수를 문제 화면에 작게 적는다 */
+  function setMicChip(tx) {
+    var el = $('#qzCh');
+    if (el) { el.textContent = tx || ''; el.hidden = !tx; }
+  }
+
   function openMic() {
     if (MIC.open && MIC.an) return Promise.resolve(true);
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(false);
-    return navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }
-    }).then(function (st) {
+    return window.YH_MIC.open({ echo: false, ns: false, agc: false }).then(function (r) {
+      var st = r.stream;
       var c = actx(); if (!c) throw new Error('no ctx');
       MIC.stream = st;
       MIC.src = c.createMediaStreamSource(st);
+      MIC.src.channelInterpretation = 'speakers';     /* 모노 → 좌우 같은 소리 */
+      MIC.ch = window.YH_MIC.trackChannels(st, MIC.src);
+      MIC.chLabel = window.YH_MIC.label(MIC.ch);
+      setMicChip(MIC.chLabel);
       MIC.an = c.createAnalyser();
       MIC.an.fftSize = 4096;
       MIC.an.smoothingTimeConstant = 0;
@@ -22172,6 +23038,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* ------------------------------------------------------------------ 마이크 녹음 */
   function record(q) {
     if (Q.busy) return;
+    stopClip();                       /* 내 목소리를 담을 땐 원곡 클립을 멈춘다 */
     var btn = $('#qzSing'), hint = $('#qzHint'), meter = $('#qzMeter'), needle = $('#qzNeedle');
     Q.busy = true;
     if (btn) { btn.disabled = true; setSingBtn(btn, '듣는 중…', ''); btn.classList.add('on'); }
@@ -22248,8 +23115,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (q.type === 'singer') {
       var rs = judgeSingerAcc(q, med, db, ratios);
       var mixTx = ratios ? ratios.map(function (x) { return Math.round(x); }).join(' : ') : '—';
+      var tgt = (q.sh || (q.stage && q.stage.sh) || [25, 25, 25, 25]).map(function (v) { return Math.round(v); }).join(' : ');
       answerAcc(q, rs.acc, rs.acc >= 60 ? '닮았어요!' : '조금 더',
-        '가수 비중 <b>' + q.singer.mix.join(' : ') + '</b> vs 내 소리 <b>' + mixTx + '</b><br>' +
+        '가수 비중 <b>' + tgt + '</b> vs 내 소리 <b>' + mixTx + '</b><br>' +
         '공명 닮은 정도 <b>' + rs.mix + '</b> · 성량 <b>' + dbText(rs.db) + '</b> (' + rs.dbs + ') — 종합 <b>' + rs.acc + '</b>.', rs.acc < 50 && q.tries < 1);
       return;
     }
@@ -22325,6 +23193,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var prev = +rec.axis[Q.axis] || 0;
     rec.axis[Q.axis] = Math.max(prev, avg);
     rec.first[Q.axis] = Q.first;
+    writeLog(Q.axis, Math.max(prev, avg));      /* v8.23 — 그날 최고 점수 · 시도 횟수 */
     var ax = AXES.filter(function (x) { return x.id === Q.axis; })[0] || { name: '' };
     $('#dlV9PlSub').textContent = '결과';
     setDots();
@@ -22340,12 +23209,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<div class="sum-ring"><b>' + best + '</b><span>' + ax.name + ' 점수</span></div>' +
       '<h2>' + (best >= 60 ? ax.em + ' ' + ax.name + ' 클리어!' : '조금만 더!') + '</h2>' +
       '<p>5문제 중 <b>' + Q.first + '문제</b>를 좋은 점수로 통과했어요.' +
-        (lvUp ? '<br>난이도가 <b>L' + S.level + ' · ' + (LVNAME[S.level] || '') + '</b>로 올라갔어요.' : '') + '</p>' +
+        (lvUp ? '<br>' + ax.name + ' 난이도가 <b>L' + S.level + ' · ' + lvName(Q.axis, S.level) + '</b>로 올라갔어요.' : '') + '</p>' +
       '<div class="sum-chips"><span class="sum-chip">좋은 점수 ' + Q.first + '/5</span>' +
         '<span class="sum-chip">연속 ' + calcStreak() + '일</span>' +
         '<span class="sum-chip">L' + S.level + '</span></div>' +
       '<button class="sum-go" id="dlV9SumGo" type="button">데일리 홈으로</button>' +
-      '<span class="sum-note">60점 이상이면 이 축은 오늘 클리어 — 5축 모두 60점이면 데일리 완료!</span>' +
+      '<span class="sum-note">60점을 넘으면 이 축은 오늘 클리어 — 5축 모두 60점을 넘으면 데일리 완료!<br>' +
+        '연속일은 5축을 모두 넘긴 날부터 하루씩 쌓여요.</span>' +
       '</div>';
     $('#dlV9Body').innerHTML = html;
     sfx(best >= 60 ? 'clear' : 'ok');
@@ -22501,6 +23371,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   else init();
 
   /* ------------------------------------------------------------------ 검증용 */
+  try { migrateLog(); } catch (e) { /* noop */ }
+
   window.__DLV9 = {
     state: function () {
       return {
@@ -22524,7 +23396,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     record: function () { if (Q.cur) record(Q.cur); },
     tab: function (w) { showTab(w); },
     save: function () { save(); },
-    reset: function () { S = { v: 1, level: 1, days: {}, streak: 0, lastDone: '', weekPopped: '' }; save(); paintHome(); },
+    reset: function () { S = { v: 2, level: 1, days: {}, log: {}, streak: 0, lastDone: '', weekPopped: '' }; save(); paintHome(); },
     setDays: function (days) { S.days = days || {}; save(); paintHome(); },
     weekPop: function () { maybeWeekPop(); },
     axisNow: function () { return window.__DLV9.inAxisNow || ''; },
@@ -22537,12 +23409,31 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     tap: function () { if (!TAP.on) return false; tapHit(); return true; },
     micStat: function () { return { samples: MIC.samples.length, bands: MIC.bands.length, dbs: MIC.dbs.length, tapOn: TAP.on, taps: TAP.taps.length }; },
     judgeVoice: function (c, db) { return judgeVoiceAcc(Q.cur, c, db == null ? -20 : db, [28, 22, 32, 18]); },
-    judgeSinger: function (c, db) { return judgeSingerAcc(Q.cur, c, db == null ? -20 : db, Q.cur && Q.cur.singer ? Q.cur.singer.mix : [30, 24, 30, 16]); },
+    judgeSinger: function (c, db) { return judgeSingerAcc(Q.cur, c, db == null ? -20 : db, Q.cur && (Q.cur.sh || (Q.cur.stage && Q.cur.stage.sh)) || [30, 24, 30, 16]); },
     forceAcc: function (v) { if (!Q.cur) return false; answerAcc(Q.cur, Math.max(0, Math.min(100, +v || 0)), '테스트', '테스트 카드', false); return true; },
     setNoMic: function (v) { Q.noMic = !!v; return Q.noMic; },
     level: function (n) { S.level = Math.max(1, Math.min(4, +n || 1)); save(); paintHome(); return S.level; },
     worldCard: function () { return worldCard(); },
     nextQ: function () { var b = $('#dlV9Body .qfb-go'); if (b) { b.click(); return true; } return false; },
+    /* ---- v8.23 검증용 ---- */
+    singerInfo: function () {
+      var q = Q.cur; if (!q || q.type !== 'singer') return null;
+      return { sid: q.sid, clipId: q.clipId, sh: (q.sh || []).slice(), stage: q.stage && q.stage.short,
+        name: (singerMeta(q.sid) || {}).name, hasData: !!(window.YH_SINGER_CLIPS && window.YH_SINGER_CLIPS[q.clipId]) };
+    },
+    clipState: function () { return { id: CLIP.id, playing: !!CLIP.src, cached: Object.keys(CLIP.buf) }; },
+    playClip: function () { return Q.cur ? playSingerClip(Q.cur) : false; },
+    decodeClips: function (ids) {
+      return Promise.all((ids || Object.keys(window.YH_SINGER_CLIPS || {})).map(function (id) {
+        return clipBuf(id).then(function (b) { return [id, b ? b.numberOfChannels + 'ch/' + Math.round(b.duration * 100) / 100 + 's' : null]; });
+      }));
+    },
+    logState: function () { return JSON.parse(JSON.stringify(S.log)); },
+    openStat: function (tab) { openStat(); paintStat(tab || 'penta'); return true; },
+    histInfo: function () { return { tab: STAT.tab, series: histSeries(14) }; },
+    calDay: function (k) { paintCalDay(k); var h = $('#dlCalDay'); return h ? h.textContent : ''; },
+    levelSet: function (n) { S.level = Math.max(1, Math.min(4, +n || 1)); save(); return S.level; },
+    buildVoice: function (type, lv) { var q = buildVoiceQ(type || 'singer', lv || S.level, mulberry32(seedOf('t' + Math.random()))); return { type: q.type, sid: q.sid, clipId: q.clipId, sh: q.sh }; },
     theoryNow: function () { return !!$('#dlV9TheoryGo'); },
     tapPlan: function () { return { perf0: TAP.perf0, expect: TAP.expect.slice(), on: TAP.on, step: (Q.cur && Q.cur.pat) ? 60 / Q.cur.pat.bpm / 4 : 0 }; },
     fbText: function () { var c = $('#dlV9Body .qfb'); return c ? c.textContent : ''; },
@@ -30032,6 +30923,132 @@ document.addEventListener('click', function (e) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
   window.__WP = { data: data, paint: paint, show: function (c) { cur = c; paint(); } };
+})();
+</script>
+<!-- v8.23 · 어느 화면에서든 오른쪽 위에서 테마를 바꾼다 -->
+<div class="g-theme" id="gTheme" aria-label="테마 바꾸기">
+  <button class="g-tg" id="gThemeTg" type="button" aria-expanded="false" aria-label="테마 바꾸기">🎨</button>
+  <div class="g-pan" id="gThemePan">
+    <span class="g-nm" id="gThemeName">다크</span>
+    <input class="g-sl" id="gThemeSl" type="range" min="0" max="100" step="1" value="0" aria-label="테마 5단">
+  </div>
+</div>
+<script id="yhMicUtil">
+/* =========================================================================
+   v8.23 · 마이크 채널 유틸
+     · 기기에서 실제로 몇 채널이 들어왔는지 읽어 화면에 그대로 적는다 (모노를 스테레오라고 쓰지 않는다)
+     · 모노 버퍼는 재생 전에 좌우 같은 소리(듀얼 모노)로 펼친다 — 한쪽 스피커만 나오는 문제 방지
+     · 2채널인데 한쪽이 무음인 파일(모노를 스테레오로 잘못 감싼 경우)도 살아 있는 쪽을 양쪽에 보낸다
+     · WAV 로 내보낼 때는 들어온 채널 수 그대로 쓴다 (가짜 스테레오 금지 · 모노면 파일명에 mono)
+   ========================================================================= */
+(function () {
+  'use strict';
+  if (window.YH_MIC) return;
+
+  function upmixStereo(ctx, buf) {
+    if (!ctx || !buf) return buf;
+    if (buf.numberOfChannels >= 2) return buf;
+    var out = ctx.createBuffer(2, buf.length, buf.sampleRate);
+    var src = buf.getChannelData(0);
+    out.getChannelData(0).set(src);
+    out.getChannelData(1).set(src);
+    return out;
+  }
+
+  /* 살아 있는 채널 번호 — [0], [1], 또는 [0,1] */
+  function channelsAlive(buf) {
+    if (!buf || buf.numberOfChannels < 2) return [0];
+    var L = buf.getChannelData(0), R = buf.getChannelData(1);
+    var step = Math.max(1, Math.floor(L.length / 8000)), a = 0, b = 0, n = 0;
+    for (var i = 0; i < L.length; i += step) { a += L[i] * L[i]; b += R[i] * R[i]; n++; }
+    a = Math.sqrt(a / Math.max(1, n)); b = Math.sqrt(b / Math.max(1, n));
+    if (b < a * 0.02) return [0];
+    if (a < b * 0.02) return [1];
+    return [0, 1];
+  }
+
+  /* 재생용 — 모노/한쪽 무음이면 좌우 같은 소리로. 이미 정상 스테레오면 그대로 둔다 */
+  function playable(ctx, buf) {
+    if (!ctx || !buf) return buf;
+    if (buf.numberOfChannels < 2) return upmixStereo(ctx, buf);
+    var ch = channelsAlive(buf);
+    if (ch.length === 2) return buf;
+    var out = ctx.createBuffer(2, buf.length, buf.sampleRate);
+    var src = buf.getChannelData(ch[0]);
+    out.getChannelData(0).set(src);
+    out.getChannelData(1).set(src);
+    return out;
+  }
+
+  function trackChannels(stream, node) {
+    var n = 0;
+    try {
+      var tr = stream && stream.getAudioTracks && stream.getAudioTracks()[0];
+      var st = tr && tr.getSettings ? tr.getSettings() : {};
+      if (st && st.channelCount) n = +st.channelCount;
+    } catch (e) { /* noop */ }
+    if (!n) { try { if (node && node.channelCount) n = +node.channelCount; } catch (e) { /* noop */ } }
+    return n || 1;
+  }
+
+  function label(n) { return n >= 2 ? '🎙️ 스테레오 ' + n + 'ch' : '🎙️ 모노 1ch'; }
+
+  /* 마이크 열기 — 먼저 스테레오를 '희망'으로 요청하고, 안 되면 모노로 다시 요청한다.
+     실제 들어온 채널 수는 스트림의 트랙 설정에서 읽는다. */
+  function open(o) {
+    o = o || {};
+    var base = {
+      echoCancellation: !!o.echo,
+      noiseSuppression: !!o.ns,
+      autoGainControl: !!o.agc
+    };
+    function ask(c) { return navigator.mediaDevices.getUserMedia({ audio: c, video: false }); }
+    var want = {};
+    for (var k in base) want[k] = base[k];
+    want.channelCount = { ideal: 2 };
+    return ask(want).catch(function () {
+      var fb = {};
+      for (var k2 in base) fb[k2] = base[k2];
+      fb.channelCount = 1;
+      return ask(fb);
+    }).then(function (st) {
+      var n = trackChannels(st, null);
+      return { stream: st, channels: n, stereo: n >= 2, label: label(n) };
+    });
+  }
+
+  /* WAV — 들어온 채널 그대로. 모노면 1채널로 쓴다. */
+  function encodeWav(buf) {
+    var chs = buf.numberOfChannels >= 2 ? 2 : 1;
+    var alive = channelsAlive(buf);
+    if (chs === 2 && alive.length < 2) chs = 1;         /* 한쪽 무음 → 모노로 정직하게 */
+    var idx = [];
+    if (chs === 2) { idx = [0, 1]; }
+    else { idx = [buf.numberOfChannels >= 2 ? alive[0] : 0]; }
+    var n = buf.length, sr = buf.sampleRate;
+    var chans = idx.map(function (c) { return buf.getChannelData(c); });
+    var ab = new ArrayBuffer(44 + n * 2 * chs), dv = new DataView(ab);
+    function put(o2, t) { for (var i = 0; i < t.length; i++) dv.setUint8(o2 + i, t.charCodeAt(i)); }
+    put(0, 'RIFF'); dv.setUint32(4, 36 + n * 2 * chs, true); put(8, 'WAVE');
+    put(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, chs, true);
+    dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2 * chs, true);
+    dv.setUint16(32, 2 * chs, true); dv.setUint16(34, 16, true);
+    put(36, 'data'); dv.setUint32(40, n * 2 * chs, true);
+    var off = 44;
+    for (var i2 = 0; i2 < n; i2++) {
+      for (var c2 = 0; c2 < chs; c2++) {
+        var v = Math.max(-1, Math.min(1, chans[c2][i2]));
+        dv.setInt16(off, v < 0 ? v * 0x8000 : v * 0x7fff, true);
+        off += 2;
+      }
+    }
+    return { blob: new Blob([ab], { type: 'audio/wav' }), channels: chs, mono: chs === 1, name: chs === 1 ? 'mono' : 'stereo' };
+  }
+
+  window.YH_MIC = {
+    open: open, upmixStereo: upmixStereo, playable: playable, channelsAlive: channelsAlive,
+    encodeWav: encodeWav, label: label, trackChannels: trackChannels
+  };
 })();
 </script>
 </body>
