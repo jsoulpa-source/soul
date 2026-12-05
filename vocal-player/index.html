@@ -26607,12 +26607,29 @@ document.addEventListener('click', function (e) {
     var r = document.getElementById('recRoot');
     return !!r && !r.hidden;
   }
+  /* 홈(모드 선택) 화면이 앞에 서 있으면 걷어 내고 플레이어로 들어간다 */
+  function enterPlayer() {
+    var hs = document.getElementById('homeScreen');
+    if (!hs || hs.hidden) return;
+    hs.hidden = true;
+    try { window.dispatchEvent(new Event('resize')); } catch (e) { /* noop */ }
+  }
+  function tidyEmptyCopy() {
+    var em = document.getElementById('recEmpty');
+    if (!em) return;
+    if (em.innerHTML.indexOf('내 목소리 저장') >= 0) {
+      em.innerHTML = em.innerHTML.split('💾 내 목소리 저장').join('🎵 플레이어에 추가')
+                                   .split('내 목소리 저장').join('플레이어에 추가');
+    }
+  }
   function openVoices(tries) {
     tries = tries == null ? 22 : tries;
+    enterPlayer();
     var b = recTab();
     if (b && !recViewOpen()) {
       try { b.click(); } catch (e) { /* noop */ }
     }
+    tidyEmptyCopy();
     if (recViewOpen() || tries <= 0) return;
     setTimeout(function () { openVoices(tries - 1); }, 160);
   }
