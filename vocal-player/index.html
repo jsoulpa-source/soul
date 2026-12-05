@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.24-2026-12-07-celeb-sequence-axis-stamps">
-<meta name="app-build" content="v8.24-2026-12-07-celeb-sequence-axis-stamps">
+<meta name="build" content="v8.26-2026-12-07-chord-hints">
+<meta name="app-build" content="v8.26-2026-12-07-chord-hints">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3125,6 +3125,38 @@ html[data-theme="light"] .v9s-note{color:#8a7bab}
   .cb-num{font-size:44px}
   .cb-rays{width:420px; height:420px; margin:-210px 0 0 -210px}
 }
+/* ===== v8.26 · 화음 힌트 말풍선 ===== */
+#dailyRoot #dlV9 .qz{position:relative}
+.qz-hintbtn{flex:none; min-height:38px; padding:0 12px; border-radius:12px; cursor:pointer; font-family:inherit;
+  font-size:11.5px; font-weight:900; color:#5a4415; background:#fff7df; border:1px solid #e0bd63}
+.qz-hintpop{position:absolute; left:12px; right:12px; top:46px; z-index:40; padding:10px 12px;
+  border-radius:14px; font-size:11.5px; font-weight:800; line-height:1.5; color:#2a2016;
+  background:#fffaf0; border:1px solid #e0bd63; box-shadow:0 18px 38px -22px rgba(60,40,0,.6);
+  opacity:0; transform:translateY(6px); transition:opacity .12s ease, transform .12s ease; cursor:pointer}
+.qz-hintpop.in{opacity:1; transform:none}
+.qz-hintpop b{color:#8a5a12}
+.sum-badge{display:inline-block; margin:6px 0 2px; padding:5px 11px; border-radius:999px; font-size:10.5px;
+  font-weight:900; color:#2a1d05; background:linear-gradient(150deg,#fbe9b8,#e2bf6a); border:1px solid #e0bd63}
+/* ===== v8.25 · 보기 2줄(영어 크게 + 한국어 작게) ===== */
+#dailyRoot #dlV9 .qz-opt.sub{min-height:62px; padding:9px 8px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:2px}
+#dailyRoot #dlV9 .qz-opt.sub b{font-size:16px; font-weight:900; letter-spacing:-.01em; line-height:1.15}
+#dailyRoot #dlV9 .qz-opt.sub em{font-size:10.5px; font-weight:800; opacity:.72; letter-spacing:-.01em}
+@media (max-width:559px){
+  #dailyRoot #dlV9 .qz-opt.sub{min-height:58px}
+  #dailyRoot #dlV9 .qz-opt.sub b{font-size:15px}
+  #dailyRoot #dlV9 .qz-opt.sub em{font-size:10px}
+}
+/* ===== v8.25 · 피드백 카드의 다시 듣기 · 재도전 ===== */
+.qfb-listen-row{display:flex; gap:6px; margin-top:9px; flex-wrap:wrap}
+.qfb-listen-row button{flex:1 1 auto; min-height:38px; border-radius:11px; font-family:inherit;
+  font-size:11.5px; font-weight:900; cursor:pointer; letter-spacing:-.02em}
+.qfb-listen{background:var(--d-study,#fbf7ee) !important; color:#3a2a12 !important;
+  border:1px solid rgba(201,164,78,.5) !important}
+.qfb-listen.on{background:linear-gradient(150deg,#fbe9b8,#e2bf6a) !important}
+.qfb-again{background:rgba(255,255,255,.72) !important; color:#5a4415 !important;
+  border:1px solid rgba(201,164,78,.45) !important}
+.qz-play:disabled{opacity:.5}
 /* ===== v8.24 · 5축 도장 — 완료/진행/미완료를 형태로 ===== */
 #dailyRoot .dlv9-axis{position:relative; overflow:visible}
 #dailyRoot .dlv9-axis.done{
@@ -7488,7 +7520,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.24</span>
+      <span class="buildtag" id="buildTag">v8.26</span>
     </div>
   </header>
 
@@ -7931,7 +7963,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.24 · 📚 데일리 v9 · 🎤 실제 가수 클립 · 🏅 5축 도장</div>
+    <div class="hm-foot">v8.25 · 📚 데일리 v9 · 🎤 실제 가수 클립 · 🔁 다시 듣기</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -20840,6 +20872,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var L = S.log[date || todayKey()];
     return (L && L.level) ? String(L.level) : '';
   }
+  function writeLogRetry(axis) {
+    var L = S.log[todayKey()] || (S.log[todayKey()] = { tries: 0 });
+    L.attempts = Math.round(+L.attempts || 0) + 1;
+    L.n = L.n || {};
+    L.n[axis] = Math.round(+L.n[axis] || 0);
+    save();
+  }
   function writeLog(axis, score) {
     var k = todayKey(), L = S.log[k];
     if (!L) L = S.log[k] = { tries: 0 };
@@ -21864,6 +21903,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     maj9: '메이저 나인스', min9: '마이너 나인스', dom9: '도미넌트 나인스',
     add9: '애드 나인', sus4: '서스포', six: '식스', dim7: '감 칠'
   };
+  /* v8.25 — 보기는 영어를 크게, 한국어를 작게 */
+  var CHEN = { maj: 'maj', min: 'm', dim: 'dim', aug: 'aug', maj7: 'maj7', min7: 'm7',
+    dom7: '7', m7b5: 'm7♭5', maj9: 'Maj9', min9: 'm9', dom9: '9', add9: 'add9',
+    sus4: 'sus4', six: '6', dim7: 'dim7' };
   var CHSUF = {
     maj: '', min: 'm', dim: 'dim', aug: 'aug', maj7: 'M7', min7: 'm7', dom7: '7',
     m7b5: 'm7♭5', maj9: 'M9', min9: 'm9', dom9: '9', add9: 'add9', sus4: 'sus4', six: '6', dim7: 'dim7'
@@ -22095,6 +22138,29 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   function dbText(db) { return (db == null || !isFinite(db)) ? '—' : (db > 0 ? '+' : '') + db.toFixed(1) + ' dB'; }
 
+  function koOfMidi(m) { return KO[pc(m)]; }
+  function notePair(m) { var k = koOfMidi(m), e = ENN[pc(m)]; return k === e ? k : k + '(' + e + ')'; }
+  function chordHint(q, stage) {
+    if (!q || q.axis !== 'chord') return '';
+    var notes = q.chord || q.play || [];
+    var root = notes.length ? notes[0] : 60;
+    if (stage === 1) {
+      return q.type === 'missing'
+        ? ('구성음은 <b>' + notes.map(notePair).join(' · ') + '</b> — 그중 하나가 빠져 있어요')
+        : ('근음은 <b>' + koOfMidi(root) + '(' + ENN[pc(root)] + ')</b>예요');
+    }
+    if (q.type === 'missing') {
+      return '이 화음은 <b>' + notes.map(notePair).join(' · ') + '</b> · 울린 음은 ' + Math.max(1, notes.length - 1) + '개';
+    }
+    var extra = '';
+    try {
+      var iv = CH[q.ctype || 'maj'] || [];
+      if (iv[1] === 3) extra = ' · 단3도 (m)'; else if (iv[1] === 4) extra = ' · 장3도 (M)';
+    } catch (e) { /* noop */ }
+    return '<b>' + chordName(root, q.ctype || 'maj') + '</b> = ' +
+      notes.map(function (m, i) { return i === 0 ? '<b>' + notePair(m) + '</b>' : notePair(m); }).join(' · ') + extra;
+  }
+
   /* ---------------- 화음 문제 만들기 ---------------- */
   function buildChordQ(type, lv, rnd) {
     var conf = CHORDS_BY_LV[lv] || CHORDS_BY_LV[1];
@@ -22108,9 +22174,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (type === 'quality') {
       var others = (CHORDS_BY_LV[lv] || CHORDS_BY_LV[1]).types.filter(function (t) { return t !== type_; });
       var opts = [type_].concat(shuffled(others, rnd).slice(0, 3));
-      var labels = shuffled(opts, rnd).map(function (t) { return { label: CHNAME[t] }; });
+      var labels = shuffled(opts, rnd).map(function (t) { return { label: CHEN[t] || t, sub: CHNAME[t] }; });
       q.options = labels;
-      q.ans = labels.map(function (o) { return o.label; }).indexOf(CHNAME[type_]);
+      q.ans = labels.map(function (o) { return o.sub; }).indexOf(CHNAME[type_]);
       q.prompt = '이 화음은 어떤 화음일까요?';
       q.sub = inv ? '전위된 화음이에요 — 맨 아래 음이 근음이 아닐 수 있어요' : '음을 하나씩 쌓아 올려 들려줘요';
       q.explain = '이 화음은 <b>' + chordName(root, type_) + '</b> (' + CHNAME[type_] + ') — ' +
@@ -22125,7 +22191,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         if (names.indexOf(nm) < 0 && alts.indexOf(nm) < 0) alts.push(nm);
       }
       var all = shuffled([names[0]].concat(alts), rnd);
-      q.options = all.map(function (n) { return { label: n }; });
+      q.options = all.map(function (n) { return { label: n, sub: '' }; });
       q.ans = all.indexOf(names[0]);
       q.prompt = '이 코드의 이름은?';
       q.sub = '근음 + 화음 종류를 함께 들어 보세요';
@@ -22500,7 +22566,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       kick: '🎯 음정 · 이론 1장', title: '같은 음, 반음, 그리고 옥타브',
       paras: [
         '두 소리가 <b>같은 높이</b>면 하나로 겹쳐 들려요. 조금만 어긋나면 ‘삐—’ 하고 흔들려요.',
-        '가장 가까운 이웃이 <b>반음</b>(도–도♯), 두 칸이 <b>온음</b>(도–레). 이 차이를 귀로 구분하는 게 음정의 시작이에요.',
+        '가장 가까운 이웃이 <b>반음</b> (semitone, 도–도♯), 두 칸이 <b>온음</b> (whole tone, 도–레). 이 차이를 귀로 구분하는 게 음정의 시작이에요.',
         '같은 이름의 도라도 <b>1옥·2옥·3옥</b>은 높이가 한 옥타브씩 달라요.'
       ],
       eg: [['oct', '🔊 1옥→2옥→3옥 도'], ['half', '🔊 반음 (도–도♯)'], ['whole', '🔊 온음 (도–레)']],
@@ -22511,7 +22577,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       paras: [
         '음을 <b>3도씩 쌓으면</b> 화음이 돼요. 맨 아래가 <b>근음</b>, 그 위가 <b>3음·5음</b>이에요.',
         '3음이 반음 내려가면 <b>단3화음</b> — 세 음은 그대로인데 색이 확 어두워져요.',
-        '7음·9음을 더 얹으면 <b>세븐스·나인스</b>. 재즈와 R&amp;B의 색이 여기서 나와요.'
+        '7음·9음을 더 얹으면 <b>세븐스·나인스</b> (7th·9th). 재즈와 R&amp;B의 색이 여기서 나와요.'
       ],
       eg: [['maj', '🔊 장3화음 (도미솔)'], ['min', '🔊 단3화음 (도미b솔)'], ['dom7', '🔊 세븐스 (도미솔시b)']],
       fig: 'chord'
@@ -22676,7 +22742,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<h2 class="qz-q">' + q.prompt + '<small>' + q.sub + '</small></h2>' +
       (q.listen === false ? '' :
         '<div class="qz-listen"><button class="qz-play" id="qzPlay" type="button">🔊 듣기</button>' +
+        (q.axis === 'chord' ? '<button class="qz-hintbtn" id="qzHintBtn" type="button">💡 힌트</button>' : '') +
         '<span class="qz-note" id="qzNote">' + (noteTx || '한 번 들어 보고 골라요') + '</span></div>') +
+      (q.axis === 'chord' ? '<div class="qz-hintpop" id="qzHintPop" hidden></div>' : '') +
       (q.world ? '<details class="wq-src"><summary>📖 지문 다시 보기</summary><p>' + q.world.body + '</p></details>' : '') +
       '<div class="qz-opts' + (q.cols === 1 ? ' one' : '') + '">' + opts + '</div></div>';
   }
@@ -22882,6 +22950,23 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       }
       playQuestion(q);
     });
+    var hb = $('#qzHintBtn');
+    if (hb) hb.addEventListener('click', function (e) {
+      e.preventDefault();
+      q.hint = Math.min(2, (+q.hint || 0) + 1);
+      Q.hints = (+Q.hints || 0) + 1;
+      hb.textContent = '💡 힌트 ' + q.hint + '/2';
+      var pop = $('#qzHintPop');
+      if (pop) {
+        pop.innerHTML = chordHint(q, q.hint);
+        pop.hidden = false;
+        pop.classList.remove('in'); void pop.offsetWidth; pop.classList.add('in');
+        clearTimeout(Q.hintT);
+        Q.hintT = setTimeout(function () { pop.classList.remove('in'); pop.hidden = true; }, 3000);
+      }
+    });
+    var popEl = $('#qzHintPop');
+    if (popEl) popEl.addEventListener('click', function () { popEl.classList.remove('in'); popEl.hidden = true; });
     var sing = $('#qzSing');
     if (sing) sing.addEventListener('click', function () { record(q); });
     var alt = $('#qzNoMic');
@@ -22907,6 +22992,33 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   function answerChoice(q, idx) {
     if (Q.busy) return;
+    if (q.hint) {
+      Q.busy = true;
+      $$('#dlV9Body .qz-opt').forEach(function (b, i) {
+        b.disabled = true;
+        if (i === q.ans) b.classList.add('ok');
+        if (i === idx) b.classList.add('no');
+      });
+      hintVoid(q);
+      q.score = 0; Q.solved++;
+      sfx('no'); setChar('no');
+      fb(false, 0, '힌트를 봤어요', '힌트를 본 문제는 이번에 인정되지 않아요 — 이 문제는 뒤에서 한 번 더 나와요.', q);
+      return;
+    }
+    if (q.__retry) {                      /* v8.25 — 재도전은 연습: 점수·문제 수에 영향 없음 */
+      Q.busy = true;
+      var okr = idx === q.ans;
+      $$('#dlV9Body .qz-opt').forEach(function (b, i) {
+        b.disabled = true;
+        if (i === q.ans) b.classList.add('ok');
+        if (i === idx && !okr) b.classList.add('no');
+      });
+      if (okr) sfx('ok'); else sfx('no');
+      q.__retry = false;
+      Q.busy = false;
+      fbQ(okr, q, '연습 성공!', '이번엔 맞았어요 — 귀로 한 번 더 익혀 두면 오래 남아요.', true);
+      return;
+    }
     Q.busy = true;
     $$('#dlV9Body .qz-opt').forEach(function (b) { b.disabled = true; });
     var ok = idx === q.ans;
@@ -22970,7 +23082,20 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return { acc: Math.round(0.7 * m + 0.3 * d), pitch: 0, dbs: Math.round(d), mix: Math.round(m), cents: cents, db: db };
   }
 
+  function hintVoid(q) {
+    if (!q || !q.hint) return false;
+    q.hint = 0;
+    if (!q.requeued) { q.requeued = true; Q.queue.push(q); }
+    return true;
+  }
+
   function answerAcc(q, acc, title, body, retry) {
+    if (hintVoid(q)) {
+      Q.lastOk = false; q.score = 0; Q.solved++;
+      sfx('no'); setChar('no');
+      fb(false, 0, '힌트를 봤어요', '힌트를 본 문제는 이번에 인정되지 않아요 — 이 문제는 뒤에서 한 번 더 나와요.', q);
+      return;
+    }
     Q.lastOk = acc >= 60;
     q.score = acc;
     Q.scores.push(acc);
@@ -22984,10 +23109,31 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   /* ---------------- 피드백 카드 ---------------- */
+  /* v8.25 — 점수 없는 '연습' 피드백 */
+  function fbQ(ok, q, title, body, practice) {
+    var body_ = $('#dlV9Body .qz') || $('#dlV9Body');
+    var card = document.createElement('div');
+    card.className = 'qfb ' + (ok ? 'ok' : 'no');
+    card.innerHTML = '<div class="qfb-h"><b>' + (ok ? '✓ ' : '✗ ') + title + '</b><span>' +
+      (practice ? '연습' : '') + '</span></div><p>' + body + '</p>' +
+      '<div class="qfb-listen-row"><button class="qfb-listen" type="button">🔊 다시 듣기</button>' +
+      (!ok ? '<button class="qfb-again" type="button">🔁 다시 듣고 다시 풀기</button>' : '') + '</div>' +
+      '<button class="qfb-go" type="button">다음 문제 →</button>';
+    body_.appendChild(card);
+    card.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    var lis = card.querySelector('.qfb-listen');
+    if (lis) lis.addEventListener('click', function () { playQuestion(q); });
+    var ag = card.querySelector('.qfb-again');
+    if (ag) ag.addEventListener('click', function () { q.__retry = true; Q.busy = false; renderQuestion(q); });
+    var go = card.querySelector('.qfb-go');
+    go.addEventListener('click', function () { Q.busy = false; nextQuestion(); });
+  }
+
   function fb(ok, pts, title, body, q, retry) {
     var sb = $('#qzSing');
     if (sb) { sb.disabled = true; sb.classList.remove('on'); setSingBtn(sb, '내 보기', ''); }
-    var pb = $('#qzPlay'); if (pb) pb.disabled = true;
+    var pb = $('#qzPlay');
+    if (pb) { pb.disabled = false; pb.classList.remove('busy'); pb.textContent = '🔊 다시 듣기'; }   /* v8.25 — 답을 골라도 계속 들을 수 있다 */
     var ab = $('#qzNoMic'); if (ab) ab.style.display = 'none';
     var hb = $('#qzHint');
     if (hb) hb.innerHTML = ok ? '좋아요 — 다음으로!' : (retry ? '이 문제는 뒤에서 한 번 더 나와요.' : '괜찮아요 — 다음으로.');
@@ -22998,9 +23144,27 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       (ok ? '<img class="qfb-face" src="img/singers/eden-smile.webp" alt="">' : '') +
       '<b>' + (ok ? '✓ ' : '✗ ') + title + '</b><span>' + (ok ? '+' + pts + '점' : '다음에 다시') + '</span></div>' +
       '<p>' + body + '</p>' +
+      '<div class="qfb-listen-row">' +
+        '<button class="qfb-listen" type="button">' + (ok ? '🔊 한 번 더 듣기' : '🔊 다시 듣기') + '</button>' +
+        (!ok ? '<button class="qfb-again" type="button">🔁 다시 듣고 다시 풀기</button>' : '') +
+      '</div>' +
       '<button class="qfb-go" type="button">' + (ok ? (Q.solved >= 5 ? '결과 보기' : '다음 문제 →') : '다음 문제 →') + '</button>';
     body_.appendChild(card);
     card.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    var lis = card.querySelector('.qfb-listen');
+    if (lis) lis.addEventListener('click', function () {
+      lis.classList.add('on');
+      setTimeout(function () { lis.classList.remove('on'); }, 620);
+      playQuestion(q);
+    });
+    var ag = card.querySelector('.qfb-again');
+    if (ag) ag.addEventListener('click', function () {
+      /* 같은 문제를 새로 풀기 — 이미 잡은 점수는 그대로 두고 연습만 다시 */
+      q.__retry = true;
+      try { writeLogRetry(Q.axis); } catch (e) { /* noop */ }
+      Q.busy = false;
+      renderQuestion(q);
+    });
     var goBtn = card.querySelector('.qfb-go');
     goBtn.addEventListener('click', function () {
       if (goBtn.__done) return;
@@ -23017,7 +23181,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function startAxis(id) {
     var a = AXES.filter(function (x) { return x.id === id; })[0];
     if (!a || !a.ready) { toast('이 축은 준비 중이에요'); return; }
-    Q.on = true; Q.axis = id; Q.solved = 0; Q.scores = []; Q.first = 0; Q.busy = false; Q.cover = false;
+    Q.on = true; Q.axis = id; Q.solved = 0; Q.scores = []; Q.first = 0; Q.busy = false; Q.cover = false; Q.hints = 0;
     Q.queue = buildAxisSession(id, S.level);
     Q.cur = null;
     window.__DLV9.inAxisNow = id;
@@ -23347,10 +23511,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<h2>' + (best >= 60 ? ax.em + ' ' + ax.name + ' 클리어!' : '조금만 더!') + '</h2>' +
       '<p>5문제 중 <b>' + Q.first + '문제</b>를 좋은 점수로 통과했어요.' +
         (lvUp ? '<br>' + ax.name + ' 난이도가 <b>L' + S.level + ' · ' + lvName(Q.axis, S.level) + '</b>로 올라갔어요.' : '') + '</p>' +
-      '<div class="sum-chips"><span class="sum-chip">좋은 점수 ' + Q.first + '/5</span>' +
+      '<div class="sum-chips"><span class="sum-chip">좋은 점수 ' + Q.first + '/5' + (Q.hints ? ' (힌트 ' + Q.hints + '문제)' : '') + '</span>' +
         '<span class="sum-chip">연속 ' + calcStreak() + '일</span>' +
         '<span class="sum-chip">L' + S.level + '</span></div>' +
       '<button class="sum-go" id="dlV9SumGo" type="button">데일리 홈으로</button>' +
+      ((Q.first >= 5 && !Q.hints) ? '<div class="sum-badge">🏅 노힌트 올클리어</div>' : '') +
       '<span class="sum-note">60점을 넘으면 이 축은 오늘 클리어 — 5축 모두 60점을 넘으면 데일리 완료!<br>' +
         '연속일은 5축을 모두 넘긴 날부터 하루씩 쌓여요.</span>' +
       '</div>';
