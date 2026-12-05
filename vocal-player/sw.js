@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.24 · 완료 연출·5축 도장 · 실제 가수 클립 · 점수 기록·추이 · 5테마 스냅 · 마이크 채널)
+/* 연호 스튜디오 — 서비스워커 (v8.28 · 완료 연출·5축 도장 · 실제 가수 클립 · 점수 기록·추이 · 5테마 스냅 · 마이크 채널)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.27-2026-12-07-retry-reshuffle';
+const CACHE = 'yh-studio-v8.28-2026-12-06-listen-score-hint-arp-celeb';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -60,7 +60,8 @@ const BAND = [
 ];
 
 /* v8.23 · 🎙️ 실제 가수 보컬 클립 40개 (base64 MP3 · 약 660KB) — 오프라인에서도 들리게 미리 받아 둔다 */
-const CLIPS = ['audio/singer-clips.js'];
+/* v8.28 · 🔔 미리 렌더링한 UI 효과음(base64 MP3 · 약 100KB) — 첫 버튼부터 늦지 않게 미리 받아 둔다 */
+const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js'];
 
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
