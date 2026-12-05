@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.21 · 데일리 레슨 v9 1단계 — 캐릭터 무대 · 5축 · 음정 퀴즈 · 골드 연속일)
+/* 연호 스튜디오 — 서비스워커 (v8.23 · 실제 가수 클립 · 점수 기록·추이 · 5테마 스냅 · 마이크 채널)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.22-2026-12-06-daily-v9-stage2';
+const CACHE = 'yh-studio-v8.23-2026-12-07-real-clips-history-themes';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -59,6 +59,9 @@ const BAND = [
   'img/band/chorus.webp'
 ];
 
+/* v8.23 · 🎙️ 실제 가수 보컬 클립 40개 (base64 MP3 · 약 660KB) — 오프라인에서도 들리게 미리 받아 둔다 */
+const CLIPS = ['audio/singer-clips.js'];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -99,7 +102,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }
