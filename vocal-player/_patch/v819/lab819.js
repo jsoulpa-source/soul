@@ -247,13 +247,12 @@
   }
   function addListen(f) {
     if (!f || !f.row) return;
-    var host = f.row.parentElement;
-    if (!host) return;
+    var row = f.row;
     /* 다른 곳에 남은 버튼은 정리 (한 번만 뜨게) */
     A('.v819-listen').forEach(function (x) {
-      if (!host.contains(x) && x.parentNode) x.parentNode.removeChild(x);
+      if (!row.contains(x) && x.parentNode) x.parentNode.removeChild(x);
     });
-    if (host.querySelector('.v819-listen')) return;
+    if (row.querySelector('.v819-listen')) return;
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'v819-listen';
@@ -268,7 +267,15 @@
       if (ok) flash(b, '🔊 가수 소리 재생 중…', true);
       else flash(b, '가수 소리를 찾지 못했어요');
     }, true);
-    try { host.insertBefore(b, f.row); } catch (e) { /* noop */ }
+    /* 시작·끄기 버튼줄의 첫 칸으로 — 한 줄을 다 쓰고 그 아래에 두 버튼이 오게 */
+    try {
+      var cs = getComputedStyle(row);
+      if (cs && cs.display.indexOf('flex') >= 0 && cs.flexWrap === 'nowrap') row.style.flexWrap = 'wrap';
+    } catch (e) { /* noop */ }
+    try {
+      if (row.firstChild) row.insertBefore(b, row.firstChild);
+      else row.appendChild(b);
+    } catch (e) { /* noop */ }
   }
 
   /* ------------------------------------ ③ 스튜디오 — 가수 클립 머리 정리 */
