@@ -141,6 +141,107 @@
     background:#FFF3EF;border:1px solid #FFD9CF;border-radius:14px;padding:9px 11px;
   }
   .msg.on{display:block}
+
+  /* ───────── 연습(풀스크린) 모드 ───────── */
+  .pbar{
+    position:fixed; top:0; left:0; right:0; z-index:7; display:none;
+    justify-content:space-between; align-items:flex-start; pointer-events:none;
+    padding:calc(env(safe-area-inset-top,0px) + 9px) calc(env(safe-area-inset-right,0px) + 10px)
+            9px calc(env(safe-area-inset-left,0px) + 10px);
+  }
+  body.practice .pbar{display:flex}
+  .pbtn{
+    pointer-events:auto; width:46px; height:46px; min-width:44px; min-height:44px;
+    border-radius:50%; border:1px solid rgba(255,255,255,.24);
+    background:rgba(14,8,26,.52); color:#fff; cursor:pointer;
+    display:grid; place-items:center; padding:0; font-family:inherit;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    box-shadow:0 4px 14px rgba(0,0,0,.32); transition:transform .12s, background .15s;
+  }
+  .pbtn:active{transform:scale(.93); background:rgba(40,26,64,.72)}
+  .pbtn svg{width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round}
+
+  body.practice{overflow:hidden; background:#07040F; overscroll-behavior:none}
+  body.practice .app{display:block; max-width:none; padding:0}
+  body.practice header,
+  body.practice .cta,
+  body.practice .note{display:none}
+  body.practice .stage-card{
+    position:fixed; inset:0; z-index:1; padding:0; margin:0;
+    border-radius:0; background:#07040F; box-shadow:none;
+  }
+  body.practice #stage{width:100%; height:100%; border-radius:0; background:#07040F}
+  body.practice .badge{display:none !important}
+  body.practice .beats{
+    top:calc(env(safe-area-inset-top,0px) + 13px); right:auto; left:50%;
+    transform:translateX(-50%); z-index:5;
+    background:rgba(14,8,26,.5); border-color:rgba(255,255,255,.18);
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); box-shadow:0 4px 12px rgba(0,0,0,.3);
+  }
+  body.practice .beats i{background:rgba(255,255,255,.32)}
+  body.practice .beats i.hit{background:#FFD479}
+  body.practice .bpm{color:rgba(255,255,255,.68)}
+
+  body.practice .feedback{
+    position:fixed; left:0; right:0; z-index:3; pointer-events:none;
+    bottom:calc(env(safe-area-inset-bottom,0px) + 14px);
+    background:transparent; box-shadow:none; padding:0 14px;
+  }
+  body.practice .fb-label{display:none}
+  body.practice .fb-line{
+    height:auto; min-height:40px; justify-content:center; text-align:center;
+    font-size:clamp(20px,5.4vw,27px); line-height:1.24; padding:2px 8px; color:#fff;
+    text-shadow:0 2px 12px rgba(0,0,0,.72), 0 0 3px rgba(0,0,0,.55);
+  }
+  body.practice .fb-line.good{color:#7CF0D2}
+  body.practice .chips{gap:6px; margin-top:5px; opacity:.92; max-width:340px; margin-left:auto; margin-right:auto}
+  body.practice .chip{
+    background:rgba(10,6,22,.42); border-color:rgba(255,255,255,.14); border-radius:11px;
+    padding:4px 3px 5px; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  }
+  body.practice .chip b{font-size:13px}
+  body.practice .chip span{font-size:9px; color:rgba(255,255,255,.62)}
+  body.practice .chip .bar{height:3px; background:rgba(255,255,255,.2); margin-top:4px}
+
+  body.practice .msg{
+    position:fixed; left:12px; right:12px; z-index:6;
+    top:calc(env(safe-area-inset-top,0px) + 66px);
+    background:rgba(22,12,34,.9); color:#FFD9CE; border-color:rgba(255,150,130,.4);
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  }
+
+  body.practice .controls{
+    display:none; position:fixed; left:0; right:0; bottom:0; z-index:9;
+    background:#fff; border-radius:22px 22px 0 0; margin:0;
+    padding:12px 14px calc(env(safe-area-inset-bottom,0px) + 16px);
+    box-shadow:0 -12px 34px rgba(0,0,0,.5); max-height:74dvh; overflow:auto;
+  }
+  body.practice.settings-open .controls{display:flex}
+  .panel-title{display:none}
+  body.practice .controls .panel-title{
+    display:flex; align-items:center; justify-content:space-between;
+    font-size:13px; font-weight:800; color:var(--ink-soft); padding:0 2px 2px;
+  }
+  .panel-title button{
+    border:0; background:transparent; font-family:inherit; font-size:12px; font-weight:800;
+    color:var(--purple); padding:6px 8px; cursor:pointer; border-radius:10px;
+  }
+  #sheetScrim{
+    position:fixed; inset:0; z-index:8; display:none; background:rgba(4,2,10,.48);
+    -webkit-backdrop-filter:blur(1px); backdrop-filter:blur(1px);
+  }
+  body.practice.settings-open #sheetScrim{display:block}
+
+  #toast{
+    position:fixed; left:50%; z-index:12; transform:translate(-50%, 14px);
+    bottom:calc(env(safe-area-inset-bottom,0px) + 132px);
+    max-width:min(88vw, 340px); width:max-content;
+    background:rgba(22,14,34,.92); color:#F3ECFF; border:1px solid rgba(255,255,255,.16);
+    border-radius:14px; padding:10px 14px; font-size:12.5px; font-weight:700; line-height:1.45;
+    text-align:center; box-shadow:0 10px 26px rgba(0,0,0,.4);
+    opacity:0; pointer-events:none; transition:opacity .22s, transform .22s;
+  }
+  #toast.on{opacity:1; transform:translate(-50%, 0)}
 </style>
 </head>
 <body>
@@ -172,7 +273,11 @@
     </div>
   </div>
 
-  <div class="controls">
+  <div class="controls" id="controls">
+    <div class="panel-title">
+      <span>연습 설정</span>
+      <button type="button" id="panelClose">닫기</button>
+    </div>
     <div class="row">
       <span class="lab">속도</span>
       <div class="seg" id="speedSeg">
@@ -215,6 +320,17 @@
   </p>
 </div>
 
+<div class="pbar" id="pbar">
+  <button class="pbtn" id="settingsBtn" type="button" aria-label="연습 설정" title="연습 설정">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h6M14 8h6M4 16h10M18 16h2"/><circle cx="12" cy="8" r="2.2"/><circle cx="16" cy="16" r="2.2"/></svg>
+  </button>
+  <button class="pbtn" id="closeBtn" type="button" aria-label="연습 끄기" title="연습 끄기">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+  </button>
+</div>
+<div id="sheetScrim"></div>
+<div id="toast" role="status"></div>
+
 <script type="module">
 (() => {
   'use strict';
@@ -244,18 +360,60 @@
     phase:0.24, cycle:0, playing:true,
     ref:null, user:null, camPose:null, poseReady:false,
     sm:null, lastFrame:0, lastTextAt:0, lastSwitchAt:0, lastSentence:'', lastCat:'',
-    camStream:null, landmarker:null, video:null, lastVideoTime:-1
+    camStream:null, landmarker:null, video:null, lastVideoTime:-1,
+    lm:null, fit:{ cx:0, cy:0, sw:0, on:false }
   };
 
-  /* ───────── 캔버스 ───────── */
-  let W = 348, H = 293, DPR = Math.min(window.devicePixelRatio || 1, 3);
+  /* ───────── 캔버스 · 뷰 ───────── */
+  const DW = 390, DH = 328;                 // 디자인 기준 좌표계(카드 비율 0.842)
+  const DESIGN_SW = DW * 0.196;             // 디자인 기준 어깨너비
+  let CW = 390, CH = 328;                   // 캔버스 CSS 크기
+  let W = DW, H = DH;                       // 그리기 좌표계(연습 모드에서는 디자인 좌표계)
+  let DPR = Math.min(window.devicePixelRatio || 1, 3);
+  const view = { k: 1, ox: 0, oy: 0 };      // 디자인 좌표 → 캔버스 좌표
+
+  const inPractice = () => document.body.classList.contains('practice');
+
   function resize(){
     const rect = canvas.getBoundingClientRect();
-    W = Math.max(280, Math.round(rect.width));
-    H = Math.round(W * 0.842);
-    canvas.width = Math.round(W * DPR);
-    canvas.height = Math.round(H * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    DPR = Math.min(window.devicePixelRatio || 1, 3);
+    CW = Math.max(200, Math.round(rect.width));
+    if (inPractice()){
+      CH = Math.max(200, Math.round(rect.height));
+      W = DW; H = DH;
+    } else {
+      W = Math.max(280, CW);
+      H = Math.round(W * DH / DW);
+      CH = H;
+    }
+    canvas.width = Math.round(CW * DPR);
+    canvas.height = Math.round(CH * DPR);
+    updateView();
+  }
+  function applyView(mirror){
+    if (mirror){
+      // 화면 중앙(CW/2) 기준 좌우반전 + 디자인 좌표
+      ctx.setTransform(-DPR * view.k, 0, 0, DPR * view.k, DPR * (CW - view.ox), DPR * view.oy);
+    } else {
+      ctx.setTransform(DPR * view.k, 0, 0, DPR * view.k, DPR * view.ox, DPR * view.oy);
+    }
+  }
+  function updateView(){
+    if (!inPractice()){ view.k = 1; view.ox = 0; view.oy = 0; return; }
+    const f = state.fit;
+    let k, ox, oy;
+    if (f.on){
+      const swPx = clamp(f.sw, CW * 0.10, CW * 0.62);
+      k = clamp(swPx / DESIGN_SW, 0.8, 5);
+      const ax = state.mirror ? (CW - f.cx) : f.cx;   // 거울 화면에서는 x가 뒤집혀 그려짐
+      ox = ax - (DW / 2) * k;
+      oy = f.cy - (DH * 0.305) * k;          // 화면 속 내 어깨에 기준 어깨를 맞춤
+    } else {
+      k = clamp((CH * 0.45) / (DH * 0.68), 0.8, 5);   // 아직 사람을 못 찾았을 때의 기본 크기
+      ox = CW / 2 - (DW / 2) * k;
+      oy = CH * 0.26 - (DH * 0.305) * k;
+    }
+    view.k = k; view.ox = ox; view.oy = oy;
   }
   window.addEventListener('resize', resize, { passive:true });
 
@@ -270,7 +428,7 @@
     const shoulderW = Math.hypot(p.sR.x - p.sL.x, p.sR.y - p.sL.y) || 1;
     const torso = Math.hypot(p.sC.x - p.hC.x, p.hC.y - p.sC.y) || 1;
     return {
-      tilt: angDeg(p.sR.x - p.sL.x, p.sR.y - p.sL.y),   // +면 오른쪽 어깨가 낮음(왼쪽 들림)
+      tilt: angDeg(p.sR.x - p.sL.x, p.sR.y - p.sL.y),   // +면 내 오른쪽 어깨가 높음(x 작은 쪽이 내 오른쪽)
       shift: angDeg(shoulderW * 0.95, p.sC.x - p.hC.x),  // 어깨가 몸통에서 옆으로 간 정도(어깨너비 기준)
       lean: 0,                                            // 몸통 흔들림은 골반 이동으로 따로 계산
       shoulderW, torso
@@ -464,16 +622,25 @@
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   }
 
-  function drawVideoCover(){
+  /* 영상 배율: 화면을 채우되 위아래는 자르지 않는다(전신이 잘리지 않게) */
+  function videoFit(){
     const v = state.video;
-    const vw = v.videoWidth || 640, vh = v.videoHeight || 480;
-    const sc = Math.max(W / vw, H / vh);
-    const dw = vw * sc, dh = vh * sc;
+    const vw = (v && v.videoWidth) || 640, vh = (v && v.videoHeight) || 480;
+    const cover = Math.max(CW / vw, CH / vh);
+    // 위아래(머리·발)는 절대 자르지 않고, 좌우만 20%씩까지 잘라 화면을 채운다
+    const s = Math.min(cover, CW / (0.6 * vw), CH / vh);
+    const dw = vw * s, dh = vh * s;
+    return { s, dw, dh, dx: (CW - dw) / 2, dy: (CH - dh) / 2 };
+  }
+
+  function drawVideoCover(){
+    const t = videoFit();
+    ctx.fillStyle = '#07040F'; ctx.fillRect(0, 0, CW, CH);
     ctx.save();
-    if (state.mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); }
-    try { ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh); } catch (e) {}
+    if (state.mirror) { ctx.translate(CW, 0); ctx.scale(-1, 1); }
+    try { ctx.drawImage(state.video, t.dx, t.dy, t.dw, t.dh); } catch (e) {}
     ctx.restore();
-    ctx.fillStyle = 'rgba(247,243,255,.20)'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(12,7,26,.16)'; ctx.fillRect(0, 0, CW, CH);
   }
 
   /* ───────── 메인 루프 ───────── */
@@ -491,8 +658,15 @@
       } else if (state.phase > 1) { state.phase = 1; state.playing = false; refreshBadge(); }
     }
 
+    // 연습 모드: 내 몸 크기·위치에 기준 좌표계를 맞춘다
+    if (inPractice()) updateFit();
+
     const refPose = buildPose({ phase: state.phase, hipSway: 0 });
     const ref = features(refPose);
+
+    if (state.mode === 'camera' && state.poseReady){
+      state.camPose = state.lm ? landmarksToPose(state.lm) : null;
+    }
 
     let userPose = null;
     if (state.mode === 'demo'){
@@ -523,42 +697,46 @@
 
   function drawScene(t, refPose, userPose){
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(0, 0, CW, CH);
 
-    if (state.mode === 'camera' && state.video && state.video.readyState >= 2 && !state.bonesOnly){
-      drawVideoCover();
-    } else if (state.mode === 'demo' && !state.bonesOnly){
-      drawFakeCamera(t);
-    } else {
-      drawBackground();
+    const liveVideo = state.mode === 'camera' && state.video && state.video.readyState >= 2 && !state.bonesOnly;
+    if (liveVideo) drawVideoCover();
+
+    applyView();
+
+    if (!liveVideo){
+      if (state.mode === 'demo' && !state.bonesOnly) drawFakeCamera(t);
+      else drawBackground();
     }
 
-    drawMarkers();
+    if (!inPractice()) drawMarkers();
 
-    ctx.save();
-    if (state.mirror){ ctx.translate(W, 0); ctx.scale(-1, 1); }
+    // 거울 모드: 영상과 같은 쪽으로 뒤집어서 그린다(스켈레톤이 몸 위에 겹치도록)
+    applyView(state.mirror);
+    const wide = state.mode !== 'idle';
+    const lwRef = inPractice() ? 0.62 : 1;   // 큰 화면에서는 기준선을 조금 가늘게
+    const lwYou = inPractice() ? 0.88 : 1;
 
     // 기준 스켈레톤
-    const wide = state.mode !== 'idle';
     ctx.save();
     ctx.globalAlpha = wide ? .62 : .95;
     if (wide) ctx.setLineDash([8, 7]);
     limbs(refPose, C.refBone, C.refJoint, C.refArm,
-          Math.max(4.5, W * 0.016) * (wide ? 1.9 : 1),
-          Math.max(2.8, W * 0.0105) * (wide ? 1.5 : 1), true);
+          Math.max(4.5, W * 0.016) * (wide ? 1.9 : 1) * lwRef,
+          Math.max(2.8, W * 0.0105) * (wide ? 1.5 : 1) * lwRef, true);
     ctx.restore();
     if (!wide) bone(refPose.sL, refPose.sR, 'rgba(139,108,224,.55)', Math.max(3, W * 0.010));
 
     // 사용자 스켈레톤
     if (userPose){
-      limbs(userPose, C.youBone, C.youJoint, C.youArm, Math.max(5, W * 0.018), Math.max(3.2, W * 0.0118), true);
-      joint(userPose.sL, C.youArm, Math.max(4.2, W * 0.014));
-      joint(userPose.sR, C.youArm, Math.max(4.2, W * 0.014));
+      limbs(userPose, C.youBone, C.youJoint, C.youArm, Math.max(5, W * 0.018) * lwYou, Math.max(3.2, W * 0.0118) * lwYou, true);
+      joint(userPose.sL, C.youArm, Math.max(4.2, W * 0.014) * lwYou);
+      joint(userPose.sR, C.youArm, Math.max(4.2, W * 0.014) * lwYou);
     }
-    ctx.restore();
+    applyView(false);
 
     // 범례 및 안내 (반전 영향 없음)
-    if (userPose){
+    if (userPose && !inPractice()){
       const ly = H * 0.965;
       joint({ x: W * 0.065, y: ly }, C.refJoint, 3.4);
       label('기준', W * 0.065 + 7, ly, 10, '#8477A6', 'left');
@@ -638,10 +816,10 @@
         if (cat === 'lean'){
           text = Math.abs(st.dLean) >= 5 ? '몸통이 같이 흔들렸어요. 갈비뼈는 그대로!' : '몸통이 조금 따라가요. 배에 힘 주세요';
         } else if (cat === 'shift'){
-          const dir = st.dShift > 0 ? '오른쪽' : '왼쪽';
+          const dir = st.dShift > 0 ? '왼쪽' : '오른쪽';
           text = `어깨가 ${dir}으로 ${n(st.dShift)}도 더 갔어요`;
         } else if (cat === 'tilt'){
-          const side = st.dTilt > 0 ? '왼쪽' : '오른쪽';
+          const side = st.dTilt > 0 ? '오른쪽' : '왼쪽';
           text = `${side} 어깨가 ${n(st.dTilt)}도 올라갔어요`;
         } else if (Math.min(s1, s2, s3) > 86){
           text = '완벽해요! 어깨선이 기준과 딱 맞아요';
@@ -743,6 +921,137 @@
     beatDots.forEach((d, i) => d.classList.toggle('hit', i === idx));
   }
 
+  /* ───────── 연습(풀스크린) 모드 · 화면 꺼짐 방지 ───────── */
+  const wake = { sentinel:null, how:'', asked:false, video:null, canvas:null, timer:null };
+  let fsAsked = false, histPushed = false;
+
+  function showToast(text, ms){
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add('on');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('on'), ms || 5000);
+  }
+
+  function requestFullscreen(){
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    fsAsked = true;
+    try {
+      const p = req.call(el, { navigationUI: 'hide' });
+      if (p && p.catch) p.catch(() => {});   // iOS Safari 등: CSS 풀스크린 레이아웃으로 대신
+    } catch (e) {}
+  }
+  function exitFullscreen(){
+    if (!(document.fullscreenElement || document.webkitFullscreenElement)) return;
+    try {
+      const p = document.exitFullscreen ? document.exitFullscreen() : (document.webkitExitFullscreen && document.webkitExitFullscreen());
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) {}
+  }
+
+  /* 화면 꺼짐 방지: 1) Screen Wake Lock  2) 안 되면 조용한 루프 영상 + 한 번만 안내 */
+  async function lockScreen(){
+    if (wake.sentinel) return;
+    try {
+      if (!navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') throw new Error('unsupported');
+      const s = await navigator.wakeLock.request('screen');
+      wake.sentinel = s; wake.how = 'api';
+      s.addEventListener('release', () => { if (wake.sentinel === s) wake.sentinel = null; });
+    } catch (e) {
+      wake.sentinel = null;
+      if (wake.how !== 'video'){
+        wake.how = 'video'; startWakeVideo();
+        console.warn('[dance] screen wake lock 사용 불가 → 대체 방식:', (e && (e.name || e.message)) || e);
+        if (!wake.asked){
+          wake.asked = true;
+          showToast('화면이 꺼지지 않게, 폰 설정에서 ‘자동 잠금’을 10분으로 해 두면 확실해요', 7000);
+        }
+      }
+    }
+  }
+  function startWakeVideo(){
+    try {
+      if (!wake.canvas){ const c = document.createElement('canvas'); c.width = 2; c.height = 2; wake.canvas = c; }
+      const c = wake.canvas;
+      if (!c.captureStream) return;
+      const drawNow = () => {
+        try {
+          const g = c.getContext('2d');
+          g.fillStyle = ((Date.now() >> 7) & 1) ? '#000' : '#111';
+          g.fillRect(0, 0, 2, 2);
+        } catch (e) {}
+      };
+      drawNow();
+      if (!wake.video){
+        const v = document.createElement('video');
+        v.muted = true; v.playsInline = true; v.loop = true;
+        v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+        v.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:0';
+        document.body.appendChild(v);
+        wake.video = v;
+      }
+      wake.video.srcObject = c.captureStream(2);
+      wake.video.play().catch(() => {});
+      if (!wake.timer) wake.timer = setInterval(drawNow, 500);
+    } catch (e) {}
+  }
+  function unlockScreen(){
+    if (wake.sentinel){ try { wake.sentinel.release(); } catch (e) {} wake.sentinel = null; }
+    if (wake.timer){ clearInterval(wake.timer); wake.timer = null; }
+    if (wake.video){ try { wake.video.pause(); } catch (e) {} try { wake.video.srcObject = null; } catch (e) {} wake.video.remove(); wake.video = null; }
+    wake.how = '';
+  }
+
+  function enterPractice(){
+    if (inPractice()) return;
+    state.fit = { cx: 0, cy: 0, sw: 0, on: false };
+    document.body.classList.add('practice');
+    document.body.classList.remove('settings-open');
+    void canvas.offsetHeight;              // 새 레이아웃을 먼저 반영
+    resize();
+    requestFullscreen();
+    lockScreen();
+    if (!histPushed){ try { history.pushState({ practice: 1 }, ''); histPushed = true; } catch (e) {} }
+  }
+  function exitPractice(){
+    if (!inPractice()) return;
+    document.body.classList.remove('practice');
+    document.body.classList.remove('settings-open');
+    exitFullscreen();
+    unlockScreen();
+    state.fit.on = false;
+    resize();
+    if (histPushed){ histPushed = false; try { history.back(); } catch (e) {} }
+  }
+
+  // 화면이 다시 보이면 wake lock 재요청(브라우저가 풀어버림)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !inPractice()) return;
+    lockScreen();
+    if (wake.video) wake.video.play().catch(() => {});
+    resize();
+  });
+
+  // 시스템 제스처·ESC로 전체화면에서 나가면 연습도 종료
+  function onFullscreenChange(){
+    if (!inPractice() || !fsAsked) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    stopAll();
+  }
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
+  // 뒤로가기 → 연습만 종료
+  window.addEventListener('popstate', () => {
+    if (!inPractice()) return;
+    histPushed = false;
+    stopAll();
+  });
+
   /* ───────── 모드 ───────── */
   function setBadge(text){
     if (text){ badgeText.textContent = text; badge.classList.add('on'); }
@@ -791,6 +1100,8 @@
     fbLine.className = 'fb-line';
     scoreEls.forEach(el => { el.textContent = '–'; el.style.color = '#B39DEE'; });
     barEls.forEach(b => b.style.width = '0%');
+    state.lm = null; state.camPose = null; state.fit.on = false;
+    exitPractice();
   }
 
   /* ───────── 카메라 ───────── */
@@ -801,6 +1112,7 @@
     }
     if (state.video){ try { state.video.pause(); } catch (e) {} state.video.srcObject = null; }
     state.poseReady = false;
+    state.lm = null; state.camPose = null; state.lastVideoTime = -1;
     camBtn.innerHTML = camIcon + ' 카메라 시작';
   }
 
@@ -829,6 +1141,9 @@
       demoBtn.setAttribute('aria-pressed', 'false');
       demoBtn.textContent = '✨ 데모 체험';
     }
+    // 카메라가 되는 기기라면 곧바로 전체 화면 연습 모드로 (사용자 제스처 안에서 전체화면을 요청해야 함)
+    enterPractice();
+    fbLine.textContent = '카메라를 준비하고 있어요…';
     camBtn.textContent = '카메라 준비 중…';
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -856,6 +1171,9 @@
       state.mode = 'idle';
       setBadge(null);
       beatsPill.classList.remove('on');
+      fbLine.textContent = '‘카메라 시작’ 또는 ‘데모 체험’을 눌러 주세요';
+      fbLine.className = 'fb-line';
+      exitPractice();
       showMsg(camMessageFor(err));
     }
   }
@@ -892,25 +1210,62 @@
       state.lastVideoTime = v.currentTime;
       let res = null;
       try { res = state.landmarker.detectForVideo(v, performance.now()); } catch (e) { res = null; }
-      if (res && res.landmarks && res.landmarks.length) state.camPose = landmarksToPose(res.landmarks[0]);
-      else state.camPose = null;
+      if (!state.lmLock) state.lm = (res && res.landmarks && res.landmarks.length) ? res.landmarks[0] : null;
       state.poseReady = true;
     }
     requestAnimationFrame(detectLoop);
   }
 
+  /* 랜드마크(영상 좌표) → 캔버스 좌표. 영상을 그린 배율(videoFit)과 같은 변환을 쓴다 */
+  function lmToCanvas(t, p){
+    if (!p) return null;
+    return { x: t.dx + p.x * t.dw, y: t.dy + p.y * t.dh };
+  }
+
+  /* 내 어깨 중심·어깨너비(캔버스 px) */
+  function fitFromLandmarks(lm){
+    const t = videoFit();
+    const sA = lmToCanvas(t, lm[11]), sB = lmToCanvas(t, lm[12]);
+    if (!sA || !sB) return null;
+    const sw = Math.hypot(sB.x - sA.x, sB.y - sA.y);
+    if (sw < 8) return null;
+    return { cx: (sA.x + sB.x) / 2, cy: (sA.y + sB.y) / 2, sw };
+  }
+
+  function updateFit(){
+    const raw = state.lm ? fitFromLandmarks(state.lm) : null;
+    const f = state.fit;
+    if (raw){
+      if (!f.on){ f.cx = raw.cx; f.cy = raw.cy; f.sw = raw.sw; f.on = true; }
+      else {
+        f.cx = lerp(f.cx, raw.cx, 0.14);
+        f.cy = lerp(f.cy, raw.cy, 0.14);
+        f.sw = lerp(f.sw, raw.sw, 0.10);
+      }
+    }
+    updateView();
+  }
+
   function landmarksToPose(lm){
+    const t = videoFit();
     const P = i => {
-      const p = lm[i];
-      if (!p) return null;
-      let x = p.x;
-      if (state.mirror) x = 1 - x;
-      return { x: x * W, y: p.y * H };
+      const c = lmToCanvas(t, lm[i]);
+      if (!c) return null;
+      return { x: (c.x - view.ox) / view.k, y: (c.y - view.oy) / view.k };
     };
     const sA = P(11), sB = P(12), hA = P(23), hB = P(24), nose = P(0);
-    const eL = P(13) || { x: W * .22, y: H * .5 }, eR = P(14) || { x: W * .78, y: H * .5 };
-    const wL = P(15) || { x: W * .22, y: H * .62 }, wR = P(16) || { x: W * .78, y: H * .62 };
     if (!sA || !sB || !hA || !hB) return null;
+
+    // 어깨를 화면 x 순서로 정렬하고, 팔·다리 끝점도 같은 쪽(x 순서)끼리 짝지어 준다(안 그러면 팔이 X자로 꼬임)
+    const sortPair = (iA, iB, fbA, fbB) => {
+      const a = P(iA) || fbA, b = P(iB) || fbB;
+      if (!a || !b) return [a || b, null];
+      return a.x <= b.x ? [a, b] : [b, a];
+    };
+    const [eL, eR] = sortPair(13, 14, { x: W * .22, y: H * .5 }, { x: W * .78, y: H * .5 });
+    const [wL, wR] = sortPair(15, 16, { x: W * .22, y: H * .62 }, { x: W * .78, y: H * .62 });
+    const [kneeL, kneeR] = sortPair(25, 26);
+    const [ankL, ankR] = sortPair(27, 28);
 
     let L = sA, R = sB;
     if (L.x > R.x){ const t = L; L = R; R = t; }
@@ -918,29 +1273,37 @@
     if (HL.x > HR.x){ const t = HL; HL = HR; HR = t; }
 
     const sW = Math.hypot(R.x - L.x, R.y - L.y);
-    const targetSW = W * 0.196;
-    const k = sW > 4 ? targetSW / sW : 1;
+    const prac = inPractice();
+    const k = (prac || sW < 4) ? 1 : (W * 0.196) / sW;   // 카드에서는 예전처럼 어깨너비를 맞춰 그림
+    const halfSW = prac ? sW / 2 : (W * 0.196) / 2;      // 연습 모드에서는 내 몸 크기 그대로
     const cS = { x: (L.x + R.x) / 2, y: (L.y + R.y) / 2 };
     const cH = { x: (HL.x + HR.x) / 2, y: (HL.y + HR.y) / 2 };
     const map = p => ({ x: cS.x + (p.x - cS.x) * k, y: cS.y + (p.y - cS.y) * k });
 
-    const Ls = { x: cS.x - targetSW / 2, y: L.y };
-    const Rs = { x: cS.x + targetSW / 2, y: R.y };
+    const Ls = { x: cS.x - halfSW, y: L.y };
+    const Rs = { x: cS.x + halfSW, y: R.y };
+    // 팔: 어깨와 같은 쪽(x 순서)에 붙인다
+    const armE = [map(eL), eR ? map(eR) : null];
+    const armW = [map(wL), wR ? map(wR) : null];
     const Hs = { x: cH.x, y: cS.y + (cH.y - cS.y) * k };
-    const hipHalf = targetSW * 0.40;
+    const hipHalf = halfSW * 0.80;
     const head = nose ? map(nose) : { x: cS.x, y: cS.y - W * 0.10 };
     const footX = W * 0.135, floorY = H * 0.855;
+
+    // 연습 모드에서는 실제 무릎·발목 점을 그대로 쓴다(오버레이가 몸에 더 정확히 겹침)
+    const foot = (ank, fb) => (prac && ank) ? map(ank) : { x: fb, y: floorY - 4 };
+    const knee = (kn, fbX) => (prac && kn) ? map(kn) : { x: fbX, y: Hs.y + (floorY - Hs.y) * 0.55 };
 
     return {
       hC: Hs, sC: { x: (Ls.x + Rs.x) / 2, y: (Ls.y + Rs.y) / 2 }, sL: Ls, sR: Rs,
       hL: { x: Hs.x - hipHalf, y: Hs.y }, hR: { x: Hs.x + hipHalf, y: Hs.y },
-      kL: { x: Hs.x - hipHalf * 0.8, y: Hs.y + (floorY - Hs.y) * 0.55 },
-      kR: { x: Hs.x + hipHalf * 0.8, y: Hs.y + (floorY - Hs.y) * 0.55 },
-      aL: { x: W / 2 - footX, y: floorY - 4 }, aR: { x: W / 2 + footX, y: floorY - 4 },
+      kL: knee(kneeL, Hs.x - hipHalf * 0.8),
+      kR: knee(kneeR, Hs.x + hipHalf * 0.8),
+      aL: foot(ankL, W / 2 - footX), aR: foot(ankR, W / 2 + footX),
       neck: { x: cS.x, y: cS.y - W * 0.030 },
       head: { x: head.x, y: head.y, r: W * 0.052 },
-      eL: map(eL), eR: map(eR), wL: map(wL), wR: map(wR),
-      halfW: targetSW / 2, headR: W * 0.052, floorY
+      eL: armE[0], eR: armE[1] || { x: Rs.x + 6, y: Rs.y + 34 }, wL: armW[0], wR: armW[1] || { x: Rs.x + 8, y: Rs.y + 60 },
+      halfW: halfSW, headR: W * 0.052, floorY
     };
   }
 
@@ -982,6 +1345,15 @@
   camBtn.addEventListener('click', startCamera);
   demoBtn.addEventListener('click', startDemo);
 
+  const settingsBtn = document.getElementById('settingsBtn');
+  if (settingsBtn) settingsBtn.addEventListener('click', () => document.body.classList.toggle('settings-open'));
+  const closeBtn = document.getElementById('closeBtn');
+  if (closeBtn) closeBtn.addEventListener('click', () => { stopAll(); });
+  const panelClose = document.getElementById('panelClose');
+  if (panelClose) panelClose.addEventListener('click', () => document.body.classList.remove('settings-open'));
+  const sheetScrim = document.getElementById('sheetScrim');
+  if (sheetScrim) sheetScrim.addEventListener('click', () => document.body.classList.remove('settings-open'));
+
   canvas.addEventListener('click', () => {
     if (state.mode === 'idle') return;
     state.playing = !state.playing;
@@ -991,8 +1363,28 @@
 
   /* ───────── 시작 ───────── */
   if (location.hash === '#debug'){
-    window.__iso = { get phase(){ return state.phase; }, get playing(){ return state.playing; },
-                     get mode(){ return state.mode; }, get speed(){ return state.speed; } };
+    window.__iso = {
+      get phase(){ return state.phase; }, get playing(){ return state.playing; },
+      get mode(){ return state.mode; }, get speed(){ return state.speed; },
+      get canvasSize(){ return { CW, CH, W, H, DPR }; },
+      get view(){ return { ...view }; }, get fit(){ return { ...state.fit }; },
+      get landmarks(){ return state.lm; }, get camPose(){ return state.camPose; },
+      inPractice, videoFit,
+      toCanvas(lm){ return lmToCanvas(videoFit(), lm); },
+      poseFrom(lm){ return landmarksToPose(lm); },
+      setLandmarks(lm){ state.lm = lm; state.lmLock = true; state.poseReady = true; },
+      releaseLandmarks(){ state.lmLock = false; },
+      screenOf(p){ return { x: view.ox + p.x * view.k, y: view.oy + p.y * view.k }; },
+      get sm(){ return state.sm ? { ...state.sm } : null; },
+      feat(p){ return features(p); },
+      refAt(phase){ return buildPose({ phase: phase == null ? state.phase : phase, hipSway: 0 }); },
+      get video(){ return state.video ? { w: state.video.videoWidth, h: state.video.videoHeight, ready: state.video.readyState, paused: state.video.paused } : null; },
+      get tracks(){ return state.camStream ? state.camStream.getTracks().map(t => t.readyState) : null; },
+      keepTracks(){ window.__tracks = state.camStream ? state.camStream.getTracks() : null; return !!window.__tracks; },
+      get keptTracks(){ return (window.__tracks || []).map(t => t.readyState); },
+      get videoStream(){ return !!(state.video && state.video.srcObject); },
+      get wake(){ return { how: wake.how, hasLock: !!wake.sentinel, asked: wake.asked, hasVideo: !!wake.video }; }
+    };
   }
   resize();
   requestAnimationFrame(frame);
