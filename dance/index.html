@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F7F3FF" />
+<title>어깨 아이솔레이션 · 댄스 기본기 연습</title>
+<style>
+  :root{
+    --lilac-1:#F7F3FF;
+    --lilac-2:#EDE4FF;
+    --ink:#3C3355;
+    --ink-soft:#6E6390;
+    --purple:#8B6CE0;
+    --purple-soft:#B39DEE;
+    --gold:#E8B44A;
+    --mint:#3FCBA9;
+    --coral:#FF8A7A;
+    --card:#FFFFFF;
+    --line:#EAE1FA;
+    --shadow:0 10px 24px rgba(122,94,190,.13);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,var(--lilac-1) 0%,var(--lilac-2) 100%);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    max-width:430px;margin:0 auto;padding:12px 14px 14px;
+    display:flex;flex-direction:column;gap:9px;
+  }
+
+  /* header */
+  header{display:flex;align-items:center;gap:9px;padding:0 2px}
+  .logo{
+    width:36px;height:36px;flex:0 0 36px;border-radius:12px;
+    background:linear-gradient(145deg,#CDB8FA 0%,#E8B44A 135%);
+    display:grid;place-items:center;font-size:18px;
+    box-shadow:0 6px 14px rgba(139,108,224,.26);
+  }
+  h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.5px;line-height:1.15}
+  .sub{margin:1px 0 0;font-size:12px;color:var(--ink-soft);font-weight:700}
+  .step{
+    margin-left:auto;font-size:11px;font-weight:800;color:var(--purple);
+    background:#F1E9FF;border-radius:999px;padding:5px 10px;white-space:nowrap;
+  }
+
+  /* stage */
+  .stage-card{
+    position:relative;background:var(--card);border-radius:24px;padding:7px;
+    box-shadow:var(--shadow);
+  }
+  #stage{display:block;width:100%;height:auto;border-radius:18px;background:#FBFAFF}
+  .badge{
+    position:absolute;top:14px;left:14px;display:none;align-items:center;gap:6px;
+    font-size:11px;font-weight:800;color:#7A5FC4;background:rgba(255,255,255,.92);
+    border:1px solid #E4D8FA;border-radius:999px;padding:4px 9px;
+    box-shadow:0 4px 10px rgba(122,94,190,.12);
+  }
+  .badge.on{display:inline-flex}
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--coral);animation:blink 1.1s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+  .beats{
+    position:absolute;top:14px;right:14px;display:none;align-items:center;gap:4px;
+    background:rgba(255,255,255,.92);border:1px solid #EFE6FB;border-radius:999px;
+    padding:5px 9px;box-shadow:0 4px 10px rgba(122,94,190,.1);
+  }
+  .beats.on{display:flex}
+  .beats i{width:6px;height:6px;border-radius:50%;background:#E3D8F8;display:block;transition:transform .09s, background .09s}
+  .beats i.hit{background:var(--gold);transform:scale(1.55)}
+  .bpm{font-size:10px;font-weight:800;color:#9C90B8;margin-left:3px}
+
+  /* feedback */
+  .feedback{background:var(--card);border-radius:22px;padding:11px 14px 11px;box-shadow:var(--shadow)}
+  .fb-label{font-size:11px;font-weight:800;color:var(--purple-soft);letter-spacing:.2px;margin-bottom:3px}
+  .fb-line{
+    font-size:18.5px;font-weight:800;line-height:1.3;letter-spacing:-.4px;
+    height:48px;display:flex;align-items:center;transition:color .2s, opacity .18s;
+    color:var(--ink);
+  }
+  .fb-line.good{color:#16856A}
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
+  .chip{background:#FAF7FF;border:1px solid var(--line);border-radius:13px;padding:6px 4px 7px;text-align:center}
+  .chip b{display:block;font-size:15px;font-weight:800;letter-spacing:-.3px}
+  .chip span{display:block;font-size:10px;font-weight:800;color:#8C81A8;margin-top:1px}
+  .chip .bar{height:4px;border-radius:99px;background:#EDE6FA;margin:5px 6px 0;overflow:hidden}
+  .chip .bar u{display:block;height:100%;width:0%;border-radius:99px;background:var(--mint);transition:width .25s}
+
+  /* controls */
+  .controls{background:var(--card);border-radius:22px;padding:10px 11px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px}
+  .row{display:flex;gap:7px;align-items:center}
+  .seg{display:flex;background:#F4EFFE;border-radius:13px;padding:3px;flex:1}
+  .seg button{
+    flex:1;border:0;background:transparent;border-radius:10px;padding:8px 0;
+    font-family:inherit;font-size:12.5px;font-weight:800;color:#8C81A8;cursor:pointer;
+    transition:background .15s,color .15s,box-shadow .15s;
+  }
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--purple);box-shadow:0 3px 8px rgba(122,94,190,.16)}
+  .tog{
+    flex:1;border:1.5px solid var(--line);background:#fff;border-radius:13px;
+    padding:9px 4px;font-family:inherit;font-size:12px;font-weight:800;color:#8C81A8;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;
+    transition:all .15s;
+  }
+  .tog[aria-pressed="true"]{border-color:#CDB8FA;background:#F6F1FF;color:var(--purple)}
+  .tog svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 14px}
+  .lab{font-size:11px;font-weight:800;color:#8C81A8;width:26px}
+
+  /* cta */
+  .cta{display:flex;gap:8px;margin-top:1px}
+  .btn{
+    flex:1;border:0;border-radius:19px;padding:14px 6px;font-family:inherit;
+    font-size:15px;font-weight:800;letter-spacing:-.3px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    transition:transform .12s, box-shadow .12s, background .15s;
+  }
+  .btn:active{transform:scale(.975)}
+  .btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .btn.primary{
+    color:#fff;background:linear-gradient(135deg,#9B7BEF 0%,#7A5BD6 100%);
+    box-shadow:0 9px 18px rgba(122,91,214,.30);
+  }
+  .btn.ghost{
+    color:#8B6CE0;background:#fff;border:1.5px solid #DCCFF8;
+    box-shadow:0 7px 16px rgba(122,94,190,.11);flex:0 0 44%;
+  }
+  .btn.ghost[aria-pressed="true"]{background:#F3EDFF;border-color:#B39DEE}
+
+  .note{
+    margin:0;font-size:11px;line-height:1.5;color:#8A80A6;font-weight:600;
+    background:rgba(255,255,255,.6);border:1px solid #EDE6FA;border-radius:14px;padding:9px 11px;
+  }
+  .note b{color:#7A6BA0;font-weight:800}
+  .msg{
+    display:none;margin:0;font-size:12px;line-height:1.45;font-weight:700;color:#B4573E;
+    background:#FFF3EF;border:1px solid #FFD9CF;border-radius:14px;padding:9px 11px;
+  }
+  .msg.on{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">💃</div>
+    <div>
+      <h1>어깨 아이솔레이션</h1>
+      <p class="sub">댄스 기본기 · 1동작 집중 연습</p>
+    </div>
+    <div class="step">STEP 1</div>
+  </header>
+
+  <div class="stage-card">
+    <canvas id="stage" aria-label="기준 동작과 내 자세를 비교하는 화면"></canvas>
+    <div class="badge" id="badge"><span class="dot"></span><span id="badgeText">데모 체험 · 가상 카메라</span></div>
+    <div class="beats" id="beats">
+      <i></i><i></i><i></i><i></i><span class="bpm">90</span>
+    </div>
+  </div>
+
+  <div class="feedback">
+    <div class="fb-label">실시간 피드백</div>
+    <div class="fb-line" id="fbLine">‘카메라 시작’ 또는 ‘데모 체험’을 눌러 주세요</div>
+    <div class="chips">
+      <div class="chip"><b id="sc1">–</b><span>어깨 기울기</span><div class="bar"><u id="bar1"></u></div></div>
+      <div class="chip"><b id="sc2">–</b><span>좌우 이동</span><div class="bar"><u id="bar2"></u></div></div>
+      <div class="chip"><b id="sc3">–</b><span>몸통 유지</span><div class="bar"><u id="bar3"></u></div></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <span class="lab">속도</span>
+      <div class="seg" id="speedSeg">
+        <button data-speed="0.5" aria-pressed="false">0.5x</button>
+        <button data-speed="1" aria-pressed="true">1.0x</button>
+      </div>
+      <button class="tog" id="loopBtn" aria-pressed="true" style="max-width:104px">
+        <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        좌↔우
+      </button>
+    </div>
+    <div class="row">
+      <button class="tog" id="mirrorBtn" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M9 6 4 12l5 6V6Z"/><path d="M15 6l5 6-5 6V6Z"/></svg>
+        거울
+      </button>
+      <button class="tog" id="soundBtn" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/></svg>
+        반주
+      </button>
+      <button class="tog" id="boneBtn" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2.1"/><path d="M12 7v7"/><path d="M12 9.5 8 13M12 9.5 16 13M12 14l-3.4 6M12 14l3.4 6"/></svg>
+        뼈대만
+      </button>
+    </div>
+  </div>
+
+  <div class="cta">
+    <button class="btn primary" id="camBtn">
+      <svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.2-1.6h7.4L16.9 6h1.6A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-8Z"/><circle cx="12" cy="12.5" r="3.4"/></svg>
+      카메라 시작
+    </button>
+    <button class="btn ghost" id="demoBtn" aria-pressed="false">✨ 데모 체험</button>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <p class="note">
+    <b>솔직한 안내</b> · 카메라 1대 기준이에요. 정면·측면은 잘 잡히지만 <b>회전 동작은 오차가 커요</b>. 헐렁한 옷이나 어두운 조명에서는 관절을 놓칠 수 있어요. 내 어깨 너비에 맞춰 화면 크기를 자동으로 맞추니, 표시된 자리에 서서 시작해 주세요.
+  </p>
+</div>
+
+<script type="module">
+(() => {
+  'use strict';
+
+  /* ───────── 요소 ───────── */
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const fbLine = document.getElementById('fbLine');
+  const scoreEls = [1,2,3].map(i => document.getElementById('sc' + i));
+  const barEls   = [1,2,3].map(i => document.getElementById('bar' + i));
+  const beatDots = [...document.querySelectorAll('.beats i')];
+  const beatsPill = document.getElementById('beats');
+  const badge = document.getElementById('badge');
+  const badgeText = document.getElementById('badgeText');
+  const msg = document.getElementById('msg');
+  const camBtn = document.getElementById('camBtn');
+  const demoBtn = document.getElementById('demoBtn');
+
+  const C = {
+    refBone:'#B39DEE', refJoint:'#8B6CE0', refArm:'#E8B44A',
+    youBone:'#3FCBA9', youJoint:'#1FA98B', youArm:'#FF8A7A'
+  };
+  const BPM = 90;
+
+  const state = {
+    mode:'idle', speed:1, loop:true, mirror:false, sound:false, bonesOnly:false,
+    phase:0.24, cycle:0, playing:true,
+    ref:null, user:null, camPose:null, poseReady:false,
+    sm:null, lastFrame:0, lastTextAt:0, lastSwitchAt:0, lastSentence:'', lastCat:'',
+    camStream:null, landmarker:null, video:null, lastVideoTime:-1
+  };
+
+  /* ───────── 캔버스 ───────── */
+  let W = 348, H = 293, DPR = Math.min(window.devicePixelRatio || 1, 3);
+  function resize(){
+    const rect = canvas.getBoundingClientRect();
+    W = Math.max(280, Math.round(rect.width));
+    H = Math.round(W * 0.842);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize, { passive:true });
+
+  /* ───────── 수학 ───────── */
+  const DEG = 180 / Math.PI;
+  const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+  const lerp = (a,b,t) => a + (b - a) * t;
+  const angDeg = (dx, dy) => Math.atan2(dy, dx) * DEG;
+
+  function features(p){
+    if (!p || !p.sL) return null;
+    const shoulderW = Math.hypot(p.sR.x - p.sL.x, p.sR.y - p.sL.y) || 1;
+    const torso = Math.hypot(p.sC.x - p.hC.x, p.hC.y - p.sC.y) || 1;
+    return {
+      tilt: angDeg(p.sR.x - p.sL.x, p.sR.y - p.sL.y),   // +면 오른쪽 어깨가 낮음(왼쪽 들림)
+      shift: angDeg(shoulderW * 0.95, p.sC.x - p.hC.x),  // 어깨가 몸통에서 옆으로 간 정도(어깨너비 기준)
+      lean: 0,                                            // 몸통 흔들림은 골반 이동으로 따로 계산
+      shoulderW, torso
+    };
+  }
+
+  /* ───────── 자세 만들기 ───────── */
+  function buildPose(opt){
+    const cx = W / 2;
+    const shY   = H * 0.305;
+    const hipY  = H * 0.585;
+    const kneeY = H * 0.775;
+    const floorY = H * 0.855;
+
+    const halfW   = W * 0.098;
+    const hipHalf = W * 0.074;
+    const footX   = W * 0.135;
+
+    const s = Math.sin(opt.phase * Math.PI * 2);
+    const shiftPx = opt.shift ?? s * W * 0.055;
+    const tiltRad = (opt.tilt ?? s * 1.2) / DEG;
+    const leanRad = (opt.lean ?? 0) / DEG;
+
+    const hC = { x: cx + (opt.hipSway ?? 0), y: hipY };
+    const sC = { x: cx + shiftPx + Math.sin(leanRad) * (hipY - shY), y: shY };
+
+    const rot = (px, py, a) => ({
+      x: sC.x + px * Math.cos(a) - py * Math.sin(a),
+      y: sC.y + px * Math.sin(a) + py * Math.cos(a)
+    });
+    const sL = rot(-halfW, 0, tiltRad);
+    const sR = rot( halfW, 0, tiltRad);
+
+    const armU = W * 0.108, armF = W * 0.100;
+    const swing = s * 0.10;
+    const eL = { x: sL.x - armU * (0.05 + swing), y: sL.y + armU * 0.97 };
+    const eR = { x: sR.x + armU * (0.05 - swing), y: sR.y + armU * 0.97 };
+    const wL = { x: eL.x - armF * (0.01 + swing * 0.3), y: eL.y + armF * 0.95 };
+    const wR = { x: eR.x + armF * (0.01 - swing * 0.3), y: eR.y + armF * 0.95 };
+
+    const hL = { x: hC.x - hipHalf, y: hC.y };
+    const hR = { x: hC.x + hipHalf, y: hC.y };
+    const kL = { x: lerp(hL.x, cx - footX, 0.55) - shiftPx * 0.05, y: kneeY };
+    const kR = { x: lerp(hR.x, cx + footX, 0.55) - shiftPx * 0.05, y: kneeY };
+    const aL = { x: cx - footX, y: floorY - 4 };
+    const aR = { x: cx + footX, y: floorY - 4 };
+
+    const neck = { x: sC.x + shiftPx * 0.16, y: sC.y - W * 0.030 };
+    const headR = W * 0.052;
+    const head = { x: cx + shiftPx * 0.26 + Math.sin(leanRad) * (hipY - shY) * 0.55, y: H * 0.175, r: headR };
+
+    return { hC, sC, sL, sR, neck, head, eL, eR, wL, wR, hL, hR, kL, kR, aL, aR, halfW, headR, floorY };
+  }
+
+  /* ───────── 그리기 도우미 ───────── */
+  function bone(a, b, color, width){
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+  function joint(p, color, r){
+    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = color; ctx.fill();
+  }
+  function limbs(p, boneColor, jointColor, armColor, lw, jr, withLegs){
+    // 다리 (흐리게)
+    if (withLegs){
+      ctx.save(); ctx.globalAlpha *= 0.55;
+      bone(p.hL, p.kL, boneColor, lw * 0.92);
+      bone(p.kL, p.aL, boneColor, lw * 0.92);
+      bone(p.hR, p.kR, boneColor, lw * 0.92);
+      bone(p.kR, p.aR, boneColor, lw * 0.92);
+      joint(p.kL, boneColor, jr * 0.7); joint(p.kR, boneColor, jr * 0.7);
+      ctx.restore();
+    }
+    // 몸통·어깨·골반
+    bone(p.hC, p.sC, boneColor, lw * 1.15);
+    bone(p.sL, p.sR, boneColor, lw * 1.35);
+    bone(p.hL, p.hR, boneColor, lw);
+    // 머리
+    bone(p.sC, p.neck, boneColor, lw * 0.85);
+    ctx.beginPath(); ctx.arc(p.head.x, p.head.y, p.head.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.fill();
+    ctx.lineWidth = jr * 1.15; ctx.strokeStyle = jointColor; ctx.stroke();
+    // 팔
+    bone(p.sL, p.eL, armColor, lw * 0.95);
+    bone(p.eL, p.wL, armColor, lw * 0.95);
+    bone(p.sR, p.eR, armColor, lw * 0.95);
+    bone(p.eR, p.wR, armColor, lw * 0.95);
+    // 관절
+    joint(p.sL, jointColor, jr); joint(p.sR, jointColor, jr);
+    joint(p.hL, jointColor, jr * 0.8); joint(p.hR, jointColor, jr * 0.8);
+    joint(p.eL, armColor, jr * 0.9); joint(p.eR, armColor, jr * 0.9);
+  }
+  function label(text, x, y, size, color, align, weight){
+    ctx.font = `${weight || 800} ${size}px "Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif`;
+    ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = color; ctx.fillText(text, x, y);
+  }
+
+  /* ───────── 배경 ───────── */
+  function drawBackground(){
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#FCFAFF'); g.addColorStop(.55, '#F6F0FF'); g.addColorStop(1, '#EEE5FF');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const floorY = H * 0.845;
+    const fg = ctx.createLinearGradient(0, floorY - 14, 0, H);
+    fg.addColorStop(0, 'rgba(203,182,250,0)'); fg.addColorStop(1, 'rgba(203,182,250,.28)');
+    ctx.fillStyle = fg; ctx.fillRect(0, floorY - 14, W, H - floorY + 14);
+  }
+
+  /* ───────── 마커 (위치·크기 가이드, 가볍게) ───────── */
+  function drawMarkers(){
+    const cx = W / 2;
+    const floorY = H * 0.855;
+    const shY = H * 0.305;
+    const footX = W * 0.135;
+    const mR = Math.max(14, W * 0.043);
+
+    // 중앙 세로 안내선
+    ctx.save();
+    ctx.setLineDash([5, 8]); ctx.strokeStyle = 'rgba(179,157,238,.45)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(cx, H * 0.115); ctx.lineTo(cx, floorY + 10); ctx.stroke();
+    ctx.restore();
+
+    // 어깨선 기준
+    ctx.save();
+    ctx.setLineDash([7, 9]); ctx.strokeStyle = 'rgba(232,180,74,.55)'; ctx.lineWidth = 1.7;
+    ctx.beginPath(); ctx.moveTo(W * 0.155, shY); ctx.lineTo(W * 0.845, shY); ctx.stroke();
+    ctx.restore();
+
+    // 발 위치 마커 2개
+    [-1, 1].forEach(sgn => {
+      const x = cx + sgn * footX;
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(x, floorY, mR, mR * 0.60, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,.80)'; ctx.fill();
+      ctx.setLineDash([4, 5]); ctx.lineWidth = 1.9; ctx.strokeStyle = 'rgba(155,123,239,.72)'; ctx.stroke();
+      ctx.restore();
+      label(sgn < 0 ? 'L' : 'R', x, floorY, 10.5, 'rgba(139,108,224,.9)');
+    });
+
+    // 크기 가이드 (두 마커 사이 폭)
+    const bw = footX - mR * 0.2;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(155,123,239,.32)'; ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(cx - bw, floorY + mR * 0.95); ctx.lineTo(cx + bw, floorY + mR * 0.95);
+    ctx.moveTo(cx - bw, floorY + mR * 0.95 - 4); ctx.lineTo(cx - bw, floorY + mR * 0.95 + 4);
+    ctx.moveTo(cx + bw, floorY + mR * 0.95 - 4); ctx.lineTo(cx + bw, floorY + mR * 0.95 + 4);
+    ctx.stroke();
+    ctx.restore();
+
+    // 라벨
+    label('어깨선', W * 0.862, shY - 11, 9.5, 'rgba(190,140,40,.9)', 'right');
+    label('여기 서 주세요', cx, floorY + mR * 1.40, 10.5, 'rgba(120,102,160,.82)');
+  }
+
+  /* ───────── 데모용 가상 카메라 배경 ───────── */
+  function drawFakeCamera(t){
+    // 방 안 느낌의 아주 부드러운 배경 (가상 카메라)
+    const g = ctx.createLinearGradient(0, 0, W * .35, H);
+    g.addColorStop(0, '#FBF7FF');
+    g.addColorStop(.55, '#F3ECFF');
+    g.addColorStop(1, '#E4D8FA');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    if ('filter' in ctx) ctx.filter = 'blur(20px)';
+    ctx.globalAlpha = .30;
+    ctx.beginPath();
+    ctx.ellipse(W * .22, H * .30 + Math.sin(t / 2200) * 3, W * .20, H * .16, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(W * .84, H * .24 + Math.cos(t / 2600) * 3, W * .16, H * .20, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(232,180,74,.34)'; ctx.fill();
+    ctx.restore();
+
+    // 바닥 그림자
+    ctx.save();
+    if ('filter' in ctx) ctx.filter = 'blur(10px)';
+    ctx.globalAlpha = .35;
+    ctx.beginPath();
+    ctx.ellipse(W / 2, H * .875, W * .30, H * .045, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(120,90,180,.55)'; ctx.fill();
+    ctx.restore();
+
+    // 비네트
+    const v = ctx.createRadialGradient(W / 2, H / 2, W * .26, W / 2, H / 2, W * .80);
+    v.addColorStop(0, 'rgba(80,50,120,0)'); v.addColorStop(1, 'rgba(80,50,120,.09)');
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawVideoCover(){
+    const v = state.video;
+    const vw = v.videoWidth || 640, vh = v.videoHeight || 480;
+    const sc = Math.max(W / vw, H / vh);
+    const dw = vw * sc, dh = vh * sc;
+    ctx.save();
+    if (state.mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); }
+    try { ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh); } catch (e) {}
+    ctx.restore();
+    ctx.fillStyle = 'rgba(247,243,255,.20)'; ctx.fillRect(0, 0, W, H);
+  }
+
+  /* ───────── 메인 루프 ───────── */
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (!state.lastFrame) state.lastFrame = now;
+    const dt = Math.min(64, now - state.lastFrame) / 1000;
+    state.lastFrame = now;
+
+    if (state.playing){
+      const idleFactor = state.mode === 'idle' ? 0.55 : 1;
+      state.phase += (dt / ((60 / BPM) * 2)) * state.speed * idleFactor;
+      if (state.loop) {
+        while (state.phase >= 1){ state.phase -= 1; state.cycle++; }
+      } else if (state.phase > 1) { state.phase = 1; state.playing = false; refreshBadge(); }
+    }
+
+    const refPose = buildPose({ phase: state.phase, hipSway: 0 });
+    const ref = features(refPose);
+
+    let userPose = null;
+    if (state.mode === 'demo'){
+      const p2 = (state.phase - 0.045 + 1) % 1;
+      const s2 = Math.sin(p2 * Math.PI * 2);
+      userPose = buildPose({
+        phase: p2,
+        shift: s2 * W * 0.066,
+        tilt: s2 * 6.0 + 1.2,
+        lean: 0,
+        hipSway: Math.sin(p2 * Math.PI * 2 + 0.8) * W * 0.020
+      });
+    } else if (state.mode === 'camera' && state.poseReady && state.camPose){
+      userPose = state.camPose;
+    }
+    const user = features(userPose);
+    if (user && userPose){
+      if (state.hipEma == null) state.hipEma = userPose.hC.x;
+      state.hipEma = lerp(state.hipEma, userPose.hC.x, 0.03);
+      // 골반이 '평소 위치'에서 옆으로 흔들린 정도 → 몸통 유지 점수
+      user.lean = angDeg(user.torso, userPose.hC.x - state.hipEma);
+    }
+
+    drawScene(now, refPose, userPose);
+    updateFeedback(now, ref, user);
+    tickBeats();
+  }
+
+  function drawScene(t, refPose, userPose){
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    if (state.mode === 'camera' && state.video && state.video.readyState >= 2 && !state.bonesOnly){
+      drawVideoCover();
+    } else if (state.mode === 'demo' && !state.bonesOnly){
+      drawFakeCamera(t);
+    } else {
+      drawBackground();
+    }
+
+    drawMarkers();
+
+    ctx.save();
+    if (state.mirror){ ctx.translate(W, 0); ctx.scale(-1, 1); }
+
+    // 기준 스켈레톤
+    const wide = state.mode !== 'idle';
+    ctx.save();
+    ctx.globalAlpha = wide ? .62 : .95;
+    if (wide) ctx.setLineDash([8, 7]);
+    limbs(refPose, C.refBone, C.refJoint, C.refArm,
+          Math.max(4.5, W * 0.016) * (wide ? 1.9 : 1),
+          Math.max(2.8, W * 0.0105) * (wide ? 1.5 : 1), true);
+    ctx.restore();
+    if (!wide) bone(refPose.sL, refPose.sR, 'rgba(139,108,224,.55)', Math.max(3, W * 0.010));
+
+    // 사용자 스켈레톤
+    if (userPose){
+      limbs(userPose, C.youBone, C.youJoint, C.youArm, Math.max(5, W * 0.018), Math.max(3.2, W * 0.0118), true);
+      joint(userPose.sL, C.youArm, Math.max(4.2, W * 0.014));
+      joint(userPose.sR, C.youArm, Math.max(4.2, W * 0.014));
+    }
+    ctx.restore();
+
+    // 범례 및 안내 (반전 영향 없음)
+    if (userPose){
+      const ly = H * 0.965;
+      joint({ x: W * 0.065, y: ly }, C.refJoint, 3.4);
+      label('기준', W * 0.065 + 7, ly, 10, '#8477A6', 'left');
+      joint({ x: W * 0.185, y: ly }, C.youJoint, 3.4);
+      label('나', W * 0.185 + 7, ly, 10, '#8477A6', 'left');
+    }
+    if (state.mode === 'idle'){
+      ctx.save();
+      ctx.globalAlpha = .92;
+      label('카메라를 켜거나 데모로 먼저 따라 해 보세요', W / 2, H * 0.075, 11, 'rgba(120,102,160,.85)');
+      ctx.restore();
+    } else if (!state.playing){
+      // 잠깐 멈춤 표시 (탭하면 다시 재생)
+      const px = W - Math.max(20, W * 0.062), py = H * 0.5, pr = Math.max(12, W * 0.037);
+      ctx.save();
+      ctx.globalAlpha = .94;
+      ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(205,184,250,.95)'; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(px - pr * 0.24, py - pr * 0.40);
+      ctx.lineTo(px + pr * 0.44, py);
+      ctx.lineTo(px - pr * 0.24, py + pr * 0.40);
+      ctx.closePath();
+      ctx.fillStyle = '#8B6CE0'; ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  /* ───────── 피드백 ───────── */
+  function updateFeedback(now, ref, user){
+    if (!ref || !user){
+      if (state.mode === 'idle'){
+        fbLine.textContent = '‘카메라 시작’ 또는 ‘데모 체험’을 눌러 주세요';
+        fbLine.className = 'fb-line';
+        scoreEls.forEach(el => { el.textContent = '–'; el.style.color = '#B39DEE'; });
+        barEls.forEach(b => b.style.width = '0%');
+      }
+      return;
+    }
+
+    const dTilt = user.tilt - ref.tilt;
+    const dShift = user.shift - ref.shift;
+    const dLean = user.lean - ref.lean;
+
+    if (!state.sm) state.sm = { dTilt, dShift, dLean };
+    const a = state.playing ? 0.22 : 0;
+    state.sm.dTilt  = lerp(state.sm.dTilt,  dTilt,  a);
+    state.sm.dShift = lerp(state.sm.dShift, dShift, a);
+    state.sm.dLean  = lerp(state.sm.dLean,  dLean,  a);
+
+    const st = state.sm;
+    const s1 = clamp(100 - Math.abs(st.dTilt) * 7.5, 0, 100);
+    const s2 = clamp(100 - Math.abs(st.dShift) * 4.0, 0, 100);
+    const s3 = clamp(100 - Math.abs(st.dLean) * 7, 0, 100);
+
+    const n = v => Math.max(1, Math.round(Math.abs(v)));
+
+    if (now - state.lastTextAt > 480){
+      state.lastTextAt = now;
+
+      const eT = Math.abs(st.dTilt) / 2.4;
+      const eS = Math.abs(st.dShift) / 3.6;
+      const eL = Math.abs(st.dLean) / 2.2;
+      const maxE = Math.max(eT, eS, eL);
+      let cat = 'ok';
+      if (maxE > 0.95) cat = eL >= eT && eL >= eS ? 'lean' : (eS >= eT ? 'shift' : 'tilt');
+
+      // 문장이 너무 자주 바뀌지 않게 (분류가 바뀔 때만, 최소 700ms 간격)
+      if (cat !== state.lastCat && now - state.lastSwitchAt < 700) {
+        // 유지
+      } else {
+        if (cat !== state.lastCat) state.lastSwitchAt = now;
+        state.lastCat = cat;
+
+        let text, mood = '';
+        if (cat === 'lean'){
+          text = Math.abs(st.dLean) >= 5 ? '몸통이 같이 흔들렸어요. 갈비뼈는 그대로!' : '몸통이 조금 따라가요. 배에 힘 주세요';
+        } else if (cat === 'shift'){
+          const dir = st.dShift > 0 ? '오른쪽' : '왼쪽';
+          text = `어깨가 ${dir}으로 ${n(st.dShift)}도 더 갔어요`;
+        } else if (cat === 'tilt'){
+          const side = st.dTilt > 0 ? '왼쪽' : '오른쪽';
+          text = `${side} 어깨가 ${n(st.dTilt)}도 올라갔어요`;
+        } else if (Math.min(s1, s2, s3) > 86){
+          text = '완벽해요! 어깨선이 기준과 딱 맞아요';
+          mood = 'good';
+        } else {
+          text = '좋아요, 그대로 어깨만 옆으로 옮겨 보세요';
+          mood = 'good';
+        }
+
+        if (text !== state.lastSentence){
+          state.lastSentence = text;
+          fbLine.textContent = text;
+          fbLine.className = 'fb-line' + (mood ? ' ' + mood : '');
+        }
+        fbLine.style.color = '';
+      }
+
+      [s1, s2, s3].forEach((v, i) => {
+        const val = Math.round(v);
+        scoreEls[i].textContent = val;
+        scoreEls[i].style.color = val >= 85 ? '#16856A' : (val >= 62 ? '#C97C28' : '#DD5540');
+        barEls[i].style.width = val + '%';
+        barEls[i].style.background = val >= 85 ? '#3FCBA9' : (val >= 62 ? '#E8B44A' : '#FF8A7A');
+      });
+    }
+  }
+
+  /* ───────── 반주 ───────── */
+  const audio = { ctx:null, nextTime:0, beat:0, timer:null };
+  function ensureAudio(){
+    if (!audio.ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audio.ctx = new AC();
+      audio.nextTime = audio.ctx.currentTime + 0.08;
+      audio.beat = 0;
+    }
+    if (audio.ctx.state === 'suspended') audio.ctx.resume();
+    return audio.ctx;
+  }
+  let noiseBuf = null;
+  function getNoise(ac){
+    if (noiseBuf) return noiseBuf;
+    const len = Math.floor(ac.sampleRate * 0.12);
+    noiseBuf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    return noiseBuf;
+  }
+  function kick(time){
+    const ac = audio.ctx;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(150, time);
+    o.frequency.exponentialRampToValueAtTime(52, time + 0.13);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(0.34, time + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.20);
+    o.connect(g); g.connect(ac.destination);
+    o.start(time); o.stop(time + 0.24);
+  }
+  function hat(time){
+    const ac = audio.ctx;
+    const src = ac.createBufferSource(); src.buffer = getNoise(ac);
+    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 6000;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(0.09, time + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.075);
+    src.connect(hp); hp.connect(g); g.connect(ac.destination);
+    src.start(time); src.stop(time + 0.12);
+  }
+  function beatSec(){ return (60 / BPM) * state.speed; }
+  function startMetronome(){
+    const ac = ensureAudio();
+    if (!ac || audio.timer) return;
+    // 지금 위치에서 다음 박까지 남은 시간만큼 늦춰 시작 → 화면 카운트와 소리를 맞춤
+    const room = 1 - ((state.phase * 2) % 1);
+    audio.nextTime = ac.currentTime + 0.08 + room * beatSec();
+    audio.beat = Math.round(state.phase * 2) + state.cycle * 2;
+    audio.timer = setInterval(() => {
+      if (!audio.ctx || !state.playing) return;
+      while (audio.nextTime < audio.ctx.currentTime + 0.3){
+        const b = ((audio.beat % 4) + 4) % 4;
+        if (b % 2 === 0) kick(audio.nextTime); else hat(audio.nextTime);
+        audio.nextTime += beatSec(); audio.beat++;
+      }
+    }, 60);
+  }
+  function stopMetronome(){
+    if (audio.timer){ clearInterval(audio.timer); audio.timer = null; }
+    audio.beat = 0;
+    beatDots.forEach(d => d.classList.remove('hit'));
+  }
+  function tickBeats(){
+    if (state.mode === 'idle'){ beatDots.forEach(d => d.classList.remove('hit')); return; }
+    const total = Math.floor(state.phase * 2) + state.cycle * 2;   // 한 동작=2박
+    const idx = ((total % 4) + 4) % 4;
+    beatDots.forEach((d, i) => d.classList.toggle('hit', i === idx));
+  }
+
+  /* ───────── 모드 ───────── */
+  function setBadge(text){
+    if (text){ badgeText.textContent = text; badge.classList.add('on'); }
+    else badge.classList.remove('on');
+  }
+  function refreshBadge(){
+    if (state.mode === 'idle'){ setBadge(null); return; }
+    setBadge(state.mode === 'demo' ? '데모 체험 · 가상 카메라' : '카메라 · 정면 인식');
+  }
+  function showMsg(text){
+    if (!text){ msg.classList.remove('on'); msg.textContent = ''; return; }
+    msg.textContent = text; msg.classList.add('on');
+  }
+  function resetPlay(){
+    state.phase = 0; state.cycle = 0; state.playing = true;
+    state.lastSentence = ''; state.lastCat = ''; state.lastTextAt = 0; state.lastSwitchAt = 0;
+    state.sm = null; state.hipEma = null;
+    fbLine.textContent = '자, 어깨만 옆으로 옮겨 볼까요?';
+    fbLine.className = 'fb-line';
+  }
+
+  async function startDemo(){
+    if (state.mode === 'demo'){ await stopAll(); return; }
+    await stopCamera();
+    state.mode = 'demo';
+    state.camPose = null; state.poseReady = false;
+    demoBtn.setAttribute('aria-pressed', 'true');
+    demoBtn.textContent = '데모 끄기';
+    setBadge('데모 체험 · 가상 카메라');
+    beatsPill.classList.add('on');
+    showMsg('');
+    resetPlay();
+    if (state.sound) startMetronome();
+  }
+
+  async function stopAll(){
+    await stopCamera();
+    state.mode = 'idle';
+    demoBtn.setAttribute('aria-pressed', 'false');
+    demoBtn.textContent = '✨ 데모 체험';
+    setBadge(null);
+    beatsPill.classList.remove('on');
+    stopMetronome();
+    state.sm = null; state.hipEma = null;
+    fbLine.textContent = '‘카메라 시작’ 또는 ‘데모 체험’을 눌러 주세요';
+    fbLine.className = 'fb-line';
+    scoreEls.forEach(el => { el.textContent = '–'; el.style.color = '#B39DEE'; });
+    barEls.forEach(b => b.style.width = '0%');
+  }
+
+  /* ───────── 카메라 ───────── */
+  async function stopCamera(){
+    if (state.camStream){
+      state.camStream.getTracks().forEach(t => t.stop());
+      state.camStream = null;
+    }
+    if (state.video){ try { state.video.pause(); } catch (e) {} state.video.srcObject = null; }
+    state.poseReady = false;
+    camBtn.innerHTML = camIcon + ' 카메라 시작';
+  }
+
+  function camMessageFor(err){
+    const name = (err && err.name) || '';
+    if (name === 'NotAllowedError' || name === 'SecurityError')
+      return '카메라 권한이 꺼져 있어요. 주소창의 자물쇠(또는 ⓘ)에서 카메라를 허용한 뒤 다시 눌러 주세요. 그동안 ‘데모 체험’으로 먼저 연습해도 좋아요.';
+    if (name === 'NotFoundError' || name === 'OverconstrainedError')
+      return '카메라를 찾지 못했어요. 다른 기기로 열거나 ‘데모 체험’으로 동작을 먼저 확인해 보세요.';
+    if (name === 'NotReadableError')
+      return '다른 앱이 카메라를 쓰고 있는 것 같아요. 그 앱을 닫고 다시 시도해 주세요.';
+    return '카메라를 켜지 못했어요. ‘데모 체험’은 지금도 바로 쓸 수 있어요.';
+  }
+
+  const camIcon = '<svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.2-1.6h7.4L16.9 6h1.6A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-8Z"/><circle cx="12" cy="12.5" r="3.4"/></svg>';
+
+  async function startCamera(){
+    if (state.mode === 'camera'){ await stopAll(); return; }
+    showMsg('');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      showMsg('이 브라우저에서는 카메라를 쓸 수 없어요. ‘데모 체험’으로 먼저 연습해 보세요.');
+      return;
+    }
+    if (state.mode === 'demo'){
+      state.mode = 'idle';
+      demoBtn.setAttribute('aria-pressed', 'false');
+      demoBtn.textContent = '✨ 데모 체험';
+    }
+    camBtn.textContent = '카메라 준비 중…';
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+        audio: false
+      });
+      state.camStream = stream;
+      if (!state.video){
+        const v = document.createElement('video');
+        v.playsInline = true; v.muted = true; v.autoplay = true;
+        state.video = v;
+      }
+      state.video.srcObject = stream;
+      await state.video.play().catch(() => {});
+      state.mode = 'camera';
+      if (!state.mirror){ state.mirror = true; mirrorBtn.setAttribute('aria-pressed', 'true'); }
+      setBadge('카메라 · 정면 인식');
+      beatsPill.classList.add('on');
+      camBtn.innerHTML = camIcon + ' 카메라 끄기';
+      resetPlay();
+      if (state.sound) startMetronome();
+      loadPoseModel();
+    } catch (err){
+      await stopCamera();
+      state.mode = 'idle';
+      setBadge(null);
+      beatsPill.classList.remove('on');
+      showMsg(camMessageFor(err));
+    }
+  }
+
+  let poseModulePromise = null;
+  async function loadPoseModel(){
+    if (state.landmarker){ state.poseReady = true; return; }
+    try {
+      if (!poseModulePromise)
+        poseModulePromise = import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+      const vision = await poseModulePromise;
+      const fileset = await vision.FilesetResolver.forVisionTasks(
+        'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+      );
+      state.landmarker = await vision.PoseLandmarker.createFromOptions(fileset, {
+        baseOptions: {
+          modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',
+          delegate: 'GPU'
+        },
+        runningMode: 'VIDEO', numPoses: 1,
+        minPoseDetectionConfidence: 0.5, minPosePresenceConfidence: 0.5, minTrackingConfidence: 0.5
+      });
+      state.poseReady = true;
+      detectLoop();
+    } catch (e){
+      showMsg('자세 인식 도구를 불러오지 못했어요. 화면에 전신이 보이게 서 주세요. (데모 체험은 계속 쓸 수 있어요)');
+    }
+  }
+
+  function detectLoop(){
+    if (!state.landmarker || state.mode !== 'camera'){ requestAnimationFrame(detectLoop); return; }
+    const v = state.video;
+    if (v && v.readyState >= 2 && v.currentTime !== state.lastVideoTime){
+      state.lastVideoTime = v.currentTime;
+      let res = null;
+      try { res = state.landmarker.detectForVideo(v, performance.now()); } catch (e) { res = null; }
+      if (res && res.landmarks && res.landmarks.length) state.camPose = landmarksToPose(res.landmarks[0]);
+      else state.camPose = null;
+      state.poseReady = true;
+    }
+    requestAnimationFrame(detectLoop);
+  }
+
+  function landmarksToPose(lm){
+    const P = i => {
+      const p = lm[i];
+      if (!p) return null;
+      let x = p.x;
+      if (state.mirror) x = 1 - x;
+      return { x: x * W, y: p.y * H };
+    };
+    const sA = P(11), sB = P(12), hA = P(23), hB = P(24), nose = P(0);
+    const eL = P(13) || { x: W * .22, y: H * .5 }, eR = P(14) || { x: W * .78, y: H * .5 };
+    const wL = P(15) || { x: W * .22, y: H * .62 }, wR = P(16) || { x: W * .78, y: H * .62 };
+    if (!sA || !sB || !hA || !hB) return null;
+
+    let L = sA, R = sB;
+    if (L.x > R.x){ const t = L; L = R; R = t; }
+    let HL = hA, HR = hB;
+    if (HL.x > HR.x){ const t = HL; HL = HR; HR = t; }
+
+    const sW = Math.hypot(R.x - L.x, R.y - L.y);
+    const targetSW = W * 0.196;
+    const k = sW > 4 ? targetSW / sW : 1;
+    const cS = { x: (L.x + R.x) / 2, y: (L.y + R.y) / 2 };
+    const cH = { x: (HL.x + HR.x) / 2, y: (HL.y + HR.y) / 2 };
+    const map = p => ({ x: cS.x + (p.x - cS.x) * k, y: cS.y + (p.y - cS.y) * k });
+
+    const Ls = { x: cS.x - targetSW / 2, y: L.y };
+    const Rs = { x: cS.x + targetSW / 2, y: R.y };
+    const Hs = { x: cH.x, y: cS.y + (cH.y - cS.y) * k };
+    const hipHalf = targetSW * 0.40;
+    const head = nose ? map(nose) : { x: cS.x, y: cS.y - W * 0.10 };
+    const footX = W * 0.135, floorY = H * 0.855;
+
+    return {
+      hC: Hs, sC: { x: (Ls.x + Rs.x) / 2, y: (Ls.y + Rs.y) / 2 }, sL: Ls, sR: Rs,
+      hL: { x: Hs.x - hipHalf, y: Hs.y }, hR: { x: Hs.x + hipHalf, y: Hs.y },
+      kL: { x: Hs.x - hipHalf * 0.8, y: Hs.y + (floorY - Hs.y) * 0.55 },
+      kR: { x: Hs.x + hipHalf * 0.8, y: Hs.y + (floorY - Hs.y) * 0.55 },
+      aL: { x: W / 2 - footX, y: floorY - 4 }, aR: { x: W / 2 + footX, y: floorY - 4 },
+      neck: { x: cS.x, y: cS.y - W * 0.030 },
+      head: { x: head.x, y: head.y, r: W * 0.052 },
+      eL: map(eL), eR: map(eR), wL: map(wL), wR: map(wR),
+      halfW: targetSW / 2, headR: W * 0.052, floorY
+    };
+  }
+
+  /* ───────── 컨트롤 ───────── */
+  document.getElementById('speedSeg').addEventListener('click', e => {
+    const b = e.target.closest('button[data-speed]');
+    if (!b) return;
+    state.speed = parseFloat(b.dataset.speed);
+    [...e.currentTarget.querySelectorAll('button')].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (state.sound){ stopMetronome(); startMetronome(); }
+  });
+
+  const loopBtn = document.getElementById('loopBtn');
+  loopBtn.addEventListener('click', () => {
+    state.loop = !state.loop;
+    loopBtn.setAttribute('aria-pressed', String(state.loop));
+    if (state.loop && !state.playing) { state.playing = true; state.phase = state.phase >= 1 ? 0 : state.phase; refreshBadge(); }
+  });
+
+  const mirrorBtn = document.getElementById('mirrorBtn');
+  mirrorBtn.addEventListener('click', () => {
+    state.mirror = !state.mirror;
+    mirrorBtn.setAttribute('aria-pressed', String(state.mirror));
+  });
+
+  const soundBtn = document.getElementById('soundBtn');
+  soundBtn.addEventListener('click', () => {
+    state.sound = !state.sound;
+    soundBtn.setAttribute('aria-pressed', String(state.sound));
+    if (state.sound) startMetronome(); else stopMetronome();
+  });
+
+  const boneBtn = document.getElementById('boneBtn');
+  boneBtn.addEventListener('click', () => {
+    state.bonesOnly = !state.bonesOnly;
+    boneBtn.setAttribute('aria-pressed', String(state.bonesOnly));
+  });
+
+  camBtn.addEventListener('click', startCamera);
+  demoBtn.addEventListener('click', startDemo);
+
+  canvas.addEventListener('click', () => {
+    if (state.mode === 'idle') return;
+    state.playing = !state.playing;
+    if (state.playing && state.phase >= 1) state.phase = 0;
+    refreshBadge();
+  });
+
+  /* ───────── 시작 ───────── */
+  if (location.hash === '#debug'){
+    window.__iso = { get phase(){ return state.phase; }, get playing(){ return state.playing; },
+                     get mode(){ return state.mode; }, get speed(){ return state.speed; } };
+  }
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
