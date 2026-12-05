@@ -20556,6 +20556,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   function finishRecord(q) {
+    if (!Q.on || Q.cur !== q) { stopMic(true); return; }
     stopMic(true);
     Q.busy = false;
     var btn = $('#qzSing');
@@ -20650,11 +20651,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<button class="qfb-go" type="button">' + (ok ? (Q.solved >= 5 ? '결과 보기' : '다음 문제 →') : '다음 문제 →') + '</button>';
     body_.appendChild(card);
     card.scrollIntoView({ behavior: 'smooth', block: 'end' });
-    card.querySelector('.qfb-go').addEventListener('click', function () {
+    var goBtn = card.querySelector('.qfb-go');
+    goBtn.addEventListener('click', function () {
+      if (goBtn.__done) return;
+      goBtn.__done = true;
+      goBtn.disabled = true;
       if (ok) { Q.busy = false; nextQuestion(); }
       else {
         /* 틀린 문제는 뒤에서 다시 */
-        Q.queue.push(q);
+        if (Q.queue.indexOf(q) < 0) Q.queue.push(q);
         Q.busy = false; nextQuestion();
       }
     });
