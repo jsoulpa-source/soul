@@ -35,15 +35,16 @@ PARAMS = {
     "wrong":    dict(desc="낮은 목재음(솔3) 둥글게", f0=196.00, partials=[1.0, 2.32, 4.25],
                      amps=[1.0, 0.26, 0.07], dec=[0.230, 0.075, 0.035], attack=0.006, dur=0.40,
                      wet=0.08, trim=-46, fade=140),
-    "complete": dict(desc="골드 벨 3음(솔4·도5·미5)", notes=[392.00, 523.25, 659.25], gap=0.090,
-                     fm_ratio=2.76, fm_index=2.20, fm_dec=0.120, dec=1.200, dur=1.55,
+    "complete": dict(desc="골드 벨 3음(솔4·도5·미5)", notes=[392.00, 523.25, 659.25], gap=0.030,
+                     fm_ratio=2.76, fm_index=2.20, fm_dec=0.120, dec=0.130, dur=0.42,
                      wet=0.13, trim=-56, fade=340),
     "modal":    dict(desc="모달이 올라올 때 낮은 톤", f0=146.83, attack=0.008, dec=0.110, dur=0.26,
                      wet=0.06, trim=-42, fade=70),
     "whoosh":   dict(desc="화면 전환 스윕(밴드패스 노이즈)", f_lo=300, f_hi=800, dur=0.34, attack=0.020,
                      wet=0.10, trim=-45, fade=80),
 }
-GLOBAL = dict(lp_hz=3800, ir_sec=0.35, ir_dec=0.090, wet=0.12, peak_db=-18.0, trim_db=-60.0)
+GLOBAL = dict(lp_hz=3800, ir_sec=0.35, ir_dec=0.090, wet=0.12, peak_db=-22.0, trim_db=-60.0,
+              crest_db=-21.0)   # v8.29 · 피크 -22dBFS ±1 · 샘플끼리 라우드니스 ±1dB (crest 를 같게 맞춘다)
 RNG = np.random.default_rng(20261206)
 
 
@@ -202,6 +203,48 @@ VOICES = {"tap": v_tap, "confirm": v_confirm, "wrong": v_wrong,
           "complete": v_complete, "modal": v_modal, "whoosh": v_whoosh}
 
 
+def crest_db(x):
+    """A가중 RMS 가 피크보다 얼마나 아래인지(dB). 이 값이 같으면 피크를 맞출 때 라우드니스도 같아진다."""
+    return db(a_weight(x) / (np.max(np.abs(x)) + 1e-12))
+
+
+def match_crest(x, target_db):
+    """피크 대비 라우드니스를 target_db 로 맞춘다.
+       · 너무 솟구치는 소리(crest < target) → tanh 소프트 컴프레션
+       · 너무 길게 붙는 소리(crest > target) → 꼬리 지수 감쇠
+       어느 쪽이든 마지막에 피크를 1.0 으로 정규화한다."""
+    c = crest_db(x)
+    n = len(x)
+    if c < target_db:                                   # 압축
+        lo, hi = 0.0, 40.0
+        for _ in range(44):
+            k = (lo + hi) / 2
+            y = np.tanh(k * x) / np.tanh(k) if k > 1e-6 else x.copy()
+            y = y / (np.max(np.abs(y)) + 1e-12)
+            if crest_db(y) < target_db:
+                lo = k
+            else:
+                hi = k
+        k = (lo + hi) / 2
+        y = np.tanh(k * x) / np.tanh(k) if k > 1e-6 else x.copy()
+        mode = ("compress", round(k, 3))
+    else:                                               # 꼬리 감쇠
+        t = np.arange(n) / SR
+        lo, hi = 0.002, 20.0
+        for _ in range(44):
+            tau = (lo + hi) / 2
+            y = x * np.exp(-t / tau)
+            y = y / (np.max(np.abs(y)) + 1e-12)
+            if crest_db(y) > target_db:      # 아직 길게 붙는다 → 꼬리를 더 짧게(작은 tau)
+                hi = tau
+            else:
+                lo = tau
+        tau = (lo + hi) / 2
+        y = x * np.exp(-t / tau)
+        mode = ("tail", round(tau, 3))
+    return y / (np.max(np.abs(y)) + 1e-12), mode
+
+
 def a_weight(x):
     """A가중(대략) — 체감 크기 비교용. FFT 영역에서 가중 후 RMS."""
     n = len(x)
@@ -275,23 +318,29 @@ def main():
         y = butt_lp(y, GLOBAL["lp_hz"], 8)
         raw[k] = trim(y, p.get("trim"))
 
-    # 라우드니스(A가중 RMS)를 맞추면서 피크는 -18dBFS 이하로
-    peak_lim = 10 ** (GLOBAL["peak_db"] / 20)
-    loud = {k: a_weight(v) for k, v in raw.items()}
-    peak = {k: float(np.max(np.abs(v))) for k, v in raw.items()}
-    # 모든 샘플이 같은 A-RMS(T)가 되도록: T <= peak_lim * (rmsA/peak) 의 최소값
-    T = 0.92 * min(peak_lim * loud[k] / peak[k] for k in raw)
-    scaled, rows = {}, []
+    # v8.29 — 목표: 피크 -22dBFS(±1) · A가중 RMS 는 샘플끼리 ±1dB.
+    #   crest(A-RMS/peak)를 모두 같게 만든 뒤 피크를 -22 에 맞추면 두 조건이 동시에 성립한다.
+    old_peak = {k: float(np.max(np.abs(v))) for k, v in raw.items()}
+    old_arms = {k: a_weight(v) for k, v in raw.items()}
+    target = float(GLOBAL["crest_db"])
+    pk = 10 ** (GLOBAL["peak_db"] / 20)
+    shaped, scaled, modes, rows = {}, {}, {}, []
     for k, v in raw.items():
-        a = T / loud[k]
-        y = v * a
-        if np.max(np.abs(y)) > peak_lim:               # 안전장치
-            y *= peak_lim / np.max(np.abs(y))
-        scaled[k] = y
-        rows.append(dict(kind=k, desc=PARAMS[k]["desc"], ms=round(len(y) / SR * 1000, 1),
-                         peak_db=round(db(np.max(np.abs(y))), 2), rms_db=round(db(np.sqrt(np.mean(y ** 2))), 2),
-                         arms_db=round(db(a_weight(y)), 2), hf4k_pct=round(hf_share(y) * 100, 3),
-                         peak_before_db=round(db(peak[k]), 2), lp=GLOBAL["lp_hz"]))
+        y, mode = match_crest(v, target)
+        modes[k] = mode
+        shaped[k] = y
+        scaled[k] = y * pk
+        rows.append(dict(kind=k, desc=PARAMS[k]["desc"], ms=round(len(scaled[k]) / SR * 1000, 1),
+                         peak_db=round(db(np.max(np.abs(scaled[k]))), 2),
+                         rms_db=round(db(np.sqrt(np.mean(scaled[k] ** 2))), 2),
+                         arms_db=round(db(a_weight(scaled[k])), 2),
+                         crest_db=round(crest_db(scaled[k]), 2),
+                         hf4k_pct=round(hf_share(scaled[k]) * 100, 3),
+                         peak_before_db=round(db(old_peak[k]), 2), arms_before_db=round(db(old_arms[k]), 2),
+                         shape="%s %s" % mode, lp=GLOBAL["lp_hz"]))
+    spread = max(r["arms_db"] for r in rows) - min(r["arms_db"] for r in rows)
+    peak_spread = max(r["peak_db"] for r in rows) - min(r["peak_db"] for r in rows)
+    print("A-RMS spread %.2f dB · peak spread %.2f dB" % (spread, peak_spread))
 
     # 파일 산출
     wavs, mp3s, b64 = {}, {}, {}
@@ -309,7 +358,7 @@ def main():
     total_b64 = sum(len(v) for v in b64.values())
     js = os.path.join(HERE, "ui-sfx.js")
     with open(js, "w", encoding="utf-8") as f:
-        f.write("/* v8.28 · 미리 렌더링한 UI 효과음 (44.1kHz 모노 · 피크 %.1f dBFS 이하 · 4kHz 위 사실상 0)\n"
+        f.write("/* v8.29 · 미리 렌더링한 UI 효과음 (44.1kHz 모노 · 피크 %.1f dBFS 이하 · 4kHz 위 사실상 0)\n"
                 "   · audio/_render_sfx.py 로 생성. 고칠 때는 그 스크립트의 PARAMS 만 만지고 다시 돌린다.\n"
                 "   · 런타임: base64 → decodeAudioData → AudioBuffer 재생(리버브 없음, 좌우 동일). */\n"
                 "window.YH_UI_SFX = { sr: %d, ver: 'v8.28', peakDb: %.1f, totalB64: %d, data: {\n" %
