@@ -2642,6 +2642,32 @@ html[data-theme="light"] .dlv9-tab-go{color:#8a5a12 !important; border-color:#d9
   transform:translateX(-50%); display:block; border:0; box-shadow:none; background:none; margin:0}
 .qfb-face{object-position:50% 0}
 
+/* v8.29 · 캐릭터별 모션 성격 — 캐릭터마다 다른 몸짓(스틸 기반) */
+[data-motion]{animation-duration:var(--m-dur,1s); animation-timing-function:ease-in-out;
+  animation-iteration-count:infinite; will-change:transform}
+[data-motion="bounce"]{animation-name:mBounce}
+[data-motion="sway"]{animation-name:mSway}
+[data-motion="nod"]{animation-name:mNod}
+[data-motion="twist"]{animation-name:mTwist}
+[data-motion="breathe"]{animation-name:mBreathe}
+[data-motion="bob"]{animation-name:mBob}
+[data-motion="tilt"]{animation-name:mTilt}
+@keyframes mBounce{0%,100%{transform:var(--m-base) translateY(0)}50%{transform:var(--m-base) translateY(calc(-1 * var(--m-amp)))}}
+@keyframes mSway{0%,100%{transform:var(--m-base) translateX(calc(-1 * var(--m-sw))) rotate(calc(-1 * var(--m-rot)))}
+  50%{transform:var(--m-base) translateX(var(--m-sw)) rotate(var(--m-rot))}}
+@keyframes mNod{0%,100%{transform:var(--m-base) translateY(0) scale(1)}
+  45%{transform:var(--m-base) translateY(calc(-1 * var(--m-amp))) scale(1.012)}
+  55%{transform:var(--m-base) translateY(calc(-0.4 * var(--m-amp))) scale(1.004)}}
+@keyframes mTwist{0%,100%{transform:var(--m-base) rotate(calc(-1 * var(--m-rot))) translateX(calc(-1 * var(--m-sw)))}
+  50%{transform:var(--m-base) rotate(var(--m-rot)) translateX(var(--m-sw))}}
+@keyframes mBreathe{0%,100%{transform:var(--m-base) translateY(0) rotate(calc(-0.5 * var(--m-rot)))}
+  50%{transform:var(--m-base) translateY(calc(-1 * var(--m-amp))) rotate(var(--m-rot))}}
+@keyframes mBob{0%,100%{transform:var(--m-base) translateY(0) translateX(0)}
+  50%{transform:var(--m-base) translateY(calc(-1 * var(--m-amp))) translateX(var(--m-sw))}}
+@keyframes mTilt{0%,100%{transform:var(--m-base) rotate(calc(-1 * var(--m-rot))) translateX(calc(-1 * var(--m-sw)))}
+  50%{transform:var(--m-base) rotate(var(--m-rot)) translateX(var(--m-sw))}}
+@media (prefers-reduced-motion: reduce){ [data-motion]{animation:none !important} }
+
 /* 📖 이론 한 장 모달 */
 .dlv9-thmodal .v9t-card{width:100%; max-width:420px; max-height:86vh; overflow:auto; border-radius:22px;
   padding:15px 15px 16px; background:linear-gradient(170deg,#fdf8ec,#f6ecd6); color:#2a1d05;
@@ -21744,7 +21770,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var btn = $('#v9nStart');
     if (btn) btn.textContent = (sc > 0 ? '이어서 ' : '오늘의 ') + ax.name + (sc > 0 ? ' 하기' : ' 시작');
     var face = $('#v9nFace');
-    if (face) face.src = faceFile(sc >= 60 ? 'smile' : '', charId());
+    if (face) { face.src = faceFile(sc >= 60 ? 'smile' : '', charId()); applyMotion(face, charId()); }
 
     $$('#v9nTabs .v9n-tab').forEach(function (b) {
       var id2 = b.dataset.axis, s2 = axisScore(id2);
@@ -22467,6 +22493,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (face) {
       var done = axisScore('pitch') >= 60 || axisScore('chord') >= 60 || axisScore('rhythm') >= 60 || axisScore('voice') >= 60 || axisScore('world') >= 60;
       face.src = faceFile(done ? 'smile' : '', charId());
+      applyMotion(face, charId());
     }
     var tip = $('#dlV9Tip');
     if (tip) {
@@ -24502,6 +24529,35 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var id = sid || charId();
     return 'img/singers/' + id + (kind ? '-' + kind : '') + '.webp';
   }
+  /* =========================================================================
+     v8.29 · 캐릭터별 모션 성격(A안) — 스틸 이미지에 CSS 모션만 얹는다.
+       · 영상 없이 10명 전원 · prefers-reduced-motion 에서는 정지
+       · 값 하나만 바꾸면 그 캐릭터의 '몸짓 성격'이 바뀐다
+     ========================================================================= */
+  var MOTION = {
+    eden:    { k: 'bounce',  amp: 10, dur: 0.90, sway: 0,  rot: 0   },  /* 묵직한 1박 바운스 */
+    roa:     { k: 'sway',    amp: 0,  dur: 2.40, sway: 14, rot: 2   },  /* 부드러운 좌우 물결 */
+    sera:    { k: 'nod',     amp: 5,  dur: 0.55, sway: 0,  rot: 0   },  /* 빠른 끄덕임 */
+    noah:    { k: 'sway',    amp: 0,  dur: 3.20, sway: 24, rot: 1.2 },  /* 느긋한 큰 스웨이 */
+    julian:  { k: 'twist',   amp: 0,  dur: 2.00, sway: 4,  rot: 3   },  /* 어깨 위주 상체 회전 */
+    leo:     { k: 'bounce',  amp: 8,  dur: 0.75, sway: 0,  rot: 0   },  /* 단단한 상하 바운스 */
+    soul:    { k: 'breathe', amp: 6,  dur: 4.00, sway: 0,  rot: 0.8 },  /* 느린 호흡형 */
+    seoyeon: { k: 'bob',     amp: 5,  dur: 1.60, sway: 3,  rot: 0   },  /* 작고 잔잔 */
+    fred:    { k: 'bounce',  amp: 12, dur: 0.70, sway: 5,  rot: 1.5 },  /* 큰 리듬감 */
+    ren:     { k: 'tilt',    amp: 0,  dur: 1.80, sway: 10, rot: 2.5 }   /* 흔들림 + 갸웃 */
+  };
+  function applyMotion(el, id) {
+    if (!el) return;
+    var key = MOTION[id] ? id : 'eden', m = MOTION[key];
+    el.setAttribute('data-singer', key);
+    el.setAttribute('data-motion', m.k);
+    el.style.setProperty('--m-amp', (m.amp || 0) + 'px');
+    el.style.setProperty('--m-sw', (m.sway || 0) + 'px');
+    el.style.setProperty('--m-rot', (m.rot || 0) + 'deg');
+    el.style.setProperty('--m-dur', (m.dur || 1) + 's');
+    el.style.setProperty('--m-base', el.id === 'v9nFace' ? 'translateX(-50%)' : 'translateX(0)');
+  }
+
   function faceTag(kind, sid, cls, alt) {
     var id = sid || charId();
     var fb2 = 'img/singers/' + id + '.webp';
@@ -24630,6 +24686,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     Q.cur = null;
     window.__DLV9.inAxisNow = id;
     actx();
+    var pch = $('#dlV9PlChar');
+    if (pch) { var pimg = pch.querySelector('img'); if (pimg) { pimg.src = faceFile('', charId()); applyMotion(pimg, charId()); } }
     $('#dlV9PlTtl').textContent = a.em + ' ' + a.name;
     $('#dlV9PlSub').textContent = id === 'world' ? '오늘의 1장 → 퀴즈 5문제' : '이론 1장 → 퀴즈 5문제';
     openPlay(); setDots();
@@ -25369,6 +25427,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         lv: S.level, startPop: S.startPop, doneQ: doneToday() };
     },
     setReview: function (list) { S.review = (list || []).slice(); save(); paintHome(); return S.review.length; },
+    setChar: function (id) { S.char = id || 'eden'; save(); paintHome(); return S.char; },
+    motion: function () { return MOTION; },
+    curChar: function () { return charId(); },
     makeItem: function (axis, type, lv) {
       var q;
       if (axis === 'chord') q = buildChordQ(type, lv || 1, Math.random);
