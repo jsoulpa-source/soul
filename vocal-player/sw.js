@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.34 · 비브라토 · 골든 트로피 · 캐릭터 미리보기 · 한곡 반복 · 구음/동시타격)
+/* 연호 스튜디오 — 서비스워커 (v8.35 · 새 싱어 3종 · 오늘의 읽을거리 · 신문 · 관계도 · 심화 리듬)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.34-2026-12-07-vibrato-gold-charpick-r2';
+const CACHE = 'yh-studio-v8.35-2026-12-07-singers3-reading-paper-relations';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -47,7 +47,29 @@ const SINGERS = [
   'img/singers/soul.webp',
   'img/singers/eden.webp',
   'img/singers/seoyeon.webp',
-  'img/singers/ren.webp'
+  'img/singers/ren.webp',
+  /* v8.35 — 새 싱어 3종 (표정 컷 포함) */
+  'img/singers/nagi.webp',
+  'img/singers/marcus.webp',
+  'img/singers/ace.webp',
+  'img/singers/nagi-smile.webp',
+  'img/singers/nagi-wink.webp',
+  'img/singers/marcus-smile.webp',
+  'img/singers/marcus-wink.webp',
+  'img/singers/ace-smile.webp',
+  'img/singers/ace-wink.webp'
+];
+
+/* v8.35 · 🎬 새 캐릭터 루프 영상 (알파 WebM + Safari용 MP4 · 약 1.8MB) + 📚 읽을거리 데이터 4종 */
+const V835 = [
+  'img/motion/marcus-loop.webm',
+  'img/motion/marcus-loop.mp4',
+  'img/motion/ace-loop.webm',
+  'img/motion/ace-loop.mp4',
+  'data/worldpop-newspaper.json',
+  'data/hiphop-relations.json',
+  'data/music-history-series.json',
+  'data/rhythm-advanced-patterns.json'
 ];
 
 /* v8.1 · 🎸 밴드 멤버 5명 (320×400 webp · 합계 약 110KB) */
@@ -103,7 +125,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }
