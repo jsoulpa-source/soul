@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.32-2026-12-06-loop-video-nukki">
-<meta name="app-build" content="v8.32-2026-12-06-loop-video-nukki">
+<meta name="build" content="v8.35-2026-12-07-new-singers-paper-relations">
+<meta name="app-build" content="v8.35-2026-12-07-new-singers-paper-relations">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,6 +20,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6.1">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6.1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" onerror="this.remove()">
+<!-- v8.35 — 📰 월드팝 신문 지면 · 🎤 힙합 관계도 -->
+<link rel="stylesheet" href="css/worldpop-newspaper.css">
+<link rel="stylesheet" href="css/hiphop-relations.css">
 <style>
 :root{
   --bg:#f7f5fc; --bg2:#ffffff; --card:#ffffff; --card2:#fbf9ff; --line:#e9e2f8; --line2:#d7c9f2;
@@ -7829,6 +7832,231 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
 </style>
 <script src="audio/singer-clips.js"></script>
+
+<style id="yh35">
+/* =====================================================================
+   v8.35 · 📖 오늘의 읽을거리 · 📰 월드팝 신문 · 🎼 음악 상식 · 🌐 힙합 관계도 · 🔥 심화 리듬
+   ===================================================================== */
+/* ---- 데일리: 오늘의 읽을거리 2칸 (5축 구조는 그대로) ---- */
+.yh35-read{flex:none; margin-top:7px; border-radius:17px; border:1px solid var(--v9-line,#e9e2f8);
+  background:var(--v9-card,#fff); padding:8px 9px 7px; box-shadow:0 14px 30px -28px rgba(64,32,130,.5)}
+.yh35-read-hd{display:flex; align-items:baseline; gap:6px; margin-bottom:6px}
+.yh35-read-hd b{font-size:11.5px; font-weight:900; color:var(--v9-ink,#2c2444); letter-spacing:-.03em}
+.yh35-read-hd span{margin-left:auto; font-size:9px; font-weight:800; color:var(--v9-mut,#a79dc2)}
+.yh35-read-row{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.yh35-rc{position:relative; display:flex; align-items:flex-start; gap:6px; padding:8px 8px 9px;
+  border-radius:13px; border:1px solid var(--v9-line2,#eee4fb); background:var(--v9-card2,#fbf9ff); text-align:left; cursor:pointer;
+  font:inherit; color:inherit; min-height:64px}
+.yh35-rc:active{transform:scale(.985)}
+.yh35-rc-em{flex:none; font-size:16px; line-height:1.1; margin-top:1px}
+.yh35-rc-tx{min-width:0; display:flex; flex-direction:column; gap:1px}
+.yh35-rc-tx b{font-size:9px; font-weight:900; color:var(--v9-gold,#7c3aed); letter-spacing:-.02em}
+.yh35-rc-tx span{font-size:10.5px; font-weight:800; color:var(--v9-ink,#2c2444); line-height:1.32; letter-spacing:-.03em;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.yh35-rc-tx em{font-style:normal; font-size:8.5px; font-weight:700; color:var(--v9-mut,#a79dc2)}
+.yh35-rc-ck{position:absolute; top:6px; right:7px; font-size:9px; font-weight:900; color:#fff;
+  background:#c9a44e; border-radius:999px; padding:1px 5px; opacity:0; transition:opacity .18s}
+.yh35-rc[data-read="1"] .yh35-rc-ck{opacity:1}
+.yh35-rc[data-read="1"]{border-color:#c9a44e}
+.yh35-read-ft{display:flex; align-items:center; gap:7px; margin-top:6px}
+.yh35-read-ft button{flex:none; font:inherit; font-size:9px; font-weight:900; color:var(--v9-gold,#6d28d9);
+  border:1px solid var(--v9-line2,#e2d3f8); background:var(--v9-card2,#fff); border-radius:999px; padding:4px 8px; cursor:pointer}
+.yh35-read-ft span{font-size:8.5px; font-weight:700; color:var(--v9-mut,#a79dc2); line-height:1.3; letter-spacing:-.02em}
+.yh35-read-ft span b{color:var(--v9-gold,#7c3aed)}
+
+/* ---- 홈 월드팝 카드 안의 신문 버튼 ---- */
+.yh35-wpnews{display:flex; align-items:center; gap:8px; width:100%; margin:8px 0 2px; padding:9px 10px;
+  border-radius:14px; border:1px dashed #d9c8a4; background:#fffdf4; text-align:left; font:inherit; cursor:pointer}
+.yh35-wpnews:active{transform:scale(.99)}
+.yh35-wpnews .em{flex:none; font-size:16px}
+.yh35-wpnews .tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+.yh35-wpnews .tx b{font-size:11px; font-weight:900; color:#4a3a1c; letter-spacing:-.02em}
+.yh35-wpnews .tx span{font-size:8.8px; font-weight:700; color:#a08a5c; line-height:1.3}
+.yh35-wpnews .go{flex:none; font-size:9px; font-weight:900; color:#7d2b1e}
+
+/* ---- 랩 세계관: 레전드 아티스트 제목 오른쪽 '관계도' 버튼 ---- */
+.rfl-acc{position:relative}
+.yh35-relbtn{position:absolute; top:12px; right:34px; z-index:2; font:inherit; font-size:9px;
+  font-weight:900; letter-spacing:-.02em; color:#4a1d95; background:#f3ecff; border:1px solid #d9c8f8;
+  border-radius:999px; padding:4px 8px; cursor:pointer}
+.yh35-relbtn:active{transform:scale(.96)}
+
+/* ---- 공통 시트(팝업) ---- */
+.yh35-sheet{position:fixed; inset:0; z-index:8500; display:flex; align-items:flex-end; justify-content:center;
+  background:rgba(20,14,32,.58); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+  animation:yh35fade .16s ease-out}
+@keyframes yh35fade{from{opacity:0}to{opacity:1}}
+.yh35-sheet-card{position:relative; display:flex; flex-direction:column; width:100%; max-width:560px;
+  max-height:92vh; border-radius:20px 20px 0 0; background:#fbf9ff; color:#1f1933;
+  box-shadow:0 -16px 44px rgba(20,10,40,.36); overflow:hidden;
+  animation:yh35rise .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes yh35rise{from{transform:translateY(18px);opacity:.5}to{transform:none;opacity:1}}
+.yh35-sheet-hd{flex:none; display:flex; align-items:center; gap:7px; padding:12px 14px 10px;
+  border-bottom:1px solid #ece3fa; background:#fff}
+.yh35-sheet-hd b{font-size:13px; font-weight:900; letter-spacing:-.03em; margin-right:2px}
+.yh35-sheet-hd span{font-size:9px; font-weight:700; color:#9a8fb5; margin-left:2px; margin-right:auto; min-width:0;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.yh35-x{flex:none; width:28px; height:28px; border-radius:999px; border:1px solid #e6dcf8; background:#fbf9ff;
+  font-size:15px; font-weight:900; line-height:1; color:#6a6088; cursor:pointer}
+.yh35-sheet-bd{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:12px 14px 18px}
+.yh35-miss{font-size:11px; font-weight:700; color:#9a92b5; text-align:center; padding:18px 0}
+
+/* 신문 지면 상단 버튼(영/한 토글·닫기)이 두 줄로 접히지 않게 */
+.yhnp-backdrop .yhnp-btn{white-space:nowrap; font-size:11px; padding:6px 9px}
+.yhnp-backdrop .yhnp-date-small{max-width:40%; line-height:1.3}
+.yhnp-backdrop .yhnp-bar{gap:6px}
+
+/* ---- 📰 신문 카드 목록 (YHNewspaper.renderList) ---- */
+#yh35NewsList .yhnp-list{display:grid; gap:8px}
+#yh35NewsList .yhnp-card{display:flex; flex-direction:column; gap:3px; width:100%; text-align:left;
+  padding:11px 12px; border-radius:14px; border:1px solid #e9dfc6; background:#fffdf4; font:inherit;
+  color:#2a2018; cursor:pointer}
+#yh35NewsList .yhnp-card:active{transform:scale(.99)}
+#yh35NewsList .yhnp-card[data-read="1"]{border-color:#d9c8a4; background:#fdf7e7}
+#yh35NewsList .yhnp-card .k{font-size:8.6px; font-weight:900; letter-spacing:.08em; color:#7d2b1e; text-transform:uppercase}
+#yh35NewsList .yhnp-card .t{font-size:12.5px; font-weight:900; line-height:1.25; font-family:'Nanum Myeongjo',Georgia,serif}
+#yh35NewsList .yhnp-card .d{font-size:10px; font-weight:600; line-height:1.4; color:#6b5a44;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+
+/* ---- 🎼 음악 상식 읽기 ---- */
+.yh35-ep{display:flex; flex-direction:column; gap:9px}
+.yh35-ep-kick{display:flex; align-items:center; gap:6px; font-size:9px; font-weight:900; color:#7c3aed}
+.yh35-ep-kick em{font-style:normal; padding:2px 7px; border-radius:999px; background:#f2eaff; border:1px solid #e0d0fa}
+.yh35-ep-kick em.old{background:#fff7e6; border-color:#f0e0b8; color:#8a6a1c}
+.yh35-ep h3{margin:0; font-size:19px; font-weight:900; line-height:1.28; letter-spacing:-.035em; color:#221a3a}
+.yh35-ep .en{font-size:9.5px; font-weight:800; letter-spacing:.02em; color:#a79dc2}
+.yh35-ep .sum{font-size:11.5px; font-weight:800; line-height:1.45; color:#5b4f80; letter-spacing:-.02em}
+.yh35-ep p{margin:0; font-size:12.5px; line-height:1.72; color:#2f2748; letter-spacing:-.02em; text-align:left}
+.yh35-ep h4{margin:6px 0 0; font-size:10px; font-weight:900; color:#7c3aed; letter-spacing:.02em}
+.yh35-ep .terms{display:grid; gap:5px}
+.yh35-ep .terms div{display:flex; gap:6px; font-size:10.5px; line-height:1.45; color:#4a4068}
+.yh35-ep .terms b{flex:none; color:#2c2444}
+.yh35-ep .listen{margin:0; padding-left:16px; font-size:10.5px; line-height:1.55; color:#5b4f80}
+.yh35-ep .listen li{margin:1px 0}
+.yh35-ep-ft{display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding-top:4px; border-top:1px dashed #e6dcf8}
+.yh35-ep-ft button{font:inherit; font-size:10px; font-weight:900; color:#6d28d9; background:#fff;
+  border:1px solid #e2d3f8; border-radius:999px; padding:7px 11px; cursor:pointer}
+.yh35-ep-ft button.done{background:#f6efdd; border-color:#e6d3a4; color:#8a6a1c; cursor:default}
+.yh35-ep-ft span{margin-left:auto; font-size:9px; font-weight:700; color:#a79dc2}
+.yh35-grp{display:flex; flex-direction:column; gap:6px; margin-bottom:12px}
+.yh35-grp h4{margin:0 0 2px; font-size:10.5px; font-weight:900; color:#4a1d95}
+.yh35-grp button{display:flex; align-items:center; gap:7px; width:100%; text-align:left; font:inherit;
+  padding:8px 10px; border-radius:12px; border:1px solid #ece3fa; background:#fff; cursor:pointer}
+.yh35-grp button b{flex:none; font-size:9px; font-weight:900; color:#a79dc2}
+.yh35-grp button span{flex:1; min-width:0; font-size:11px; font-weight:800; color:#2c2444;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.yh35-grp button i{flex:none; font-style:normal; font-size:8.5px; font-weight:900; color:#c9a44e}
+.yh35-grp button[data-read="1"]{background:#fffdf6; border-color:#eddfbc}
+
+/* ---- 🌐 관계도 ---- */
+.yh35-sheet-card.rel{max-height:94vh}
+.yh35-rel-tabs{flex:none; display:flex; gap:6px; padding:8px 14px 0}
+.yh35-rel-tabs .yhr-tab{font:inherit; font-size:10.5px; font-weight:900; padding:6px 12px; border-radius:999px;
+  border:1px solid #e2d3f8; background:#fff; color:#6a6088; cursor:pointer}
+.yh35-rel-tabs .yhr-tab.is-on{background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b4ff0; color:#fff}
+.yh35-sheet-bd.rel{padding:8px 0 6px}
+.yh35-sheet-bd.rel .yhr-wrap{max-height:44vh; overflow:auto; -webkit-overflow-scrolling:touch; margin:0 8px 6px; border-radius:12px}
+.yh35-sheet-bd.rel .yhr-svg{display:block}
+.yh35-rel-panel{flex:none; max-height:30vh; overflow-y:auto; padding:9px 14px 14px; border-top:1px solid #ece3fa;
+  background:#fff}
+.yh35-rel-panel h3{margin:0 0 3px; font-size:12.5px; font-weight:900; letter-spacing:-.03em}
+.yh35-rel-panel h3 small{font-size:10px; font-weight:700; color:#9a8fb5}
+.yh35-rel-panel .yhr-tag{margin:0 0 5px; font-size:9px; font-weight:900; color:#7c3aed}
+.yh35-rel-panel p{margin:0 0 5px; font-size:10.5px; line-height:1.5; color:#4a4068}
+.yh35-rel-panel h4{margin:6px 0 3px; font-size:10px; font-weight:900; color:#4a1d95}
+.yh35-rel-panel .yhr-rel{margin:0; padding-left:15px; font-size:10.5px; line-height:1.5; color:#4a4068}
+.yh35-rel-panel .yhr-rel li{margin:2px 0}
+.yh35-rel-panel .yhr-rel li b{color:#6d28d9}
+.yh35-rel-panel .yhr-rel li span{display:block; color:#8d84ab; font-size:9.5px}
+.yh35-rel-panel .yhr-empty{margin:0; font-size:10.5px; color:#9a92b5}
+.yh35-sheet-bd.rel .yhr-legend{display:flex; flex-wrap:wrap; gap:6px 10px; padding:4px 14px 0}
+.yh35-sheet-bd.rel .yhr-lg{display:inline-flex; align-items:center; gap:4px; font-size:8.5px; font-weight:800; color:#6a6088}
+.yh35-sheet-bd.rel .yhr-lg i{width:10px; height:3px; border-radius:2px; display:inline-block}
+
+/* ---- 🔥 심화 리듬 ---- */
+.yh35-adv-jump{width:100%; margin-top:6px; padding:11px 10px; border-radius:15px; text-align:left; font:inherit;
+  font-size:11px; font-weight:900; color:#4a1d95; letter-spacing:-.03em; cursor:pointer;
+  border:1px dashed #d5c2f7; background:linear-gradient(140deg,#fbf5ff,#f3ecff)}
+.yh35-adv-jump:active{transform:scale(.99)}
+.yh35-adv-cards{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+.yh35-adv-card{display:flex; flex-direction:column; gap:2px; padding:10px 10px 11px; border-radius:15px;
+  border:1px solid #e6ddf8; background:#fff; text-align:left; font:inherit; cursor:pointer; min-height:66px}
+.yh35-adv-card:active{transform:scale(.985)}
+.yh35-adv-card.on{border-color:#b98ff0; background:#fbf3ff; box-shadow:0 14px 26px -22px rgba(124,58,237,.9)}
+.yh35-adv-card b{font-size:12px; font-weight:900; color:#2c2444; letter-spacing:-.03em}
+.yh35-adv-card em{font-style:normal; font-size:8.5px; font-weight:800; color:#a79dc2; letter-spacing:.02em}
+.yh35-adv-card span{font-size:9px; font-weight:700; line-height:1.35; color:#8d84ab;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.yh35-adv-card i{font-style:normal; font-size:8.5px; font-weight:900; color:#7c3aed; margin-top:2px}
+.yh35-adv-stage{margin-top:9px; border-radius:17px; border:1px solid #e6ddf8; background:#fff; padding:10px}
+.yh35-adv-hd{display:flex; align-items:flex-start; gap:7px; margin-bottom:7px}
+.yh35-adv-hd .tx{flex:1; min-width:0}
+.yh35-adv-hd b{display:block; font-size:12.5px; font-weight:900; color:#2c2444; letter-spacing:-.03em}
+.yh35-adv-hd span{display:block; font-size:9px; font-weight:700; color:#9a8fb5; line-height:1.35}
+.yh35-adv-hd button{flex:none; font:inherit; font-size:10px; font-weight:900; color:#6d28d9; background:#fff;
+  border:1px solid #e2d3f8; border-radius:999px; padding:5px 9px; cursor:pointer}
+.yh35-adv-grid{display:flex; flex-direction:column; gap:2px; margin:6px 0 8px}
+.yh35-adv-row{display:flex; align-items:center; gap:4px}
+.yh35-adv-row > b{flex:none; width:44px; font-size:8.5px; font-weight:900; color:#8d84ab; letter-spacing:-.03em}
+.yh35-adv-steps{display:flex; gap:1.5px; flex:1; min-width:0; overflow-x:auto; scrollbar-width:none}
+.yh35-adv-steps::-webkit-scrollbar{display:none}
+.yh35-adv-steps i{flex:1 1 0; min-width:12px; display:grid; place-items:center; height:17px; border-radius:3px; background:#f4effc;
+  font-size:7.5px; font-style:normal; font-weight:900; color:#c9bfe4}
+.yh35-adv-steps i[data-t="X"]{background:#7c3aed; color:#fff}
+.yh35-adv-steps i[data-t="x"]{background:#a78bfa; color:#fff}
+.yh35-adv-steps i[data-t="o"]{background:#d9c9fa; color:#4a1d95}
+.yh35-adv-steps i[data-t="g"]{background:#eee6fb; color:#8d84ab}
+.yh35-adv-steps i.now{outline:2px solid #c9a44e; outline-offset:-1px}
+.yh35-adv-ctl{display:grid; gap:6px}
+.yh35-adv-line{display:flex; align-items:center; gap:7px; font-size:9.5px; font-weight:900; color:#6a6088}
+.yh35-adv-line > span{flex:none; width:34px; color:#8d84ab; font-size:8.5px}
+.yh35-adv-line input[type=range]{flex:1; min-width:0; accent-color:#7c3aed}
+.yh35-adv-line b{flex:none; min-width:42px; text-align:right; font-size:11px; color:#4a1d95}
+.yh35-adv-chips{display:flex; flex-wrap:wrap; gap:4px}
+.yh35-adv-chips button{font:inherit; font-size:9px; font-weight:900; padding:5px 8px; border-radius:999px;
+  border:1px solid #e6ddf8; background:#fff; color:#6a6088; cursor:pointer}
+.yh35-adv-chips button.on{background:#f3ecff; border-color:#b98ff0; color:#4a1d95}
+.yh35-adv-play{display:flex; gap:6px; margin-top:8px}
+.yh35-adv-play button{flex:1; font:inherit; font-size:11px; font-weight:900; padding:10px; border-radius:12px;
+  border:1px solid #e2d3f8; background:#fff; color:#4a1d95; cursor:pointer}
+.yh35-adv-play button.go{background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b4ff0; color:#fff}
+.yh35-adv-tip{margin:7px 0 0; font-size:9px; font-weight:700; line-height:1.5; color:#8d84ab}
+.yh35-adv-tip b{color:#6d28d9}
+.yh35-adv-miss{font-size:11px; font-weight:700; color:#9a92b5; text-align:center; grid-column:1/-1; padding:14px 0}
+
+/* 폰 좁은 화면에서는 캐릭터 자리를 뺏지 않게 납작한 두 칸으로 */
+@media (max-width:559px) and (orientation:portrait) and (max-height:820px){
+  .yh35-read{padding:6px 8px 6px; margin-top:6px}
+  .yh35-read-hd{margin-bottom:4px}
+  .yh35-read-hd b{font-size:10px}
+  .yh35-read-hd span{font-size:8px}
+  .yh35-read-row{gap:5px}
+  .yh35-rc{min-height:0; align-items:center; padding:6px 7px}
+  .yh35-rc-em{font-size:13px; margin-top:0}
+  .yh35-rc-tx{flex-direction:row; align-items:center; gap:4px}
+  .yh35-rc-tx b{display:none}
+  .yh35-rc-tx span{font-size:9.5px; -webkit-line-clamp:1; white-space:nowrap; text-overflow:ellipsis; display:block; overflow:hidden}
+  .yh35-rc-tx em{display:none}
+  .yh35-read-ft{margin-top:4px}
+  .yh35-read-ft span{display:none}
+  .yh35-read-ft button{font-size:8.5px; padding:3px 7px}
+  .yh35-adv-cards{gap:6px}
+  .yh35-adv-card{min-height:62px; padding:8px 9px 9px}
+}
+@media (max-width:559px) and (orientation:portrait) and (max-height:700px){
+  /* 화면이 낮으면 읽을거리는 두 칸짜리 띠로만 — 캐릭터 자리를 지키고, 제목은 열어서 본다 */
+  .yh35-read{padding:5px 7px; margin-top:5px; border-radius:14px}
+  .yh35-read-hd{display:none}
+  .yh35-read-ft{display:none}
+  .yh35-rc{padding:6px 7px}
+  .yh35-rc-tx b{display:block; font-size:9px}
+  .yh35-rc-tx span{display:none}
+  .yh35-rc-ck{top:4px; right:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .yh35-sheet,.yh35-sheet-card{animation:none}
+}
+</style>
 </head>
 <body>
 <script>
@@ -7932,7 +8160,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.34</span>
+      <span class="buildtag" id="buildTag">v8.35</span>
     </div>
   </header>
 
@@ -8370,6 +8598,12 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
         <button class="wp-tab" type="button" data-c="oricon" role="tab" aria-selected="false">오리콘</button>
       </div>
       <ol class="wp-list" id="wpList"></ol>
+      <!-- v8.35 · 📰 오늘의 음악 기사 — 1900년대 미국 신문 지면 팝업 (영/한 토글) -->
+      <button class="yh35-wpnews" id="yh35WpNews" type="button">
+        <span class="em" aria-hidden="true">📰</span>
+        <span class="tx"><b>오늘의 음악 기사</b><span>1900년대 신문 지면으로 읽기 · 영어 원문 / 한글 번역</span></span>
+        <span class="go">열기 →</span>
+      </button>
       <div class="wp-foot"><a id="wpSrc" href="https://www.billboard.com/charts/hot-100/" target="_blank" rel="noopener">차트 출처 ↗</a><span>▶ 누르면 유튜브</span></div>
     </div>
 
@@ -8595,6 +8829,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
         <div class="dlv9-weekrow" id="dlV9Week"></div>
       </div>
 
+
       <!-- v8.22 · 좁은 화면 3단 홈 -->
       <div id="dlv9Narrow">
         <div class="v9n-card v9n-top">
@@ -8634,6 +8869,29 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
         </div>
       </div>
 
+      <!-- v8.35 · 📖 오늘의 읽을거리 — 5축(오각형)·5축 완주 트로피는 그대로 두고 읽기 2칸만 아래에 따로 -->
+      <section class="yh35-read" id="yh35Read" aria-label="오늘의 읽을거리">
+        <div class="yh35-read-hd">
+          <b>📖 오늘의 읽을거리</b>
+          <span id="yh35ReadDate">매일 음악 기사 · 음악 상식</span>
+        </div>
+        <div class="yh35-read-row" id="yh35ReadRow">
+          <button class="yh35-rc news" type="button" id="yh35ReadNews" aria-label="오늘의 음악 기사 열기">
+            <span class="yh35-rc-em" aria-hidden="true">📰</span>
+            <span class="yh35-rc-tx"><b>오늘의 음악 기사</b><span id="yh35ReadNewsT">불러오는 중…</span><em id="yh35ReadNewsMeta"></em></span>
+            <span class="yh35-rc-ck" aria-hidden="true">✓</span>
+          </button>
+          <button class="yh35-rc hist" type="button" id="yh35ReadHist" aria-label="오늘의 음악 상식 열기">
+            <span class="yh35-rc-em" aria-hidden="true">🎼</span>
+            <span class="yh35-rc-tx"><b>오늘의 음악 상식</b><span id="yh35ReadHistT">불러오는 중…</span><em id="yh35ReadHistMeta"></em></span>
+            <span class="yh35-rc-ck" aria-hidden="true">✓</span>
+          </button>
+        </div>
+        <div class="yh35-read-ft">
+          <button type="button" id="yh35HistIndex">지난 글 다시 보기</button>
+          <span>읽은 내용은 오늘의 <b>세계관 퀴즈</b>에 들어가요</span>
+        </div>
+      </section>
     </div>
 
     <!-- v8.29 · 데일리 시작 팝업(하루 한 번 자동, 이후 📖 오늘 버튼으로 다시) -->
@@ -8918,6 +9176,8 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     <div class="rt-pg" id="rtP4" data-pg="4">
       <div class="rt-pghd"><span class="num">4</span><div class="tx"><b>🎵 장르별 6종 곡 연습</b><span>① 원곡·리듬 듣기 → ② 악보 보고 치기 → ③ 귀로만 맞추기</span></div></div>
       <div class="rt-cards" id="rtCards"></div>
+      <!-- v8.35 — 6종 옆에 심화 8패턴으로 바로 -->
+      <button class="yh35-adv-jump" type="button" data-goto="6">🔥 심화 — 장르별 그루브 8패턴 (붐뱁·트랩·하우스…) →</button>
 <details class="yhd"><summary>📖 자세히 — 소리와 저장</summary><div class="yhd-b"><p>🔊 소리는 이 기기에서 직접 만들어요 · 진행은 이 기기에 저장돼요<br>예시 곡의 ▶ 유튜브는 새 탭에서 열려요</p></div></details>
       <div class="rt-nextrow"><button class="rt-navcard" id="rtP4Prev" type="button"><b>← 이전</b><span>③ 킥으로 장르 바꾸기</span></button><button class="rt-navcard next" id="rtP4Next" type="button"><b>다음 →</b><span>⑤ 필수 필인</span></button></div>
     </div>
@@ -8950,7 +9210,22 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       </div>
       <div class="fl-list" id="flList"></div>
       <p class="rt-note">필인은 <b>끝이 아니라 다음 1박의 시작</b>이에요 · ⭐를 누르면 <b>즐겨찾기 반복</b>에서도 이어져요</p>
-      <div class="rt-nextrow"><button class="rt-navcard only" id="rtP5Prev" type="button"><b>← 이전</b><span>④ 장르별 6종 곡 연습</span></button></div>
+      <div class="rt-nextrow"><button class="rt-navcard" id="rtP5Prev" type="button"><b>← 이전</b><span>④ 장르별 6종 곡 연습</span></button><button class="rt-navcard next" id="rtP5Next" type="button"><b>다음 →</b><span>⑥ 심화 — 장르별 8패턴</span></button></div>
+    </div>
+
+    <!-- v8.35 · 🔥 심화 — 기존 6종 장르 옆에 붐뱁·트랩·하우스 등 8패턴 -->
+    <div class="rt-pg" id="rtP6" data-pg="6">
+      <div class="rt-pghd"><span class="num">6</span><div class="tx"><b>🔥 심화 — 장르별 그루브 8패턴</b><span>붐뱁 · 트랩 · 올드스쿨 · 하우스 · 딥하우스 · 댄스 · 발라드 · 팝</span></div></div>
+      <div class="rt-lead">
+        <span class="rt-lead-ico">🔥</span>
+        <div><b>6종이 '박자를 세는 법'이었다면</b><span>심화는 <b>장르마다 박자를 다르게 타는 법</b>이에요 · 카드를 골라 BPM·스윙을 맞춰 보세요</span></div>
+      </div>
+      <div class="yh35-adv" id="yh35Adv">
+        <div class="yh35-adv-cards" id="yh35AdvCards"><p class="yh35-adv-miss">패턴을 불러오는 중…</p></div>
+        <div class="yh35-adv-stage" id="yh35AdvStage" hidden></div>
+      </div>
+      <p class="rt-note">진행은 <b>패턴별 도달 BPM·완료 단계</b>만 이 기기에 저장해요</p>
+      <div class="rt-nextrow"><button class="rt-navcard only" id="rtP6Prev" type="button"><b>← 이전</b><span>⑤ 필수 필인</span></button></div>
     </div>
   </div>
 
@@ -8960,6 +9235,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     <button class="rt-dot" type="button" role="tab" aria-selected="false" data-pg="3"><i></i>③ 장르</button>
     <button class="rt-dot" type="button" role="tab" aria-selected="false" data-pg="4"><i></i>④ 곡</button>
     <button class="rt-dot" type="button" role="tab" aria-selected="false" data-pg="5"><i></i>⑤ 필인</button>
+    <button class="rt-dot" type="button" role="tab" aria-selected="false" data-pg="6"><i></i>⑥ 심화</button>
   </div>
 
   <div class="rt-lesson" id="rtLesson" hidden>
@@ -15430,7 +15706,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* ===================================================================
      v5.0 — 🥁 4페이지 책 — 좌우 손가락 스와이프 + 인디케이터
      =================================================================== */
-  const BOOK = { page: 1, max: 5 };
+  const BOOK = { page: 1, max: 6 };
 
   function bookGo(n, opts) {
     const o = opts || {};
@@ -15471,7 +15747,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     stopAudio();
     try { flStop(); } catch (e) { /* noop */ }
     /* v8.0.1 — 마지막 페이지(⑤ 필수 필인)까지 왔으면 리듬 코스는 끝까지 한 것 */
-    if (n === BOOK.max) {
+    if (n === 5) {
       try { document.dispatchEvent(new CustomEvent('yh:rhythm-lastpage')); } catch (e) { /* noop */ }
     }
     try { document.dispatchEvent(new CustomEvent('yh:rhythm-page', { detail: { page: n } })); } catch (e) { /* noop */ }
@@ -15562,7 +15838,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       const g = e.target.closest && e.target.closest('[data-goto]');
       if (!g) return;
       const n = +g.dataset.goto;
-      if (n >= 1 && n <= 5) bookGo(n);
+      if (n >= 1 && n <= 6) bookGo(n);
     });
     on('#rtP1Next', 'click', () => bookGo(2));
     on('#rtP2Prev', 'click', () => bookGo(1, { back: true }));
@@ -15571,6 +15847,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     on('#rtP3Next', 'click', () => bookGo(4));
     on('#rtP4Prev', 'click', () => bookGo(3, { back: true }));
     on('#rtP4Next', 'click', () => bookGo(5));
+    /* v8.35 — ⑥ 심화 */
+    on('#rtP5Next', 'click', () => bookGo(6));
+    on('#rtP6Prev', 'click', () => bookGo(5, { back: true }));
     const dots = $('#rtDots');
     if (dots) dots.addEventListener('click', e => {
       const d = e.target.closest('.rt-dot');
@@ -22978,7 +23257,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     { id: 'julian', name: '줄리안', em: '🌿', mix: [26, 34, 26, 14], note: 63, vowel: '오' },
     { id: 'leo', name: '레오', em: '🦁', mix: [38, 30, 22, 10], note: 58, vowel: '아' },
     { id: 'noah', name: '노아', em: '🌊', mix: [24, 16, 38, 22], note: 65, vowel: '아' },
-    { id: 'ren', name: '렌', em: '🎧', mix: [30, 38, 22, 10], note: 61, vowel: '어' }
+    { id: 'ren', name: '렌', em: '🎧', mix: [30, 38, 22, 10], note: 61, vowel: '어' },
+    /* v8.35 — 새 싱어 3종 (프릴 드레스 아이돌 · 브리티시 소울 · 힙합 래퍼) */
+    { id: 'nagi',   name: '나기',  em: '🎀', mix: [30, 22, 28, 20], note: 69, vowel: '이' },
+    { id: 'marcus', name: '마커스', em: '🎷', mix: [26, 20, 30, 24], note: 62, vowel: '오' },
+    { id: 'ace',    name: '에이스', em: '🎧', mix: [18, 14, 34, 34], note: 65, vowel: '아' }
   ];
   function singerById(id) { for (var i = 0; i < SINGERS.length; i++) if (SINGERS[i].id === id) return SINGERS[i]; return SINGERS[0]; }
   function caveOf(mix) { var m = -1, k = 0; for (var i = 0; i < mix.length; i++) if (mix[i] > m) { m = mix[i]; k = i; } return k; }
@@ -23441,12 +23724,23 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   /* ---------------- 세계관 문제 만들기 ---------------- */
+  /* v8.35 — 읽은 음악 상식 회차의 문제를 세계관 퀴즈 풀에 넣는다 (최근 3일 중복은 YHRead가 거른다) */
+  function mhPool(lv) {
+    try {
+      var cards = (window.YHRead && window.YHRead.quizCards) ? window.YHRead.quizCards() : [];
+      return cards.filter(function (c) { return worldLevel(c) <= Math.max(1, lv); });
+    } catch (e) { return []; }
+  }
+  function mhMark(list) {
+    try { if (window.YHRead && window.YHRead.markQuiz) window.YHRead.markQuiz(list); } catch (e) { /* noop */ }
+  }
   function buildWorldQ(type, lv, rnd, card) {
     var c = card || worldCard();
     var src = c.quiz[0];
     var opts = src.options.slice();
     var order = shuffled(opts.map(function (s, i) { return i; }), rnd);
     var q = { axis: 'world', type: 'wquiz', diff: worldLevel(c), tries: 0, score: 0, world: c };
+    if (c.mhId) q.mhId = c.mhId;                                 /* v8.35 — 읽은 음악 상식 회차 문제 */
     q.options = order.map(function (i) { return { label: opts[i] }; });
     q.ans = order.indexOf(src.answer);
     q.prompt = src.q;
@@ -23486,12 +23780,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (axis === 'world') {
       var card = worldCard();
       out.push(buildWorldQ('wquiz', lv, rnd, card));
-      var pool = WORLD.filter(function (w) { return worldLevel(w) <= Math.max(1, lv); });
+      /* v8.35 — 읽은 음악 상식 회차의 문제도 세계관 퀴즈 후보로 */
+      var pool = WORLD.filter(function (w) { return worldLevel(w) <= Math.max(1, lv); }).concat(mhPool(lv));
       var picks = shuffled(pool, rnd);
       for (var i = 0; i < picks.length && out.length < 5; i++) {
         if (picks[i] === card) continue;
         out.push(buildWorldQ('wquiz', lv, rnd, picks[i]));
       }
+      mhMark(out);
       return out;
     }
     return buildSession(lv);
@@ -24072,7 +24368,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (q.type === 'missing') return optHtml(q, '🔍 빠진 음 찾기', '구성음 하나가 빠져 있어요', '들린 음을 하나씩 짚어 보세요');
     if (q.type === 'genre') return optHtml(q, '🥁 장르 맞히기', '킥 · 스네어 · 하이햇', '두 마디를 듣고 골라요');
     if (q.type === 'vquiz') return optHtml(q, '🎤 발성 상식', '하나를 골라요', '');
-    if (q.type === 'wquiz') { q.listen = false; return optHtml(q, '🌍 세계관 퀴즈', q.world.level + ' · Day ' + q.world.day, ''); }
+    if (q.type === 'wquiz') { q.listen = false; return optHtml(q, '🌍 세계관 퀴즈', q.world.mh ? ('음악사 · ' + q.world.mhLabel) : (q.world.level + ' · Day ' + q.world.day), ''); }
     if (q.type === 'scolor') return optHtml(q, '🎙️ 어느 동굴이 두꺼울까', '가수 목소리를 듣고', '들어 보고 골라요');
     if (q.type === 'tap') return tapHtml(q);
     if (q.type === 'note') return singBody(q, '기준음 → 목표음');
@@ -25075,7 +25371,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     soul:    { k: 'breathe', amp: 6,  dur: 4.00, sway: 0,  rot: 0.8 },  /* 느린 호흡형 */
     seoyeon: { k: 'bob',     amp: 5,  dur: 1.60, sway: 3,  rot: 0   },  /* 작고 잔잔 */
     fred:    { k: 'bounce',  amp: 12, dur: 0.70, sway: 5,  rot: 1.5 },  /* 큰 리듬감 */
-    ren:     { k: 'tilt',    amp: 0,  dur: 1.80, sway: 10, rot: 2.5 }   /* 흔들림 + 갸웃 */
+    ren:     { k: 'tilt',    amp: 0,  dur: 1.80, sway: 10, rot: 2.5 },  /* 흔들림 + 갸웃 */
+    /* v8.35 — 나기(영상 없음 → 반드시 CSS 모션) · 마커스/에이스(영상 실패 시 폴백) */
+    nagi:    { k: 'bob',     amp: 5,  dur: 1.50, sway: 4,  rot: 1.5 },  /* 프릴 드레스 잔잔한 끄덕임 */
+    marcus:  { k: 'sway',    amp: 0,  dur: 2.60, sway: 12, rot: 1.8 },  /* 벨벳 수트 느린 스웨이 */
+    ace:     { k: 'bounce',  amp: 7,  dur: 0.85, sway: 2,  rot: 0   }   /* 힙합 바운스 */
   };
   function applyMotion(el, id) {
     if (!el) return;
@@ -25111,7 +25411,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     julian: { webm: 'img/motion/julian-loop.webm' },
     leo:    { webm: 'img/motion/leo-loop.webm' },
     soul:   { webm: 'img/motion/soul-loop.webm' },
-    fred:   { webm: 'img/motion/fred-loop.webm' }
+    fred:   { webm: 'img/motion/fred-loop.webm' },
+    /* v8.35 — 마커스·에이스는 알파 WebM + Safari용 무대 판 MP4. 나기는 생성기 차단으로 CSS 모션 */
+    marcus: { mp4: 'img/motion/marcus-loop.mp4', webm: 'img/motion/marcus-loop.webm' },
+    ace:    { mp4: 'img/motion/ace-loop.mp4',    webm: 'img/motion/ace-loop.webm' }
   };
   /* 알파(투명) 영상 지원 여부 — Safari 는 VP9 알파를 검게 그려서 MP4 폴백을 쓴다 */
   function alphaVideoOK() {
@@ -30109,6 +30412,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<span class="tx"><b>레전드 아티스트</b>' +
       '<span>꼭 들어야 하는 ' + ARTISTS.length + '명 — 누르면 사진·플로우 해설</span></span>' +
       '<span class="cv">▼</span></button>' +
+      /* v8.35 — 제목 오른쪽: 해외·한국 힙합 아티스트 관계도 팝업 */
+      '<button class="yh35-relbtn" id="yh35RelOpen" type="button" aria-label="해외·한국 힙합 아티스트 관계도 열기">🌐 관계도</button>' +
       '<div class="rfl-acc-b"><div class="rfl-agrid">' +
       ARTISTS.map(function (a) {
         return '<button class="rfl-acard' + (a.kr ? ' kr' : '') + '" type="button" data-rfl="artist" data-id="' + a.id + '">' +
@@ -31281,7 +31586,11 @@ document.addEventListener('click', function (e) {
     { id: 'julian', name: '줄리안 Julian', tag: '로큰롤 퍼포머',  img: 'img/singers/julian.webp' },
     { id: 'soul',   name: '소울 Soul',  tag: '맑은 보컬 소녀',    img: 'img/singers/soul.webp' },
     { id: 'seoyeon', name: '연희 Yeonhee', tag: '한복 퓨전 보컬',   img: 'img/singers/seoyeon.webp' },
-    { id: 'ren',    name: '렌 Ren',      tag: '일렉트로 서브컬처', img: 'img/singers/ren.webp' }
+    { id: 'ren',    name: '렌 Ren',      tag: '일렉트로 서브컬처', img: 'img/singers/ren.webp' },
+    /* v8.35 */
+    { id: 'nagi',   name: '나기 Nagi',   tag: '프릴 드레스 아이돌',     img: 'img/singers/nagi.webp' },
+    { id: 'marcus', name: '마커스 Marcus', tag: '브리티시 소울·R&B',     img: 'img/singers/marcus.webp' },
+    { id: 'ace',    name: '에이스 Ace',   tag: '힙합 래퍼',             img: 'img/singers/ace.webp' }
   ];
   /* v8.7 — 예전에 저장된 동물 아바타(호랑이 포함)는 모두 이든으로 잇는다 */
   var ALIAS = {
@@ -31351,6 +31660,16 @@ document.addEventListener('click', function (e) {
     ren:    { flag: '🇯🇵', nat: '일본', age: '23세', from: '도쿄 시부야 → 서울',
               pos: '메인 보컬 · 시부야계 일렉트로 · 서브컬처 퍼포먼스',
               line: '헤드폰을 쓴 채로도 객석의 숨소리를 먼저 듣고 있어요.' },
+    /* v8.35 — 새 싱어 3종 */
+    nagi:   { flag: '🇯🇵', nat: '일본', age: '22세', from: '요코하마 → 서울',
+              pos: '메인 보컬 · 프릴 드레스 아이돌 팝 · 층층 프릴 퍼포먼스',
+              line: '무대 조명이 켜지기 전에 이미 박자를 세고 있어요.' },
+    marcus: { flag: '🇬🇧', nat: '영국', age: '27세', from: '런던',
+              pos: '메인 보컬 · 브리티시 소울 · R&B',
+              line: '벨벳 소매를 걷어 올리고 한 소절, 홀의 공기가 바뀌어요.' },
+    ace:    { flag: '🇺🇸', nat: '미국', age: '24세', from: '애틀랜타',
+              pos: '래퍼 · 힙합 무대 · 플로우',
+              line: '마이크를 들어 올리면 관객이 먼저 리듬을 탑니다.' },
     /* --- 밴드 멤버 5명 --- */
     drummer:     { flag: '🇺🇸', nat: '미국', age: '27세', from: '시카고 → 서울',
                    pos: '드럼 · 박자·필인·무대의 심장',
@@ -32002,7 +32321,7 @@ document.addEventListener('click', function (e) {
 
     /* 메뉴 4개 */
     html += '<div class="pf-menu4">' +
-      '<button class="pf-mbtn prim" type="button" data-pfmodal="char"><em>🎤</em><b>캐릭터 바꾸기</b><span>오리지널 싱어 10종</span></button>' +
+      '<button class="pf-mbtn prim" type="button" data-pfmodal="char"><em>🎤</em><b>캐릭터 바꾸기</b><span>오리지널 싱어 13종</span></button>' +
       '<div class="pf-tipwrap">' +
         '<button class="pf-mbtn" type="button" data-pfmodal="shop"><em>🛍️</em><b>무대 · 조명 · 밴드 샵</b><span>🎵 코인으로 영입</span></button>' +
         (bandTipOn() ?
@@ -32052,7 +32371,7 @@ document.addEventListener('click', function (e) {
         '<b>' + esc(c.name) + '</b><span>' + esc(c.tag) + '</span></button>';
     }).join('') + '</div>' +
       '<div class="sc-wrap" id="chrStory" aria-live="polite">' + charStoryHtml(p.av) + '</div>' +
-      '<p class="yhm-note">고른 캐릭터가 홈 화면과 무대의 <b>메인 보컬</b>이 돼요. 오리지널 캐릭터 10종.</p>';
+      '<p class="yhm-note">고른 캐릭터가 홈 화면과 무대의 <b>메인 보컬</b>이 돼요. 오리지널 캐릭터 13종.</p>';
     if (UI.renaming) {
       h += '<div class="pf-form"><input id="pfRename" type="text" maxlength="10" value="' + esc(p.name) + '" aria-label="이름 바꾸기">' +
         '<button class="pf-btn primary" type="button" data-pf="renamego" style="flex:none;padding:11px 14px">저장</button></div>';
@@ -32350,7 +32669,8 @@ document.addEventListener('click', function (e) {
 
   /* 캐릭터 그림마다 머리 중심이 조금씩 달라서 실측값을 쓴다 (가로 비율) */
   var HEAD_X = { eden: 0.49, noah: 0.48, roa: 0.41, leo: 0.53, sera: 0.49, fred: 0.49,
-                 julian: 0.47, soul: 0.50, seoyeon: 0.50, ren: 0.49 };
+                 julian: 0.47, soul: 0.50, seoyeon: 0.50, ren: 0.49,
+                 nagi: 0.479, marcus: 0.475, ace: 0.491 };
   function stageHead() {
     var st = $('#hmStage'), img = $('#hmLead img');
     if (!st || !img || !img.getBoundingClientRect) return null;
@@ -36057,7 +36377,9 @@ html[data-theme="vip"] .vb-steps span{color:#d9cdf5}
     eden: 'img/motion/eden-loop.webm', sera: 'img/motion/sera-loop.webm',
     noah: 'img/motion/noah-loop.webm', julian: 'img/motion/julian-loop.webm',
     leo: 'img/motion/leo-loop.webm', soul: 'img/motion/soul-loop.webm',
-    fred: 'img/motion/fred-loop.webm'
+    fred: 'img/motion/fred-loop.webm',
+    /* v8.35 — 새 싱어 마커스·에이스 (나기는 영상 없음 → 정지 이미지 + CSS 모션) */
+    marcus: 'img/motion/marcus-loop.webm', ace: 'img/motion/ace-loop.webm'
   };
   function alphaOK() {
     try {
@@ -36131,6 +36453,661 @@ html[data-theme="vip"] .vb-steps span{color:#d9cdf5}
 })();
 </script>
 
+
+<!-- ===================== v8.35 · 📰 월드팝 오늘의 음악 기사 (신문 목록 시트) ===================== -->
+<div class="yh35-sheet" id="yh35NewsSheet" hidden>
+  <div class="yh35-sheet-card wide" role="dialog" aria-modal="true" aria-label="오늘의 음악 기사">
+    <div class="yh35-sheet-hd">
+      <b>📰 오늘의 음악 기사</b>
+      <span>월드팝 가제트 · 1900년대 지면</span>
+      <button class="yh35-x" id="yh35NewsX" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="yh35-sheet-bd" id="yh35NewsList"><p class="yh35-miss">불러오는 중…</p></div>
+  </div>
+</div>
+
+<!-- ===================== v8.35 · 🎼 음악 상식 · 장르 역사 (읽기 + 지난 글) ===================== -->
+<div class="yh35-sheet" id="yh35HistSheet" hidden>
+  <div class="yh35-sheet-card" role="dialog" aria-modal="true" aria-label="음악 상식 · 장르 역사">
+    <div class="yh35-sheet-hd">
+      <b id="yh35HistHd">🎼 오늘의 음악 상식</b>
+      <span id="yh35HistSub">매일 한 편 · 3분</span>
+      <button class="yh35-x" id="yh35HistX" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="yh35-sheet-bd" id="yh35HistBody"></div>
+  </div>
+</div>
+
+<!-- ===================== v8.35 · 🌐 해외 · 한국 힙합 아티스트 관계도 ===================== -->
+<div class="yh35-sheet" id="yh35RelSheet" hidden>
+  <div class="yh35-sheet-card rel" role="dialog" aria-modal="true" aria-label="힙합 아티스트 관계도">
+    <div class="yh35-sheet-hd">
+      <b>🌐 힙합 아티스트 관계도</b>
+      <span id="yh35RelSub">레전드 아티스트 118명 · 영향 · 사사 · 레이블 · 크루</span>
+      <button class="yh35-x" id="yh35RelX" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="yh35-rel-tabs" id="yh35RelTabs" role="tablist" aria-label="관계도 보기"></div>
+    <div class="yh35-sheet-bd rel" id="yh35RelGraph"><p class="yh35-miss">불러오는 중…</p></div>
+    <div class="yh35-rel-panel" id="yh35RelPanel"></div>
+  </div>
+</div>
+
+<!-- ===================== v8.35 · 읽을거리 · 신문 · 관계도 · 심화 리듬 (동작) ===================== -->
+<script src="js/worldpop-newspaper.js"></script>
+<script src="js/hiphop-relations.js"></script>
+<script>
+/* =====================================================================
+   v8.35 · 오늘의 읽을거리 (📰 월드팝 신문 · 🎼 음악 상식) · 🌐 힙합 관계도 · 🔥 심화 리듬
+   · 데이터는 vocal-player/data/*.json (서비스워커가 미리 받아 둔다)
+   · 읽음 표시·진행은 이 기기(localStorage)에만 저장 — 서버로 보내지 않는다
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function todayKey() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function dayNum(s) { var p = String(s).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  function lsGet(k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 실패는 무시 */ } }
+  function fetchJson(path) {
+    return fetch(path, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+  function fire(name, detail) {
+    try { document.dispatchEvent(new CustomEvent(name, { detail: detail || {} })); } catch (e) { /* noop */ }
+  }
+
+  var DATA = { news: null, hist: null, adv: null, rel: null };
+  var NEWS_READ = 'yhWorldPopRead', HIST_READ = 'yhMusicHistoryRead',
+      ADV_KEY = 'yhRhythmAdvanced', MHQ_KEY = 'yhMhQuizLog';
+
+  /* =================================================================
+     1. 📰 오늘의 음악 기사 (월드팝 신문)
+     ================================================================= */
+  function newsRead() { var a = lsGet(NEWS_READ, []); return Array.isArray(a) ? a : []; }
+  function todayArticle() {
+    if (!DATA.news) return null;
+    var list = DATA.news.articles.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+    return list[0] || null;
+  }
+  function paintReadCards() {
+    var a = todayArticle();
+    var btn = $('#yh35ReadNews'), t = $('#yh35ReadNewsT'), meta = $('#yh35ReadNewsMeta');
+    if (a && btn) {
+      if (t) t.textContent = a.title_ko || a.title_en;
+      if (meta) meta.textContent = (a.category_ko || '') + ' · ' + (DATA.news.reading ? DATA.news.reading.estimated_minutes + '분' : '');
+      btn.setAttribute('data-read', newsRead().indexOf(a.id) >= 0 ? '1' : '0');
+    }
+    var ep = todayEpisode();
+    var hb = $('#yh35ReadHist'), ht = $('#yh35ReadHistT'), hm = $('#yh35ReadHistMeta');
+    if (ep && hb) {
+      if (ht) ht.textContent = ep.title_ko;
+      if (hm) hm.textContent = 'Day ' + ep.day + ' · ' + arcLabel(ep.arc) + ' · ' + readMin(ep.read_sec);
+      hb.setAttribute('data-read', histRead().indexOf(ep.day) >= 0 ? '1' : '0');
+    }
+    var date = $('#yh35ReadDate');
+    if (date) {
+      var d = new Date();
+      date.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 · 매일 2칸';
+    }
+  }
+  function openNews(id) {
+    if (!DATA.news) { toast('기사를 아직 불러오지 못했어요'); return; }
+    closeSheet('#yh35NewsSheet');
+    if (window.YHNewspaper) window.YHNewspaper.open(id || (todayArticle() || {}).id);
+  }
+  function openNewsList() {
+    openSheet('#yh35NewsSheet');
+    var host = $('#yh35NewsList');
+    if (!host) return;
+    if (!DATA.news) { host.innerHTML = '<p class="yh35-miss">기사를 불러오지 못했어요. 연결을 확인해 주세요.</p>'; return; }
+    if (window.YHNewspaper && !window.YHNewspaper.lang) window.YHNewspaper.setData(DATA.news);
+    if (window.YHNewspaper) window.YHNewspaper.renderList(host);
+    else host.innerHTML = '<p class="yh35-miss">신문 모듈을 불러오지 못했어요.</p>';
+  }
+
+  /* =================================================================
+     2. 🎼 음악 상식 · 장르 역사
+     ================================================================= */
+  function histRead() { var a = lsGet(HIST_READ, []); return Array.isArray(a) ? a : []; }
+  function histMark(day) {
+    var a = histRead();
+    if (a.indexOf(day) < 0) { a.push(day); lsSet(HIST_READ, a); }
+  }
+  function arcLabel(id) {
+    if (!DATA.hist) return id || '';
+    for (var i = 0; i < DATA.hist.arcs.length; i++) if (DATA.hist.arcs[i].id === id) return DATA.hist.arcs[i].label_ko;
+    return id || '';
+  }
+  function readMin(sec) { return Math.max(1, Math.round((sec || 150) / 60)) + '분'; }
+  function todayDayIdx() {
+    if (!DATA.hist) return 1;
+    var start = dayNum(DATA.hist.series.start_date), now = dayNum(todayKey());
+    var d = now - start + 1;
+    if (!(d > 0)) d = 1;
+    var total = DATA.hist.episodes.length;
+    return d > total ? total : d;
+  }
+  function episode(day) {
+    if (!DATA.hist) return null;
+    for (var i = 0; i < DATA.hist.episodes.length; i++) if (DATA.hist.episodes[i].day === day) return DATA.hist.episodes[i];
+    return null;
+  }
+  function todayEpisode() { return episode(todayDayIdx()); }
+
+  function openHist(day) {
+    openSheet('#yh35HistSheet');
+    var host = $('#yh35HistBody'), hd = $('#yh35HistHd'), sub = $('#yh35HistSub');
+    if (!host) return;
+    if (!DATA.hist) { host.innerHTML = '<p class="yh35-miss">음악 상식을 불러오지 못했어요. 연결을 확인해 주세요.</p>'; return; }
+    var ep = episode(day) || todayEpisode();
+    if (!ep) { host.innerHTML = '<p class="yh35-miss">아직 글이 없어요.</p>'; return; }
+    histMark(ep.day);   /* 읽으면 그 회차 문제가 세계관 퀴즈 후보로 들어간다 */
+    if (hd) hd.textContent = ep.day === todayDayIdx() ? '🎼 오늘의 음악 상식' : '🎼 음악 상식 · 지난 글';
+    if (sub) sub.textContent = 'Day ' + ep.day + ' · ' + arcLabel(ep.arc) + ' · ' + readMin(ep.read_sec);
+    host.innerHTML = epHtml(ep);
+    try { host.scrollTop = 0; } catch (e) { /* noop */ }
+    paintReadCards();
+    fire('yh:music-history-read', { day: ep.day });
+  }
+  function epHtml(ep) {
+    var total = DATA.hist.episodes.length;
+    var prev = episode(ep.day - 1), next = episode(ep.day + 1);
+    var html = '<div class="yh35-ep">' +
+      '<div class="yh35-ep-kick"><em class="' + (ep.day === todayDayIdx() ? '' : 'old') + '">' +
+        (ep.day === todayDayIdx() ? '오늘의 글' : '지난 글') + '</em>Day ' + ep.day + ' / ' + total + '</div>' +
+      '<h3>' + esc(ep.title_ko) + '</h3>' +
+      (ep.title_en ? '<div class="en">' + esc(ep.title_en) + '</div>' : '') +
+      (ep.summary_ko ? '<div class="sum">' + esc(ep.summary_ko) + '</div>' : '') +
+      (ep.body || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    if (ep.key_terms && ep.key_terms.length) {
+      html += '<h4>알아 두면 좋은 말</h4><div class="terms">' + ep.key_terms.map(function (t) {
+        return '<div><b>' + esc(t.term) + '</b><span>' + esc(t.mean) + '</span></div>';
+      }).join('') + '</div>';
+    }
+    if (ep.listen && ep.listen.length) {
+      html += '<h4>같이 들어 보기</h4><ul class="listen">' + ep.listen.map(function (s) {
+        return '<li>' + esc(s) + '</li>';
+      }).join('') + '</ul>';
+    }
+    html += '<div class="yh35-ep-ft">' +
+      (prev ? '<button type="button" data-epday="' + prev.day + '">← Day ' + prev.day + '</button>' : '') +
+      (next ? '<button type="button" data-epday="' + next.day + '">Day ' + next.day + ' →</button>' : '') +
+      '<button type="button" data-histidx="1">지난 글 보기</button>' +
+      '<span>이 글의 퀴즈가 오늘의 세계관 퀴즈에 들어가요</span></div></div>';
+    return html;
+  }
+  function openHistIndex() {
+    openSheet('#yh35HistSheet');
+    var host = $('#yh35HistBody'), hd = $('#yh35HistHd'), sub = $('#yh35HistSub');
+    if (!host) return;
+    if (!DATA.hist) { host.innerHTML = '<p class="yh35-miss">음악 상식을 불러오지 못했어요.</p>'; return; }
+    if (hd) hd.textContent = '🎼 ' + (DATA.hist.index.title_ko || '지난 글 다시 보기');
+    if (sub) sub.textContent = '모두 열람할 수 있어요 · ' + DATA.hist.episodes.length + '편';
+    var read = histRead();
+    var groups = DATA.hist.index.groups.map(function (g) {
+      var eps = g.episodes.map(episode).filter(Boolean).sort(function (a, b) { return b.day - a.day; });
+      return '<div class="yh35-grp"><h4>' + esc(g.label_ko) + '</h4>' + eps.map(function (e) {
+        var isRead = read.indexOf(e.day) >= 0;
+        return '<button type="button" data-epday="' + e.day + '" data-read="' + (isRead ? '1' : '0') + '">' +
+          '<b>Day ' + e.day + '</b><span>' + esc(e.title_ko) + '</span><i>' + (isRead ? '✓ 읽음' : '') + '</i></button>';
+      }).join('') + '</div>';
+    }).join('');
+    host.innerHTML = groups;
+    try { host.scrollTop = 0; } catch (e) { /* noop */ }
+  }
+
+  /* 세계관 퀴즈 연계 — 읽은 회차의 문제만 후보가 되고, 최근 3일 중복은 피한다 */
+  function mhQuizCards() {
+    if (!DATA.hist) return [];
+    var read = histRead(), log = lsGet(MHQ_KEY, {}) || {}, out = [], t = dayNum(todayKey());
+    DATA.hist.episodes.forEach(function (ep) {
+      if (!ep.quiz || read.indexOf(ep.day) < 0) return;
+      var id = ep.quiz.id || ('mh-q' + pad(ep.day));
+      var last = log[id];
+      if (last) { var dd = t - dayNum(last); if (dd >= 0 && dd < 3) return; }
+      var lv = ep.quiz.difficulty >= 3 ? 'L3' : (ep.quiz.difficulty >= 2 ? 'L2' : 'L1');
+      out.push({
+        day: 0, level: lv, mhId: id, mh: true, mhLabel: 'Day ' + ep.day,
+        title: arcLabel(ep.arc) + ' · 음악사',
+        body: ep.summary_ko || '',
+        quiz: [{ q: ep.quiz.question, options: ep.quiz.choices.slice(), answer: ep.quiz.answer, explain: ep.quiz.explain_ko }]
+      });
+    });
+    return out;
+  }
+  function mhMarkUsed(list) {
+    var log = lsGet(MHQ_KEY, {}) || {}, t = todayKey(), n = 0;
+    (list || []).forEach(function (q) { if (q && q.mhId) { log[q.mhId] = t; n++; } });
+    if (n) lsSet(MHQ_KEY, log);
+  }
+
+  /* =================================================================
+     3. 🌐 힙합 아티스트 관계도
+     ================================================================= */
+  function openRelations() {
+    openSheet('#yh35RelSheet');
+    var host = $('#yh35RelGraph'), tabs = $('#yh35RelTabs'), panel = $('#yh35RelPanel'), sub = $('#yh35RelSub');
+    if (!host) return;
+    if (!DATA.rel) { host.innerHTML = '<p class="yh35-miss">관계도를 불러오지 못했어요. 연결을 확인해 주세요.</p>'; return; }
+    if (!window.YHRelations) { host.innerHTML = '<p class="yh35-miss">관계도 모듈을 불러오지 못했어요.</p>'; return; }
+    if (sub) sub.textContent = '레전드 아티스트 ' + DATA.rel.nodes.length + '명 · 영향 · 사사 · 레이블 · 크루';
+    host.innerHTML = '';
+    window.YHRelations.mount(host, DATA.rel, { tabs: tabs, panel: panel });
+  }
+
+  /* =================================================================
+     4. 🔥 리듬 연습 심화 8패턴
+     ================================================================= */
+  var ADV_ORDER = ['hiphop-boom-bap', 'hiphop-old-school', 'hiphop-trap', 'house-four-on-floor',
+                   'dance-edm', 'pop-syncopated', 'ballad-half-time', 'house-deep-swing'];
+  var A = { ctx: null, timer: 0, raf: 0, playing: false, step: 0, next: 0, queue: [], pid: '', cur: null };
+  var AS = { bpm: 90, swing: 0.52, stage: 4, loop: 2, count: '8' };
+
+  function advStore() { return lsGet(ADV_KEY, {}) || {}; }
+  function advSave() {
+    var o = advStore();
+    o[A.pid] = { bpm: Math.round(AS.bpm), stage: AS.stage };
+    lsSet(ADV_KEY, o);
+  }
+  function actx() {
+    if (!A.ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { A.ctx = new AC(); } catch (e) { return null; }
+    }
+    if (A.ctx.state === 'suspended') { try { A.ctx.resume(); } catch (e) { /* noop */ } }
+    return A.ctx;
+  }
+  function noiseBuf(c, dur) {
+    var len = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    return b;
+  }
+  function advHit(kind, t, v) {
+    var c = actx(); if (!c) return;
+    var g, o, s, f;
+    if (kind === 'kick') {
+      o = c.createOscillator(); g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(155, t);
+      o.frequency.exponentialRampToValueAtTime(46, t + 0.11);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.9 * v, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+      o.connect(g); g.connect(c.destination);
+      try { o.start(t); o.stop(t + 0.32); } catch (e) { /* noop */ }
+      return;
+    }
+    if (kind === 'snare' || kind === 'ghost' || kind === 'clap') {
+      s = c.createBufferSource(); s.buffer = noiseBuf(c, kind === 'clap' ? 0.09 : 0.17);
+      f = c.createBiquadFilter();
+      if (kind === 'clap') { f.type = 'bandpass'; f.frequency.value = 1300; f.Q.value = 1.1; }
+      else if (kind === 'ghost') { f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = 0.9; }
+      else { f.type = 'bandpass'; f.frequency.value = 1900; f.Q.value = 0.7; }
+      g = c.createGain();
+      g.gain.value = (kind === 'ghost' ? 0.12 : (kind === 'clap' ? 0.3 : 0.42)) * v;
+      s.connect(f); f.connect(g); g.connect(c.destination);
+      try { s.start(t); } catch (e) { /* noop */ }
+      if (kind === 'snare') {
+        o = c.createOscillator(); var og = c.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(195, t);
+        og.gain.setValueAtTime(0.14 * v, t);
+        og.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+        o.connect(og); og.connect(c.destination);
+        try { o.start(t); o.stop(t + 0.14); } catch (e) { /* noop */ }
+      }
+      return;
+    }
+    if (kind === 'hat' || kind === 'shaker') {
+      s = c.createBufferSource(); s.buffer = noiseBuf(c, kind === 'shaker' ? 0.07 : 0.05);
+      f = c.createBiquadFilter(); f.type = 'highpass';
+      f.frequency.value = kind === 'shaker' ? 5200 : 7400;
+      g = c.createGain(); g.gain.value = (kind === 'shaker' ? 0.16 : 0.24) * v;
+      s.connect(f); f.connect(g); g.connect(c.destination);
+      try { s.start(t); } catch (e) { /* noop */ }
+      return;
+    }
+    if (kind === 'bass') {
+      o = c.createOscillator(); g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(78, t);
+      o.frequency.exponentialRampToValueAtTime(52, t + 0.22);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.55 * v, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+      o.connect(g); g.connect(c.destination);
+      try { o.start(t); o.stop(t + 0.36); } catch (e) { /* noop */ }
+      return;
+    }
+    /* 카운트 · 메트로놈 나무 소리 */
+    if (kind === 'tick' || kind === 'tock') {
+      o = c.createOscillator(); g = c.createGain();
+      o.type = 'square'; o.frequency.setValueAtTime(kind === 'tick' ? 1800 : 1200, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime((kind === 'tick' ? 0.09 : 0.05) * v, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+      o.connect(g); g.connect(c.destination);
+      try { o.start(t); o.stop(t + 0.07); } catch (e) { /* noop */ }
+    }
+  }
+  var KO_NUM = ['하나', '둘', '셋', '넷'];
+  function speakNum(n) {
+    try {
+      if (AS.count === 'off') return;
+      if (!window.speechSynthesis) return;
+      var u = new SpeechSynthesisUtterance(KO_NUM[n % 4]);
+      u.lang = 'ko-KR'; u.rate = 1.15; u.volume = 0.85; u.pitch = 1;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* noop */ }
+  }
+  function advRows(p, stage) {
+    var order = ['kick', 'snare', 'clap', 'hihat', 'ghost', 'bass', 'shaker'];
+    var out = [];
+    order.forEach(function (k) {
+      var on = (p.bars || []).some(function (b) { return (b[k] || '').replace(/-/g, '') !== ''; });
+      if (!on) return;
+      var need = { kick: 1, snare: 2, clap: 2, hihat: 3 }[k] || 4;
+      if (stage < need) return;
+      out.push(k);
+    });
+    return out;
+  }
+  function rowLabel(k) {
+    var names = (DATA.adv && DATA.adv.grid && DATA.adv.grid.row_names_ko) || {};
+    return names[k] || k;
+  }
+  function advRenderCards() {
+    var host = $('#yh35AdvCards');
+    if (!host) return;
+    if (!DATA.adv || !DATA.adv.patterns) {
+      host.innerHTML = '<p class="yh35-adv-miss">패턴을 불러오지 못했어요. 연결을 확인해 주세요.</p>';
+      return;
+    }
+    var store = advStore();
+    var list = ADV_ORDER.map(function (id) {
+      for (var i = 0; i < DATA.adv.patterns.length; i++) if (DATA.adv.patterns[i].id === id) return DATA.adv.patterns[i];
+      return null;
+    }).filter(Boolean);
+    DATA.adv.patterns.forEach(function (p) { if (list.indexOf(p) < 0) list.push(p); });
+    host.innerHTML = list.map(function (p) {
+      var st = store[p.id] || {};
+      return '<button class="yh35-adv-card" type="button" data-adv="' + esc(p.id) + '">' +
+        '<b>' + esc(p.label_ko) + '</b><em>' + esc(p.label_en || '') + ' · ' + esc(p.bpm.default + ' BPM') + '</em>' +
+        '<span>' + esc(p.tagline_ko) + '</span>' +
+        '<i>' + (st.bpm ? '내 기록 ' + st.bpm + ' BPM · ' + (st.stage || 1) + '단계' : '눌러서 연습') + '</i></button>';
+    }).join('');
+  }
+  function advOpen(id) {
+    if (!DATA.adv) return;
+    var p = null;
+    for (var i = 0; i < DATA.adv.patterns.length; i++) if (DATA.adv.patterns[i].id === id) p = DATA.adv.patterns[i];
+    if (!p) return;
+    advStop();
+    A.pid = p.id; A.cur = p;
+    var st = advStore()[p.id] || {};
+    AS.bpm = st.bpm || p.bpm.default;
+    AS.stage = st.stage || 4;
+    AS.swing = (p.swing && p.swing.default) || 0.5;
+    AS.loop = Math.min(AS.loop || 2, (p.bars || []).length) || 1;
+    advPaintStage();
+    $$('#yh35AdvCards .yh35-adv-card').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-adv') === id);
+    });
+  }
+  function advPaintStage() {
+    var host = $('#yh35AdvStage'), p = A.cur;
+    if (!host || !p) return;
+    host.hidden = false;
+    var rows = advRows(p, AS.stage);
+    var grid = rows.map(function (k) {
+      var cells = '';
+      for (var b = 0; b < AS.loop; b++) {
+        var bar = (p.bars || [])[b % (p.bars || []).length] || {};
+        var str = bar[k] || '----------------';
+        for (var s = 0; s < 16; s++) {
+          var t = str.charAt(s) || '-';
+          cells += '<i data-t="' + (t === '-' ? '' : esc(t)) + '">' + (t === '-' ? '' : esc(t)) + '</i>';
+        }
+      }
+      return '<div class="yh35-adv-row" data-row="' + k + '"><b>' + esc(rowLabel(k)) + '</b>' +
+        '<div class="yh35-adv-steps">' + cells + '</div></div>';
+    }).join('');
+    var swingRange = (p.swing && p.swing.range) || [0.5, 0.62];
+    host.innerHTML =
+      '<div class="yh35-adv-hd"><span class="tx"><b>' + esc(p.label_ko) + ' <em style="font-style:normal;font-size:9px;color:#a79dc2">' + esc(p.label_en || '') + '</em></b>' +
+        '<span>' + esc(p.feel_ko) + '</span></span>' +
+        '<button type="button" data-advback="1">↩ 목록</button></div>' +
+      '<div class="yh35-adv-grid">' + grid + '</div>' +
+      '<div class="yh35-adv-ctl">' +
+        '<label class="yh35-adv-line"><span>BPM</span>' +
+          '<input type="range" id="yh35AdvBpm" min="' + p.bpm.min + '" max="' + p.bpm.max + '" step="1" value="' + Math.round(AS.bpm) + '">' +
+          '<b id="yh35AdvBpmV">' + Math.round(AS.bpm) + '</b></label>' +
+        '<label class="yh35-adv-line"><span>스윙</span>' +
+          '<input type="range" id="yh35AdvSwing" min="' + swingRange[0] + '" max="' + swingRange[1] + '" step="0.01" value="' + AS.swing + '">' +
+          '<b id="yh35AdvSwingV">' + AS.swing.toFixed(2) + '</b></label>' +
+        '<div class="yh35-adv-chips" id="yh35AdvStageChips">' + [1, 2, 3, 4].map(function (n) {
+          return '<button type="button" data-advstage="' + n + '" class="' + (AS.stage === n ? 'on' : '') + '">' + n + ' ' +
+            ['킥', '+스네어', '+하이햇', '전체'][n - 1] + '</button>';
+        }).join('') + '</div>' +
+        '<div class="yh35-adv-chips" id="yh35AdvCountChips">' + [['off', '카운트 끄기'], ['8', '8분 카운트'], ['16', '16분 카운트']].map(function (c) {
+          return '<button type="button" data-advcount="' + c[0] + '" class="' + (AS.count === c[0] ? 'on' : '') + '">' + c[1] + '</button>';
+        }).join('') + '</div>' +
+        '<div class="yh35-adv-chips" id="yh35AdvLoopChips">' + [1, 2, 4].map(function (n) {
+          return '<button type="button" data-advloop="' + n + '" class="' + (AS.loop === n ? 'on' : '') + '">' + n + '마디 반복</button>';
+        }).join('') + '</div>' +
+      '</div>' +
+      '<div class="yh35-adv-play"><button type="button" class="go" id="yh35AdvPlay">▶ 듣기</button>' +
+        '<button type="button" id="yh35AdvStop">⏹ 멈춤</button></div>' +
+      '<p class="yh35-adv-tip"><b>연습 사다리</b> ' + (p.practice && p.practice.ladder ? p.practice.ladder.join(' → ') : '') +
+        (p.practice && p.practice.metronome_ko ? '<br>' + esc(p.practice.metronome_ko) : '') + '</p>';
+  }
+  function advBar(p, i) { return (p.bars || [])[i % Math.max(1, (p.bars || []).length)] || {}; }
+  function advSchedule(step, t) {
+    var p = A.cur; if (!p) return;
+    var barLen = 16, bar = Math.floor(step / barLen), pos = step % barLen;
+    var b = advBar(p, bar), rows = advRows(p, AS.stage), v = 1;
+    rows.forEach(function (k) {
+      var ch = (b[k] || '').charAt(pos);
+      if (!ch || ch === '-') return;
+      var vel = ch === 'X' ? 1 : (ch === 'x' ? 0.82 : (ch === 'o' ? 0.6 : (ch === 'g' ? 0.28 : 0.8)));
+      advHit(k === 'shaker' ? 'shaker' : k, t, vel * v);
+    });
+    if (AS.count !== 'off') {
+      if (pos % 4 === 0) { advHit('tick', t, 1); speakNum(pos / 4); }
+      else if (AS.count === '8' && pos % 2 === 0) advHit('tock', t, 0.8);
+      else if (AS.count === '16') advHit('tock', t, 0.55);
+    }
+    A.queue.push({ t: t, step: step });
+  }
+  function advTick() {
+    var c = A.ctx; if (!c || !A.playing) return;
+    var dur = 60 / AS.bpm / 4;
+    while (A.next < c.currentTime + 0.12) {
+      var step = A.step;
+      var swingOff = (step % 2 === 1) ? dur * (AS.swing - 0.5) * 1.5 : 0;
+      advSchedule(step, A.next + swingOff);
+      A.next += dur;
+      A.step = (step + 1) % (16 * AS.loop);
+    }
+  }
+  function advFrame() {
+    if (!A.playing) return;
+    var c = A.ctx, now = c ? c.currentTime : 0, cur = -1;
+    while (A.queue.length && A.queue[0].t <= now) { cur = A.queue.shift().step; }
+    if (cur >= 0) {
+      var host = $('#yh35AdvStage');
+      if (host) {
+        $$('.yh35-adv-steps i.now', host).forEach(function (el) { el.classList.remove('now'); });
+        var pos = cur % 16;
+        $$('.yh35-adv-row', host).forEach(function (r) {
+          var cells = r.querySelectorAll('.yh35-adv-steps i');
+          if (cells[pos]) cells[pos].classList.add('now');
+        });
+      }
+    }
+    A.raf = requestAnimationFrame(advFrame);
+  }
+  function advPlay() {
+    if (!A.cur) return;
+    var c = actx(); if (!c) { toast('이 기기에서는 소리를 낼 수 없어요'); return; }
+    advStop(true);
+    A.playing = true; A.step = 0; A.queue = [];
+    A.next = c.currentTime + 0.15;
+    if (AS.count !== 'off' && window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) { /* noop */ } }
+    A.timer = setInterval(advTick, 25);
+    A.raf = requestAnimationFrame(advFrame);
+    advSave();
+    var b = $('#yh35AdvPlay'); if (b) { b.textContent = '▶ 재생 중'; b.classList.add('on'); }
+  }
+  function advStop(silent) {
+    if (A.timer) { clearInterval(A.timer); A.timer = 0; }
+    if (A.raf) { cancelAnimationFrame(A.raf); A.raf = 0; }
+    A.playing = false; A.queue = [];
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* noop */ }
+    var host = $('#yh35AdvStage');
+    if (host) $$('.yh35-adv-steps i.now', host).forEach(function (el) { el.classList.remove('now'); });
+    if (!silent) {
+      var b = $('#yh35AdvPlay'); if (b) { b.textContent = '▶ 듣기'; b.classList.remove('on'); }
+    }
+  }
+
+  /* =================================================================
+     5. 시트 열기/닫기 · 공통
+     ================================================================= */
+  function openSheet(sel) {
+    var el = $(sel); if (!el) return;
+    el.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var bd = $('.yh35-sheet-bd', el); if (bd) { try { bd.scrollTop = 0; } catch (e) { /* noop */ } }
+  }
+  function closeSheet(sel) {
+    var el = $(sel); if (!el) return;
+    el.hidden = true;
+    if (!$$('.yh35-sheet').some(function (s) { return !s.hidden; })) document.body.style.overflow = '';
+  }
+  function closeAll() { $$('.yh35-sheet').forEach(function (s) { s.hidden = true; }); document.body.style.overflow = ''; }
+  function toast(msg) {
+    try { if (window.YHNav && window.YHNav.toast) { window.YHNav.toast(msg, 2200); return; } } catch (e) { /* noop */ }
+    try { alert(msg); } catch (e2) { /* noop */ }
+  }
+
+  /* =================================================================
+     6. 배선
+     ================================================================= */
+  function wire() {
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#yh35ReadNews')) { var a = todayArticle(); openNews(a && a.id); return; }
+      if (t.closest('#yh35ReadHist')) { openHist(todayDayIdx()); return; }
+      if (t.closest('#yh35HistIndex')) { openHistIndex(); return; }
+      if (t.closest('#yh35WpNews')) { openNewsList(); return; }
+      if (t.closest('#yh35RelOpen')) { openRelations(); return; }
+      if (t.closest('#yh35NewsX')) { closeSheet('#yh35NewsSheet'); return; }
+      if (t.closest('#yh35HistX')) { closeSheet('#yh35HistSheet'); return; }
+      if (t.closest('#yh35RelX')) { closeSheet('#yh35RelSheet'); return; }
+      var epb = t.closest('[data-epday]');
+      if (epb) { openHist(+epb.getAttribute('data-epday')); return; }
+      if (t.closest('[data-histidx]')) { openHistIndex(); return; }
+
+      /* 심화 리듬 */
+      var card = t.closest('[data-adv]');
+      if (card) { advOpen(card.getAttribute('data-adv')); return; }
+      if (t.closest('[data-advback]')) {
+        advStop();
+        var st = $('#yh35AdvStage'); if (st) { st.hidden = true; st.innerHTML = ''; }
+        $$('#yh35AdvCards .yh35-adv-card.on').forEach(function (b) { b.classList.remove('on'); });
+        A.cur = null; A.pid = ''; return;
+      }
+      var sc = t.closest('[data-advstage]');
+      if (sc) {
+        AS.stage = +sc.getAttribute('data-advstage') || 4;
+        $$('#yh35AdvStageChips button').forEach(function (b) { b.classList.toggle('on', b === sc); });
+        advSave(); advPaintStage(); return;
+      }
+      var cc = t.closest('[data-advcount]');
+      if (cc) {
+        AS.count = cc.getAttribute('data-advcount');
+        $$('#yh35AdvCountChips button').forEach(function (b) { b.classList.toggle('on', b === cc); });
+        return;
+      }
+      var lc = t.closest('[data-advloop]');
+      if (lc) {
+        AS.loop = +lc.getAttribute('data-advloop') || 1;
+        $$('#yh35AdvLoopChips button').forEach(function (b) { b.classList.toggle('on', b === lc); });
+        advPaintStage(); advSave(); return;
+      }
+      if (t.closest('#yh35AdvPlay')) { advPlay(); return; }
+      if (t.closest('#yh35AdvStop')) { advStop(); return; }
+    });
+    document.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.id) return;
+      if (t.id === 'yh35AdvBpm') {
+        AS.bpm = +t.value || 90;
+        var v = $('#yh35AdvBpmV'); if (v) v.textContent = Math.round(AS.bpm);
+        advSave();
+      } else if (t.id === 'yh35AdvSwing') {
+        AS.swing = +t.value || 0.5;
+        var w = $('#yh35AdvSwingV'); if (w) w.textContent = AS.swing.toFixed(2);
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { advStop(); closeAll(); }
+    });
+    $$('.yh35-sheet').forEach(function (s) {
+      s.addEventListener('click', function (e) { if (e.target === s) closeSheet('#' + s.id); });
+    });
+    document.addEventListener('yh:worldpop-read', function () { paintReadCards(); });
+    document.addEventListener('yh:music-history-read', function () { paintReadCards(); });
+  }
+
+  function boot() {
+    wire();
+    paintReadCards();
+    advRenderCards();
+    fetchJson('data/worldpop-newspaper.json').then(function (j) {
+      DATA.news = j;
+      if (window.YHNewspaper) window.YHNewspaper.setData(j);
+      paintReadCards();
+      fire('yh:news-ready');
+    }).catch(function () { /* 오프라인 */ });
+    fetchJson('data/music-history-series.json').then(function (j) {
+      DATA.hist = j; paintReadCards(); fire('yh:history-ready');
+    }).catch(function () { /* 오프라인 */ });
+    fetchJson('data/rhythm-advanced-patterns.json').then(function (j) {
+      DATA.adv = j; advRenderCards();
+    }).catch(function () { /* 오프라인 */ });
+    fetchJson('data/hiphop-relations.json').then(function (j) {
+      DATA.rel = j; fire('yh:relations-ready');
+    }).catch(function () { /* 오프라인 */ });
+  }
+
+  /* 세계관 퀴즈 쪽에서 부르는 창구 */
+  window.YHRead = {
+    quizCards: mhQuizCards,
+    markQuiz: mhMarkUsed,
+    openHistory: openHist,
+    openNews: openNews,
+    openRelations: openRelations,
+    get ready() { return !!(DATA.news && DATA.hist); }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
 </body>
 </html>
 
