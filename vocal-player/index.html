@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.8, viewport-fit=cover">
 <title>Voice Art · 연호 스튜디오 (YH STUDIO)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2400,6 +2400,25 @@ html[data-theme="light"] .dlv9-stage{
 .dlv9-char img{height:94%; width:auto; max-width:none; object-fit:contain; object-position:bottom;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.55)); transform-origin:50% 100%}
 html[data-theme="light"] .dlv9-char img{filter:drop-shadow(0 10px 16px rgba(80,50,140,.28))}
+/* v8.30 — 무대 표정 컷(윙크·미소) : 같은 자리에 겹쳐 0.3s 크로스페이드로 갈아입힌다 */
+.exprcut{position:absolute; opacity:0; max-width:none; width:auto; pointer-events:none; z-index:3;
+  transition:opacity .3s ease}
+.dlv9-char .exprcut{left:50%; bottom:0; height:94%; transform:translateX(-50%);
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+.v9n-main .exprcut{left:50%; bottom:58px; height:64%; transform:translateX(-50%)}
+html[data-theme="light"] .dlv9-char .exprcut{filter:drop-shadow(0 10px 16px rgba(80,50,140,.28))}
+/* v8.30 — 노래 루프 영상(무대에만). 가장자리는 부드럽게 마스크해서 배경과 이어 붙인다 */
+.loopvid{position:absolute; left:50%; transform:translateX(-50%); width:auto; max-width:none;
+  display:none; pointer-events:none; z-index:2; background:transparent;
+  -webkit-mask-image:radial-gradient(72% 62% at 50% 46%, #000 60%, rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(72% 62% at 50% 46%, #000 60%, rgba(0,0,0,0) 100%)}
+.dlv9-char .loopvid{bottom:0; height:94%}
+.v9n-main .loopvid{bottom:58px; height:64%}
+.loopvid.on{display:block}
+.dlv9-char.has-loop>img#dlV9Face,.v9n-main.has-loop>img#v9nFace{opacity:0}
+@media (prefers-reduced-motion: reduce){
+  .exprcut{transition:none}
+}
 .dlv9-char.ok img{animation:v9jump .72s cubic-bezier(.3,1.5,.5,1)}
 .dlv9-char.no img{animation:v9shake .46s}
 .dlv9-tip{position:absolute; z-index:3; left:6px; right:6px; bottom:6px; padding:6px 8px;
@@ -2629,6 +2648,69 @@ html[data-theme="light"] .dlv9-tab-go{color:#8a5a12 !important; border-color:#d9
 .v9g-go{margin-top:15px; width:100%; min-height:54px; border-radius:16px; border:0; cursor:pointer; font-family:inherit;
   font-size:17px; font-weight:900; color:#2a1d05; background:linear-gradient(150deg,#fbe9b8,#e2bf6a);
   box-shadow:0 14px 26px -18px rgba(120,80,10,.9), inset 0 1px 0 rgba(255,255,255,.6)}
+
+/* v8.30 — 중간 격려 팝업(축 완료 안내 / 쉬는 지점) */
+.enc8{position:fixed; left:10px; right:10px; bottom:16px; z-index:99950; display:flex; align-items:center; gap:10px;
+  padding:10px 12px; border-radius:18px; background:linear-gradient(180deg,#fffdf6,#fbf1dc);
+  border:1px solid #e6d3a6; box-shadow:0 18px 40px -20px rgba(60,40,10,.65);
+  transform:translateY(14px); opacity:0; transition:transform .26s ease, opacity .26s ease;
+  max-width:520px; margin:0 auto}
+.enc8.on{transform:none; opacity:1}
+.enc8-c{flex:none; width:52px; height:52px; border-radius:50%; overflow:hidden; position:relative;
+  border:2px solid #e2bf6a; background:#fff8e8}
+.enc8-c img{position:absolute; left:50%; top:0; width:auto; height:615%; max-width:none; transform:translateX(-50%)}
+.enc8-t{min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:1px}
+.enc8-t b{font-size:14.5px; font-weight:900; color:#3a2a12; letter-spacing:-.02em; line-height:1.3}
+.enc8-t span{font-size:12px; font-weight:800; color:#7a6440; line-height:1.35}
+.enc8-go{flex:none; min-height:40px; padding:0 14px; border-radius:13px; border:1px solid #e0bd63;
+  background:linear-gradient(150deg,#f8e6b4,#e2bf6a); color:#2a1d05; font-size:13.5px; font-weight:900;
+  font-family:inherit; cursor:pointer}
+.enc8-go:active{transform:scale(.98)}
+/* 크림 페이퍼 카드 — 테마와 무관하게 고정(어두운 화면에서도 또렷하게) */
+html[data-theme="vip"] .enc8{background:linear-gradient(180deg,#fffdf6,#fbf1dc); border-color:#e6d3a6}
+html[data-theme="vip"] .enc8-t b{color:#3a2a12}
+html[data-theme="vip"] .enc8-t span{color:#7a6440}
+html[data-theme="vip"] .enc8-c{border-color:#e2bf6a; background:#fff8e8}
+@media (prefers-reduced-motion: reduce){ .enc8{transition:none; transform:none} }
+
+/* v8.30 — 4동굴 유사도 % · 처방형 코칭 카드 */
+.v830sim{margin:10px 0 2px; padding:11px 12px 9px; border-radius:15px;
+  background:linear-gradient(180deg,#f8f4ff,#f1e9ff); border:1px solid #e0d3fb}
+.v830sim-h{display:flex; flex-direction:column; gap:2px}
+.v830sim-h b{font-size:16px; font-weight:900; color:#3a2a6b; letter-spacing:-.02em}
+.v830sim-h span{font-size:10.5px; font-weight:800; color:#8677a8; letter-spacing:-.01em}
+.v830sim-c{display:flex; align-items:flex-end; justify-content:space-around; gap:5px; margin:11px 0 3px}
+.vc8{display:flex; flex-direction:column; align-items:center; gap:4px; flex:1 1 0; min-width:0}
+.vc8 i{position:relative; width:var(--sz); height:var(--sz); border-radius:50%; overflow:hidden;
+  border:2px solid var(--c); background:#fff; display:grid; place-items:center}
+.vc8 i:before{content:''; position:absolute; left:0; right:0; bottom:0; height:var(--p);
+  background:var(--c); opacity:.26}
+.vc8 i b{position:relative; z-index:1; font-size:13px; font-weight:900; color:#3a2a6b;
+  font-variant-numeric:tabular-nums; letter-spacing:-.03em}
+.vc8 span{font-size:13px; font-weight:900; color:#55447d; letter-spacing:-.02em}
+.v830sim-rx{margin:8px 0 2px; font-size:13px; font-weight:900; line-height:1.45; color:#2f2450 !important; letter-spacing:-.02em}
+.v830sim-em{display:block; margin-top:2px; font-size:10px; font-weight:800; color:#9a8cb8 !important}
+html[data-theme="vip"] .v830sim{background:linear-gradient(180deg,#221a44,#1b1538); border-color:#3d3070}
+html[data-theme="vip"] .v830sim-h b{color:#f2e9ff}
+html[data-theme="vip"] .v830sim-h span{color:#b6a8d8}
+html[data-theme="vip"] .vc8 i{background:#120e28}
+html[data-theme="vip"] .vc8 i b{color:#f4eeff}
+html[data-theme="vip"] .vc8 span{color:#d9cdf5}
+/* 데일리 카드의 !important 색 규칙보다 세게 — 글자가 배경에 묻히지 않게 */
+#dailyRoot #dlV9 .v830sim .v830sim-h b{color:#3a2a6b !important}
+#dailyRoot #dlV9 .v830sim .vc8 i b{color:#3a2a6b !important}
+#dailyRoot #dlV9 .v830sim .v830sim-h span{color:#8677a8 !important}
+#dailyRoot #dlV9 .v830sim .vc8 span{color:#55447d !important}
+#dailyRoot #dlV9 .v830sim .v830sim-rx{color:#2f2450 !important}
+#dailyRoot #dlV9 .v830sim .v830sim-em{color:#9a8cb8 !important}
+html[data-theme="vip"] #dailyRoot #dlV9 .v830sim .v830sim-h b{color:#f2e9ff !important}
+html[data-theme="vip"] #dailyRoot #dlV9 .v830sim .vc8 i b{color:#f4eeff !important}
+html[data-theme="vip"] #dailyRoot #dlV9 .v830sim .v830sim-h span{color:#b6a8d8 !important}
+html[data-theme="vip"] #dailyRoot #dlV9 .v830sim .vc8 span{color:#d9cdf5 !important}
+html[data-theme="vip"] #dailyRoot #dlV9 .v830sim .v830sim-rx{color:#f6f0ff !important}
+html[data-theme="vip"] #dailyRoot #dlV9 .v830sim .v830sim-em{color:#a99ccb !important}
+html[data-theme="vip"] .v830sim-rx{color:#f6f0ff !important}
+html[data-theme="vip"] .v830sim-em{color:#a99ccb !important}
 
 /* v8.29 — 캐릭터는 '얼굴 클로즈업'으로. 목·어깨가 잘리는 선이 보이지 않게 위쪽을 확대해 자른다.
    (원본 640×800 전신 → 얼굴이 원 안에 들어오게 615% 높이로 키우고 위에서부터 보여 준다) */
@@ -7849,7 +7931,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.29</span>
+      <span class="buildtag" id="buildTag">v8.30</span>
     </div>
   </header>
 
@@ -8706,7 +8788,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     <div class="rt-pg on" id="rtP1" data-pg="1">
       <div class="rt-pghd"><span class="num">1</span><div class="tx"><b>🥁 왕초보 드럼 입문</b><span>드럼 소리부터 — 쿵 · 짝 · 치</span></div></div>
       <div class="nb-kit" id="nbKit">
-          <img class="nb-kit-img" src="img/band/drummer.webp" alt="박자를 잡아 주는 드러머 카일" draggable="false" decoding="async">
+          <img class="nb-kit-img" src="img/band/drummer.webp" srcset="img/band/drummer@2x.webp 2x" alt="박자를 잡아 주는 드러머 카일" draggable="false" decoding="async">
           <button class="nb-spot hat" type="button" data-drum="hat" data-nopop aria-label="하이햇(치!) — 오른손, 소리 듣기"><span class="nb-pill"><span>🟡 하이햇 <b class="gu">(치!)</b></span><i>오른손</i></span></button>
           <button class="nb-spot snare" type="button" data-drum="snare" data-nopop aria-label="스네어(짝!) — 왼손, 소리 듣기"><span class="nb-pill"><span>🟣 스네어 <b class="gu">(짝!)</b></span><i>왼손</i></span></button>
           <button class="nb-spot kick" type="button" data-drum="kick" data-nopop aria-label="킥(쿵!) — 오른발, 소리 듣기"><span class="nb-pill"><span>🔴 킥 <b class="gu">(쿵!)</b></span><i>오른발</i></span></button>
@@ -21770,7 +21852,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var btn = $('#v9nStart');
     if (btn) btn.textContent = (sc > 0 ? '이어서 ' : '오늘의 ') + ax.name + (sc > 0 ? ' 하기' : ' 시작');
     var face = $('#v9nFace');
-    if (face) { face.src = faceFile(sc >= 60 ? 'smile' : '', charId()); applyMotion(face, charId()); }
+    if (face) { setFaceSrc(face, sc >= 60 ? 'smile' : '', charId()); applyMotion(face, charId()); }
 
     $$('#v9nTabs .v9n-tab').forEach(function (b) {
       var id2 = b.dataset.axis, s2 = axisScore(id2);
@@ -22488,11 +22570,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     paintWeek();
     paintAxes();
     paintNarrow();
+    updateStageMedia(charId());   /* v8.30 — 무대 표정 컷·루프 영상 */
+
     /* 무대 위 캐릭터는 오늘 가장 잘한 표정으로 */
     var face = $('#dlV9Face');
     if (face) {
       var done = axisScore('pitch') >= 60 || axisScore('chord') >= 60 || axisScore('rhythm') >= 60 || axisScore('voice') >= 60 || axisScore('world') >= 60;
-      face.src = faceFile(done ? 'smile' : '', charId());
+      setFaceSrc(face, done ? 'smile' : '', charId());
       applyMotion(face, charId());
     }
     var tip = $('#dlV9Tip');
@@ -22823,6 +22907,60 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return Math.max(0, Math.min(100, 100 - off * 8));
   }
   function dbText(db) { return (db == null || !isFinite(db)) ? '—' : (db > 0 ? '+' : '') + db.toFixed(1) + ' dB'; }
+
+  /* =========================================================================
+     v8.30 · 4동굴 유사도 % + 처방형 코칭
+       전체 sim = 100 - Σ|m_i - t_i| / 2   (0~100)
+       동굴별 sim_i = 100 - |m_i - t_i|
+       처방: sim_i 90 미만 중 낮은 순 최대 2개 — "<동굴>을 n%p 더 섞고, 그 구간에서 dB dB 더 올려 보세요"
+             (내 비중이 목표보다 높으면 '줄이고' / '눌러 보세요')
+     ========================================================================= */
+  var CAVE_COL = ['#2f7df6', '#d5a30c', '#ef6c0b', '#e03b3b'];   /* 상악·나비·전두·휘슬 */
+  var CAVE_SHORT = ['상악', '나비', '전두', '휘슬'];
+
+  function voiceSim(m, t, label) {
+    m = (m || []).map(function (v) { return +v || 0; });
+    t = (t || []).map(function (v) { return +v || 0; });
+    var d = 0, cave = [];
+    for (var i = 0; i < 4; i++) {
+      var diff = Math.abs(m[i] - t[i]);
+      d += diff;
+      cave.push({ i: i, name: CAVE_SHORT[i], me: Math.round(m[i]), tgt: Math.round(t[i]),
+        diff: diff, sim: Math.round(Math.max(0, Math.min(100, 100 - diff))) });
+    }
+    return { label: label || '', sim: Math.round(Math.max(0, Math.min(100, 100 - d / 2))), cave: cave };
+  }
+
+  function voiceRx(r) {
+    var list = r.cave.filter(function (c) { return c.sim < 90; })
+      .sort(function (a, b) { return a.sim - b.sim; }).slice(0, 2);
+    return list.map(function (c) {
+      var p = Math.round(c.diff), db = Math.max(1, Math.min(6, Math.round(p * 0.35)));
+      var up = c.me < c.tgt;
+      var josa = /(비|두|슬|악)$/.test(c.name) ? '를' : '을';
+      if (c.name === '상악') josa = '을';
+      return { cave: c.name, p: p, db: db, up: up,
+        text: c.name + josa + ' ' + p + '%p ' + (up ? '더 섞고' : '줄이고') + ', 그 구간에서 ' + db + 'dB ' + (up ? '더 올려' : '눌러') + ' 보세요' };
+    });
+  }
+
+  function voiceReportHtml(m, t, label) {
+    var r = voiceSim(m, t, label), rx = voiceRx(r);
+    var txt = rx.length ? rx.map(function (x) { return x.text; }).join(' · ')
+      : '네 동굴 모두 90% 이상 — 지금 비중 그대로 유지해 보세요.';
+    var circ = r.cave.map(function (c) {
+      var sz = 30 + Math.round(c.sim * 0.16);
+      return '<div class="vc8" style="--sz:' + sz + 'px;--p:' + c.sim + '%;--c:' + CAVE_COL[c.i] + '">' +
+        '<i><b>' + c.sim + '%</b></i><span>' + c.name + '</span></div>';
+    }).join('');
+    return '<div class="v830sim">' +
+      '<div class="v830sim-h"><b>' + (r.label ? r.label + '와 ' : '') + r.sim + '% 닮았어요</b>' +
+        '<span>4동굴 비중 · 내 ' + r.cave.map(function (c) { return c.me; }).join(' / ') +
+        '  vs  목표 ' + r.cave.map(function (c) { return c.tgt; }).join(' / ') + '</span></div>' +
+      '<div class="v830sim-c">' + circ + '</div>' +
+      '<div class="v830sim-rx">→ ' + txt + '</div>' +
+      '<div class="v830sim-em">측정값 기준 제안</div></div>';
+  }
 
   function koOfMidi(m) { return KO[pc(m)]; }
   function notePair(m) { var k = koOfMidi(m), e = ENN[pc(m)]; return k === e ? k : k + '(' + e + ')'; }
@@ -24529,6 +24667,23 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var id = sid || charId();
     return 'img/singers/' + id + (kind ? '-' + kind : '') + '.webp';
   }
+  /* v8.30 — @2x 자산(1280×1600): 배율 높은 화면·확대에서 또렷하게.
+     원본이 없는 파일(예: -wink)은 1x 만 쓰고 브라우저가 알아서 고른다. */
+  function srcsetOf(path) {
+    var m = /^(img\/(?:singers|band)\/[a-z0-9]+)\.webp$/.exec(path || '');   /* -wink/-smile 은 @2x 없음 */
+    return m ? (path + ' 1x, ' + m[1] + '@2x.webp 2x') : '';
+  }
+  function srcsetOneX(path) {
+    var m = /^(img\/(?:singers|band)\/[a-z0-9]+)\.webp$/.exec(path || '');   /* -wink/-smile 은 @2x 없음 */
+    return m ? (m[1] + '@2x.webp 2x') : '';
+  }
+  function setFaceSrc(img, kind, sid) {
+    if (!img) return;
+    var f = faceFile(kind, sid), ss = srcsetOf(f);
+    if (ss) img.setAttribute('srcset', ss); else img.removeAttribute('srcset');
+    img.setAttribute('sizes', '260px');
+    img.src = f;
+  }
   /* =========================================================================
      v8.29 · 캐릭터별 모션 성격(A안) — 스틸 이미지에 CSS 모션만 얹는다.
        · 영상 없이 10명 전원 · prefers-reduced-motion 에서는 정지
@@ -24558,14 +24713,245 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     el.style.setProperty('--m-base', el.id === 'v9nFace' ? 'translateX(-50%)' : 'translateX(0)');
   }
 
+  /* =========================================================================
+     v8.30 · 무대 표정 컷 + 노래 루프 영상 (무대에만)
+       · 표정 컷: 8~12초마다 윙크/미소 스틸을 0.3s 크로스페이드로 갈아입힌다
+       · 영상: 자산이 있고 성능 게이트(rAF 평균 20ms 이하)를 통과할 때만 재생,
+               아니면 v8.29 CSS 모션 폴백. reduced-motion·saveData·저전력·밝은 테마에서는 끔
+       · 지금은 영상 자산이 없다(생성 크레딧 소진) → LOOP_VIDEO 가 비어 있어 늘 폴백
+     ========================================================================= */
+  var LOOP_VIDEO = {};                 /* { eden:'img/motion/eden-loop.mp4', ... } */
+  var LOOP = { id: null, on: false, el: null, cuts: null, reason: 'idle', perf: null };
+
+  function mqReduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  function connSaveData() { try { var c = navigator.connection; return !!(c && c.saveData); } catch (e) { return false; } }
+  function lowBattery() {
+    try {
+      var b = navigator.getBattery || navigator.battery;
+      if (!b || !b.then) return false;
+      b().then(function (st) {
+        if (LOOP && LOOP.el && st && st.level <= 0.2 && !st.charging) loopOff('battery');
+      });
+    } catch (e) { /* noop */ }
+    return false;
+  }
+
+  function stageHosts() { return [$('#dlV9Char'), document.querySelector('#dlv9Narrow .v9n-main')].filter(Boolean); }
+  function baseFaceOf(host) { return host ? host.querySelector('img:not(.exprcut):not(.loopvid)') : null; }
+
+  function stopExprCuts() {
+    if (LOOP.cuts) { clearInterval(LOOP.cuts); LOOP.cuts = null; }
+    stageHosts().forEach(function (h) {
+      var o = h.querySelector('.exprcut');
+      if (o) o.style.opacity = 0;
+    });
+  }
+
+  function startExprCuts(id) {
+    stopExprCuts();
+    if (mqReduce() || connSaveData()) { LOOP.reason = mqReduce() ? 'reduced-motion' : 'save-data'; return; }
+    var hosts = stageHosts();
+    if (!hosts.length) return;
+    hosts.forEach(function (h) {
+      if (!h.querySelector('.exprcut')) {
+        var o = document.createElement('img');
+        o.className = 'exprcut'; o.alt = ''; o.setAttribute('aria-hidden', 'true'); o.decoding = 'async';
+        h.appendChild(o);
+      }
+    });
+    var kinds = ['wink', 'smile'], n = 0, gen = (LOOP.gen = (LOOP.gen || 0) + 1);
+    function tick() {
+      if (gen !== LOOP.gen) return;           /* 캐릭터가 바뀌었으면 옛 타이머는 죽는다 */
+      if (document.hidden || LOOP.on) return;
+      var k = kinds[n++ % kinds.length], f = faceFile(k, id), ss = srcsetOf(f);
+      hosts.forEach(function (h) {
+        var o = h.querySelector('.exprcut'); if (!o) return;
+        if (ss) o.setAttribute('srcset', ss); else o.removeAttribute('srcset');
+        o.src = f; o.style.opacity = 1;
+      });
+      setTimeout(function () {
+        hosts.forEach(function (h) { var o = h.querySelector('.exprcut'); if (o) o.style.opacity = 0; });
+      }, 1400);
+    }
+    setTimeout(tick, 5200 + Math.random() * 2600);
+    LOOP.cuts = setInterval(tick, 8000 + Math.random() * 4000);
+  }
+
+  function loopOff(reason) {
+    LOOP.on = false; LOOP.reason = reason || 'off';
+    stageHosts().forEach(function (h) {
+      var v = h.querySelector('.loopvid');
+      if (v) { try { v.pause(); } catch (e) { /* noop */ } v.parentNode.removeChild(v); }
+      h.classList.remove('has-loop');
+    });
+    LOOP.el = null;
+  }
+
+  function loopPerf() {
+    var ts = [], last = 0;
+    function step(t) {
+      if (!LOOP.on) return;
+      if (last) ts.push(t - last);
+      last = t;
+      if (ts.length < 120) requestAnimationFrame(step); else done();
+    }
+    function done() {
+      if (!ts.length) return;
+      var sum = 0;
+      for (var i = 0; i < ts.length; i++) sum += ts[i];
+      var srt = ts.slice().sort(function (a, b) { return a - b; });
+      var p95 = srt[Math.min(srt.length - 1, Math.floor(srt.length * 0.95))];
+      LOOP.perf = { avg: Math.round(sum / ts.length * 10) / 10, p95: Math.round(p95 * 10) / 10, n: ts.length };
+      if (LOOP.perf.avg > 20) loopOff('perf');
+    }
+    requestAnimationFrame(step);
+  }
+
+  function mountLoop(id) {
+    loopOff('idle');
+    var src = LOOP_VIDEO[id];
+    if (!src) { LOOP.reason = 'no-asset'; return false; }
+    if (mqReduce()) { LOOP.reason = 'reduced-motion'; return false; }
+    if (connSaveData()) { LOOP.reason = 'save-data'; return false; }
+    if (document.documentElement.getAttribute('data-theme') === 'light') { LOOP.reason = 'light-theme'; return false; }
+    lowBattery();
+    var host = stageHosts()[0];
+    if (!host) { LOOP.reason = 'no-stage'; return false; }
+    var v = document.createElement('video');
+    v.className = 'loopvid'; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
+    v.addEventListener('error', function () { loopOff('video-error'); });
+    v.addEventListener('playing', function () {
+      if (!LOOP_VIDEO[id]) return;
+      host.classList.add('has-loop'); v.classList.add('on');
+      LOOP.on = true; LOOP.el = v; LOOP.reason = 'playing';
+      loopPerf();
+    }, { once: true });
+    v.src = src;
+    host.appendChild(v);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { loopOff('play-blocked'); });
+    return true;
+  }
+
+  function updateStageMedia(id) {
+    var want = id || charId();
+    if (LOOP.id === want && LOOP.cuts) return;
+    LOOP.id = want;
+    mountLoop(want);
+    startExprCuts(want);
+  }
+
+  /* =========================================================================
+     v8.30 · 중간 격려 팝업 — 리프레시 지점
+       · 축 완료 안내: 5문제를 마치면 캐릭터가 1.2초 짧게 ("음정 끝! 다음은 화음이에요")
+       · 쉬는 팝업: 하루 12문제째에 1회, 크림 카드 + 계속하기(자동 닫힘 없음)
+       · 하루 상한: 축 안내 최대 2회 · 쉬는 팝업 1회 · 기록은 S.breaks[날짜]
+       · 대사는 톤 3세트 분리(기본 / 3연속 정답 / 2연속 오답) — 같은 문구 재사용 금지
+       · prefers-reduced-motion 이면 등장 애니메이션 없이 카드만
+     ========================================================================= */
+  var ENC = { t: null, last3: [] };
+  var ENC_TXT = {
+    axis: {
+      normal: ['{ax} 끝!', '다음은 {next}이에요'],
+      up: ['{ax} 완주!', '이 기세로 {next}까지 가 볼까요?'],
+      down: ['{ax}은 여기까지', '{next}은 천천히 같이 가요']
+    },
+    brk: {
+      normal: ['12문제째예요', '여기까지 잘 왔어요, 물 한 잔 하고 올까요?'],
+      up: ['벌써 12문제!', '물 한 잔 마시고 이 기세로 더 가 볼까요?'],
+      down: ['여기까지 잘 버텼어요', '물 한 잔 하고 천천히 이어가요']
+    }
+  };
+  function encDay() {
+    var k = todayKey();
+    if (!S.breaks || typeof S.breaks !== 'object') S.breaks = {};
+    if (!S.breaks[k] || typeof S.breaks[k] !== 'object') S.breaks[k] = { axis: 0, brk: 0, q: 0 };
+    return S.breaks[k];
+  }
+  function encTone() {
+    var l = ENC.last3;
+    if (l.length >= 3 && l[l.length - 1] && l[l.length - 2] && l[l.length - 3]) return 'up';
+    var w = 0;
+    for (var i = l.length - 1; i >= 0 && w < 2; i--) { if (l[i]) break; w++; }
+    return w >= 2 ? 'down' : 'normal';
+  }
+  function encNextAxis() {
+    var i = -1;
+    for (var k = 0; k < AXES.length; k++) if (AXES[k].id === Q.axis) i = k;
+    var n = AXES[i + 1];
+    return n ? n.name : '내일';
+  }
+  function encAxisName() {
+    var a = AXES.filter(function (x) { return x.id === Q.axis; })[0];
+    return a ? a.name : '';
+  }
+  function encClose(now) {
+    var box = $('#dlV9Enc');
+    if (!box) return;
+    box.classList.remove('on');
+    var t = ENC.t; ENC.t = null;
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, now ? 0 : 300);
+  }
+  function encShow(kind) {
+    var old = $('#dlV9Enc');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var tone = encTone();
+    var set = ENC_TXT[kind][tone] || ENC_TXT[kind].normal;
+    var ax = encAxisName(), next = encNextAxis();
+    function fill(t) { return (t || '').replace('{ax}', ax).replace('{next}', next); }
+    var id = charId();
+    var box = document.createElement('div');
+    box.className = 'enc8' + (kind === 'brk' ? ' brk' : '');
+    box.id = 'dlV9Enc';
+    box.setAttribute('role', 'status');
+    box.innerHTML = '<span class="enc8-c">' + faceTag(tone === 'down' ? 'smile' : 'wink', id, 'enc8-face', '') + '</span>' +
+      '<span class="enc8-t"><b>' + fill(set[0]) + '</b><span>' + fill(set[1]) + '</span></span>' +
+      (kind === 'brk' ? '<button class="enc8-go" type="button">계속하기</button>' : '');
+    document.body.appendChild(box);
+    void box.offsetWidth;
+    box.classList.add('on');
+    if (kind === 'brk') {
+      var go = box.querySelector('.enc8-go');
+      if (go) go.addEventListener('click', function () { encClose(); });
+    } else {
+      clearTimeout(ENC.t);
+      ENC.t = setTimeout(function () { encClose(); }, 1200);
+    }
+  }
+  /* 답할 때마다 — 하루 12문제째에 쉬는 팝업 1회 */
+  function encCount() {
+    var d = encDay();
+    d.q = (+d.q || 0) + 1;
+    if (d.q === 12 && (+d.brk || 0) < 1) {
+      d.brk = 1; save();
+      setTimeout(function () { encShow('brk'); }, 850);
+    } else { save(); }
+  }
+  /* 축을 마쳤을 때 — 하루 2회까지 */
+  function encAxisDone() {
+    var d = encDay();
+    if ((+d.axis || 0) >= 2) return;
+    d.axis = (+d.axis || 0) + 1; save();
+    setTimeout(function () { encShow('axis'); }, 420);
+  }
+
   function faceTag(kind, sid, cls, alt) {
     var id = sid || charId();
     var fb2 = 'img/singers/' + id + '.webp';
-    return '<img class="' + cls + '" src="' + faceFile(kind, id) + '" alt="' + (alt || '') + '"' +
-      ' onerror="this.onerror=null;this.src=\'' + fb2 + '\'">';
+    var src = faceFile(kind, id);
+    var ss = srcsetOf(src);
+    return '<img class="' + cls + '" src="' + src + '"' +
+      (ss ? ' srcset="' + ss + '" sizes="260px"' : '') + ' alt="' + (alt || '') + '"' +
+      ' onerror="this.onerror=null;this.removeAttribute(\'srcset\');this.src=\'' + fb2 + '\'">';
   }
 
   function fb(ok, pts, title, body, q, retry) {
+    /* v8.30 — 격려 팝업: 최근 3문제 흐름 기록 + 하루 12문제째 쉬는 팝업 */
+    ENC.last3.push(!!ok);
+    if (ENC.last3.length > 5) ENC.last3.shift();
+    try { encCount(); } catch (e) { /* noop */ }
     var sb = $('#qzSing');
     if (sb) { sb.disabled = true; sb.classList.remove('on'); setSingBtn(sb, '내 보기', ''); }
     var pb = $('#qzPlay');
@@ -24916,7 +25302,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var r = judgeVoiceAcc(q, med, db, ratios);
       answerAcc(q, r.acc, r.acc >= 60 ? '발성 통과!' : '조금만 더',
         '음정 <b>' + fmtCents(r.cents) + '센트</b> (' + r.pitch + ') · 성량 <b>' + dbText(r.db) + '</b> (' + r.dbs + ') · 공명 <b>' + r.mix + '</b><br>' +
-        (r.acc >= 80 ? '아주 좋아요 — 음정·성량·공명이 고르게 잡혔어요.' : '음정은 ±50센트, 성량은 편안하게, 공명은 힘을 빼고 앞으로.'), r.acc < 50 && q.tries < 1);
+        (r.acc >= 80 ? '아주 좋아요 — 음정·성량·공명이 고르게 잡혔어요.' : '음정은 ±50센트, 성량은 편안하게, 공명은 힘을 빼고 앞으로.') +
+        /* v8.30 — 4동굴 유사도 % + 처방 (목표 = 표준 목소리) */
+        (ratios ? voiceReportHtml(ratios, VOICE_TARGET, '표준 목소리') : ''), r.acc < 50 && q.tries < 1);
       return;
     }
     if (q.type === 'singer') {
@@ -24925,7 +25313,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var tgt = (q.sh || (q.stage && q.stage.sh) || [25, 25, 25, 25]).map(function (v) { return Math.round(v); }).join(' : ');
       answerAcc(q, rs.acc, rs.acc >= 60 ? '닮았어요!' : '조금 더',
         '가수 비중 <b>' + tgt + '</b> vs 내 소리 <b>' + mixTx + '</b><br>' +
-        '공명 닮은 정도 <b>' + rs.mix + '</b> · 성량 <b>' + dbText(rs.db) + '</b> (' + rs.dbs + ') — 종합 <b>' + rs.acc + '</b>.', rs.acc < 50 && q.tries < 1);
+        '공명 닮은 정도 <b>' + rs.mix + '</b> · 성량 <b>' + dbText(rs.db) + '</b> (' + rs.dbs + ') — 종합 <b>' + rs.acc + '</b>.' +
+        /* v8.30 — 4동굴 유사도 % + 처방 (목표 = 그 가수·그 단계의 비중) */
+        (ratios ? voiceReportHtml(ratios, q.sh || (q.stage && q.stage.sh) || [25, 25, 25, 25], (q.singer && q.singer.name) || '가수') : ''), rs.acc < 50 && q.tries < 1);
       return;
     }
     judgeSing(q, med == null ? 0 : med);
@@ -25028,6 +25418,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       return;
     }
 
+    try { encAxisDone(); } catch (e) { /* noop */ }   /* v8.30 — 축 완료 안내(하루 2회까지) */
     var avg = Q.scores.length ? Math.round(Q.scores.reduce(function (a, b) { return a + b; }, 0) / Q.scores.length) : 0;
     rec.axis[Q.axis] = Math.max(prev, avg);
     rec.first[Q.axis] = Q.first;
@@ -25489,6 +25880,31 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     setDays: function (days) { S.days = days || {}; save(); paintHome(); },
     weekPop: function () { maybeWeekPop(); },
     axisNow: function () { return window.__DLV9.inAxisNow || ''; },
+    /* v8.30 검증용 — 영상/표정 컷 상태 */
+    loopInfo: function () {
+      return { id: LOOP.id, on: LOOP.on, reason: LOOP.reason, perf: LOOP.perf,
+        hasAsset: !!LOOP_VIDEO[LOOP.id || ''],
+        video: (function () { var v = document.querySelector('.loopvid');
+          return v ? { display: getComputedStyle(v).display, src: v.currentSrc || v.src, paused: v.paused } : null; })(),
+        cuts: stageHosts().map(function (h) { var o = h.querySelector('.exprcut'); return o ? (o.currentSrc || o.src || '') : ''; }) };
+    },
+    setLoop: function (id, src) { if (src) LOOP_VIDEO[id] = src; else delete LOOP_VIDEO[id]; LOOP.id = null; updateStageMedia(charId()); return LOOP.reason; },
+    stageMedia: function () { LOOP.id = null; updateStageMedia(charId()); return LOOP.reason; },
+    simTest: function (m, t) { return voiceSim(m, t || VOICE_TARGET, '표준 목소리'); },
+    encShow: function (kind) { encShow(kind || 'axis'); return true; },
+    encState: function () {
+      var d = encDay(), box = $('#dlV9Enc');
+      return { tone: encTone(), axis: d.axis || 0, brk: d.brk || 0, q: d.q || 0,
+        on: !!(box && box.classList.contains('on')), text: box ? box.innerText.replace(/\n/g, ' / ') : '' };
+    },
+    /* 시연용 — 실제 마이크 대신 비중을 넣어 결과 카드를 그린다(화면 검증용) */
+    voiceDemo: function (m, t, label, acc) {
+      if (!Q.cur) return false;
+      answerAcc(Q.cur, acc == null ? 88 : +acc, '발성 통과!',
+        '음정 <b>+12센트</b> (88) · 성량 <b>-18.4 dB</b> (81) · 공명 <b>73</b><br>' +
+        voiceReportHtml(m, t || VOICE_TARGET, label || '표준 목소리'), false);
+      return true;
+    },
     /* ---- 2단계 검증용 ---- */
     curType: function () { return Q.cur ? Q.cur.type : ''; },
     opts: function () { return $$('#dlV9Body .qz-opt').map(function (b) { return b.textContent; }); },
@@ -30830,7 +31246,7 @@ document.addEventListener('click', function (e) {
   function bandFigureHtml() {
     var on = bandOnStage();
     return on.map(function (b) {
-      return '<span class="pf-fig bm-' + b.pos + '"><img src="img/band/' + b.id + '.webp" alt="' + esc(b.name) + '" decoding="async"></span>';
+      return '<span class="pf-fig bm-' + b.pos + '"><img src="img/band/' + b.id + '.webp" srcset="img/band/' + b.id + '@2x.webp 2x" alt="' + esc(b.name) + '" decoding="async"></span>';
     }).join('');
   }
 
@@ -31046,7 +31462,7 @@ document.addEventListener('click', function (e) {
           '<div class="shop-mem' + (eq ? ' on' : '') + (open ? ' open' : '') + '" data-smem="' + b.id + '"' +
           ' role="button" tabindex="0" aria-expanded="' + (open ? 'true' : 'false') + '"' +
           ' aria-label="' + esc(b.name) + ' 스토리 ' + (open ? '접기' : '보기') + '">' +
-          '<span class="sm-fig"><img src="img/band/' + b.id + '.webp" alt="" decoding="async"></span>' +
+          '<span class="sm-fig"><img src="img/band/' + b.id + '.webp" srcset="img/band/' + b.id + '@2x.webp 2x" alt="" decoding="async"></span>' +
           '<span class="sm-tx"><b>' + b.em + ' ' + esc(b.name) + '</b><span>' + esc(b.d) + '</span>' +
           '<i class="sm-more">' + (open ? '📖 스토리 접기 ▴' : '📖 스토리 보기 ▾') + '</i></span>' + btn + '</div>' +
           (open ? bandStoryHtml(b.id) : '') + '</div>';
@@ -31194,7 +31610,7 @@ document.addEventListener('click', function (e) {
     var sd = stageDef(), ld = lightDef();
     var band = bandOnStage();
     var figs = band.map(function (b) {
-      return '<span class="pf-fig bm-' + b.pos + '"><img src="img/band/' + b.id + '.webp" alt="' + esc(b.name) + '" decoding="async"></span>';
+      return '<span class="pf-fig bm-' + b.pos + '"><img src="img/band/' + b.id + '.webp" srcset="img/band/' + b.id + '@2x.webp 2x" alt="' + esc(b.name) + '" decoding="async"></span>';
     }).join('');
     var lead = GUI_leadImg(p.av);
     var hasDrummer = band.some(function (b) { return b.pos === 'drummer'; });
@@ -31471,7 +31887,7 @@ document.addEventListener('click', function (e) {
     var bf = $('#hmBandFigs');
     if (bf) {
       bf.innerHTML = band.map(function (b) {
-        return '<span class="pf-fig bm-' + b.pos + '"><img src="img/band/' + b.id + '.webp" alt="" decoding="async"></span>';
+        return '<span class="pf-fig bm-' + b.pos + '"><img src="img/band/' + b.id + '.webp" srcset="img/band/' + b.id + '@2x.webp 2x" alt="" decoding="async"></span>';
       }).join('');
     }
     var cam = camFor(sd);
