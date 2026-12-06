@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.31-2026-12-06-full-refresh">
-<meta name="app-build" content="v8.31-2026-12-06-full-refresh">
+<meta name="build" content="v8.32-2026-12-06-loop-video-nukki">
+<meta name="app-build" content="v8.32-2026-12-06-loop-video-nukki">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7930,7 +7930,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.31</span>
+      <span class="buildtag" id="buildTag">v8.32</span>
     </div>
   </header>
 
@@ -24778,9 +24778,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
        · 표정 컷: 8~12초마다 윙크/미소 스틸을 0.3s 크로스페이드로 갈아입힌다
        · 영상: 자산이 있고 성능 게이트(rAF 평균 20ms 이하)를 통과할 때만 재생,
                아니면 v8.29 CSS 모션 폴백. reduced-motion·saveData·저전력·밝은 테마에서는 끔
-       · 지금은 영상 자산이 없다(생성 크레딧 소진) → LOOP_VIDEO 가 비어 있어 늘 폴백
+       · v8.32 — 이든·세라 루프 영상 연결(3.5초 완전 루프·무음·720x900).
+               로아는 영상 생성 도구가 이미지를 거부해(CONTENT_BLOCKED) CSS 모션 폴백 유지.
      ========================================================================= */
-  var LOOP_VIDEO = {};                 /* { eden:'img/motion/eden-loop.mp4', ... } */
+  var LOOP_VIDEO = {                   /* { eden:'img/motion/eden-loop.mp4', ... } */
+    eden: 'img/motion/eden-loop.mp4',
+    sera: 'img/motion/sera-loop.mp4'
+  };
   var LOOP = { id: null, on: false, el: null, cuts: null, reason: 'idle', perf: null };
 
   function mqReduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
