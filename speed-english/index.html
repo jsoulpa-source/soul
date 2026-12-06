@@ -6,7 +6,7 @@
 <title>라이트업 잉글리시 · 5초 회화 챌린지</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<meta name="app-build" content="lightup-english-v15-2026-11-30-weekly">
+<meta name="app-build" content="lightup-english-v16-2026-12-07-weekly">
 <meta name="theme-color" content="#F7F4FF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3407,7 +3407,7 @@ body.is-v13open{overflow:hidden}
       </button>
       <button class="v7hcard" type="button" data-v7go="slang" style="--tint:#EAF8F3">
         <span class="v7hcard__i"><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-flame"/></svg></span>
-        <span class="v7hcard__tt"><span class="v7hcard__t">세대별 슬랭</span><span class="v7hcard__d">90s~요즘까지, 지금 쓰는 표현 <span id="slangCount">25</span>개</span></span>
+        <span class="v7hcard__tt"><span class="v7hcard__t">세대별 슬랭</span><span class="v7hcard__d">90s~요즘까지, 지금 쓰는 표현 <span id="slangCount">28</span>개</span></span>
         <span class="v7hcard__g">›</span>
       </button>
       <button class="v7hcard" type="button" data-v7go="accent" style="--tint:#EAF4FD">
@@ -3549,7 +3549,7 @@ body.is-v13open{overflow:hidden}
   <!-- ================= 🔥 슬랭 ================= -->
   <section class="page" id="tab-slang">
     <div class="v7back"><button type="button" data-v7back="study">← 전체 학습</button><span>🔥 세대별 슬랭</span></div>
-    <p class="updnote"><span>🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요! · 이번 주 <b>cooked · sus · rent&nbsp;free</b> 추가</span></p>
+    <p class="updnote"><span>🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요! · 이번 주 <b>fire · glow&nbsp;up · main character energy</b> 추가</span></p>
     <p class="slintro">드라마·SNS에서 <b>지금</b> 쓰는 말이에요. 세대별로 골라 보고, 예문을 눌러 바로 들어 보세요. 🎧</p>
     <div class="chips" id="eraChips">
       <button class="chip is-on" data-era="all">전체</button>
@@ -4159,7 +4159,7 @@ body.is-v13open{overflow:hidden}
   ];
 
   /* ============================================================
-     데이터 — 🔥 세대별 미국 슬랭 (22)
+     데이터 — 🔥 세대별 미국 슬랭 (28)
      ============================================================ */
   var SLANG = [
     {id:'s01', era:'90s', exp:'no-brainer', ko:'고민할 것도 없는 일',
@@ -4236,7 +4236,16 @@ body.is-v13open{overflow:hidden}
      line:"That link looks sus — don't click it.", lineKo:'그 링크 수상해 — 누르지 마.'},
     {id:'s25', era:'2020s', level:3, exp:'rent free', ko:'(머릿속에) 계속 떠오르는',
      nu:"원래는 <b>live rent free in my head</b> — 월세도 안 내고 내 머리에 산다 → 자꾸 생각나는 것.",
-     line:'That song lives rent free in my head.', lineKo:'그 노래가 자꾸 머릿속에 맴돌아.'}
+     line:'That song lives rent free in my head.', lineKo:'그 노래가 자꾸 머릿속에 맴돌아.'},
+    {id:'s26', era:'2010s', level:1, exp:'fire', ko:'대박 · 완전 멋진',
+     nu:"불이 아니라 <b>칭찬</b>이에요. 음악·요리·옷 뭐든 '끝내준다'는 뜻으로 형용사처럼 써요.",
+     line:'That performance was fire!', lineKo:'그 공연 완전 대박이었어!'},
+    {id:'s27', era:'2020s', level:2, exp:'glow up', ko:'눈에 띄게 좋아지다 · 성장하다',
+     nu:"자기 관리로 <b>확 달라진 모습</b>을 칭찬할 때 써요. 명사로도 'a glow up' — 스타일·실력·분위기 모두.",
+     line:'She had a huge glow up this year.', lineKo:'그녀는 올해 완전 물올랐어.'},
+    {id:'s28', era:'2020s', level:3, exp:'main character energy', ko:'주인공처럼 당당한 기운',
+     nu:"무대의 주인공처럼 <b>자신감 있게</b> 행동하는 사람을 칭찬하는 말이에요. 'You have main character energy.'",
+     line:'Walk in like you own the place — that is main character energy.', lineKo:'그 집 주인처럼 들어와 — 그게 주인공 기운이야.'}
   ];
   var ERA_LABEL = { '90s': '90s~00s', '2010s': '2010s', '2020s': '2020s+' };
   var ERA_CLS = { '90s': 'e90', '2010s': 'e10', '2020s': 'e20' };
@@ -5512,7 +5521,39 @@ body.is-v13open{overflow:hidden}
   ];
 
   /* ------------------------------------------------------------
-     데이터 — 🎮 게임 영어 (세계에서 가장 유명한 게임 6종)
+     데이터 — 🎵 팝송 영어 (추가 아티스트)
+     ------------------------------------------------------------ */
+  (function addPop() {
+    var list = [
+      {
+        id: 'sabrina', name: 'Sabrina Carpenter', ko: '사브리나 카펜터', flag: '🇺🇸', where: '미국',
+        lang: 'en-US', genre: '팝 · 싱어송라이터',
+        songs: [
+          { id: 'sb1', title: 'Espresso', mood: '가볍게 톡 쏘는 여름 팝', x: [
+            { en: "he's thinkin' 'bout me every night", ko: '그는 밤마다 내 생각만 해', level: 2,
+              say: '히즈 씽킨 바웃 미 에브리 나잇',
+              tip: "think about → <b>thinkin' 'bout</b> — 구어에서 -ing의 g와 about의 a를 줄여요" },
+            { en: "Say you can't sleep, baby, I know", ko: '잠이 안 온다고 하지, 나도 알아', level: 2,
+              say: '세이 유 캔 슬립 베이비 아이 노',
+              tip: "<b>Say ~</b> = ~라고 말해 봐 (가정해서 말해 보라는 구어 투)" },
+            { en: "I can't relate to desperation", ko: '나는 절박함을 잘 모르겠어', level: 3,
+              say: '아이 캔 릴레잇 투 데스퍼레이션',
+              tip: '<b>relate to + 명사</b> = ~에 공감하다 · 이해가 가다' },
+            { en: 'Switch it up like Nintendo', ko: '닌텐도처럼 확 분위기를 바꿔', level: 2,
+              say: '스위치 잇 업 라익 닌텐도',
+              tip: '<b>switch up</b> = 방식·분위기를 확 바꾸다 — it은 switch와 up 사이에' },
+            { en: "That's that me espresso", ko: '그게 바로 나라는 에스프레소지', level: 3,
+              say: '댓츠 댓 미 에스프레소',
+              tip: "문법을 일부러 비튼 말장난 — <b>That's that</b> = 그게 바로 그거야 (강조 구어)" }
+          ] }
+        ]
+      }
+    ];
+    for (var i = 0; i < list.length; i++) POP.push(list[i]);
+  })();
+
+  /* ------------------------------------------------------------
+     데이터 — 🎮 게임 영어 (세계에서 가장 유명한 게임 8종)
      pt = 실전 영어 포인트
      ------------------------------------------------------------ */
   var GAMES = [
@@ -5589,11 +5630,23 @@ body.is-v13open{overflow:hidden}
         say: '유즈 썬더볼트', pt: '명령문은 동사원형으로 시작 — <b>Use</b> + 기술 이름.' },
       { id: 'pk5', en: "Gotta catch 'em all!", ko: '전부 잡아야 해!', level: 1,
         say: '가라 캐쳄 올', pt: "<b>gotta</b> = got to(해야 해), <b>'em</b> = them의 구어." }
+    ] },
+    { id: 'mario', name: 'Super Mario', ko: '슈퍼 마리오', emo: '🍄', tag: '점프 액션의 원조', lines: [
+      { id: 'mr1', en: "It's-a me, Mario!", ko: '나야, 마리오!', level: 1,
+        say: '잇츠 어 미 마리오', pt: "이탈리아 억양 흉내로 a를 끼워 넣은 말장난 — 실제 영어는 <b>It's me, Mario</b>." },
+      { id: 'mr2', en: "Let's-a go!", ko: '자, 간다!', level: 1,
+        say: '렛츠 어 고', pt: "<b>Let's go</b> = 가자 — 신날 때 '좋아, 간다!'라는 감탄으로도 써요." },
+      { id: 'mr3', en: 'Here we go!', ko: '자, 시작한다!', level: 1,
+        say: '히어 위 고', pt: '무언가를 시작할 때 던지는 말 — <b>here we go again</b>은 "또 시작이네".' },
+      { id: 'mr4', en: 'Mamma mia!', ko: '어머나!', level: 2,
+        say: '마마 미아', pt: '이탈리아어에서 온 영어 감탄사 — 놀람·탄식할 때 써요.' },
+      { id: 'mr5', en: 'Thank you so much for playing my game!', ko: '내 게임을 해 줘서 정말 고마워!', level: 2,
+        say: '땡크 유 소 머치 포 플레잉 마이 게임', pt: '<b>thank you for + -ing</b> = ~해 줘서 고마워 — for 뒤에는 동명사.' }
     ] }
   ];
 
   /* ------------------------------------------------------------
-     데이터 — 🎬 영화·드라마 명대사 (미국 · 영국 6편 × 4줄 = 24줄)
+     데이터 — 🎬 영화·드라마 명대사 (미국 · 영국 8편)
      say = 발음·연음 팁 · pt = 실전 영어 포인트
      ------------------------------------------------------------ */
   var MOVIES = [
@@ -5666,6 +5719,16 @@ body.is-v13open{overflow:hidden}
         say: '리치 포 더 스카이', pt: '<b>reach for</b> = ~을 향해 손을 뻗다. 서부극에서 온 협박 문구.' },
       { id: 'ty4', en: "There's a snake in my boot!", ko: '내 부츠에 뱀이 들어 있어!', level: 2,
         say: '데어즈 어 스네이크 인 마이 부트', pt: "<b>There's</b> = There is. <b>in my boot</b> = 내 부츠 안에." }
+    ] },
+    { id: 'kungfu', emo: '🐼', name: 'Kung Fu Panda', ko: '쿵푸 팬더', tag: '미국 · 드림웍스', lang: 'en-US', lines: [
+      { id: 'kf1', en: 'There are no accidents.', ko: '우연은 없어.', level: 2,
+        say: '데어 아 노 액시던츠', pt: '<b>There are + 복수</b> · <b>no + 명사</b> = 하나도 없다. accidents = 우연한 일.' },
+      { id: 'kf2', en: 'There is no secret ingredient.', ko: '비법 재료 같은 건 없어.', level: 1,
+        say: '데어리즈 노 시크릿 인그리디언트', pt: '<b>secret ingredient</b> = 비법 재료 — there is + 단수 명사의 기본형.' },
+      { id: 'kf3', en: 'Yesterday is history, tomorrow is a mystery, but today is a gift.', ko: '어제는 역사, 내일은 미스터리, 오늘은 선물이야.', level: 3,
+        say: '예스터데이 이즈 히스토리, 투모로우 이즈 어 미스터리, 벗 투데이 이즈 어 기프트', pt: '<b>A is B</b>로 세 문장을 나란히 — gift를 살짝 눌러 강조해요.' },
+      { id: 'kf4', en: "I'm not a big fat panda. I'm THE big fat panda.", ko: '난 그냥 뚱뚱한 판다가 아니야. 바로 그 뚱뚱한 판다지.', level: 2,
+        say: '아임 낫 어 빅 팻 팬더, 아임 더 빅 팻 팬더', pt: '<b>a</b>(여럿 중 하나) vs <b>the</b>(바로 그) — the를 세게 눌러 자신감을 실어요.' }
     ] }
   ];
 
@@ -5793,7 +5856,7 @@ body.is-v13open{overflow:hidden}
     var lang = popLangFor(a);
     var alt = (lang === 'en-US') ? a.lang : 'en-US';
     var html =
-      '<p class="updnote"><span>🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요! · 이번 주 <b>Billie Eilish · Birds of a Feather</b> 추가</span></p>' +
+      '<p class="updnote"><span>🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요! · 이번 주 <b>Sabrina Carpenter · Espresso</b> 추가</span></p>' +
       '<p class="secintro">🎵 <b>노래로 배우는 생활 영어</b> — 좋아하는 아티스트를 고르고, 곡을 눌러 오늘 쓸 표현만 골라 들어 보세요. 가사 전체가 아니라 <b>짧은 표현</b>만 담았어요.</p>' +
       '<div class="pgrid">' + POP.map(function (x) {
         return '<button class="ptile' + (x.id === a.id ? ' is-on' : '') + '" data-aid="' + x.id + '" aria-pressed="' + (x.id === a.id ? 'true' : 'false') + '">' +
@@ -5839,7 +5902,7 @@ body.is-v13open{overflow:hidden}
     var doneMap = store.gameDone || {};
     var doneCount = g.lines.filter(function (l) { return !!doneMap[l.id]; }).length;
     box.innerHTML =
-      '<p class="updnote"><span>🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요! · 이번 주 <b>Pokémon</b> 추가</span></p>' +
+      '<p class="updnote"><span>🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요! · 이번 주 <b>Super Mario</b> 추가</span></p>' +
       '<p class="secintro">🎮 <b>세계에서 가장 유명한 게임의 한 줄</b> — 게임에서 매일 듣던 그 문장으로 영어 문법과 표현을 익혀요. 한 줄씩 듣고 따라 해 보세요.</p>' +
       '<div class="ggrid">' + GAMES.map(function (x) {
         return '<button class="gtile' + (x.id === g.id ? ' is-on' : '') + '" data-gid="' + x.id + '" aria-pressed="' + (x.id === g.id ? 'true' : 'false') + '">' +
@@ -5884,7 +5947,7 @@ body.is-v13open{overflow:hidden}
     var doneMap = store.movieDone || {};
     var doneCount = m.lines.filter(function (l) { return !!doneMap[l.id]; }).length;
     box.innerHTML =
-      '<p class="updnote"><span>🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요! · 이번 주 <b>Toy Story</b> 추가</span></p>' +
+      '<p class="updnote"><span>🗓️ <b>매주 1회</b> 새로운 콘텐츠가 업데이트돼요! · 이번 주 <b>Kung Fu Panda</b> 추가</span></p>' +
       '<p class="secintro">🎬 <b>영화·드라마 명대사로 배우는 실전 영어</b> — 장면을 떠올리며 한 줄씩 듣고 따라 해 보세요. 미국·영국 억양까지 함께 익혀요.</p>' +
       '<div class="mgrid">' + MOVIES.map(function (x) {
         return '<button class="mtile' + (x.id === m.id ? ' is-on' : '') + '" data-mid="' + x.id + '" aria-pressed="' + (x.id === m.id ? 'true' : 'false') + '">' +
