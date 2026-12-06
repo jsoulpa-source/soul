@@ -1,0 +1,211 @@
+
+/* =====================================================================
+   v8.1 — 🎤 오리지널 싱어 8종 · 🎸 밴드 5명 · 팝업 · 홈 말풍선
+   ===================================================================== */
+
+/* ---------- 공용 팝업 (YHModal) ---------- */
+.yh-mask{position:fixed; inset:0; z-index:780; display:flex; align-items:flex-end; justify-content:center;
+  background:rgba(30,18,58,.44); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
+  opacity:0; transition:opacity .18s ease}
+.yh-mask[hidden]{display:none !important}
+.yh-mask.on{opacity:1}
+.yhm-card{position:relative; width:100%; max-width:560px; max-height:calc(100dvh - 26px);
+  background:#fff; border-radius:26px 26px 0 0; border:1px solid #ece2fb;
+  display:flex; flex-direction:column; transform:translateY(22px);
+  transition:transform .24s cubic-bezier(.2,.9,.3,1); box-shadow:0 -22px 54px -22px rgba(30,16,60,.6)}
+.yh-mask.on .yhm-card{transform:none}
+@media (min-width:700px){ .yh-mask{align-items:center} .yhm-card{border-radius:26px; margin:18px} }
+.yhm-hd{display:flex; align-items:center; gap:10px; padding:15px 16px 10px; flex:none}
+.yhm-hd b{flex:1; min-width:0; font-size:15px; font-weight:900; color:#2c2444; letter-spacing:-.03em}
+.yhm-x{flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+  font-size:13px; color:#8b81a8; background:#f7f3fd; border:1px solid #efe6fc}
+.yhm-body{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 16px 12px; display:flex; flex-direction:column; gap:9px}
+.yhm-body > *{flex:none}
+.yhm-foot{flex:none; padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid #f3ecff; background:linear-gradient(0deg,#fcfaff,#fff)}
+.yhm-ok{width:100%; padding:15px; border-radius:16px; font-size:14.5px; font-weight:900; color:#fff;
+  background:linear-gradient(140deg,#a855f7,#7c3aed); border:1px solid #8b4ff0;
+  box-shadow:0 14px 26px -18px rgba(124,58,237,.95)}
+.yhm-ok:active{transform:scale(.99)}
+.yhm-note{margin:2px 0 0; font-size:10px; font-weight:800; color:#a79dc2; line-height:1.55;
+  text-align:center; word-break:keep-all}
+
+/* ---------- 🎤 캐릭터 (싱어 8종 + 아기 호랑이) ---------- */
+.chr{display:block; width:100%; height:100%}
+.chr img{display:block; width:100%; height:100%; object-fit:contain; object-position:50% 100%;
+  -webkit-user-drag:none; user-select:none}
+.chr-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.chr-cell{position:relative; padding:7px 4px 8px; border-radius:18px; background:#fbf9ff;
+  border:1px solid #f0e8fb; display:flex; flex-direction:column; align-items:center; gap:4px}
+.chr-cell.on{border-color:#b98ff0; background:#fbf3ff; box-shadow:0 14px 24px -22px rgba(124,58,237,.95)}
+.chr-cell .ci{height:92px; display:grid; place-items:end center; width:100%}
+.chr-cell .ci .chr{height:92px; width:auto}
+.chr-cell b{font-size:10.5px; font-weight:900; color:#2c2444; letter-spacing:-.02em}
+.chr-cell span{font-size:8.5px; font-weight:800; color:#a79dc2; text-align:center; line-height:1.25}
+.chr-cell.on b{color:#6d28d9}
+.chr-cell .ck{position:absolute; top:6px; right:7px; font-size:9px; font-weight:900; color:#fff;
+  background:linear-gradient(140deg,#a855f7,#7c3aed); border-radius:999px; padding:2px 6px; opacity:0}
+.chr-cell.on .ck{opacity:1}
+@media (min-width:560px){ .chr-cell .ci{height:112px} .chr-cell .ci .chr{height:112px} }
+
+/* ---------- 👤 프로필 — 밴드 무대 ---------- */
+.pf-bandcard{display:flex; flex-direction:column; gap:9px; padding:10px; border-radius:24px; background:#fff;
+  border:1px solid #ece2fb; box-shadow:0 18px 34px -28px rgba(64,32,130,.85)}
+.pf-stage.pf-band{position:relative; height:clamp(262px, 72vw, 320px); border-radius:18px;
+  overflow:hidden; border:1px solid #e7dbfa; display:block; padding:0}
+@media (min-width:560px){ .pf-stage.pf-band{height:372px} }
+.pf-fig{position:absolute; display:block; transform-origin:50% 100%}
+.pf-fig img{display:block; height:100%; width:auto; object-fit:contain; object-position:50% 100%;
+  -webkit-user-drag:none; user-select:none; filter:drop-shadow(0 10px 16px rgba(16,6,36,.42))}
+.pf-fig.bm-drummer{left:1%; top:4%; height:42%; z-index:1}
+.pf-fig.bm-key{right:1%; top:6%; height:38%; z-index:1}
+.pf-fig.bm-chorus{left:19%; bottom:12%; height:44%; z-index:2}
+.pf-fig.bm-guitar{left:1%; bottom:1%; height:50%; z-index:3}
+.pf-fig.bm-bass{right:1%; bottom:1%; height:50%; z-index:3}
+.pf-lead{position:absolute; left:50%; bottom:1%; height:58%; transform:translateX(-50%); z-index:4}
+.pf-lead img{display:block; height:100%; width:auto; object-fit:contain; object-position:50% 100%;
+  -webkit-user-drag:none; user-select:none; filter:drop-shadow(0 12px 18px rgba(16,6,36,.45))}
+.pf-lead .pf-stg{position:absolute; right:-2px; bottom:0; font-size:calc(clamp(262px,72vw,320px) * .052);
+  width:1.8em; height:1.8em; border-radius:999px; display:grid; place-items:center; font-style:normal;
+  background:#fff; border:1px solid #eee4fc; box-shadow:0 4px 10px -6px rgba(64,32,130,.7)}
+.pf-stage.pf-band .pf-coin{position:absolute; right:9px; top:9px; z-index:6}
+.pf-emptyband{position:absolute; left:50%; bottom:8px; transform:translateX(-50%); z-index:5;
+  font-size:9.5px; font-weight:900; color:#fff; background:rgba(44,32,72,.55); border-radius:999px;
+  padding:5px 11px; white-space:nowrap; backdrop-filter:blur(3px)}
+.pf-hf2{padding:0 3px 1px}
+.pf-hf2 b{display:block; font-size:17px; font-weight:900; letter-spacing:-.03em; color:#2c2444}
+.pf-hf2 span{display:block; font-size:11.5px; font-weight:800; color:#9a8fb5; margin-top:3px}
+.pf-hf2 .pf-evo{max-width:100%; margin-top:7px}
+.pf-hf2 .pf-evotx{font-size:11px; margin-top:5px}
+
+/* 프로필 메뉴 4개 */
+.pf-menu4{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.pf-mbtn{display:flex; flex-direction:column; align-items:flex-start; gap:3px; padding:13px 13px 12px;
+  border-radius:18px; background:#fff; border:1px solid #e9dcfb; text-align:left;
+  box-shadow:0 12px 24px -26px rgba(64,32,130,.9); transition:transform .14s}
+.pf-mbtn em{font-style:normal; font-size:16px; line-height:1}
+.pf-mbtn b{font-size:12px; font-weight:900; color:#3b2a63; letter-spacing:-.03em; line-height:1.25}
+.pf-mbtn span{font-size:9px; font-weight:800; color:#a79dc2; letter-spacing:-.02em}
+.pf-mbtn:active{transform:scale(.98)}
+.pf-mbtn.prim{background:linear-gradient(150deg,#fdf8ff,#f5ecff); border-color:#dfc9fb}
+
+/* ---------- 🛍️ 샵 (밴드 멤버 탭) ---------- */
+.shop-mem{display:flex; align-items:center; gap:9px; padding:8px; border-radius:16px; background:#fbf9ff;
+  border:1px solid #f0e8fb}
+.shop-mem.on{border-color:#b98ff0; background:#fbf3ff; box-shadow:0 12px 24px -22px rgba(124,58,237,.95)}
+.shop-mem .sm-fig{flex:none; position:relative; width:52px; height:66px; display:grid; place-items:end center;
+  border-radius:12px; background:radial-gradient(120% 100% at 50% 20%, #fff, #f4eeff 76%); overflow:hidden}
+.shop-mem .sm-fig img{height:64px; width:auto; object-fit:contain}
+.shop-mem .sm-tx{flex:1; min-width:0}
+.shop-mem .sm-tx b{display:block; font-size:12px; font-weight:900; color:#2c2444; letter-spacing:-.02em}
+.shop-mem .sm-tx span{display:block; font-size:9.5px; font-weight:800; color:#9d8fb8; margin-top:2px}
+.shop-mem .sm-b{flex:none; padding:9px 11px; border-radius:11px; font-size:11px; font-weight:900; color:#fff;
+  background:linear-gradient(140deg,#a855f7,#7c3aed); border:1px solid #8b4ff0; white-space:nowrap}
+.shop-mem .sm-b.own{color:#6d28d9; background:#f5eeff; border-color:#dcc7fa}
+.shop-mem .sm-b.eq{color:#15803d; background:#f1fdf5; border-color:#c9f0d8}
+.shop-mem .sm-b.no{color:#a79dc2; background:#f4f1f8; border-color:#e8e3f0}
+.shop-legend{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
+.shop-legend .sl-coin{font-size:11.5px; font-weight:900; color:#7a4d05; background:linear-gradient(140deg,#fff6dc,#fde3a2);
+  border:1px solid #efcf85; border-radius:999px; padding:5px 10px}
+.shop-legend .sl-n{font-size:10px; font-weight:800; color:#9d8fb8}
+
+/* ---------- 🏠 홈 — 고른 캐릭터 + 말풍선 ---------- */
+.home .hm-char{position:relative; z-index:2; display:flex; flex-direction:column; align-items:center;
+  width:100%; transform-origin:50% 100%; animation:hmBreath 5.4s ease-in-out infinite}
+@keyframes hmBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.015)}}
+@media (prefers-reduced-motion:reduce){ .home .hm-char{animation:none} }
+.home .hm-fig{height:clamp(160px, 46vw, 206px); display:flex; align-items:flex-end; justify-content:center}
+@media (max-height:820px){ .home .hm-fig{height:clamp(140px, 38vw, 176px)} }
+@media (max-height:700px){ .home .hm-fig{height:136px} }
+@media (min-width:700px) and (min-height:1000px){ .home .hm-fig{height:262px} }
+.home .hm-char .hm-mascot{width:auto; height:100%; max-width:none; display:block; object-fit:contain;
+  filter:drop-shadow(0 16px 26px rgba(124,58,237,.30)); animation:hmFloat 4.8s ease-in-out infinite;
+  -webkit-user-drag:none; user-select:none; cursor:pointer}
+.home .hm-bubble{position:relative; margin-top:7px; max-width:min(92%,320px); padding:10px 15px;
+  border-radius:15px; background:#fff; border:1px solid #ecdefb; cursor:pointer;
+  font-size:11.5px; font-weight:900; color:#4c2a6b; letter-spacing:-.02em; text-align:center;
+  box-shadow:0 14px 26px -24px rgba(64,32,130,.95); animation:bubIn .32s cubic-bezier(.2,.9,.3,1) both;
+  word-break:keep-all}
+.home .hm-bubble::before{content:''; position:absolute; top:-7px; left:50%; margin-left:-7px; width:12px; height:12px;
+  background:#fff; border-left:1px solid #ecdefb; border-top:1px solid #ecdefb;
+  transform:rotate(45deg); border-radius:3px 0 0 0}
+.home .hm-bubble:active{transform:scale(.985)}
+@keyframes bubIn{from{opacity:0; transform:translateY(-6px) scale(.95)}to{opacity:1; transform:none}}
+
+/* ---------- 🥁 리듬 — 단계 정리 · 팝업 · 전환 ---------- */
+.rt-substeps{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.rt-substep{display:flex; flex-direction:column; gap:2px; padding:11px 9px; border-radius:14px;
+  background:#fff; border:1px solid #e6d9f9; font-size:11px; font-weight:900; color:#7c3aed; text-align:left}
+.rt-substep span{font-size:8.5px; font-weight:800; color:#a79dc2; letter-spacing:-.02em}
+.rt-substep.on{background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b4ff0; color:#fff;
+  box-shadow:0 12px 22px -18px rgba(124,58,237,.95)}
+.rt-substep.on span{color:rgba(255,255,255,.86)}
+.rt-sub{display:flex; flex-direction:column; gap:10px}
+.rt-sub[hidden]{display:none !important}
+.rt-big-say{display:flex; align-items:center; gap:8px; padding:11px 13px; border-radius:15px;
+  background:linear-gradient(150deg,#f7f2ff,#fff); border:1px solid #e7dbfa;
+  font-size:12.5px; font-weight:900; color:#3b2a63; line-height:1.45; letter-spacing:-.02em; word-break:keep-all}
+.rt-big-say .em{font-size:19px; line-height:1}
+.rt-big-say b{color:#7c3aed}
+.rt-infobtn{display:flex; align-items:center; gap:7px; width:100%; padding:11px 13px; border-radius:14px;
+  background:#f8f4ff; border:1px dashed #d9c6f7; font-size:11.5px; font-weight:900; color:#6d28d9; text-align:left}
+.rt-infobtn i{font-style:normal; margin-left:auto; font-size:10px; color:#a79dc2}
+.rt-info-card{display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:16px;
+  background:#f8fbff; border:1px solid #dbe6fb}
+.rt-info-card b{font-size:12.5px; font-weight:900; color:#1e3a8a; letter-spacing:-.02em}
+.rt-info-card p{margin:0; font-size:11.5px; font-weight:700; color:#41547a; line-height:1.62; word-break:keep-all}
+.rt-info-card p b{font-size:inherit; color:#1d4ed8}
+.rt-info-row{display:flex; flex-wrap:wrap; gap:5px}
+.rt-info-pill{display:inline-flex; align-items:center; gap:4px; font-size:9.5px; font-weight:900;
+  color:#1e3a8a; background:#fff; border:1px solid #d5e5ff; border-radius:999px; padding:4px 8px}
+.rt-info-pill i{width:7px; height:7px; border-radius:50%; display:block}
+.rt-nextrow{display:flex; gap:8px; margin-top:8px; padding-bottom:8px; align-items:stretch}
+.rt-navcard{flex:1; min-height:70px; border-radius:18px; padding:12px 15px; display:flex; flex-direction:column;
+  justify-content:center; gap:3px; text-align:left; background:#fff; border:1px solid #e6d9f9;
+  box-shadow:0 12px 24px -26px rgba(64,32,130,.95); transition:transform .15s}
+.rt-navcard b{font-size:15px; font-weight:900; letter-spacing:-.03em; color:#4c1d95}
+.rt-navcard span{font-size:10px; font-weight:800; color:#a79dc2; letter-spacing:-.02em}
+.rt-navcard.next{background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b4ff0;
+  box-shadow:0 16px 28px -20px rgba(124,58,237,.95)}
+.rt-navcard.next b{color:#fff}
+.rt-navcard.next span{color:rgba(255,255,255,.88)}
+.rt-navcard:active{transform:scale(.985)}
+.rt-navcard.only{flex:1 1 100%}
+/* 단계 전환 — 부드러운 디졸브 */
+.rt-pg.pg-out{opacity:0; transform:translateY(6px); filter:blur(2.5px);
+  transition:opacity .18s ease, transform .18s ease, filter .18s ease}
+.rt-pg.pg-in{animation:pgFadeIn .3s cubic-bezier(.2,.85,.3,1) both}
+.rt-sub.pg-out{opacity:0; transform:translateY(6px); filter:blur(2.5px);
+  transition:opacity .18s ease, transform .18s ease, filter .18s ease}
+.rt-sub.pg-in{animation:pgFadeIn .3s cubic-bezier(.2,.85,.3,1) both}
+@keyframes pgFadeIn{from{opacity:0; transform:translateY(9px); filter:blur(3px)}
+  to{opacity:1; transform:none; filter:none}}
+@media (prefers-reduced-motion:reduce){
+  .rt-pg.pg-out,.rt-sub.pg-out{opacity:1; transform:none; filter:none; transition:none}
+  .rt-pg.pg-in,.rt-sub.pg-in{animation:none}
+}
+/* ④ 6종 장르 카드 — 붕~ 떠서 쏙 */
+#rtCards{transition:opacity .3s ease}
+#rtHub.gen-out #rtCards .gcard:not(.lift){filter:blur(7px); opacity:.32; transition:filter .3s ease, opacity .3s ease}
+#rtHub.gen-out::after{content:''; position:absolute; inset:0; z-index:0; background:rgba(249,247,254,.35);
+  backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); pointer-events:none; border-radius:16px}
+#rtCards .gcard.lift{position:relative; z-index:8; transform:translateY(-9px) scale(1.035);
+  box-shadow:0 34px 64px -26px rgba(124,58,237,.8), 0 0 0 2px rgba(168,85,247,.35);
+  border-color:#c9a9f2; transition:transform .3s cubic-bezier(.2,.9,.3,1), box-shadow .3s ease, border-color .3s}
+#rtCards .gcard{transition:transform .2s ease, box-shadow .2s ease}
+.rt-lesson.gen-in{animation:lssIn .36s cubic-bezier(.2,.85,.3,1) both}
+@keyframes lssIn{from{opacity:0; transform:scale(.965); filter:blur(4px)}to{opacity:1; transform:none; filter:none}}
+@media (prefers-reduced-motion:reduce){ .rt-lesson.gen-in{animation:none} }
+/* ② 기둥 — 스네어 줄 시인성 */
+.nb-gcell.snare.beat24{border-color:#c4b5fd; background:#f2ecff;
+  box-shadow:inset 0 0 0 1px rgba(139,92,246,.22)}
+.nb-gcell.snare.beat24::after{content:'·'; display:block; font-size:10px; font-weight:900; color:#a78bfa;
+  line-height:24px}
+.nb-gcell.snare.pulse{animation:snPulse .42s ease-out}
+@keyframes snPulse{0%{background:#a78bfa; box-shadow:0 0 0 0 rgba(139,92,246,.6)}
+  70%{background:#8b5cf6; box-shadow:0 0 0 9px rgba(139,92,246,0)}
+  100%{box-shadow:none}}
+.nb-snarehint{grid-column:1 / -1; display:flex; align-items:center; gap:5px; margin-top:5px;
+  font-size:9.5px; font-weight:900; color:#7c3aed; letter-spacing:-.02em; line-height:1.3}
+.nb-beats.beats-strong span{font-size:9.5px; color:#a78bfa; font-weight:900}

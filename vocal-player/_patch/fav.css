@@ -1,0 +1,108 @@
+/* =====================================================================
+   v7.2 — ⭐ 즐겨찾기 (플레이어 두 번째 탭 · 무한 반복)
+   ===================================================================== */
+
+/* ⭐ 토글 — 카드·칩·목록 어디에나 */
+.fav-star{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; flex:none;
+  border-radius:50%; border:1px solid #e9dcfb; background:#fff; color:#c3b6dd; font-size:15px; font-weight:900;
+  line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent; padding:0}
+.fav-star.on{color:#f59e0b; border-color:#fbd88a; background:#fff9e8; box-shadow:0 6px 12px -8px rgba(245,158,11,.9)}
+.fav-star:active{transform:scale(.92)}
+.gcard-hd .fav-star{width:27px; height:27px; font-size:13.5px; margin-left:6px; background:#fffdf7; border-color:#f2e6c8}
+.gcard-hd .fav-star.on{background:#fff6dc}
+.rt-fav{width:32px; height:32px; font-size:15px; padding:0}
+
+/* 화음 칩 아래 ⭐ 한 줄 (같은 칸 수로 나란히) */
+.fav-row{display:grid; gap:5px; margin:-2px 0 0}
+.fav-row.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fav-row.r5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fav-row .fav-star{width:100%; height:25px; border-radius:10px; font-size:11px;
+  color:#c9a45c; background:linear-gradient(180deg,#fffdf6,#fff7e4); border-color:#f3e4c2}
+.fav-row .fav-star.on{color:#b45309; background:linear-gradient(180deg,#fff3cd,#ffe7a3); border-color:#f0c45c}
+
+/* 멜리즈마 줄 ⭐ */
+.hx-mel-item .fav-star.inline{width:26px; height:26px; font-size:12px; margin-left:2px;
+  background:#fffdf7; border-color:#f3e6c6; color:#c9a45c}
+.hx-mel-item .fav-star.inline.on{background:#fff6dc; color:#b45309}
+
+/* 데일리 레슨 카드 오른쪽 ⭐ / ✓ 두 칸 */
+.dl-act{flex:none; width:50px; display:flex; flex-direction:column; border-left:1px solid #f0e8fb}
+.dl-act .dl-fav{flex:1 1 50%; border:0; border-bottom:1px solid #f0e8fb; background:#fffdf9;
+  font-size:15px; font-weight:900; line-height:1; color:#cfc3e4; padding:0}
+.dl-act .dl-fav.on{color:#f59e0b; background:#fff8e6}
+.dl-act .dl-fav:active{transform:scale(.97)}
+.dl-act .dl-check{flex:1 1 50%; width:auto; border:0; border-left:0; padding:0}
+
+/* 🎵 플레이어 위 2탭 */
+.fv-switch{display:flex; gap:4px; padding:4px; border-radius:16px; flex:none;
+  background:#efe8fc; border:1px solid #e5dafa; box-shadow:inset 0 1px 2px rgba(64,32,130,.06)}
+.fv-tab{flex:1; display:flex; align-items:center; justify-content:center; gap:5px; padding:8px 4px;
+  border-radius:12px; font-size:12.5px; font-weight:800; color:#6f6690; white-space:nowrap}
+.fv-tab.on{background:#fff; color:#5b21b6; box-shadow:0 6px 16px -9px rgba(124,58,237,.75)}
+.fv-tab:active{transform:scale(.985)}
+.fv-cnt{min-width:19px; height:19px; padding:0 5px; border-radius:999px; font-size:10px; font-weight:900;
+  display:inline-flex; align-items:center; justify-content:center; background:#e6dcfa; color:#6d28d9}
+.fv-tab.on .fv-cnt{background:linear-gradient(135deg,#f59e0b,#f472b6); color:#fff}
+.app.fav-mode .pager{display:none !important}
+.app.fav-mode .pages{display:none !important}
+
+/* ⭐ 즐겨찾기 반복 화면 */
+.favroot{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:8px; padding:1px 1px calc(3px + env(safe-area-inset-bottom))}
+.favroot[hidden]{display:none !important}
+.fv-head{flex:none; display:flex; align-items:center; gap:9px; padding:1px 3px 0}
+.fv-head .fv-ttl{flex:1; min-width:0}
+.fv-head b{display:block; font-size:14.5px; font-weight:900; color:#3b2f63; letter-spacing:-.03em}
+.fv-head span{display:block; font-size:10px; font-weight:700; color:#8b81a8}
+.fv-list{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;
+  display:flex; flex-direction:column; gap:7px; padding:1px 1px 6px}
+.fv-list::-webkit-scrollbar{width:0; height:0}
+.fv-item{display:flex; align-items:center; gap:7px; padding:8px 8px 8px 9px; border-radius:16px;
+  border:1.5px solid #ece3fa; background:#fff; box-shadow:0 10px 22px -22px rgba(64,32,130,.8)}
+.fv-item.on{border-color:#c9a6f7; background:linear-gradient(140deg,#fdf8ff,#f6eeff)}
+.fv-item.playing{border-color:#f0c45c; background:linear-gradient(140deg,#fffdf3,#fff6dc);
+  box-shadow:0 12px 24px -18px rgba(201,164,92,.9)}
+.fv-badge{flex:none; font-size:8.5px; font-weight:900; color:#6d28d9; background:#f3ebff;
+  border-radius:8px; padding:5px 6px; white-space:nowrap; letter-spacing:-.02em}
+.fv-item.playing .fv-badge{background:#fff0c9; color:#9a6d0c}
+.fv-tx{flex:1; min-width:0; text-align:left; background:none; border:0; padding:0}
+.fv-tx b{display:block; font-size:12.5px; font-weight:900; color:#3b2f63; letter-spacing:-.03em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fv-tx span{display:block; font-size:9.5px; font-weight:700; color:#8b81a8;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fv-del{flex:none; width:32px; height:32px; border-radius:11px; border:1px solid #f4e1ec;
+  background:#fdf4f9; color:#b34a72; font-size:13px; line-height:1; padding:0}
+.fv-del:active{transform:scale(.94)}
+.fv-empty{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px;
+  text-align:center; padding:16px 18px; border-radius:20px; border:1.5px dashed #e2d3f8;
+  background:linear-gradient(160deg,#fffdfe,#faf5ff)}
+.fv-empty[hidden]{display:none !important}
+.fv-empty .fe-i{font-size:30px; line-height:1}
+.fv-empty b{font-size:13.5px; font-weight:900; color:#4c3a7a}
+.fv-empty span{font-size:10.5px; font-weight:700; color:#9286ad; line-height:1.55; word-break:keep-all}
+.fv-empty button{margin-top:4px; padding:9px 13px; border-radius:12px; font-size:11px; font-weight:900;
+  color:#5b21b6; background:#f4ecff; border:1px solid #dcc7fa}
+.fv-bar{flex:none; display:flex; flex-direction:column; gap:6px; padding:9px 10px;
+  border-radius:18px; border:1px solid #e9dcfb; background:linear-gradient(160deg,#fffdfe,#faf4ff);
+  box-shadow:0 14px 30px -26px rgba(64,32,130,.9)}
+.fv-bar[hidden]{display:none !important}
+.fv-now{display:flex; align-items:center; gap:6px; min-width:0; font-size:10.5px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fv-now span{flex:none; font-size:8.5px; font-weight:900; color:#b45309; background:#fff3cd;
+  border-radius:7px; padding:4px 6px}
+.fv-now b{font-weight:900; color:#3b2a63; overflow:hidden; text-overflow:ellipsis}
+.fv-acts{display:flex; gap:6px}
+.fv-btn{flex:1; min-height:40px; border-radius:13px; font-size:11.5px; font-weight:900;
+  color:#5b21b6; background:#f6f0ff; border:1.5px solid #ddd0f8; letter-spacing:-.03em}
+.fv-btn.on{color:#fff; background:linear-gradient(140deg,#7c3aed,#a855f7); border-color:transparent;
+  box-shadow:0 12px 22px -16px rgba(124,58,237,.95)}
+.fv-btn:active{transform:scale(.985)}
+.fv-bottom{display:flex; align-items:center; gap:6px}
+.fv-spd{display:flex; gap:4px; flex:none}
+.fv-spd button{min-width:40px; height:28px; padding:0 7px; border-radius:9px; font-size:10px; font-weight:900;
+  color:#6a6088; background:#fff; border:1px solid #e6ddf6}
+.fv-spd button.on{color:#fff; background:linear-gradient(135deg,#8b5cf6,#6366f1); border-color:transparent}
+.fv-stop{flex:none; height:28px; padding:0 10px; border-radius:9px; font-size:10px; font-weight:900;
+  color:#b34a72; background:#fdf3f8; border:1px solid #f4dbe8}
+.fv-stop[disabled]{opacity:.45}
+.fv-hint{flex:1; min-width:0; font-size:8.5px; font-weight:800; color:#a79dc2; text-align:right;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
