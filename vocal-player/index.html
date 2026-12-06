@@ -21610,7 +21610,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     L.q = Math.max(0, Math.round(+L.q || 0) + (n == null ? 1 : n));
   }
 
-  function isDone(date) { var r = recOf(date); return !!(r && r.done); }
+  function isDone(date) {
+    /* v8.31 — 그날 한 축이라도 했으면 출석(연속일·달력 점) */
+    var r = recOf(date);
+    if (r && r.done) return true;
+    return dayDone(date);
+  }
   function readyAxes() { return AXES.filter(function (a) { return a.ready; }); }
   function dayDone(date) {
     /* v8.31 — 하루에 한 축이라도 하면 그날 출석(한글/체크). 예전엔 5축 모두 60 이상이어야 했다. */
@@ -22467,7 +22472,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   ];
   function doneOn(k) {
     var r = S.days && S.days[k];
-    return !!(r && r.done);
+    if (r && r.done) return true;
+    /* v8.31 — 한 축이라도 했으면 그날 출석 */
+    for (var i = 0; i < AX5.length; i++) {
+      if ((logAxis(AX5[i], k) || axisScore(AX5[i], k) || 0) > 0) return true;
+    }
+    return false;
   }
   function openCal() {
     var box = $('#dlv9Cal');
@@ -35065,6 +35075,15 @@ html[data-cm] .app .tabs{border-color:var(--cm-line) !important}
 .cm-dot:first-child b{transform:translateX(6px)}
 .cm-dot:last-child b{transform:translateX(-6px)}
 .home .hm-angry-tail,.hm-angry-tail,.pf-tip::after{display:none !important}
+
+</style>
+
+<!-- v8.31-PATCH-Z5 -->
+<style id="v831cssZ5">/* ===== v8.31 · 요일 악기·축 점수 대비 ===== */
+.dlv9-day .dinst,.v9n-day .dinst{opacity:1 !important; color:var(--d-gold,#f4d68f) !important;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.dlv9-day.done .dinst,.v9n-day.done .dinst{color:var(--d-active-ink,#2a1d05) !important; opacity:.55 !important}
+#dailyRoot .v9n-tab .v9n-sc{color:var(--d-gold,#f4d68f) !important; opacity:1 !important; font-weight:900}
 
 </style>
 </body>
