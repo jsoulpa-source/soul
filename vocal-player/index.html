@@ -5726,8 +5726,7 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
   font-size:10.5px; font-weight:900; color:#5b2ea6; letter-spacing:-.03em;
   animation:tipFloat 2.6s ease-in-out infinite}
 .pf-tip > span{display:inline-block}
-.pf-tip::after{content:''; position:absolute; right:24px; bottom:-5px; width:9px; height:9px; transform:rotate(45deg);
-  background:#fdf9ff; border-right:1px solid #d7bef9; border-bottom:1px solid #d7bef9}
+.pf-tip::after{display:none !important; content:none !important}
 .pf-tip .tip-x{flex:none; width:19px; height:19px; border-radius:50%; display:grid; place-items:center;
   font-size:9.5px; font-weight:900; color:#8b6bb8; background:#fff; border:1px solid #e8dcfa;
   box-shadow:none; line-height:1}
@@ -30310,7 +30309,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   <div class="prof-deco" aria-hidden="true"><i>♪</i><i>♫</i><i>♬</i><i>♩</i></div>
   <div class="prof-top">
     <button class="rap-pill" id="profClose" type="button">🏠 홈</button>
-    <div class="rap-ttl"><b>👤 내 프로필</b><span>레슨 기록판 · 5축 오각형</span></div>
+    <div class="rap-ttl"><b>👤 내 프로필</b><span>5축 오각형 · 무대 · 캐릭터</span></div>
     <button class="rap-pill" id="profPlayer" type="button">🎵 플레이어</button>
   </div>
   <div class="prof-body" id="profBody"></div>
@@ -34110,7 +34109,7 @@ body:not(.cm-on-home) .g-theme{display:none !important}
     if ($('#cmMask')) return;
     var dots = MODES.map(function (m) {
       return '<button class="cm-dot" type="button" data-at="' + m.at + '" aria-pressed="false" ' +
-        'style="left:' + (6 + m.at / 100 * 88) + '%;--sw:' + m.sw + '">' +
+        'style="left:' + (10 + m.at / 100 * 80) + '%;--sw:' + m.sw + '">' +
         '<em>●</em><i></i><b>' + m.nm + '</b></button>';
     }).join('');
     var el = document.createElement('div');
@@ -35057,6 +35056,15 @@ html[data-cm] .app .tabs{border-color:var(--cm-line) !important}
   color:var(--d-active-ink,#2a1d05) !important}
 #dailyRoot .v9n-ring .fg{stroke:var(--d-gold) !important}
 #dailyRoot .v9n-ring b,#dailyRoot .v9n-ring pct{color:var(--d-gold) !important}
+
+</style>
+
+<!-- v8.31-PATCH-Z4 -->
+<style id="v831cssZ4">/* ===== v8.31 · 컬러 모드 라벨 여유 · 말풍선 꼬리 ===== */
+.cm-dot b{font-size:9px !important}
+.cm-dot:first-child b{transform:translateX(6px)}
+.cm-dot:last-child b{transform:translateX(-6px)}
+.home .hm-angry-tail,.hm-angry-tail,.pf-tip::after{display:none !important}
 
 </style>
 </body>
