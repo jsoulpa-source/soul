@@ -1,8 +1,8 @@
 /* ==========================================================================
-   연호 스튜디오 v8.43 — 앱 본체를 건드리지 않고 붙는 새 기능 모음
+   연호 스튜디오 v8.44 — 앱 본체를 건드리지 않고 붙는 새 기능 모음
      ① 5축 완주 — 황금빛 스포트라이트 · 골든 아우라 (홈 · 프로필 · 데일리)
      ② 📰 「오늘의 기사」 — 좌우 스와이프 · 페이지 넘김 · 종이 소리
-     ③ 📈 이번 주 월드팝 아래 — 매일 차트인 분석 칼럼 (data/worldpop-column.json)
+     ③ 📈 차트인 분석 — 홈 한 줄 바 + 크림 화이트 팝업, 오늘 한 곡 (data/worldpop-column.json)
      ④ 📖 오늘의 읽을거리 3칸 (data/daily-reading.json)
      ⑤ 🎢 비브라토 — 메트로놈 세부 세팅 · 집중 팝업(속도/시범/시작·정지/채점)
      ⑥ 🎙️ 데일리 발성 결과지 — 가수/내 목소리 라벨 · 전체 믹스 · 좌우 비교 · 피드백 칸
@@ -269,92 +269,160 @@
   }
 
   /* =====================================================================
-     ③ 📈 차트인 분석 칼럼
+     ③ 📈 차트인 분석 — 홈 한 줄 바 + 크림 화이트 팝업 (data/worldpop-column.json)
+        · 요일 탭 없음. 오늘(한국 날짜)에 해당하는 딱 한 곡만 보여 준다.
+        · 그날 곡이 아직 없으면 첫 번째 곡을 그대로 보여 준다.
+        · 매일 아침 7시 정기 업데이트가 이 JSON 한 파일만 갈아 끼우면 그대로 반영된다.
      ===================================================================== */
-  var COL = { data: null, open: '' };
+  var COL = { data: null, pick: null, box: null };
+  var COL_READ_KEY = 'yhWorldPopColumnRead';
 
-  function colItem(c, i) {
-    var d = new Date(c.date + 'T00:00:00');
-    var dd = isNaN(d.getTime()) ? c.date : (d.getMonth() + 1) + '/' + d.getDate();
-    return '<button class="wpc-item" type="button" data-col="' + i + '" aria-expanded="' + (COL.open === String(i) ? 'true' : 'false') + '">' +
-      '<span class="k"><i>' + esc(c.day || '') + '</i>' + esc(dd) + ' · ' + esc(c.source || '') + ' ' +
-        (c.rank ? '<b>' + c.rank + '위</b>' : '') + '</span>' +
-      '<span class="t">' + esc(c.title) + '</span>' +
-      '<span class="a">' + esc(c.artist) + '</span>' +
-      '<span class="why">' + (c.why || '') + '</span>' +
-      '<span class="wpc-more">' +
-        '<span class="lb">가수</span><p>' + (c.who || '—') + '</p>' +
-        '<span class="lb">보컬 · 음악 분석</span><p>' + (c.analysis || '—') + '</p>' +
-        '<span class="lb">데뷔 준비생 연습 포인트</span><p>' + (c.practice || '—') + '</p>' +
-        (c.youtube ? '<p><a class="wpc-yt" href="' + esc(c.youtube) + '" target="_blank" rel="noopener">▶ 유튜브로 듣기 ↗</a></p>' : '') +
-      '</span>' +
-    '</button>';
+  /* 기기 시간대와 상관없이 한국 날짜(YYYY-MM-DD) */
+  function todaySeoul() {
+    var t = new Date(Date.now() + 9 * 3600 * 1000);
+    return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate());
   }
 
-  function paintColumn() {
-    var card = $('#wpcCard');
-    if (!card || !COL.data) return;
-    var d = COL.data;
-    var today = (d.columns || []).filter(function (c) { return c.date === todayKey(); })[0];
-    var list = today ? [today].concat((d.columns || []).filter(function (c) { return c !== today; })) : (d.columns || []);
-    card.hidden = false;
-    card.innerHTML =
-      '<div class="wpc-hd"><span class="em" aria-hidden="true">📈</span>' +
-        '<span class="tx"><b>' + esc(d.title || '이번 주 차트인 분석') + '</b>' +
-        '<span>' + esc(d.subtitle || '') + (today ? ' · 오늘 ' + (today.rank ? today.rank + '위 ' : '') + '한 곡' : '') + '</span></span>' +
-        '<em>' + esc(d.week || '') + '</em></div>' +
-      '<div class="wpc-body"><div class="wpc-tabs" role="tablist" aria-label="요일별 분석">' +
-        list.map(function (c, i) {
-          var t = (c.date === todayKey());
-          var short = c.title.length > 11 ? c.title.slice(0, 11) + '…' : c.title;
-          return '<button class="wpc-tab' + (t || (!today && i === 0) ? ' on' : '') + '" type="button" role="tab" data-coltab="' + i + '">' +
-            esc((c.day || '') + ' · ' + (c.rank ? c.rank + '위 ' : '') + short) + '</button>';
-        }).join('') +
+  function colPick(d) {
+    var list = (d && d.columns) || [];
+    var key = todaySeoul();
+    for (var i = 0; i < list.length; i++) if (String(list[i].date || '') === key) return list[i];
+    return list[0] || null;
+  }
+
+  /* 유효한 유튜브 주소만 통과. 없거나 깨졌으면 '가수 + 곡명' 검색 주소로 대신한다. */
+  function ytLink(c) {
+    var u = String((c && c.youtube) || '').trim();
+    if (/^https:\/\/(www\.|m\.)?(youtube\.com\/(watch\?|results\?|shorts\/|playlist\?|embed\/)|youtu\.be\/)/.test(u)) return u;
+    var q = [String((c && c.artist) || ''), String((c && c.title) || '')].join(' ').trim();
+    return q ? 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q) : '';
+  }
+
+  function colDay(c) {
+    var m = String(c.date || '').match(/^\d{4}-(\d{2})-(\d{2})$/);
+    var dd = m ? (+m[1]) + '/' + (+m[2]) : '';
+    return (dd ? dd + ' ' : '') + (c.day || '');
+  }
+
+  function colBlock(label, html) {
+    if (!html) return '';
+    return '<div class="wpc-blk"><span class="lb">' + esc(label) + '</span><p>' + html + '</p></div>';
+  }
+
+  function colBody(c) {
+    if (!c) return '<p class="wpc-miss">오늘의 차트인 분석을 준비하고 있어요.</p>';
+    return '<div class="wpc-cd">' +
+        '<div class="wpc-kick">' +
+          (colDay(c) ? '<span class="dt">' + esc(colDay(c)) + '</span>' : '') +
+          (c.source ? '<span class="src">' + esc(c.source) + '</span>' : '') +
+          (c.rank ? '<span class="rk">' + c.rank + '위</span>' : '') +
+        '</div>' +
+        '<h3 class="wpc-ti">' + esc(c.title) + '</h3>' +
+        '<p class="wpc-ar">' + esc(c.artist) + '</p>' +
+        (c.why ? '<p class="wpc-why">' + c.why + '</p>' : '') +
+        colBlock('가수', c.who) +
+        colBlock('보컬 · 음악 분석', c.analysis) +
+        colBlock('데뷔 준비생 연습 포인트', c.practice) +
       '</div>' +
-      '<div id="wpcList">' + colItem(list[0], 0) + '</div>' +
-      '<div class="wpc-foot"><span>●</span> ' + esc(d.note || '') + '</div></div>';
-    COL.list = list;
+      ((COL.data && COL.data.note) ? '<p class="wpc-note">' + esc(COL.data.note) + '</p>' : '');
+  }
+
+  /* 팝업 껍데기는 처음 열 때 한 번만 만든다 — 안드로이드 뒤로가기는 .yh35-x 를 눌러 닫는다. */
+  function colBox() {
+    if (COL.box && COL.box.parentNode) return COL.box;
+    var box = document.createElement('div');
+    box.className = 'yh35-sheet wpc-modal';
+    box.id = 'wpcModal';
+    box.hidden = true;
+    box.innerHTML =
+      '<div class="yh35-sheet-card wpc-sheet" role="dialog" aria-modal="true" aria-label="차트인 분석">' +
+        '<div class="yh35-sheet-hd wpc-sheet-hd">' +
+          '<b>차트인 분석</b>' +
+          '<button class="yh35-x" id="wpcX" type="button" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="yh35-sheet-bd wpc-sheet-bd" id="wpcBody"></div>' +
+        '<div class="wpc-ft" id="wpcFt" hidden>' +
+          '<a class="wpc-yt" id="wpcYt" href="#" target="_blank" rel="noopener noreferrer">' +
+            '▶ 유튜브에서 듣기<span aria-hidden="true">↗</span></a>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(box);
+    box.addEventListener('click', function (ev) { if (ev.target === box) colClose(); });
+    var x = box.querySelector('#wpcX');
+    if (x) x.addEventListener('click', colClose);
+    COL.box = box;
+    return box;
+  }
+
+  function colReadList() {
+    try { var a = JSON.parse(localStorage.getItem(COL_READ_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+  function colMarkRead() {
+    var c = COL.pick; if (!c) return;
+    var id = c.date || c.title || '';
+    var a = colReadList();
+    if (a.indexOf(id) < 0) { a.push(id); a = a.slice(-30); try { localStorage.setItem(COL_READ_KEY, JSON.stringify(a)); } catch (e) { /* 무시 */ } }
+    var chip = $('#yh35ReadCol'); if (chip) chip.setAttribute('data-read', '1');
+  }
+
+  function colOpen() {
+    var box = colBox();
+    var body = box.querySelector('#wpcBody');
+    if (body) body.innerHTML = colBody(COL.pick);
+    if (!COL.data) bootColumn();          /* 데이터가 늦게 와도 팝업이 비어 있지 않게 */
+    /* 유튜브 버튼은 스크롤과 상관없이 늘 보이게 팝업 아래에 고정한다 */
+    var ft = box.querySelector('#wpcFt'), yt = box.querySelector('#wpcYt');
+    var url = COL.pick ? ytLink(COL.pick) : '';
+    if (ft && yt) {
+      if (url) { yt.setAttribute('href', url); ft.hidden = false; }
+      else { yt.removeAttribute('href'); ft.hidden = true; }
+    }
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+    colMarkRead();
+    var bd = box.querySelector('.wpc-sheet-bd'); if (bd) bd.scrollTop = 0;
+    var x = box.querySelector('#wpcX'); if (x) { try { x.focus(); } catch (e) { /* 무시 */ } }
+  }
+
+  function colClose() {
+    if (!COL.box) return;
+    COL.box.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function colPaintChip() {
+    var c = COL.pick || {};
+    var t = $('#yh35ReadColT'), meta = $('#yh35ReadColMeta'), chip = $('#yh35ReadCol');
+    if (t) t.textContent = c.title || '오늘 한 곡';
+    if (meta) meta.textContent = [c.artist, c.rank ? c.rank + '위' : ''].filter(Boolean).join(' · ');
+    if (chip) chip.setAttribute('data-read', colReadList().indexOf(c.date || c.title || '') >= 0 ? '1' : '0');
+    var bar = $('#wpcBar');
+    if (bar) bar.setAttribute('aria-label', c.title ? '차트인 분석 열기 — ' + c.title : '차트인 분석 열기');
   }
 
   function bootColumn() {
     fetchJson('data/worldpop-column.json').then(function (j) {
       COL.data = j;
-      paintColumn();
+      COL.pick = colPick(j);
+      colPaintChip();
+      if (COL.box && !COL.box.hidden) colOpen();     /* 이미 열려 있으면 한 번 더 그린다 */
     }).catch(function () {
-      var card = $('#wpcCard');
-      if (card) { card.hidden = false; card.innerHTML = '<div class="wpc-hd"><span class="em">📈</span><span class="tx"><b>차트인 분석</b><span>불러오지 못했어요 — 연결을 확인해 주세요</span></span></div>'; }
+      COL.data = null; COL.pick = null;
+      colPaintChip();
     });
   }
 
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
-    var b = t.closest('[data-col]');
-    if (b) {
-      var i = b.getAttribute('data-col');
-      COL.open = (COL.open === i) ? '' : i;
-      $$('#wpcList [data-col]').forEach(function (x) {
-        x.setAttribute('aria-expanded', x === b && COL.open === i ? 'true' : 'false');
-      });
-      return;
+    if (t.closest('#wpcBar') || t.closest('#yh35ReadCol')) {
+      e.preventDefault();
+      colOpen();
     }
-    var tab = t.closest('[data-coltab]');
-    if (tab && COL.list) {
-      var idx = +tab.getAttribute('data-coltab');
-      $$('.wpc-tab').forEach(function (x) { x.classList.toggle('on', x === tab); });
-      var host = $('#wpcList');
-      if (host && COL.list[idx]) host.innerHTML = colItem(COL.list[idx], idx);
-      return;
-    }
-    var rd = t.closest('#yh35ReadCol');
-    if (rd) {
-      var card = $('#wpcCard');
-      if (card && !card.hidden) {
-        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        var first = $('#wpcList [data-col="0"]');
-        if (first && first.getAttribute('aria-expanded') !== 'true') first.click();
-      }
-    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && COL.box && !COL.box.hidden) colClose();
   });
 
   /* =====================================================================

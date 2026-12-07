@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.43-2026-12-08-characters-aura-turn">
-<meta name="app-build" content="v8.43-2026-12-08-characters-aura-turn">
+<meta name="build" content="v8.44-2026-12-08-chart-popup">
+<meta name="app-build" content="v8.44-2026-12-08-chart-popup">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8174,7 +8174,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.43</span>
+      <span class="buildtag" id="buildTag">v8.44</span>
     </div>
   </header>
 
@@ -8621,12 +8621,16 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <div class="wp-foot"><a id="wpSrc" href="https://www.billboard.com/charts/hot-100/" target="_blank" rel="noopener">차트 출처 ↗</a><span>▶ 누르면 유튜브</span></div>
     </div>
 
-    <!-- v8.43 · 📈 차트인 분석 — 캐롤 제외, 매일 한 곡 (data/worldpop-column.json) -->
-    <div class="wpc-card" id="wpcCard" hidden aria-label="이번 주 차트인 분석"></div>
+    <!-- v8.44 · 📈 차트인 분석 — 오늘 한 곡 · 누르면 크림 화이트 팝업 (data/worldpop-column.json) -->
+    <button class="wpc-bar" id="wpcBar" type="button" aria-haspopup="dialog" aria-label="차트인 분석 열기">
+      <span class="em" aria-hidden="true">📈</span>
+      <span class="tx"><b>차트인 분석</b></span>
+      <span class="go">열기 →</span>
+    </button>
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.43 · 새 싱어 3종 · 골든 아우라 · 기사 넘김 · 차트인 분석</div>
+    <div class="hm-foot">v8.44 · 차트인 분석 팝업 · 새 싱어 3종 · 골든 아우라</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -8905,7 +8909,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
           </button>
           <button class="yh35-rc column" type="button" id="yh35ReadCol" aria-label="오늘의 차트인 분석 열기">
             <span class="yh35-rc-em" aria-hidden="true">📈</span>
-            <span class="yh35-rc-tx"><b>차트인 분석</b><span id="yh35ReadColT">캐롤 빼고 매일 한 곡</span><em id="yh35ReadColMeta"></em></span>
+            <span class="yh35-rc-tx"><b>차트인 분석</b><span id="yh35ReadColT">오늘 한 곡</span><em id="yh35ReadColMeta"></em></span>
             <span class="yh35-rc-ck" aria-hidden="true">✓</span>
           </button>
         </div>
@@ -38002,7 +38006,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 <script src="js/worldpop-newspaper.js"></script>
 <script src="js/v836.js"></script>
 <script src="js/v838.js"></script>
-<script src="js/v843.js"></script>
+<script src="js/v844.js"></script>
 <script>
 /* =====================================================================
    v8.35 · 오늘의 읽을거리 (📰 월드팝 신문 · 🎼 음악 상식) · 🔥 심화 리듬
@@ -38603,7 +38607,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 <link rel="stylesheet" href="css/v836.css">
 <link rel="stylesheet" href="css/v838.css">
 <link rel="stylesheet" href="css/v840.css">
-<link rel="stylesheet" href="css/v843.css">
+<link rel="stylesheet" href="css/v844.css">
 <style id="v840close">
 /* v8.40 — ‘가까이’ 전용 배경(화성: 우주복 관객). url 은 이 문서(index.html) 기준으로 풀린다 */
 .pf-stage.pf-band[data-cam="close"] .pf-bg{background-image:var(--st-close,var(--st-bg))}
