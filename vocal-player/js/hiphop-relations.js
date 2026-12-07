@@ -337,7 +337,7 @@
       var sw = (vw - 12) / sc.width, sh = (vh - 12) / sc.height;
       /* 기본은 세로(모든 구역)에 맞춘다 — 가로는 넓어서 필요하면 끌어서 본다.
          ⤢ 버튼은 전체(가로·세로)를 한 화면에 담는다. */
-      var s = all ? Math.min(sw, sh) : Math.min(sh, Math.max(sw, 0.34));
+      var s = all ? Math.min(sw, sh) : Math.min(sh, 0.95);
       s = Math.max(0.12, Math.min(2.4, s));
       view.s = s;
       view.x = (vw - sc.width * s) / 2;
