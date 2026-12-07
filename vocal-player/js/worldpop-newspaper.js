@@ -157,7 +157,7 @@
     current = el('div', 'yhnp-backdrop');
     current.setAttribute('role', 'dialog');
     current.setAttribute('aria-modal', 'true');
-    current.setAttribute('aria-label', (STATE.lang === 'en' ? 'World Pop Gazette — today\'s music article' : '월드팝 가제트 — 오늘의 음악 기사'));
+    current.setAttribute('aria-label', (STATE.lang === 'en' ? 'World Pop Gazette — today\'s music article' : '월드팝 째즈정 — 오늘의 음악 기사'));
     var paper = el('div', 'yhnp-paper');
     current.appendChild(paper);
     current.addEventListener('click', function (ev) { if (ev.target === current) closeAll(); });

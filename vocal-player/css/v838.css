@@ -175,3 +175,108 @@ html[data-theme="vip"] #yhModalBody.duet-mode .chr-cell.duet-sel{background:#1b1
 .v9n-main.duet-on > .exprcut{display:none !important}
 .v9n-main.duet-on .duet-slot{height:64%; bottom:58px; width:44%; left:31%}
 .v9n-main.duet-on .duet-slot.duet-r{left:69%}
+
+
+/* ---------- ⑦ 구찌(에메랄드 버건디) — 데일리 탭 선택 색 ---------- */
+/* v8.36 의 아이콘 흑백 필터가 탭 색까지 회색으로 만들고 있었다 → 이 테마의 탭은 색을 살린다 */
+html[data-theme="cm"][data-cm="forest"] #dailyRoot .dlv9-tab{filter:none !important}
+html[data-theme="cm"][data-cm="forest"] #dailyRoot .dlv9-tab.on{
+  color:#fffaf0 !important;
+  border-color:#d6b260 !important;
+  background:linear-gradient(150deg,#9e1b24,#7c1520 72%) !important;
+  box-shadow:0 10px 24px -16px rgba(140,26,38,.95), inset 0 1px 0 rgba(255,255,255,.18) !important;
+  text-shadow:0 1px 0 rgba(60,6,12,.45)
+}
+html[data-theme="cm"][data-cm="forest"] #dailyRoot .dlv9-tab.on em,
+html[data-theme="cm"][data-cm="forest"] #dailyRoot .dlv9-tab.on span{color:#fbe9b8 !important}
+html[data-theme="cm"][data-cm="forest"] #dailyRoot .dlv9-tab:not(.on){
+  background:rgba(14,58,40,.55) !important; color:#d9e6cf !important;
+  border-color:rgba(214,178,96,.34) !important
+}
+
+/* ---------- ⑧ 오늘의 음악 상식 — 1900년대 미국 신문지 지면 ---------- */
+#yh35HistSheet .yh35-sheet{
+  background:rgba(20,14,8,.62) !important;
+  -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px)
+}
+#yh35HistSheet .yh35-sheet-card{
+  --hist-paper:#f2e8d5; --hist-hi:#fbf5e6; --hist-lo:#e6d9bf;
+  --hist-ink:#2a2018; --hist-soft:#4a3a2a; --hist-rule:#8a7355; --hist-red:#7d2b1e;
+  background:
+    repeating-linear-gradient(0deg, rgba(90,60,30,.035) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 80% at 20% 0%, var(--hist-hi) 0%, var(--hist-paper) 45%, var(--hist-lo) 100%) !important;
+  color:var(--hist-ink) !important;
+  font-family:'Nanum Myeongjo','Noto Serif KR','Apple SD Gothic Neo',Georgia,'Times New Roman',serif;
+  border:0 !important;
+  border-radius:4px !important;
+  box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 0 90px rgba(90,60,30,.18) !important;
+  max-height:92vh
+}
+#yh35HistSheet .yh35-sheet-hd{
+  background:transparent !important;
+  border-bottom:3px double var(--hist-ink) !important;
+  padding:14px 18px 9px
+}
+#yh35HistSheet .yh35-sheet-hd b{
+  color:var(--hist-ink) !important; font-size:16px !important; letter-spacing:.02em !important;
+  text-transform:none; font-weight:900
+}
+#yh35HistSheet .yh35-sheet-hd span{color:var(--hist-soft) !important; letter-spacing:.08em}
+#yh35HistSheet .yh35-x{color:var(--hist-ink) !important; background:transparent !important;
+  border:1px solid var(--hist-ink) !important; border-radius:2px !important}
+#yh35HistSheet .yh35-sheet-bd{padding:4px 18px 22px; color:var(--hist-ink) !important}
+#yh35HistSheet .yh35-ep{padding-top:6px}
+#yh35HistSheet .yh35-ep-kick{
+  display:flex; align-items:center; gap:8px; font-size:10.5px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--hist-soft) !important;
+  border-bottom:1px solid var(--hist-rule); padding:6px 0 7px; margin-bottom:10px
+}
+#yh35HistSheet .yh35-ep-kick em{
+  font-style:normal; font-weight:900; letter-spacing:.1em; color:var(--hist-red) !important;
+  border:1px solid var(--hist-red); padding:1px 5px; font-size:9px
+}
+#yh35HistSheet .yh35-ep-kick em.old{color:var(--hist-soft) !important; border-color:var(--hist-rule)}
+#yh35HistSheet .yh35-ep h3{
+  margin:0 0 2px; word-break:keep-all; font-size:clamp(21px,6.2vw,27px); line-height:1.18; letter-spacing:-.02em;
+  color:var(--hist-ink) !important; font-weight:900
+}
+#yh35HistSheet .yh35-ep .en{
+  font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--hist-soft) !important;
+  border-bottom:1px solid var(--hist-rule); padding-bottom:9px; margin-bottom:10px
+}
+#yh35HistSheet .yh35-ep .sum{
+  font-size:12.5px; line-height:1.75; color:var(--hist-ink) !important; font-weight:700;
+  border-left:3px solid var(--hist-red); padding:2px 0 2px 10px; margin:0 0 12px
+}
+#yh35HistSheet .yh35-ep p{
+  font-size:12.5px; line-height:1.95; color:var(--hist-ink) !important; margin:0 0 11px;
+  text-align:justify; word-break:keep-all
+}
+#yh35HistSheet .yh35-ep p:first-of-type::first-letter{
+  float:left; font-size:38px; line-height:.9; padding:2px 6px 0 0; font-weight:900; color:var(--hist-red) !important
+}
+#yh35HistSheet .yh35-ep h4{
+  margin:16px 0 7px; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--hist-ink) !important; border-top:1px solid var(--hist-rule);
+  border-bottom:1px solid var(--hist-rule); padding:5px 0
+}
+#yh35HistSheet .yh35-ep .terms div{
+  border-bottom:1px dotted var(--hist-rule); padding:7px 0
+}
+#yh35HistSheet .yh35-ep .terms b{color:var(--hist-red) !important; font-size:12px}
+#yh35HistSheet .yh35-ep .terms span{color:var(--hist-ink) !important; font-size:11.5px; line-height:1.7}
+#yh35HistSheet .yh35-ep .listen li{color:var(--hist-ink) !important; font-size:12px; line-height:1.8}
+#yh35HistSheet .yh35-ep .listen li::marker{color:var(--hist-red)}
+#yh35HistSheet .yh35-ep-ft{
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:16px; padding-top:10px;
+  border-top:3px double var(--hist-ink)
+}
+#yh35HistSheet .yh35-ep-ft button{
+  font-family:inherit; font-size:10.5px; letter-spacing:.06em; padding:5px 8px; cursor:pointer;
+  color:var(--hist-ink) !important; background:transparent !important;
+  border:1px solid var(--hist-ink) !important; border-radius:2px !important
+}
+#yh35HistSheet .yh35-ep-ft button:active{background:rgba(42,32,24,.08) !important}
+#yh35HistSheet .yh35-ep-ft span{flex:1 1 100%; font-size:9.5px; color:var(--hist-soft) !important; letter-spacing:.02em}
+#yh35HistSheet .yh35-grp h4{color:var(--hist-red) !important; border-bottom:1px solid var(--hist-rule); padding-bottom:4px}
+#yh35HistSheet .yh35-grp a, #yh35HistSheet .yh35-grp button{color:var(--hist-ink) !important}
