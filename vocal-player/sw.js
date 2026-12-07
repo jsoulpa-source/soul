@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.35 · 새 싱어 3종 · 오늘의 읽을거리 · 신문 · 관계도 · 심화 리듬)
+/* 연호 스튜디오 — 서비스워커 (v8.36 · UI·아이콘·듀엣·관계도 풀화면)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.35-2026-12-07-singers3-reading-paper-relations';
+const CACHE = 'yh-studio-v8.36-2026-12-07-ui-icons-duet-relations';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -66,6 +66,11 @@ const V835 = [
   'img/motion/marcus-loop.mp4',
   'img/motion/ace-loop.webm',
   'img/motion/ace-loop.mp4',
+  /* v8.36 — 나기(얼굴 재생성)·렌 루프 영상 */
+  'img/motion/nagi-loop.webm',
+  'img/motion/nagi-loop.mp4',
+  'img/motion/ren-loop.webm',
+  'img/motion/ren-loop.mp4',
   'data/worldpop-newspaper.json',
   'data/hiphop-relations.json',
   'data/music-history-series.json',

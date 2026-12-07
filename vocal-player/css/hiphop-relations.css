@@ -52,3 +52,47 @@
 .yhr-rel li b { color: #c9a227; font-weight: 600; }
 .yhr-rel li span { display: block; color: #a99fbe; font-size: 12px; }
 .yhr-empty { color: #8d84a3; font-size: 13px; }
+
+/* ==========================================================================
+   v8.36 — 풀화면 관계도 · 구역 바탕 · 핀치 줌/드래그 · 그룹 필터
+   ========================================================================== */
+.yhr-shell{display:flex; flex-direction:column; min-height:0; flex:1; width:100%; color:#eae6f4}
+.yhr-chips{flex:none; display:flex; gap:6px; overflow-x:auto; padding:8px 12px 4px; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.yhr-chips::-webkit-scrollbar{display:none}
+.yhr-chip{flex:none; display:inline-flex; align-items:center; gap:5px; font:inherit; cursor:pointer;
+  font-size:10.5px; font-weight:900; letter-spacing:-.02em; padding:6px 11px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05); color:#cfc7e4}
+.yhr-chip i{width:8px; height:8px; border-radius:50%; background:var(--gc,#999); box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.yhr-chip.is-on{background:var(--gc,#c9a227); border-color:var(--gc,#c9a227); color:#14101f}
+.yhr-chip.is-on i{background:#14101f; box-shadow:none}
+
+.yhr-viewport{position:relative; flex:1; min-height:0; width:100%; overflow:hidden;
+  touch-action:none; cursor:grab; background:radial-gradient(120% 90% at 30% 0%, #1d1730 0%, #100c1d 70%)}
+.yhr-viewport:active{cursor:grabbing}
+.yhr-svg{display:block; width:100%; height:100%; position:relative; z-index:2}
+.yhr-world{will-change:transform}
+.yhr-lane{fill:rgba(255,255,255,.86); font-size:26px; font-weight:900; letter-spacing:.02em}
+.yhr-label{fill:#f2edfb; font-size:19px; font-weight:700; paint-order:stroke; stroke:rgba(10,7,20,.62); stroke-width:3.4px; stroke-linejoin:round; pointer-events:none}
+.yhr-node{cursor:pointer}
+.yhr-node:hover .yhr-label,.yhr-node:focus .yhr-label{fill:#fff}
+.yhr-node:focus{outline:none}
+.yhr-edge{cursor:pointer}
+.yhr-edge:hover{opacity:.95}
+.yhr-flags{pointer-events:none}
+
+.yhr-zoom{position:absolute; right:10px; bottom:10px; display:flex; flex-direction:column; gap:5px; z-index:4}
+.yhr-zoom button{width:30px; height:30px; border-radius:10px; font:inherit; font-size:14px; font-weight:900;
+  color:#f4ecd9; cursor:pointer; background:rgba(18,12,38,.72); border:1px solid rgba(244,214,143,.34);
+  backdrop-filter:blur(6px)}
+.yhr-zoom button:active{transform:scale(.94)}
+.yhr-legend{flex:none; display:flex; flex-wrap:wrap; gap:6px 10px; padding:6px 14px 8px; font-size:10px; color:#b9aec9}
+.yhr-legend .yhr-lg{display:inline-flex; align-items:center; gap:5px}
+.yhr-legend i{display:inline-block; width:14px; border-radius:2px}
+.yhr-lanetags{position:absolute; inset:0; pointer-events:none; z-index:3}
+.yhr-lanetag{position:absolute; left:10px; transform:translateY(-50%);
+  display:inline-flex; align-items:center; gap:6px; padding:3px 9px 3px 7px; border-radius:999px;
+  font-size:10px; font-weight:900; letter-spacing:-.02em; color:#fff;
+  background:rgba(12,8,22,.72); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(4px)}
+.yhr-lanetag::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--gc,#999)}
+.yhr-watermark{position:absolute; inset:6% 4% 10%; z-index:1; pointer-events:none;
+  background-repeat:no-repeat; background-position:50% 46%; background-size:78% auto; opacity:.055}
