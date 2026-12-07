@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.35-2026-12-07-new-singers-paper-relations">
-<meta name="app-build" content="v8.35-2026-12-07-new-singers-paper-relations">
+<meta name="build" content="v8.40-2026-12-07-stage-band-closeup">
+<meta name="app-build" content="v8.40-2026-12-07-stage-band-closeup">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8204,7 +8204,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.39</span>
+      <span class="buildtag" id="buildTag">v8.40</span>
     </div>
   </header>
 
@@ -8653,7 +8653,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.39 · 📚 데일리 v9 · 🎯 파트별 레벨 · 멜로디 퀴즈</div>
+    <div class="hm-foot">v8.40 · 🎤 무대 · 밴드 · 클로즈업 개편 · 멈춤 없는 무대</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -22094,6 +22094,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     AXES.forEach(function (a) { if (axisScore(a.id, date) > 0) any = true; });
     return any;
   }
+  /* v8.40 — 다섯 축을 '모두' 끝냈는가 (축하 문구·골드 링 조건) */
+  function dayAllDone(date) {
+    var all = true, any = false;
+    AXES.forEach(function (a) {
+      if (axisScore(a.id, date) > 0) any = true; else all = false;
+    });
+    return all && any;
+  }
   function calcStreak() {
     var d = new Date(), n = 0, guard = 0;
     if (!isDone(dstr(d))) d.setDate(d.getDate() - 1);
@@ -23152,8 +23160,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
     var tip = $('#dlV9Tip');
     if (tip) {
-      if (dayDone(todayKey()) && !(rec && rec.celebrated)) tip.innerHTML = '오늘 데일리 완료 — <b>골드 링</b>이 하나 쌓였어요!';
-      else if (dayDone(todayKey())) tip.innerHTML = '오늘 5축 모두 완료! 내일 또 만나요.';
+      /* v8.40 — '5축 모두 완료' 는 다섯 축(음정·화음·리듬·발성·세계관)을 다 끝냈을 때만 */
+      if (dayAllDone(todayKey())) tip.innerHTML = '<b>오늘 5축 모두 완료!</b> 내일 또 만나요.';
       else {
         var left = AXES.filter(function (a) { return axisScore(a.id) < 60; });
         if (!left.length) tip.innerHTML = '오늘 할 수 있는 축을 다 했어요!';
@@ -25890,7 +25898,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var srt = ts.slice().sort(function (a, b) { return a - b; });
       var p95 = srt[Math.min(srt.length - 1, Math.floor(srt.length * 0.95))];
       LOOP.perf = { avg: Math.round(sum / ts.length * 10) / 10, p95: Math.round(p95 * 10) / 10, n: ts.length };
-      if (LOOP.perf.avg > 27) loopOff('perf');        /* v8.33 — 27ms(약 37fps) 미만이면 유지 */
+      /* v8.40 — 화면 전환 직후의 한 번 튀는 값으로 영상을 걷지 않는다. 두 번 연속 느릴 때만 CSS 율동으로 */
+      if (LOOP.perf.avg > 34) { LOOP.slow = (LOOP.slow || 0) + 1; if (LOOP.slow >= 2) loopOff('perf'); }
+      else LOOP.slow = 0;
     }
     requestAnimationFrame(step);
   }
@@ -25964,12 +25974,21 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   function updateStageMedia(id) {
     var want = id || charId();
-    if (LOOP.id === want && LOOP.cuts) return;
+    /* v8.40 — 성능 때문에 영상을 걷었으면 다음에 다시 시도한다 (한 번 멈추면 영영 안 움직이던 문제) */
+    if (LOOP.id === want && LOOP.cuts && LOOP.reason !== 'perf' && LOOP.reason !== 'video-error' && LOOP.reason !== 'play-blocked') return;
     LOOP.id = want;
     mountLoopAll(want);
     startExprCuts(want);
     try { window.dispatchEvent(new CustomEvent('yh:char', { detail: { id: want } })); } catch (e) { /* noop */ }
   }
+  /* v8.40 — 바깥(v840.js 무대 지킴이)에서 영상을 되살릴 수 있게 열어 둔다 */
+  window.YH_LOOP = {
+    update: updateStageMedia,
+    off: loopOff,
+    state: LOOP,
+    srcs: function (id) { return loopSrcs(id); },
+    id: function () { return LOOP.id || charId(); }
+  };
 
   /* =========================================================================
      v8.30 · 중간 격려 팝업 — 리프레시 지점
@@ -32329,22 +32348,28 @@ document.addEventListener('click', function (e) {
       drone: { img: 'img/stages/hongdae-drone.webp', s: 0.34, x: 50, y: 68 } },
     { id: 'yonsei', em: '🎓', name: '신촌 Y대 대동제', price: 90, d: '캠퍼스 축제 무대 · 파랑보라 조명 · 함성', img: 'img/stages/yonsei.webp',
       fit: { s: 0.86, x: 50, y: 91 },
-      drone: { img: 'img/stages/yonsei-drone.webp', s: 0.28, x: 50, y: 70 } },
+      close: { s: 1.9, head: 10 },
+      drone: { img: 'img/stages/yonsei-drone.webp', s: 0.28, x: 50, y: 74 } },
     { id: 'mnet', em: '📺', name: '상암 M-LIVE 음악방송', price: 150, d: '대형 LED 화면 · 광택 바닥 · 카메라 조명', img: 'img/stages/mnet.webp',
       fit: { s: 0.58, x: 50, y: 76 },
-      drone: { img: 'img/stages/mnet-drone.webp', s: 0.38, x: 50, y: 58 } },
+      close: { s: 1.9, head: 10 },
+      drone: { img: 'img/stages/mnet-drone.webp', s: 0.32, x: 50, y: 55 } },
     { id: 'haeundae', em: '🏖️', name: '부산 해운대 특설 무대', price: 220, d: '해운대 노을 · 파도 · 부산 야경', img: 'img/stages/haeundae.webp',
       fit: { s: 0.70, x: 50, y: 93 },
-      drone: { img: 'img/stages/haeundae-drone.webp', s: 0.30, x: 42, y: 58 } },
+      close: { s: 1.9, head: 10 },
+      drone: { img: 'img/stages/haeundae-drone.webp', s: 0.11, x: 50, y: 55 } },
     { id: 'songdo', em: '🔥', name: '송도 락·힙합 페스티벌', price: 300, d: '레이저 · 불꽃 · 수만 명의 함성', img: 'img/stages/songdo.webp',
       fit: { s: 0.80, x: 50, y: 92 },
-      drone: { img: 'img/stages/songdo-drone.webp', s: 0.30, x: 50, y: 74 } },
+      close: { s: 1.9, head: 10 },
+      drone: { img: 'img/stages/songdo-drone.webp', s: 0.26, x: 50, y: 76 } },
     { id: 'gocheok', em: '🏟️', name: '고척 돔 스타디움', price: 380, d: '돔 안을 가득 채운 응원봉 물결', img: 'img/stages/gocheok.webp',
       fit: { s: 0.62, x: 50, y: 84 },
-      drone: { img: 'img/stages/gocheok-drone.webp', s: 0.34, x: 50, y: 64 } },
+      close: { s: 1.85, head: 12 },
+      drone: { img: 'img/stages/gocheok-drone.webp', s: 0.24, x: 50, y: 68 } },
     { id: 'mars', em: '🚀', name: '화성 퍼스트 콘서트', price: 480, d: '붉은 화성 · 별과 지구가 뜬 하늘', img: 'img/stages/mars.webp',
-      fit: { s: 0.36, x: 50, y: 70.5 },
-      drone: { img: 'img/stages/mars-drone.webp', s: 0.30, x: 47, y: 67 } }
+      fit: { s: 0.20, x: 50, y: 64 },
+      close: { s: 1.55, head: 8, bg: 'img/stages/mars-close.webp', bgS: 1.0 },
+      drone: { img: 'img/stages/mars-drone.webp', s: 0.12, x: 50, y: 66 } }
   ];
   var LIGHT_LIST = [
     { id: 'basic', em: '💡', name: '기본 조명', price: 0, d: '따뜻한 연습실 불빛', cls: 'l-basic' },
@@ -32415,10 +32440,12 @@ document.addEventListener('click', function (e) {
     return { s: (f.s || 1), x: (f.x == null ? 50 : f.x), y: (f.y == null ? 97 : f.y) };
   }
   function stageVars(sd) {
-    var d = droneOf(sd) || {}, f = fitOf(sd);
+    var d = droneOf(sd) || {}, f = fitOf(sd), cl = sd.close || {};
     return '--st-bg:url(&quot;' + sd.img + '&quot;);' +
       '--st-drone:url(&quot;' + (d.img || sd.img) + '&quot;);' +
       '--st-s:' + f.s + ';--st-x:' + f.x + '%;--st-y:' + f.y + '%;' +
+      '--st-close:url(&quot;' + (cl.bg || sd.img) + '&quot;);' +
+      '--cl-s:' + (cl.s || 1.9) + ';--cl-head:' + (cl.head == null ? 10 : cl.head) + '%;--cl-bg:' + (cl.bgS || 1.16) + ';' +
       '--dr-s:' + (d.s || 0.4) + ';--dr-x:' + (d.x == null ? 50 : d.x) + '%;--dr-y:' + (d.y == null ? 62 : d.y) + '%;';
   }
   function bandOnStage() {
@@ -37632,6 +37659,12 @@ html[data-theme="vip"] .vb-steps span{color:#d9cdf5}
 </script>
 <link rel="stylesheet" href="css/v836.css">
 <link rel="stylesheet" href="css/v838.css">
+<link rel="stylesheet" href="css/v840.css">
+<style id="v840close">
+/* v8.40 — ‘가까이’ 전용 배경(화성: 우주복 관객). url 은 이 문서(index.html) 기준으로 풀린다 */
+.pf-stage.pf-band[data-cam="close"] .pf-bg{background-image:var(--st-close,var(--st-bg))}
+</style>
+<script src="js/v840.js"></script>
 </body>
 </html>
 
