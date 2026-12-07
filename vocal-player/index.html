@@ -24431,6 +24431,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function renderQuestion(q) {
     setDots();
     Q.busy = false;
+    /* v8.38 — 틀려서 '뒤에서 한 번 더' 나온 문제는 __answered 가 남아 있어
+       보기를 눌러도 아무 반응이 없었다(마지막 5/5 에서 멈춤). 화면을 그릴 때마다 새 시도로 되돌린다. */
+    q.__answered = false;
+    q.__pick = null;
     $('#dlV9PlSub').textContent = '퀴즈 ' + (Q.solved + 1) + '/5 · ' + (SUBLABEL[q.type] || '');
     if (q.type === 'sing' && Q.noMic) { q = convertToName(q); Q.cur = q; }
     if ((q.type === 'note' || q.type === 'singer') && Q.noMic) { q = convertVoiceNoMic(q); Q.cur = q; }
@@ -36623,7 +36627,7 @@ html[data-theme="vip"] .vb-steps span{color:#d9cdf5}
   <div class="yh35-sheet-card wide" role="dialog" aria-modal="true" aria-label="오늘의 음악 기사">
     <div class="yh35-sheet-hd">
       <b>📰 오늘의 음악 기사</b>
-      <span>월드팝 가제트 · 한글 요약 · 원문 링크</span>
+      <span>월드팝 째즈정 · 한글 요약 · 원문 링크</span>
       <button class="yh35-x" id="yh35NewsX" type="button" aria-label="닫기">×</button>
     </div>
     <div class="yh35-sheet-bd" id="yh35NewsList"><p class="yh35-miss">불러오는 중…</p></div>
