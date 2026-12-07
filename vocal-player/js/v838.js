@@ -172,6 +172,7 @@
       ensure(document.getElementById('hmLead'), p);
       ensure(document.getElementById('pfAv'), p);
       ensure(document.getElementById('dlV9Char'), p);
+      ensure(document.querySelector('#dlv9Narrow .v9n-main'), p);
     } finally {
       applying = false;
       if (again) { again = false; schedule(); }
