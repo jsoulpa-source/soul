@@ -1,7 +1,7 @@
 /* 연호 스튜디오 — 서비스워커 (v8.39 · 파트별 레벨 · 음정 멜로디 출제)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.39-2026-12-07-parts-levels-melody';
+const CACHE = 'yh-studio-v8.40-2026-12-07-stage-band-closeup';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -121,7 +121,9 @@ const STAGES = [
   'img/stages/haeundae.webp',
   'img/stages/songdo.webp',
   'img/stages/gocheok.webp',
-  'img/stages/mars.webp'
+  'img/stages/mars.webp',
+  /* v8.40 — 화성 '가까이' 새 배경 (우주복 관객) */
+  'img/stages/mars-close.webp'
 ];
 
 self.addEventListener('install', function (e) {

@@ -277,17 +277,11 @@
       new MutationObserver(function () { injectHeader(); }).observe(mask, { attributes: true, attributeFilter: ['hidden', 'class'] });
     }
     apply();
-    /* 영상이 다른 모듈에 의해 걷어졌을 때만 조용히 되붙인다 (2.5초에 한 번, 가벼운 확인) */
-    /* 화면에 크기가 0 인(=보이지 않는) 영상은 디코딩만 하며 렉을 만든다 → 잠재운다 */
-    function sleepHidden() {
-      $$('video').forEach(function (v) {
-        if (v.paused) return;
-        var r = v.getBoundingClientRect();
-        if (!r.width || !r.height) { try { v.pause(); } catch (e) { /* noop */ } }
-      });
-    }
+    /* v8.40 — '크기가 0 인 영상은 잠재운다'(sleepHidden) 규칙을 없앴다.
+       화면을 옮기는 순간 잠깐 크기가 0 으로 측정된 무대 영상까지 멈춰 버려
+       가수가 갑자기 서 있던 원인이었다. 지금은 js/v840.js 무대 지킴이가
+       '정말 안 보이는 무대'만 재우고, 보이는 무대는 곧바로 다시 재생한다. */
     setInterval(function () {
-      sleepHidden();
       if (!isOn() || pair().length < 2) return;
       if (document.hidden) return;
       apply();
