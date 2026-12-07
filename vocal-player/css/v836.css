@@ -1,0 +1,240 @@
+/* ==========================================================================
+   연호 스튜디오 v8.36 — UI · 아이콘 · 레이아웃 · 컬러감 (김민정 님 요청)
+   · 아이콘: 컬러 제거 + 단색 음각/양각 블록
+   · 홈: 제목 위아래 정중앙 · 폴드 펼친 화면 2×2 가로형 타일
+   · 무대: 거리 버튼 아이콘 제거 · 캐릭터 좌우 잘림 방지 · 루프 잔상 제거
+   · 컬러 모드: 자유 연습실 레드 포인트 · 랩/리듬/관계도 테마 컬러
+   ========================================================================== */
+
+/* ---------- ① 아이콘 — 단색 음각·양각 블록 ---------- */
+:root{ --ico-b: 1.18; --ico-block-1: linear-gradient(158deg, rgba(255,255,255,.10), rgba(0,0,0,.26));
+  --ico-block-bd: rgba(255,255,255,.14); --ico-hi: rgba(255,255,255,.30); --ico-lo: rgba(0,0,0,.55); }
+html[data-theme="light"]{ --ico-b: .78; --ico-block-1: linear-gradient(158deg, #ffffff, #e8e0f3);
+  --ico-block-bd: rgba(104,76,150,.22); --ico-hi: rgba(255,255,255,.95); --ico-lo: rgba(86,58,130,.30); }
+html[data-theme="ivory"]{ --ico-b: .78; }
+
+/* 홈 2×2 타일 아이콘 */
+.home .hm-quad .qd .qd-i{
+  background: var(--ico-block-1) !important;
+  border: 1px solid var(--ico-block-bd) !important;
+  box-shadow: inset 0 1px 0 var(--ico-hi), inset 0 -2px 4px var(--ico-lo), 0 2px 5px rgba(0,0,0,.28) !important;
+}
+.home .hm-quad .qd .qd-i svg{
+  filter: grayscale(1) brightness(var(--ico-b)) contrast(1.05)
+          drop-shadow(0 1px 0 var(--ico-hi)) drop-shadow(0 -1px 0 var(--ico-lo)) !important;
+}
+/* 자유 연습실·도구 목록 아이콘 */
+.home .stu-row .si, .home .stu-row .si-ico, .home .hm-big .bi{
+  background: var(--ico-block-1) !important;
+  border: 1px solid var(--ico-block-bd) !important;
+  box-shadow: inset 0 1px 0 var(--ico-hi), inset 0 -2px 4px var(--ico-lo), 0 2px 5px rgba(0,0,0,.26) !important;
+  color: rgba(255,255,255,.9);
+}
+.home .stu-row .si svg, .home .hm-big .bi svg{
+  filter: grayscale(1) brightness(var(--ico-b)) contrast(1.05)
+          drop-shadow(0 1px 0 var(--ico-hi)) drop-shadow(0 -1px 0 var(--ico-lo)) !important;
+}
+/* 남아 있는 이모지 아이콘은 색을 빼고 음각 느낌으로 (배지·잠금·라벨) */
+.qd-lock, .hm-prof span[aria-hidden], .rap-pill, .minitog{
+  filter: grayscale(1) brightness(var(--ico-b)) contrast(1.02) !important;
+}
+/* 아이콘 최소화 — 무대 캡션·프로필 버튼의 이모지 아이콘만 숨긴다(글자는 남긴다) */
+.hm-stagecap span:first-child, .hm-prof > span[aria-hidden]{ display:none !important; }
+/* 카메라 버튼 — 아이콘 없이 텍스트만 (JS에서 라벨 정리) */
+.pf-cam-btn{ letter-spacing:-.02em; }
+
+/* ---------- ② 홈 제목 위아래 정중앙 ---------- */
+@media (max-width:560px){
+  .home .hm-emblem .hm-title-h1{ transform: translateY(-25px); }
+  .home .hm-emblem{ padding-bottom: 0; }
+}
+@media (min-width:640px) and (max-width:1000px) and (max-height:900px){
+  .home .hm-emblem .hm-title-h1{ transform: translateY(-8px); }
+}
+.home .hm-emblem .hm-title-h1{
+  display:flex; align-items:center; justify-content:center;
+  min-height:34px; margin:0 !important; padding:0 0 2px;
+}
+.home .hm-emblem{padding-top:2px}
+.home .hm-title{ line-height:1.1; }
+
+/* ---------- ③ 폴드 펼친 화면 — 2×2 가로형 타일 ---------- */
+@media (min-width:640px) and (max-width:1000px) and (max-height:900px){
+  .home{align-items:center; overflow:hidden}
+  .home .hm-in{flex-direction:row; align-items:flex-start; justify-content:center; gap:22px;
+    max-width:min(940px,100%); margin:auto; padding:6px 10px 0}
+  .home .hm-id{flex:1 1 46%; max-width:400px; gap:2px}
+  .home .hm-tiles-wrap{flex:1 1 50%; max-width:none; margin-top:0}
+  .home .hm-stagewin{height:min(40vh,232px) !important; margin-top:8px}
+  .home .hm-quad{max-width:none !important; gap:8px; margin-top:0}
+  /* 4칸을 가로로 긴 직사각형으로 — 세로 높이를 줄여 제목·컬러 선택이 잘리지 않게 */
+  .home .hm-quad .qd{aspect-ratio:auto !important; height:104px !important; min-height:0 !important;
+    display:grid !important; grid-template-columns:46px minmax(0,1fr) !important;
+    grid-template-areas:"i b" "i n" !important; align-content:center; align-items:center;
+    column-gap:11px; row-gap:3px; padding:10px 12px; border-radius:18px; text-align:left}
+  .home .hm-quad .qd .qd-i{grid-area:i; width:46px !important; height:46px !important; border-radius:14px !important; padding:8px !important; align-self:center}
+  .home .hm-quad .qd b{grid-area:b; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; align-self:end}
+  .home .hm-quad .qd .qd-n{grid-area:n; justify-self:start; font-size:8.5px; padding:1px 7px; margin-left:0; align-self:start}
+  .home .hm-quad .qd .qd-lock{top:6px; right:6px; width:18px; height:18px; font-size:9px}
+  .home .cm-entry{top:-44px; right:2px}
+}
+@media (min-width:640px) and (max-width:1000px) and (max-height:760px){
+  .home .hm-quad .qd{height:90px !important}
+  .home .hm-stagewin{height:min(36vh,200px) !important}
+}
+
+/* ---------- ④ 무대 — 좌우 잘림 방지 + 잔상 제거 ---------- */
+.dlv9-char img#dlV9Face, .dlv9-char .exprcut{ max-width:100% !important; object-fit:contain }
+.v9n-main img#v9nFace{ max-width:100% !important; object-fit:contain }
+.pf-lead img, .pf-lead .pf-loopvid{ max-width:min(100%, 26rem); object-fit:contain }
+/* 알파 영상은 마스크 없이 그대로 — 마스크 페이드가 팔·어깨를 '잔상'처럼 깎아 먹던 원인 */
+.loopvid.alpha, .loopvid.alpha.on{
+  -webkit-mask-image:none !important; mask-image:none !important;
+}
+/* 무대 판(MP4)은 배경이 구워져 있어 가장자리만 부드럽게 */
+.loopvid:not(.alpha){
+  -webkit-mask-image:radial-gradient(86% 78% at 50% 58%, #000 72%, rgba(0,0,0,0) 100%) !important;
+  mask-image:radial-gradient(86% 78% at 50% 58%, #000 72%, rgba(0,0,0,0) 100%) !important;
+}
+/* 캐릭터 선택창 살짝 줌아웃 — 머리끝이 잘리지 않게 */
+.chr-cell .ci{ height:88px !important; padding-top:6px; align-items:end; overflow:hidden }
+.chr-cell .ci .chr{ height:82px !important; display:flex; align-items:flex-end; justify-content:center }
+.chr-cell .ci .chr img{ height:100%; width:auto; max-width:100%; object-fit:contain; object-position:50% 0 }
+@media (min-width:560px){ .chr-cell .ci{height:106px !important} .chr-cell .ci .chr{height:100px !important} }
+
+/* ---------- ⑤ 컬러 모드 — 에메랄드 버건디 레드 포인트 ---------- */
+html[data-theme="cm"][data-cm="forest"] .home .stu-row{
+  box-shadow: inset 6px 0 0 #8c1a26, 0 10px 20px -22px rgba(0,0,0,.9) !important;
+  border-color: rgba(214,178,96,.42) !important;
+}
+html[data-theme="cm"][data-cm="forest"] .home .stu-row .sgo{ color:#f3c96f !important }
+html[data-theme="cm"][data-cm="forest"] .rap-root .rap-lv,
+html[data-theme="cm"][data-cm="forest"] .rap-sec b{ color:#8c1a26 }
+
+/* ---------- ⑥ 랩 박자 훈련소 · 리듬 · 힙합 설명 — 테마 컬러 ---------- */
+html[data-theme="cm"] #rapRoot{ background: var(--bg) !important; color: var(--ink) !important }
+html[data-theme="cm"] #rapRoot .rap-top{ background: transparent !important; border-color: var(--line2) !important }
+html[data-theme="cm"] #rapRoot .rap-pill{ background: var(--card2) !important; border-color: var(--line2) !important; color: var(--ink) !important }
+/* 랩 화면의 카드 바탕은 앱의 기존 컬러 모드 스킨을 그대로 두고,
+   제목·속도 같은 포인트만 테마 색으로 맞춘다 */
+html[data-theme="cm"] #rapRoot :is(.rap-sec b,.rap-sres b em,.rap-go){ color: var(--cm-acc) !important }
+html[data-theme="cm"] #rapRoot .rfl-setbtn{ color: var(--cm-near) !important }
+html[data-theme="cm"] #rapRoot .rfl-bpm .val b{ color: var(--cm-acc) !important }
+html[data-theme="cm"] #rapRoot .rap-lv{ border-color: color-mix(in srgb, var(--cm-acc2) 34%, transparent) !important }
+
+/* 리듬 연습 — 결과지 · 글자 낙하 */
+html[data-theme="cm"] #rhythmRoot .rt-res, html[data-theme="cm"] #rhythmRoot .rt-result,
+html[data-theme="cm"] #rhythmRoot .rt-sheet, html[data-theme="cm"] #rhythmRoot .sheet-results,
+html[data-theme="cm"] #rhythmRoot .results{
+  background: color-mix(in srgb, var(--cm-acc2) 8%, var(--card)) !important;
+  border-color: color-mix(in srgb, var(--cm-acc2) 34%, var(--line2)) !important;
+  color: var(--ink) !important;
+}
+html[data-theme="cm"] #rhythmRoot .rt-res b, html[data-theme="cm"] #rhythmRoot .rt-result b,
+html[data-theme="cm"] #rhythmRoot .results b, html[data-theme="cm"] #rhythmRoot .results em{ color: var(--cm-acc) !important }
+html[data-theme="cm"] #rhythmRoot :is(.fall-note,.rt-fall,.rt-note-drop,.note-fall,.lyr-fall,.fall-char){
+  background: linear-gradient(160deg, var(--cm-acc), var(--cm-acc2)) !important;
+  color: var(--cm-accink) !important;
+  box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--cm-acc2) 60%, #000) !important;
+}
+/* 힙합 아티스트 설명 (관계도 상세 · 아티스트 카드) */
+html[data-theme="cm"] .yh35-rel-panel,
+html[data-theme="cm"] .yhr-panel,
+html[data-theme="cm"] .yh35-rel-panel p,
+html[data-theme="cm"] .yhr-panel p{ color: var(--ink) !important }
+html[data-theme="cm"] .yh35-rel-panel{ background: var(--card) !important; border-top-color: var(--line2) !important }
+html[data-theme="cm"] .yh35-rel-panel h3, html[data-theme="cm"] .yhr-panel h3{ color: var(--ink) !important }
+html[data-theme="cm"] .yh35-rel-panel .yhr-tag,
+html[data-theme="cm"] .yhr-panel .yhr-tag{ color: var(--cm-acc) !important }
+html[data-theme="cm"] .yh35-rel-panel .yhr-rel li b,
+html[data-theme="cm"] .yhr-panel .yhr-rel li b{ color: var(--cm-acc) !important }
+html[data-theme="cm"] .yh35-rel-panel .yhr-rel li,
+html[data-theme="cm"] .yhr-panel .yhr-rel li{ border-left-color: color-mix(in srgb, var(--cm-acc2) 50%, transparent) !important }
+
+/* ---------- ⑦ 힙합 관계도 — 풀화면 ---------- */
+#yh35RelSheet{ padding:0 !important; align-items:stretch !important; justify-content:stretch !important }
+#yh35RelSheet .yh35-sheet-card.rel{
+  width:100vw !important; max-width:100vw !important; height:100dvh !important; max-height:100dvh !important;
+  border-radius:0 !important; display:flex; flex-direction:column; padding:0; margin:0;
+}
+#yh35RelSheet .yh35-sheet-hd{ padding:calc(8px + env(safe-area-inset-top)) 14px 6px; flex:none }
+#yh35RelSheet .yh35-rel-tabs{ flex:none; padding:6px 12px 2px }
+#yh35RelSheet .yh35-sheet-bd.rel{ flex:1; min-height:0; padding:0 !important; display:flex; flex-direction:column; overflow:hidden }
+#yh35RelGraph{ flex:1; min-height:0; display:flex; flex-direction:column; position:relative }
+#yh35RelSheet .yh35-rel-panel{
+  flex:none; max-height:32vh; overflow-y:auto; padding:9px 14px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(255,255,255,.12); backdrop-filter:blur(8px);
+}
+
+/* ---------- ⑧ 기타 다듬기 ---------- */
+/* 랩 연습 속도 조그스틱은 화면에서 제거 (위 바만 좌우 드래그) */
+#rflJog{ display:none !important }
+/* 무대 위 텍스트 버튼이 지나치게 크지 않게 */
+.pf-cam-btn{ padding:6px 10px; }
+
+/* ---------- ⑨ 캐릭터 듀엣 ---------- */
+.duet-bar{display:flex; align-items:center; gap:8px; margin:10px 2px 2px}
+.duet-tog{flex:1; display:flex; flex-direction:column; gap:1px; text-align:left; font:inherit; cursor:pointer;
+  padding:9px 12px; border-radius:14px; border:1px solid #e2d3f8;
+  background:linear-gradient(140deg,#fbf6ff,#f2e9ff); color:#4a1d95}
+.duet-tog b{font-size:12px; font-weight:900; letter-spacing:-.03em}
+.duet-tog span{font-size:9px; font-weight:800; color:#9a8fb5}
+.duet-tog[aria-pressed="true"]{border-color:#8b4ff0; background:linear-gradient(140deg,#7c3aed,#a855f7); color:#fff}
+.duet-tog[aria-pressed="true"] span{color:rgba(255,255,255,.8)}
+.duet-pick{flex:none; font-size:10px; font-weight:900; color:#7c3aed; background:#f4ecff;
+  border:1px solid #e6d6fb; border-radius:999px; padding:4px 9px}
+#yhModalBody.duet-mode .chr-cell{cursor:pointer}
+#yhModalBody.duet-mode .chr-cell.duet-sel{border-color:#8b4ff0; background:#f6ecff;
+  box-shadow:0 0 0 2px rgba(139,79,240,.35)}
+#yhModalBody.duet-mode .chr-cell.duet-sel::after{content:'듀엣'; position:absolute; left:6px; top:6px;
+  font-size:8px; font-weight:900; color:#fff; background:#7c3aed; border-radius:999px; padding:2px 6px}
+
+/* 홈 무대 — 두 명이 나란히 */
+.pf-lead.duet-on{left:37% !important; height:66% !important}
+.pf-lead.duet-peer{left:63% !important; bottom:2.5% !important; height:62% !important; z-index:5;
+  position:absolute; transform:translateX(-50%); pointer-events:none}
+.pf-lead.duet-peer img{height:100%; width:auto; max-width:none; display:block; transform-origin:50% 100%}
+/* 데일리 무대 — 두 명이 나란히 */
+.dlv9-char.duet-on{position:relative}
+.dlv9-char.duet-on > img, .dlv9-char.duet-on > .duet-peer-img{
+  position:absolute; bottom:0; height:82% !important; width:auto; max-width:66%;
+  transform-origin:50% 100%; object-fit:contain}
+.dlv9-char.duet-on > img#dlV9Face{left:31%; transform:translateX(-50%)}
+.dlv9-char.duet-on > .duet-peer-img{left:69%; transform:translateX(-50%)}
+/* 내 프로필 무대 */
+.pf-lead.duet-on > img:first-child{position:absolute; left:34%; bottom:0; height:96%; width:auto; transform:translateX(-50%)}
+.pf-lead.duet-on > .duet-peer-img{position:absolute; left:66%; bottom:0; height:92%; width:auto; transform:translateX(-50%)}
+
+/* ---------- ⑩ 남은 아이콘들도 단색으로 ---------- */
+.pf-mbtn em, .pf-fullbtn, .say-edit, .pf-btn, .rap-pill, .hm-prof, .qd-lock,
+.dlv9-tab, .pd-tab, .rt-tab, .rt-navcard .rt-em, .pf-sf-chip{
+  filter: grayscale(1) brightness(var(--ico-b)) contrast(1.02);
+}
+.pf-mbtn em{ display:grid; place-items:center }
+
+/* ---------- ⑪ 데일리 레슨 줌 — 얼굴 쪽으로, 손으로 끌어 다리까지 ---------- */
+.dlv9-char{ transform-origin:50% 24% !important; translate: var(--dlx,0px) var(--dly,0px) !important; }
+.v9n-face{ transform-origin:50% 18% !important; translate: var(--dlx,0px) var(--dly,0px) !important; }
+.dlv9-stage{touch-action:none}
+/* 좁은 데일리 무대 — 캐릭터 상자 전체를 얼굴 기준으로 확대(영상·그림이 함께 움직인다) */
+.v9n-main{ scale: var(--dlz,1); transform-origin:50% 22% !important;
+  translate: var(--dlx,0px) var(--dly,0px) }
+.v9n-face{ scale: 1 !important; transform-origin:50% 22% !important }
+.v9n-main video.loopvid{ scale:1 !important; translate:none !important }
+.v9n-main.has-loop #v9nFace{ opacity:0 !important }
+
+/* ---------- ⑫ 랩 연습 속도 — 위 바만 좌우 드래그 ---------- */
+#rflBpmRange{ display:none !important }
+.rfl-bpm{ cursor:ew-resize; touch-action:pan-y }
+.rap-sec b, .rap-ttl b, .rap-pill, .rap-sec span{ filter:grayscale(1) brightness(var(--ico-b)) contrast(1.02) }
+@media (min-width:640px) and (max-width:1000px) and (max-height:900px){
+  .home .hm-quad .qd b{ justify-self:start; margin:0 !important; text-align:left }
+  .home .hm-quad .qd .qd-n{ justify-self:start }
+}
+
+/* 폴드 펼친 데일리 — 무대 폭 전체에서 캐릭터를 정중앙에 (나기·마커스 센터 정렬) */
+#dlV9Stage .dlv9-char{ position:absolute; inset:0; width:auto !important; height:auto !important;
+  display:flex; align-items:flex-end; justify-content:center }
+@media (min-width:560px){
+  #dlV9Stage .dlv9-char{ left:0; right:0 }
+}
