@@ -238,3 +238,15 @@ html[data-theme="cm"] .yhr-panel .yhr-rel li{ border-left-color: color-mix(in sr
 @media (min-width:560px){
   #dlV9Stage .dlv9-char{ left:0; right:0 }
 }
+
+/* ---------- ⑬ 영상이 없는 로아·연희 — 겹쳐 움직이는 다층 모션 ---------- */
+@keyframes v836Breath{0%,100%{scale:1}50%{scale:1.012}}
+[data-singer="roa"],[data-singer="seoyeon"]{
+  animation-name: mSway, v836Breath !important;
+  animation-duration: var(--m-dur,3.6s), calc(var(--m-dur,3.6s) * 1.45) !important;
+  animation-timing-function: ease-in-out, ease-in-out !important;
+  animation-iteration-count: infinite, infinite !important;
+}
+@media (prefers-reduced-motion: reduce){
+  [data-singer="roa"],[data-singer="seoyeon"]{ animation:none !important }
+}
