@@ -1,33 +1,34 @@
 /* ==========================================================================
-   연호 스튜디오 v8.36 — 캐릭터 듀엣 · 내 프로필 모션 · 루프 잔상 정리
+   연호 스튜디오 v8.36 — 캐릭터 모션 · 화면 손질 (듀엣은 v8.38 이 맡는다)
    (기존 모듈을 건드리지 않고 DOM 위에서만 동작한다)
    ========================================================================== */
 (function () {
   'use strict';
-  var DKEY = 'yhDuetV836';
   var LOOP = {
     eden: 'img/motion/eden-loop.webm', sera: 'img/motion/sera-loop.webm',
     noah: 'img/motion/noah-loop.webm', julian: 'img/motion/julian-loop.webm',
     leo: 'img/motion/leo-loop.webm', soul: 'img/motion/soul-loop.webm',
     fred: 'img/motion/fred-loop.webm', marcus: 'img/motion/marcus-loop.webm',
     ace: 'img/motion/ace-loop.webm',
-    /* v8.36 — 나기·렌 실제 루프 영상 추가 */
-    nagi: 'img/motion/nagi-loop.webm', ren: 'img/motion/ren-loop.webm'
+    /* v8.36 — 렌 루프 영상 · v8.38 — 로아·연희 추가
+       나기는 v8.36 얼굴 영상이 남아 있어 영상을 쓰지 않고 CSS 모션(밥)으로 움직인다 */
+    ren: 'img/motion/ren-loop.webm',
+    roa: 'img/motion/roa-loop.webm', seoyeon: 'img/motion/seoyeon-loop.webm'
   };
-  /* 캐릭터별 CSS 모션 — 영상이 없는 로아·연희는 더 느리고 자연스러운 다층 움직임 */
+  /* 캐릭터별 모션 — 영상이 없는 캐릭터도 생동감 있게 */
   var MOT = {
     eden:   { k: 'bounce',  amp: 10, dur: 0.90, sw: 0,  rot: 0 },
-    roa:    { k: 'sway',    amp: 0,  dur: 3.60, sw: 10, rot: 1.6 },
+    roa:    { k: 'sway',    amp: 3,  dur: 3.20, sw: 9,  rot: 1.4 },
     sera:   { k: 'nod',     amp: 5,  dur: 0.55, sw: 0,  rot: 0 },
-    noah:   { k: 'sway',    amp: 0,  dur: 3.20, sw: 24, rot: 1.2 },
-    julian: { k: 'twist',   amp: 0,  dur: 2.00, sw: 4,  rot: 3 },
+    noah:   { k: 'sway',    amp: 3,  dur: 3.20, sw: 22, rot: 1.2 },
+    julian: { k: 'twist',   amp: 3,  dur: 2.00, sw: 4,  rot: 3 },
     leo:    { k: 'bounce',  amp: 8,  dur: 0.75, sw: 0,  rot: 0 },
     soul:   { k: 'breathe', amp: 6,  dur: 4.00, sw: 0,  rot: 0.8 },
-    seoyeon:{ k: 'sway',    amp: 0,  dur: 4.20, sw: 8,  rot: 1.1 },
+    seoyeon:{ k: 'sway',    amp: 3,  dur: 4.20, sw: 7,  rot: 1.0 },
     fred:   { k: 'bounce',  amp: 12, dur: 0.70, sw: 5,  rot: 1.5 },
-    ren:    { k: 'tilt',    amp: 0,  dur: 2.40, sw: 9,  rot: 2.0 },
+    ren:    { k: 'tilt',    amp: 3,  dur: 2.40, sw: 9,  rot: 2.0 },
     nagi:   { k: 'bob',     amp: 5,  dur: 1.70, sw: 5,  rot: 1.2 },
-    marcus: { k: 'sway',    amp: 0,  dur: 2.80, sw: 10, rot: 1.4 },
+    marcus: { k: 'sway',    amp: 3,  dur: 2.80, sw: 10, rot: 1.4 },
     ace:    { k: 'bounce',  amp: 7,  dur: 0.88, sw: 2,  rot: 0 }
   };
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -52,18 +53,6 @@
     try { var c = localStorage.getItem('yhCharId'); if (c) return c; } catch (e) { /* noop */ }
     return 'eden';
   }
-  function charName(id) { return (id || '').toUpperCase().slice(0, 1) + (id || '').slice(1); }
-  function duetGet() {
-    try {
-      var a = JSON.parse(localStorage.getItem(DKEY) || '[]');
-      if (!Array.isArray(a)) return [];
-      return a.filter(function (x) { return typeof x === 'string'; }).slice(0, 2);
-    } catch (e) { return []; }
-  }
-  function duetSet(a) {
-    try { localStorage.setItem(DKEY, JSON.stringify((a || []).slice(0, 2))); } catch (e) { /* noop */ }
-    applyDuet();
-  }
 
   /* ---------- 캐릭터 한 명을 무대에 얹는 공통 처리 ---------- */
   function motionVars(img, id) {
@@ -75,116 +64,6 @@
     img.style.setProperty('--m-rot', m.rot + 'deg');
     img.style.setProperty('--m-dur', m.dur + 's');
     img.style.setProperty('--m-base', img.getAttribute('data-base') || 'translateX(0)');
-  }
-
-  /* ---------- 홈 무대 ---------- */
-  function duetHome(ids) {
-    var lead = document.getElementById('hmLead');
-    if (!lead) return;
-    if (ids.length === 2) {
-      var pr = ids.indexOf(curId()) >= 0 ? curId() : ids[0];
-      var qq = ids[0] === pr ? ids[1] : ids[0];
-      var ex0 = lead.parentNode.querySelector('.duet-peer');
-      if (lead.classList.contains('duet-on') && ex0 && ex0.getAttribute('data-id') === qq) return;
-    }
-    $$('.duet-peer', lead.parentNode).forEach(function (n) { n.parentNode.removeChild(n); });
-    lead.classList.remove('duet-on');
-    var img = document.getElementById('hmMascot');
-    if (!img) return;
-    img.style.left = '';
-    img.style.height = '';
-    if (ids.length < 2) { if (ids.length === 1) { /* 한 명만 고른 상태 */ } return; }
-    var primary = ids.indexOf(curId()) >= 0 ? curId() : ids[0];
-    var peerId = ids[0] === primary ? ids[1] : ids[0];
-    var vid = lead.querySelector('.pf-loopvid');
-    if (vid) { try { vid.pause(); } catch (e) { /* noop */ } vid.parentNode.removeChild(vid); }
-    lead.classList.remove('has-loop');
-    lead.classList.add('duet-on');
-    img.src = 'img/singers/' + primary + '.webp';
-    img.setAttribute('srcset', 'img/singers/' + primary + '@2x.webp 2x');
-    motionVars(img, primary);
-    var peer = document.createElement('div');
-    peer.className = 'pf-lead duet-peer';
-    peer.setAttribute('data-id', peerId);
-    peer.innerHTML = '<img alt="" decoding="async" src="img/singers/' + peerId + '.webp" ' +
-      'srcset="img/singers/' + peerId + '@2x.webp 2x">';
-    lead.parentNode.appendChild(peer);
-    motionVars(peer.querySelector('img'), peerId);
-    window.__YH_DUET_PEER = peerId;
-  }
-
-  /* ---------- 데일리 무대 ---------- */
-  function duetDaily(ids) {
-    var host = document.getElementById('dlV9Char');
-    if (!host) return;
-    if (ids.length === 2) {
-      var pr2 = ids.indexOf(curId()) >= 0 ? curId() : ids[0];
-      var qq2 = ids[0] === pr2 ? ids[1] : ids[0];
-      var ex2 = host.querySelector('.duet-peer-img');
-      if (host.classList.contains('duet-on') && ex2 && ex2.getAttribute('data-id') === qq2) return;
-    }
-    $$('.duet-peer-img', host).forEach(function (n) { n.parentNode.removeChild(n); });
-    host.classList.remove('duet-on');
-    var img = document.getElementById('dlV9Face');
-    if (!img) return;
-    img.style.left = '';
-    img.style.height = '';
-    if (ids.length < 2) return;
-    var primary = ids.indexOf(curId()) >= 0 ? curId() : ids[0];
-    var peerId = ids[0] === primary ? ids[1] : ids[0];
-    var v = host.querySelector('.loopvid');
-    if (v) { try { v.pause(); } catch (e) { /* noop */ } v.parentNode.removeChild(v); }
-    host.classList.remove('has-loop');
-    host.classList.add('duet-on');
-    img.setAttribute('data-base', 'translateX(-50%)');
-    motionVars(img, primary);
-    var pi = document.createElement('img');
-    pi.className = 'duet-peer-img';
-    pi.setAttribute('data-id', peerId);
-    pi.alt = '';
-    pi.decoding = 'async';
-    pi.src = 'img/singers/' + peerId + '.webp';
-    pi.setAttribute('srcset', 'img/singers/' + peerId + '@2x.webp 2x');
-    pi.setAttribute('data-base', 'translateX(-50%)');
-    host.appendChild(pi);
-    motionVars(pi, peerId);
-  }
-
-  /* ---------- 내 프로필 무대 ---------- */
-  function duetProfile(ids) {
-    var host = document.getElementById('pfAv');
-    if (!host) return;
-    if (ids.length === 2) {
-      var pr3 = ids.indexOf(curId()) >= 0 ? curId() : ids[0];
-      var qq3 = ids[0] === pr3 ? ids[1] : ids[0];
-      var ex3 = host.querySelector('.duet-peer-img');
-      if (host.classList.contains('duet-on') && ex3 && ex3.getAttribute('data-id') === qq3) return;
-    }
-    $$('.duet-peer-img', host).forEach(function (n) { n.parentNode.removeChild(n); });
-    host.classList.remove('duet-on');
-    if (ids.length < 2) applyProfileMotion();
-    else {
-      var primary = ids.indexOf(curId()) >= 0 ? curId() : ids[0];
-      var peerId = ids[0] === primary ? ids[1] : ids[0];
-      var img = host.querySelector('img');
-      if (img) {
-        img.src = 'img/singers/' + primary + '.webp';
-        img.setAttribute('data-base', 'translateX(-50%)');
-        motionVars(img, primary);
-      }
-      host.classList.add('duet-on');
-      var pi = document.createElement('img');
-      pi.className = 'duet-peer-img'; pi.setAttribute('data-id', peerId); pi.alt = ''; pi.decoding = 'async';
-      pi.src = 'img/singers/' + peerId + '.webp';
-      pi.setAttribute('data-base', 'translateX(-50%)');
-      host.appendChild(pi);
-      motionVars(pi, peerId);
-    }
-  }
-
-  function applyDuet() {
-    var a = duetGet();
-    duetHome(a); duetDaily(a); duetProfile(a);
   }
 
   /* ---------- 내 프로필 캐릭터 움직임 (영상 또는 CSS 모션) ---------- */
@@ -214,61 +93,13 @@
     var p = v.play(); if (p && p.catch) p.catch(function () { /* noop */ });
   }
 
-  /* ---------- 루프 영상에서 마스크(잔상) 제거 + 알파 클래스 ---------- */
+  /* ---------- 루프 영상 알파 클래스 ---------- */
   function tagLoops() {
     $$('video.loopvid, video.pf-loopvid').forEach(function (v) {
       var src = v.currentSrc || v.getAttribute('src') || '';
       if (/\.webm($|\?)/.test(src) && !v.classList.contains('alpha')) v.classList.add('alpha');
     });
   }
-
-  /* ---------- 캐릭터 선택창 — 듀엣 UI ---------- */
-  var DUET_ON = false;
-  function buildDuetBar(body) {
-    if (!body || !body.querySelector('.chr-grid') || body.querySelector('#duetBar')) return;
-    var bar = document.createElement('div');
-    bar.id = 'duetBar';
-    bar.className = 'duet-bar';
-    bar.innerHTML =
-      '<button type="button" class="duet-tog" id="duetTog" aria-pressed="false">' +
-        '<b>듀엣 무대</b><span>두 명을 골라 함께 세우기</span>' +
-      '</button>' +
-      '<span class="duet-pick" id="duetPick">0 / 2</span>';
-    body.insertBefore(bar, body.querySelector('.chr-grid').nextSibling);
-    $('#duetTog', bar).addEventListener('click', function () {
-      DUET_ON = !DUET_ON;
-      this.setAttribute('aria-pressed', DUET_ON ? 'true' : 'false');
-      body.classList.toggle('duet-mode', DUET_ON);
-      paintDuetBar();
-    });
-    paintDuetBar();
-  }
-  function paintDuetBar() {
-    var el = document.getElementById('duetPick');
-    var a = duetGet();
-    if (el) el.textContent = DUET_ON ? (a.length + ' / 2') : (a.length === 2 ? '듀엣 중' : '0 / 2');
-    $$('#yhModalBody [data-char]').forEach(function (b) {
-      var id = b.getAttribute('data-char');
-      b.classList.toggle('duet-sel', a.indexOf(id) >= 0);
-    });
-  }
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('[data-char]') : null;
-    if (!t || !DUET_ON) return;
-    if (!t.closest('#yhModalBody')) return;
-    e.preventDefault(); e.stopPropagation();
-    var id = t.getAttribute('data-char');
-    var a = duetGet();
-    var i = a.indexOf(id);
-    if (i >= 0) a.splice(i, 1);
-    else {
-      if (a.length >= 2) a.shift();
-      a.push(id);
-    }
-    duetSet(a);
-    paintDuetBar();
-    try { if (window.YH_SFX) window.YH_SFX.play('tap'); } catch (er) { /* noop */ }
-  }, true);
 
   /* ---------- 관찰 · 주기 동기화 ---------- */
   /* 데일리 레슨 — 확대한 뒤 손으로 끌어 얼굴↔다리를 오가게 */
@@ -339,25 +170,18 @@
     cleanStageCaption();
     bootStageDrag(); bootBpmDrag();
     setInterval(function () { cleanStageCaption(); bootStageDrag(); bootBpmDrag(); }, 1600);
-    applyDuet();
     applyProfileMotion();
-    buildDuetBar(document.getElementById('yhModalBody'));
     setInterval(function () {
-      var a = duetGet();
       tagLoops();
-      var body = document.getElementById('yhModalBody');
-      if (body && body.querySelector('.chr-grid')) buildDuetBar(body);
-      if (document.getElementById('pfAv')) { applyProfileMotion(); if (a.length === 2) duetProfile(a); }
-      if (a.length === 2) { duetHome(a); duetDaily(a); }
-    }, 1400);
-    window.addEventListener('yh:char', function () { applyDuet(); });
+      if (document.getElementById('pfAv')) applyProfileMotion();
+    }, 1800);
+    window.addEventListener('yh:char', function () { applyProfileMotion(); });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) return;
       $$('video.loopvid, video.pf-loopvid').forEach(function (v) { try { v.play(); } catch (e) { /* noop */ } });
-      applyDuet();
     });
   }
-  window.YH_DUET = { get: duetGet, set: duetSet, apply: applyDuet };
+  window.YH_MOTION = { mot: MOT, loop: LOOP, motionVars: motionVars };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

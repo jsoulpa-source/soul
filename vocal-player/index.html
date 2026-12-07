@@ -8164,7 +8164,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.37</span>
+      <span class="buildtag" id="buildTag">v8.38</span>
     </div>
   </header>
 
@@ -8613,7 +8613,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.37 · 📚 데일리 v9 · 🎤 실제 가수 클립 · 🔁 다시 듣기</div>
+    <div class="hm-foot">v8.38 · 📚 데일리 v9 · 🎤 실제 가수 클립 · 🔁 다시 듣기</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -25467,9 +25467,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.35 — 마커스·에이스는 알파 WebM + Safari용 무대 판 MP4. 나기는 생성기 차단으로 CSS 모션 */
     marcus: { mp4: 'img/motion/marcus-loop.mp4', webm: 'img/motion/marcus-loop.webm' },
     ace:    { mp4: 'img/motion/ace-loop.mp4',    webm: 'img/motion/ace-loop.webm' },
-    /* v8.36 — 나기·렌 루프 영상 추가 (나기는 얼굴 재생성과 함께 새로 만든 영상) */
-    nagi:   { mp4: 'img/motion/nagi-loop.mp4',   webm: 'img/motion/nagi-loop.webm' },
-    ren:    { mp4: 'img/motion/ren-loop.mp4',    webm: 'img/motion/ren-loop.webm' }
+    /* v8.36 — 렌 루프 영상 추가
+       v8.38 — 나기 루프 영상은 v8.36 얼굴로 만들어져 내렸다. v8.35 얼굴은 CSS 모션으로 움직인다. */
+    ren:    { mp4: 'img/motion/ren-loop.mp4',    webm: 'img/motion/ren-loop.webm' },
+    /* v8.38 — 로아·연희(서연)도 실제 루프 영상 (그린 스크린 생성 → 알파 WebM) */
+    roa:     { mp4: 'img/motion/roa-loop.mp4',     webm: 'img/motion/roa-loop.webm' },
+    seoyeon: { mp4: 'img/motion/seoyeon-loop.mp4', webm: 'img/motion/seoyeon-loop.webm' }
   };
   /* 알파(투명) 영상 지원 여부 — Safari 는 VP9 알파를 검게 그려서 MP4 폴백을 쓴다 */
   function alphaVideoOK() {
@@ -31659,6 +31662,12 @@ document.addEventListener('click', function (e) {
     var c = charOf(id);
     return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="' + c.img + '" alt="' + esc(c.name) + '" decoding="async"></span>';
   }
+  /* v8.38 — 캐릭터 고르기 카드에서는 살짝 웃는 표정 컷을 보여 준다 */
+  function chrImgSmile(id, cls) {
+    var c = charOf(id);
+    return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="img/singers/' + id + '-smile.webp"' +
+      ' srcset="img/singers/' + id + '-smile@2x.webp 2x" alt="' + esc(c.name) + '" decoding="async"></span>';
+  }
 
   /* 🎸 밴드 멤버 5명 */
   var BAND = [
@@ -32124,7 +32133,7 @@ document.addEventListener('click', function (e) {
     el.id = 'chrPick'; el.className = 'cpick-mask';
     el.innerHTML = '<div class="cpick-card" role="dialog" aria-modal="true" aria-label="' + esc(c.name) + ' 미리보기">' +
       '<div class="cpick-hd"><b>🎤 ' + esc(c.name) + '</b><button class="cpick-x" type="button" aria-label="닫기">✕</button></div>' +
-      '<div class="cpick-pic"><img src="' + c.img + '" srcset="img/singers/' + cid + '@2x.webp 2x" alt="' + esc(c.name) + ' 상체"><i aria-hidden="true"></i></div>' +
+      '<div class="cpick-pic"><img src="img/singers/' + cid + '-smile.webp" srcset="img/singers/' + cid + '-smile@2x.webp 2x" alt="' + esc(c.name) + ' 상체"><i aria-hidden="true"></i></div>' +
       '<div class="cpick-tx"><b>' + esc(c.name) + '</b><span>' + esc(c.tag) + '</span>' +
         (st ? '<em>' + st.flag + ' ' + st.nat + ' · ' + st.age + ' · ' + st.from + '</em><p>' + st.pos + '</p><p class="ln">“' + st.line + '”</p>' : '') +
       '</div>' +
@@ -32437,11 +32446,9 @@ document.addEventListener('click', function (e) {
     var p = current();
     var h = '<div class="chr-grid">' + CHAR.map(function (c) {
       return '<button class="chr-cell' + (c.id === p.av ? ' on' : '') + '" type="button" data-char="' + c.id + '" aria-pressed="' + (c.id === p.av ? 'true' : 'false') + '">' +
-        '<span class="ck">✓</span><span class="ci">' + chrImg(c.id) + '</span>' +
+        '<span class="ck">✓</span><span class="ci">' + chrImgSmile(c.id) + '</span>' +
         '<b>' + esc(c.name) + '</b><span>' + esc(c.tag) + '</span></button>';
-    }).join('') + '</div>' +
-      '<div class="sc-wrap" id="chrStory" aria-live="polite">' + charStoryHtml(p.av) + '</div>' +
-      '<p class="yhm-note">고른 캐릭터가 홈 화면과 무대의 <b>메인 보컬</b>이 돼요. 오리지널 캐릭터 13종.</p>';
+    }).join('') + '</div>';
     if (UI.renaming) {
       h += '<div class="pf-form"><input id="pfRename" type="text" maxlength="10" value="' + esc(p.name) + '" aria-label="이름 바꾸기">' +
         '<button class="pf-btn primary" type="button" data-pf="renamego" style="flex:none;padding:11px 14px">저장</button></div>';
@@ -36535,7 +36542,8 @@ html[data-theme="vip"] .vb-steps span{color:#d9cdf5}
     fred: 'img/motion/fred-loop.webm',
     /* v8.35 — 새 싱어 마커스·에이스 / v8.36 — 나기·렌 루프 영상 추가 */
     marcus: 'img/motion/marcus-loop.webm', ace: 'img/motion/ace-loop.webm',
-    nagi: 'img/motion/nagi-loop.webm', ren: 'img/motion/ren-loop.webm'
+    ren: 'img/motion/ren-loop.webm',
+    roa: 'img/motion/roa-loop.webm', seoyeon: 'img/motion/seoyeon-loop.webm'
   };
   function alphaOK() {
     try {
@@ -36652,6 +36660,7 @@ html[data-theme="vip"] .vb-steps span{color:#d9cdf5}
 <script src="js/worldpop-newspaper.js"></script>
 <script src="js/hiphop-relations.js"></script>
 <script src="js/v836.js"></script>
+<script src="js/v838.js"></script>
 <script>
 /* =====================================================================
    v8.35 · 오늘의 읽을거리 (📰 월드팝 신문 · 🎼 음악 상식) · 🌐 힙합 관계도 · 🔥 심화 리듬
@@ -37266,6 +37275,7 @@ html[data-theme="vip"] .vb-steps span{color:#d9cdf5}
 
 </script>
 <link rel="stylesheet" href="css/v836.css">
+<link rel="stylesheet" href="css/v838.css">
 </body>
 </html>
 

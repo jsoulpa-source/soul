@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.37 · 백키·소리정지·전체 해금·오늘 자 음악 뉴스)
+/* 연호 스튜디오 — 서비스워커 (v8.38 · 듀엣 대칭·폴드 1단·새 루프 영상·밴드 모션)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.37-2026-12-07-backkey-silence-unlock-news';
+const CACHE = 'yh-studio-v8.38-2026-12-07-duet-fold-loops-bandmotion';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -66,11 +66,11 @@ const V835 = [
   'img/motion/marcus-loop.mp4',
   'img/motion/ace-loop.webm',
   'img/motion/ace-loop.mp4',
-  /* v8.36 — 나기(얼굴 재생성)·렌 루프 영상 */
-  'img/motion/nagi-loop.webm',
-  'img/motion/nagi-loop.mp4',
+  /* v8.36 — 렌 루프 영상 (나기 영상은 v8.38 에서 내렸다 — v8.35 얼굴과 달라서) */
   'img/motion/ren-loop.webm',
   'img/motion/ren-loop.mp4',
+  /* v8.38 — 이든·세라 루프 재제작본과 로아·연희 새 루프는 캐릭터를 고를 때 받는다
+     (설치 때 4MB 를 더 받지 않게 미리 받기 목록에는 넣지 않는다) */
   'data/worldpop-newspaper.json',
   'data/hiphop-relations.json',
   'data/music-history-series.json',
