@@ -93,27 +93,55 @@
 /* '가까이' 전용 배경(화성 — 우주복 관객)은 index.html 안에서 건다
    (외부 CSS 에서 --st-close 를 쓰면 url 이 css/ 폴더 기준으로 풀려 404 가 난다) */
 
-/* ---------- ⑤ 듀엣 — 화면 안쪽에 나란히 ---------- */
-/* 두 사람이 양 끝으로 밀리던 31%/69% → 안쪽 38%/62% 로 모으고, 키도 조금 줄인다 */
-.pf-lead.duet-on .duet-slot,
-.duet-slot{width:44%; left:31% !important}
-.duet-slot.duet-r{left:69% !important}
+/* ---------- ⑤ 듀엣 — 겹치지 않게 화면 안쪽에 나란히 (v8.42) ---------- */
+/* v8.40 은 `.pf-lead.duet-on .duet-slot`(클래스 3개)가 `.duet-slot.duet-r`(2개)보다
+   무거워서 오른쪽 사람의 left:69% 를 늘 덮어썼다 → 두 사람이 31% 한 자리에 겹쳐 섰다.
+   접두 선택자를 빼고, 기본 자리를 38% / 62% 로 둔다. */
+.duet-slot{width:44% !important; left:38% !important}
+.duet-slot.duet-r{left:62% !important}
 .pf-lead.duet-on{height:74% !important}
 .pf-bandcard .pf-lead.duet-on{height:70% !important}
 .home .hm-stagewin .pf-lead.duet-on{height:60% !important}
-.dlv9-char.duet-on .duet-slot{width:42%; left:31% !important; height:82% !important}
+/* 데일리 무대는 원래 자리(31% / 69%)가 기준 스크린샷처럼 잘 보여서 그대로 둔다 */
+.dlv9-char.duet-on .duet-slot{width:42% !important; left:31% !important; height:82% !important}
 .dlv9-char.duet-on .duet-slot.duet-r{left:69% !important}
-.v9n-main.duet-on .duet-slot{left:31% !important; width:42%; height:60% !important}
+.v9n-main.duet-on .duet-slot{left:31% !important; width:42% !important; height:60% !important}
 .v9n-main.duet-on .duet-slot.duet-r{left:69% !important}
-/* 가까이에서도 두 사람이 프레임 안에 — 발끝을 86%선에 맞추는 카메라로 다시 계산 */
-.pf-stage.pf-band.duet-stage[data-cam="close"]{
-  --cam-y:calc(26% - 36% * var(--cam-k,1) * var(--cl-s,1.9));
+
+/* '가까이' 듀엣 — 두 사람 다 큰 상반신 클로즈업, 화면 안쪽 39% / 61% (v8.42)
+   v8.40 은 카메라 배율(1.9) 안에서 두 사람을 42%/58% 에 세워, 화면에서는 35%/65% 로
+   벌어지고 전신이 작게 보였다. 듀엣일 때는 카메라 이동·배율을 걷어(무대 좌표 그대로)
+   두 사람을 직접 39%/61% 에 세우고, 그림을 키워 다리 아래를 프레임 밖으로 자른다. */
+.pf-stage.pf-band.duet-stage[data-cam="close"],
+.pf-stage.pf-band.duet-stage[data-cam="close2"]{
+  --cam-s:1 !important; --cam-x:0% !important; --cam-y:0% !important;
+  --bg-s:1.32 !important;
 }
-.pf-stage.pf-band[data-cam="close"] .duet-slot > img,
-.pf-stage.pf-band[data-cam="close"] .duet-slot > video{height:62%}
-.pf-stage.pf-band[data-cam="close"] .duet-slot{bottom:4%; height:100%; left:42% !important; width:34%}
-.pf-stage.pf-band[data-cam="close"] .duet-slot.duet-r{left:58% !important}
-.pf-stage.pf-band[data-cam="close"] .pf-lead.duet-on{height:44% !important; bottom:4% !important}
+.pf-stage.pf-band.duet-stage[data-cam="close2"]{--bg-s:1.5 !important}
+.pf-stage.pf-band.duet-stage[data-cam="close"] .pf-lead.duet-on,
+.pf-stage.pf-band.duet-stage[data-cam="close2"] .pf-lead.duet-on{height:100% !important; bottom:0 !important}
+.pf-stage.pf-band.duet-stage[data-cam="close"] .duet-slot,
+.pf-stage.pf-band.duet-stage[data-cam="close2"] .duet-slot{
+  left:39% !important; width:36% !important; height:100% !important; bottom:0 !important;
+  /* v8.38 의 contain:paint 가 슬롯 밖으로 커진 영상의 머리끝을 잘라 냈다 */
+  contain:none !important; overflow:visible !important;
+}
+/* 가로로 넓은 무대(홈 창·폴드 펼침)는 그림이 무대 높이보다 커진다 → 다리 아래를 잘라 상반신 클로즈업 */
+.pf-stage.pf-band.duet-stage.duet-wide[data-cam="close"] .duet-slot,
+.pf-stage.pf-band.duet-stage.duet-wide[data-cam="close2"] .duet-slot{
+  width:34% !important; bottom:-12% !important;
+}
+.pf-stage.pf-band.duet-stage[data-cam="close"] .duet-slot.duet-r,
+.pf-stage.pf-band.duet-stage[data-cam="close2"] .duet-slot.duet-r{left:61% !important}
+.pf-stage.pf-band.duet-stage[data-cam="close"] .duet-slot > img,
+.pf-stage.pf-band.duet-stage[data-cam="close"] .duet-slot > video,
+.pf-stage.pf-band.duet-stage[data-cam="close2"] .duet-slot > img,
+.pf-stage.pf-band.duet-stage[data-cam="close2"] .duet-slot > video{height:auto !important; width:100% !important}
+/* 폰 세로 — 두 사람이 조금만 더 보이게 */
+@media (max-width:560px){
+  .pf-stage.pf-band.duet-stage[data-cam="close"] .duet-slot,
+  .pf-stage.pf-band.duet-stage[data-cam="close2"] .duet-slot{width:37% !important; bottom:-2% !important}
+}
 .pf-stage.pf-band[data-cam="drone"] .duet-slot > img,
 .pf-stage.pf-band[data-cam="drone"] .duet-slot > video{height:80%}
 
@@ -125,8 +153,23 @@
 .v9n-main.has-loop > .exprcut{opacity:0 !important; visibility:hidden !important}
 .dlv9-char.duet-on > img,
 .v9n-main.duet-on > img{opacity:0 !important}
-/* 영상은 항상 그림 위에 */
+/* v8.42 — 듀엣 슬롯에서도 영상 아래 정지 그림이 비치지 않게 (레오 잔상 제보) */
+.duet-slot.has-loop > img,
+.duet-slot.has-vid > img{opacity:0 !important; visibility:hidden !important}
+/* 영상은 항상 그림 위에 — 겹친 레이어가 비치지 않도록 합성 경계를 끊는다
+   (듀엣 슬롯 영상은 translateX(-50%) 로 가운데를 맞추므로 그 변환을 살려 둔 채 합성만 분리한다) */
 .loopvid.on,.pf-loopvid.on{opacity:1 !important; z-index:3}
+video.loopvid,
+video.pf-loopvid{
+  isolation:isolate;
+  -webkit-backface-visibility:hidden; backface-visibility:hidden;
+  will-change:auto;
+}
+.pf-lead > video.pf-loopvid,
+.pf-lead > video.loopvid,
+.dlv9-char > video.loopvid,
+.v9n-main > video.loopvid{transform:translateZ(0)}
+.duet-slot > video{transform:translateX(-50%) translateZ(0)}
 
 /* ---------- ⑦ 데일리 5축 완료 문구 — 조금 더 크게 ---------- */
 #dlV9Tip{font-size:13px !important; line-height:1.5 !important}
@@ -134,32 +177,38 @@
 .v9n-tip{font-size:11.5px !important}
 .v830sim-rx b{font-size:13px !important}
 
-/* ---------- ⑧ 나기 — 큰 리듬 율동(좌우 스웨이 + 바운스 + 기울기) ---------- */
-@keyframes nagiDance{
-  0%   {transform:translateX(-3.2%) translateY(0)     rotate(-2.6deg)}
-  18%  {transform:translateX(0%)   translateY(-2.4px) rotate(0deg)}
-  38%  {transform:translateX(3.2%) translateY(0)      rotate(2.6deg)}
-  52%  {transform:translateX(0%)   translateY(-1.2px) rotate(0deg)}
-  70%  {transform:translateX(-2.2%) translateY(-2.8px) rotate(-1.8deg)}
-  100% {transform:translateX(-3.2%) translateY(0)     rotate(-2.6deg)}
+/* ---------- ⑧ 나기 — 잔잔한 호흡 (v8.42) ---------- */
+/* v8.40 의 nagiDance(좌우 ±3.2% + 기울기 ±2.6°, 1.35초)는 '주유소 풍선'처럼 크게
+   휘청여서 걷어냈다. 이제 나기도 다른 싱어처럼 루프 영상(nagi-loop.webm)으로 움직이고,
+   영상이 꺼지는 경우(성능·절전·라이트 테마)에만 이 호흡이 보인다. */
+@keyframes nagiBreath{
+  0%   {transform:translateX(0) translateY(0)     scaleY(1)}
+  26%  {transform:translateX(0) translateY(1.2px) scaleY(0.9955)}
+  55%  {transform:translateX(0) translateY(0)     scaleY(1)}
+  78%  {transform:translateX(0) translateY(0.6px) scaleY(0.9977)}
+  100% {transform:translateX(0) translateY(0)     scaleY(1)}
 }
-@keyframes nagiDanceNarrow{
-  0%   {transform:translateX(-50%) translateX(-6px) rotate(-2.6deg)}
-  50%  {transform:translateX(-50%) translateX(6px) translateY(-3px) rotate(2.6deg)}
-  100% {transform:translateX(-50%) translateX(-6px) rotate(-2.6deg)}
+@keyframes nagiBreathNarrow{
+  0%   {transform:translateX(-50%) translateY(0)     scaleY(1)}
+  26%  {transform:translateX(-50%) translateY(1.2px) scaleY(0.9955)}
+  55%  {transform:translateX(-50%) translateY(0)     scaleY(1)}
+  78%  {transform:translateX(-50%) translateY(0.6px) scaleY(0.9977)}
+  100% {transform:translateX(-50%) translateY(0)     scaleY(1)}
 }
 [data-singer="nagi"][data-motion],
 #hmMascot[data-singer="nagi"],
 #dlV9Face[data-singer="nagi"]{
-  animation:nagiDance 1.35s cubic-bezier(.42,0,.58,1) infinite !important;
+  animation:nagiBreath 3.2s ease-in-out infinite !important;
   transform-origin:50% 96%;
+  will-change:transform;
 }
 #v9nFace[data-singer="nagi"][data-motion],
 .v9n-face[data-singer="nagi"][data-motion]{
-  animation:nagiDanceNarrow 1.35s cubic-bezier(.42,0,.58,1) infinite !important;
+  animation:nagiBreathNarrow 3.2s ease-in-out infinite !important;
+  transform-origin:50% 96%;
 }
 .duet-slot > img[data-singer="nagi"]{
-  animation:nagiDance 1.35s cubic-bezier(.42,0,.58,1) infinite !important;
+  animation:nagiBreath 3.2s ease-in-out infinite !important;
   transform-origin:50% 96%;
 }
 @media (prefers-reduced-motion: reduce){

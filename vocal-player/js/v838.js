@@ -15,7 +15,9 @@
     leo: 'img/motion/leo-loop.webm', soul: 'img/motion/soul-loop.webm',
     fred: 'img/motion/fred-loop.webm', marcus: 'img/motion/marcus-loop.webm',
     ace: 'img/motion/ace-loop.webm', ren: 'img/motion/ren-loop.webm',
-    roa: 'img/motion/roa-loop.webm', seoyeon: 'img/motion/seoyeon-loop.webm'
+    roa: 'img/motion/roa-loop.webm', seoyeon: 'img/motion/seoyeon-loop.webm',
+    /* v8.42 — 나기 루프 영상 */
+    nagi: 'img/motion/nagi-loop.webm'
   };
   var MOT = {
     eden:   { k: 'bounce',  amp: 10, dur: 0.90, sw: 0,  rot: 0 },
