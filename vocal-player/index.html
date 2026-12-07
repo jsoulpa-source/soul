@@ -26528,7 +26528,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* v8.41 — 초상화가 있는 캐릭터만 인정한다. 가수 클립 id(kr3·pavarotti…)에는 그림이 없어
      404 가 콘솔에 쌓였다(발성 가수 문제 피드백 얼굴). */
   var CHAR_IDS = { eden: 1, noah: 1, roa: 1, leo: 1, sera: 1, fred: 1, julian: 1, soul: 1,
-    seoyeon: 1, ren: 1, nagi: 1, marcus: 1, ace: 1, quokka: 1, miko: 1, mask: 1 };
+    seoyeon: 1, ren: 1, nagi: 1, marcus: 1, ace: 1, quokka: 1, miko: 1, mask: 1, guitar: 1 };
   function charId() {
     /* v8.33 — 데일리도 '지금 고른 캐릭터'를 그대로 쓴다 (프로필에서 바꾼 캐릭터 포함) */
     if (S && S.char) return CHAR_IDS[S.char] ? S.char : 'eden';
@@ -26580,7 +26580,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.43 — 쿼카·미코·마크 */
     quokka:  { k: 'bounce',  amp: 8,  dur: 1.05, sway: 4,  rot: 1.2 },  /* 통통 튀는 행복 바운스 */
     miko:    { k: 'bob',     amp: 6,  dur: 0.95, sway: 6,  rot: 1.4 },  /* 아이돌 끄덕임 */
-    mask:    { k: 'twist',   amp: 3,  dur: 1.30, sway: 7,  rot: 2.2 }   /* 괴짜 상체 흔들기 */
+    mask:    { k: 'twist',   amp: 3,  dur: 1.30, sway: 7,  rot: 2.2 },  /* 괴짜 상체 흔들기 */
+    guitar:  { k: 'bob',     amp: 4,  dur: 1.10, sway: 2,  rot: 0.6 }   /* 기타 치며 고개 끄덕 */
   };
   function applyMotion(el, id) {
     if (!el) return;
@@ -26633,7 +26634,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.43 — 새 싱어 3종 (같은 720×900 · 3.2초 완전 루프 · 알파 WebM + 무대 판 MP4) */
     quokka:  { mp4: 'img/motion/quokka-loop.mp4',  webm: 'img/motion/quokka-loop.webm' },
     miko:    { mp4: 'img/motion/miko-loop.mp4',    webm: 'img/motion/miko-loop.webm' },
-    mask:    { mp4: 'img/motion/mask-loop.mp4',    webm: 'img/motion/mask-loop.webm' }
+    mask:    { mp4: 'img/motion/mask-loop.mp4',    webm: 'img/motion/mask-loop.webm' },
+    /* v8.43 — 기타 스트러밍 + 노래하는 입 (표정 크로스페이드) */
+    guitar:  { mp4: 'img/motion/guitar-loop.mp4',  webm: 'img/motion/guitar-loop.webm' }
   };
   /* 알파(투명) 영상 지원 여부 — Safari 는 VP9 알파를 검게 그려서 MP4 폴백을 쓴다 */
   function alphaVideoOK() {
@@ -32937,7 +32940,9 @@ document.addEventListener('click', function (e) {
     /* v8.43 — 새 싱어 3종 (행복한 쿼카 · 2D 아이돌 · 마크 마스크 괴짜) */
     { id: 'quokka', name: '쿼카 Quokka', tag: '행복 전도사 보컬',      img: 'img/singers/quokka.webp' },
     { id: 'miko',   name: '미코 Miko',   tag: '2D 아이돌 보컬',        img: 'img/singers/miko.webp' },
-    { id: 'mask',   name: '마크 Mark',   tag: '마크 마스크 괴짜 보컬',  img: 'img/singers/mask.webp' }
+    { id: 'mask',   name: '마크 Mark',   tag: '마크 마스크 괴짜 보컬',  img: 'img/singers/mask.webp' },
+    /* v8.43 — 앉아서 기타 치며 노래하는 백발 아저씨 */
+    { id: 'guitar', name: '그랜트 Grant', tag: '어쿠스틱 포크 보컬',    img: 'img/singers/guitar.webp' }
   ];
   /* v8.7 — 예전에 저장된 동물 아바타(호랑이 포함)는 모두 이든으로 잇는다 */
   var ALIAS = {
@@ -33030,6 +33035,9 @@ document.addEventListener('click', function (e) {
     miko:   { flag: '🇯🇵', nat: '일본', age: '17세', from: '삿포로 → 서울',
               pos: '메인 보컬 · 2D 아이돌 팝 · 안무',
               line: '만화에서 막 걸어 나온 것처럼, 웃음도 음정도 또렷해요.' },
+    guitar: { flag: '🇺🇸', nat: '미국', age: '62세', from: '오스틴 → 서울',
+              pos: '메인 보컬 · 어쿠스틱 포크 · 기타 스트러밍',
+              line: '의자에 앉아 기타를 치면, 노래가 먼저 방 안을 채워요.' },
     mask:   { flag: '🇰🇷', nat: '대한민국', age: '??', from: '연남동 지하 연습실',
               pos: '메인 보컬 · 괴짜 퍼포먼스 · 즉흥 스캣',
               line: '가면에 그린 눈으로도 관객을 한 명씩 찾아내요.' },
@@ -33710,7 +33718,7 @@ document.addEventListener('click', function (e) {
 
     /* 메뉴 4개 */
     html += '<div class="pf-menu4">' +
-      '<button class="pf-mbtn prim" type="button" data-pfmodal="char"><em>🎤</em><b>캐릭터 바꾸기</b><span>오리지널 싱어 16종</span></button>' +
+      '<button class="pf-mbtn prim" type="button" data-pfmodal="char"><em>🎤</em><b>캐릭터 바꾸기</b><span>오리지널 싱어 17종</span></button>' +
       '<div class="pf-tipwrap">' +
         '<button class="pf-mbtn" type="button" data-pfmodal="shop"><em>🛍️</em><b>무대 · 조명 · 밴드 샵</b><span>🎵 코인으로 영입</span></button>' +
         (bandTipOn() ?
