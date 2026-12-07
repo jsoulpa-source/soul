@@ -1,5 +1,8 @@
 /* ==========================================================================
-   연호 스튜디오 v8.35 — 월드팝 신문 지면 팝업 (동작 스니펫)
+   연호 스튜디오 v8.37 — 월드팝 신문 지면 팝업 (동작 스니펫) · 실제 해외 음악 뉴스
+   · 기본은 한국어 요약. 버튼 하나로 영어 요약 + 원문 제목으로 바뀐다.
+   · 원문 전문은 옮기지 않는다 — 매체명·날짜·원문 링크만 단다(저작권).
+   · 갤럭시 뒤로가기는 YHNav 가드가 이 팝업(.yhnp-backdrop)을 알아보고 닫는다.
    사용:
      <link rel="stylesheet" href="snippets/newspaper-ui.css">
      <script src="snippets/newspaper-popup.js"></script>
@@ -11,7 +14,7 @@
   'use strict';
 
   var DATA = null;
-  var STATE = { id: null, lang: 'en' };
+  var STATE = { id: null, lang: 'ko' };
   var READ_KEY = 'yhWorldPopRead';
 
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -52,13 +55,13 @@
     var bar = el('div', 'yhnp-bar');
     bar.appendChild(el('span', 'yhnp-date-small', DATA.paper.date_line_en));
     var actions = el('div', 'yhnp-actions');
-    var toggle = el('button', 'yhnp-btn', lang === 'en' ? (DATA.language.toggle_label_en || 'READ IN KOREAN')
-                                                       : (DATA.language.toggle_label_ko || '영어 원문 보기'));
+    var toggle = el('button', 'yhnp-btn', lang === 'ko' ? (DATA.language.toggle_label_en || 'READ IN ENGLISH')
+                                                       : (DATA.language.toggle_label_ko || '한국어로 보기'));
     toggle.type = 'button';
-    toggle.setAttribute('aria-pressed', lang === 'ko' ? 'true' : 'false');
-    toggle.setAttribute('aria-label', lang === 'en' ? '한국어로 보기' : '영어 원문 보기');
+    toggle.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+    toggle.setAttribute('aria-label', lang === 'ko' ? '영어 요약으로 보기' : '한국어 요약으로 보기');
     toggle.addEventListener('click', function () {
-      STATE.lang = STATE.lang === 'en' ? 'ko' : 'en';
+      STATE.lang = STATE.lang === 'ko' ? 'en' : 'ko';
       renderPaper(backdrop, a);            /* 스크롤 위치는 유지 */
     });
     var close = el('button', 'yhnp-btn', '닫기');
@@ -93,7 +96,24 @@
     by.appendChild(el('span', null, (lang === 'en' ? 'READING TIME ' : '읽는 시간 ') + Math.round(a.reading_sec / 60 * 10) / 10 + (lang === 'en' ? ' MIN' : '분')));
     art.appendChild(by);
 
-    var body = el('div', 'yhnp-body yhnp-sr-host');
+    /* 출처 · 원문 링크 — 요약만 싣고 전문은 매체로 보낸다 */
+    if (a.source || a.source_url) {
+      var srcBox = el('div', 'yhnp-source');
+      srcBox.appendChild(el('span', 'yhnp-source-k', lang === 'en' ? 'SOURCE' : '출처'));
+      var sv = el('span', 'yhnp-source-v', (a.source || '') + (a.published ? ' · ' + a.published : ''));
+      srcBox.appendChild(sv);
+      if (a.source_url) {
+        var link = el('a', 'yhnp-link', lang === 'en' ? 'Read the original ↗' : '원문 기사 보기 ↗');
+        link.href = a.source_url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.setAttribute('aria-label', (a.source || '') + (lang === 'en' ? ' original article, opens in a new tab' : ' 원문 기사, 새 창에서 열림'));
+        srcBox.appendChild(link);
+      }
+      art.appendChild(srcBox);
+    }
+
+    var body = el('div', 'yhnp-body yhnp-sr-host' + (lang === 'ko' ? ' yhnp-body--ko' : ''));
     var paras = a['body_' + lang] || a.body_en;
     for (var i = 0; i < paras.length; i++) body.appendChild(el('p', null, paras[i]));
     art.appendChild(body);
@@ -118,6 +138,9 @@
     foot.appendChild(el('span', null, lang === 'en' ? 'CONTINUED TOMORROW' : '내일 지면에 계속'));
     foot.appendChild(el('span', null, DATA.paper.volume));
     paper.appendChild(foot);
+
+    var credit = lang === 'en' ? DATA.paper.credit_en : DATA.paper.credit_ko;
+    if (credit) paper.appendChild(el('p', 'yhnp-credit', credit));
 
     markRead(a.id);
     document.dispatchEvent(new CustomEvent('yh:worldpop-read', { detail: { id: a.id } }));
@@ -167,9 +190,10 @@
         var card = el('button', 'yhnp-card');
         card.type = 'button';
         card.setAttribute('data-read', read.indexOf(a.id) >= 0 ? '1' : '0');
-        card.appendChild(el('span', 'k', a.category_en + ' · ' + a.dateline_en.replace(/\.$/, '')));
-        card.appendChild(el('span', 't', a.title_en));
-        card.appendChild(el('span', 'd', a.deck_en));
+        card.appendChild(el('span', 'k', a.category_ko || a.category_en));
+        card.appendChild(el('span', 't', a.title_ko || a.title_en));
+        card.appendChild(el('span', 'd', a.deck_ko || a.deck_en));
+        card.appendChild(el('span', 's', (a.source || '') + (a.published ? ' · ' + a.published : '')));
         card.addEventListener('click', function () { open(a.id); });
         wrap.appendChild(card);
       })(DATA.articles[i]);
@@ -196,6 +220,7 @@
     open: open,
     close: closeAll,
     renderList: renderList,
+    isOpen: function () { return !!current; },
     get lang() { return STATE.lang; }
   };
 

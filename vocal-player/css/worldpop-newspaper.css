@@ -188,6 +188,16 @@
   color: var(--yhnp-ink);
 }
 
+/* v8.37 — 한글 요약에는 드롭캡을 쓰지 않는다(첫 글자가 두 줄을 덮어 읽기 불편) */
+.yhnp-body--ko p:first-of-type::first-letter {
+  float: none;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  font-weight: inherit;
+  color: inherit;
+}
+
 .yhnp-quote {
   margin: 14px 0 6px;
   padding: 10px 0;
@@ -205,6 +215,51 @@
   color: var(--yhnp-rule);
   font-size: 12px;
   letter-spacing: .5em;
+}
+
+/* ---- 출처 · 원문 링크 (v8.37) ------------------------------------------ */
+.yhnp-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 12px 0 0;
+  padding: 9px 10px;
+  border: 1px solid var(--yhnp-rule);
+  border-left: 4px solid var(--yhnp-red);
+  background: rgba(255, 255, 255, .28);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.yhnp-source-k {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--yhnp-red);
+}
+
+.yhnp-source-v { color: var(--yhnp-ink-soft); }
+
+.yhnp-link {
+  margin-left: auto;
+  color: var(--yhnp-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.yhnp-link:active { opacity: .65; }
+
+.yhnp-credit {
+  margin: 8px 0 0;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--yhnp-ink-soft);
+  letter-spacing: .02em;
 }
 
 .yhnp-listen {
@@ -257,6 +312,7 @@
 .yhnp-card .k { font-size: 10px; letter-spacing: .16em; color: var(--yhnp-red); text-transform: uppercase; }
 .yhnp-card .t { display: block; margin: 4px 0 2px; font-size: 16px; font-weight: 700; line-height: 1.3; }
 .yhnp-card .d { font-size: 12.5px; color: var(--yhnp-ink-soft); line-height: 1.5; }
+.yhnp-card .s { display: block; margin-top: 5px; font-size: 10.5px; letter-spacing: .04em; color: var(--yhnp-red); }
 .yhnp-card[data-read="1"] { opacity: .72; }
 .yhnp-card[data-read="1"] .t::after { content: ' · 읽음'; font-size: 11px; color: var(--yhnp-ink-soft); }
 
