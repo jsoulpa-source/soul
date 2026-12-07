@@ -49,6 +49,7 @@
   function renderPaper(backdrop, a) {
     var lang = STATE.lang;
     var paper = $('.yhnp-paper', backdrop);
+    paper.setAttribute('data-art', a.id);      /* v8.43 — 넘김 띠가 지금 기사를 안다 */
     paper.innerHTML = '';
 
     /* 상단 바 */

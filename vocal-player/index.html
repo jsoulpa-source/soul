@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.42-2026-12-07-duet-nagi-leo">
-<meta name="app-build" content="v8.42-2026-12-07-duet-nagi-leo">
+<meta name="build" content="v8.43-2026-12-08-characters-aura-turn">
+<meta name="app-build" content="v8.43-2026-12-08-characters-aura-turn">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8204,7 +8204,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.42</span>
+      <span class="buildtag" id="buildTag">v8.43</span>
     </div>
   </header>
 
@@ -8651,9 +8651,12 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <div class="wp-foot"><a id="wpSrc" href="https://www.billboard.com/charts/hot-100/" target="_blank" rel="noopener">차트 출처 ↗</a><span>▶ 누르면 유튜브</span></div>
     </div>
 
+    <!-- v8.43 · 📈 차트인 분석 — 캐롤 제외, 매일 한 곡 (data/worldpop-column.json) -->
+    <div class="wpc-card" id="wpcCard" hidden aria-label="이번 주 차트인 분석"></div>
+
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.42 · 나기 루프 영상 · 이든 얼굴 · 연희 누끼 · 레오 잔상 · 듀엣 배치</div>
+    <div class="hm-foot">v8.43 · 새 싱어 3종 · 골든 아우라 · 기사 넘김 · 차트인 분석</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -8919,7 +8922,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
           <b>📖 오늘의 읽을거리</b>
           <span id="yh35ReadDate">매일 음악 기사 · 음악 상식</span>
         </div>
-        <div class="yh35-read-row" id="yh35ReadRow">
+        <div class="yh35-read-row cols3" id="yh35ReadRow">
           <button class="yh35-rc news" type="button" id="yh35ReadNews" aria-label="오늘의 음악 기사 열기">
             <span class="yh35-rc-em" aria-hidden="true">📰</span>
             <span class="yh35-rc-tx"><b>오늘의 음악 기사</b><span id="yh35ReadNewsT">불러오는 중…</span><em id="yh35ReadNewsMeta"></em></span>
@@ -8928,6 +8931,11 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
           <button class="yh35-rc hist" type="button" id="yh35ReadHist" aria-label="오늘의 음악 상식 열기">
             <span class="yh35-rc-em" aria-hidden="true">🎼</span>
             <span class="yh35-rc-tx"><b>오늘의 음악 상식</b><span id="yh35ReadHistT">불러오는 중…</span><em id="yh35ReadHistMeta"></em></span>
+            <span class="yh35-rc-ck" aria-hidden="true">✓</span>
+          </button>
+          <button class="yh35-rc column" type="button" id="yh35ReadCol" aria-label="오늘의 차트인 분석 열기">
+            <span class="yh35-rc-em" aria-hidden="true">📈</span>
+            <span class="yh35-rc-tx"><b>차트인 분석</b><span id="yh35ReadColT">캐롤 빼고 매일 한 곡</span><em id="yh35ReadColMeta"></em></span>
             <span class="yh35-rc-ck" aria-hidden="true">✓</span>
           </button>
         </div>
@@ -16749,32 +16757,58 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     <!-- v8.41 · 5️⃣ 🎢 비브라토 — 파바로티 음성으로 16분음표 펄스 → 따라 부르기 → 내 비브라토·공명 -->
     <div class="hx-panel vb" id="hxP6" hidden role="tabpanel" aria-label="비브라토">
       <div class="vb-hero"><span class="vb-em" aria-hidden="true">🎢</span>
-        <div><b>비브라토 — 소리에 온기를 넣는 흔들림</b>
-          <span>파바로티 목소리로 펄스를 익히고, 내 소리를 그 위에 얹어 봐요.</span></div></div>
+        <div><b>비브라토(일명 바이브레이션) — 선명한 발성이 유리함</b>
+          <span>소리를 일정한 폭으로 규칙적으로 흔들어 온기를 넣는 기술이에요. 메트로놈에 맞춰 내 펄스를 만들어 봐요.</span></div></div>
 
       <div class="vb-card">
-        <div class="vb-chd"><b>① 파바로티 예시 음</b><span>‘네순 도르마’ 실제 목소리</span></div>
-        <div class="vb-ex" id="vbEx" role="group" aria-label="파바로티 예시 음"></div>
-      </div>
-
-      <div class="vb-card">
-        <div class="vb-chd"><b>② 메트로놈 세팅</b><span>BPM · 음 · 박자</span></div>
+        <div class="vb-chd"><b>① 메트로놈 세팅</b><span>BPM · 음 · 박자 · 세부 조절</span></div>
         <div class="vb-lab">빠르기</div>
         <div class="vb-row vb-bpm" id="vbBpmRow" role="group" aria-label="BPM"></div>
         <div class="vb-lab">음</div>
         <div class="vb-row vb-notes" id="vbNoteRow" role="group" aria-label="음 선택"></div>
         <div class="vb-lab">박자 <em>16분음표로 몇 번</em></div>
         <div class="vb-row vb-reps" id="vbRepsRow" role="group" aria-label="박자 수"></div>
+        <!-- v8.43 — 세부 세팅: BPM·박자를 1칸 단위로 직접 맞춘다 -->
+        <div class="vb-fine" id="vbFine">
+          <div class="vb-fine-h"><b>세부 세팅</b><span>BPM 직접 조절 · 반음 보정 · 16분음표 개수</span></div>
+          <div class="vb-fine-row">
+            <div class="vb-fine-item"><b>BPM</b>
+              <input id="vbBpmFine" type="range" min="40" max="200" step="1" value="70" aria-label="BPM 직접 조절">
+              <span class="num" id="vbBpmFineV">70 BPM</span>
+            </div>
+            <div class="vb-fine-item"><b>보정</b>
+              <span class="vb-nudge" role="group" aria-label="BPM 미세 조절">
+                <button type="button" data-vbstep="-5">−5</button>
+                <button type="button" data-vbstep="-1">−1</button>
+                <button type="button" data-vbstep="1">+1</button>
+                <button type="button" data-vbstep="5">+5</button>
+              </span>
+            </div>
+            <div class="vb-fine-item"><b>음</b>
+              <span class="num" id="vbNoteFine" style="min-width:64px; text-align:left">C4·도</span>
+              <span class="vb-nudge" id="vbNoteNudge" role="group" aria-label="음 반음 조절">
+                <button type="button" data-vbnudge="-1">−반음</button>
+                <button type="button" data-vbnudge="1">+반음</button>
+              </span>
+            </div>
+            <div class="vb-fine-item"><b>박자</b>
+              <input id="vbRepsFine" type="range" min="2" max="16" step="1" value="8" aria-label="16분음표 개수">
+              <span class="num" id="vbRepsFineV">8번</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="vb-card">
-        <div class="vb-chd"><b>③ 듣고 따라 부르기</b><span id="vbSetTx">70 BPM · C4 · 8번</span></div>
+        <div class="vb-chd"><b>② 듣고 따라 부르기</b><span id="vbSetTx">70 BPM · C4 · 8번</span></div>
         <div class="vb-pulse" id="vbPulse" aria-hidden="true"></div>
         <div class="vb-mic" id="vbMicTx">▶ 시범을 듣고, 이어서 🎤 따라 부르기를 눌러 주세요</div>
         <div class="hx-row r2">
           <button class="hx-btn primary" id="vbDemo" type="button">▶ 시범 듣기</button>
           <button class="hx-btn pink" id="vbSing" type="button">🎤 따라 부르기</button>
         </div>
+        <!-- v8.43 — 집중 팝업(속도 · 시범 · 시작/정지 · 채점)으로 바로 -->
+        <button class="hx-btn" id="vbFocusOpen" type="button">🎢 집중 팝업 — 속도 · 시범 · 시작/정지</button>
         <div class="vb-res" id="vbResult" hidden></div>
         <div class="hx-fb" id="hxP6Fb">파바로티의 ‘아—’를 16분음표로 끊어 들려줘요 — 그 펄스에 내 비브라토를 맞춰 보세요.</div>
       </div>
@@ -16809,6 +16843,23 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       <!-- v5.1 — 무엇을 할지 한 줄 안내 (상단 고정) -->
       <div class="hf-guide" id="hxFGuide">먼저 근음(도)을 듣고, 이어서 3도(미)를 들은 뒤, 두 소리를 같이 불러 보세요.</div>
       <div class="hf-target" id="hxFTarget">목표: —</div>
+      <!-- v8.43 — 🎢 비브라토 집중 팝업: 속도 · 가수 시범 · 시작/정지 · 채점 (비브라토 탭에서만 보인다) -->
+      <div class="vbf" id="vbfBox" aria-label="비브라토 따라 부르기">
+        <div class="vbf-top"><b>🎢 비브라토 따라 부르기</b><span id="vbfSetTx">속도 · 시범 · 시작</span></div>
+        <div class="vbf-speed">
+          <b>속도</b>
+          <input id="vbfBpm" type="range" min="40" max="160" step="1" value="70" aria-label="비브라토 속도 BPM">
+          <span class="num" id="vbfBpmV">70 BPM</span>
+        </div>
+        <div class="vbf-row">
+          <button class="vbf-btn demo" id="vbfDemo" type="button">▶ 가수 시범</button>
+          <button class="vbf-btn start" id="vbfStart" type="button">▶ 시작</button>
+          <button class="vbf-btn stop" id="vbfStop" type="button" hidden>■ 정지</button>
+        </div>
+        <div class="vbf-pulse" id="vbfPulse"></div>
+        <div class="vbf-res" id="vbfRes"></div>
+        <div class="vbf-note" id="vbfStatus">▶ 시작을 누르면 시범 → 카운트인 → 내 차례 순서로 진행돼요</div>
+      </div>
       <!-- v5.1 — 상행/하행 (2·3단계) -->
       <div class="hf-dirrow" id="hxFDir" hidden role="group" aria-label="화음 방향">
         <button class="hf-dirb on" type="button" data-dir="up"><span class="dir-tx">🔼 상행 도→미</span></button>
@@ -19654,7 +19705,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function vbRecStart(dur) {
     if (!MIC.an || !AU.ctx) return;
     var c = AU.ctx, an = MIC.an;
-    VIB.rec = { on: true, t0: nowMs(), dur: dur, samples: [], bands: [] };
+    VIB.rec = { on: true, t0: nowMs(), dur: dur, samples: [], bands: [], dbs: [] };
     var bins = new Float32Array(an.frequencyBinCount);
     var buf = new Float32Array(an.fftSize);
     var tx = $('#vbMicTx');
@@ -19667,6 +19718,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var el = nowMs() - R.t0;
       if (r.f > 60 && r.rms > 0.012) {
         R.samples.push([el, r.f]);
+        R.dbs.push(20 * Math.log10(r.rms));      /* v8.43 — 성량(dB) 비교용 */
         var k = Math.min(VIB.reps - 1, Math.floor(el / (R.dur / VIB.reps)));
         vbLight(k);
       }
@@ -19909,7 +19961,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
           vbRender(VIB.rec, vbAnalyze(arr || []));
           return true;
         },
-        strip: (m, n) => { vbStrip(m, n); return true; },
+        strip: (m, n) => { vbStrip(m, n); return true },
+        /* v8.43 — 집중 팝업에서 '정지'와 채점을 하려고 연Recording 을 그대로 넘긴다 */
+        stop: () => { try { vbRecStop(); } catch (e) { /* noop */ } return true },
+        samples: () => (VIB.rec && VIB.rec.samples ? VIB.rec.samples.slice() : []),
+        bands: () => (VIB.rec && VIB.rec.bands ? VIB.rec.bands.slice() : []),
+        db: () => {
+          var a = (VIB.rec && VIB.rec.dbs) ? VIB.rec.dbs : [];
+          if (!a.length) return null;
+          var m = a.reduce(function (x, y) { return x + y; }, 0) / a.length;
+          return Math.round(m * 10) / 10;
+        },
         result: () => (($('#vbResult') || {}).innerText || '').replace(/\s+/g, ' ').trim()
       }
     };
@@ -26082,6 +26144,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     VRC.myBuf = (q && q.__myBuf) || null;
     VRC.clipId = sbufOk ? q.clipId : '';
     VRC.name = name; VRC.myDb = db; VRC.sgDb = sgDb;
+    /* v8.43 — 결과지의 「전체 믹스 · 좌우 비교」 버튼이 쓸 소리 */
+    try { window.__VRC_MYBUF = VRC.myBuf || null; window.VRC_CLIP = VRC.clipId || ''; } catch (e) { /* noop */ }
 
     var sim = ratios ? ratioSim(ratios, tgt) : 0;
     var h = '<div class="vrc">' +
@@ -26338,14 +26402,28 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       rows.push(['포인트', '목을 흔들지 말고 숨을 고르게 — 끝까지 같은 폭']);
       name = '비브라토';
     } else if (q.axis === 'voice') {
-      kick = '발성 정리';
-      var m = q.sid ? singerMeta(q.sid) : null;
-      var st = q.stage || { sh: q.sh || [25, 25, 25, 25], nm: '', short: '' };
-      name = m ? (m.name || q.sid) : (q.singer && q.singer.name) || '발성';
-      if (m) rows.push(['가수', '<b>' + name + '</b>' + (m.song ? ' · ‘' + m.song + '’' : '')]);
-      rows.push(['단계', st.nm || st.short || '—']);
-      rows.push(['4동굴', (st.sh || [25, 25, 25, 25]).map(function (v, i) { return CAVE[i] + ' ' + Math.round(v); }).join(' · ') + ' %']);
-      rows.push(['가장 두꺼운 곳', '<b>' + CAVE[caveOf(st.sh || [25, 25, 25, 25])] + '</b>']);
+      /* v8.43 — 가수 이름·단계 나열 대신 '무엇이 부족한지' 피드백 칸
+         상악동 부족 → 두꺼움 / 전두동 부족 → 선명함 / 나비굴 부족 → 부드러움 / 휘슬 부족 → 날카로움 */
+      kick = '발성 피드백';
+      var st2 = q.stage || { sh: q.sh || [25, 25, 25, 25], nm: '', short: '' };
+      var sh2 = st2.sh || [25, 25, 25, 25];
+      var LACKV = ['두꺼움', '부드러움', '선명함', '날카로움'];
+      var lacks = [];
+      for (var li = 0; li < 4; li++) {
+        var dv = (sh2[li] || 0) - (VOICE_TARGET[li] || 0);
+        if (dv <= -6) lacks.push({ i: li, p: -dv });
+      }
+      lacks.sort(function (a, b) { return b.p - a.p; });
+      name = lacks.length ? (LACKV[lacks[0].i] + '이 부족') : '네 동굴 고르게';
+      if (lacks.length) {
+        lacks.slice(0, 3).forEach(function (x) {
+          rows.push(['부족', '<b>' + LACKV[x.i] + '</b> — ' + CAVE[x.i] + '을 ' + Math.round(x.p) + '%p 더']);
+        });
+        rows.push(['들어 보기', '표의 % 를 눌러 <b>내 소리 · 가수 소리</b>를 번갈아']);
+      } else {
+        rows.push(['지금', '<b>네 동굴이 모두 가수와 비슷해요</b>']);
+        rows.push(['들어 보기', '표의 % 를 눌러 <b>내 소리 · 가수 소리</b>를 번갈아']);
+      }
     } else if (q.axis === 'world') {
       kick = '세계관 정리';
       var w = q.world || {};
@@ -26480,7 +26558,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* v8.41 — 초상화가 있는 캐릭터만 인정한다. 가수 클립 id(kr3·pavarotti…)에는 그림이 없어
      404 가 콘솔에 쌓였다(발성 가수 문제 피드백 얼굴). */
   var CHAR_IDS = { eden: 1, noah: 1, roa: 1, leo: 1, sera: 1, fred: 1, julian: 1, soul: 1,
-    seoyeon: 1, ren: 1, nagi: 1, marcus: 1, ace: 1 };
+    seoyeon: 1, ren: 1, nagi: 1, marcus: 1, ace: 1, quokka: 1, miko: 1, mask: 1 };
   function charId() {
     /* v8.33 — 데일리도 '지금 고른 캐릭터'를 그대로 쓴다 (프로필에서 바꾼 캐릭터 포함) */
     if (S && S.char) return CHAR_IDS[S.char] ? S.char : 'eden';
@@ -26528,7 +26606,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.35 — 나기(영상 없음 → 반드시 CSS 모션) · 마커스/에이스(영상 실패 시 폴백) */
     nagi:    { k: 'bob',     amp: 5,  dur: 1.50, sway: 4,  rot: 1.5 },  /* 프릴 드레스 잔잔한 끄덕임 */
     marcus:  { k: 'sway',    amp: 0,  dur: 2.60, sway: 12, rot: 1.8 },  /* 벨벳 수트 느린 스웨이 */
-    ace:     { k: 'bounce',  amp: 7,  dur: 0.85, sway: 2,  rot: 0   }   /* 힙합 바운스 */
+    ace:     { k: 'bounce',  amp: 7,  dur: 0.85, sway: 2,  rot: 0   },  /* 힙합 바운스 */
+    /* v8.43 — 쿼카·미코·마크 */
+    quokka:  { k: 'bounce',  amp: 8,  dur: 1.05, sway: 4,  rot: 1.2 },  /* 통통 튀는 행복 바운스 */
+    miko:    { k: 'bob',     amp: 6,  dur: 0.95, sway: 6,  rot: 1.4 },  /* 아이돌 끄덕임 */
+    mask:    { k: 'twist',   amp: 3,  dur: 1.30, sway: 7,  rot: 2.2 }   /* 괴짜 상체 흔들기 */
   };
   function applyMotion(el, id) {
     if (!el) return;
@@ -26575,8 +26657,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.38 — 로아·연희(서연)도 실제 루프 영상 (그린 스크린 생성 → 알파 WebM) */
     roa:     { mp4: 'img/motion/roa-loop.mp4',     webm: 'img/motion/roa-loop.webm' },
     seoyeon: { mp4: 'img/motion/seoyeon-loop.mp4', webm: 'img/motion/seoyeon-loop.webm' },
-    /* v8.42 — 나기도 코드 제작 알파 루프 영상(잔잔한 호흡)으로. CSS 율동은 영상이 꺼질 때만 */
-    nagi:    { mp4: 'img/motion/nagi-loop.mp4',    webm: 'img/motion/nagi-loop.webm' }
+    /* v8.42 — 나기도 코드 제작 알파 루프 영상(잔잔한 호흡)으로. CSS 율동은 영상이 꺼질 때만
+       v8.43 — 나기 루프를 호흡·끄덕임·손짓이 눈에 띄게 움직이는 판으로 교체 */
+    nagi:    { mp4: 'img/motion/nagi-loop.mp4',    webm: 'img/motion/nagi-loop.webm' },
+    /* v8.43 — 새 싱어 3종 (같은 720×900 · 3.2초 완전 루프 · 알파 WebM + 무대 판 MP4) */
+    quokka:  { mp4: 'img/motion/quokka-loop.mp4',  webm: 'img/motion/quokka-loop.webm' },
+    miko:    { mp4: 'img/motion/miko-loop.mp4',    webm: 'img/motion/miko-loop.webm' },
+    mask:    { mp4: 'img/motion/mask-loop.mp4',    webm: 'img/motion/mask-loop.webm' }
   };
   /* 알파(투명) 영상 지원 여부 — Safari 는 VP9 알파를 검게 그려서 MP4 폴백을 쓴다 */
   function alphaVideoOK() {
@@ -32878,12 +32965,16 @@ document.addEventListener('click', function (e) {
     /* v8.35 */
     { id: 'nagi',   name: '나기 Nagi',   tag: '프릴 드레스 아이돌',     img: 'img/singers/nagi.webp' },
     { id: 'marcus', name: '마커스 Marcus', tag: '브리티시 소울·R&B',     img: 'img/singers/marcus.webp' },
-    { id: 'ace',    name: '에이스 Ace',   tag: '힙합 래퍼',             img: 'img/singers/ace.webp' }
+    { id: 'ace',    name: '에이스 Ace',   tag: '힙합 래퍼',             img: 'img/singers/ace.webp' },
+    /* v8.43 — 새 싱어 3종 (행복한 쿼카 · 2D 아이돌 · 마크 마스크 괴짜) */
+    { id: 'quokka', name: '쿼카 Quokka', tag: '행복 전도사 보컬',      img: 'img/singers/quokka.webp' },
+    { id: 'miko',   name: '미코 Miko',   tag: '2D 아이돌 보컬',        img: 'img/singers/miko.webp' },
+    { id: 'mask',   name: '마크 Mark',   tag: '마크 마스크 괴짜 보컬',  img: 'img/singers/mask.webp' }
   ];
   /* v8.7 — 예전에 저장된 동물 아바타(호랑이 포함)는 모두 이든으로 잇는다 */
   var ALIAS = {
     tiger: 'eden', cat: 'eden', dog: 'eden', bunny: 'eden', capybara: 'eden', panda: 'eden',
-    quokka: 'eden', redpanda: 'eden', otter: 'eden', penguin: 'eden', alpaca: 'eden',
+    redpanda: 'eden', otter: 'eden', penguin: 'eden', alpaca: 'eden',
     rabbit: 'eden', fox: 'eden', bear: 'eden', rat: 'eden'
   };
   function charOf(id) {
@@ -32964,6 +33055,16 @@ document.addEventListener('click', function (e) {
     ace:    { flag: '🇺🇸', nat: '미국', age: '24세', from: '애틀랜타',
               pos: '래퍼 · 힙합 무대 · 플로우',
               line: '마이크를 들어 올리면 관객이 먼저 리듬을 탑니다.' },
+    /* v8.43 — 새 싱어 3종 */
+    quokka: { flag: '🇦🇺', nat: '호주', age: '5살', from: '로트네스트 섬 → 서울',
+              pos: '메인 보컬 · 행복 팝 · 무대 인사',
+              line: '마이크를 들면 꼬리가 먼저 박자를 타요.' },
+    miko:   { flag: '🇯🇵', nat: '일본', age: '17세', from: '삿포로 → 서울',
+              pos: '메인 보컬 · 2D 아이돌 팝 · 안무',
+              line: '만화에서 막 걸어 나온 것처럼, 웃음도 음정도 또렷해요.' },
+    mask:   { flag: '🇰🇷', nat: '대한민국', age: '??', from: '연남동 지하 연습실',
+              pos: '메인 보컬 · 괴짜 퍼포먼스 · 즉흥 스캣',
+              line: '가면에 그린 눈으로도 관객을 한 명씩 찾아내요.' },
     /* --- 밴드 멤버 5명 --- */
     drummer:     { flag: '🇺🇸', nat: '미국', age: '27세', from: '시카고 → 서울',
                    pos: '드럼 · 박자·필인·무대의 심장',
@@ -33215,11 +33316,11 @@ document.addEventListener('click', function (e) {
     { id: 'haeundae', em: '🏖️', name: '부산 해운대 특설 무대', price: 220, d: '해운대 노을 · 파도 · 부산 야경', img: 'img/stages/haeundae.webp',
       fit: { s: 0.70, x: 50, y: 93 },
       close: { s: 1.9, head: 10 },
-      drone: { img: 'img/stages/haeundae-drone.webp', s: 0.11, x: 50, y: 55 } },
+      drone: { img: 'img/stages/haeundae-drone.webp', s: 0.19, x: 50, y: 61 } },
     { id: 'songdo', em: '🔥', name: '송도 락·힙합 페스티벌', price: 300, d: '레이저 · 불꽃 · 수만 명의 함성', img: 'img/stages/songdo.webp',
       fit: { s: 0.80, x: 50, y: 92 },
       close: { s: 1.9, head: 10 },
-      drone: { img: 'img/stages/songdo-drone.webp', s: 0.26, x: 50, y: 76 } },
+      drone: { img: 'img/stages/songdo-drone.webp', s: 0.34, x: 50, y: 91 } },
     { id: 'gocheok', em: '🏟️', name: '고척 돔 스타디움', price: 380, d: '돔 안을 가득 채운 응원봉 물결', img: 'img/stages/gocheok.webp',
       fit: { s: 0.62, x: 50, y: 84 },
       close: { s: 1.85, head: 12 },
@@ -35042,11 +35143,15 @@ document.addEventListener('click', function (e) {
     /* v8.41 — 5️⃣ 비브라토 화면의 '자세히' */
     6: {
       name: '비브라토',
-      body: '<div class="rt-info-card"><b>5단계 — 소리에 온기를 넣는 흔들림</b>' +
-        '<p>비브라토는 소리를 <b>일정한 폭으로 규칙적으로</b> 흔드는 기술이에요. 초당 5~6번이 자연스럽고, 폭은 <b>반음 이내</b>가 좋아요. ' +
-        '목을 흔들면 떨림이 되니, 숨을 고르게 내보내며 공명 자리에서 만들어요.</p>' +
-        '<p>① 파바로티 목소리로 펄스를 익히고 → ② BPM·음·16분음표 개수를 정한 뒤 → ③ 시범을 듣고 따라 부르면 ' +
-        '<b>내 비브라토 속도·폭·규칙성과 4동굴 공명표</b>가 나와요.</p></div>'
+      /* v8.43 — 화음 설명 대신 '비브라토 연습법'만. 크게, 읽기 쉽게. */
+      body: '<div class="rt-info-card vb-how"><b>비브라토 연습법</b>' +
+        '<ol class="vb-how-l">' +
+        '<li><b>1</b>내가 부르려는 곡의 <b>BPM</b> 과 같은 BPM으로 설정</li>' +
+        '<li><b>2</b>연습하려는 <b>음</b> 을 설정</li>' +
+        '<li><b>3</b>가수와 같은 톤으로 <b>4회 → 8회 → 16회</b>로 난이도를 높임</li>' +
+        '</ol>' +
+        '<p class="vb-how-note">* 너무 두껍게, 크게 내려고 하는 것보다 <b>전두동 위주의 선명한 소리</b>가 ' +
+        '비브라토를 포함한 기교를 쓰기에 유리합니다.</p></div>'
     }
   };
 
@@ -35079,9 +35184,10 @@ document.addEventListener('click', function (e) {
     if (!window.YHModal) return;
     var n = activeStep();
     var st = STEP[n] || STEP[1];
+    /* v8.43 — 비브라토는 화음 개념 카드(COMMON)를 붙이지 않는다 */
     window.YHModal.open({
       title: '📖 자세히 — ' + st.name,
-      body: st.body + COMMON,
+      body: st.body + (n === 6 ? '' : COMMON),
       ok: '✅ OK',
       cls: 'bounce'
     });
@@ -35871,7 +35977,8 @@ document.addEventListener('click', function (e) {
    ========================================================================== */
 (function () {
   'use strict';
-  var data = {"week":"2026-12-06 기준","checked_at":"2026-12-06","sources":{"billboard":{"name":"Billboard Hot 100","chart_date":"2026-12-05","url":"https://www.billboard.com/charts/hot-100/2026-12-05/"},"uk":{"name":"Official Singles Chart","chart_date":"2026-12-04","url":"https://www.officialcharts.com/charts/singles-chart/20261204/7501/"},"gaon":{"name":"Circle Digital Chart","chart_date":"2026-11-22 ~ 2026-11-28","url":"https://circlechart.kr/page_chart/onoff.circle?hitYear=2026&nationGbn=T&serviceGbn=ALL&targetTime=48&termGbn=week&yearTime=3"},"oricon":{"name":"Oricon Weekly Singles","chart_date":"2026-12-07","url":"https://www.oricon.co.jp/news/2496746/full/"}},"charts":{"billboard":[{"rank":1,"title":"Choosin' Texas","artist":"Ella Langley","youtube":"https://www.youtube.com/watch?v=nUsrYVxrDwI"},{"rank":2,"title":"All I Want For Christmas Is You","artist":"Mariah Carey","youtube":"https://www.youtube.com/watch?v=yXQViqx6GMY"},{"rank":3,"title":"Last Christmas","artist":"Wham!","youtube":"https://www.youtube.com/watch?v=E8gmARGvPlI"},{"rank":4,"title":"Jingle Bell Rock","artist":"Bobby Helms","youtube":"https://www.youtube.com/watch?v=G1YONe2Ix3M"},{"rank":5,"title":"Rockin' Around The Christmas Tree","artist":"Brenda Lee","youtube":"https://www.youtube.com/watch?v=TFsZy9t-qDc"}],"uk":[{"rank":1,"title":"Stop The Wedding!","artist":"Ashe","youtube":"https://www.youtube.com/watch?v=DLV8FpyxZPQ"},{"rank":2,"title":"Last Christmas","artist":"Wham!","youtube":"https://www.youtube.com/watch?v=E8gmARGvPlI"},{"rank":3,"title":"Flower In A Hurricane","artist":"Justice, Tame Impala & SZA","youtube":"https://www.youtube.com/watch?v=5dPwBWvmcbQ"},{"rank":4,"title":"My Body Isn't Ready","artist":"sombr","youtube":"https://www.youtube.com/watch?v=ofywN3NgGqY"},{"rank":5,"title":"All I Want For Christmas Is You","artist":"Mariah Carey","youtube":"https://www.youtube.com/watch?v=yXQViqx6GMY"}],"gaon":[{"rank":1,"title":"꿈꾸던 어른이 되었나요?","artist":"머무르","youtube":"https://www.youtube.com/watch?v=GxChUrrY4bc"},{"rank":2,"title":"NEON","artist":"A2O, A2O LITE","youtube":"https://www.youtube.com/watch?v=D968qfUZMUE"},{"rank":3,"title":"With","artist":"리센느 (RESCENE)","youtube":"https://www.youtube.com/watch?v=pey3E47eSc8"},{"rank":4,"title":"체포하겠어","artist":"아일릿 (ILLIT)","youtube":"https://www.youtube.com/watch?v=V2V9-9VhYJo"},{"rank":5,"title":"기립 (GiiiRIP)","artist":"BIGBANG (빅뱅)","youtube":"https://www.youtube.com/watch?v=4EFxXjiWDOM"}],"oricon":[{"rank":1,"title":"ロックスター様","artist":"≒JOY","youtube":"https://www.youtube.com/watch?v=oRNQ5SLAnjA"},{"rank":2,"title":"THE SIN:PARALLEL WORLD (I Want You/Don't Stop/ILY Season)","artist":"ENHYPEN","youtube":"https://www.youtube.com/watch?v=dE_Ro8Sac2M"},{"rank":3,"title":"笑止千万/勝利のセンタク","artist":"BEYOOOOONDS","youtube":"https://www.youtube.com/watch?v=wBrdUINU51A"},{"rank":4,"title":"SODA SODA","artist":"TWS","youtube":"https://www.youtube.com/watch?v=d1rWv8VeQO0"},{"rank":5,"title":"無限大LOVE!!!","artist":"BUDDiiS","youtube":"https://www.youtube.com/watch?v=SlaxYQ7pe-Q"}]}};
+  /* v8.43 — 차트는 data/worldpop-chart.json 에서 읽는다(파일만 갈아 끼우면 반영) */
+  var data = null;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var ORDER = ['billboard', 'uk', 'gaon', 'oricon'];
@@ -35910,8 +36017,23 @@ document.addEventListener('click', function (e) {
     });
   }
 
+  function load() {
+    if (!$('#wpCard')) return;
+    fetch('data/worldpop-chart.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        data = j;
+        paint();
+        document.dispatchEvent(new CustomEvent('yh:worldpop-chart', { detail: j }));
+      })
+      .catch(function () {
+        var host = $('#wpList');
+        if (host) host.innerHTML = '<li class="wp-row" style="opacity:.75"><span class="wp-tx">' +
+          '<b>차트를 불러오지 못했어요</b><em>연결을 확인하면 다음 실행에 바로 채워져요</em></span></li>';
+      });
+  }
   function init() {
-    if (!$('#wpCard') || !data) return;
+    if (!$('#wpCard')) return;
     var tabs = $('#wpTabs');
     if (tabs) tabs.addEventListener('click', function (e) {
       var b = e.target.closest('[data-c]');
@@ -35919,11 +36041,11 @@ document.addEventListener('click', function (e) {
       cur = b.dataset.c;
       paint();
     });
-    paint();
+    load();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-  window.__WP = { data: data, paint: paint, show: function (c) { cur = c; paint(); } };
+  window.__WP = { get data() { return data; }, paint: paint, show: function (c) { cur = c; paint(); } };
 })();
 </script>
 <!-- v8.23 · 어느 화면에서든 오른쪽 위에서 테마를 바꾼다 -->
@@ -37919,6 +38041,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 <script src="js/hiphop-relations.js"></script>
 <script src="js/v836.js"></script>
 <script src="js/v838.js"></script>
+<script src="js/v843.js"></script>
 <script>
 /* =====================================================================
    v8.35 · 오늘의 읽을거리 (📰 월드팝 신문 · 🎼 음악 상식) · 🌐 힙합 관계도 · 🔥 심화 리듬
@@ -37981,7 +38104,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
     var date = $('#yh35ReadDate');
     if (date) {
       var d = new Date();
-      date.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 · 매일 2칸';
+      date.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 · 매일 3칸';   /* v8.43 — 차트인 분석 포함 3칸 */
     }
   }
   function openNews(id) {
@@ -38535,6 +38658,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 <link rel="stylesheet" href="css/v836.css">
 <link rel="stylesheet" href="css/v838.css">
 <link rel="stylesheet" href="css/v840.css">
+<link rel="stylesheet" href="css/v843.css">
 <style id="v840close">
 /* v8.40 — ‘가까이’ 전용 배경(화성: 우주복 관객). url 은 이 문서(index.html) 기준으로 풀린다 */
 .pf-stage.pf-band[data-cam="close"] .pf-bg{background-image:var(--st-close,var(--st-bg))}
