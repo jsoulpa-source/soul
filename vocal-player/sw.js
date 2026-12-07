@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.43 · 새 싱어 3종 · 나기 모션 · 골든 아우라 · 기사 넘김 · 차트인 분석)
+/* 연호 스튜디오 — 서비스워커 (v8.43 r5 · 새 싱어 3종 표정·손짓 루프 · 관계도 삭제 · 골든 아우라 · 기사 넘김)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.43-2026-12-08-singers3-aura-column';
+const CACHE = 'yh-studio-v8.43-2026-12-08-singers3-aura-column-r5';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -86,7 +86,6 @@ const V835 = [
   /* v8.38 — 이든·세라 루프 재제작본과 로아·연희 새 루프는 캐릭터를 고를 때 받는다
      (설치 때 4MB 를 더 받지 않게 미리 받기 목록에는 넣지 않는다) */
   'data/worldpop-newspaper.json',
-  'data/hiphop-relations.json',
   'data/music-history-series.json',
   'data/rhythm-advanced-patterns.json',
   /* v8.43 — 이비가 파일만 갈아 끼우면 바로 반영되는 데이터 3종 */
