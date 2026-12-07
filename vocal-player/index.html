@@ -5789,6 +5789,10 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .shop-legend .sl-coin{font-size:11.5px; font-weight:900; color:#7a4d05; background:linear-gradient(140deg,#fff6dc,#fde3a2);
   border:1px solid #efcf85; border-radius:999px; padding:5px 10px}
 .shop-legend .sl-n{font-size:10px; font-weight:800; color:#9d8fb8}
+/* v8.37 — 전체 해금 안내 띠 */
+.shop-unlockbar{margin:8px 0 2px; padding:9px 11px; border-radius:12px; font-size:10.5px; font-weight:800;
+  line-height:1.5; color:#6b3e00; background:linear-gradient(135deg,#fff8e1,#ffe9b8); border:1px dashed #e0b25a}
+.shop-unlockbar b{display:block; font-size:11px; font-weight:900; color:#8a5300; margin-bottom:1px}
 
 /* ---------- 🥁 리듬 — 단계 정리 · 팝업 · 전환 ---------- */
 .rt-substeps{display:grid; grid-template-columns:1fr 1fr; gap:6px}
@@ -8160,7 +8164,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.36</span>
+      <span class="buildtag" id="buildTag">v8.37</span>
     </div>
   </header>
 
@@ -8598,10 +8602,10 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
         <button class="wp-tab" type="button" data-c="oricon" role="tab" aria-selected="false">오리콘</button>
       </div>
       <ol class="wp-list" id="wpList"></ol>
-      <!-- v8.35 · 📰 오늘의 음악 기사 — 1900년대 미국 신문 지면 팝업 (영/한 토글) -->
+      <!-- v8.35 · 📰 오늘의 음악 기사 — 1900년대 미국 신문 지면 팝업 (v8.37 한글 우선 + 원문 링크) -->
       <button class="yh35-wpnews" id="yh35WpNews" type="button">
         <span class="em" aria-hidden="true">📰</span>
-        <span class="tx"><b>오늘의 음악 기사</b><span>1900년대 신문 지면으로 읽기 · 영어 원문 / 한글 번역</span></span>
+        <span class="tx"><b>오늘의 음악 기사</b><span>오늘 자 해외 음악 뉴스 · 한글 요약 + 원문 링크</span></span>
         <span class="go">열기 →</span>
       </button>
       <div class="wp-foot"><a id="wpSrc" href="https://www.billboard.com/charts/hot-100/" target="_blank" rel="noopener">차트 출처 ↗</a><span>▶ 누르면 유튜브</span></div>
@@ -8609,7 +8613,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.25 · 📚 데일리 v9 · 🎤 실제 가수 클립 · 🔁 다시 듣기</div>
+    <div class="hm-foot">v8.37 · 📚 데일리 v9 · 🎤 실제 가수 클립 · 🔁 다시 듣기</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -13244,9 +13248,49 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (!AC) return null;
       try { sfxCtx = new AC(); } catch (e) { return null; }
     }
-    if (sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
+    if (sfxCtx.state === 'suspended') { try { sfxCtx.resume(); } catch (e) { /* noop */ } }
     return sfxCtx;
   }
+
+  /* =====================================================================
+     v8.37 — 🔇 홈으로 나갈 때 남은 소리 한 번에 끊기
+     · 통기타 플럭(버튼 소리)·기타 크런치의 오실레이터/버퍼를 붙잡아 두었다가
+       홈에 도착한 순간 stop(0) 으로 끝낸다 (플레이어 → 홈에서 '딴' 소리 남던 문제).
+     · 화면에 떠 있던 <audio>/<video> 중 소리 나는 것도 함께 멈춘다.
+     ===================================================================== */
+  const sfxLive = new Set();
+  function sfxTrack(n) {
+    if (!n) return n;
+    try {
+      sfxLive.add(n);
+      n.addEventListener('ended', function () { sfxLive.delete(n); });
+    } catch (e) { /* noop */ }
+    return n;
+  }
+  function stopAllSfx() {
+    sfxLive.forEach(function (n) {
+      try { n.stop(0); } catch (e) { /* noop */ }
+      try { n.disconnect(); } catch (e) { /* noop */ }
+    });
+    sfxLive.clear();
+  }
+  function hushMedia() {
+    const els = document.querySelectorAll('audio, video');
+    for (let i = 0; i < els.length; i++) {
+      const m = els[i];
+      if (!m) continue;
+      /* 홈 캐릭터의 무음 루프 영상은 움직임이라 그대로 둔다 */
+      if (m.tagName === 'VIDEO' && m.muted) continue;
+      try { if (!m.paused) m.pause(); } catch (e) { /* noop */ }
+    }
+  }
+  function hushAllAudio() {
+    try { stopAllSfx(); } catch (e) { /* noop */ }
+    try { if (window.YH_SFX && YH_SFX.stopAll) YH_SFX.stopAll(); } catch (e) { /* noop */ }
+    try { hushMedia(); } catch (e) { /* noop */ }
+  }
+  /* 다른 스크립트(홈·뒤로가기)에서도 부를 수 있게 */
+  window.YH_HUSH = hushAllAudio;
 
   /* =====================================================================
      v6.1 · UI 효과음 — 맑은 스틸 스트링 통기타 플럭 (순차 아르페지오)
@@ -13312,6 +13356,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         o.type = 'sine'; o.frequency.value = f * pair[0];
         g.gain.value = pair[1];
         o.connect(g); g.connect(lp);
+        sfxTrack(o);
         o.start(t); o.stop(t + 0.15);
       });
       /* 말렛이 나무를 닿는 아주 짧은 어택 */
@@ -13323,6 +13368,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       const ng = ctx.createGain(); ng.gain.value = 0.22;
       ns.connect(nf); nf.connect(ng); ng.connect(lp);
       lp.connect(out); out.connect(ctx.destination);
+      sfxTrack(ns);
       ns.start(t); ns.stop(t + 0.02);
     } catch (e) { /* noop */ }
   }
@@ -13453,6 +13499,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2100; f.Q.value = 1.1;
         const g = ctx.createGain(); g.gain.value = amp;
         src.connect(f); f.connect(g); g.connect(shaper);
+        sfxTrack(src);
         src.start(t);
       }
 
@@ -13499,6 +13546,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
           }
           g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
           osc.connect(g); g.connect(shaper);
+          sfxTrack(osc);
           osc.start(t); osc.stop(t + dur + 0.02);
         });
         if (lfo) { lfo.start(t); lfo.stop(t + dur + 0.02); }
@@ -13990,7 +14038,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v5.2 — LRC 붙여넣기 시트에서는 '뾱' 없이 조용하게 (붙여넣고 적용하는 동안 거슬리지 않게) */
     '#pasteSheet, #pasteOpen, #pasteOpenSm, ' +
     /* v7.5 — 리듬·싱크·OTL 탭 패드에서는 '뾱' 없이 박자 소리만 (박이 묻히지 않게) */
-    '.rap-pad, .rap-dock, .sm-pad, #rapThumbPad, .tl2';
+    '.rap-pad, .rap-dock, .sm-pad, #rapThumbPad, .tl2, ' +
+    /* v8.37 — 홈으로 나가는 버튼은 '딴' 소리 없이 조용히 (플레이어 → 홈에 기타 소리가 남던 문제) */
+    '#homeBtn, #studioBack, #dlHomeBtn, #rtHomeBtn, #rtLHome, #hxHomeBtn, #pdHomeBtn, #rapHomeBtn, #profClose';
   function isDrumTrigger(t) {
     return !!(t && t.closest && t.closest(NO_POP_SEL));
   }
@@ -14123,6 +14173,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     setVocalMode, cycleVocalMode, vocalCut: makeVocalCut, makeVocalCut, detectMonoLike,
     vocal: () => state.vocalMode,
     setVibOn, setSfxOn, playPop, playGuitarPluck, daeng,
+    hush: hushAllAudio, stopSfx: stopAllSfx,
     speed: () => state.speed, key: () => state.key, offset: () => state.offset,
     saveSongNow, openSaved, deleteSaved, refreshRecent, recent: () => recentSongs.slice(),
     abCheck,
@@ -15176,6 +15227,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     nbStop();
     hideLevelUp();
     pauseVocal();
+    try { if (window.YH_HUSH) window.YH_HUSH(); } catch (e) { /* noop */ }   /* v8.37 — 버튼 플럭·크런치·미디어까지 남김없이 */
     const h = $('#homeScreen'); if (h) h.hidden = false;
     const r = $('#rhythmRoot'); if (r) r.hidden = true;
   }
@@ -31894,6 +31946,13 @@ document.addEventListener('click', function (e) {
   /* ==================================================================
      🛍️ 무대 · 조명 · 밴드 상태
      ================================================================== */
+  /* ==================================================================
+     🎁 v8.37 — 무대 · 밴드 · 조명 전체 임시 해금 (정현호 님 요청)
+     "무대 체크해야 되니까 당분간은 나만 모든 무대 밴드 멤버 조명 해금 해줘"
+     · true  : 가격·코인과 상관없이 모든 무대(8) · 조명(4) · 밴드 멤버(5)를 바로 쓴다.
+     · false : 원래대로 코인을 모아 사고 장착하는 규칙으로 돌아간다 (다시 잠글 때).
+     ================================================================== */
+  var SHOP_UNLOCK_ALL = true;
   /* v8.6 — 🛸 드론샷 배경(무대 중심을 화면 정중앙에 맞춰 자른 원경)과 인물 크기(s)
      v8.7 — 무대별로 인물이 설 자리(fit: s·x·y)와 드론샷 자리(drone: x·y)를 함께 적는다 */
   var STAGE_LIST = [
@@ -31955,7 +32014,9 @@ document.addEventListener('click', function (e) {
     if (SDB.own.stage.indexOf('yeonnam') < 0) SDB.own.stage.push('yeonnam');
     if (SDB.own.stage.indexOf(SDB.eq.stage) < 0) SDB.eq.stage = 'yeonnam';
     if (SDB.own.light.indexOf('basic') < 0) SDB.own.light.push('basic');
-    SDB.eq.members = SDB.eq.members.filter(function (id) { return SDB.own.member.indexOf(id) >= 0; });
+    SDB.eq.members = SDB.eq.members.filter(function (id) {
+      return SDB.own.member.indexOf(id) >= 0 || (SHOP_UNLOCK_ALL && !!findIn(BAND, id));
+    });
   })();
   function saveShop() { try { localStorage.setItem(SHOP_KEY, JSON.stringify(SDB)); } catch (e) { /* noop */ } }
 
@@ -31965,6 +32026,15 @@ document.addEventListener('click', function (e) {
     return null;
   }
   function owns(kind, id) { return (SDB.own[kind] || []).indexOf(id) >= 0; }
+  /* v8.37 — 임시 해금까지 보태 "지금 쓸 수 있는가" */
+  function usable(kind, id) {
+    if (owns(kind, id)) return true;
+    if (!SHOP_UNLOCK_ALL) return false;
+    if (kind === 'member') return !!findIn(BAND, id);
+    if (kind === 'stage') return !!findIn(STAGE_LIST, id);
+    if (kind === 'light') return !!findIn(LIGHT_LIST, id);
+    return false;
+  }
   function stageDef() { return findIn(STAGE_LIST, SDB.eq.stage) || STAGE_LIST[0]; }
   function lightDef() { return findIn(LIGHT_LIST, SDB.eq.light) || LIGHT_LIST[0]; }
   /* v8.6 · 무대 배경 변수 — 일반 사진 + 🛸 드론샷 원경 사진과 인물 크기 */
@@ -32388,13 +32458,16 @@ document.addEventListener('click', function (e) {
   }
   function shopBody() {
     var bal = coinTotal();
+    var unlockBar = SHOP_UNLOCK_ALL
+      ? '<div class="shop-unlockbar" role="note"><b>🎁 전체 해금 기간</b> 무대 8 · 조명 4 · 밴드 5명을 코인 없이 바로 세워 볼 수 있어요.</div>'
+      : '';
     var tabs = [['stage', '🏟️ 무대'], ['light', '💡 조명'], ['member', '🎸 밴드 멤버']].map(function (t) {
       return '<button class="shop-tab' + (SHOP_TAB === t[0] ? ' on' : '') + '" type="button" data-shop="tab" data-k="' + t[0] + '">' + t[1] + '</button>';
     }).join('');
     var inner = '';
     if (SHOP_TAB === 'member') {
       inner = BAND.map(function (b) {
-        var own = owns('member', b.id);
+        var own = usable('member', b.id);
         var eq = SDB.eq.members.indexOf(b.id) >= 0;
         var btn;
         if (eq) btn = '<button class="sm-b eq" type="button" data-shop="uneq" data-k="member" data-id="' + b.id + '">✓ 무대에 있음</button>';
@@ -32414,7 +32487,7 @@ document.addEventListener('click', function (e) {
     } else {
       var list = SHOP_TAB === 'stage' ? STAGE_LIST : LIGHT_LIST;
       inner = '<div class="shop-grid">' + list.map(function (it) {
-        var own = owns(SHOP_TAB, it.id);
+        var own = usable(SHOP_TAB, it.id);
         var eq = SDB.eq[SHOP_TAB] === it.id;
         var btn;
         if (eq) btn = '<button class="shop-b eq" type="button" data-shop="uneq" data-k="' + SHOP_TAB + '" data-id="' + it.id + '">✓ 사용 중</button>';
@@ -32430,7 +32503,7 @@ document.addEventListener('click', function (e) {
       }).join('') + '</div>';
     }
     return '<div class="shop-legend"><span class="sl-n">' + (SHOP_TAB === 'member' ? '영입한 멤버는 무대에 함께 서요' : '무대·조명은 한 번에 하나') + '</span>' +
-      '<span class="sl-coin">🎵 ' + bal + '</span></div>' +
+      '<span class="sl-coin">🎵 ' + bal + '</span></div>' + unlockBar +
       '<div class="pf-card"><div class="shop-tabs">' + tabs + '</div>' + inner +
       '<p class="shop-hint">🎵 코인은 랩 박자 훈련소 · 사전 레벨 테스트 · 데일리 레슨으로 쌓여요.<br>' +
       '이미 한 기록도 소급해서 들어갔어요. 밴드 멤버는 최대 5명까지 무대에 세울 수 있어요.' +
@@ -32612,6 +32685,8 @@ document.addEventListener('click', function (e) {
   function shopBuy(kind, id) {
     var it = kind === 'member' ? bandOf(id) : findIn(kind === 'stage' ? STAGE_LIST : LIGHT_LIST, id);
     if (!it || owns(kind, id)) return;
+    /* v8.37 — 해금 기간에는 사지 않고 바로 장착한다 */
+    if (SHOP_UNLOCK_ALL && usable(kind, id)) { shopEquip(kind, id); return; }
     var bal = coinTotal();
     if (bal < it.price) { toast('🎵 코인이 ' + (it.price - bal) + '개 모자라요 — 연습하면 쌓여요!'); return; }
     SDB.spent += it.price;
@@ -32628,7 +32703,7 @@ document.addEventListener('click', function (e) {
     refreshModal();
   }
   function shopEquip(kind, id) {
-    if (!owns(kind, id)) return;
+    if (!usable(kind, id)) return;
     if (kind === 'member') {
       if (SDB.eq.members.indexOf(id) >= 0) return;
       if (SDB.eq.members.length >= 5) { toast('무대에는 5명까지 설 수 있어요'); return; }
@@ -33173,6 +33248,15 @@ document.addEventListener('click', function (e) {
     if (!el || el.hidden) return false;
     return el.getClientRects().length > 0;
   }
+  /* 여러 개 중 하나라도 떠 있는지 (읽을거리 시트는 3종이 겹쳐 있을 수 있다) */
+  function anyVis(sel) {
+    var list = document.querySelectorAll(sel);
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el && !el.hidden && el.getClientRects().length) return true;
+    }
+    return false;
+  }
   function rapState() {
     try { if (window.VP && VP.rap && VP.rap.state) return VP.rap.state(); } catch (e) { /* noop */ }
     return null;
@@ -33180,9 +33264,13 @@ document.addEventListener('click', function (e) {
 
   /* ---------------- 지금 화면 ---------------- */
   function key() {
+    /* v8.37 — 📰 월드팝 기사 지면이 떠 있으면 뒤로가기는 그 지면부터 닫는다 */
+    if (document.querySelector('.yhnp-backdrop')) return 'news';
     /* v8.31 — 어떤 팝업이 떠 있어도 뒤로가기 한 번이면 그 팝업부터 닫힌다 */
     if (vis('#cmMask')) return 'cm';
     if (window.YHModal && YHModal.isOpen && YHModal.isOpen()) return 'modal';
+    /* v8.37 — 📰·🎼·🌐 읽을거리 시트도 한 겹으로 센다 */
+    if (anyVis('.yh35-sheet')) return 'sheet';
     if (vis('#profRoot')) return 'profile';
     if (vis('#rapRoot')) {
       var st = rapState() || {};
@@ -33202,14 +33290,15 @@ document.addEventListener('click', function (e) {
     if (vis('#harmonyRoot')) return 'harmony';
     if (vis('#produceRoot')) return 'produce';
     if (vis('#labw')) return 'lab';
-    if (vis('#studioView')) return 'studio';
-    /* v8.33 — 플레이어(곡 고르기·연습)도 한 화면으로 센다. 여기서 뒤로 = 홈 */
+    /* v8.37 — 플레이어가 열려 있으면 스튜디오(#studioView)가 남아 있어도 '플레이어'다.
+       (자유 연습실 → 플레이어로 들어온 뒤 뒤로가기가 스튜디오로 가던 길을 바로잡음) */
     var hs = $('#homeScreen');
     if (hs && hs.hidden) return 'player';
+    if (vis('#studioView')) return 'studio';
     return 'home';
   }
   function depth(k) {
-    if (k === 'cm' || k === 'modal') return 9;
+    if (k === 'cm' || k === 'modal' || k === 'news' || k === 'sheet') return 9;
     if (k && k.indexOf('daily:') === 0) return 2;
     if (!k || k === 'home') return 0;
     if (k === 'studio' || k === 'profile' || k === 'daily' || k === 'rhythm' ||
@@ -33255,6 +33344,19 @@ document.addEventListener('click', function (e) {
   }
   function closeTh() { if (vis('#dlV9ThModal')) clickSel('#dlV9ThX'); }
   function closeCm() { try { if (window.YHCM) YHCM.close(); } catch (e) { /* noop */ } }
+  /* v8.37 — 📰 월드팝 기사 지면 · 읽을거리 시트 닫기 */
+  function closeNews() { try { if (window.YHNewspaper && YHNewspaper.close) YHNewspaper.close(); } catch (e) { /* noop */ } }
+  function closeSheetTop() {
+    var list = document.querySelectorAll('.yh35-sheet');
+    for (var i = list.length - 1; i >= 0; i--) {
+      var el = list[i];
+      if (!el || el.hidden || !el.getClientRects().length) continue;
+      var x = el.querySelector('.yh35-x');
+      if (x) { try { x.click(); } catch (e) { /* noop */ } }
+      else el.hidden = true;
+      return;
+    }
+  }
   /* 리듬·화음·프로듀싱·데일리처럼 화면을 덮는 연습장을 닫는다 */
   function hideRoots() {
     try { if (window.VP && VP.rhythm && VP.rhythm.stop) VP.rhythm.stop(); } catch (e) { /* noop */ }
@@ -33269,6 +33371,8 @@ document.addEventListener('click', function (e) {
     if (!k) return;
     if (k === 'cm') { closeCm(); return; }
     if (k === 'modal') { try { if (window.YHModal) YHModal.close(); } catch (e) { /* noop */ } return; }
+    if (k === 'news') { closeNews(); return; }
+    if (k === 'sheet') { closeSheetTop(); return; }
     if (k === 'daily:stat') { closeCal(); closeTh(); closeStart(); closeCeleb(); closePlay(); return; }
     if (k === 'daily:cal') { closeStat(); closeTh(); closeStart(); closeCeleb(); closePlay(); return; }
     if (k === 'daily:theory') { closeStat(); closeCal(); closeStart(); closeCeleb(); return; }
@@ -33349,6 +33453,39 @@ document.addEventListener('click', function (e) {
     /* 우리가 부른 history 이동은 무시 */
     if (expecting > 0) { expecting--; last = key(); arm(); return; }
 
+    /* v8.37 — 팝업·프로필을 닫고 홈까지 내려왔으면 스택도 홈 하나로 맞춘다.
+       (예전엔 스택이 ['home','player','profile'] 처럼 남아, 홈에서 누른 뒤로가기가 한 번씩 먹히지 않았다) */
+    function settleHome() {
+      last = key();
+      if (last === 'home') stack = ['home'];
+    }
+
+    /* v8.37 — 겹쳐 뜬 팝업(기사 지면·컬러 시트·공용 팝업·읽을거리 시트)은 뒤로가기 한 번에 닫는다.
+       예전엔 스택만 만지고 팝업을 닫지 않아 기사에서 갤럭시 백키가 먹지 않았다. */
+    var cur = key();
+    if (cur === 'news' || cur === 'cm' || cur === 'modal' || cur === 'sheet') {
+      arm();
+      goTo(cur);
+      settleHome();
+      return;
+    }
+    /* v8.37 — 내 프로필도 뒤로가기 한 번에 닫힌다 (플레이어 위에 떠 있을 때는 플레이어로) */
+    if (cur === 'profile') {
+      arm();
+      closeProf();
+      settleHome();
+      return;
+    }
+
+    /* v8.37 — 플레이어(곡 고르기·연습·하위 패널)에서 뒤로가기 = 홈.
+       ?go=player 로 바로 들어와 스택이 ['player'] 하나뿐이던 때도 '종료' 안내 대신 홈으로 간다. */
+    if (cur === 'player') {
+      arm();
+      goTo('home');
+      settleHome();
+      return;
+    }
+
     /* 홈에서 한 번 더 → 종료 */
     if (stack.length <= 1) {
       if (Date.now() - exitAt < 2600) {
@@ -33377,7 +33514,8 @@ document.addEventListener('click', function (e) {
 
   function init() {
     last = key();
-    stack = [last];
+    /* v8.37 — ?go=player 처럼 다른 화면에서 시작해도 뒤로가기의 밑바닥은 홈 */
+    stack = (last && last !== 'home') ? ['home', last] : [last];
     try { history.replaceState(GUARD, ''); } catch (e) { /* noop */ }
     arm();
     setInterval(tick, 120);
@@ -34560,8 +34698,22 @@ document.addEventListener('click', function (e) {
 (function () {
   'use strict';
   if (window.YH_SFX) return;
-  var A = { ctx: null, bus: null, last: {}, buf: {}, dec: null, off: false, failed: false };
+  var A = { ctx: null, bus: null, last: {}, buf: {}, dec: null, off: false, failed: false, live: null };
   try { A.off = localStorage.getItem('yhSfxOff') === '1'; } catch (e) { /* noop */ }
+  /* v8.37 — 울리는 샘플을 붙잡아 두었다가 필요할 때 한 번에 끊는다 */
+  function track(n) {
+    if (!A.live) A.live = new Set();
+    try { A.live.add(n); n.addEventListener('ended', function () { A.live.delete(n); }); } catch (e) { /* noop */ }
+    return n;
+  }
+  function stopAll() {
+    if (!A.live) return;
+    A.live.forEach(function (n) {
+      try { n.stop(0); } catch (e) { /* noop */ }
+      try { n.disconnect(); } catch (e) { /* noop */ }
+    });
+    A.live.clear();
+  }
 
   function ctx() {
     if (A.ctx) { if (A.ctx.state === 'suspended') { try { A.ctx.resume(); } catch (e) { /* noop */ } } return A.ctx; }
@@ -34603,6 +34755,7 @@ document.addEventListener('click', function (e) {
     var s = c.createBufferSource();
     s.buffer = b;                     /* 모노 → 좌우 동일하게 재생 */
     s.connect(A.bus);
+    track(s);
     try { s.start(0); } catch (e) { return false; }
     return true;
   }
@@ -34619,6 +34772,7 @@ document.addEventListener('click', function (e) {
     g.gain.exponentialRampToValueAtTime(0.03, t + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.30);
     o.connect(g); g.connect(lp); lp.connect(A.bus);
+    track(o);
     try { o.start(t); o.stop(t + 0.34); } catch (e) { return false; }
     return true;
   }
@@ -34648,6 +34802,7 @@ document.addEventListener('click', function (e) {
 
   window.YH_SFX = {
     play: play,
+    stopAll: stopAll,
     on: function () { return !A.off; },
     toggle: function () {
       A.off = !A.off;
@@ -36460,7 +36615,7 @@ html[data-theme="vip"] .vb-steps span{color:#d9cdf5}
   <div class="yh35-sheet-card wide" role="dialog" aria-modal="true" aria-label="오늘의 음악 기사">
     <div class="yh35-sheet-hd">
       <b>📰 오늘의 음악 기사</b>
-      <span>월드팝 가제트 · 1900년대 지면</span>
+      <span>월드팝 가제트 · 한글 요약 · 원문 링크</span>
       <button class="yh35-x" id="yh35NewsX" type="button" aria-label="닫기">×</button>
     </div>
     <div class="yh35-sheet-bd" id="yh35NewsList"><p class="yh35-miss">불러오는 중…</p></div>
