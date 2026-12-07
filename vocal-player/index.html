@@ -16647,6 +16647,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <button class="hx-btn" id="hxP1Hold" type="button" aria-pressed="false">🔁 계속 들으며 맞추기</button>
       </div>
       <div class="hx-fb" id="hxP1Fb">레벨이 올라가도 좋아요 — 지금은 <b>도(C4)</b>부터!</div>
+      <!-- v8.41 — 음정 카드를 없앴으니, 마이크로 확인하는 길은 집중 모드로 남겨 둔다 -->
+      <button class="hx-btn pink" id="hxP1Test" type="button">🎤 따라 부르기 테스트 — 집중 모드</button>
       <div class="rt-nextrow"><button class="rt-navcard next only" type="button" data-next="2"><b>다음 →</b><span>2 · 🛡️ 3도·5도 화음</span></button></div>
     </div>
 
@@ -19018,6 +19020,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
     /* v5.0 — 집중 팝아웃 · 테스트 */
     on('#hxFocusClose', 'click', () => closeFocus());
+    on('#hxP1Test', 'click', () => openFocus());
     on('#hxP2Test', 'click', () => openFocus());
     on('#hxP3Test', 'click', () => openFocus());
     on('#hxP5Test', 'click', melFollow);
