@@ -1,0 +1,522 @@
+/* ==========================================================================
+   연호 스튜디오 v8.43 — 🎨 디자인 · 캐릭터 · UI 개편
+     ① 새 싱어 3종(쿼카 · 미코 · 마크) 무대 카드 보정
+     ② 나기 루프(영상) 교체에 맞춘 폴백 율동
+     ③ 캐릭터 미리보기 카드 화질(고해상도 · 누끼 경계)
+     ④ 드론샷 · 폴드 '가까이' 듀엣
+     ⑤ 5축 완주 — 황금빛 스포트라이트 · 골든 아우라
+     ⑥ 「오늘의 기사」 스와이프 · 책장 넘김 · 종이 소리
+     ⑦ 차트인 분석 칼럼
+     ⑧ 비브라토 세부 세팅 · 결과지 피드백 · 집중 팝업
+   ========================================================================== */
+
+/* ==========================================================================
+   ⑤ 5축 완주 — 골든 아우라
+   · 오늘 데일리 5축(음정·화음·리듬·발성·세계관)을 모두 끝내면
+     홈·프로필·데일리 무대의 캐릭터 뒤가 황금빛 스포트라이트로 바뀐다.
+   · js/v843.js 가 <html data-ax5="gold"> 를 켜고 끈다.
+   ========================================================================== */
+.ax5-aura{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  opacity:0; transition:opacity .9s ease; overflow:hidden; border-radius:inherit;
+  --ax5-a:255,205,110; --ax5-b:226,160,58;
+}
+html[data-ax5="gold"] .ax5-aura{opacity:1}
+
+/* ① 빛줄기 — 아래(캐릭터 발밑)에서 위로 퍼지는 부채꼴 */
+.ax5-aura i.rays{
+  position:absolute; left:50%; bottom:-14%; width:190%; height:190%;
+  transform:translateX(-50%);
+  background:
+    repeating-conic-gradient(from 0deg at 50% 88%,
+      rgba(var(--ax5-a),.20) 0deg 2.4deg,
+      rgba(var(--ax5-a),0) 2.2deg 9deg);
+  -webkit-mask-image:radial-gradient(60% 55% at 50% 88%, #000 0 26%, rgba(0,0,0,.55) 48%, transparent 72%);
+          mask-image:radial-gradient(60% 55% at 50% 88%, #000 0 26%, rgba(0,0,0,.55) 48%, transparent 72%);
+  mix-blend-mode:screen;
+  animation:ax5spin 46s linear infinite;
+}
+@keyframes ax5spin{to{transform:translateX(-50%) rotate(360deg)}}
+
+/* ② 바닥 후광 — 캐릭터가 딛고 선 자리에 깔리는 금빛 웅덩이 */
+.ax5-aura i.glow{
+  position:absolute; left:50%; bottom:2%; width:96%; height:62%;
+  transform:translateX(-50%);
+  background:
+    radial-gradient(ellipse at 50% 78%,
+      rgba(var(--ax5-a),.55) 0%,
+      rgba(var(--ax5-b),.30) 26%,
+      rgba(var(--ax5-b),.10) 48%,
+      transparent 70%);
+  filter:blur(5px);
+  mix-blend-mode:screen;
+  animation:ax5breathe 5.2s ease-in-out infinite;
+}
+@keyframes ax5breathe{0%,100%{opacity:.78; transform:translateX(-50%) scale(1)}
+  50%{opacity:1; transform:translateX(-50%) scale(1.045)}}
+
+/* ③ 위에서 내리쬐는 스포트라이트 — 머리 위 한 줄기 */
+.ax5-aura i.beam{
+  position:absolute; left:50%; top:-6%; width:56%; height:70%;
+  transform:translateX(-50%);
+  background:linear-gradient(to bottom, rgba(var(--ax5-a),.20), rgba(var(--ax5-a),.05) 58%, transparent 88%);
+  -webkit-clip-path:polygon(38% 0, 62% 0, 96% 100%, 4% 100%);
+          clip-path:polygon(38% 0, 62% 0, 96% 100%, 4% 100%);
+  mix-blend-mode:screen;
+  animation:ax5beam 7s ease-in-out infinite;
+}
+@keyframes ax5beam{0%,100%{opacity:.55} 50%{opacity:.95}}
+
+/* ④ 반짝임 — 아주 느리게 떠오르는 금가루 */
+.ax5-aura i.spark{
+  position:absolute; inset:0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 22% 62%, rgba(255,236,190,.95), transparent 60%),
+    radial-gradient(1.4px 1.4px at 41% 47%, rgba(255,224,160,.9), transparent 60%),
+    radial-gradient(1.8px 1.8px at 63% 55%, rgba(255,240,200,.95), transparent 60%),
+    radial-gradient(1.3px 1.3px at 78% 40%, rgba(255,228,168,.85), transparent 60%),
+    radial-gradient(1.5px 1.5px at 55% 30%, rgba(255,238,196,.9), transparent 60%),
+    radial-gradient(1.2px 1.2px at 33% 26%, rgba(255,226,166,.8), transparent 60%),
+    radial-gradient(1.4px 1.4px at 86% 66%, rgba(255,232,180,.8), transparent 60%);
+  animation:ax5spark 9s linear infinite;
+}
+@keyframes ax5spark{
+  0%{opacity:.25; transform:translateY(6px) scale(.98)}
+  50%{opacity:.9; transform:translateY(-4px) scale(1.02)}
+  100%{opacity:.25; transform:translateY(-14px) scale(.98)}
+}
+
+/* 밝은 테마에서는 금빛이 사진을 뿌옇게 만들지 않게 조금 눌러 준다 */
+html[data-theme="light"] .ax5-aura{--ax5-a:255,198,86; --ax5-b:214,140,32}
+html[data-theme="light"] .ax5-aura i.rays{mix-blend-mode:normal; opacity:.5}
+
+/* 골든 아우라가 켜진 무대 — 캐릭터·밴드는 아우라보다 위에 선다
+   (position 은 건드리지 않는다. 이미 absolute 인 것들의 z-index 만 올린다) */
+html[data-ax5="gold"] .pf-stage > .pf-cam,
+html[data-ax5="gold"] .pf-stage > .pf-lights,
+html[data-ax5="gold"] .pf-stage > .pf-camtog{z-index:1}
+html[data-ax5="gold"] .dlv9-stage > .dlv9-char,
+html[data-ax5="gold"] .dlv9-stage > .dlv9-pop,
+html[data-ax5="gold"] .dlv9-stage > .dlv9-tip{position:relative; z-index:1}
+/* 골든 아우라일 때 무대 테두리도 은은한 금빛으로 */
+html[data-ax5="gold"] .hm-stagewin,
+html[data-ax5="gold"] .pf-stage{box-shadow:0 0 0 1px rgba(226,180,96,.55), 0 22px 46px -30px rgba(226,180,96,.85)}
+html[data-ax5="gold"] #dlV9Gold{filter:drop-shadow(0 0 8px rgba(255,214,130,.9))}
+
+/* 5축 완주 배지 — 아우라가 켜지면 홈 무대 위에 한 번 떠오른다 */
+.ax5-badge{
+  position:absolute; left:12px; bottom:11px; transform:translateY(-4px);
+  z-index:3; display:flex; align-items:center; gap:5px;
+  padding:4px 10px 5px; border-radius:999px;
+  font-size:10px; font-weight:900; letter-spacing:-.02em; color:#3a2704;
+  background:linear-gradient(140deg,#ffe8ae,#e3b355 60%,#f6d98f);
+  border:1px solid rgba(255,244,214,.8);
+  box-shadow:0 8px 18px -10px rgba(226,180,96,.95);
+  opacity:0; transition:opacity .5s ease, transform .5s ease;
+}
+html[data-ax5="gold"] .ax5-badge{opacity:1; transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  .ax5-aura i{animation:none !important}
+  .ax5-aura{transition:none}
+}
+
+/* ==========================================================================
+   ⑥ 「오늘의 기사」 — 페이지 넘김 · 스와이프
+   ========================================================================== */
+.yhnp-paper{position:relative; transform-style:preserve-3d; will-change:transform}
+.yhnp-paper.turn-next{animation:yhnpTurnNext .42s cubic-bezier(.34,.02,.3,1) both}
+.yhnp-paper.turn-prev{animation:yhnpTurnPrev .42s cubic-bezier(.34,.02,.3,1) both}
+@keyframes yhnpTurnNext{
+  0%{transform:perspective(1400px) rotateY(0) translateX(0); opacity:1; filter:brightness(1)}
+  35%{transform:perspective(1400px) rotateY(-13deg) translateX(-8%) scale(.985); opacity:.92; filter:brightness(1.06)}
+  100%{transform:perspective(1400px) rotateY(-22deg) translateX(-16%) scale(.97); opacity:0; filter:brightness(.92)}
+}
+@keyframes yhnpTurnPrev{
+  0%{transform:perspective(1400px) rotateY(0) translateX(0); opacity:1}
+  35%{transform:perspective(1400px) rotateY(13deg) translateX(8%) scale(.985); opacity:.92; filter:brightness(1.06)}
+  100%{transform:perspective(1400px) rotateY(22deg) translateX(16%) scale(.97); opacity:0}
+}
+.yhnp-paper.turn-in{animation:yhnpTurnIn .34s cubic-bezier(.2,.8,.3,1) both; transform-origin:0% 50%}
+@keyframes yhnpTurnIn{
+  0%{transform:perspective(1400px) rotateY(16deg) translateX(9%) scale(.975); opacity:0}
+  100%{transform:perspective(1400px) rotateY(0) translateX(0) scale(1); opacity:1}
+}
+
+/* 넘기는 곳 — 지면 아래 고정 띠 */
+.yhnp-pager{
+  position:sticky; bottom:0; display:flex; align-items:center; gap:8px;
+  margin:14px -20px -26px; padding:10px 16px 12px;
+  background:linear-gradient(to top, rgba(242,232,213,.98) 55%, rgba(242,232,213,.86) 78%, rgba(242,232,213,0));
+  border-top:1px solid rgba(138,115,85,.28);
+}
+.yhnp-pager button{
+  flex:none; appearance:none; font:inherit; cursor:pointer;
+  display:inline-flex; align-items:center; gap:5px;
+  padding:8px 13px; border-radius:999px;
+  border:1px solid rgba(42,32,24,.5); background:transparent; color:#2a2018;
+  font-size:12px; font-weight:900; letter-spacing:-.02em;
+}
+.yhnp-pager button[disabled]{opacity:.32}
+.yhnp-pager button:active{transform:scale(.97)}
+.yhnp-pager .pg-count{
+  margin-left:auto; margin-right:auto; font-size:11px; font-weight:900;
+  letter-spacing:.06em; color:#6b5637;
+}
+.yhnp-pager .pg-count b{color:#7d2b1e; font-size:13px}
+.yhnp-swipehint{
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  margin:8px 0 -4px; font-size:10.5px; font-weight:800; color:#8a7355;
+  letter-spacing:-.02em;
+}
+.yhnp-swipehint i{font-style:normal; font-size:13px; animation:yhnpSwipe 2.2s ease-in-out infinite}
+@keyframes yhnpSwipe{0%,100%{transform:translateX(3px); opacity:.5} 50%{transform:translateX(-3px); opacity:1}}
+
+/* ==========================================================================
+   ⑦ 차트인 분석 칼럼 (이번 주 월드팝 아래)
+   ========================================================================== */
+.wpc-card{
+  margin:10px 0 4px; border-radius:20px; overflow:hidden;
+  border:1px solid rgba(120,88,40,.28);
+  background:linear-gradient(165deg,#211733 0%,#191126 52%,#120c1e 100%);
+  box-shadow:0 20px 40px -30px rgba(20,10,40,.95);
+}
+.wpc-hd{
+  display:flex; align-items:center; gap:8px; padding:11px 13px 9px;
+  border-bottom:1px solid rgba(255,215,140,.16);
+}
+.wpc-hd .em{font-size:16px}
+.wpc-hd .tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+.wpc-hd b{font-size:12px; font-weight:900; color:#f6e3b4; letter-spacing:-.03em}
+.wpc-hd span{font-size:8.6px; font-weight:800; color:#a191b8; letter-spacing:-.02em}
+.wpc-hd em{font-style:normal; font-size:8.4px; font-weight:900; color:#2a1d05;
+  background:linear-gradient(140deg,#f7dfa4,#dcae54); padding:3px 7px; border-radius:999px}
+.wpc-body{padding:10px 12px 12px}
+.wpc-tabs{display:flex; gap:5px; overflow-x:auto; padding-bottom:8px; scrollbar-width:none}
+.wpc-tabs::-webkit-scrollbar{display:none}
+.wpc-tab{
+  flex:none; appearance:none; font:inherit; cursor:pointer;
+  padding:5px 9px; border-radius:999px; font-size:9.5px; font-weight:900; letter-spacing:-.02em;
+  border:1px solid rgba(255,220,160,.18); background:rgba(255,255,255,.03); color:#b8a9cc;
+}
+.wpc-tab.on{background:linear-gradient(140deg,#f7dfa4,#dcae54); border-color:transparent; color:#2a1d05}
+.wpc-item{
+  display:block; width:100%; text-align:left; appearance:none; font:inherit; cursor:pointer;
+  border:1px solid rgba(255,220,160,.14); border-radius:14px; padding:10px 11px;
+  background:rgba(255,255,255,.035); color:#efe6f7;
+}
+.wpc-item + .wpc-item{margin-top:7px}
+.wpc-item .k{display:flex; align-items:center; gap:6px; font-size:8.6px; font-weight:900; color:#e4c98a; letter-spacing:.04em}
+.wpc-item .k i{font-style:normal; padding:2px 6px; border-radius:999px; background:rgba(255,220,160,.14); color:#f4dfae}
+.wpc-item .t{display:block; margin-top:4px; font-size:12.5px; font-weight:900; line-height:1.3; letter-spacing:-.03em}
+.wpc-item .a{display:block; margin-top:2px; font-size:9.5px; font-weight:800; color:#a596bd}
+.wpc-item .why{display:block; margin-top:6px; font-size:10.5px; font-weight:700; line-height:1.55; color:#c9bcdd; letter-spacing:-.02em}
+.wpc-item .why b{color:#f4dfae}
+.wpc-item[aria-expanded="true"]{background:rgba(255,220,160,.08); border-color:rgba(255,220,160,.34)}
+.wpc-more{display:none; margin-top:8px; padding-top:8px; border-top:1px dashed rgba(255,220,160,.22)}
+.wpc-item[aria-expanded="true"] .wpc-more{display:block}
+.wpc-more .lb{font-size:8.6px; font-weight:900; color:#e4c98a; letter-spacing:.04em}
+.wpc-more p{margin:3px 0 0; font-size:10.8px; line-height:1.62; color:#d6cbe6; letter-spacing:-.02em}
+.wpc-more p + .lb{margin-top:8px}
+.wpc-more b{color:#fbe9c0}
+.wpc-foot{display:flex; align-items:center; gap:6px; margin-top:9px; font-size:8.4px; font-weight:800; color:#8f82a6}
+.wpc-foot span{margin-left:auto}
+
+/* ==========================================================================
+   ⑧-1 비브라토 — 메트로놈 세부 세팅 (BPM 직접 조절)
+   ========================================================================== */
+.vb-fine{
+  margin-top:9px; padding:10px 11px 11px; border-radius:14px;
+  border:1px dashed rgba(150,110,220,.45); background:rgba(124,58,237,.05);
+}
+.vb-fine-h{display:flex; align-items:center; gap:6px; margin-bottom:7px}
+.vb-fine-h b{font-size:10.5px; font-weight:900; color:#5b21b6; letter-spacing:-.02em}
+.vb-fine-h span{margin-left:auto; font-size:9px; font-weight:800; color:#8b81a8}
+.vb-fine-row{display:grid; gap:8px}
+.vb-fine-item{display:flex; align-items:center; gap:8px}
+.vb-fine-item > b{flex:none; width:34px; font-size:9.5px; font-weight:900; color:#6d5aa8}
+.vb-fine-item input[type=range]{
+  flex:1; min-width:0; -webkit-appearance:none; appearance:none; height:20px; background:transparent;
+}
+.vb-fine-item input[type=range]::-webkit-slider-runnable-track{
+  height:6px; border-radius:999px; background:linear-gradient(90deg,#c9a6f7,#8b5cf6);
+}
+.vb-fine-item input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:18px; height:18px; margin-top:-6px;
+  border-radius:999px; background:#fff; border:2px solid #7c3aed;
+  box-shadow:0 3px 8px -3px rgba(90,40,180,.9);
+}
+.vb-fine-item .num{
+  flex:none; min-width:52px; text-align:right; font-size:11px; font-weight:900; color:#3b2f63;
+  font-variant-numeric:tabular-nums;
+}
+.vb-nudge{display:flex; gap:4px; flex:none}
+.vb-nudge button{
+  appearance:none; font:inherit; cursor:pointer; min-width:30px; padding:5px 6px; border-radius:9px;
+  border:1px solid #ddd0f8; background:#fff; color:#5b21b6; font-size:10px; font-weight:900;
+}
+.vb-nudge button:active{transform:scale(.95); background:#f4ecff}
+
+/* ==========================================================================
+   ⑧-2 비브라토 — 따라 부르기 집중 팝업
+   ========================================================================== */
+.vbf{display:none; gap:9px; flex-direction:column}
+.hf-card.vb-mode .vbf{display:flex}
+.hf-card.vb-mode #hxFDir,
+.hf-card.vb-mode #hxFListen,
+.hf-card.vb-mode #hxFSeqBtn,
+.hf-card.vb-mode #hxFSeq,
+.hf-card.vb-mode .hf-judge,
+.hf-card.vb-mode .hf-bar,
+.hf-card.vb-mode .hf-keys,
+.hf-card.vb-mode .hf-tip{display:none !important}
+.vbf-top{display:flex; align-items:center; gap:7px}
+.vbf-top b{font-size:11.5px; font-weight:900; color:#3b2f63; letter-spacing:-.03em}
+.vbf-top span{margin-left:auto; font-size:9px; font-weight:800; color:#8b81a8}
+.vbf-speed{display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:13px;
+  border:1px solid #e9ddf8; background:#fbf7ff}
+.vbf-speed > b{flex:none; font-size:9.5px; font-weight:900; color:#6d5aa8}
+.vbf-speed input[type=range]{flex:1; min-width:0}
+.vbf-speed .num{flex:none; min-width:56px; text-align:right; font-size:11px; font-weight:900; color:#3b2f63}
+.vbf-row{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+.vbf-btn{
+  appearance:none; font:inherit; cursor:pointer; padding:12px 8px; border-radius:14px;
+  font-size:11.5px; font-weight:900; letter-spacing:-.02em; border:1px solid #ddd0f8; background:#fff; color:#4b3a7a;
+}
+.vbf-btn.demo{background:linear-gradient(140deg,#fdf8ff,#f2e8ff); border-color:#d9c6fb; color:#5b21b6}
+.vbf-btn.start{background:linear-gradient(140deg,#7c3aed,#a855f7); border-color:transparent; color:#fff}
+.vbf-btn.stop{background:linear-gradient(140deg,#e11d48,#f43f5e); border-color:transparent; color:#fff}
+.vbf-btn:active{transform:scale(.98)}
+.vbf-pulse{display:flex; gap:4px; justify-content:center; padding:2px 0 0}
+.vbf-pulse i{flex:1; max-width:22px; height:8px; border-radius:999px; background:#eadff8}
+.vbf-pulse i.on{background:linear-gradient(90deg,#f0b64a,#db2777)}
+.vbf-res{display:none; gap:7px; flex-direction:column; margin-top:2px}
+.vbf-res.on{display:flex}
+.vbf-rh{display:flex; align-items:baseline; gap:6px; margin-top:2px}
+.vbf-rh b{font-size:11px; font-weight:900; color:#3b2f63}
+.vbf-rh em{font-style:normal; margin-left:auto; font-size:9px; font-weight:800; color:#8b81a8}
+.vbf-score{
+  display:grid; grid-template-columns:56px 1fr 46px; align-items:center; gap:7px;
+  padding:8px 9px; border-radius:12px; border:1px solid #ece3fa; background:#fff;
+}
+.vbf-score .k{font-size:9.5px; font-weight:900; color:#5b4f80}
+.vbf-score .cmp{font-size:9px; font-weight:800; color:#8b81a8; line-height:1.35}
+.vbf-score .cmp b{color:#3b2f63}
+.vbf-score .sc{
+  text-align:right; font-size:14px; font-weight:900; color:#7c3aed; font-variant-numeric:tabular-nums;
+}
+.vbf-score.good .sc{color:#0f9d58}
+.vbf-score.warn .sc{color:#c2410c}
+.vbf-score .bar{
+  grid-column:1 / -1; height:5px; border-radius:999px; background:#f1ecfa; overflow:hidden;
+}
+.vbf-score .bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#f0b64a,#db2777)}
+.vbf-note{font-size:9.5px; font-weight:800; color:#8b81a8; line-height:1.5; text-align:center}
+
+/* ==========================================================================
+   ⑧-3 데일리 발성 결과지 — 가수/내 목소리 라벨 + 전체 믹스 · 좌우 비교
+   ========================================================================== */
+.vrc-playrow{
+  display:flex; flex-wrap:wrap; gap:5px; margin:2px 0 8px;
+}
+.vrc-playrow button{
+  appearance:none; font:inherit; cursor:pointer; flex:1 1 auto; min-width:0;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  padding:8px 6px; border-radius:11px; border:1px solid #e6dcf8; background:#fff;
+  font-size:9.5px; font-weight:900; letter-spacing:-.02em; color:#4b3a7a;
+}
+.vrc-playrow button:active{transform:scale(.98); background:#f7f2ff}
+.vrc-playrow button[data-vr-play="singer"]{border-color:#f2dfb4; background:#fffaf0; color:#8a5a12}
+.vrc-playrow button[data-vr-play="me"]{border-color:#d9c6fb; background:#faf6ff; color:#5b21b6}
+.vrc-playrow button[data-vr-play="ab"]{border-color:#b8e4d0; background:#f2fdf7; color:#0f7a4e}
+.vrc-playrow button.on{box-shadow:0 0 0 2px rgba(124,58,237,.25) inset}
+.vrc-th-col{display:flex; align-items:center; gap:4px; font-size:8.4px; font-weight:900; letter-spacing:-.02em}
+.vrc-fb{margin-top:9px; padding:11px 12px; border-radius:14px;
+  border:1px solid rgba(201,164,78,.42); background:linear-gradient(150deg,#fffdf3,#fff7e2)}
+.vrc-fb-h{display:flex; align-items:center; gap:6px; margin-bottom:6px}
+.vrc-fb-h b{font-size:11px; font-weight:900; color:#8a5a12; letter-spacing:-.03em}
+.vrc-fb-h span{margin-left:auto; font-size:8.4px; font-weight:800; color:#b0966a}
+.vrc-fb ul{margin:0; padding:0; list-style:none; display:grid; gap:5px}
+.vrc-fb li{display:flex; gap:7px; font-size:10.5px; font-weight:800; line-height:1.5; color:#4a3a1c; letter-spacing:-.02em}
+.vrc-fb li i{flex:none; font-style:normal; font-size:12px; line-height:1.2}
+.vrc-fb li b{color:#7d2b1e}
+.vrc-fb .ok{color:#0f7a4e}
+.vrc-fb .ok b{color:#0f7a4e}
+
+/* ==========================================================================
+   읽을거리 3칸 (기사 · 상식 · 차트인 분석)
+   ========================================================================== */
+.yh35-read-row.cols3{grid-template-columns:1fr 1fr 1fr}
+.yh35-read-row.cols3 .yh35-rc{padding:7px 6px 8px; gap:4px}
+.yh35-read-row.cols3 .yh35-rc-em{font-size:14px}
+.yh35-read-row.cols3 .yh35-rc-tx b{font-size:8.4px}
+.yh35-read-row.cols3 .yh35-rc-tx span{font-size:9.4px; line-height:1.28}
+.yh35-read-row.cols3 .yh35-rc-tx em{display:none}
+.yh35-rc.column{border-color:#e6d4ad; background:linear-gradient(150deg,#fffdf5,#fdf4de)}
+.yh35-rc.column .yh35-rc-tx b{color:#8a5a12}
+
+/* ==========================================================================
+   보조 — 결과지 라벨 · 비브라토 연습법 카드 · 집중 팝업 열기 버튼
+   ========================================================================== */
+.vrc-tag{display:flex; align-items:center; gap:4px; margin-bottom:5px}
+.vrc-tag .vrc-th-col{padding:3px 8px; border-radius:999px; font-size:8.6px; font-weight:900; letter-spacing:-.02em}
+.vrc-tag.sg .vrc-th-col{background:#fff6e2; border:1px solid #f0dcb2; color:#8a5a12}
+.vrc-tag.me .vrc-th-col{background:#f7f1ff; border:1px solid #ddccfa; color:#5b21b6}
+
+#vbFocusOpen{margin-top:7px; width:100%; font-size:11px; font-weight:900}
+
+.rt-info-card.vb-how{padding:2px 0 0}
+.rt-info-card.vb-how > b{display:block; font-size:15px; font-weight:900; color:#2c2444; letter-spacing:-.03em; margin-bottom:9px}
+.vb-how-l{margin:0; padding:0 0 0 2px; list-style:none; display:grid; gap:9px; counter-reset:none}
+.vb-how-l li{
+  display:flex; gap:8px; font-size:13.5px; font-weight:800; line-height:1.5; color:#2f2748; letter-spacing:-.02em;
+  padding:9px 11px; border-radius:12px; background:#faf7ff; border:1px solid #eee4fb;
+}
+.vb-how-l li b{flex:none; color:#7c3aed; font-size:12px; margin-top:2px}
+.vb-how-l li b em{font-style:normal}
+.vb-how-l li > span{display:block}
+.vb-how-l b{font-weight:900}
+.vb-how-note{
+  margin:11px 0 0; padding:10px 12px; border-radius:12px;
+  background:linear-gradient(150deg,#fffdf3,#fff7e4); border:1px solid #f0e0b8;
+  font-size:12.5px; font-weight:800; line-height:1.6; color:#6b4d12; letter-spacing:-.02em;
+}
+.vb-how-note b{color:#8а5a12; color:#8a5a12}
+
+/* 읽을거리 3칸 — 테마와 상관없이 카드 안 글자는 진하게 */
+.yh35-read-row.cols3 .yh35-rc.column .yh35-rc-tx span{
+  color:#3a2b12 !important; font-size:9px !important; line-height:1.3 !important;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.yh35-read-row.cols3 .yh35-rc.column .yh35-rc-tx b{color:#8a5a12 !important}
+.yh35-read-row.cols3 .yh35-rc.column{border-color:#e6d4ad !important; background:linear-gradient(150deg,#fffdf5,#fdf4de) !important}
+.yh35-read-row.cols3 .yh35-rc .yh35-rc-tx span{
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+
+/* ==========================================================================
+   ③ 캐릭터 상세 팝업 카드 — 화질 · 누끼 경계
+   · 사진 바탕을 캐릭터 원본(흰 배경)과 같은 밝은 톤으로 두면,
+     흰 옷·머리카락의 반투명 경계가 배경에 자연스럽게 녹아 '테두리'가 보이지 않는다.
+   · @2x(1280×1600) 를 2배 화면에서 그대로 쓰고, 확대 시 부드럽게 보간한다.
+   ========================================================================== */
+.cpick-pic{
+  background:
+    radial-gradient(120% 92% at 50% 4%, #ffffff 0%, #f7f3fe 46%, #ebe3f8 100%) !important;
+  box-shadow:inset 0 0 0 1px rgba(120,90,180,.08);
+}
+.cpick-pic img{
+  image-rendering:auto;
+  -webkit-backface-visibility:hidden; backface-visibility:hidden;
+  filter:none !important;
+}
+/* 아래쪽은 어둡게 덮지 않고 카드 색으로 부드럽게 페이드 */
+.cpick-pic::after{
+  background:linear-gradient(to top, #efe8fa 0%, rgba(239,232,250,.85) 34%, rgba(239,232,250,0)) !important;
+  height:30% !important;
+}
+html[data-theme="vip"] .cpick-pic{
+  background:radial-gradient(120% 92% at 50% 4%, #fbf8ff 0%, #efe8fb 46%, #e3d9f6 100%) !important;
+}
+
+/* 세부 세팅 · 비브라토 연습법 카드 — 테마와 무관하게 '흰 카드 + 진한 글자'
+   (다크 테마에서 보라 글자가 배경에 묻히던 문제) */
+.vb-fine{background:#ffffff !important; border:1px solid #e6d9fb !important; border-radius:14px;
+  box-shadow:0 10px 22px -20px rgba(70,30,140,.7)}
+.vb-fine-h b{color:#5b21b6 !important}
+.vb-fine-h span{color:#8b81a8 !important}
+.vb-fine-item > b{color:#6d5aa8 !important}
+.vb-fine-item .num{color:#2f2748 !important}
+.vb-fine-item input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#d9bcfa,#8b5cf6)}
+.vb-nudge button{background:#fff !important; border-color:#ddd0f8 !important; color:#5b21b6 !important}
+
+.rt-info-card.vb-how{background:#ffffff !important; border-radius:16px; padding:15px 15px 14px;
+  box-shadow:0 14px 30px -26px rgba(40,20,80,.9)}
+.rt-info-card.vb-how > b{color:#2c2444 !important; display:block; margin-bottom:10px}
+.vb-how-l li{display:block !important; font-size:13.5px; line-height:1.62; padding:10px 12px;
+  background:#faf7ff !important; border:1px solid #eee4fb !important; color:#2f2748 !important}
+.vb-how-l li b{display:inline-block; min-width:16px; color:#7c3aed !important; margin-right:5px}
+.vb-how-note{color:#6b4d12 !important}
+.vb-how-note b{color:#8a5a12 !important}
+
+/* 슬라이더 트랙 — 흰 카드 위에서도 보이게 */
+.vb-fine-item input[type=range]::-webkit-slider-runnable-track{
+  background:linear-gradient(90deg,#d9bcfa,#8b5cf6) !important; height:6px !important; border-radius:999px !important;
+}
+.vb-fine-item input[type=range]::-moz-range-track{
+  background:linear-gradient(90deg,#d9bcfa,#8b5cf6) !important; height:6px !important; border-radius:999px !important;
+}
+/* 한국어는 단어 중간에서 끊기지 않게 */
+.vb-how-l li{word-break:keep-all}
+
+/* 비브라토 집중 팝업 — 화음 안내(가이드·목표)는 감춘다 (v8.43 요청) */
+.hf-card.vb-mode #hxFGuide,
+.hf-card.vb-mode #hxFTarget,
+.hf-card.vb-mode #hxFNote,
+.hf-card.vb-mode #hxFSub{display:none !important}
+.vbf-speed input[type=range]::-webkit-slider-runnable-track{
+  background:linear-gradient(90deg,#e7d6fb,#8b5cf6) !important; height:6px !important; border-radius:999px !important;
+}
+.vbf-speed input[type=range]::-moz-range-track{
+  background:linear-gradient(90deg,#e7d6fb,#8b5cf6) !important; height:6px !important; border-radius:999px !important;
+}
+.vbf-speed input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:20px; height:20px; margin-top:-7px;
+  border-radius:999px; background:#fff; border:2px solid #7c3aed; box-shadow:0 3px 8px -3px rgba(90,40,180,.9);
+}
+
+/* ==========================================================================
+   ④ 폴드 '가까이' 듀엣 — 상반신 클로즈업 (v8.43)
+   · v8.42 의 duet-wide(34% · bottom:-12%)는 폴드 홈처럼 넓고 낮은 무대에서
+     두 사람이 또렷이 크게 보이지 않았다 → 폭을 키우고 다리 아래를 더 잘라 낸다.
+   · 두 사람 사이 22% 간격보다 그림 폭이 커도, 그림 가장자리는 투명해서 겹쳐 보이지 않는다.
+   ========================================================================== */
+.pf-stage.pf-band.duet-stage.duet-wide[data-cam="close"] .duet-slot,
+.pf-stage.pf-band.duet-stage.duet-wide[data-cam="close2"] .duet-slot{
+  width:45% !important; bottom:-40% !important;
+}
+@media (max-width:560px){
+  .pf-stage.pf-band.duet-stage[data-cam="close"] .duet-slot,
+  .pf-stage.pf-band.duet-stage[data-cam="close2"] .duet-slot{width:40% !important; bottom:-14% !important}
+}
+
+/* ==========================================================================
+   ⑨ 데일리 레슨 — 혼자일 때는 정중앙, 듀엣일 때만 좌우
+   · 원인: v8.40 의 합성 분리 규칙이 `.dlv9-char > video.loopvid` 의
+     translateX(-50%) 를 translateZ(0) 로 덮어써, 영상이 무대 오른쪽으로
+     반 칸 밀려 서 있었다(그림은 가운데, 영상만 오른쪽 → 캐릭터가 치우쳐 보임).
+   · 고침: 합성 분리는 translateZ(0) 로 유지하되, 가운데 정렬(-50%)을 함께 준다.
+   ========================================================================== */
+.pf-lead > video.pf-loopvid,
+.pf-lead > video.loopvid,
+.dlv9-char > video.loopvid,
+.v9n-main > video.loopvid{
+  transform:translateX(-50%) translateZ(0) !important;
+}
+/* 듀엣 슬롯 안의 영상은 슬롯 기준 가운데 (그대로 유지) */
+.duet-slot > video{transform:translateX(-50%) translateZ(0) !important}
+/* 혼자일 때 — 그림·표정 컷·영상 모두 무대 정중앙 */
+.dlv9-char:not(.duet-on),
+.v9n-main:not(.duet-on){justify-content:center}
+.dlv9-char:not(.duet-on) > img,
+.dlv9-char:not(.duet-on) > .exprcut,
+.dlv9-char:not(.duet-on) > video,
+.v9n-main:not(.duet-on) > img,
+.v9n-main:not(.duet-on) > .exprcut,
+.v9n-main:not(.duet-on) > video{left:50%; margin-left:0; transform-origin:50% 100%}
+.dlv9-char:not(.duet-on) > video,
+.v9n-main:not(.duet-on) > video{transform:translateX(-50%) translateZ(0) !important}
+.dlv9-char:not(.duet-on) > .exprcut,
+.v9n-main:not(.duet-on) > .exprcut{transform:translateX(-50%)}
+
+/* 읽을거리 「차트인 분석」 카드 — 다크 테마에서는 금빛이 도는 어두운 카드로 */
+.yh35-read-row.cols3 .yh35-rc.column{
+  border-color:rgba(226,180,96,.45) !important;
+  background:linear-gradient(150deg,rgba(244,214,143,.16),rgba(244,214,143,.05)) !important;
+}
+.yh35-read-row.cols3 .yh35-rc.column .yh35-rc-tx b{color:#f2d488 !important}
+.yh35-read-row.cols3 .yh35-rc.column .yh35-rc-tx span{color:#e6dcc4 !important}
+html[data-theme="light"] .yh35-read-row.cols3 .yh35-rc.column{
+  background:linear-gradient(150deg,#fffdf5,#fdf4de) !important;
+}
+html[data-theme="light"] .yh35-read-row.cols3 .yh35-rc.column .yh35-rc-tx b{color:#8a5a12 !important}
+html[data-theme="light"] .yh35-read-row.cols3 .yh35-rc.column .yh35-rc-tx span{color:#3a2b12 !important}

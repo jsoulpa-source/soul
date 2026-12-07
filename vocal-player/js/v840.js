@@ -90,7 +90,8 @@
   }
 
   /* 듀엣이 서 있는 무대에 표시를 달아, '가까이'에서 두 사람이 화면 밖으로 밀리지 않게 한다
-     v8.42 — 무대가 가로로 넓은지(홈 창·폴드 펼침)에 따라 '가까이' 확대 정도를 나눈다.
+     v8.42 — 무대가 가로로 넓은지(홈 창·폴드 펼침)에 따라
+     v8.43 — 폴드 홈(884px, 1.70)에서도 '가까이' 상반신 클로즈업이 되도록 임계를 1.65 로 낮췄다. '가까이' 확대 정도를 나눈다.
      넓은 무대는 두 사람을 크게 세워 다리 아래를 프레임 밖으로 자르고,
      좁고 높은 무대(프로필 카드·폰)는 발끝을 바닥에 붙여 작아지지 않게 한다. */
   function markDuetStages() {
@@ -99,7 +100,7 @@
       var on = !!stages[i].querySelector('.pf-lead.duet-on');
       if (on !== stages[i].classList.contains('duet-stage')) stages[i].classList.toggle('duet-stage', on);
       var w = stages[i].clientWidth, h = stages[i].clientHeight;
-      var wide = !!(w && h && w / h >= 1.9);
+      var wide = !!(w && h && w / h >= 1.65);
       if (wide !== stages[i].classList.contains('duet-wide')) stages[i].classList.toggle('duet-wide', wide);
     }
   }

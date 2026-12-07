@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.42 · 나기 루프 영상 · 이든 얼굴 · 연희 누끼 · 레오 잔상 · 듀엣 배치)
+/* 연호 스튜디오 — 서비스워커 (v8.43 · 새 싱어 3종 · 나기 모션 · 골든 아우라 · 기사 넘김 · 차트인 분석)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.42-2026-12-07-duet-nagi-leo';
+const CACHE = 'yh-studio-v8.43-2026-12-08-singers3-aura-column';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -57,7 +57,17 @@ const SINGERS = [
   'img/singers/marcus-smile.webp',
   'img/singers/marcus-wink.webp',
   'img/singers/ace-smile.webp',
-  'img/singers/ace-wink.webp'
+  'img/singers/ace-wink.webp',
+  /* v8.43 — 새 싱어 3종 (쿼카 · 미코 · 마크) + 표정 컷 */
+  'img/singers/quokka.webp',
+  'img/singers/quokka-smile.webp',
+  'img/singers/quokka-wink.webp',
+  'img/singers/miko.webp',
+  'img/singers/miko-smile.webp',
+  'img/singers/miko-wink.webp',
+  'img/singers/mask.webp',
+  'img/singers/mask-smile.webp',
+  'img/singers/mask-wink.webp'
 ];
 
 /* v8.35 · 🎬 새 캐릭터 루프 영상 (알파 WebM + Safari용 MP4 · 약 1.8MB) + 📚 읽을거리 데이터 4종 */
@@ -69,12 +79,20 @@ const V835 = [
   /* v8.36 — 렌 루프 영상 (나기 영상은 v8.38 에서 내렸다 — v8.35 얼굴과 달라서) */
   'img/motion/ren-loop.webm',
   'img/motion/ren-loop.mp4',
+  /* v8.43 — 새 싱어 3종 알파 루프 (webm 만 미리 / mp4 는 필요할 때) */
+  'img/motion/quokka-loop.webm',
+  'img/motion/miko-loop.webm',
+  'img/motion/mask-loop.webm',
   /* v8.38 — 이든·세라 루프 재제작본과 로아·연희 새 루프는 캐릭터를 고를 때 받는다
      (설치 때 4MB 를 더 받지 않게 미리 받기 목록에는 넣지 않는다) */
   'data/worldpop-newspaper.json',
   'data/hiphop-relations.json',
   'data/music-history-series.json',
-  'data/rhythm-advanced-patterns.json'
+  'data/rhythm-advanced-patterns.json',
+  /* v8.43 — 이비가 파일만 갈아 끼우면 바로 반영되는 데이터 3종 */
+  'data/worldpop-chart.json',
+  'data/worldpop-column.json',
+  'data/daily-reading.json'
 ];
 
 /* v8.1 · 🎸 밴드 멤버 5명 (320×400 webp · 합계 약 110KB) */
