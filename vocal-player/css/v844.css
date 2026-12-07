@@ -172,54 +172,99 @@ html[data-ax5="gold"] .ax5-badge{opacity:1; transform:translateY(0)}
 @keyframes yhnpSwipe{0%,100%{transform:translateX(3px); opacity:.5} 50%{transform:translateX(-3px); opacity:1}}
 
 /* ==========================================================================
-   ⑦ 차트인 분석 칼럼 (이번 주 월드팝 아래)
+   ⑦ 📈 차트인 분석 — 홈 한 줄 바 + 크림 화이트 팝업 (v8.44)
+      · 팝업은 요일 탭 없이 오늘 한 곡만. 종이 같은 크림 화이트 바탕에 잉크색 글씨.
    ========================================================================== */
-.wpc-card{
-  margin:10px 0 4px; border-radius:20px; overflow:hidden;
-  border:1px solid rgba(120,88,40,.28);
-  background:linear-gradient(165deg,#211733 0%,#191126 52%,#120c1e 100%);
-  box-shadow:0 20px 40px -30px rgba(20,10,40,.95);
+
+/* ---- 홈 : 「오늘의 음악 기사」와 같은 한 줄 바 ---- */
+.wpc-bar{
+  display:flex; align-items:center; gap:8px; width:100%; margin:8px 0 2px; padding:10px 11px;
+  border-radius:14px; border:1px dashed #d9c8a4; background:#fffdf4;
+  text-align:left; font:inherit; cursor:pointer;
 }
-.wpc-hd{
-  display:flex; align-items:center; gap:8px; padding:11px 13px 9px;
-  border-bottom:1px solid rgba(255,215,140,.16);
+.wpc-bar:active{transform:scale(.99)}
+.wpc-bar .em{flex:none; font-size:16px; line-height:1}
+.wpc-bar .tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+.wpc-bar .tx b{font-size:11.5px; font-weight:900; color:#4a3a1c; letter-spacing:-.02em}
+.wpc-bar .go{flex:none; font-size:9px; font-weight:900; color:#7d2b1e}
+
+/* ---- 팝업 (모달) : 크림 화이트 ---- */
+.wpc-modal{background:rgba(31,27,24,.55)}
+.wpc-sheet{
+  background:#faf6ee; color:#1f1b18;
+  border-radius:22px 22px 0 0; border-top:1px solid #e8dcc6;
+  box-shadow:0 -18px 48px rgba(48,32,12,.38);
 }
-.wpc-hd .em{font-size:16px}
-.wpc-hd .tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
-.wpc-hd b{font-size:12px; font-weight:900; color:#f6e3b4; letter-spacing:-.03em}
-.wpc-hd span{font-size:8.6px; font-weight:800; color:#a191b8; letter-spacing:-.02em}
-.wpc-hd em{font-style:normal; font-size:8.4px; font-weight:900; color:#2a1d05;
-  background:linear-gradient(140deg,#f7dfa4,#dcae54); padding:3px 7px; border-radius:999px}
-.wpc-body{padding:10px 12px 12px}
-.wpc-tabs{display:flex; gap:5px; overflow-x:auto; padding-bottom:8px; scrollbar-width:none}
-.wpc-tabs::-webkit-scrollbar{display:none}
-.wpc-tab{
-  flex:none; appearance:none; font:inherit; cursor:pointer;
-  padding:5px 9px; border-radius:999px; font-size:9.5px; font-weight:900; letter-spacing:-.02em;
-  border:1px solid rgba(255,220,160,.18); background:rgba(255,255,255,.03); color:#b8a9cc;
+.wpc-sheet-hd{
+  background:#fffdf9; border-bottom:1px solid #eadfcb;
+  padding:13px 15px 11px;
 }
-.wpc-tab.on{background:linear-gradient(140deg,#f7dfa4,#dcae54); border-color:transparent; color:#2a1d05}
-.wpc-item{
-  display:block; width:100%; text-align:left; appearance:none; font:inherit; cursor:pointer;
-  border:1px solid rgba(255,220,160,.14); border-radius:14px; padding:10px 11px;
-  background:rgba(255,255,255,.035); color:#efe6f7;
+.wpc-sheet-hd b{font-size:14px; font-weight:900; color:#1f1b18; letter-spacing:-.03em; margin-right:auto}
+.wpc-sheet-hd .yh35-x{
+  border:1px solid #e6d8bd; background:#faf6ee; color:#4a3f35;
 }
-.wpc-item + .wpc-item{margin-top:7px}
-.wpc-item .k{display:flex; align-items:center; gap:6px; font-size:8.6px; font-weight:900; color:#e4c98a; letter-spacing:.04em}
-.wpc-item .k i{font-style:normal; padding:2px 6px; border-radius:999px; background:rgba(255,220,160,.14); color:#f4dfae}
-.wpc-item .t{display:block; margin-top:4px; font-size:12.5px; font-weight:900; line-height:1.3; letter-spacing:-.03em}
-.wpc-item .a{display:block; margin-top:2px; font-size:9.5px; font-weight:800; color:#a596bd}
-.wpc-item .why{display:block; margin-top:6px; font-size:10.5px; font-weight:700; line-height:1.55; color:#c9bcdd; letter-spacing:-.02em}
-.wpc-item .why b{color:#f4dfae}
-.wpc-item[aria-expanded="true"]{background:rgba(255,220,160,.08); border-color:rgba(255,220,160,.34)}
-.wpc-more{display:none; margin-top:8px; padding-top:8px; border-top:1px dashed rgba(255,220,160,.22)}
-.wpc-item[aria-expanded="true"] .wpc-more{display:block}
-.wpc-more .lb{font-size:8.6px; font-weight:900; color:#e4c98a; letter-spacing:.04em}
-.wpc-more p{margin:3px 0 0; font-size:10.8px; line-height:1.62; color:#d6cbe6; letter-spacing:-.02em}
-.wpc-more p + .lb{margin-top:8px}
-.wpc-more b{color:#fbe9c0}
-.wpc-foot{display:flex; align-items:center; gap:6px; margin-top:9px; font-size:8.4px; font-weight:800; color:#8f82a6}
-.wpc-foot span{margin-left:auto}
+.wpc-sheet-bd{
+  background:linear-gradient(180deg,#fffdf9 0%,#faf6ee 46%,#f6efe1 100%);
+  padding:13px 14px 16px;
+}
+
+/* ---- 곡 카드 ---- */
+.wpc-cd{
+  border:1px solid #e9dbc1; border-radius:18px; background:#fffdf9;
+  padding:14px 14px 15px;
+  box-shadow:0 12px 26px -22px rgba(70,50,20,.75);
+}
+.wpc-kick{display:flex; align-items:center; flex-wrap:wrap; gap:5px}
+.wpc-kick span{
+  font-size:10px; font-weight:900; letter-spacing:-.01em;
+  padding:3px 8px; border-radius:999px;
+}
+.wpc-kick .dt{background:#f6e7c6; color:#5e4413}
+.wpc-kick .src{background:#efe6d3; color:#6b5637}
+.wpc-kick .rk{background:#7d2b1e; color:#fff7ea}
+.wpc-ti{
+  margin:9px 0 0; font-size:21px; line-height:1.22; font-weight:900;
+  color:#1f1b18; letter-spacing:-.045em; word-break:keep-all;
+}
+.wpc-ar{margin:3px 0 0; font-size:12.5px; font-weight:900; color:#8a6a2c; letter-spacing:-.01em}
+.wpc-why{
+  margin:10px 0 0; font-size:12.5px; line-height:1.72; font-weight:700;
+  color:#43392f; letter-spacing:-.02em; word-break:keep-all;
+}
+.wpc-why b, .wpc-blk p b{color:#1f1b18; font-weight:900}
+.wpc-why b, .wpc-blk p b{background:linear-gradient(transparent 64%, #f3d78f 64%); padding:0 1px}
+.wpc-blk{margin-top:11px; padding-top:10px; border-top:1px dashed #e6d6b8}
+.wpc-blk .lb{display:block; font-size:9.5px; font-weight:900; color:#9a7b33; letter-spacing:.05em}
+.wpc-blk p{
+  margin:4px 0 0; font-size:13px; line-height:1.78; font-weight:600;
+  color:#2a2320; letter-spacing:-.02em; word-break:keep-all;
+}
+
+/* ---- 유튜브 버튼 : 크림 위에서도 또렷하게 ---- */
+.wpc-ft{
+  flex:none; padding:10px 14px calc(12px + env(safe-area-inset-bottom));
+  background:#fffdf9; border-top:1px solid #eadfcb;
+  box-shadow:0 -8px 18px -14px rgba(70,50,20,.55);
+}
+.wpc-yt{
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  width:100%; margin:0; padding:14px 12px; box-sizing:border-box;
+  border-radius:14px; border:1px solid #8c2318;
+  background:linear-gradient(180deg,#c0392b 0%,#9e2a1e 100%);
+  color:#fffdf9 !important; text-decoration:none !important;
+  font-size:14px; font-weight:900; letter-spacing:-.02em;
+  box-shadow:0 12px 22px -14px rgba(140,40,25,.95);
+}
+.wpc-yt:active{transform:scale(.99); filter:brightness(.96)}
+.wpc-yt span{font-size:12px; opacity:.9}
+.wpc-note{
+  margin:10px 2px 0; font-size:9.5px; font-weight:700; line-height:1.55;
+  color:#9c8e7c; letter-spacing:-.01em;
+}
+.wpc-miss{
+  margin:0; padding:22px 6px; text-align:center;
+  font-size:12px; font-weight:800; color:#9c8e7c;
+}
 
 /* ==========================================================================
    ⑧-1 비브라토 — 메트로놈 세부 세팅 (BPM 직접 조절)
