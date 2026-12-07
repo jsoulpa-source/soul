@@ -34816,13 +34816,22 @@ document.addEventListener('click', function (e) {
         '<p>한 음을 길게 끄는 대신 <b>여러 음을 미끄러지듯</b> 꾸미는 게 멜리즈마예요. ' +
         '런은 코드의 구성음을 지나가야 어색하지 않아요.</p>' +
         '<p>0.5x로 음정만 먼저 익히고, 익숙해지면 R&amp;B 강약·장단 모드로 넘어가요. 3.0x는 완성 후의 놀이예요.</p></div>'
+    },
+    /* v8.41 — 5️⃣ 비브라토 화면의 '자세히' */
+    6: {
+      name: '비브라토',
+      body: '<div class="rt-info-card"><b>5단계 — 소리에 온기를 넣는 흔들림</b>' +
+        '<p>비브라토는 소리를 <b>일정한 폭으로 규칙적으로</b> 흔드는 기술이에요. 초당 5~6번이 자연스럽고, 폭은 <b>반음 이내</b>가 좋아요. ' +
+        '목을 흔들면 떨림이 되니, 숨을 고르게 내보내며 공명 자리에서 만들어요.</p>' +
+        '<p>① 파바로티 목소리로 펄스를 익히고 → ② BPM·음·16분음표 개수를 정한 뒤 → ③ 시범을 듣고 따라 부르면 ' +
+        '<b>내 비브라토 속도·폭·규칙성과 4동굴 공명표</b>가 나와요.</p></div>'
     }
   };
 
   function activeStep() {
     var on = document.querySelector('#hxTabs .hx-tab.on[data-step]');
     var n = on ? +on.getAttribute('data-step') : 1;
-    return (n >= 1 && n <= 5) ? n : 1;
+    return (n >= 1 && n <= 6) ? n : 1;      /* v8.41 — 6 = 비브라토 */
   }
 
   function labelFor(n) {
