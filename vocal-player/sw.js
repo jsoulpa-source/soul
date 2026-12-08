@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.49 · 6강 코스 입구 · ★추가 버튼 자리 · 캐릭터 창 확대 · 만화 아이콘 SVG · 만화 완료 포인트)
+/* 연호 스튜디오 — 서비스워커 (v8.50 · 새 싱어 4종(노바·씨알티·구미호·도깨비) · YH STUDIO 점수 획득 연출 · 힙합 4대 요소 골든 배지)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.49-2026-12-08-course-comic-icons';
+const CACHE = 'yh-studio-v8.50-2026-12-08-new-singers-award-badges';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -71,7 +71,20 @@ const SINGERS = [
   /* v8.43 — 앉아서 기타 치는 그랜트 */
   'img/singers/guitar.webp',
   'img/singers/guitar-smile.webp',
-  'img/singers/guitar-wink.webp'
+  'img/singers/guitar-wink.webp',
+  /* v8.50 — 새 싱어 4종 (화성 외계인 디바·레트로 브라운관 로봇·한복 구미호·도깨비 록커) + 표정 컷 */
+  'img/singers/nova.webp',
+  'img/singers/nova-smile.webp',
+  'img/singers/nova-wink.webp',
+  'img/singers/crt.webp',
+  'img/singers/crt-smile.webp',
+  'img/singers/crt-wink.webp',
+  'img/singers/gumiho.webp',
+  'img/singers/gumiho-smile.webp',
+  'img/singers/gumiho-wink.webp',
+  'img/singers/dokkaebi.webp',
+  'img/singers/dokkaebi-smile.webp',
+  'img/singers/dokkaebi-wink.webp'
 ];
 
 /* v8.35 · 🎬 새 캐릭터 루프 영상 (알파 WebM + Safari용 MP4 · 약 1.8MB) + 📚 읽을거리 데이터 4종 */

@@ -143,8 +143,40 @@
     var credit = lang === 'en' ? DATA.paper.credit_en : DATA.paper.credit_ko;
     if (credit) paper.appendChild(el('p', 'yhnp-credit', credit));
 
-    markRead(a.id);
-    document.dispatchEvent(new CustomEvent('yh:worldpop-read', { detail: { id: a.id } }));
+    /* v8.50 — 기사 읽기 완료 버튼 (누르면 YH STUDIO 점수 획득 연출) */
+    var wasRead = readSet().indexOf(a.id) >= 0;
+    var already = !!paper.querySelector('.yhnp-donebox');
+    if (!already) {
+      var doneBox = el('div', 'yhnp-donebox');
+      var doneBtn = el('button', 'yhnp-done' + (wasRead ? ' on' : ''),
+        lang === 'en' ? 'ARTICLE READ — CLAIM POINTS' : (wasRead ? '기사 읽기 완료' : '기사 읽기 완료 · +3점'));
+      doneBtn.type = 'button';
+      doneBtn.addEventListener('click', function () {
+        var gain = wasRead ? 0 : 3;
+        markRead(a.id);
+        try { document.dispatchEvent(new CustomEvent('yh:worldpop-read', { detail: { id: a.id } })); } catch (e) { /* noop */ }
+        wasRead = true;
+        doneBtn.classList.add('on');
+        doneBtn.textContent = lang === 'en' ? 'ARTICLE READ' : '기사 읽기 완료';
+        try {
+          if (window.YHAward && window.YHAward.play) {
+            window.YHAward.play({
+              points: gain,
+              sub: '오늘의 음악 기사 · ' + (t(a, 'title', lang) || '').slice(0, 40),
+              tag: '기사 읽기 완료',
+              cta: '신문 닫기',
+              onDone: function () { closeAll(); }
+            });
+          } else { closeAll(); }
+        } catch (e) { closeAll(); }
+      });
+      doneBox.appendChild(doneBtn);
+      doneBox.appendChild(el('span', 'yhnp-done-note', lang === 'en'
+        ? 'Only the first read counts (3 points per article).'
+        : '읽은 기사는 처음 한 번만 포인트로 쌓여요 (편당 3점).'));
+      paper.appendChild(doneBox);
+    }
+
   }
 
   /* ---- 열기/닫기 ------------------------------------------------------- */
