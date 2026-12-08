@@ -7890,6 +7890,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 <script src="js/v845-real.js"></script>
 <script src="js/v846.js?v=850"></script>
 <script src="js/v850.js?v=850"></script>
+<script src="js/v854.js?v=854"></script>
 
 <style id="yh35">
 /* =====================================================================
@@ -8189,7 +8190,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.52</span>
+      <span class="buildtag" id="buildTag">v8.54</span>
     </div>
   </header>
 
@@ -8645,7 +8646,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.52 · 나기 성인 체형 · 꼬마 도깨비 콤비 · 새 루프 5종</div>
+    <div class="hm-foot">v8.54 · 가죽·신문지 질감 · 여자 쿼카·눈사람 쿼카 · 나기 체형 보정</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -27155,6 +27156,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     ace:     { k: 'bounce',  amp: 7,  dur: 0.85, sway: 2,  rot: 0   },  /* 힙합 바운스 */
     /* v8.43 — 쿼카·미코·마크 */
     quokka:  { k: 'bounce',  amp: 8,  dur: 1.05, sway: 4,  rot: 1.2 },  /* 통통 튀는 행복 바운스 */
+    /* v8.54 — 새 쿼카 2종 (영상이 꺼질 때 쓰는 CSS 폴백) */
+    quokkaf: { k: 'sway',    amp: 3,  dur: 2.20, sway: 9,  rot: 1.6 },  /* 리듬 타는 좌우 스웨이 */
+    snowquokka: { k: 'bounce', amp: 6, dur: 1.50, sway: 6, rot: 1.6 }, /* 눈사람 뒤뚱바운스 */
     miko:    { k: 'bob',     amp: 6,  dur: 0.95, sway: 6,  rot: 1.4 },  /* 아이돌 끄덕임 */
     mask:    { k: 'twist',   amp: 3,  dur: 1.30, sway: 7,  rot: 2.2 },  /* 괴짜 상체 흔들기 */
     guitar:  { k: 'bob',     amp: 4,  dur: 1.10, sway: 2,  rot: 0.6 },  /* 기타 치며 고개 끄덕 */
@@ -27226,7 +27230,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     miko:    { mp4: 'img/motion/miko-loop.mp4',    webm: 'img/motion/miko-loop.webm' },
     mask:    { mp4: 'img/motion/mask-loop.mp4',    webm: 'img/motion/mask-loop.webm' },
     /* v8.43 — 기타 스트러밍 + 노래하는 입 (표정 크로스페이드) */
-    guitar:  { mp4: 'img/motion/guitar-loop.mp4',  webm: 'img/motion/guitar-loop.webm' }
+    guitar:  { mp4: 'img/motion/guitar-loop.mp4',  webm: 'img/motion/guitar-loop.webm' },
+    /* v8.54 — 새 쿼카 2종 (정지 그림으로 코드 제작: 발끝 축 스웨이·뒤뚱) */
+    quokkaf: { mp4: 'img/motion/quokkaf-loop.mp4', webm: 'img/motion/quokkaf-loop.webm' },
+    snowquokka: { mp4: 'img/motion/snowquokka-loop.mp4', webm: 'img/motion/snowquokka-loop.webm' }
   };
   /* 알파(투명) 영상 지원 여부 — Safari 는 VP9 알파를 검게 그려서 MP4 폴백을 쓴다 */
   function alphaVideoOK() {
@@ -33673,7 +33680,10 @@ document.addEventListener('click', function (e) {
     { id: 'nova',     name: '노바 Nova',     tag: '화성 외계인 디바',    img: 'img/singers/nova.webp' },
     { id: 'crt',      name: '씨알티 C.R.T.', tag: '레트로 브라운관 로봇', img: 'img/singers/crt.webp' },
     { id: 'gumiho',   name: '구미호 Gumiho', tag: '한복 구미호 록커',    img: 'img/singers/gumiho.webp' },
-    { id: 'dokkaebi', name: '꼬마 도깨비', tag: '까불기 대장 2인조 콤비',  img: 'img/singers/dokkaebi.webp' }
+    { id: 'dokkaebi', name: '꼬마 도깨비', tag: '까불기 대장 2인조 콤비',  img: 'img/singers/dokkaebi.webp' },
+    /* v8.54 — 여자 쿼카(미키·미니처럼 커플 듀엣) · 눈사람 탈 쿼카 */
+    { id: 'quokkaf', name: '쿼카 리아 Quokka Lia', tag: '여자 쿼카 · 커플 듀엣',  img: 'img/singers/quokkaf.webp' },
+    { id: 'snowquokka', name: '눈쿼카 Snowy', tag: '눈사람 탈 · 겨울 노래',  img: 'img/singers/snowquokka.webp' }
   ];
   /* v8.7 — 예전에 저장된 동물 아바타(호랑이 포함)는 모두 이든으로 잇는다 */
   var ALIAS = {
@@ -33785,6 +33795,13 @@ document.addEventListener('click', function (e) {
     dokkaebi: { flag: '🇰🇷', nat: '대한민국', age: '7살 + 7살', from: '지리산 자락 → 연남동',
               pos: '메인 보컬 · 까부는 2인조 트윈 · 장난 퍼포먼스',
               line: '한 명이 첫 소절을 지르면, 다른 한 명은 이미 엉덩이춤으로 박자를 맞추고 있어요.' },
+    /* v8.54 — 여자 쿼카(커플 듀엣) · 눈사람 탈 쿼카 */
+    quokkaf: { flag: '🇦🇺', nat: '호주', age: '5살', from: '로트네스트 섬 → 연남동',
+              pos: '서브 보컬 · 커플 듀엣 · 리듬 스웨이',
+              line: '쿼카 옆에 나란히 서면, 두 꼬리가 같은 박자로 흔들려요.' },
+    snowquokka: { flag: '🇦🇺', nat: '호주', age: '5살', from: '로트네스트 섬 → 연남동',
+              pos: '메인 보컬 · 겨울 캐럴 · 눈사람 탈 퍼포먼스',
+              line: '눈사람 모자 속에서 노래가 나오면, 무대에 눈이 내리는 것 같아요.' },
     /* --- 밴드 멤버 5명 --- */
     drummer:     { flag: '🇺🇸', nat: '미국', age: '27세', from: '시카고 → 서울',
                    pos: '드럼 · 박자·필인·무대의 심장',
@@ -34490,7 +34507,7 @@ document.addEventListener('click', function (e) {
 
     /* 메뉴 4개 */
     html += '<div class="pf-menu4">' +
-      '<button class="pf-mbtn prim" type="button" data-pfmodal="char"><em>🎤</em><b>캐릭터 바꾸기</b><span>오리지널 싱어 21종</span></button>' +
+      '<button class="pf-mbtn prim" type="button" data-pfmodal="char"><em>🎤</em><b>캐릭터 바꾸기</b><span>오리지널 싱어 ' + CHAR.length + '종</span></button>' +
       '<div class="pf-tipwrap">' +
         '<button class="pf-mbtn" type="button" data-pfmodal="shop"><em>🛍️</em><b>무대 · 조명 · 밴드 샵</b><span>🎵 코인으로 영입</span></button>' +
         (bandTipOn() ?
@@ -38683,7 +38700,9 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
     gumiho: 'img/motion/gumiho-loop.webm', dokkaebi: 'img/motion/dokkaebi-loop.webm',
     /* v8.44 — 진짜 AI 영상(그린 스크린 → 알파)으로 다시 만든 4종 */
     quokka: 'img/motion/quokka-loop.webm', miko: 'img/motion/miko-loop.webm',
-    mask: 'img/motion/mask-loop.webm', guitar: 'img/motion/guitar-loop.webm'
+    mask: 'img/motion/mask-loop.webm', guitar: 'img/motion/guitar-loop.webm',
+    /* v8.54 */
+    quokkaf: 'img/motion/quokkaf-loop.webm', snowquokka: 'img/motion/snowquokka-loop.webm'
   };
   function alphaOK() {
     try {
@@ -38906,7 +38925,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
     var wasRead = histRead().indexOf(ep.day) >= 0;
     host.setAttribute('data-gain', wasRead ? '0' : '3');
     histMark(ep.day);   /* 읽으면 그 회차 문제가 세계관 퀴즈 후보로 들어간다 */
-    if (!wasRead) { try { toast('🎵 포인트 +3 — 음악 상식 Day ' + ep.day); } catch (e) { /* noop */ } }
+    /* v8.54 — 글을 열 때는 조용히 읽음만 표시하고, 점수 팡파레는 아래 「읽기 완료」 버튼에서 (다른 읽을거리와 같게) */
     if (hd) hd.textContent = ep.day === todayDayIdx() ? '🎼 오늘의 음악 상식' : '🎼 음악 상식 · 지난 글';
     if (sub) sub.textContent = 'Day ' + ep.day + ' · ' + arcLabel(ep.arc) + ' · ' + readMin(ep.read_sec);
     host.innerHTML = epHtml(ep);
@@ -39423,6 +39442,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 <link rel="stylesheet" href="css/v846.css?v=849">
 <link rel="stylesheet" href="css/v850.css?v=850">
 <link rel="stylesheet" href="css/v851.css?v=851">
+<link rel="stylesheet" href="css/v854.css?v=854">
 <style id="v840close">
 /* v8.40 — ‘가까이’ 전용 배경(화성: 우주복 관객). url 은 이 문서(index.html) 기준으로 풀린다 */
 .pf-stage.pf-band[data-cam="close"] .pf-bg{background-image:var(--st-close,var(--st-bg))}

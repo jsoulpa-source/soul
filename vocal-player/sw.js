@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.53 · 🎀 나기 v8.35 얼굴 복원 · 5종 발끝 착지 · 꼬마 도깨비 좌우 안 잘림 · 연구실 v8.43)
+/* 연호 스튜디오 — 서비스워커 (v8.54 · 🎨 가죽·신문지 질감 · 여자 쿼카·눈사람 쿼카 · 나기 체형 보정 · 아이콘 통일)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.53-2026-12-08-nagi-face-restore-grounded';
+const CACHE = 'yh-studio-v8.54-2026-12-09-textures-new-quokkas';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -84,7 +84,14 @@ const SINGERS = [
   'img/singers/gumiho-wink.webp',
   'img/singers/dokkaebi.webp',
   'img/singers/dokkaebi-smile.webp',
-  'img/singers/dokkaebi-wink.webp'
+  'img/singers/dokkaebi-wink.webp',
+  /* v8.54 — 여자 쿼카(커플 듀엣) · 눈사람 탈 쿼카 */
+  'img/singers/quokkaf.webp',
+  'img/singers/quokkaf-smile.webp',
+  'img/singers/quokkaf-wink.webp',
+  'img/singers/snowquokka.webp',
+  'img/singers/snowquokka-smile.webp',
+  'img/singers/snowquokka-wink.webp'
 ];
 
 /* v8.52 · 🎬 새 루프 영상 5종 (나기·노바·씨알티·구미호·꼬마 도깨비 콤비) — 알파 WebM 만 미리
@@ -94,7 +101,10 @@ const V852 = [
   'img/motion/nova-loop.webm',
   'img/motion/crt-loop.webm',
   'img/motion/gumiho-loop.webm',
-  'img/motion/dokkaebi-loop.webm'
+  'img/motion/dokkaebi-loop.webm',
+  /* v8.54 — 새 쿼카 2종 루프 */
+  'img/motion/quokkaf-loop.webm',
+  'img/motion/snowquokka-loop.webm'
 ];
 
 /* v8.35 · 🎬 새 캐릭터 루프 영상 (알파 WebM + Safari용 MP4 · 약 1.8MB) + 📚 읽을거리 데이터 4종 */
@@ -143,6 +153,8 @@ const BAND = [
 /* v8.23 · 🎙️ 실제 가수 보컬 클립 40개 (base64 MP3 · 약 660KB) — 오프라인에서도 들리게 미리 받아 둔다 */
 /* v8.28 · 🔔 미리 렌더링한 UI 효과음(base64 MP3 · 약 100KB) — 첫 버튼부터 늦지 않게 미리 받아 둔다 */
 const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js',
+  /* v8.54 — 새 UI 팩(질감·아이콘·읽을거리 장식) */
+  'css/v854.css', 'js/v854.js',
   /* v8.45 — 실제 사람 목소리 3종 + 비브라토 시범(바리톤) + 그 스크립트 */
   'js/v845-real.js',
   'audio/real-baritone.mp3', 'audio/real-tenor.mp3', 'audio/real-soprano.mp3',
