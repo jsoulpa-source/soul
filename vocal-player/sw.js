@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.51 · 🎹 자유 연습실 「피치 노트 & 건반」 — 실시간 F0·10초 오디오 버퍼·스와이프 건반)
+/* 연호 스튜디오 — 서비스워커 (v8.52 · 🎭 나기 성인 체형 재작화 · 꼬마 도깨비 콤비 · 새 루프 영상 5종 · 연구실 v8.42)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.51-2026-12-08-pitch-note-keyboard';
+const CACHE = 'yh-studio-v8.52-2026-12-08-nagi-adult-dokkaebi-duo';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -85,6 +85,15 @@ const SINGERS = [
   'img/singers/dokkaebi.webp',
   'img/singers/dokkaebi-smile.webp',
   'img/singers/dokkaebi-wink.webp'
+];
+
+/* v8.52 · 🎬 새 루프 영상 5종 (나기·노바·씨알티·구미호·꼬마 도깨비 콤비) — 알파 WebM 만 미리 */
+const V852 = [
+  'img/motion/nagi-loop.webm',
+  'img/motion/nova-loop.webm',
+  'img/motion/crt-loop.webm',
+  'img/motion/gumiho-loop.webm',
+  'img/motion/dokkaebi-loop.webm'
 ];
 
 /* v8.35 · 🎬 새 캐릭터 루프 영상 (알파 WebM + Safari용 MP4 · 약 1.8MB) + 📚 읽을거리 데이터 4종 */
@@ -180,7 +189,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }

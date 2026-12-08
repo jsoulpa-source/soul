@@ -15,10 +15,14 @@
     ren: 'img/motion/ren-loop.webm',
     roa: 'img/motion/roa-loop.webm', seoyeon: 'img/motion/seoyeon-loop.webm',
     /* v8.44 — 쿼카 · 미코 · 마크 · 그랜트 (실제 AI 영상 루프)
-       v8.50 — 나기는 성인 비율로 다시 그려 루프 영상을 내리고 CSS 모션으로 */
+       v8.50 — 나기는 성인 비율로 다시 그려 루프 영상을 내리고 CSS 모션으로
+       v8.52 — 성인 체형 재작화 + 새 루프 영상. 노바·씨알티·구미호·꼬마 도깨비 콤비도 영상 루프 */
     quokka: 'img/motion/quokka-loop.webm',
     miko: 'img/motion/miko-loop.webm', mask: 'img/motion/mask-loop.webm',
-    guitar: 'img/motion/guitar-loop.webm'
+    guitar: 'img/motion/guitar-loop.webm',
+    nagi: 'img/motion/nagi-loop.webm', nova: 'img/motion/nova-loop.webm',
+    crt: 'img/motion/crt-loop.webm', gumiho: 'img/motion/gumiho-loop.webm',
+    dokkaebi: 'img/motion/dokkaebi-loop.webm'
   };
   /* 캐릭터별 모션 — 영상이 없는 캐릭터도 생동감 있게 */
   var MOT = {
@@ -32,14 +36,15 @@
     seoyeon:{ k: 'sway',    amp: 3,  dur: 4.20, sw: 7,  rot: 1.0 },
     fred:   { k: 'bounce',  amp: 12, dur: 0.70, sw: 5,  rot: 1.5 },
     ren:    { k: 'tilt',    amp: 3,  dur: 2.40, sw: 9,  rot: 2.0 },
-    nagi:   { k: 'bob',     amp: 5,  dur: 1.70, sw: 5,  rot: 1.2 },
+    nagi:   { k: 'breathe', amp: 4,  dur: 3.40, sw: 3,  rot: 0.8 },
     marcus: { k: 'sway',    amp: 3,  dur: 2.80, sw: 10, rot: 1.4 },
     ace:    { k: 'bounce',  amp: 7,  dur: 0.88, sw: 2,  rot: 0 },
-    /* v8.50 — 노바 · 씨알티 · 구미호 (영상 없이 CSS 모션) */
+    /* v8.50 — 노바 · 씨알티 · 구미호 (영상이 꺼질 때 쓰는 CSS 모션)
+       v8.52 — 다섯 모두 영상 루프가 생겼고, 영상이 꺼질 때의 몸짓도 자연스럽게 다듬었다 */
     nova:   { k: 'breathe', amp: 7,  dur: 3.60, sw: 6,  rot: 1.0 },
     crt:    { k: 'bounce',  amp: 9,  dur: 0.80, sw: 3,  rot: 0.8 },
     gumiho: { k: 'sway',    amp: 3,  dur: 2.60, sw: 11, rot: 2.2 },
-    dokkaebi:{ k: 'bounce', amp: 11, dur: 0.72, sw: 5,  rot: 1.6 }
+    dokkaebi:{ k: 'bounce', amp: 9,  dur: 0.78, sw: 6,  rot: 2.0 }
   };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };

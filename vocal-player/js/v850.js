@@ -278,8 +278,8 @@
     nova:     { k: 'breathe', amp: 7,  dur: 3.60, sw: 6,  rot: 1.0 },
     crt:      { k: 'bounce',  amp: 9,  dur: 0.80, sw: 3,  rot: 0.8 },
     gumiho:   { k: 'sway',    amp: 3,  dur: 2.60, sw: 11, rot: 2.2 },
-    dokkaebi: { k: 'bounce',  amp: 11, dur: 0.72, sw: 5,  rot: 1.6 },
-    nagi:     { k: 'bob',     amp: 5,  dur: 1.70, sw: 5,  rot: 1.2 }
+    dokkaebi: { k: 'bounce',  amp: 9,  dur: 0.78, sw: 6,  rot: 2.0 },
+    nagi:     { k: 'breathe', amp: 4,  dur: 3.40, sw: 3,  rot: 0.8 }
   };
   function stageMotion() {
     var host = document.getElementById('hmLead');
