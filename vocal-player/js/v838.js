@@ -17,7 +17,10 @@
     ace: 'img/motion/ace-loop.webm', ren: 'img/motion/ren-loop.webm',
     roa: 'img/motion/roa-loop.webm', seoyeon: 'img/motion/seoyeon-loop.webm',
     /* v8.42 — 나기 루프 영상 */
-    nagi: 'img/motion/nagi-loop.webm'
+    nagi: 'img/motion/nagi-loop.webm',
+    /* v8.44 — 실제 AI 영상 루프 4종 */
+    quokka: 'img/motion/quokka-loop.webm', miko: 'img/motion/miko-loop.webm',
+    mask: 'img/motion/mask-loop.webm', guitar: 'img/motion/guitar-loop.webm'
   };
   var MOT = {
     eden:   { k: 'bounce',  amp: 10, dur: 0.90, sw: 0,  rot: 0 },

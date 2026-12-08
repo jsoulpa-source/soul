@@ -532,7 +532,11 @@ html[data-theme="vip"] .cpick-pic{
    · 고침: 합성 분리는 translateZ(0) 로 유지하되, 가운데 정렬(-50%)을 함께 준다.
    ========================================================================== */
 .pf-lead > video.pf-loopvid,
-.pf-lead > video.loopvid,
+.pf-lead > video.loopvid{
+  /* v8.44 — 홈 무대 영상은 left:0/width:100% 로 리드 박스를 그대로 채운다.
+     여기에 translateX(-50%) 까지 걸리면 반 칸 왼쪽으로 밀려 캐릭터가 무대 밖으로 비켜선다. */
+  transform:translateZ(0) !important;
+}
 .dlv9-char > video.loopvid,
 .v9n-main > video.loopvid{
   transform:translateX(-50%) translateZ(0) !important;
