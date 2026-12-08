@@ -1,0 +1,218 @@
+/* ==========================================================================
+   v8.51 · 🎹 자유 연습실 — 「피치 노트 & 건반」
+   · 위 : 흐르는 피치 타임라인(캔버스) + 큰 음이름·센트
+   · 아래 : 좌우로 스와이프하는 피아노 건반(C2~C6 · 누르는 동안 계속 울림)
+   · 10초 오디오 버퍼 — 정지 뒤 타임라인을 톡 누르면 그 순간이 다시 들린다
+   ========================================================================== */
+
+#pitchRoot{
+  --pt-bg:#120d21;
+  --pt-bg2:#0d0918;
+  --pt-card:#1c1533;
+  --pt-line:#332b55;
+  --pt-ink:#f4eeff;
+  --pt-mut:#a79bc8;
+  --pt-acc:#b98cff;
+  --pt-gold:#f2d488;
+  --pt-green:#6ee7a8;
+  position:fixed; inset:0; z-index:298;
+  height:100dvh; max-height:100dvh; display:flex; flex-direction:column; overflow:hidden;
+  background:
+    radial-gradient(620px 420px at 50% -10%, rgba(168,85,247,.20), rgba(168,85,247,0) 62%),
+    radial-gradient(520px 380px at 106% 10%, rgba(236,72,153,.12), rgba(236,72,153,0) 60%),
+    radial-gradient(560px 420px at -6% 96%, rgba(124,58,237,.14), rgba(124,58,237,0) 62%),
+    var(--pt-bg);
+  color:var(--pt-ink);
+}
+#pitchRoot[hidden]{display:none !important}
+html[data-theme="light"] #pitchRoot{
+  --pt-bg:#f7f4fd;
+  --pt-bg2:#ffffff;
+  --pt-card:#ffffff;
+  --pt-line:#e6dcf7;
+  --pt-ink:#241b3a;
+  --pt-mut:#7a6e97;
+  --pt-acc:#7c3aed;
+  --pt-gold:#a8771a;
+  --pt-green:#0f8455;
+  background:
+    radial-gradient(620px 420px at 50% -10%, rgba(168,85,247,.16), rgba(168,85,247,0) 62%),
+    radial-gradient(520px 380px at 106% 10%, rgba(236,72,153,.09), rgba(236,72,153,0) 60%),
+    var(--pt-bg);
+}
+#pitchRoot button{font-family:inherit}
+
+.pt-shell{
+  display:flex; flex-direction:column; height:100%; width:100%; max-width:780px; margin:0 auto;
+  padding:calc(8px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));
+  gap:8px; min-height:0;
+}
+
+/* ---------------- 머리줄 ---------------- */
+.pt-top{flex:none; display:flex; align-items:center; gap:8px}
+.pt-pill{
+  flex:none; padding:8px 12px; border-radius:999px; border:1px solid var(--pt-line);
+  background:var(--pt-card); color:var(--pt-ink); font-size:11.5px; font-weight:900;
+  letter-spacing:-.02em; cursor:pointer}
+.pt-pill:active{transform:scale(.97)}
+.pt-ttl{flex:1; min-width:0; text-align:center; line-height:1.25}
+.pt-ttl b{display:block; font-size:15px; font-weight:900; letter-spacing:-.035em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pt-ttl span{display:block; font-size:10px; font-weight:700; color:var(--pt-mut); margin-top:2px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pt-badge{
+  flex:none; font-size:9.5px; font-weight:900; color:var(--pt-gold);
+  border:1px solid rgba(242,212,136,.38); background:rgba(242,212,136,.10);
+  border-radius:999px; padding:4px 8px; letter-spacing:.02em}
+
+/* ---------------- 모니터 ---------------- */
+.pt-mon{flex:1; min-height:0; display:flex; flex-direction:column; gap:6px}
+.pt-read{
+  flex:none; display:flex; align-items:center; gap:10px; padding:6px 12px;
+  border-radius:16px; border:1px solid var(--pt-line);
+  background:linear-gradient(150deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  transition:box-shadow .16s ease, border-color .16s ease}
+html[data-theme="light"] .pt-read{background:linear-gradient(150deg,#fff,#faf7ff)}
+.pt-read.perfect{
+  border-color:rgba(110,231,168,.6);
+  box-shadow:0 0 0 1.5px rgba(110,231,168,.35), 0 0 22px -6px rgba(110,231,168,.55)}
+.pt-name{flex:none; display:flex; align-items:baseline; gap:7px; min-width:0}
+.pt-ko{font-size:32px; font-weight:900; letter-spacing:-.05em; line-height:1.15; color:var(--pt-ink)}
+.pt-ko.idle{color:var(--pt-mut); opacity:.45; font-size:18px; letter-spacing:.04em}
+.pt-read.perfect .pt-ko{color:var(--pt-green)}
+.pt-en{font-size:14px; font-weight:900; color:var(--pt-acc); letter-spacing:-.01em}
+.pt-cwrap{flex:1; min-width:48px; display:flex; align-items:center; gap:5px}
+.pt-flat{font-size:10px; font-weight:900; color:var(--pt-mut); opacity:.8}
+.pt-cbar{position:relative; flex:1; height:7px; border-radius:999px;
+  background:linear-gradient(90deg, rgba(185,140,255,.28), rgba(255,255,255,.08) 45%, rgba(255,255,255,.08) 55%, rgba(242,212,136,.30));
+  border:1px solid var(--pt-line)}
+html[data-theme="light"] .pt-cbar{background:linear-gradient(90deg,#efe6fb,#fff,#fbf2d9)}
+.pt-cbar b{position:absolute; left:50%; top:-3px; bottom:-3px; width:1.5px; margin-left:-.75px;
+  background:var(--pt-mut); opacity:.55; border-radius:2px}
+#ptCDot{position:absolute; top:50%; left:50%; width:12px; height:12px; margin:-6px 0 0 -6px;
+  border-radius:50%; background:var(--pt-gold); box-shadow:0 0 10px rgba(242,212,136,.7);
+  transition:left .07s linear}
+.pt-cents{flex:none; min-width:42px; text-align:right; font-size:12.5px; font-weight:900;
+  color:var(--pt-mut); font-variant-numeric:tabular-nums}
+.pt-cents.perfect{color:var(--pt-green)}
+.pt-cents.near{color:var(--pt-gold)}
+.pt-cents.far{color:var(--pt-acc)}
+
+.pt-status{flex:none; font-size:10.5px; font-weight:800; color:var(--pt-mut);
+  padding:0 3px; line-height:1.35; letter-spacing:-.01em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+.pt-cvwrap{position:relative; flex:1; min-height:132px; border-radius:16px; overflow:hidden;
+  border:1px solid var(--pt-line); background:var(--pt-bg2)}
+#ptCv{display:block; width:100%; height:100%; touch-action:manipulation}
+.pt-cvhint{position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+  font-size:12px; font-weight:900; color:var(--pt-mut); letter-spacing:-.01em}
+
+/* ---------------- 컨트롤 ---------------- */
+.pt-ctl{flex:none; display:flex; align-items:center; gap:6px}
+.pt-main{
+  flex:1 1 46%; min-height:46px; border-radius:14px; border:1px solid #8a63e0;
+  background:linear-gradient(180deg,#a274ff,#7c3aed); color:#fff;
+  font-size:13px; font-weight:900; letter-spacing:-.02em; cursor:pointer;
+  box-shadow:0 10px 22px -14px rgba(124,58,237,1)}
+.pt-main.is-stop{background:linear-gradient(180deg,#ff98a5,#e8546a); border-color:#e8546a;
+  box-shadow:0 10px 22px -14px rgba(232,84,106,1)}
+.pt-main.is-resume{background:linear-gradient(180deg,#ffd98a,#e8ad3d); border-color:#e8ad3d;
+  color:#3a2704}
+.pt-main:active{transform:scale(.98)}
+.pt-play{
+  flex:1 1 38%; min-height:46px; border-radius:14px; border:1px solid var(--pt-line);
+  background:var(--pt-card); color:var(--pt-ink); font-size:12px; font-weight:900; cursor:pointer}
+.pt-play:disabled{opacity:.42; cursor:default}
+.pt-play.is-on{border-color:var(--pt-gold); color:var(--pt-gold)}
+.pt-time{flex:none; min-width:62px; text-align:right; font-size:10px; font-weight:900;
+  color:var(--pt-mut); font-variant-numeric:tabular-nums}
+
+/* ---------------- 건반 ---------------- */
+.pt-kb{flex:none; display:flex; flex-direction:column; gap:5px}
+.pt-kbh{display:flex; align-items:center; gap:6px}
+.pt-oct{
+  flex:none; width:32px; height:26px; border-radius:9px; border:1px solid var(--pt-line);
+  background:var(--pt-card); color:var(--pt-ink); font-size:11px; font-weight:900; cursor:pointer}
+.pt-oct:active{transform:scale(.95)}
+.pt-octbar{
+  position:relative; flex:1; height:22px; border-radius:8px; border:1px solid var(--pt-line);
+  background:repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 12.5%);
+  touch-action:none; cursor:pointer; overflow:hidden}
+html[data-theme="light"] .pt-octbar{background:repeating-linear-gradient(90deg, rgba(120,80,180,.07) 0 1px, transparent 1px 12.5%), #fbf8ff}
+.pt-oct-ticks i{position:absolute; top:1px; transform:translateX(-50%);
+  font-size:7.5px; font-weight:900; font-style:normal; color:var(--pt-mut); opacity:.85; pointer-events:none}
+.pt-oct-thumb{position:absolute; top:0; bottom:0; border-radius:7px;
+  background:rgba(185,140,255,.26); border:1px solid rgba(185,140,255,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18); pointer-events:none}
+.pt-octlbl{flex:none; min-width:74px; text-align:right; font-size:9px; font-weight:900;
+  color:var(--pt-mut); white-space:nowrap; font-variant-numeric:tabular-nums}
+
+.pt-kscroll{
+  overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch;
+  touch-action:none; border-radius:0 0 14px 14px; background:#0b0813;
+  box-shadow:inset 0 6px 14px -8px rgba(0,0,0,.9)}
+.pt-kscroll::-webkit-scrollbar{display:none}
+.pt-keys{position:relative; height:148px; will-change:transform}
+
+.pt-k{position:absolute; top:0; box-sizing:border-box; user-select:none; -webkit-user-select:none;
+  -webkit-touch-callout:none; touch-action:none}
+.pt-k.w{
+  z-index:1; border:1px solid #c2b294; border-top:none; border-radius:0 0 7px 7px;
+  background:linear-gradient(180deg,#fffdf8 0%,#fbf6ea 62%,#eee3cf 100%);
+  box-shadow:inset 0 -7px 11px -7px rgba(110,88,48,.55), inset -1.5px 0 2px -1.5px rgba(110,88,48,.30)}
+.pt-k.w.c{background:linear-gradient(180deg,#fffefb 0%,#fdf8ec 60%,#f0e6d1 100%)}
+.pt-k.b{
+  z-index:2; border:1px solid #05040a; border-top:none; border-radius:0 0 5px 5px;
+  background:linear-gradient(180deg,#3b2f57 0%,#241a38 55%,#120c1e 100%);
+  box-shadow:0 4px 8px -3px rgba(0,0,0,.7), inset 0 2px 4px -2px rgba(255,255,255,.28)}
+.pt-k.w.on{background:linear-gradient(180deg,#fff2cb,#f6d488 62%,#e6bd63);
+  box-shadow:inset 0 -8px 12px -6px rgba(140,96,10,.5), 0 0 16px -2px rgba(246,212,136,.8)}
+.pt-k.b.on{background:linear-gradient(180deg,#8c6ac4,#5b3f92 60%,#3a2662);
+  box-shadow:0 0 14px -1px rgba(185,140,255,.8), inset 0 2px 4px -2px rgba(255,255,255,.4)}
+.pt-k.lit{box-shadow:0 0 0 2.5px rgba(110,231,168,.85), 0 0 20px rgba(110,231,168,.6)}
+.pt-k.w.lit{background:linear-gradient(180deg,#effff6,#c9f7dd 62%,#a8ecc4)}
+.pt-k.b.lit{background:linear-gradient(180deg,#2f8f68,#1d6a4c 60%,#124633)}
+.pt-kl{position:absolute; left:0; right:0; bottom:5px; text-align:center; pointer-events:none;
+  font-size:9px; font-weight:800; color:#9b8b70; letter-spacing:-.02em}
+.pt-kl b{display:block; font-size:7.5px; color:#b3a184; margin-bottom:1px}
+
+/* ---------------- 좁은 화면 · 넓은 화면 ---------------- */
+@media (max-width:639px){
+  .pt-ko{font-size:30px}
+  .pt-ttl b{font-size:14px}
+}
+@media (min-width:640px){
+  .pt-ko{font-size:38px}
+  .pt-en{font-size:15px}
+  .pt-cvwrap{min-height:170px}
+  .pt-main,.pt-play{min-height:50px; font-size:13.5px}
+}
+@media (min-width:900px){
+  .pt-ko{font-size:44px}
+  .pt-cvwrap{min-height:200px}
+}
+
+/* ==========================================================================
+   v8.51 · 🚨 v8.50 회귀 수정 — 폴드 펼친 화면(673×673) 홈 세로 스크롤
+   v8.36 이 폴드 범위에 `.home{align-items:center; overflow:hidden}` 을 걸어 두어,
+   v8.50 에서 홈 내용이 조금 길어지자 아래쪽(음악 역사 연재 만화·푸터)이 잘린 채
+   스크롤이 먹지 않았다. 폴드 범위에서도 위에서부터 스크롤되게 되돌린다.
+   ========================================================================== */
+@media (min-width:640px) and (max-width:1000px) and (max-height:900px){
+  .home{overflow-y:auto !important; overflow-x:hidden !important; align-items:flex-start !important;
+    -webkit-overflow-scrolling:touch !important}
+  .home .hm-in{margin-top:0 !important; margin-bottom:0 !important}
+}
+/* 자유 연습실 도구가 6개가 되어도 마지막 카드·시그니처가 잘리지 않게 */
+.home .hm-studio{overflow-y:auto; overscroll-behavior:contain;
+  /* 목록 위쪽 여백(약 70px)까지 계산해 시그니처가 화면 밖으로 밀리지 않게 */
+  min-height:calc(100dvh - 96px) !important}
+@supports selector(:has(*)){
+  /* 도구 카드가 7장이 된 뒤로 목록이 화면보다 20~30px 길어져 시그니처가 잘렸다 — 높이만 살짝 줄인다 */
+  .home .hm-studio:has(> button.stu-row:nth-of-type(7)){gap:8px}
+  .home .hm-studio:has(> button.stu-row:nth-of-type(7)) .stu-row{padding:12px 14px}
+}
+@media (min-width:640px) and (max-width:1000px) and (min-height:901px){
+  .home{overflow-y:auto !important; overflow-x:hidden !important; align-items:flex-start !important}
+}
