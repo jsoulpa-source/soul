@@ -1598,6 +1598,34 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:3px solid var(
   border-radius:12px; padding:8px 10px; line-height:1.5; text-align:center}
 .hx-fb.good{color:#15803d; background:#f0fdf4; border-color:#bbf7d0}
 .hx-fb.warn{color:#b45309; background:#fff7ed; border-color:#fed7aa}
+/* v8.56 — 음(音) vs 음정(音程) 한 줄 안내 (1️⃣ 기준음) */
+.hx-yin{margin:1px 2px 0; padding:7px 9px; border-radius:11px; border:1px dashed #e4d6f8;
+  background:linear-gradient(160deg,#fbf7ff,#f7f1ff); font-size:9.5px; font-weight:800;
+  color:#6b5a8a; line-height:1.55; letter-spacing:-.02em}
+.hx-yin b{color:#6d28d9}
+.hx-yin em{font-style:normal; font-weight:900; color:#be185d}
+/* v8.56 — 3️⃣ 코드 쌓기 → 프로듀싱 작곡 2단계(머니 코드 & 대리 코드) 바로가기 */
+.hx-pdlink{margin-top:1px; padding:10px 11px 11px; border-radius:16px; border:1.5px dashed #dcc8f8;
+  background:linear-gradient(158deg,#fbf6ff,#f6ecff 62%,#fff4fb);
+  box-shadow:inset 0 1px 0 #fff; display:flex; flex-direction:column; gap:7px}
+.hx-pdlink-k{align-self:flex-start; display:inline-flex; align-items:center; gap:4px;
+  font-size:8.5px; font-weight:900; letter-spacing:-.02em; color:#7c3aed;
+  background:#fff; border:1px solid #e6d9f9; border-radius:999px; padding:3px 8px; white-space:nowrap}
+.hx-pdlink-t{font-size:10.5px; font-weight:900; color:#5b21b6; line-height:1.55; letter-spacing:-.03em}
+.hx-pdlink-t b{color:#be185d}
+.hx-pdlink-d{font-size:9.5px; font-weight:800; color:#8b81a8; line-height:1.5; letter-spacing:-.02em}
+.hx-pdlink .hx-btn{width:100%; padding:10px 8px; font-size:11px}
+html[data-theme="vip"] #harmonyRoot .hx-pdlink{background:linear-gradient(158deg,#1a1330,#171129 62%,#1c1030);
+  border-color:#3b2d5c; box-shadow:none}
+html[data-theme="vip"] #harmonyRoot .hx-pdlink-k{color:#f2d488; background:#151029; border-color:#332a52}
+html[data-theme="vip"] #harmonyRoot .hx-pdlink-t{color:#e7dbff}
+html[data-theme="vip"] #harmonyRoot .hx-pdlink-t b{color:#f7c8e0}
+html[data-theme="vip"] #harmonyRoot .hx-pdlink-d{color:#a99ccb}
+html[data-theme="vip"] #harmonyRoot .hx-yin{color:#b7a9de; background:#151029; border-color:#332a52}
+html[data-theme="vip"] #harmonyRoot .hx-yin b{color:#f2d488}
+html[data-theme="cm"] #harmonyRoot .hx-pdlink{border-color:color-mix(in srgb, var(--cm-acc2) 40%, #e4d6f8) !important}
+html[data-theme="cm"] #harmonyRoot .hx-pdlink-t{color:color-mix(in srgb, var(--cm-acc2) 65%, #4c1d95) !important}
+html[data-theme="cm"] #harmonyRoot .hx-yin{color:color-mix(in srgb, var(--cm-acc2) 45%, #6b5a8a) !important}
 .hx-card{border-radius:18px; border:1px solid #e9dcfb; background:linear-gradient(160deg,#fffdfe,#fbf6ff);
   padding:10px 10px 11px; display:flex; flex-direction:column; gap:7px; min-width:0}
 
@@ -1840,6 +1868,12 @@ body.focus-mode .top{padding-bottom:0}
 .hx-defcard .dc-row em{font-style:normal; font-weight:900; color:#be185d}
 .hx-defcard .dc-foot{font-size:9px; font-weight:800; color:#a79dc2; border-top:1px dashed #ece2fa; padding-top:5px}
 .hx-defcard .dc-foot b{color:#6d28d9}
+/* v8.56 — 음(音) vs 음정(音程): 핵심 한 문장은 크게 */
+.hx-defcard .dc-key{margin-top:7px; padding:8px 10px; border-radius:11px; border:1px solid #ecdcfb;
+  background:#f7efff; font-size:10.5px; font-weight:900; color:#5b21b6; line-height:1.6; letter-spacing:-.02em}
+.hx-defcard .dc-key b{color:#be185d}
+html[data-theme="vip"]:not(#vh817) .hx-defcard .dc-key{color:#d9c6ff; background:#150e25; border-color:#2a1c40}
+html[data-theme="vip"]:not(#vh817) .hx-defcard .dc-key b{color:#f7c8e0}
 
 /* 2·3단계 미리듣기 시퀀스 배지 */
 .hx-seq{min-height:0; display:none}
@@ -8191,7 +8225,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.55</span>
+      <span class="buildtag" id="buildTag">v8.56</span>
     </div>
   </header>
 
@@ -8647,7 +8681,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.55 · 집중 모드 녹음·채점 · 전두동 비브라토 · 랩 훈련소 27 연동 · 50~6,500Hz 피치</div>
+    <div class="hm-foot">v8.56 · 코드 진행은 프로듀싱 작곡 2단계로 · 음(音)·음정(音程) 구분 · 집중 모드 녹음·채점</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -16662,6 +16696,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     <div class="hx-panel" id="hxP1" role="tabpanel" aria-label="1단계 기준음">
       <div class="hx-h">🎯 기준음 딱 꽂기<em>유니즌</em></div>
       <div class="hx-sub">기준음과 <b>같은 음</b>으로 — 초록불이 켜지면 성공!</div>
+      <!-- v8.56 — 음(音)과 음정(音程)은 다르다: 1단계는 '음(높낮이)' -->
+      <div class="hx-yin">한 소리의 높낮이는 <b>음(音)</b> · 두 음 사이의 거리는 <b>음정(音程)</b> — 1단계는 <b>음</b>의 높낮이를 귀에 익히고, 2단계 3·5도부터 <b>음정</b>을 배워요.</div>
       <div class="hx-row r7" id="hxRootRow">
         <button class="hx-opt on" type="button" data-root="60">C4<small>도</small></button>
         <button class="hx-opt" type="button" data-root="62">D4<small>레</small></button>
@@ -16735,6 +16771,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       <div class="hx-fb" id="hxP3Fb">지금 코드: C Major (1·3·5)</div>
       <div class="hx-seq" id="hxSeq3" aria-live="polite"></div>
       <button class="hx-btn pink" id="hxP3Test" type="button">🎤 따라 부르기 테스트 — 집중 모드</button>
+      <!-- v8.56 — 코드 진행은 프로듀싱 작곡 2단계에서 더 깊게 (정현호 님 요청) -->
+      <div class="hx-pdlink" id="hxP3PdLink">
+        <span class="hx-pdlink-k">🎹 다음 깊이</span>
+        <div class="hx-pdlink-t">코드 진행에 대한 더 자세한 연습은 <b>프로듀싱 → 작곡 2단계(머니 코드 &amp; 대리 코드)</b>에 있습니다</div>
+        <div class="hx-pdlink-d">머니 코드·애절 발라드·R&amp;B 네오소울 등 코드 진행 7가지를 눌러 바로 들어 보세요.</div>
+        <button class="hx-btn primary" id="hxP3GoProduce" type="button">🎹 프로듀싱 작곡 2단계 열기 — 머니 코드 &amp; 대리 코드 →</button>
+      </div>
       <div class="rt-nextrow"><button class="rt-navcard" type="button" data-hxprev="2"><b>← 이전</b><span>2 · 🛡️ 3도·5도 화음</span></button><button class="rt-navcard next" type="button" data-next="5"><b>다음 →</b><span>4 · ✨ 멜리즈마</span></button></div>
     </div>
 
@@ -16906,7 +16949,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       <div class="hf-sub" id="hxFSub">목표를 먼저 들어 보세요</div>
       <div class="hf-bar"><div class="hf-zone"></div><div class="hf-fill" id="hxFBar"></div><div class="hf-mid"></div></div>
       <div class="hf-keys" id="hxFKeys"></div>
-      <div class="hf-tip">소리를 내면 음정 미터가 움직여요 · ✕ 로 돌아가기</div>
+      <div class="hf-tip">소리를 내면 음높이 미터가 움직여요 · ✕ 로 돌아가기</div>
     </div>
   </div>
 </section>
@@ -17753,7 +17796,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (d === 3 || d === 4) return { hit: true, text: '✨ 3도 화음!' };
     if (d === 7) return { hit: true, text: '✨ 5도 화음!' };
     if (d === 10 || d === 11) return { hit: true, text: '🔥 7th 텐션!' };
-    return { hit: false, text: '음정 조정 중' };
+    return { hit: false, text: '음높이 맞추는 중' };
   }
 
   function setFill(cents) {
@@ -17841,7 +17884,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (chLabel) MIC.chLabel = chLabel;
     const tx = $('#hxMicTx'), btn = $('#hxMicBtn');
     const chTx = (on && MIC.chLabel) ? ' · ' + MIC.chLabel : '';
-    if (tx) tx.textContent = on ? ('🎤 마이크 켜짐 — 소리를 내 보세요' + chTx) : '🎤 마이크를 켜면 내 음정이 여기에 떠요';
+    if (tx) tx.textContent = on ? ('🎤 마이크 켜짐 — 소리를 내 보세요' + chTx) : '🎤 마이크를 켜면 내 음(음높이)이 여기에 떠요';
     if (btn) {
       const lb = $('#hxMicLb'), cap = $('#hxMicCap');
       if (lb) lb.textContent = on ? '듣는 중' : '켜기';
@@ -18991,7 +19034,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     paintFocusPanel();
     judgeReset();
     const n = $('#hxFNote'); if (n) { n.textContent = '—'; n.classList.remove('ok'); }
-    const s = $('#hxFSub'); if (s) s.textContent = MIC.on ? '🎤 소리를 내면 여기서 음정을 봐요' : '🎤 마이크를 켜면 내 소리가 여기 보여요';
+    const s = $('#hxFSub'); if (s) s.textContent = MIC.on ? '🎤 소리를 내면 여기서 내 음(음높이)을 봐요' : '🎤 마이크를 켜면 내 소리가 여기 보여요';
     setFillF(0);
     const card = box.querySelector('.hf-card');
     if (card) card.scrollTop = 0;
@@ -19221,6 +19264,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function open() {
     const h = $('#homeScreen'); if (h) h.hidden = true;
     const rr = $('#rhythmRoot'); if (rr) rr.hidden = true;
+    /* v8.56 — 프로듀싱에서 바로 돌아올 때(뒤로가기) 프로듀싱 판과 소리를 정리한다 */
+    const pr = $('#produceRoot');
+    if (pr && !pr.hidden) {
+      pr.hidden = true;
+      try { if (window.VP && VP.produce && VP.produce.stop) VP.produce.stop(); } catch (e) { /* noop */ }
+    }
     const r = $('#harmonyRoot'); if (r) r.hidden = false;
     try { if (window.VP && VP.rhythm && VP.rhythm.stop) VP.rhythm.stop(); } catch (e) { /* noop */ }
     try {
@@ -19282,6 +19331,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     on('#hxP1Test', 'click', () => openFocus());
     on('#hxP2Test', 'click', () => openFocus());
     on('#hxP3Test', 'click', () => openFocus());
+    /* v8.56 — 3단계 코드 쌓기 → 프로듀싱 작곡 2단계(머니 코드 & 대리 코드) 바로가기
+       · 프로듀싱은 늘 1단계 가사부터라, 여기서는 2단계를 곧바로 열어 코드 진행 프리셋 7종을 바로 누를 수 있게 한다. */
+    on('#hxP3GoProduce', 'click', () => {
+      stopAll();
+      try {
+        if (window.VP && VP.produce && VP.produce.openCompose) VP.produce.openCompose(2);
+        else { const b = $('#modeProduce'); if (b) b.click(); }
+      } catch (err) {
+        const b = $('#modeProduce'); if (b) b.click();
+      }
+    });
     on('#hxP5Test', 'click', melFollow);
     /* v8.41 — 🎢 비브라토: 파바로티 예시 · 메트로놈 · 시범/따라 부르기 */
     const vbRoot = $('#hxP6');
@@ -21696,6 +21756,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (which === 'compose') setStep(PD.step || 1);
   }
 
+  /* v8.56 — 🎶 화음 쌓기 3단계에서 한 번에: 프로듀싱 → 작곡 N단계(기본 2 · 머니 코드 & 대리 코드) */
+  function openComposeAt(step) {
+    const n = Math.max(1, Math.min(5, +step || 2));
+    openProduce();
+    setPart('compose');
+    setStep(n);
+    const body = $('.pd-body'); if (body) body.scrollTop = 0;
+    return PD.step;
+  }
+
   let mixTimer = 0;
   function stopAll() {
     stopStudioAudio();
@@ -22015,6 +22085,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     VP.produce = {
       open: openProduce, hide: hideProduce, part: p => { setPart(p); return PD.part; },
       step: n => { setStep(n); return PD.step; },
+      openCompose: n => openComposeAt(n),
       state: () => ({
         part: PD.part, step: PD.step, genre: PD.genre,
         prog: PD.prog.map(c => cname(c.root, c.type)),
@@ -35710,6 +35781,12 @@ document.addEventListener('click', function (e) {
     }
   }
   function closeLab() { if (vis('#labw')) clickSel('#labwClose'); }
+  /* v8.56 — 화음 쌓기 3단계의 바로가기로 프로듀싱에 갔을 때, 뒤로가기·홈은 프로듀싱부터 닫는다(재생 중 소리까지 정리) */
+  function closeProduce() {
+    if (!vis('#produceRoot')) return;
+    try { if (window.VP && VP.produce && VP.produce.hide) { VP.produce.hide(); return; } } catch (e) { /* noop */ }
+    clickSel('#pdHomeBtn');
+  }
   /* v8.55 — 🎤 따라 부르기 집중(녹음·채점) 창만 닫는다 */
   function closeHxFocus() { if (vis('#hxFocus')) clickSel('#hxFocusClose'); }
   /* v8.31 — 데일리 안쪽 겹침 닫기 */
@@ -35792,7 +35869,7 @@ document.addEventListener('click', function (e) {
     if (k === 'studio') { hideRoots(); clickSel('#modeStudio'); return; }
     if (k === 'daily') { clickSel('#modeDaily'); return; }
     if (k === 'rhythm') { clickSel('#modeRhythm'); return; }
-    if (k === 'harmony') { closeHxFocus(); clickSel('#modeHarmony'); return; }
+    if (k === 'harmony') { closeHxFocus(); closeProduce(); clickSel('#modeHarmony'); return; }
     if (k === 'produce') { clickSel('#modeProduce'); return; }
     if (k === 'pitch') { clickSel('#ptBack'); return; }
     clickSel('#homeBtn');
@@ -36164,7 +36241,15 @@ document.addEventListener('click', function (e) {
       body: '<div class="rt-info-card"><b>1단계 — 기준음(유니즌)</b>' +
         '<p>기준음 하나를 정해 두고 <b>같은 음</b>을 내는 연습이에요. 모든 화음은 여기서 출발해요. ' +
         '초록불이 켜지면 딱 맞은 것 — ±센트가 좁을수록 귀가 정확해진 거예요.</p>' +
-        '<p>키를 내리면 더 편하게, 올리면 더 조여요. 목이 편한 키에서 시작해 보세요.</p></div>'
+        '<p>키를 내리면 더 편하게, 올리면 더 조여요. 목이 편한 키에서 시작해 보세요.</p></div>' +
+        /* v8.56 — 음(音) vs 음정(音程) 구분 (정현호 님 주석 05) */
+        '<div class="hx-defcard" style="margin-top:10px">' +
+        '<div class="dc-h">🎵 음(音)과 음정(音程) — 무엇이 다른가요?</div>' +
+        '<div class="dc-row"><b>음 <i>音</i></b><span>한 소리의 <em>높낮이</em> — 도, 라, 440Hz</span></div>' +
+        '<div class="dc-row"><b>음정 <i>音程</i></b><span>두 음 <em>사이의 거리</em> — 장3도, 완전5도</span></div>' +
+        '<div class="dc-key">한 소리의 높낮이는 <b>음(音)</b>, 두 음 사이의 거리는 <b>음정(音程)</b>이에요 — ' +
+        '1단계에서는 한 음의 높낮이를 먼저 귀에 익히고, 2단계 3·5도부터 두 음 사이의 거리인 음정을 배워요!</div>' +
+        '</div>'
     },
     2: {
       name: '3도 · 5도 화음',
