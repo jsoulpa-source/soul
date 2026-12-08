@@ -24622,7 +24622,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var list = r.cave.filter(function (c) { return c.sim < 90; })
       .sort(function (a, b) { return a.sim - b.sim; }).slice(0, 2);
     return list.map(function (c) {
-      var p = Math.round(c.diff), db = Math.max(1, Math.min(6, Math.round(p * 0.35)));
+      /* v8.47 — 표에 보이는 정수 차이(%p)와 정확히 같은 수로 말한다 */
+      var p = Math.abs(Math.round(c.me) - Math.round(c.tgt)), db = Math.max(1, Math.min(6, Math.round(p * 0.35)));
       var up = c.me < c.tgt;
       var josa = /(비|두|슬|악)$/.test(c.name) ? '를' : '을';
       if (c.name === '상악') josa = '을';
@@ -26242,7 +26243,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (sing) sing.addEventListener('click', function () { record(q); });
     var alt = $('#qzNoMic');
     if (alt) alt.addEventListener('click', function () {
-      var nq = (q.type === 'note' || q.type === 'singer' || q.type === 'vibrato') ? convertVoiceNoMic(q) : convertToName(q);
+      /* v8.47 — 실제 사람 목소리도 ‘어느 동굴?’(scolor) 문제로 (버튼 이름과 같은 동작) */
+      var nq = (q.type === 'note' || q.type === 'singer' || q.type === 'vibrato' || q.type === 'real') ? convertVoiceNoMic(q) : convertToName(q);
       Q.cur = nq; renderQuestion(nq);
     });
     if (q.type === 'tap') {
@@ -26443,7 +26445,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var ansI = caveOf(rc.mix || [25, 25, 25, 25]);
       var ord = shuffled([0, 1, 2, 3], mulberry32(seedOf(todayKey() + '|real|' + (q.rid || ''))));
       var rq = { axis: 'voice', type: 'scolor', diff: q.diff, tries: q.tries || 0, score: 0,
-        rid: q.rid, realMix: (rc.mix || []).slice(), singer: q.singer };
+        rid: q.rid, realMix: (rc.mix || []).slice(), singer: q.singer,
+        /* v8.47 — 마이크 없이로 바뀌어도 4동굴 수치는 이 음원 그대로 */
+        sh: (rc.mix || []).slice(),
+        stage: { short: q.noteName || '한 음', nm: q.sub || '', sh: (rc.mix || []).slice() } };
       rq.options = ord.map(function (i) { return { label: CAVE[i], sub: BANDS[i][0] + '~' + BANDS[i][1] + ' Hz' }; });
       rq.ans = ord.indexOf(ansI);
       rq.prompt = (q.name || '이 목소리') + ' — <b>어느 동굴</b>이 가장 두꺼울까요?';
@@ -26885,26 +26890,37 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var st2 = q.stage || { sh: q.sh || [25, 25, 25, 25], nm: '', short: '' };
       var sh2 = st2.sh || q.sh || [25, 25, 25, 25];
       var mine2 = q.__mix || null;
-      if (!mine2) return '';
+      var isRealV = !!(q.singer && q.singer.kind === 'real');
+      var who = isRealV ? '이 목소리' : '가수';
+      var whoSnd = isRealV ? '이 목소리' : '가수 소리';
       var LACKV = ['두꺼움', '부드러움', '선명함', '날카로움'];
-      var who = (q.singer && q.singer.kind === 'real') ? '이 목소리' : '가수';
-      var whoSnd = (q.singer && q.singer.kind === 'real') ? '이 목소리' : '가수 소리';
-      var gaps = [];
-      for (var li = 0; li < 4; li++) {
-        var dv = Math.round((mine2[li] || 0) - (sh2[li] || 0));
-        if (Math.abs(dv) >= 6) gaps.push({ i: li, d: dv });
-      }
-      gaps.sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); });
-      name = gaps.length ? (LACKV[gaps[0].i] + (gaps[0].d < 0 ? '이 부족' : '이 남음')) : '네 동굴 고르게';
-      if (gaps.length) {
-        gaps.slice(0, 3).forEach(function (x) {
-          rows.push([x.d < 0 ? '부족' : '남음', '<b>' + LACKV[x.i] + '</b> — ' + CAVE[x.i] + '을 ' +
-            Math.abs(x.d) + '%p ' + (x.d < 0 ? '더' : '줄이기')]);
-        });
-        rows.push(['들어 보기', '표의 % 를 눌러 <b>내 소리 · ' + whoSnd + '</b>를 번갈아']);
+      if (!mine2) {
+        /* 마이크 없이 고른 문제 — 내 소리가 없으니 ‘이 목소리의 4동굴’만 정확히 적는다 */
+        var mixTxt = (sh2 || []).map(function (v) { return Math.round(v); }).join(' : ') + '%';
+        var big = 0;
+        for (var bi = 1; bi < 4; bi++) { if ((sh2[bi] || 0) > (sh2[big] || 0)) big = bi; }
+        name = '4동굴 비중';
+        rows.push([who, '<b>' + mixTxt + '</b>']);
+        rows.push(['가장 두꺼운', '<b>' + CAVE[big] + '</b>']);
+        rows.push(['다시 듣기', '▶ 버튼으로 ' + who + '를 한 번 더 듣고, 고른 동굴이 맞았는지 확인']);
       } else {
-        rows.push(['지금', '<b>네 동굴이 ' + who + '와 비슷해요</b>']);
-        rows.push(['들어 보기', '표의 % 를 눌러 <b>내 소리 · ' + whoSnd + '</b>를 번갈아']);
+        var gaps = [];
+        for (var li = 0; li < 4; li++) {
+          var dv = Math.round(mine2[li] || 0) - Math.round(sh2[li] || 0);   /* 표와 같은 정수 차이 */
+          if (Math.abs(dv) >= 6) gaps.push({ i: li, d: dv });
+        }
+        gaps.sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); });
+        name = gaps.length ? (LACKV[gaps[0].i] + (gaps[0].d < 0 ? '이 부족' : '이 남음')) : '네 동굴 고르게';
+        if (gaps.length) {
+          gaps.slice(0, 3).forEach(function (x) {
+            rows.push([x.d < 0 ? '부족' : '남음', '<b>' + LACKV[x.i] + '</b> — ' + CAVE[x.i] + '을 ' +
+              Math.abs(x.d) + '%p ' + (x.d < 0 ? '더' : '줄이기')]);
+          });
+          rows.push(['들어 보기', '표의 % 를 눌러 <b>내 소리 · ' + whoSnd + '</b>를 번갈아']);
+        } else {
+          rows.push(['지금', '<b>네 동굴이 ' + who + '와 비슷해요</b>']);
+          rows.push(['들어 보기', '표의 % 를 눌러 <b>내 소리 · ' + whoSnd + '</b>를 번갈아']);
+        }
       }
     } else if (q.axis === 'world') {
       kick = '세계관 정리';
@@ -27791,7 +27807,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         Q.busy = false;
         if (btn) { btn.disabled = false; setSingBtn(btn, '내 보기', '3초'); btn.classList.remove('on'); }
         toast('마이크를 쓸 수 없어 다른 문제로 바꿀게요');
-        var nq = (q.type === 'note' || q.type === 'singer' || q.type === 'vibrato') ? convertVoiceNoMic(q) : convertToName(q);
+        var nq = (q.type === 'note' || q.type === 'singer' || q.type === 'vibrato' || q.type === 'real') ? convertVoiceNoMic(q) : convertToName(q);
         Q.cur = nq; renderQuestion(nq);
         return;
       }
