@@ -17,12 +17,18 @@
   if (window.YHPitch) return;
 
   var MAXSEC = 10;                 /* 한 번에 담는 길이 */
-  var MINHZ = 65, MAXHZ = 1100;    /* 사람 목소리 범위 */
-  var GUT = 34;                    /* 캔버스 왼쪽 음이름 여백 */
+  /* v8.55 — 인식 음역대 50Hz ~ 6,500Hz.
+     · 66~93Hz 초저음(다양한소리.m4a)과 5,600Hz 초고음까지 잡는다.
+     · 낮은 음은 4분의 1로 줄인 신호에서, 높은 음은 원래 속도에서 잰다(두 번 잼). */
+  var MINHZ = 50, MAXHZ = 6500;
+  var LOW_CUT = 300;               /* 이 아래는 저음용(다운샘플) 패스가 맡는다 */
+  var DECIM = 4;
+  var GUT = 54;                    /* v8.55 — 왼쪽 음이름 여백(옥 이름 + Hz까지) */
   var KO = ['도', '도♯', '레', '레♯', '미', '파', '파♯', '솔', '솔♯', '라', '라♯', '시'];
   var EN = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
   var BLACK = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 };
-  var LO = 36, HI = 84;            /* 건반 전체 = C2 ~ C6 */
+  /* v8.55 — 인식이 50Hz~6,500Hz 로 넓어져 건반도 C1~C8 (24~108) */
+  var LO = 24, HI = 108;
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   function pc(m) { return ((m % 12) + 12) % 12; }
@@ -180,7 +186,7 @@
     if (!c || !MIC.stream) return;
     MIC.src = c.createMediaStreamSource(MIC.stream);
     MIC.an = c.createAnalyser();
-    MIC.an.fftSize = 2048;
+    MIC.an.fftSize = 4096;                    /* v8.55 — 50Hz 저음을 담으려면 창이 길어야 한다 */
     MIC.an.smoothingTimeConstant = 0;
     MIC.src.connect(MIC.an);
     MIC.buf = new Float32Array(MIC.an.fftSize);
@@ -211,39 +217,83 @@
   }
 
   /* ---------------- 피치 검출 (앱의 MPM/NSDF 엔진과 같은 식) ---------------- */
+  /* NSDF 한 번 — 주어진 신호/지연 범위에서 첫 봉우리(가장 짧은 주기)를 고른다 */
+  function nsdfPeak(x, sr, fmin, fmax, thrRatio) {
+    var N = x.length;
+    var minLag = Math.max(2, Math.floor(sr / fmax));
+    var maxLag = Math.min(N - 3, Math.floor(sr / fmin));
+    if (maxLag <= minLag + 2) return null;
+    var nsdf = new Float32Array(maxLag + 3);
+    for (var lag = minLag - 1; lag <= maxLag + 1; lag++) {
+      var sum = 0, ac = 0;
+      for (var i = 0; i < N - lag; i++) {
+        var a = x[i], b = x[i + lag];
+        ac += a * b; sum += a * a + b * b;
+      }
+      nsdf[lag] = sum > 0 ? (2 * ac / sum) : 0;
+    }
+    var maxV = 0, L;
+    for (L = minLag; L <= maxLag; L++) if (nsdf[L] > maxV) maxV = nsdf[L];
+    if (maxV < 0.62) return null;
+    var thr = Math.max(0.76, maxV * (thrRatio == null ? 0.9 : thrRatio));
+    var bestLag = -1;
+    for (var k = minLag + 1; k < maxLag; k++) {
+      if (nsdf[k] >= thr && nsdf[k] >= nsdf[k - 1] && nsdf[k] >= nsdf[k + 1]) { bestLag = k; break; }
+    }
+    if (bestLag < 0) return null;
+    /* v8.55 — 초고음에서 한 옥타브(절반 주파수)로 떨어지는 오인식 방지:
+       고른 지연의 2·3분의 1 지점에 봉우리가 엇비슷하게 있으면 그 짧은 주기를 쓴다. */
+    for (var d = 2; d <= 3; d++) {
+      var l2 = bestLag / d;
+      if (l2 < minLag + 0.5) continue;
+      var i0 = Math.floor(l2), fr = l2 - i0;
+      var v = nsdf[i0] * (1 - fr) + nsdf[i0 + 1] * fr;
+      var vmax = Math.max(nsdf[i0 - 1] || 0, nsdf[i0], nsdf[i0 + 1] || 0, v);
+      if (vmax >= nsdf[Math.round(bestLag)] * 0.8) { bestLag = l2; break; }
+    }
+    var y1 = nsdf[Math.floor(bestLag) - 1] || 0, y2 = nsdf[Math.round(bestLag)] || 0, y3 = nsdf[Math.round(bestLag) + 1] || 0;
+    var aa = (y1 + y3 - 2 * y2) / 2, bb = (y3 - y1) / 2;
+    var shift = aa !== 0 ? -bb / (2 * aa) : 0;
+    if (!isFinite(shift) || Math.abs(shift) > 0.5) shift = 0;
+    var f = sr / (bestLag + shift);
+    if (!isFinite(f) || f < fmin || f > fmax) return null;
+    return f;
+  }
+
+  /* v8.55 — 두 번 재는 피치 검출
+     ① 원래 속도: 300Hz 이상(최대 6,500Hz) — 짧은 창
+     ② 1/4로 줄인 신호: 50~300Hz — 긴 창(85ms)으로 50Hz의 네 주기를 담는다 */
   function pitchOf(buf, sr) {
     var N = buf.length, i, rms = 0;
     for (i = 0; i < N; i++) rms += buf[i] * buf[i];
     rms = Math.sqrt(rms / N);
     if (rms < 0.010) return { f: 0, rms: rms };
-    var minLag = Math.max(2, Math.floor(sr / MAXHZ));
-    var maxLag = Math.min(N - 3, Math.floor(sr / MINHZ));
-    if (maxLag <= minLag + 2) return { f: 0, rms: rms };
-    var nsdf = new Float32Array(maxLag + 2);
-    for (var lag = minLag - 1; lag <= maxLag + 1; lag++) {
-      var sum = 0, ac = 0, cnt = 0;
-      for (i = 0; i < N - lag; i++) {
-        var a = buf[i], b = buf[i + lag];
-        ac += a * b; sum += a * a + b * b; cnt++;
-      }
-      nsdf[lag] = sum > 0 ? (2 * ac / sum) : 0;
+
+    /* ① 높은 음 — 최근 2048개 표본 */
+    var hiN = Math.min(N, 2048);
+    var hi = new Float32Array(hiN);
+    var mean = 0;
+    for (i = 0; i < hiN; i++) { hi[i] = buf[N - hiN + i]; mean += hi[i]; }
+    mean /= hiN;
+    for (i = 0; i < hiN; i++) hi[i] -= mean;
+    var f1 = nsdfPeak(hi, sr, LOW_CUT, MAXHZ, 0.9);
+    if (f1 && f1 >= LOW_CUT) return { f: f1, rms: rms };
+
+    /* ② 낮은 음 — 4분의 1로 줄인 신호(평균 → 고역이 부드럽게 사라진다) */
+    var n2 = Math.floor(N / DECIM);
+    var lo = new Float32Array(n2), m2 = 0;
+    for (i = 0; i < n2; i++) {
+      var v = 0;
+      for (var k = 0; k < DECIM; k++) v += buf[i * DECIM + k];
+      lo[i] = v / DECIM; m2 += lo[i];
     }
-    var maxV = 0;
-    for (var L = minLag; L <= maxLag; L++) if (nsdf[L] > maxV) maxV = nsdf[L];
-    if (maxV < 0.62) return { f: 0, rms: rms };
-    var thr = Math.max(0.76, maxV * 0.9), bestLag = -1;
-    for (var k = minLag + 1; k < maxLag; k++) {
-      if (nsdf[k] >= thr && nsdf[k] >= nsdf[k - 1] && nsdf[k] >= nsdf[k + 1]) { bestLag = k; break; }
-    }
-    if (bestLag < 0) return { f: 0, rms: rms };
-    var y1 = nsdf[bestLag - 1] || 0, y2 = nsdf[bestLag], y3 = nsdf[bestLag + 1] || 0;
-    var aa = (y1 + y3 - 2 * y2) / 2, bb = (y3 - y1) / 2;
-    var shift = aa !== 0 ? -bb / (2 * aa) : 0;
-    if (!isFinite(shift) || Math.abs(shift) > 0.5) shift = 0;
-    var f = sr / (bestLag + shift);
-    if (!isFinite(f) || f < MINHZ || f > MAXHZ) return { f: 0, rms: rms };
-    return { f: f, rms: rms };
+    m2 /= n2;
+    for (i = 0; i < n2; i++) lo[i] -= m2;
+    var f2 = nsdfPeak(lo, sr / DECIM, MINHZ, 320, 0.85);
+    if (f2) return { f: f2, rms: rms };
+    return { f: f1 || 0, rms: rms };
   }
+
   function analyzeOnce() {
     var r = S.rec;
     if (!r || !MIC.an) return;
@@ -419,11 +469,12 @@
       g.globalAlpha = pc(m) === 0 ? 0.95 : 0.5;
       g.beginPath(); g.moveTo(GUT, yy - rowH / 2); g.lineTo(W, yy - rowH / 2); g.stroke();
       g.globalAlpha = 1;
-      if (pc(m) === 0 && rowH > 7) {
-        g.fillStyle = pal.mut;
-        g.font = '800 8.5px system-ui,-apple-system,Pretendard,sans-serif';
+      if (pc(m) === 0 && rowH > 5.2) {
+        /* v8.55 — 옥 이름 + (자리가 있으면) 그 도의 Hz 까지 또렷하게 */
+        g.fillStyle = pal.ink;
+        g.font = '800 ' + (rowH > 9 ? '9' : '8') + 'px system-ui,-apple-system,Pretendard,sans-serif';
         g.textAlign = 'right'; g.textBaseline = 'middle';
-        g.fillText(octKo(m) + '옥', GUT - 4, yy);
+        g.fillText(octKo(m) + '옥' + (rowH > 10 ? ' ' + Math.round(freqOf(m)) : ''), GUT - 5, yy);
       }
     }
 
@@ -525,6 +576,17 @@
     var elKo = $('#ptKo'), elEn = $('#ptEn'), elC = $('#ptCents'), dot = $('#ptCDot'), rd = $('#ptRead');
     if (elKo) { elKo.textContent = koName(m); elKo.classList.remove('idle'); }
     if (elEn) elEn.textContent = enName(m);
+    var elHz = $('#ptHz');
+    if (!elHz) {
+      var host = elEn && elEn.parentNode;
+      if (host) {
+        elHz = document.createElement('span');
+        elHz.id = 'ptHz';
+        elHz.className = 'pt-hz';
+        host.appendChild(elHz);
+      }
+    }
+    if (elHz) elHz.textContent = (f >= 1000 ? Math.round(f).toLocaleString('en-US') : f.toFixed(1)) + ' Hz';
     if (elC) {
       elC.textContent = (cr > 0 ? '+' : '') + cr + '¢';
       elC.classList.toggle('perfect', Math.abs(c) <= 10);
@@ -542,6 +604,7 @@
       elKo.classList.add('idle');
     }
     if (elEn) elEn.textContent = '';
+    var elHz2 = $('#ptHz'); if (elHz2) elHz2.textContent = '';
     if (elC) { elC.textContent = '0¢'; elC.className = 'pt-cents'; }
     if (dot) dot.style.left = '50%';
     if (rd) rd.classList.remove('perfect');
@@ -558,7 +621,13 @@
     }
     lo -= 2; hi += 2;
     if (hi - lo < 15) { var mid = (lo + hi) / 2; lo = Math.round(mid - 8); hi = lo + 16; }
-    lo = clamp(lo, 36, 74); hi = clamp(hi, lo + 10, 88);
+    /* v8.55 — 50Hz(1옥 솔 아래) ~ 6,500Hz(8옥)까지 그린다.
+       한 화면에 너무 많은 음을 넣으면 글자가 사라지므로 30반음 창으로 자른다(가장 최근 음 중심). */
+    if (hi - lo > 30) {
+      var c0 = frames[frames.length - 1].midi;
+      lo = Math.round(c0 - 12); hi = lo + 30;
+    }
+    lo = clamp(lo, 18, 116); hi = clamp(hi, lo + 10, 128);
     S.range = { lo: lo, hi: hi };
   }
 
@@ -1083,6 +1152,22 @@
     open: open,
     close: close,
     pauseForKeys: pauseForKeys,
+    /* v8.55 검증용 — 파형을 넣으면 피치를 그대로 돌려준다(50Hz~6,500Hz) */
+    detect: function (arr, sr) {
+      var buf = arr instanceof Float32Array ? arr : new Float32Array(arr);
+      var r = pitchOf(buf, sr || 48000);
+      return { f: Math.round(r.f * 100) / 100, rms: Math.round(r.rms * 10000) / 10000 };
+    },
+    /* 검증용 — 두 패스가 각각 무엇을 냈는지 */
+    detect2: function (arr, sr) {
+      var buf = arr instanceof Float32Array ? arr : new Float32Array(arr);
+      var srr = sr || 48000, N = buf.length;
+      var hiN = Math.min(N, 2048), hi = new Float32Array(hiN), i, m = 0;
+      for (i = 0; i < hiN; i++) { hi[i] = buf[N - hiN + i]; m += hi[i]; }
+      m /= hiN; for (i = 0; i < hiN; i++) hi[i] -= m;
+      var f1 = nsdfPeak(hi, srr, LOW_CUT, MAXHZ, 0.9);
+      return { f1: f1 };
+    },
     debug: function () {
       return {
         st: S.st, open: VIS.open, dur: curDur(), frames: curFrames().length,

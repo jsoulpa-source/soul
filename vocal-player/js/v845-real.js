@@ -22,5 +22,12 @@ window.YH_REAL_CLIPS = [
   { id: 'soprano', name: '하이퍼 소프라노', file: 'audio/real-soprano.mp3',
     note: '초고음 — 가볍게 얹는 휘슬', midi: 90, noteName: 'G♭6', hz: 1480.0,
     dur: 3.10, mix: [0.0, 11.2, 5.2, 83.6], db: -10.3,
-    src: '하이퍼 소프라노스케일 0.6.mp3 1.98~2.30초 (원음 1449.4Hz → G♭6)' }
+    src: '하이퍼 소프라노스케일 0.6.mp3 1.98~2.30초 (원음 1449.4Hz → G♭6)' },
+  /* v8.55 — 정현호 님 2026-12-08 전두동 원음(jeondoo_1208_v2 22.38~23.18초)을 3.05초로 이어 붙인 것.
+     비브라토 시범과 같은 파일(audio/vib-jeondoo.mp3)을 데일리 발성 문제로도 쓴다.
+     mix 는 앱의 YH_CAVE.ratios(bandRatios)에 이 클립을 62프레임(2048 FFT) 통과시킨 평균. */
+  { id: 'jeondoo', name: '전두동 원음', file: 'audio/vib-jeondoo.mp3',
+    note: '전두동 — 얼굴 앞쪽에 밝게 얹는 소리', midi: 66, noteName: 'F♯4', hz: 361.5,
+    dur: 3.05, mix: [0.4, 16.0, 12.9, 70.8], db: -14.5,
+    src: 'jeondoo_1208_v2.mp3 22.38~23.18초 (원음 361.5Hz → F♯4, 3.05초 반복 결합)' }
 ];
