@@ -13,6 +13,7 @@
     try { o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { o = {}; }
     o.seen = o.seen || {}; o.done = o.done || {}; o.cards = o.cards || {}; o.draws = o.draws || {};
     o.paid = o.paid || {};   /* v8.49 — 화별 완료 포인트(중복 수령 방지) */
+    o.badges = o.badges || {};   /* v8.50 — 힙합 4대 요소 골든 배지 점등 상태 */
     return o;
   }
   var S = loadS();
@@ -187,6 +188,76 @@
   }
 
   /* v8.49 — 탭 아이콘도 모두 단색 SVG (만화·인물 도감·관계도·추천곡·카드) */
+  /* ---------------------------------------------------------------- v8.50
+     🥇 힙합 4대 요소 골든 배지 — DJing 턴테이블 · MCing 마이크 ·
+     Breakdance 비보잉 · Graffiti 그래피티. 만화를 읽고 완료를 누르거나
+     각 파트(도감·관계도·카드)를 끝낼 때마다 해당 배지에 금빛 불이 들어온다. */
+  var BADGES = [
+    { id: 'dj', ko: 'DJing', sub: '턴테이블',
+      svg: '<svg class="mc-bd-svg"' + SV + '>' +
+        '<circle cx="9.4" cy="13.2" r="5.6" stroke="currentColor" stroke-width="1.6"/>' +
+        '<circle cx="9.4" cy="13.2" r="1.25" fill="currentColor" stroke="none"/>' +
+        '<path d="M14.9 8.1l3.4-.9.9 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M14.6 11.3L9.4 13.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>' +
+        '</svg>' },
+    { id: 'mc', ko: 'MCing', sub: '마이크',
+      svg: '<svg class="mc-bd-svg"' + SV + '>' +
+        '<rect x="9" y="3.1" width="6" height="9.5" rx="3" stroke="currentColor" stroke-width="1.6"/>' +
+        '<path d="M9.9 5.9h4.2M9.9 8h4.2M9.9 10.1h4.2" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>' +
+        '<path d="M12 12.6v3.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<path d="M8.3 18.9c1.1.9 2.3 1.3 3.7 1.3s2.6-.4 3.7-1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+        '</svg>' },
+    /* v8.50 — 비보이 프리즈(한 손으로 몸을 세우고 다리를 위로 뻗은 자세) 실루엣 */
+    { id: 'bboy', ko: 'Breakdance', sub: '비보잉',
+      svg: '<svg class="mc-bd-svg"' + SV + '>' +
+        '<circle cx="16.6" cy="6.4" r="2.05" stroke="currentColor" stroke-width="1.55"/>' +
+        '<path d="M15.2 8.1 12.4 12.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' +
+        '<path d="M12.4 12.6 6.6 14.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' +
+        '<path d="M12.4 12.6 15.8 17.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' +
+        '<path d="M15.8 17.9 20.2 15.4" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>' +
+        '<path d="M12.9 13.9 8.9 18.6" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>' +
+        '<path d="M4.6 15.2c.5-.7 1.3-1 2.1-.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>' +
+        '</svg>' },
+    { id: 'graffiti', ko: 'Graffiti', sub: '그래피티',
+      svg: '<svg class="mc-bd-svg"' + SV + '>' +
+        '<rect x="8.3" y="8.3" width="7.4" height="11.9" rx="2.1" stroke="currentColor" stroke-width="1.6"/>' +
+        '<path d="M10.2 8.3V5.6h3.6v2.7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<path d="M11.3 3.4h1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<path d="M13.6 4.1l3.4-1.1M13.9 4.8l3.4.9" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>' +
+        '<circle cx="11.6" cy="13.4" r=".85" fill="currentColor" stroke="none"/>' +
+        '<path d="M9.6 17.6c1.2-.7 2.4-.2 3.6 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>' +
+        '</svg>' }
+  ];
+  var JUST = {};   /* 방금 켜진 배지 — 한 번만 '딱' 들어오는 애니메이션 */
+  function badgeHtml(ep) {
+    S.badges = S.badges || {};
+    var on = BADGES.filter(function (b) { return !!S.badges[b.id]; }).length;
+    return '<div class="mc-badges' + (on >= 4 ? ' all' : '') + '" aria-label="힙합 4대 요소 배지 ' + on + ' / 4">' +
+      '<div class="mc-bd-hd"><b>힙합 4대 요소</b><span>' + on + ' / 4</span></div>' +
+      '<div class="mc-bd-row">' + BADGES.map(function (b) {
+        var lit = !!S.badges[b.id];
+        var just = lit && JUST[b.id];
+        if (just) delete JUST[b.id];
+        return '<button class="mc-bd' + (lit ? ' on' : '') + (just ? ' just' : '') + '" type="button" data-mcbd="' + b.id +
+          '" aria-pressed="' + (lit ? 'true' : 'false') + '" aria-label="' + b.ko + ' ' + b.sub + (lit ? ' 배지 점등' : ' 아직') + '">' +
+          '<span class="mc-bd-ic">' + b.svg + '</span>' +
+          '<span class="mc-bd-tx"><b>' + b.ko + '</b><i>' + b.sub + '</i></span></button>';
+      }).join('') + '</div></div>';
+  }
+  /* 배지 점등 — 처음 켜질 때만 금빛이 '딱' 들어오는 애니메이션 */
+  function lightBadge(id, why) {
+    S.badges = S.badges || {};
+    if (S.badges[id]) return false;
+    S.badges[id] = 1;
+    JUST[id] = 1;
+    saveS();
+    var b = BADGES.filter(function (x) { return x.id === id; })[0] || {};
+    try {
+      if (window.YHProfile && YHProfile.toast) YHProfile.toast('🥇 ' + (b.ko || id) + ' 배지 점등 — ' + (why || '완료') + ' · 힙합 ' + BADGES.filter(function (x) { return S.badges[x.id]; }).length + '/4');
+    } catch (e) { /* noop */ }
+    return true;
+  }
+
   var TABS = [
     { id: 'read', ic: 'read', label: '만화' },
     { id: 'codex', ic: 'codex', label: '인물 도감' },
@@ -208,7 +279,14 @@
         '<i class="mc-ti">' + ICO[t.ic] + '</i>' + esc(t.label) + '</button>';
     }).join('');
     tabs.querySelectorAll('[data-mctab]').forEach(function (b) {
-      b.addEventListener('click', function () { ST.tab = b.getAttribute('data-mctab'); paint(); });
+      b.addEventListener('click', function () {
+        ST.tab = b.getAttribute('data-mctab');
+        if (S.done[ep.id]) {
+          if (ST.tab === 'codex') lightBadge('mc', '인물 도감');
+          else if (ST.tab === 'rel') lightBadge('bboy', '관계도');
+        }
+        paint();
+      });
     });
     var body = MASK.querySelector('#mcBody');
     if (ST.tab === 'read') body.innerHTML = vRead(ep);
@@ -247,6 +325,7 @@
         '<button type="button" class="pri" data-mcp="next"' + (i === ps.length - 1 ? ' disabled' : '') + '>다음 컷 →</button>' +
       '</div>' +
       '<div class="mc-dots">' + dots + '</div>' +
+      badgeHtml(ep) +
       (i === ps.length - 1 ? vDone(ep) : '') +
       (allSeen ? '<p class="mc-lead" style="margin-top:12px">✅ 이번 화를 끝까지 읽었어요. <b>카드</b> 탭에서 뽑기를 해 보세요.</p>' :
         '<p class="mc-lead" style="margin-top:12px">' + (ep.points_reward ? '끝까지 읽으면 <b>' + ep.points_reward + 'P</b>와 카드 뽑기 1장이 열립니다.' : '') + '</p>');
@@ -380,13 +459,24 @@
       done.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
         var n = grant(ep);
+        if (n > 0) lightBadge('dj', '만화 완료');
         paint();
         var box = MASK && MASK.querySelector('.mc-done.on .mc-done-tx');
         if (box && n > 0) box.classList.add('pop');
-        try {
-          if (window.YHProfile && YHProfile.toast) YHProfile.toast(n ? (n + '점을 받았습니다') : '이미 받은 포인트예요');
-        } catch (err) { /* noop */ }
-        if (box && n > 0) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        /* v8.50 — 캐릭터 동그라미 대신 YH STUDIO 폭죽 점수 획득 연출 */
+        if (n > 0 && window.YHAward && window.YHAward.play) {
+          window.YHAward.play({
+            points: n,
+            sub: '음악 역사 연재 만화 · 시리즈 1 힙합 ' + (ep.no || 1) + '화',
+            tag: '연재 만화 완료',
+            cta: '계속 읽기'
+          });
+        } else {
+          try {
+            if (window.YHProfile && YHProfile.toast) YHProfile.toast('이미 받은 포인트예요');
+          } catch (err) { /* noop */ }
+        }
+        if (box && n > 0) { try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) { /* noop */ } }
       });
     }
     var draw = body.querySelector('#mcDraw');
@@ -400,6 +490,7 @@
         S.draws[ep.id] = (S.draws[ep.id] || 0) + 1;
         S.lastCard = pick;
         saveS();
+        lightBadge('graffiti', '카드 뽑기');
         paint();
         var st = MASK && MASK.querySelector('#mcGStage');
         if (st) { st.classList.add('flip'); }

@@ -14,8 +14,9 @@
        나기는 v8.36 얼굴 영상이 남아 있어 영상을 쓰지 않고 CSS 모션(밥)으로 움직인다 */
     ren: 'img/motion/ren-loop.webm',
     roa: 'img/motion/roa-loop.webm', seoyeon: 'img/motion/seoyeon-loop.webm',
-    /* v8.44 — 나기 · 쿼카 · 미코 · 마크 · 그랜트 (실제 AI 영상 루프) */
-    nagi: 'img/motion/nagi-loop.webm', quokka: 'img/motion/quokka-loop.webm',
+    /* v8.44 — 쿼카 · 미코 · 마크 · 그랜트 (실제 AI 영상 루프)
+       v8.50 — 나기는 성인 비율로 다시 그려 루프 영상을 내리고 CSS 모션으로 */
+    quokka: 'img/motion/quokka-loop.webm',
     miko: 'img/motion/miko-loop.webm', mask: 'img/motion/mask-loop.webm',
     guitar: 'img/motion/guitar-loop.webm'
   };
@@ -33,7 +34,12 @@
     ren:    { k: 'tilt',    amp: 3,  dur: 2.40, sw: 9,  rot: 2.0 },
     nagi:   { k: 'bob',     amp: 5,  dur: 1.70, sw: 5,  rot: 1.2 },
     marcus: { k: 'sway',    amp: 3,  dur: 2.80, sw: 10, rot: 1.4 },
-    ace:    { k: 'bounce',  amp: 7,  dur: 0.88, sw: 2,  rot: 0 }
+    ace:    { k: 'bounce',  amp: 7,  dur: 0.88, sw: 2,  rot: 0 },
+    /* v8.50 — 노바 · 씨알티 · 구미호 (영상 없이 CSS 모션) */
+    nova:   { k: 'breathe', amp: 7,  dur: 3.60, sw: 6,  rot: 1.0 },
+    crt:    { k: 'bounce',  amp: 9,  dur: 0.80, sw: 3,  rot: 0.8 },
+    gumiho: { k: 'sway',    amp: 3,  dur: 2.60, sw: 11, rot: 2.2 },
+    dokkaebi:{ k: 'bounce', amp: 11, dur: 0.72, sw: 5,  rot: 1.6 }
   };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
