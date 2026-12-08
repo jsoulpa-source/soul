@@ -13,7 +13,11 @@
     /* v8.36 — 렌 루프 영상 · v8.38 — 로아·연희 추가
        나기는 v8.36 얼굴 영상이 남아 있어 영상을 쓰지 않고 CSS 모션(밥)으로 움직인다 */
     ren: 'img/motion/ren-loop.webm',
-    roa: 'img/motion/roa-loop.webm', seoyeon: 'img/motion/seoyeon-loop.webm'
+    roa: 'img/motion/roa-loop.webm', seoyeon: 'img/motion/seoyeon-loop.webm',
+    /* v8.44 — 나기 · 쿼카 · 미코 · 마크 · 그랜트 (실제 AI 영상 루프) */
+    nagi: 'img/motion/nagi-loop.webm', quokka: 'img/motion/quokka-loop.webm',
+    miko: 'img/motion/miko-loop.webm', mask: 'img/motion/mask-loop.webm',
+    guitar: 'img/motion/guitar-loop.webm'
   };
   /* 캐릭터별 모션 — 영상이 없는 캐릭터도 생동감 있게 */
   var MOT = {
