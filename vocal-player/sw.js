@@ -1,7 +1,7 @@
 /* 연호 스튜디오 — 서비스워커 (v8.55 · 🎙️ 집중 모드 녹음·채점 · 전두동 비브라토 · 랩 훈련소 27 연동 · 50~6,500Hz 피치 · 아날로그 효과음)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.55-2026-12-09-rec-grade-jeondoo-pitch6500';
+const CACHE = 'yh-studio-v8.55-2026-12-09-comic-ep02';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -138,7 +138,14 @@ const V835 = [
   'img/comic/cards/sedgwick.webp',
   'img/comic/ep01/p01.webp',
   'img/comic/ep01/p02.webp',
-  'img/comic/ep01/p03.webp'
+  'img/comic/ep01/p03.webp',
+  /* v8.56 — 📚 2화 첫 세 컷 + 새 인물 카드 (할리우드·시어도어·밤바타) */
+  'img/comic/ep02/p01.webp',
+  'img/comic/ep02/p02.webp',
+  'img/comic/ep02/p03.webp',
+  'img/comic/cards/hollywood.webp',
+  'img/comic/cards/theodore.webp',
+  'img/comic/cards/bambaataa.webp'
 ];
 
 /* v8.1 · 🎸 밴드 멤버 5명 (320×400 webp · 합계 약 110KB) */
