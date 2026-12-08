@@ -21,6 +21,6 @@ window.YH_REAL_CLIPS = [
     src: '테너 스케일.mp3 8.72~9.31초 (원음 704.7Hz → F5)' },
   { id: 'soprano', name: '하이퍼 소프라노', file: 'audio/real-soprano.mp3',
     note: '초고음 — 가볍게 얹는 휘슬', midi: 90, noteName: 'G♭6', hz: 1480.0,
-    dur: 3.10, mix: [0.0, 11.2, 5.2, 83.6], db: -9.1,
+    dur: 3.10, mix: [0.0, 11.2, 5.2, 83.6], db: -10.3,
     src: '하이퍼 소프라노스케일 0.6.mp3 1.98~2.30초 (원음 1449.4Hz → G♭6)' }
 ];
