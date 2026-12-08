@@ -344,12 +344,26 @@
         '<div class="wpc-ft" id="wpcFt" hidden>' +
           '<a class="wpc-yt" id="wpcYt" href="#" target="_blank" rel="noopener noreferrer">' +
             '▶ 유튜브에서 듣기<span aria-hidden="true">↗</span></a>' +
+          /* v8.50 — 다른 읽을거리와 같은 「읽기 완료」 버튼 */
+          '<button class="wpc-done" id="wpcDone" type="button">🏆 분석 읽기 완료</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(box);
     box.addEventListener('click', function (ev) { if (ev.target === box) colClose(); });
     var x = box.querySelector('#wpcX');
     if (x) x.addEventListener('click', colClose);
+    /* v8.50 — 분석 읽기 완료 → YH STUDIO 점수 획득 연출 (처음 읽을 때만 +3) */
+    var dnBtn = box.querySelector('#wpcDone');
+    if (dnBtn) dnBtn.addEventListener('click', function () {
+      var gain = COL.wasNew ? 3 : 0;
+      COL.wasNew = false;
+      dnBtn.classList.add('on');
+      dnBtn.textContent = '🏆 분석 읽기 완료';
+      var c = COL.pick || {};
+      if (window.YHAward && window.YHAward.play) {
+        window.YHAward.play({ points: gain, sub: '오늘의 읽을거리 · 차트인 분석' + (c.title ? ' · ' + c.title : ''), tag: '읽기 완료', cta: '닫기' });
+      }
+    });
     COL.box = box;
     return box;
   }
@@ -380,7 +394,13 @@
     }
     box.hidden = false;
     document.body.style.overflow = 'hidden';
+    COL.wasNew = colReadList().indexOf((COL.pick && (COL.pick.date || COL.pick.title)) || '') < 0;
     colMarkRead();
+    var dn = box.querySelector('#wpcDone');
+    if (dn) {
+      dn.classList.toggle('on', !COL.wasNew);
+      dn.textContent = COL.wasNew ? '🏆 분석 읽기 완료 · +3점' : '🏆 분석 읽기 완료';
+    }
     var bd = box.querySelector('.wpc-sheet-bd'); if (bd) bd.scrollTop = 0;
     var x = box.querySelector('#wpcX'); if (x) { try { x.focus(); } catch (e) { /* 무시 */ } }
   }
