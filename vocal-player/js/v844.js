@@ -725,6 +725,9 @@
     var card = $('.vrc');
     if (!card || card.getAttribute('data-v843') === '1') return;
     card.setAttribute('data-v843', '1');
+    /* v8.47 — 실제 사람 목소리 카드는 ‘이 목소리’로 부른다 */
+    var isReal = card.getAttribute('data-real') === '1';
+    var SG_LBL = isReal ? '🎙️ 이 목소리' : '🎙️ 가수 목소리';
 
     /* ① 두 칸 위에 '가수 목소리 / 내 목소리' 라벨 + 듣기 버튼 */
     var top = $('.vrc-top', card);
@@ -733,7 +736,7 @@
       if (sg && !$('.vrc-tag', sg)) {
         var t1 = document.createElement('div');
         t1.className = 'vrc-tag sg';
-        t1.innerHTML = '<span class="vrc-th-col">🎙️ 가수 목소리</span>';
+        t1.innerHTML = '<span class="vrc-th-col">' + SG_LBL + '</span>';
         sg.insertBefore(t1, sg.firstChild);
       }
       if (me && !$('.vrc-tag', me)) {
@@ -747,7 +750,7 @@
     var row = document.createElement('div');
     row.className = 'vrc-playrow';
     row.innerHTML =
-      '<button type="button" data-vr-play="singer">🎙️ 가수 목소리</button>' +
+      '<button type="button" data-vr-play="singer">' + SG_LBL + '</button>' +
       '<button type="button" data-vr-play="me">🎤 내 목소리</button>' +
       '<button type="button" data-vr-play="mix">🎚️ 전체 믹스</button>' +
       '<button type="button" data-vr-play="ab">⇄ 좌우 비교</button>';
@@ -758,7 +761,7 @@
     /* ② 표 머리 — 나 / 가수 → 내 목소리 / 가수 목소리 */
     $$('.vrc-tr.hd span', card).forEach(function (s, i) {
       if (i === 1) s.textContent = '내 목소리';
-      if (i === 2) s.textContent = '가수 목소리';
+      if (i === 2) s.textContent = isReal ? '이 목소리' : '가수 목소리';
     });
 
     /* ③ 발성 정리 대신 피드백 칸 */
@@ -798,18 +801,19 @@
     var html = '';
     if (!lacks.length) {
       html = '<div class="vrc-fb-h"><b>🎯 이번 발성 피드백</b><span>4동굴 고르게</span></div>' +
-        '<ul><li class="ok"><i>✓</i><span>네 동굴이 모두 가수와 비슷해요 — <b>지금 이 느낌</b>을 기억해 두세요.</span></li></ul>';
+        '<ul><li class="ok"><i>✓</i><span>네 동굴이 모두 ' + (isRealCard() ? '이 목소리' : '가수') + '와 비슷해요 — <b>지금 이 느낌</b>을 기억해 두세요.</span></li></ul>';
     } else {
       lacks.sort(function (a, b) { return b.p - a.p; });
       html = '<div class="vrc-fb-h"><b>🎯 이번 발성 피드백</b><span>' + lacks.length + '가지</span></div><ul>' +
         lacks.slice(0, 3).map(function (x) {
           return '<li><i>·</i><span><b>' + LACK[x.i] + '이 부족</b> — ' + CAVE_KO(x.i) + ' 쪽 소리를 조금 더 채워 보세요.</span></li>';
         }).join('') +
-        '<li class="ok"><i>✓</i><span>표의 <b>%</b>를 눌러 내 소리와 가수 소리를 번갈아 들어 보면 차이가 바로 들려요.</span></li></ul>';
+        '<li class="ok"><i>✓</i><span>표의 <b>%</b>를 눌러 내 소리와 ' + (isRealCard() ? '이 목소리' : '가수 소리') + '를 번갈아 들어 보면 차이가 바로 들려요.</span></li></ul>';
     }
     box.innerHTML = html;
   }
   function CAVE_KO(i) { return ['상악동', '나비굴', '전두동', '휘슬'][i] || ''; }
+  function isRealCard() { var c = $('.vrc'); return !!(c && c.getAttribute('data-real') === '1'); }
 
   /* 전체 믹스 · 좌우 비교 재생 */
   function vrcPlayWhole(which) {
@@ -838,6 +842,13 @@
               var arr = new Uint8Array(bin.length);
               for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
               c.decodeAudioData(arr.buffer, function (b) { res(b); }, function () { res(null); });
+              return;
+            }
+            /* v8.47 — 실제 사람 목소리 카드는 이 mp3가 ‘이 목소리’ */
+            if (window.VRC_REAL) {
+              fetch(window.VRC_REAL).then(function (r) { return r.arrayBuffer(); })
+                .then(function (ab) { c.decodeAudioData(ab, function (b) { res(b); }, function () { res(null); }); })
+                .catch(function () { res(null); });
               return;
             }
             res(null);

@@ -1,18 +1,26 @@
-/* 연호 스튜디오 v8.45 · 🎙️ 오늘 온 실제 사람 목소리 3종
+/* 연호 스튜디오 v8.47 · 🎙️ 오늘 온 실제 사람 목소리 3종 — ‘딱 한 음 3초’
    원본: 정현호 님이 보낸 2026-12-08 녹음
-     · 바리톤_gaudiolab_vocal*.wav      → audio/real-baritone.mp3
-     · 테너 스케일*.mp3                 → audio/real-tenor.mp3
-     · 하이퍼 소프라노스케일 0.6*.mp3    → audio/real-soprano.mp3
-     (클리핑 심한 ‘소프라노 3옥’은 뺐다)
-   편집: 모노 44.1kHz · 피크 -6~-3dBFS 로 낮춰 클리핑 없이 · 앞뒤 25ms 페이드
-   mix: 4동굴 비중(%) — 데일리와 같은 계산(연구실 기준 bandRatios)을 프레임마다 내어 평균한 값
-        (라이브 마이크도 프레임별 비중을 평균하므로 같은 방식)
-   db : 유성 구간 중앙값 dBFS */
+     · 바리톤_gaudiolab_vocal*.wav       9.03~9.45초  → audio/real-baritone.mp3  A3
+     · 테너 스케일*.mp3                  8.72~9.31초  → audio/real-tenor.mp3     F5
+     · 하이퍼 소프라노스케일 0.6*.mp3     1.98~2.30초  → audio/real-soprano.mp3   G♭6(휘슬)
+   편집(v8.47): 원본에서 가장 공명이 선명하고 음정이 안정적인 한 음 구간만 뽑아
+     피치 동기 오버랩애드(PSOLA)로 3.10초 한 음으로 평탄화(스케일·비브라토 없이 일정한 음),
+     음정은 12평균율 음에 맞춰 ±1센트 안으로 고정(아래 hz 그대로) · 느린 음량 평탄화 ·
+     앞뒤 25ms 페이드 · 피크 -3dBFS. (v8.45의 10~16초 스케일 클립을 대체)
+   mix: 4동굴 비중(%) — 앱의 실제 YH_CAVE.ratios(bandRatios)에 2048 FFT 프레임을 통과시켜
+        유성 프레임 평균한 값. 왼쪽 카드 · 하단 표 · 채점 기준이 모두 이 수치를 쓴다.
+   db : 클립 전체 RMS(dBFS) — 참고용 */
 window.YH_REAL_CLIPS = [
   { id: 'baritone', name: '바리톤 아저씨', file: 'audio/real-baritone.mp3',
-    note: '낮은 바리톤 — 여린 소리부터 높은 음까지', dur: 12.58, mix: [2.0, 11.5, 18.3, 68.3], db: -18.9 },
+    note: '낮은 바리톤 — 한 음을 길게', midi: 57, noteName: 'A3', hz: 220.0,
+    dur: 3.10, mix: [4.4, 20.7, 37.5, 37.4], db: -13.1,
+    src: '바리톤_gaudiolab_vocal.wav 9.03~9.45초 (원음 217.5Hz → A3)' },
   { id: 'tenor', name: '테너 스케일', file: 'audio/real-tenor.mp3',
-    note: '테너 — 한 호흡으로 올라가는 스케일', dur: 9.95, mix: [2.7, 15.1, 18.9, 63.3], db: -19.3 },
+    note: '테너 — 높은 음을 곧게', midi: 77, noteName: 'F5', hz: 698.5,
+    dur: 3.10, mix: [0.4, 12.8, 12.2, 74.6], db: -12.3,
+    src: '테너 스케일.mp3 8.72~9.31초 (원음 704.7Hz → F5)' },
   { id: 'soprano', name: '하이퍼 소프라노', file: 'audio/real-soprano.mp3',
-    note: '초고음 — 가볍게 얹는 휘슬 소리', dur: 15.9, mix: [7.6, 22.1, 29.9, 40.4], db: -21.4 }
+    note: '초고음 — 가볍게 얹는 휘슬', midi: 90, noteName: 'G♭6', hz: 1480.0,
+    dur: 3.10, mix: [0.0, 11.2, 5.2, 83.6], db: -9.1,
+    src: '하이퍼 소프라노스케일 0.6.mp3 1.98~2.30초 (원음 1449.4Hz → G♭6)' }
 ];
