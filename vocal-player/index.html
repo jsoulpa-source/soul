@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.45-2026-12-08-unified">
-<meta name="app-build" content="v8.45-2026-12-08-unified">
+<meta name="build" content="v8.46-2026-12-08-music-comics">
+<meta name="app-build" content="v8.46-2026-12-08-music-comics">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7876,6 +7876,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 </style>
 <script src="audio/singer-clips.js"></script>
 <script src="js/v845-real.js"></script>
+<script src="js/v846.js?v=846"></script>
 
 <style id="yh35">
 /* =====================================================================
@@ -8175,7 +8176,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.45</span>
+      <span class="buildtag" id="buildTag">v8.46</span>
     </div>
   </header>
 
@@ -8631,7 +8632,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.45 · 4동굴 연구실 기준 · 데일리 발성/리듬 개편 · 비브라토 박자별 판정</div>
+    <div class="hm-foot">v8.46 · 음악 역사 연재 만화 1화 · 새 아기 쿼카 · 캐릭터 상세 선명 보정</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -33512,8 +33513,8 @@ document.addEventListener('click', function (e) {
   /* v8.38 — 캐릭터 고르기 카드에서는 살짝 웃는 표정 컷을 보여 준다 */
   function chrImgSmile(id, cls) {
     var c = charOf(id);
-    return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="img/singers/' + id + '-smile.webp"' +
-      ' srcset="img/singers/' + id + '-smile@2x.webp 2x" alt="' + esc(c.name) + '" decoding="async"></span>';
+    return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="img/singers/' + id + '-smile.webp?v=846"' +
+      ' srcset="img/singers/' + id + '-smile@2x.webp?v=846 2x" alt="' + esc(c.name) + '" decoding="async"></span>';
   }
 
   /* 🎸 밴드 멤버 5명 */
@@ -34015,7 +34016,7 @@ document.addEventListener('click', function (e) {
     el.id = 'chrPick'; el.className = 'cpick-mask';
     el.innerHTML = '<div class="cpick-card" role="dialog" aria-modal="true" aria-label="' + esc(c.name) + ' 미리보기">' +
       '<div class="cpick-hd"><b>🎤 ' + esc(c.name) + '</b><button class="cpick-x" type="button" aria-label="닫기">✕</button></div>' +
-      '<div class="cpick-pic"><img src="img/singers/' + cid + '-smile.webp" srcset="img/singers/' + cid + '-smile@2x.webp 2x" alt="' + esc(c.name) + ' 상체"><i aria-hidden="true"></i></div>' +
+      '<div class="cpick-pic"><img src="img/singers/' + cid + '-smile.webp?v=846" srcset="img/singers/' + cid + '-smile@2x.webp?v=846 2x" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체"><i aria-hidden="true"></i></div>' +
       '<div class="cpick-tx"><b>' + esc(c.name) + '</b><span>' + esc(c.tag) + '</span>' +
         (st ? '<em>' + st.flag + ' ' + st.nat + ' · ' + st.age + ' · ' + st.from + '</em><p>' + st.pos + '</p><p class="ln">“' + st.line + '”</p>' : '') +
       '</div>' +
@@ -39184,6 +39185,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 <link rel="stylesheet" href="css/v840.css">
 <link rel="stylesheet" href="css/v844.css">
 <link rel="stylesheet" href="css/v845.css">
+<link rel="stylesheet" href="css/v846.css?v=846">
 <style id="v840close">
 /* v8.40 — ‘가까이’ 전용 배경(화성: 우주복 관객). url 은 이 문서(index.html) 기준으로 풀린다 */
 .pf-stage.pf-band[data-cam="close"] .pf-bg{background-image:var(--st-close,var(--st-bg))}
