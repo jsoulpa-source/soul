@@ -26878,27 +26878,33 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       rows.push(['포인트', '목을 흔들지 말고 숨을 고르게 — 끝까지 같은 폭']);
       name = '비브라토';
     } else if (q.axis === 'voice') {
-      /* v8.43 — 가수 이름·단계 나열 대신 '무엇이 부족한지' 피드백 칸
+      /* v8.47 — 정리 카드도 ‘내 소리 vs 이 음원(가수)’ 기준. (예전에는 이 음원의 비중을
+         ‘표준 목소리 28:22:32:18’과 견줘 놓고 내게 더하라고 해서 위 처방과 반대로 나왔다)
          상악동 부족 → 두꺼움 / 전두동 부족 → 선명함 / 나비굴 부족 → 부드러움 / 휘슬 부족 → 날카로움 */
       kick = '발성 피드백';
       var st2 = q.stage || { sh: q.sh || [25, 25, 25, 25], nm: '', short: '' };
-      var sh2 = st2.sh || [25, 25, 25, 25];
+      var sh2 = st2.sh || q.sh || [25, 25, 25, 25];
+      var mine2 = q.__mix || null;
+      if (!mine2) return '';
       var LACKV = ['두꺼움', '부드러움', '선명함', '날카로움'];
-      var lacks = [];
+      var who = (q.singer && q.singer.kind === 'real') ? '이 목소리' : '가수';
+      var whoSnd = (q.singer && q.singer.kind === 'real') ? '이 목소리' : '가수 소리';
+      var gaps = [];
       for (var li = 0; li < 4; li++) {
-        var dv = (sh2[li] || 0) - (VOICE_TARGET[li] || 0);
-        if (dv <= -6) lacks.push({ i: li, p: -dv });
+        var dv = Math.round((mine2[li] || 0) - (sh2[li] || 0));
+        if (Math.abs(dv) >= 6) gaps.push({ i: li, d: dv });
       }
-      lacks.sort(function (a, b) { return b.p - a.p; });
-      name = lacks.length ? (LACKV[lacks[0].i] + '이 부족') : '네 동굴 고르게';
-      if (lacks.length) {
-        lacks.slice(0, 3).forEach(function (x) {
-          rows.push(['부족', '<b>' + LACKV[x.i] + '</b> — ' + CAVE[x.i] + '을 ' + Math.round(x.p) + '%p 더']);
+      gaps.sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); });
+      name = gaps.length ? (LACKV[gaps[0].i] + (gaps[0].d < 0 ? '이 부족' : '이 남음')) : '네 동굴 고르게';
+      if (gaps.length) {
+        gaps.slice(0, 3).forEach(function (x) {
+          rows.push([x.d < 0 ? '부족' : '남음', '<b>' + LACKV[x.i] + '</b> — ' + CAVE[x.i] + '을 ' +
+            Math.abs(x.d) + '%p ' + (x.d < 0 ? '더' : '줄이기')]);
         });
-        rows.push(['들어 보기', '표의 % 를 눌러 <b>내 소리 · 가수 소리</b>를 번갈아']);
+        rows.push(['들어 보기', '표의 % 를 눌러 <b>내 소리 · ' + whoSnd + '</b>를 번갈아']);
       } else {
-        rows.push(['지금', '<b>네 동굴이 모두 가수와 비슷해요</b>']);
-        rows.push(['들어 보기', '표의 % 를 눌러 <b>내 소리 · 가수 소리</b>를 번갈아']);
+        rows.push(['지금', '<b>네 동굴이 ' + who + '와 비슷해요</b>']);
+        rows.push(['들어 보기', '표의 % 를 눌러 <b>내 소리 · ' + whoSnd + '</b>를 번갈아']);
       }
     } else if (q.axis === 'world') {
       kick = '세계관 정리';
@@ -27897,6 +27903,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       MIC.bands.forEach(function (b) { for (var i = 0; i < 4; i++) ratios[i] += b[i]; });
       for (var i = 0; i < 4; i++) ratios[i] /= MIC.bands.length;
     }
+    q.__mix = ratios ? ratios.slice() : null;   /* v8.47 — 정리 카드도 ‘내 소리’ 기준으로 */
     if (q.type === 'note') {
       if (med == null) med = 60;
       var r = judgeVoiceAcc(q, med, db, ratios);
