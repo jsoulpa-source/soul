@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.54 · 🎨 가죽·신문지 질감 · 여자 쿼카·눈사람 쿼카 · 나기 체형 보정 · 아이콘 통일)
+/* 연호 스튜디오 — 서비스워커 (v8.55 · 🎙️ 집중 모드 녹음·채점 · 전두동 비브라토 · 랩 훈련소 27 연동 · 50~6,500Hz 피치 · 아날로그 효과음)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.54-2026-12-09-textures-new-quokkas';
+const CACHE = 'yh-studio-v8.55-2026-12-09-rec-grade-jeondoo-pitch6500';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -158,7 +158,10 @@ const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js',
   /* v8.45 — 실제 사람 목소리 3종 + 비브라토 시범(바리톤) + 그 스크립트 */
   'js/v845-real.js',
   'audio/real-baritone.mp3', 'audio/real-tenor.mp3', 'audio/real-soprano.mp3',
-  'audio/vib-baritone.mp3'];
+  'audio/vib-baritone.mp3',
+  /* v8.55 — 전두동 원음 비브라토 시범 · 아날로그(종이·연필) 효과음 · 새 UI */
+  'audio/vib-jeondoo.mp3', 'audio/paper1.mp3', 'audio/paper2.mp3', 'audio/page.mp3', 'audio/pencil.mp3',
+  'css/v855.css', 'js/v855.js'];
 
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
