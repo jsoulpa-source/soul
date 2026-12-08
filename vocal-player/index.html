@@ -21737,6 +21737,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (ch) ch.hidden = !!which;
     if (hi) hi.hidden = !!which;
     const hw = $('#pdHowto'); if (hw) hw.hidden = !!which;
+    /* v8.56 — 작곡·자켓 화면에서는 프로듀싱 소개 안내를 접어 두어 코드·프리셋이 먼저 보이게 */
+    const vi = $('.pd854-intro'); if (vi) vi.style.display = which ? 'none' : '';
     if (co) co.hidden = which !== 'compose';
     if (cv) cv.hidden = which !== 'cover';
     if (bk) bk.hidden = !which;
@@ -21762,10 +21764,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     openProduce();
     setPart('compose');
     setStep(n);
+    const vi = $('.pd854-intro'); if (vi) vi.style.display = 'none';
     const body = $('.pd-body'); if (body) body.scrollTop = 0;
     return PD.step;
   }
-
   let mixTimer = 0;
   function stopAll() {
     stopStudioAudio();
