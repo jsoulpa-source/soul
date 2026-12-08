@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.46-2026-12-08-music-comics">
-<meta name="app-build" content="v8.46-2026-12-08-music-comics">
+<meta name="build" content="v8.48-2026-12-08-daily-lesson-layout">
+<meta name="app-build" content="v8.48-2026-12-08-daily-lesson-layout">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3072,15 +3072,17 @@ html[data-theme="light"] .tap-pad{background:#fff; border-color:#e2d2fb}
   #dlV9Home{overflow:hidden; padding:0 9px calc(6px + env(safe-area-inset-bottom))}
   #dlv9Narrow{display:flex; flex-direction:column; gap:7px; flex:1; min-height:0}
 
-  /* ① 연속 학습 + 이번 주 7칸 */
+  /* ① 능력치 요약(오각형·오늘 점수·난이도) + 이번 주 7칸 — v8.48: 요약을 위로 */
   .v9n-card{flex:none; border-radius:18px; border:1px solid var(--v9-line); background:var(--v9-card);
     box-shadow:0 14px 30px -26px rgba(0,0,0,.85)}
-  .v9n-top{display:flex; align-items:center; gap:9px; padding:9px 10px}
+  .v9n-top{display:flex; flex-direction:column; gap:6px; padding:7px 9px 8px}
+  .v9n-stat{display:flex; align-items:center; gap:7px; margin:0 -1px; padding:0 1px 6px;
+    border-bottom:1px solid var(--v9-line)}
   .v9n-streak{flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    min-width:62px; padding-right:9px; border-right:1px solid var(--v9-line)}
-  .v9n-streak b{font-size:23px; font-weight:900; line-height:1; color:var(--v9-gold); font-variant-numeric:tabular-nums}
-  .v9n-streak b small{font-size:10px; margin-left:1px}
-  .v9n-streak span{display:block; font-size:7.5px; font-weight:900; color:var(--v9-mut); margin-top:3px; white-space:nowrap}
+    min-width:52px; padding-right:8px; border-right:1px solid var(--v9-line)}
+  .v9n-streak b{font-size:20px; font-weight:900; line-height:1; color:var(--v9-gold); font-variant-numeric:tabular-nums}
+  .v9n-streak b small{font-size:9px; margin-left:1px}
+  .v9n-streak span{display:block; font-size:7px; font-weight:900; color:var(--v9-mut); margin-top:2px; white-space:nowrap}
   .v9n-week{flex:1; display:grid; grid-template-columns:repeat(7,1fr); gap:4px; min-width:0}
   .v9n-day{position:relative; height:40px; border-radius:10px; overflow:hidden; border:1px solid var(--v9-line);
     background:rgba(255,255,255,.045); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px}
@@ -3153,16 +3155,16 @@ html[data-theme="light"] .tap-pad{background:#fff; border-color:#e2d2fb}
 
   /* ③ 학습 정보 */
   .v9n-info{display:flex; align-items:center; gap:10px; padding:8px 11px}
-  .v9n-penta{flex:none; width:52px; height:52px}
+  .v9n-penta{flex:none; width:46px; height:46px}
   .v9n-penta .pg{fill:none; stroke:rgba(196,162,255,.24); stroke-width:1}
   .v9n-penta .pf{fill:rgba(244,214,143,.26); stroke:#f4d68f; stroke-width:1.6; stroke-linejoin:round}
   .v9n-penta .pl{font-size:8px; font-weight:900; fill:var(--v9-mut); text-anchor:middle; dominant-baseline:middle}
-  .v9n-kv{flex:1; min-width:0; text-align:center}
-  .v9n-kv span{display:block; font-size:7.5px; font-weight:900; color:var(--v9-mut); white-space:nowrap}
-  .v9n-kv b{display:block; font-size:17px; font-weight:900; color:var(--v9-ink); line-height:1.15; font-variant-numeric:tabular-nums}
-  .v9n-kv b small{font-size:8.5px; color:var(--v9-mut); margin-left:1px}
+  .v9n-kv{flex:1 1 0; min-width:0; text-align:center}
+  .v9n-kv span{display:block; font-size:7px; font-weight:900; color:var(--v9-mut); white-space:nowrap}
+  .v9n-kv b{display:block; font-size:16px; font-weight:900; color:var(--v9-ink); line-height:1.15; font-variant-numeric:tabular-nums}
+  .v9n-kv b small{font-size:8px; color:var(--v9-mut); margin-left:1px}
   .v9n-kv.lv b{color:var(--v9-gold)}
-  .v9n-sep{width:1px; align-self:stretch; background:var(--v9-line)}
+  .v9n-sep{flex:none; width:1px; align-self:stretch; background:var(--v9-line)}
 }
 @media (max-width:359px) and (orientation:portrait){
   .v9n-tabs{width:56px}
@@ -8186,7 +8188,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.47</span>
+      <span class="buildtag" id="buildTag">v8.48</span>
     </div>
   </header>
 
@@ -8642,7 +8644,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.46 · 음악 역사 연재 만화 1화 · 새 아기 쿼카 · 캐릭터 상세 선명 보정</div>
+    <div class="hm-foot">v8.48 · 데일리 레슨 상단 요약·캐릭터 확대 · 폴드 펼친 화면 겹침 수정</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -8803,7 +8805,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     <div class="dlv9-tabs" role="tablist" aria-label="데일리 레슨 보기">
       <button class="dlv9-tab dlv9-tab-go" id="dlV9StartOpen" type="button" title="오늘의 학습 시작 팝업 열기" ariaLabel="오늘의 학습 시작 팝업 열기">📖<em>오늘</em></button>
       <button class="dlv9-tab on" id="dlV9TabToday" type="button" role="tab" aria-selected="true">✨ 오늘의 데일리</button>
-      <button class="dlv9-tab" id="dlV9TabCourse" type="button" role="tab" aria-selected="false">📖 6강 코스</button>
+      <!-- v8.48 — 「6강 코스」 탭 삭제: 자유 연습실에서 바로 갈 수 있어 데일리 상단에서 뺐다. #dlV6 코스 화면·기능은 그대로 둔다. -->
     </div>
 
     <div id="dlV9Home">
@@ -8863,10 +8865,20 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       </div>
 
 
-      <!-- v8.22 · 좁은 화면 3단 홈 -->
+      <!-- v8.22 · 좁은 화면 3단 홈 · v8.48 — 능력치 요약을 상단으로 올리고 캐릭터 창을 넓혔다 -->
       <div id="dlv9Narrow">
         <div class="v9n-card v9n-top">
-          <div class="v9n-streak"><b id="v9nStreak">0<small>일</small></b><span>연속 학습</span></div>
+          <div class="v9n-stat" id="v9nInfo" role="button" tabindex="0" aria-label="능력치 자세히 보기">
+            <div class="v9n-streak"><b id="v9nStreak">0<small>일</small></b><span>연속 학습</span></div>
+            <svg class="v9n-penta" id="v9nPenta" viewBox="0 0 100 100" aria-hidden="true">
+              <polygon class="pg" id="v9nPenta100" points=""/>
+              <polygon class="pf" id="v9nPentaFill" points=""/>
+              <g id="v9nPentaLabs"></g>
+            </svg>
+            <div class="v9n-kv"><span>오늘 점수</span><b id="v9nScore">0<small>점</small></b></div>
+            <i class="v9n-sep"></i>
+            <div class="v9n-kv lv"><span>난이도</span><b id="v9nLv">L1</b></div>
+          </div>
           <div class="v9n-week" id="v9nWeek"></div>
         </div>
         <div class="v9n-mid">
@@ -8889,16 +8901,6 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
             <button class="v9n-tab" type="button" data-axis="voice" role="tab">발성</button>
             <button class="v9n-tab" type="button" data-axis="world" role="tab">세계관</button>
           </div>
-        </div>
-        <div class="v9n-card v9n-info" id="v9nInfo" role="button" tabindex="0" aria-label="능력치 자세히 보기">
-          <svg class="v9n-penta" id="v9nPenta" viewBox="0 0 100 100" aria-hidden="true">
-            <polygon class="pg" id="v9nPenta100" points=""/>
-            <polygon class="pf" id="v9nPentaFill" points=""/>
-            <g id="v9nPentaLabs"></g>
-          </svg>
-          <div class="v9n-kv"><span>오늘 점수</span><b id="v9nScore">0<small>점</small></b></div>
-          <i class="v9n-sep"></i>
-          <div class="v9n-kv lv"><span>난이도</span><b id="v9nLv">L1</b></div>
         </div>
       </div>
 
@@ -37374,16 +37376,11 @@ body:not(.cm-on-home) .g-theme{display:none !important}
     /* 플레이어 팔레트 버튼 */
     var tg = $('#gThemeTg');
     if (tg) { tg.innerHTML = ico('palette'); tg.setAttribute('aria-label', '컬러 모드'); tg.setAttribute('title', '컬러 모드'); }
-    /* 데일리 탭 — 오늘 · 6강 코스 */
+    /* 데일리 탭 — 오늘 · 오늘의 데일리 (v8.48: 6강 코스 탭은 뺐다) */
     var today = $('#dlV9StartOpen');
     if (today && !today.querySelector('.yhi')) {
       today.innerHTML = ico('book') + '<em>오늘</em>';
       today.classList.add('yhi-wrap');
-    }
-    var course = $('#dlV9TabCourse');
-    if (course && !course.querySelector('.yhi')) {
-      course.innerHTML = ico('layers') + '<span>6강 코스</span>';
-      course.classList.add('yhi-wrap');
     }
     var tday = $('#dlV9TabToday');
     if (tday && !tday.querySelector('.yhi')) {
@@ -39609,6 +39606,61 @@ html[data-theme="vip"] .qq-no-style .vrc-num.sg{background:#3a2a14; color:#ffdba
 html[data-theme="vip"] .qq-no-style .vrc-cn{color:#dcd2f5}
 html[data-theme="vip"] .qq-no-style .vrc-tr.hd span{color:#a99ccb}
 html[data-theme="vip"] .qq-no-style .vrc-lb{opacity:.95}
+</style>
+<style id="v848daily">
+/* =========================================================================
+   v8.48 · 📚 데일리 레슨 레이아웃
+     ① 상단 「6강 코스」 탭 삭제 (자유 연습실에서 바로 간다 · #dlV6 기능은 그대로)
+     ② 접은 화면 — 능력치 오각형·오늘 점수·난이도를 상단 요약줄로 올리고 캐릭터 창 확대
+     ③ 폴드 펼친 화면 — 「이번 주 학습 현황」이 왼쪽 능력치·캐릭터·세계관 버튼을 덮던 겹침 수정
+   ========================================================================= */
+
+/* ③ 넓은 화면: 그리드 행이 내용 높이보다 작아지면 왼쪽 카드·무대가 아래 주간 상자를 덮었다.
+   행은 내용 밑으로 줄지 않고(#dlV9Home 이 대신 스크롤), 남는 높이는 그대로 flex 로 채운다. */
+.dlv9-main{flex:1 1 auto; min-height:auto; min-height:min-content; min-width:0}
+.dlv9-left{min-height:0}
+.dlv9-stage{min-height:0}
+.dlv9-axes{min-height:0}
+
+/* 짧은 화면(폴드 펼침 673×673 등) — 왼쪽 카드를 압축해 한 화면에 겹침 없이 */
+@media (min-width:560px) and (max-height:790px){
+  .dlv9-left{gap:3px}
+  .dlv9-left .dlv9-card{padding:3px 4px 4px; border-radius:12px}
+  .dlv9-lbl{font-size:7.5px}
+  .dlv9-streak svg{width:36px; height:36px}
+  .dlv9-streak .st-n{top:11px; font-size:12px}
+  .dlv9-big{font-size:14px}
+  .dlv9-big small{font-size:8px}
+  .dlv9-lv .dlv9-big{font-size:13.5px}
+  .dlv9-lv em{display:none}
+  .dlv9-penta{max-width:52px}
+  .dlv9-penta-card{padding:2px 3px 3px}
+  .dlv9-day{height:30px}
+  .dlv9-week{padding:5px 8px 6px}
+  .dlv9-weekrow{margin-top:4px}
+  .dlv9-axes{gap:4px}
+  .dlv9-axis{padding:6px 6px; min-height:38px}
+  .dlv9-tip{font-size:9px; padding:5px 7px}
+}
+
+/* ② 접은 화면(폰 세로) — 요약줄이 상단으로 올라간 만큼 캐릭터 창이 넓어진다 */
+@media (max-width:559px) and (orientation:portrait){
+  #dlv9Narrow{gap:6px}
+  .v9n-top{gap:4px; padding:6px 9px 7px}
+  .v9n-stat{padding:0 1px 5px; gap:6px}
+  .v9n-streak{min-width:50px; padding-right:7px}
+  .v9n-streak b{font-size:19px}
+  .v9n-penta{width:40px; height:40px}
+  .v9n-kv b{font-size:15px}
+  .v9n-kv span{font-size:6.8px}
+  .v9n-day{height:38px}
+  .v9n-mid{gap:6px}
+  .v9n-face{height:64%; bottom:54px}
+  .v9n-main::after{bottom:70px}
+  .v9n-start{min-height:48px; margin:0 10px 9px}
+  .v9n-tabs{gap:5px}
+  .v9n-tab .v9n-lb{font-size:13px}
+}
 </style>
 <script src="js/v840.js"></script>
 </body>
