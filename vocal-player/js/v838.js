@@ -16,10 +16,14 @@
     fred: 'img/motion/fred-loop.webm', marcus: 'img/motion/marcus-loop.webm',
     ace: 'img/motion/ace-loop.webm', ren: 'img/motion/ren-loop.webm',
     roa: 'img/motion/roa-loop.webm', seoyeon: 'img/motion/seoyeon-loop.webm',
-    /* v8.50 — 나기: 성인 비율 재작화로 루프 영상 없이 CSS 모션 */
-    /* v8.44 — 실제 AI 영상 루프 4종 */
+    /* v8.50 — 나기: 성인 비율 재작화로 루프 영상 없이 CSS 모션
+       v8.52 — 성인 체형 재작화 + 새 루프 영상(듀엣에서도 둘 다 각자 영상으로 움직인다)
+       v8.44 — 실제 AI 영상 루프 4종 */
     quokka: 'img/motion/quokka-loop.webm', miko: 'img/motion/miko-loop.webm',
-    mask: 'img/motion/mask-loop.webm', guitar: 'img/motion/guitar-loop.webm'
+    mask: 'img/motion/mask-loop.webm', guitar: 'img/motion/guitar-loop.webm',
+    nagi: 'img/motion/nagi-loop.webm', nova: 'img/motion/nova-loop.webm',
+    crt: 'img/motion/crt-loop.webm', gumiho: 'img/motion/gumiho-loop.webm',
+    dokkaebi: 'img/motion/dokkaebi-loop.webm'
   };
   var MOT = {
     eden:   { k: 'bounce',  amp: 10, dur: 0.90, sw: 0,  rot: 0 },
@@ -32,14 +36,14 @@
     seoyeon:{ k: 'sway',    amp: 3,  dur: 4.20, sw: 7,  rot: 1.0 },
     fred:   { k: 'bounce',  amp: 12, dur: 0.70, sw: 5,  rot: 1.5 },
     ren:    { k: 'tilt',    amp: 3,  dur: 2.40, sw: 9,  rot: 2.0 },
-    nagi:   { k: 'bob',     amp: 5,  dur: 1.70, sw: 5,  rot: 1.2 },
+    nagi:   { k: 'breathe', amp: 4,  dur: 3.40, sw: 3,  rot: 0.8 },
     marcus: { k: 'sway',    amp: 3,  dur: 2.80, sw: 10, rot: 1.4 },
     ace:    { k: 'bounce',  amp: 7,  dur: 0.88, sw: 2,  rot: 0 },
-    /* v8.50 — 노바 · 씨알티 · 구미호 (영상 없이 CSS 모션) */
+    /* v8.50 — 노바 · 씨알티 · 구미호 (영상이 꺼질 때 쓰는 CSS 모션 · v8.52 영상 루프 합류) */
     nova:   { k: 'breathe', amp: 7,  dur: 3.60, sw: 6,  rot: 1.0 },
     crt:    { k: 'bounce',  amp: 9,  dur: 0.80, sw: 3,  rot: 0.8 },
     gumiho: { k: 'sway',    amp: 3,  dur: 2.60, sw: 11, rot: 2.2 },
-    dokkaebi:{ k: 'bounce', amp: 11, dur: 0.72, sw: 5,  rot: 1.6 }
+    dokkaebi:{ k: 'bounce', amp: 9,  dur: 0.78, sw: 6,  rot: 2.0 }
   };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
