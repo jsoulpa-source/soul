@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.44 · 실제 AI 영상 루프 5종 · 새 쿼카 · 차트인 분석 팝업)
+/* 연호 스튜디오 — 서비스워커 (v8.45 · 4동굴 연구실 기준 · 데일리 발성/리듬 개편 · 비브라토 박자별 판정)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.44-2026-12-08-ai-loops';
+const CACHE = 'yh-studio-v8.45-2026-12-08-unified';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -110,7 +110,11 @@ const BAND = [
 
 /* v8.23 · 🎙️ 실제 가수 보컬 클립 40개 (base64 MP3 · 약 660KB) — 오프라인에서도 들리게 미리 받아 둔다 */
 /* v8.28 · 🔔 미리 렌더링한 UI 효과음(base64 MP3 · 약 100KB) — 첫 버튼부터 늦지 않게 미리 받아 둔다 */
-const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js'];
+const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js',
+  /* v8.45 — 실제 사람 목소리 3종 + 비브라토 시범(바리톤) + 그 스크립트 */
+  'js/v845-real.js',
+  'audio/real-baritone.mp3', 'audio/real-tenor.mp3', 'audio/real-soprano.mp3',
+  'audio/vib-baritone.mp3'];
 
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
