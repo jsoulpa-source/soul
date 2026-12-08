@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.48-2026-12-08-daily-lesson-layout">
-<meta name="app-build" content="v8.48-2026-12-08-daily-lesson-layout">
+<meta name="build" content="v8.49-2026-12-08-course-comic-icons">
+<meta name="app-build" content="v8.49-2026-12-08-course-comic-icons">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7888,7 +7888,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 </style>
 <script src="audio/singer-clips.js"></script>
 <script src="js/v845-real.js"></script>
-<script src="js/v846.js?v=846"></script>
+<script src="js/v846.js?v=849"></script>
 
 <style id="yh35">
 /* =====================================================================
@@ -8188,7 +8188,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.48</span>
+      <span class="buildtag" id="buildTag">v8.49</span>
     </div>
   </header>
 
@@ -8644,7 +8644,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.48 · 데일리 레슨 상단 요약·캐릭터 확대 · 폴드 펼친 화면 겹침 수정</div>
+    <div class="hm-foot">v8.49 · 6강 코스 입구 · 캐릭터 창 확대 · 만화 아이콘</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -8785,6 +8785,17 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 </svg></span>
       <span class="stx"><b>프로듀싱</b><span>작곡 체험 5단계 · 자켓 앨범</span></span>
       <span class="sgo">열기 →</span>
+    </button>
+
+    <!-- v8.49 — 🎓 6강 코스 진입 (정현호 님·김민정 님 요청 · 자유 연습실에서 바로 · #dlV6 화면 그대로) -->
+    <button class="stu-row stu-course" id="modeCourse" type="button" aria-label="6강 코스 열기">
+      <span class="si si-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M2.9 8.9 12 4.5l9.1 4.4-9.1 4.4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M6.5 11.1v4.1c0 1.6 2.5 2.9 5.5 2.9s5.5-1.3 5.5-2.9v-4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21.1 8.9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+</svg></span>
+      <span class="stx"><b>6강 코스</b><span>리듬·화음·세계관 6강씩 · 이론 → 퀴즈</span></span>
+      <span class="sgo">들어가기 →</span>
     </button>
     
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
@@ -28521,9 +28532,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       fade($('#v9nFace')); fade($('#dlV9Face'));
       document.addEventListener('yh:face', function (e) { fade(e.target); }, true);
     })();
-    /* 홈 타일로 다시 들어와도 최신 상태로 */
+    /* 홈 타일로 다시 들어와도 최신 상태로 (v8.49 — 자유 연습실 「6강 코스」에서 오면 바로 코스 화면) */
     var md = $('#modeDaily');
-    if (md) md.addEventListener('click', function () { setTimeout(function () { showTab('today'); paintHome(); }, 60); });
+    if (md) md.addEventListener('click', function () {
+      var wantCourse = window.__YH_WANT_COURSE && (Date.now() - window.__YH_WANT_COURSE) < 2000;
+      window.__YH_WANT_COURSE = 0;
+      /* v8.49 — 「6강 코스」로 들어왔으면 오늘의 데일리 팝업은 접어 둔다 (코스 화면을 바로 보게) */
+      if (wantCourse) { var sp = $('#dlV9Start'); if (sp) sp.hidden = true; }
+      setTimeout(function () { showTab(wantCourse ? 'course' : 'today'); paintHome(); }, 60);
+    });
     /* 퀴즈 정답/오답에 무대 캐릭터도 짧게 반응 */
     document.addEventListener('v9:answer', function (e) { reactHome(e.detail && e.detail.ok ? 'ok' : 'no'); });
   }
@@ -33941,6 +33958,12 @@ document.addEventListener('click', function (e) {
       var a = readJSON(k);
       if (Array.isArray(a)) n += a.length * 3;
     });
+    /* v8.49 — 📚 음악 역사 연재 만화: 「완료」로 받은 화별 포인트 (한 화 한 번만) */
+    var cm = readJSON('yhComicV1') || {};
+    var cmPaid = cm.paid || {};
+    Object.keys(cmPaid).forEach(function (k) {
+      n += Math.max(0, Math.round(+cmPaid[k] || 0));
+    });
     return n;
   }
 
@@ -39284,7 +39307,9 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
   };
   document.addEventListener('yh:points', function (e) {
     var n = (e.detail && e.detail.n) || 3;
-    try { toast('🎵 포인트 +' + n + ' — 오늘의 읽을거리'); } catch (err) { /* noop */ }
+    var kind = (e.detail && e.detail.kind) || 'read';
+    var where = kind === 'comic' ? '음악 역사 연재 만화' : '오늘의 읽을거리';
+    try { toast('🎵 포인트 +' + n + ' — ' + where); } catch (err) { /* noop */ }
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
@@ -39297,7 +39322,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 <link rel="stylesheet" href="css/v840.css">
 <link rel="stylesheet" href="css/v844.css">
 <link rel="stylesheet" href="css/v845.css">
-<link rel="stylesheet" href="css/v846.css?v=846">
+<link rel="stylesheet" href="css/v846.css?v=849">
 <style id="v840close">
 /* v8.40 — ‘가까이’ 전용 배경(화성: 우주복 관객). url 은 이 문서(index.html) 기준으로 풀린다 */
 .pf-stage.pf-band[data-cam="close"] .pf-bg{background-image:var(--st-close,var(--st-bg))}
@@ -39662,6 +39687,99 @@ html[data-theme="vip"] .qq-no-style .vrc-lb{opacity:.95}
   .v9n-tab .v9n-lb{font-size:13px}
 }
 </style>
+<style id="v849">
+/* =========================================================================
+   v8.49 · 🎓 6강 코스 입구 · ★추가 버튼 자리 · 캐릭터 창 확대 · 아이콘 톤
+     (정현호 님·김민정 님 요청 4건)
+     ① 자유 연습실 안에 「6강 코스」 진입 카드 (#dlV6 는 그대로 연다)
+     ② 데일리 레슨 접은 화면 — ★추가 버튼이 캐릭터 허리를 가로지르던 문제
+        (v8.44 의 '세로 가운데 정렬'이 버튼까지 끌어올렸다 → 카드 맨 아래 고정)
+     ③ 캐릭터 창을 한 단계 더 키운다 (읽을거리·요약줄을 조금 조여 높이를 옮긴다)
+   ========================================================================= */
+
+/* ① 자유 연습실 — 6강 코스 */
+.home .stu-row.stu-course{border-color:rgba(201,162,39,.45)}
+.home .stu-row.stu-course .si{color:#d9b25c}
+.home .stu-row.stu-course .sgo{white-space:nowrap}
+html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course{border-color:rgba(242,212,136,.45)}
+html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
+
+/* ②③ 접은 화면(폰 세로) — v8.44 의 가운데 정렬을 걷고, 버튼은 카드 맨 아래 */
+@media (max-width:559px) and (orientation:portrait){
+  .v9n-main{justify-content:flex-end !important}
+  .v9n-start{min-height:46px; margin:0 9px 8px; font-size:14px; letter-spacing:-.03em}
+  .v9n-face{height:65%; bottom:62px}
+  .v9n-main .exprcut{height:65%; bottom:62px}
+  .v9n-main .loopvid{height:65%; bottom:62px}
+  .v9n-main::after{bottom:72px}
+  .v9n-zoom{bottom:76px}
+
+  /* 캐릭터 창에 높이를 넘긴다 — 요약줄과 읽을거리를 조금 조인다 */
+  #dlv9Narrow{gap:6px}
+  .v9n-top{gap:3px; padding:4px 8px 5px}
+  .v9n-stat{padding:0 1px 4px}
+  .v9n-day{height:36px}
+  #yh35Read{margin-top:6px}
+}
+
+/* ③ 음악 역사 연재 만화 진입 카드 — 어느 화면에서든 한 줄로 납작하게 (아이콘은 SVG) */
+.mc-entry .mc-e-em svg{width:24px; height:24px; display:block}
+.mc-g-back svg{width:56px; height:56px; display:block; color:#c9a227; opacity:.9}
+.mc-entry .mc-e-em{color:#e9c766}
+.mc-band-t{display:flex; align-items:center; gap:6px}
+.mc-band-t .mc-ico{width:15px; height:15px; flex:none; color:#e9c766}
+.mc-hd .mc-hd-tx b{display:flex; align-items:center; gap:5px}
+.mc-hd .mc-hd-tx b .mc-ico{width:15px; height:15px; flex:none}
+.mc-tabs button .mc-ti{display:block; width:21px; height:21px; line-height:0}
+.mc-tabs button .mc-ti svg{width:21px; height:21px; display:block}
+@media (max-width:559px) and (orientation:portrait){
+  #yh35Read .mc-entry{margin-top:8px; padding:8px 11px; gap:9px; border-radius:14px}
+  #yh35Read .mc-entry .mc-e-em{width:34px; height:34px; border-radius:11px}
+  #yh35Read .mc-entry .mc-e-em svg{width:20px; height:20px}
+  #yh35Read .mc-entry .mc-e-tx{gap:1px}
+  #yh35Read .mc-entry .mc-e-tx b{font-size:12.5px}
+  #yh35Read .mc-entry .mc-e-tx span{font-size:10.5px; -webkit-line-clamp:1}
+  #yh35Read .mc-entry .mc-e-tx em{font-size:9px}
+  #yh35Read .mc-entry .mc-e-go{padding:6px 10px; font-size:10.5px}
+}
+/* 짧은 넓은 화면(폴드 펼침 673×673) — 읽을거리를 납작하게 해 캐릭터 무대를 넓힌다 */
+@media (min-width:560px) and (max-height:790px){
+  #yh35Read .mc-entry{margin-top:8px; padding:9px 13px}
+  #yh35Read .mc-entry .mc-e-em{width:36px; height:36px; border-radius:12px}
+  #yh35Read .mc-entry .mc-e-em svg{width:21px; height:21px}
+}
+
+/* ④ 만화 마지막 컷 — 완료 버튼 + 포인트 적립 안내 (v8.49) */
+.mc-done{margin-top:12px; display:flex; flex-direction:column; align-items:center; gap:7px}
+.mc-done .mc-done-btn{width:100%; padding:15px 18px; font-size:14px; letter-spacing:-.02em}
+.mc-done-sub{font-size:10.5px; font-weight:700; color:#a99fbe; text-align:center; line-height:1.5}
+.mc-done.on{padding:15px 16px; border-radius:16px; border:1px solid rgba(233,199,102,.45);
+  background:linear-gradient(135deg,rgba(233,199,102,.16),rgba(233,199,102,.04))}
+.mc-done.on .mc-done-tx{margin:0; font-size:13.5px; font-weight:900; color:#f7efdd; text-align:center}
+.mc-done.on .mc-done-tx b{color:#e9c766; font-size:19px}
+.mc-done.on .mc-done-sub{color:#c7bcda}
+.mc-done.on .mc-done-tx.pop{animation:mcPop .5s ease}
+@keyframes mcPop{0%{transform:scale(.96)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+</style>
+<script>
+/* v8.49 — 자유 연습실 「6강 코스」 → 데일리 #dlV6 코스 화면 (기존 화면·기능 그대로) */
+(function () {
+  'use strict';
+  function go() {
+    var b = document.getElementById('modeCourse');
+    if (!b) return;
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      window.__YH_WANT_COURSE = Date.now();
+      var d = document.getElementById('modeDaily');
+      if (d) { d.click(); return; }
+      try { if (window.__DLV9 && window.__DLV9.tab) window.__DLV9.tab('course'); } catch (err) { /* noop */ }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();
+</script>
 <script src="js/v840.js"></script>
 </body>
 </html>

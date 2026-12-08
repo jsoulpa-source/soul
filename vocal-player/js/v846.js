@@ -12,6 +12,7 @@
     var o = {};
     try { o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { o = {}; }
     o.seen = o.seen || {}; o.done = o.done || {}; o.cards = o.cards || {}; o.draws = o.draws || {};
+    o.paid = o.paid || {};   /* v8.49 — 화별 완료 포인트(중복 수령 방지) */
     return o;
   }
   var S = loadS();
@@ -48,6 +49,43 @@
     return null;
   }
 
+
+  /* ---------------------------------------------------------------- 아이콘 (v8.49)
+     이모지(📚 📖 🃏 🕸️ 🎧 🎴) 대신 아이폰(SF Symbols) 감성 단색 SVG.
+     모두 currentColor — 다크/라이트·활성/비활성 색이 그대로 따라간다. */
+  var SV = ' viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"';
+  var ICO = {
+    /* 책 — 뷰어 상단 헤더·홈 진입 카드 (15px에서도 책으로 읽히게 펴진 책으로 통일) */
+    book: '<svg class="mc-ico"' + SV + '>' +
+      '<path d="M12 6.6C10.4 5.2 8.3 4.5 5.4 4.5c-.8 0-1.4.6-1.4 1.4v11.2c0 .8.6 1.4 1.4 1.4 2.9 0 5 .7 6.6 2.1 1.6-1.4 3.7-2.1 6.6-2.1.8 0 1.4-.6 1.4-1.4V5.9c0-.8-.6-1.4-1.4-1.4-2.9 0-5 .7-6.6 2.1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>' +
+      '<path d="M12 6.6v14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    /* 만화 — 펼친 책 */
+    read: '<svg class="mc-ico"' + SV + '>' +
+      '<path d="M12 6.6C10.4 5.2 8.3 4.5 5.4 4.5c-.8 0-1.4.6-1.4 1.4v11.2c0 .8.6 1.4 1.4 1.4 2.9 0 5 .7 6.6 2.1 1.6-1.4 3.7-2.1 6.6-2.1.8 0 1.4-.6 1.4-1.4V5.9c0-.8-.6-1.4-1.4-1.4-2.9 0-5 .7-6.6 2.1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>' +
+      '<path d="M12 6.6v14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    /* 인물 도감 — 인물 카드 */
+    codex: '<svg class="mc-ico"' + SV + '>' +
+      '<rect x="3" y="4.6" width="18" height="14.8" rx="3.2" stroke="currentColor" stroke-width="1.7"/>' +
+      '<circle cx="8.6" cy="10" r="2.1" stroke="currentColor" stroke-width="1.6"/>' +
+      '<path d="M5.4 16.4c.5-1.7 1.7-2.6 3.2-2.6s2.7.9 3.2 2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M14.6 9.6h3.7M14.6 13.2h3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg>',
+    /* 관계도 — 점 3개 연결 */
+    rel: '<svg class="mc-ico"' + SV + '>' +
+      '<path d="M7.1 8.4 16.9 8.4M7.9 9.8l3.2 5.6M16.1 9.8l-3.2 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<circle cx="6" cy="7.4" r="2.3" stroke="currentColor" stroke-width="1.7"/>' +
+      '<circle cx="18" cy="7.4" r="2.3" stroke="currentColor" stroke-width="1.7"/>' +
+      '<circle cx="12" cy="17.4" r="2.3" stroke="currentColor" stroke-width="1.7"/></svg>',
+    /* 추천곡 — 음표 목록 */
+    track: '<svg class="mc-ico"' + SV + '>' +
+      '<path d="M9.3 17.1V6.6l8.3-1.9v10.4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>' +
+      '<ellipse cx="6.9" cy="17.6" rx="2.5" ry="2" stroke="currentColor" stroke-width="1.7"/>' +
+      '<ellipse cx="15.2" cy="15.7" rx="2.5" ry="2" stroke="currentColor" stroke-width="1.7"/></svg>',
+    /* 카드 — 겹친 카드 (화투·고스톱 느낌 없이) */
+    card: '<svg class="mc-ico"' + SV + '>' +
+      '<rect x="7.4" y="4.2" width="12.2" height="15.6" rx="2.8" stroke="currentColor" stroke-width="1.7"/>' +
+      '<path d="M17.2 3.9H7.1A2.6 2.6 0 0 0 4.5 6.5v11.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".55"/></svg>'
+  };
+
   /* ---------------------------------------------------------------- 입구 */
   function shortTitle(ep) { return (ep.label_ko ? ep.label_ko + ' · ' : '') + ep.title_ko; }
 
@@ -56,7 +94,7 @@
     var se = seriesOf(ep.series) || {};
     var b = document.createElement('button');
     b.type = 'button'; b.id = id || 'mcEntryHome'; b.className = 'mc-entry';
-    b.innerHTML = '<span class="mc-e-em">📚</span>' +
+    b.innerHTML = '<span class="mc-e-em">' + ICO.book + '</span>' +
       '<span class="mc-e-tx"><b>음악 역사 연재 만화</b>' +
       '<span>' + esc(shortTitle(ep)) + '</span>' +
       '<em>' + esc(se.title_ko || '시리즈 1') + ' · ' + (ep.no || 1) + '/' + (se.plan_total || 16) + '화</em></span>' +
@@ -68,7 +106,7 @@
     var ep = eps()[latestIdx()]; if (!ep) return null;
     var b = document.createElement('button');
     b.type = 'button'; b.id = 'mcEntryWorld'; b.className = 'mc-band';
-    b.innerHTML = '<b>📚 음악 역사 연재 만화</b><span>' + esc(ep.label_ko || '') + ' 열기 ›</span>';
+    b.innerHTML = '<b class="mc-band-t">' + ICO.book + '음악 역사 연재 만화</b><span>' + esc(ep.label_ko || '') + ' 열기 ›</span>';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(latestIdx()); });
     return b;
   }
@@ -96,6 +134,25 @@
       if (band) { if (nav && nav.parentNode === wv) wv.insertBefore(band, nav); else wv.appendChild(band); }
     }
   }
+
+  /* ---------------------------------------------------------------- 포인트 (v8.49)
+     만화를 끝까지 읽고 「완료」를 누르면 실제 포인트가 오른다.
+     앱의 포인트(YHShop.earned)는 기록에서 계산하므로, 여기서는 '받은 기록'만 남긴다
+     (index.html earnedCoins 가 yhComicV1.paid 를 읽어 합산 → 중복 수령 불가). */
+  function paidOf(ep) { S.paid = S.paid || {}; return Math.max(0, Math.round(+S.paid[ep.id] || 0)); }
+  function rewardOf(ep) { return Math.max(0, Math.round(+ep.points_reward || 0)); }
+  function grant(ep) {
+    if (paidOf(ep) > 0) return 0;
+    var n = rewardOf(ep);
+    if (!n) return 0;
+    S.paid[ep.id] = n;
+    saveS();
+    try {
+      document.dispatchEvent(new CustomEvent('yh:points', { detail: { kind: 'comic', n: n } }));
+    } catch (e) { /* noop */ }
+    return n;
+  }
+  function ensurePaidField() { S.paid = S.paid || {}; }
 
   /* ---------------------------------------------------------------- 뷰어 */
   function open(idx) {
@@ -129,25 +186,26 @@
     inject();
   }
 
+  /* v8.49 — 탭 아이콘도 모두 단색 SVG (만화·인물 도감·관계도·추천곡·카드) */
   var TABS = [
-    { id: 'read', em: '📖', label: '만화' },
-    { id: 'codex', em: '🃏', label: '인물 도감' },
-    { id: 'rel', em: '🕸️', label: '관계도' },
-    { id: 'track', em: '🎧', label: '추천곡' },
-    { id: 'card', em: '🎴', label: '카드' }
+    { id: 'read', ic: 'read', label: '만화' },
+    { id: 'codex', ic: 'codex', label: '인물 도감' },
+    { id: 'rel', ic: 'rel', label: '관계도' },
+    { id: 'track', ic: 'track', label: '추천곡' },
+    { id: 'card', ic: 'card', label: '카드' }
   ];
 
   function paint() {
     if (!MASK) return;
     var list = eps(), ep = list[ST.ep]; if (!ep) return;
     var se = seriesOf(ep.series) || {};
-    MASK.querySelector('#mcHdTop').textContent = '📚 ' + (se.title_ko || '음악 역사 연재 만화');
+    MASK.querySelector('#mcHdTop').innerHTML = ICO.book + '<span class="mc-hd-top-t">' + esc(se.title_ko || '음악 역사 연재 만화') + '</span>';
     MASK.querySelector('#mcHdTitle').textContent = shortTitle(ep);
     MASK.querySelector('#mcProg').textContent = (ep.no || 1) + ' / ' + (se.plan_total || 16);
     var tabs = MASK.querySelector('#mcTabs');
     tabs.innerHTML = TABS.map(function (t) {
       return '<button type="button" data-mctab="' + t.id + '"' + (ST.tab === t.id ? ' class="on"' : '') + '>' +
-        '<em>' + t.em + '</em>' + esc(t.label) + '</button>';
+        '<i class="mc-ti">' + ICO[t.ic] + '</i>' + esc(t.label) + '</button>';
     }).join('');
     tabs.querySelectorAll('[data-mctab]').forEach(function (b) {
       b.addEventListener('click', function () { ST.tab = b.getAttribute('data-mctab'); paint(); });
@@ -189,8 +247,25 @@
         '<button type="button" class="pri" data-mcp="next"' + (i === ps.length - 1 ? ' disabled' : '') + '>다음 컷 →</button>' +
       '</div>' +
       '<div class="mc-dots">' + dots + '</div>' +
+      (i === ps.length - 1 ? vDone(ep) : '') +
       (allSeen ? '<p class="mc-lead" style="margin-top:12px">✅ 이번 화를 끝까지 읽었어요. <b>카드</b> 탭에서 뽑기를 해 보세요.</p>' :
         '<p class="mc-lead" style="margin-top:12px">' + (ep.points_reward ? '끝까지 읽으면 <b>' + ep.points_reward + 'P</b>와 카드 뽑기 1장이 열립니다.' : '') + '</p>');
+  }
+
+  /* --- 마지막 컷의 「완료」 — 누르면 실제 포인트가 적립된다 (v8.49) --- */
+  function vDone(ep) {
+    var got = paidOf(ep), n = rewardOf(ep);
+    if (got > 0) {
+      return '<div class="mc-done on">' +
+        '<p class="mc-done-tx"><b>' + got + '점</b>을 받았습니다</p>' +
+        '<span class="mc-done-sub">이번 화 포인트 적립 완료 · 처음 한 번만 지급돼요</span>' +
+      '</div>';
+    }
+    if (!n) return '';
+    return '<div class="mc-done">' +
+      '<button class="mc-btn mc-done-btn" type="button" id="mcDone">완료 — ' + n + '점 받기</button>' +
+      '<span class="mc-done-sub">끝까지 읽었어요. 완료를 누르면 포인트가 쌓입니다.</span>' +
+    '</div>';
   }
 
   /* --- 인물 도감 --- */
@@ -271,12 +346,12 @@
     var lc = last ? cardOf(last) : null;
     var stage = lc
       ? '<img src="' + esc(lc.img) + '" alt="' + esc(lc.name_ko) + '"><span class="mc-g-rarity">' + esc(lc.rarity) + '</span>'
-      : '<span class="mc-g-back">🎴</span>';
+      : '<span class="mc-g-back">' + ICO.card + '</span>';
     var html = '<p class="mc-lead">' + esc((D.ui || {}).reward_note_ko || '') + '</p>' +
       '<div class="mc-gacha">' +
         '<div class="mc-g-stage" id="mcGStage">' + stage + '</div>' +
         '<button class="mc-btn" type="button" id="mcDraw"' + ((!done || drawn >= 1) ? ' disabled' : '') + '>' +
-          (done ? (drawn >= 1 ? '오늘 뽑기 완료' : '🎴 카드 1장 뽑기') : '🔒 1화를 끝까지 읽으면 열려요') + '</button>' +
+          (done ? (drawn >= 1 ? '오늘 뽑기 완료' : '카드 1장 뽑기') : '1화를 끝까지 읽으면 열려요') + '</button>' +
         '<p>' + (done ? '이번 화 보상 뽑기 1회' : '아직 다 읽지 않았어요') + ' · 보유 카드 ' + Object.keys(got).length + '장</p>' +
       '</div>';
     var own = (D.cards || []).filter(function (c) { return got[c.id]; });
@@ -300,6 +375,20 @@
         paint();
       });
     });
+    var done = body.querySelector('#mcDone');
+    if (done) {
+      done.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var n = grant(ep);
+        paint();
+        var box = MASK && MASK.querySelector('.mc-done.on .mc-done-tx');
+        if (box && n > 0) box.classList.add('pop');
+        try {
+          if (window.YHProfile && YHProfile.toast) YHProfile.toast(n ? (n + '점을 받았습니다') : '이미 받은 포인트예요');
+        } catch (err) { /* noop */ }
+        if (box && n > 0) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      });
+    }
     var draw = body.querySelector('#mcDraw');
     if (draw) {
       draw.addEventListener('click', function (e) {
