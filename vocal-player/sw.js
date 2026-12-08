@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.45 · 4동굴 연구실 기준 · 데일리 발성/리듬 개편 · 비브라토 박자별 판정)
+/* 연호 스튜디오 — 서비스워커 (v8.46 · 음악 역사 연재 만화 1화 · 새 아기 쿼카 · 상세 카드 화질 보정)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.45-2026-12-08-unified';
+const CACHE = 'yh-studio-v8.46-2026-12-08-music-comics';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -96,7 +96,16 @@ const V835 = [
   /* v8.43 — 이비가 파일만 갈아 끼우면 바로 반영되는 데이터 3종 */
   'data/worldpop-chart.json',
   'data/worldpop-column.json',
-  'data/daily-reading.json'
+  'data/daily-reading.json',
+  /* v8.46 — 📚 음악 역사 연재 만화 (데이터 + 카드 그림 + 1화 첫 세 컷) */
+  'data/music-comics.json',
+  'img/comic/cards/herc.webp',
+  'img/comic/cards/cokelarock.webp',
+  'img/comic/cards/flash.webp',
+  'img/comic/cards/sedgwick.webp',
+  'img/comic/ep01/p01.webp',
+  'img/comic/ep01/p02.webp',
+  'img/comic/ep01/p03.webp'
 ];
 
 /* v8.1 · 🎸 밴드 멤버 5명 (320×400 webp · 합계 약 110KB) */
