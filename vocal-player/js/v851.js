@@ -51,7 +51,8 @@
     lastFrameT: -9,
     base: 48,          /* 건반 왼쪽 첫 흰건반 midi */
     kw: 48,
-    notes: 0           /* 울린 건반 수(검증용) */
+    notes: 0,          /* 울린 건반 수(검증용) */
+    selSeg: null       /* v8.62 — 눌러서 들은 음 블록 */
   };
   var VIS = { open: false };
   var W = 0, H = 0, CTX = null, KW = 48;
@@ -378,9 +379,14 @@
     var src = c.createBufferSource(); src.buffer = ab;
     var g = c.createGain();
     var boost = take.peak > 0.004 ? clamp(0.42 / take.peak, 1, 3.2) : 1;
-    g.gain.value = 0.85 * boost;
+    var lv = 0.85 * boost, t0 = c.currentTime + 0.004;
+    /* v8.62 — 음 하나만 잘라 들을 때도 딱 끊기지 않게 8ms/14ms 페이드 */
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(lv, t0 + Math.min(0.008, dur / 4));
+    g.gain.setValueAtTime(lv, t0 + Math.max(0.012, dur - 0.014));
+    g.gain.linearRampToValueAtTime(0.0001, t0 + dur);
     src.connect(g); g.connect(MASTER);
-    try { src.start(0, start, dur); } catch (e) { return false; }
+    try { src.start(t0, start, dur); } catch (e) { return false; }
     PLAY = { on: true, at: c.currentTime, start: start, dur: dur, src: src, n: PLAY.n + 1 };
     src.onended = function () { if (PLAY.src === src) { PLAY.on = false; S.cursor = start + dur; paintControls(); } };
     paintControls();
@@ -437,6 +443,34 @@
     if (!live) return GUT + (dur > 0 ? clamp(t / dur, 0, 1) : 0) * plotW;
     return GUT + (1 - clamp((now - t) / MAXSEC, 0, 1)) * plotW;
   }
+  /* v8.62 — 찍힌 음 하나를 집어 내는 계산 (그리기와 터치가 같은 값을 쓴다) */
+  function plotGeo() {
+    var top = 9, bot = 15, lo = S.range.lo, hi = S.range.hi;
+    var span = Math.max(1, hi - lo + 1), rowH = (H - top - bot) / span;
+    return {
+      top: top, bot: bot, lo: lo, hi: hi, rowH: rowH,
+      bh: Math.max(5, rowH * 0.62),
+      yOf: function (m) { return top + (hi - m + 0.5) * rowH; }
+    };
+  }
+  /* 터치 지점(x,y) → 그 자리에 찍힌 음 블록 (없으면 null) */
+  function segAt(x, y, dur, now, live) {
+    var take = S.take;
+    if (!take || !take.frames || !take.frames.length) return null;
+    var geo = plotGeo();
+    var segs = segsOf(take.frames);
+    var hit = null, slack = Math.max(7, geo.rowH * 0.55);
+    for (var i = 0; i < segs.length; i++) {
+      var sg = segs[i];
+      var x1 = xOf(sg.t0, dur, now, live), x2 = xOf(sg.end, dur, now, live);
+      if (x < x1 - 5 || x > x2 + 5) continue;
+      if (Math.abs(y - geo.yOf(sg.midi)) > (geo.bh / 2 + slack)) continue;
+      /* 겹치면 폭이 좁은(정확히 찍은) 음을 고른다 */
+      if (!hit || (x2 - x1) < (hit.x2 - hit.x1)) hit = { sg: sg, x1: x1, x2: x2 };
+    }
+    return hit ? hit.sg : null;
+  }
+
   function tOf(x, dur, now, live) {
     var plotW = Math.max(1, W - GUT - 4);
     var k = clamp((x - GUT) / plotW, 0, 1);
@@ -514,6 +548,14 @@
       g.globalAlpha = 0.85; g.strokeStyle = col; g.lineWidth = 0.9;
       roundRect(g, Math.max(GUT, x1) + 0.5, by - bh / 2 + 0.5, Math.min(bw, W - Math.max(GUT, x1)) - 1, bh - 1, 4); g.stroke();
       g.globalAlpha = 1;
+      /* v8.62 — 방금 눌러 들은 음은 금색 테두리로 표시 */
+      if (S.selSeg && Math.abs(S.selSeg.t0 - sg.t0) < 0.02 && S.selSeg.midi === sg.midi) {
+        g.save();
+        g.strokeStyle = '#b8860b'; g.lineWidth = 2.2; g.globalAlpha = 0.95;
+        roundRect(g, Math.max(GUT, x1) - 1.5, by - bh / 2 - 1.5, Math.min(bw, W - Math.max(GUT, x1)) + 3, bh + 3, 5);
+        g.stroke();
+        g.restore();
+      }
       if (bw >= 54 && rowH >= 12) {
         g.save();
         g.beginPath(); g.rect(x1 + 2, by - bh / 2, Math.max(2, x2 - x1 - 4), bh); g.clip();
@@ -811,6 +853,29 @@
     var cv = $('#ptCv'), r = cv.getBoundingClientRect();
     var live = (S.st === 'paused');
     var x = (e.clientX != null ? e.clientX : (e.changedTouches && e.changedTouches[0].clientX)) - r.left;
+    var y = (e.clientY != null ? e.clientY : (e.changedTouches && e.changedTouches[0].clientY)) - r.top;
+    /* v8.62 — 그래프에 '딱딱' 찍힌 음 블록을 누르면 그 음만 잘라서 들려준다 */
+    var seg = segAt(x, y, take.dur, stateNow(), live);
+    if (seg) {
+      var st0 = Math.max(0, seg.t0 - 0.015);
+      var sd = Math.max(0.12, Math.min(take.dur - st0, (seg.end - seg.t0) + 0.035));
+      S.selSeg = { t0: seg.t0, end: seg.end, midi: seg.midi };
+      S.cursor = seg.t0;
+      S.pinT = seg.t0;
+      playRange(st0, sd);
+      var near2 = null, best2 = 9;
+      for (var k2 = 0; k2 < take.frames.length; k2++) {
+        var d2 = Math.abs(take.frames[k2].t - (seg.t0 + seg.end) / 2);
+        if (d2 < best2) { best2 = d2; near2 = take.frames[k2]; }
+      }
+      if (near2) { showNote(near2.f); follow(near2.midi); }
+      setStatus('🎵 찍힌 음 하나 — ' + koName(seg.midi) + ' (' + enName(seg.midi) + ') ' +
+        Math.round((seg.end - seg.t0) * 100) / 100 + '초만 다시 들려줬어요');
+      paintControls();
+      draw();
+      return;
+    }
+    S.selSeg = null;
     var t = tOf(x, take.dur, take.dur, live);
     S.cursor = t;
     S.pinT = t;
@@ -846,7 +911,7 @@
       var c = ensureCtx();
       S.rec = { chunks: [], len: 0, frames: [], sr: c.sampleRate, maxLen: Math.round(c.sampleRate * MAXSEC) };
       S.take = null;
-      S.cursor = 0; S.pinT = null; S.lastFrameT = -9; S.lastMid = 0;
+      S.cursor = 0; S.pinT = null; S.lastFrameT = -9; S.lastMid = 0; S.selSeg = null;
       S.st = 'rec';
       S.range = { lo: 52, hi: 76 };
       startCapture();
@@ -1172,6 +1237,23 @@
       m /= hiN; for (i = 0; i < hiN; i++) hi[i] -= m;
       var f1 = nsdfPeak(hi, srr, LOW_CUT, MAXHZ, 0.9);
       return { f1: f1 };
+    },
+    /* v8.62 — 목소리 저장(YHVOICE)이 테이크를 가져간다 */
+    takeWav: function () {
+      if (!S.take || !S.take.pcm || !S.take.pcm.length) return null;
+      return { pcm: S.take.pcm, sr: S.take.sr, dur: S.take.dur };
+    },
+    segCount: function () { return S.take ? segsOf(S.take.frames).length : 0; },
+    tapSeg: function (i) {
+      if (!S.take) return null;
+      var segs = segsOf(S.take.frames), sg = segs[i || 0];
+      if (!sg) return null;
+      S.selSeg = { t0: sg.t0, end: sg.end, midi: sg.midi };
+      var st0 = Math.max(0, sg.t0 - 0.015);
+      var sd = Math.max(0.12, Math.min(S.take.dur - st0, (sg.end - sg.t0) + 0.035));
+      playRange(st0, sd);
+      draw();
+      return { midi: sg.midi, t0: sg.t0, end: sg.end, played: sd };
     },
     debug: function () {
       return {
