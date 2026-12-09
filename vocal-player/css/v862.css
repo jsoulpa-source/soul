@@ -1,0 +1,282 @@
+/* ==========================================================================
+   v8.62 · 연호 스튜디오 — CSS (js/v862-*.js 와 한 쌍)
+   --------------------------------------------------------------------------
+   ① 🎢 비브라토 음원 세트(직선음 · 속도별) + 하나·둘·셋·넷 카운트다운
+   ② 🎙️ 목소리 저장(즐겨찾기) — 보이스 북마크 아이콘 + 보관함
+   ③ 🎼 작곡 체험 3단계(가이드 보컬 · 멜로디 에디팅 · 추천 화음)
+   ④ 🎚️ 작곡 체험 4단계(추천 믹스 마스터 · 세부 에디팅 · WAV/MP3 저장)
+   ⑤ 🎵 메인 무대 자작곡 배경음 토글 (기본 OFF)
+   · 앱의 다른 연습 카드(.vb-card · .pd-sec)와 같은 결 — 기본은 종이(밝은) 톤,
+     VIP(다크)에서만 어두운 톤. (그래디언트 테마 변수는 바깥 화면용이라 쓰지 않는다)
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- 공통 */
+.v862-card, .v862-sheet .card, .v862-libitem, .v862-prex .pre{
+  --v862-bg1:#fffdf8; --v862-bg2:#fbf6ec; --v862-bd:#ece0c8;
+  --v862-ink:#33280f; --v862-mut:#7c6c50; --v862-dim:#9d8f74;
+  --v862-line:#efe4cf; --v862-line2:#e2d2b2; --v862-chip:#fff;
+  --v862-accent:#7c3aed; --v862-purple:#6d28d9;
+}
+/* 작곡(프로듀싱) 화면은 흰·라벤더 종이 카드(.pd-sec)와 같은 결로 */
+.v862-card.v862-pp{
+  --v862-bg1:#fff; --v862-bg2:#fbf8ff; --v862-bd:#e8defa;
+  --v862-ink:#2b1f45; --v862-mut:#6a6088; --v862-dim:#9a92b5;
+  --v862-line:#eee7fb; --v862-line2:#e0d4f7; --v862-chip:#fff;
+}
+html[data-theme="vip"] .v862-card, html[data-theme="vip"] .v862-sheet .card,
+html[data-theme="vip"] .v862-libitem, html[data-theme="vip"] .v862-prex .pre{
+  --v862-bg1:#1b1534; --v862-bg2:#161129; --v862-bd:#352a56;
+  --v862-ink:#f2eaff; --v862-mut:#bcaddf; --v862-dim:#9a8cc2;
+  --v862-line:#2b2350; --v862-line2:#3b3070; --v862-chip:#221a42;
+  --v862-accent:#c9a44e; --v862-purple:#d9bcff;
+}
+
+.v862-card{
+  margin-top:10px; padding:12px 12px 13px; border-radius:16px;
+  background:linear-gradient(160deg, var(--v862-bg1), var(--v862-bg2));
+  border:1px solid var(--v862-bd);
+  color:var(--v862-ink);
+  box-shadow:0 10px 26px -26px rgba(70,40,20,.55);
+}
+.v862-hd{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:8px}
+.v862-hd b{font-size:13.5px; font-weight:900; letter-spacing:-.03em; color:var(--v862-ink)}
+.v862-hd .v862-em{
+  width:26px; height:26px; border-radius:9px; display:grid; place-items:center;
+  background:linear-gradient(150deg, rgba(168,85,247,.16), rgba(236,72,153,.12));
+  color:#7c3aed; flex:none
+}
+html[data-theme="vip"] .v862-hd .v862-em{background:rgba(201,164,78,.16); color:#e6cd92}
+.v862-hd .v862-em svg{width:15px; height:15px}
+.v862-hd span{font-size:10.5px; font-weight:800; color:var(--v862-dim); letter-spacing:-.01em}
+.v862-note{font-size:11px; line-height:1.5; color:var(--v862-mut); letter-spacing:-.015em}
+.v862-note b{color:var(--v862-ink)}
+.v862-lab{font-size:11px; font-weight:900; color:var(--v862-mut); margin:9px 0 4px; letter-spacing:-.02em}
+.v862-lab:first-child{margin-top:0}
+.v862-row{display:flex; gap:6px; flex-wrap:wrap}
+.v862-btn{
+  flex:1 1 auto; min-height:40px; padding:8px 11px; border-radius:12px;
+  border:1px solid var(--v862-line2); cursor:pointer;
+  background:var(--v862-chip); color:var(--v862-ink);
+  font-size:12.5px; font-weight:800; letter-spacing:-.02em;
+  box-shadow:0 4px 12px -12px rgba(80,40,20,.55);
+}
+.v862-btn:active{transform:scale(.988)}
+.v862-btn.primary{
+  border-color:transparent; color:#fff;
+  background:linear-gradient(150deg,#a855f7,#7c3aed)
+}
+.v862-btn.pink{
+  border-color:transparent; color:#fff;
+  background:linear-gradient(150deg,#f472b6,#db2777)
+}
+.v862-btn.gold{
+  border-color:#e2bf6a; color:#2a1d05;
+  background:linear-gradient(150deg,#f8e6b4,#e2bf6a)
+}
+.v862-btn.ghost{background:transparent}
+.v862-btn[disabled]{opacity:.42; cursor:default}
+.v862-chip{
+  padding:7px 11px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--v862-line2); background:var(--v862-chip); color:var(--v862-mut);
+  font-size:11.5px; font-weight:800; letter-spacing:-.02em
+}
+.v862-chip.on{background:linear-gradient(150deg,#a855f7,#7c3aed); border-color:transparent; color:#fff}
+.v862-chip small{display:block; font-size:9px; font-weight:700; opacity:.75; margin-top:1px; letter-spacing:0}
+
+/* ======================================================================
+   ① 🎢 비브라토 시범 세트
+   ====================================================================== */
+.v862-vib{position:relative}
+.v862-vib .v862-vgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+.v862-vib .v862-vgrid button{
+  padding:9px 4px; border-radius:12px; border:1px solid var(--v862-line2);
+  background:var(--v862-chip); color:var(--v862-ink); cursor:pointer;
+  font-size:12.5px; font-weight:900; letter-spacing:-.02em; text-align:center
+}
+.v862-vib .v862-vgrid button small{display:block; font-size:9.5px; font-weight:700; color:var(--v862-dim); margin-top:1px}
+.v862-vib .v862-vgrid button.on{background:linear-gradient(150deg,#a855f7,#7c3aed); border-color:transparent; color:#fff}
+.v862-vib .v862-vgrid button.on small{color:rgba(255,255,255,.82)}
+.v862-vib .v862-wave{
+  height:34px; margin:8px 0 2px; border-radius:10px; overflow:hidden;
+  background:linear-gradient(180deg, rgba(168,85,247,.10), rgba(168,85,247,.02))
+}
+.v862-vib .v862-wave svg{display:block; width:100%; height:100%}
+.v862-vib .v862-wave path{fill:none; stroke:#a855f7; stroke-width:1.6; stroke-linecap:round}
+.v862-vib.playing .v862-wave path{animation:v862dash 1.2s linear infinite}
+@keyframes v862dash{to{stroke-dashoffset:-60}}
+
+/* 카운트다운 — 하나 · 둘 · 셋 · 넷 */
+.v862-cd{
+  position:fixed; inset:0; z-index:1290; display:grid; place-items:center;
+  background:radial-gradient(circle at 50% 40%, rgba(24,14,48,.88), rgba(10,6,24,.95));
+  opacity:0; pointer-events:none; transition:opacity .18s ease
+}
+.v862-cd.on{opacity:1; pointer-events:auto}
+.v862-cd .v862-cdbox{display:flex; flex-direction:column; align-items:center; gap:14px; padding:18px}
+.v862-cd .v862-cdnow{font-size:13px; font-weight:800; color:#e7dcff; letter-spacing:.02em; text-align:center}
+.v862-cd .v862-dots{display:flex; gap:12px}
+.v862-cd .v862-dot{
+  width:60px; height:60px; border-radius:50%; display:grid; place-items:center;
+  border:2px solid rgba(255,255,255,.22); color:rgba(255,255,255,.68);
+  font-size:23px; font-weight:900; letter-spacing:-.03em;
+  background:rgba(255,255,255,.04); transition:transform .12s ease, background .12s ease, color .12s ease, border-color .12s ease
+}
+.v862-cd .v862-dot .ko{font-size:10px; font-weight:800; display:block; margin-top:-3px; opacity:.85; letter-spacing:0}
+.v862-cd .v862-dot.on{
+  transform:scale(1.14); color:#2a1d05; border-color:#ffd98a;
+  background:linear-gradient(150deg,#ffe6a8,#e8b64a);
+  box-shadow:0 0 0 6px rgba(255,214,120,.16), 0 12px 30px -14px rgba(255,190,60,.9)
+}
+.v862-cd .v862-dot.done{background:rgba(168,85,247,.36); border-color:rgba(210,180,255,.7); color:#fff}
+.v862-cd .v862-cdgo{
+  min-width:210px; min-height:46px; padding:10px 18px; border-radius:14px; border:0; cursor:pointer;
+  background:linear-gradient(150deg,#ffe6a8,#e8b64a); color:#2a1d05; font-size:14.5px; font-weight:900;
+  box-shadow:0 14px 30px -18px rgba(255,190,60,.95)
+}
+.v862-cd .v862-cdsub{font-size:11.5px; font-weight:700; color:#c9bbe8; text-align:center; line-height:1.5}
+.v862-cd .v862-cdx{
+  position:absolute; top:calc(14px + env(safe-area-inset-top)); right:16px;
+  width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08); color:#fff; font-size:16px; cursor:pointer
+}
+
+/* ======================================================================
+   ② 🎙️ 목소리 저장 (보이스 북마크) · 보관함
+   ====================================================================== */
+.v862-bookmark{
+  display:inline-flex; align-items:center; gap:5px; min-height:30px; padding:0 10px 0 8px;
+  border-radius:999px; cursor:pointer;
+  border:1px solid rgba(168,85,247,.34);
+  background:linear-gradient(150deg, #fff, #f6eeff);
+  color:#6d28d9; font-size:11px; font-weight:900; letter-spacing:-.02em;
+  box-shadow:0 4px 12px -10px rgba(80,40,150,.8)
+}
+.v862-bookmark svg{width:15px; height:15px; flex:none}
+.v862-bookmark .n{
+  min-width:16px; height:16px; padding:0 4px; border-radius:999px; display:grid; place-items:center;
+  background:#7c3aed; color:#fff; font-size:9.5px; font-weight:900
+}
+.v862-bookmark:active{transform:scale(.97)}
+html[data-theme="vip"] .v862-bookmark{
+  border-color:rgba(201,164,78,.5); color:#f6e7bf;
+  background:linear-gradient(150deg,#241a45,#1b1436)
+}
+html[data-theme="vip"] .v862-bookmark .n{background:#c9a44e; color:#241a05}
+
+.v862-saverow{display:flex; align-items:center; gap:6px; margin-top:8px; flex-wrap:wrap}
+.v862-saverow .sp{flex:1 1 auto}
+
+.v862-sheet{position:fixed; inset:0; z-index:1280; display:none}
+.v862-sheet.on{display:block}
+.v862-sheet .mask{position:absolute; inset:0; background:rgba(16,10,32,.5); backdrop-filter:blur(2px)}
+.v862-sheet .card{
+  position:absolute; left:0; right:0; bottom:0; max-height:78dvh; overflow:auto;
+  padding:14px 14px calc(18px + env(safe-area-inset-bottom)); color:var(--v862-ink);
+  border-radius:22px 22px 0 0;
+  background:var(--v862-bg1); border-top:1px solid var(--v862-bd);
+  box-shadow:0 -20px 50px -30px rgba(30,10,60,.7);
+  animation:v862up .2s ease
+}
+@keyframes v862up{from{transform:translateY(18px); opacity:.6}to{transform:none; opacity:1}}
+.v862-sheet .hd{display:flex; align-items:center; gap:8px; margin-bottom:10px}
+.v862-sheet .hd b{font-size:14.5px; font-weight:900; color:var(--v862-ink); flex:1}
+.v862-sheet .hd button{
+  width:32px; height:32px; border-radius:50%; border:1px solid var(--v862-line);
+  background:var(--v862-bg2); color:var(--v862-mut); font-size:14px; cursor:pointer
+}
+.v862-lib{display:flex; flex-direction:column; gap:7px}
+.v862-libitem{
+  display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:14px;
+  border:1px solid var(--v862-line); background:var(--v862-bg2)
+}
+.v862-libitem .t{flex:1; min-width:0}
+.v862-libitem .t b{display:block; font-size:12.5px; font-weight:900; color:var(--v862-ink); letter-spacing:-.02em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.v862-libitem .t span{display:block; font-size:10.5px; font-weight:700; color:var(--v862-dim); letter-spacing:-.01em}
+.v862-libitem button{
+  width:34px; height:34px; border-radius:11px; border:1px solid var(--v862-line2); cursor:pointer;
+  background:var(--v862-chip); color:var(--v862-purple); font-size:14px; flex:none
+}
+.v862-libitem button.del{color:#c2264a; border-color:rgba(219,39,119,.3)}
+.v862-libempty{padding:22px 8px; text-align:center; font-size:12px; color:var(--v862-dim); line-height:1.6}
+
+/* ======================================================================
+   ③ 🎼 작곡 3단계 · ④ 🎚️ 작곡 4단계
+   ====================================================================== */
+.v862-notes{display:flex; gap:5px; overflow-x:auto; padding:4px 2px 6px; -webkit-overflow-scrolling:touch}
+.v862-notes::-webkit-scrollbar{height:0}
+.v862-notechip{
+  flex:none; min-width:56px; padding:6px 8px; border-radius:11px; cursor:pointer;
+  border:1px solid var(--v862-line2); background:var(--v862-chip); color:var(--v862-ink);
+  text-align:center; font-size:12.5px; font-weight:900; letter-spacing:-.02em
+}
+.v862-notechip small{display:block; font-size:9px; font-weight:700; color:var(--v862-dim); margin-top:1px}
+.v862-notechip.on{border-color:transparent; color:#fff; background:linear-gradient(150deg,#a855f7,#7c3aed)}
+.v862-notechip.on small{color:rgba(255,255,255,.85)}
+.v862-notechip .ed{display:block; font-size:8.5px; color:#c2264a; font-weight:900}
+.v862-notechip.on .ed{color:#ffd7ea}
+
+.v862-prex{display:flex; flex-direction:column; gap:6px}
+.v862-prex .pre{
+  display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:13px;
+  border:1px solid var(--v862-line); background:var(--v862-bg2)
+}
+.v862-prex .pre.on{border-color:#a855f7; box-shadow:0 0 0 2px rgba(168,85,247,.14) inset}
+.v862-prex .pre .t{flex:1; min-width:0}
+.v862-prex .pre .t b{display:block; font-size:12.5px; font-weight:900; color:var(--v862-ink); letter-spacing:-.02em}
+.v862-prex .pre .t span{display:block; font-size:10.5px; line-height:1.45; color:var(--v862-mut); letter-spacing:-.01em; margin-top:1px}
+.v862-prex .pre button.go{
+  flex:none; min-height:32px; padding:0 10px; border-radius:10px; cursor:pointer;
+  border:1px solid var(--v862-line2); background:var(--v862-chip); color:var(--v862-purple);
+  font-size:11px; font-weight:900
+}
+.v862-prex .pre button.go.on{background:linear-gradient(150deg,#a855f7,#7c3aed); border-color:transparent; color:#fff}
+
+.v862-harm{display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 2px}
+.v862-sl{display:flex; flex-direction:column; gap:3px; margin-top:8px}
+.v862-sl .lab{display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:800; color:var(--v862-mut)}
+.v862-sl .lab em{font-style:normal; font-size:10.5px; font-weight:900; color:var(--v862-ink)}
+.v862-sl input[type=range]{
+  -webkit-appearance:none; appearance:none; width:100%; height:22px; background:transparent; margin:0
+}
+.v862-sl input[type=range]::-webkit-slider-runnable-track{
+  height:7px; border-radius:999px;
+  background:linear-gradient(90deg,#a855f7 0 var(--p,50%), var(--v862-line) var(--p,50%) 100%)
+}
+.v862-sl input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:17px; height:17px; margin-top:-5px; border-radius:50%;
+  background:#fff; border:2.5px solid #a855f7; box-shadow:0 2px 6px -3px rgba(80,40,150,.6)
+}
+.v862-sl input[type=range]::-moz-range-track{height:7px; border-radius:999px; background:var(--v862-line)}
+.v862-sl input[type=range]::-moz-range-thumb{width:15px; height:15px; border-radius:50%; background:#fff; border:2.5px solid #a855f7}
+
+.v862-export{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px}
+.v862-export .v862-btn{min-height:46px; font-size:13px}
+.v862-export .wide{grid-column:1 / -1}
+.v862-size{font-size:10.5px; font-weight:700; color:var(--v862-dim); margin-top:6px; line-height:1.5}
+.v862-detail > summary{cursor:pointer; list-style:none}
+.v862-detail > summary::-webkit-details-marker{display:none}
+.v862-detail > summary::before{content:'▸ '; color:var(--v862-accent)}
+.v862-detail[open] > summary::before{content:'▾ '}
+
+/* ⑤ 메인 무대 자작곡 배경음 토글 */
+.v862-bgm{
+  position:absolute; right:10px; top:10px; z-index:6;
+  display:inline-flex; align-items:center; gap:5px; min-height:28px; padding:0 9px;
+  border-radius:999px; cursor:pointer; border:1px solid rgba(255,255,255,.34);
+  background:rgba(20,12,40,.42); color:#f4ecff; font-size:10.5px; font-weight:900;
+  backdrop-filter:blur(4px); letter-spacing:-.02em
+}
+.v862-bgm svg{width:14px; height:14px}
+.v862-bgm.on{background:linear-gradient(150deg,#ffe6a8,#e8b64a); color:#2a1d05; border-color:#e8b64a}
+.v862-bgm[disabled]{opacity:.5}
+
+/* 다크(VIP) 보정 — 남은 흰색·보라 조각 */
+html[data-theme="vip"] .v862-vib .v862-vgrid button.on{background:linear-gradient(150deg,#c9a44e,#a8832f); color:#241a05}
+html[data-theme="vip"] .v862-notechip.on{background:linear-gradient(150deg,#c9a44e,#a8832f); color:#241a05}
+html[data-theme="vip"] .v862-prex .pre.on{border-color:#c9a44e; box-shadow:0 0 0 2px rgba(201,164,78,.16) inset}
+html[data-theme="vip"] .v862-prex .pre button.go.on{background:linear-gradient(150deg,#c9a44e,#a8832f); color:#241a05}
+html[data-theme="vip"] .v862-sl input[type=range]::-webkit-slider-runnable-track{
+  background:linear-gradient(90deg,#c9a44e 0 var(--p,50%), #332a5c var(--p,50%) 100%)
+}
+html[data-theme="vip"] .v862-sl input[type=range]::-webkit-slider-thumb{border-color:#c9a44e; background:#1b1534}

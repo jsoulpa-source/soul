@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.61 · 새 캐릭터 「이비」 · 스페셜 4인조 그룹을 캐릭터로(배경 OFF) · 여자쿼카 볼터치·오른손/눈쿼카 오른손/나기 겨드랑이 누끼 · 미코 흰 스타킹 복구 · 무대 영상이 밝은 테마·자동재생 차단에서도 움직이게 · 데일리 홈 아이콘·읽을거리 대비 · ★추가 버튼 하나씩 · 작곡 체험/자켓 풀화면 분리 + 심화 코드 + 유통 홍보 팁)
+/* 연호 스튜디오 — 서비스워커 (v8.62 · 🎢 비브라토 시범 음원(직선음·속도별·하나 둘 셋 넷 카운트) · 🎙️ 목소리 저장(보이스 북마크) · 🎹 피치 노트 찍힌 음 하나만 듣기 · 🎤 휘슬 저음 보컬 프라이 · 🎼 작곡 3단계(가이드 보컬·멜로디 에디팅·추천 화음) · 🎚️ 4단계(추천 믹스·세부 에디팅·WAV/MP3 저장) · 🎵 내 곡 무대 배경음 · 내장 연구실 v8.47 동기화)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.61-2026-12-10-ebi-groups-r5';
+const CACHE = 'yh-studio-v8.62-2026-12-10-vibrato-voice-song';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -191,7 +191,16 @@ const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js',
   /* v8.58 — 손본 스크립트는 쿼리 버전을 올려 기기 캐시도 새로 받게 (처럼 ?v=858) */
   'js/v845-real.js', 'js/v846.js', 'js/v851.js',
   /* v8.61 — 새 개편 UI/동작 */
-  'css/v861.css', 'js/v861.js', 'js/v861-lyrics.js'];
+  'css/v861.css', 'js/v861.js', 'js/v861-lyrics.js',
+  /* v8.62 — 비브라토 시범 음원 18종 · 목소리 저장 · 작곡 3·4단계 · 내 곡 배경음 · MP3 인코더 */
+  'css/v862.css', 'js/v862-compose.js', 'js/v862-vibrato.js', 'js/v862-voice.js', 'js/v862-home.js',
+  'js/lame.min.js',
+  'audio/vibrato/straight_mi5.mp3', 'audio/vibrato/straight_sol5.mp3', 'audio/vibrato/straight_do6.mp3',
+  'audio/vibrato/vib_mi5_slow.mp3', 'audio/vibrato/vib_mi5_mid.mp3', 'audio/vibrato/vib_mi5_fast.mp3',
+  'audio/vibrato/vib_sol5_slow.mp3', 'audio/vibrato/vib_sol5_mid.mp3', 'audio/vibrato/vib_sol5_fast.mp3',
+  'audio/vibrato/vib_do6_slow.mp3', 'audio/vibrato/vib_do6_mid.mp3', 'audio/vibrato/vib_do6_fast.mp3',
+  'audio/vibrato/count4_60bpm.mp3', 'audio/vibrato/count4_80bpm.mp3', 'audio/vibrato/count4_100bpm.mp3',
+  'audio/vibrato/demo_slow.mp3', 'audio/vibrato/demo_mid.mp3', 'audio/vibrato/demo_fast.mp3'];
 
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
