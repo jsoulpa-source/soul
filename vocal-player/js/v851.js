@@ -1252,6 +1252,8 @@
       var st0 = Math.max(0, sg.t0 - 0.015);
       var sd = Math.max(0.12, Math.min(S.take.dur - st0, (sg.end - sg.t0) + 0.035));
       playRange(st0, sd);
+      setStatus('🎵 찍힌 음 하나 — ' + koName(sg.midi) + ' (' + enName(sg.midi) + ') ' +
+        Math.round((sg.end - sg.t0) * 100) / 100 + '초만 다시 들려줬어요');
       draw();
       return { midi: sg.midi, t0: sg.t0, end: sg.end, played: sd };
     },

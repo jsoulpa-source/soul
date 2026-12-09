@@ -759,9 +759,11 @@
       var nav2 = p4.querySelector('.pd-nav');
       if (nav2) p4.insertBefore(frag2, nav2);
       else p4.appendChild(frag2);
-      /* 옛 믹싱 콘솔은 접어 둔다 — 세부 에디팅과 겹치지 않게 */
+      /* 옛 믹싱 콘솔·원터치 믹스는 접어 둔다 — 새 추천 프리셋·세부 에디팅과 겹치지 않게 */
       var old = $('#pdConsoleFold');
       if (old) old.hidden = true;
+      var pre = $('#pdMixPresets');
+      if (pre && pre.parentElement) pre.parentElement.hidden = true;
     }
     paintMelody();
     paintHarm();
