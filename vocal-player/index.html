@@ -8682,7 +8682,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.61 · 새 캐릭터 「이비」 · 스페셜 걸·보이그룹(캐릭터) · 5가지 컬러 모드 · 작곡 체험 풀화면 · 음(音)·음정(音程) 구분</div>
+    <div class="hm-foot">v8.61 · 새 캐릭터 「이비」 · 스페셜 걸·보이그룹(캐릭터) · 🎶 오늘의 가사 · 작곡 체험 풀화면 · 5가지 컬러 모드</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -8979,7 +8979,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
           <b>📖 오늘의 읽을거리</b>
           <span id="yh35ReadDate">매일 음악 기사 · 음악 상식</span>
         </div>
-        <div class="yh35-read-row cols3" id="yh35ReadRow">
+        <div class="yh35-read-row cols4" id="yh35ReadRow">
           <button class="yh35-rc news" type="button" id="yh35ReadNews" aria-label="오늘의 음악 기사 열기">
             <span class="yh35-rc-em" aria-hidden="true">📰</span>
             <span class="yh35-rc-tx"><b>오늘의 음악 기사</b><span id="yh35ReadNewsT">불러오는 중…</span><em id="yh35ReadNewsMeta"></em></span>
@@ -8993,6 +8993,12 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
           <button class="yh35-rc column" type="button" id="yh35ReadCol" aria-label="오늘의 차트인 분석 열기">
             <span class="yh35-rc-em" aria-hidden="true">📈</span>
             <span class="yh35-rc-tx"><b>차트인 분석</b><span id="yh35ReadColT">오늘 한 곡</span><em id="yh35ReadColMeta"></em></span>
+            <span class="yh35-rc-ck" aria-hidden="true">✓</span>
+          </button>
+          <!-- v8.61 — 🎶 오늘의 가사 (하루 한 곡 · 핵심 1~2줄) -->
+          <button class="yh35-rc lyrics" type="button" id="yh35ReadLyrics" aria-label="오늘의 가사 열기">
+            <span class="yh35-rc-em" aria-hidden="true">🎶</span>
+            <span class="yh35-rc-tx"><b>오늘의 가사</b><span id="yh35ReadLyricsT">불러오는 중…</span><em id="yh35ReadLyricsMeta"></em></span>
             <span class="yh35-rc-ck" aria-hidden="true">✓</span>
           </button>
         </div>
@@ -39904,6 +39910,18 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
   </div>
 </div>
 
+<!-- ===================== v8.61 · 🎶 오늘의 가사 (하루 한 곡) ===================== -->
+<div class="yh35-sheet" id="yhLyricsSheet" hidden>
+  <div class="yh35-sheet-card lyric-card" role="dialog" aria-modal="true" aria-label="오늘의 가사">
+    <div class="yh35-sheet-hd">
+      <b>🎶 오늘의 가사</b>
+      <span id="yhLyricsHdSub">매일 1곡 · 핵심 1~2줄</span>
+      <button class="yh35-x" id="yhLyricsX" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="yh35-sheet-bd" id="yhLyricsBody"></div>
+  </div>
+</div>
+
 <!-- ===================== v8.35 · 읽을거리 · 신문 · 심화 리듬 (동작) ===================== -->
 <script src="js/worldpop-newspaper.js"></script>
 <script src="js/v836.js"></script>
@@ -41014,8 +41032,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/us-map-paths.js?v=858a"></script>
 <script src="js/v858.js?v=858a"></script>
 <!-- v8.61 — 캐릭터(이비·그룹)·무대 움직임·데일리·작곡 체험 개편 -->
-<link rel="stylesheet" href="css/v861.css?v=861a">
+<link rel="stylesheet" href="css/v861.css?v=861b">
 <script src="js/v861.js?v=861a"></script>
+<script src="js/v861-lyrics.js?v=861a"></script>
 </body>
 </html>
 
