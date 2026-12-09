@@ -8225,7 +8225,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.56</span>
+      <span class="buildtag" id="buildTag">v8.57</span>
     </div>
   </header>
 
@@ -8681,7 +8681,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.56 · 코드 진행은 프로듀싱 작곡 2단계로 · 음(音)·음정(音程) 구분 · 집중 모드 녹음·채점</div>
+    <div class="hm-foot">v8.57 · 5가지 컬러 모드 · 스페셜 그룹 무대 · 캐릭터 보컬 · 음(音)·음정(音程) 구분 · 집중 모드 녹음·채점</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -34424,7 +34424,17 @@ document.addEventListener('click', function (e) {
     { id: 'mars', em: '🚀', name: '화성 퍼스트 콘서트', price: 480, d: '붉은 화성 · 별과 지구가 뜬 하늘', img: 'img/stages/mars.webp',
       fit: { s: 0.20, x: 50, y: 64 },
       close: { s: 1.55, head: 8, bg: 'img/stages/mars-close.webp', bgS: 1.0 },
-      drone: { img: 'img/stages/mars-drone.webp', s: 0.12, x: 50, y: 66 } }
+      drone: { img: 'img/stages/mars-drone.webp', s: 0.12, x: 50, y: 66 } },
+    /* v8.57 — 🎬 스페셜 그룹 무대: 네 명이 한 화면에서 추는 통짜 AI 영상 한 개.
+       이 무대에서는 카메라 줌·배경 사진·조명을 얹지 않는다(영상이 곧 무대). */
+    { id: 'boygroup', em: '💜', name: '스페셜 보이그룹', price: 200, sp: 'boy',
+      d: '4인조 칼군무 · 통짜 무대 영상', img: 'img/stages/boygroup.webp', plain: true,
+      fit: { s: 0.9, x: 50, y: 90 },
+      drone: { img: 'img/stages/boygroup.webp', s: 0.9, x: 50, y: 90 } },
+    { id: 'girlgroup', em: '💗', name: '스페셜 걸그룹', price: 200, sp: 'girl',
+      d: '4인조 칼군무 · 통짜 무대 영상', img: 'img/stages/girlgroup.webp', plain: true,
+      fit: { s: 0.9, x: 50, y: 90 },
+      drone: { img: 'img/stages/girlgroup.webp', s: 0.9, x: 50, y: 90 } }
   ];
   var LIGHT_LIST = [
     { id: 'basic', em: '💡', name: '기본 조명', price: 0, d: '따뜻한 연습실 불빛', cls: 'l-basic' },
@@ -34802,22 +34812,34 @@ document.addEventListener('click', function (e) {
 
     /* 히어로 — 밴드 무대 (v8.2: 진짜 무대 사진 + 카메라 3종) */
     var cam = camFor(sd);
+    /* v8.57 — 스페셜 그룹 무대는 통짜 영상 한 개 (줌·배경·조명 덧씌우기 없음) */
+    var spStage = '';
+    if (sd.sp) {
+      spStage = '<div class="pf-stage pf-band st-photo pf-sp" id="pfStage" data-cam="full" data-stg="' + sd.id + '"' +
+        ' data-sp="' + sd.sp + '" data-ch="' + esc(p.av) + '">' +
+        '<video class="pf-spvid" autoplay muted loop playsinline preload="auto" aria-label="' + esc(sd.name) + ' 무대 영상"></video>' +
+        '<span class="pf-sp-tag">' + sd.em + ' <em>' + esc(sd.name) + '</em></span>' +
+        '<span class="pf-coin" id="pfCoin">🎵 ' + bal + '</span>' +
+        '</div>';
+    } else {
+      spStage = '<div class="pf-stage pf-band st-photo' + (sd.plain ? ' pf-plain' : '') + '" id="pfStage" data-cam="' + cam + '"' +
+        ' data-stg="' + sd.id + '" data-ch="' + esc(p.av) + '" style="' + stageVars(sd) + '">' +
+        '<div class="pf-bg" aria-hidden="true"></div>' +
+        '<div class="pf-lights ' + ld.cls + '" id="pfLights"></div>' +
+        '<div class="pf-cam" id="pfCam">' +
+        '<div class="pf-floor" aria-hidden="true"></div>' +
+        '<div class="pf-cast">' +
+        bandFigureHtml() +
+        '<div class="pf-riser" aria-hidden="true"' + (SDB.eq.members.indexOf('drummer') < 0 ? ' hidden' : '') + '></div>' +
+        '<div class="pf-lead" id="pfAv"><img src="' + c.img + '" alt="' + esc(c.name) + '" decoding="async"></div>' +
+        '</div>' +
+        '</div>' +
+        '<div class="pf-camtog" role="group" aria-label="무대 카메라 시점">' + camToggleHtml(cam, sd) + '</div>' +
+        '<span class="pf-coin" id="pfCoin">🎵 ' + bal + '</span>' +
+        '</div>';
+    }
     html += '<div class="pf-bandcard">' +
-      '<div class="pf-stage pf-band st-photo' + (sd.plain ? ' pf-plain' : '') + '" id="pfStage" data-cam="' + cam + '"' +
-      ' data-stg="' + sd.id + '" style="' + stageVars(sd) + '">' +
-      '<div class="pf-bg" aria-hidden="true"></div>' +
-      '<div class="pf-lights ' + ld.cls + '" id="pfLights"></div>' +
-      '<div class="pf-cam" id="pfCam">' +
-      '<div class="pf-floor" aria-hidden="true"></div>' +
-      '<div class="pf-cast">' +
-      bandFigureHtml() +
-      '<div class="pf-riser" aria-hidden="true"' + (SDB.eq.members.indexOf('drummer') < 0 ? ' hidden' : '') + '></div>' +
-      '<div class="pf-lead" id="pfAv"><img src="' + c.img + '" alt="' + esc(c.name) + '" decoding="async"></div>' +
-      '</div>' +
-      '</div>' +
-      '<div class="pf-camtog" role="group" aria-label="무대 카메라 시점">' + camToggleHtml(cam, sd) + '</div>' +
-      '<span class="pf-coin" id="pfCoin">🎵 ' + bal + '</span>' +
-      '</div>' +
+      spStage +
       '<div class="pf-hf2"><b>' + esc(p.name) + '</b>' +
       '<span>' + esc(c.name) + ' · ' + st.em + ' ' + st.name + ' 단계 · 밴드 ' + cnt + '/5</span>' +
       '<span class="pf-evo"><i style="width:' + prog.toFixed(0) + '%"></i></span>' +
@@ -34854,6 +34876,7 @@ document.addEventListener('click', function (e) {
     html += '<p class="otl-note">이 기록은 이 기기(브라우저 저장소)에만 남아요 · 로그인 없이 쓰는 앱이라 서버로 보내지 않아요</p>';
 
     host.innerHTML = html;
+    try { if (window.YH857) window.YH857.afterPaint(); } catch (e) { /* noop */ }
     animateRadar();
   }
 
@@ -34904,7 +34927,7 @@ document.addEventListener('click', function (e) {
   function shopBody() {
     var bal = coinTotal();
     var unlockBar = SHOP_UNLOCK_ALL
-      ? '<div class="shop-unlockbar" role="note"><b>🎁 전체 해금 기간</b> 무대 8 · 조명 4 · 밴드 5명을 코인 없이 바로 세워 볼 수 있어요.</div>'
+      ? '<div class="shop-unlockbar" role="note"><b>🎁 전체 해금 기간</b> 무대 10 · 조명 4 · 밴드 5명을 코인 없이 바로 세워 볼 수 있어요.</div>'
       : '';
     var tabs = [['stage', '🏟️ 무대'], ['light', '💡 조명'], ['member', '🎸 밴드 멤버']].map(function (t) {
       return '<button class="shop-tab' + (SHOP_TAB === t[0] ? ' on' : '') + '" type="button" data-shop="tab" data-k="' + t[0] + '">' + t[1] + '</button>';
@@ -35071,6 +35094,19 @@ document.addEventListener('click', function (e) {
     var p = current();
     var sd = stageDef(), ld = lightDef();
     var band = bandOnStage();
+    if (sd.sp) {
+      /* v8.57 — 스페셜 무대는 풀 화면에서도 통짜 영상만 (줌·조명·배경 없음) */
+      return '<div class="stg-full">' +
+        '<div class="pf-stage pf-band st-photo pf-sp" id="pfStageFull" data-cam="full"' +
+        ' data-stg="' + sd.id + '" data-sp="' + sd.sp + '" data-ch="' + esc(p.av) + '">' +
+          '<video class="pf-spvid" autoplay muted loop playsinline preload="auto" aria-label="' + esc(sd.name) + ' 무대 영상"></video>' +
+          '<span class="pf-sp-tag">' + sd.em + ' <em>' + esc(sd.name) + '</em></span>' +
+          '<span class="pf-coin">🎬 내 무대</span>' +
+        '</div>' +
+        '<div class="stg-chips"><span>💜 4인조</span><span>' + sd.em + ' ' + esc(sd.name) + '</span></div>' +
+        '<p class="stg-note">네 명이 한 화면에서 추는 <b>통짜 무대 영상</b>이에요. 줌·조명을 따로 얹지 않아 화면이 깔끔해요.</p>' +
+        '</div>';
+    }
     var figs = band.map(function (b) {
       return '<span class="pf-fig bm-' + b.pos + '"><img src="img/band/' + b.id + '.webp" srcset="img/band/' + b.id + '@2x.webp 2x" alt="' + esc(b.name) + '" decoding="async"></span>';
     }).join('');
@@ -35078,7 +35114,7 @@ document.addEventListener('click', function (e) {
     var hasDrummer = band.some(function (b) { return b.pos === 'drummer'; });
     return '<div class="stg-full">' +
       '<div class="pf-stage pf-band st-photo' + (sd.plain ? ' pf-plain' : '') + '" id="pfStageFull" data-cam="' + camFor(sd) + '"' +
-      ' data-stg="' + sd.id + '" style="' + stageVars(sd) + '">' +
+      ' data-stg="' + sd.id + '" data-ch="' + esc(p.av) + '" style="' + stageVars(sd) + '">' +
         '<div class="pf-bg" aria-hidden="true"></div>' +
         '<div class="pf-lights ' + (ld.cls || 'l-basic') + '" aria-hidden="true"></div>' +
         '<div class="pf-cam">' +
@@ -40272,6 +40308,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 </script>
 <script src="js/v840.js"></script>
 <script src="js/v851.js?v=851"></script>
+<!-- v8.57 — 5가지 컬러 모드 전수 가독성 · 스페셜 그룹 무대 · 보컬 토글 (맨 마지막에 덧입힌다) -->
+<link rel="stylesheet" href="css/v857.css?v=857">
+<script src="js/v857.js?v=857"></script>
 </body>
 </html>
 
