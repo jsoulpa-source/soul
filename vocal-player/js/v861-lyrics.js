@@ -56,10 +56,19 @@
       btn.setAttribute('data-read', readList().indexOf(e.date) >= 0 ? '1' : '0');
       btn.setAttribute('aria-label', '오늘의 가사 — ' + e.title + ' ' + e.artist + ' 열기');
     }
+    fixDate();
+  }
+  /* 앱 본체(paintReadCards)가 늦게 '매일 3칸'으로 다시 써도 4칸으로 되돌린다 */
+  function fixDate() {
     var date = $('#yh35ReadDate');
-    if (date) {
+    if (!date) return;
+    var t = date.textContent || '';
+    if (/3칸|3 가지|세 칸/.test(t)) {
       var d = new Date();
       date.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 · 매일 4칸';
+    } else if (!/4칸/.test(t)) {
+      var d2 = new Date();
+      date.textContent = (d2.getMonth() + 1) + '월 ' + d2.getDate() + '일 · 매일 4칸';
     }
   }
 
@@ -167,6 +176,17 @@
     state: function () { return { ready: D.ready, date: D.cur && D.cur.date, title: D.cur && D.cur.title }; }
   };
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
-  else load();
+  /* 날짜 문구를 지켜본다 (다른 스크립트가 덮어쓰는 즉시 되돌림) */
+  function watchDate() {
+    var d = $('#yh35ReadDate');
+    if (!d) return;
+    try {
+      new MutationObserver(function () { fixDate(); })
+        .observe(d, { childList: true, characterData: true, subtree: true });
+    } catch (e) { /* noop */ }
+    setInterval(fixDate, 2500);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { load(); watchDate(); });
+  else { load(); watchDate(); }
 })();
