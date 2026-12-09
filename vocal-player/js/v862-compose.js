@@ -908,9 +908,11 @@
       var mb = t.closest('#pdMelList [data-mel]');
       if (mb) {
         var idx = +mb.getAttribute('data-mel');
-        if (!isNaN(idx) && idx !== S.melIdx) {
-          S.melIdx = idx; S.selNote = 0; saveUI(); paintMelody();
-        }
+        if (isNaN(idx)) return;
+        /* 목록의 ▶ 듣기도 '지금 믹스 그대로' 들려준다 (예전 엔진은 끈다) */
+        e.preventDefault(); e.stopPropagation();
+        if (idx !== S.melIdx) { S.melIdx = idx; S.selNote = 0; saveUI(); paintMelody(); }
+        playSong({ song: snapshot(), guide: true, tx: '🎤 가이드 보컬 — ' + ((baseMelody() || {}).name || '') });
         return;
       }
     }, true);
