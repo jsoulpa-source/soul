@@ -1,7 +1,7 @@
 /* 연호 스튜디오 — 서비스워커 (v8.61 · 새 캐릭터 「이비」 · 스페셜 4인조 그룹을 캐릭터로(배경 OFF) · 여자쿼카 볼터치·오른손/눈쿼카 오른손/나기 겨드랑이 누끼 · 미코 흰 스타킹 복구 · 무대 영상이 밝은 테마·자동재생 차단에서도 움직이게 · 데일리 홈 아이콘·읽을거리 대비 · ★추가 버튼 하나씩 · 작곡 체험/자켓 풀화면 분리 + 심화 코드 + 유통 홍보 팁)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.61-2026-12-10-ebi-groups-r3';
+const CACHE = 'yh-studio-v8.61-2026-12-10-ebi-groups-r4';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -144,6 +144,8 @@ const V835 = [
   'data/worldpop-chart.json',
   'data/worldpop-column.json',
   'data/daily-reading.json',
+  /* v8.61 — 🎶 오늘의 가사 (하루 한 곡 · oEmbed 확인 링크) */
+  'data/daily-lyrics.json',
   /* v8.46 — 📚 음악 역사 연재 만화 (데이터 + 카드 그림 + 1화 첫 세 컷) */
   'data/music-comics.json',
   'img/comic/cards/herc.webp',
@@ -189,7 +191,7 @@ const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js',
   /* v8.58 — 손본 스크립트는 쿼리 버전을 올려 기기 캐시도 새로 받게 (처럼 ?v=858) */
   'js/v845-real.js', 'js/v846.js', 'js/v851.js',
   /* v8.61 — 새 개편 UI/동작 */
-  'css/v861.css', 'js/v861.js'];
+  'css/v861.css', 'js/v861.js', 'js/v861-lyrics.js'];
 
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
