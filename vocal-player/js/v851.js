@@ -409,14 +409,16 @@
     var now = Date.now();
     if (PAL && now - PALAT < 500) return PAL;
     PALAT = now;
+    /* v8.58 — 노트가 찍히는 바탕은 어두운 남색 대신 '아이보리 크림'
+       (정현호 님 QA — "노트 부분 컬러가 너무 어둡다, 아이보리 크림으로") */
     PAL = isLight() ? {
-      bg: '#f8f5fd', band: '#efe8fb', grid: '#e2d7f5', gridC: '#c9b8ee',
-      ink: '#241b3a', mut: '#7a6e97', gold: '#b07a1e', green: '#0f8455',
-      violet: '#7c3aed', line: '#7c3aed'
+      bg: '#fbf7ec', band: '#f3ecd9', grid: '#e7dcc3', gridC: '#cdbb98',
+      ink: '#3d3222', mut: '#857656', gold: '#9a6a12', green: '#0e7a4c',
+      violet: '#6b3fc0', line: '#6b3fc0'
     } : {
-      bg: '#141024', band: '#1c1636', grid: '#2b2350', gridC: '#4b3d7d',
-      ink: '#f3edff', mut: '#a89bc8', gold: '#f2d488', green: '#6ee7a8',
-      violet: '#c4a6ff', line: '#e6d4ff'
+      bg: '#f7f1e2', band: '#efe6d0', grid: '#e0d3b6', gridC: '#c3ae86',
+      ink: '#3a2f1e', mut: '#7d6e52', gold: '#96650f', green: '#0b6f45',
+      violet: '#5f36ab', line: '#5f36ab'
     };
     return PAL;
   }
@@ -470,11 +472,14 @@
       g.beginPath(); g.moveTo(GUT, yy - rowH / 2); g.lineTo(W, yy - rowH / 2); g.stroke();
       g.globalAlpha = 1;
       if (pc(m) === 0 && rowH > 5.2) {
-        /* v8.55 — 옥 이름 + (자리가 있으면) 그 도의 Hz 까지 또렷하게 */
+        /* v8.58 — '4옥 1047' 한 줄 → '4옥' / '1047Hz' 두 줄 (정현호 님 QA) */
+        g.textAlign = 'right'; g.textBaseline = 'middle';
         g.fillStyle = pal.ink;
         g.font = '800 ' + (rowH > 9 ? '9' : '8') + 'px system-ui,-apple-system,Pretendard,sans-serif';
-        g.textAlign = 'right'; g.textBaseline = 'middle';
-        g.fillText(octKo(m) + '옥' + (rowH > 10 ? ' ' + Math.round(freqOf(m)) : ''), GUT - 5, yy);
+        g.fillText(octKo(m) + '옥', GUT - 5, yy - 5);
+        g.fillStyle = pal.mut;
+        g.font = '700 7.5px system-ui,-apple-system,Pretendard,sans-serif';
+        g.fillText(Math.round(freqOf(m)) + 'Hz', GUT - 5, yy + 5.5);
       }
     }
 

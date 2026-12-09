@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.57 · 5가지 컬러 모드 전수 가독성 · 스페셜 보이·걸그룹 무대 · 🔇/🔊 보컬 토글 · 새 쿼카/도깨비/나기 루프)
+/* 연호 스튜디오 — 서비스워커 (v8.58 · 데일리 후속 개편 — 리듬 3~5번 훈련소 연동 · 화음 완주/힌트 · 올클리어 불꽃놀이 · 마스터 클래스 확장 · 만화 지역 지도 · 피치 노트 아이보리)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.57-2026-12-09-color-modes-special-stage';
+const CACHE = 'yh-studio-v8.58-2026-12-09-daily-followup';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -168,7 +168,12 @@ const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js',
   'audio/vib-baritone.mp3',
   /* v8.55 — 전두동 원음 비브라토 시범 · 아날로그(종이·연필) 효과음 · 새 UI */
   'audio/vib-jeondoo.mp3', 'audio/paper1.mp3', 'audio/paper2.mp3', 'audio/page.mp3', 'audio/pencil.mp3',
-  'css/v855.css', 'js/v855.js'];
+  'css/v855.css', 'js/v855.js',
+  /* v8.58 — 데일리 완료 차임 2종 · 전두동 원음 일직선(3.05초) · 미국 지도 경로 · 후속 개편 UI */
+  'audio/chime-major-vibraphone.mp3', 'audio/chime-major-acoustic.mp3', 'audio/jeondoo-flat.mp3',
+  'js/us-map-paths.js', 'css/v858.css', 'js/v858.js',
+  /* v8.58 — 손본 스크립트는 쿼리 버전을 올려 기기 캐시도 새로 받게 (처럼 ?v=858) */
+  'js/v845-real.js', 'js/v846.js', 'js/v851.js'];
 
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [

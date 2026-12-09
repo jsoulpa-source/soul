@@ -81,6 +81,11 @@
       '<path d="M9.3 17.1V6.6l8.3-1.9v10.4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>' +
       '<ellipse cx="6.9" cy="17.6" rx="2.5" ry="2" stroke="currentColor" stroke-width="1.7"/>' +
       '<ellipse cx="15.2" cy="15.7" rx="2.5" ry="2" stroke="currentColor" stroke-width="1.7"/></svg>',
+    /* 지역 — 핀 꽂힌 지도 */
+    map: '<svg class="mc-ico"' + SV + '>' +
+      '<path d="M3.6 6.2 9 4.2l6 2 5.4-2v13.6L15 19.8l-6-2-5.4 2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>' +
+      '<path d="M9 4.2v13.6M15 6.2v13.6" stroke="currentColor" stroke-width="1.5" opacity=".6"/>' +
+      '<circle cx="15" cy="9.4" r="2.1" fill="currentColor" opacity=".9"/></svg>',
     /* 카드 — 겹친 카드 (화투·고스톱 느낌 없이) */
     card: '<svg class="mc-ico"' + SV + '>' +
       '<rect x="7.4" y="4.2" width="12.2" height="15.6" rx="2.8" stroke="currentColor" stroke-width="1.7"/>' +
@@ -262,6 +267,7 @@
     { id: 'read', ic: 'read', label: '만화' },
     { id: 'codex', ic: 'codex', label: '인물 도감' },
     { id: 'rel', ic: 'rel', label: '관계도' },
+    { id: 'map', ic: 'map', label: '지역' },
     { id: 'track', ic: 'track', label: '추천곡' },
     { id: 'card', ic: 'card', label: '카드' }
   ];
@@ -292,6 +298,7 @@
     if (ST.tab === 'read') body.innerHTML = vRead(ep);
     else if (ST.tab === 'codex') body.innerHTML = vCodex(ep);
     else if (ST.tab === 'rel') body.innerHTML = vRel();
+    else if (ST.tab === 'map') body.innerHTML = vMap(ep);
     else if (ST.tab === 'track') body.innerHTML = vTrack(ep);
     else body.innerHTML = vCard(ep);
     wire(ep, body);
@@ -348,14 +355,22 @@
   }
 
   /* --- 인물 도감 --- */
+  /* v8.58 — 읽은 화까지의 인물은 계속 열려 있다 (누적 해금).
+     예전엔 지금 화의 codex_unlock 만 봐서, 1화에서 해금한 인물이 2화로 넘어가면 다시 잠겼다. */
+  function readUpTo() {
+    var list = eps(), maxNo = 0;
+    list.forEach(function (e) {
+      if (S.done[e.id] || (S.seen[e.id] && S.seen[e.id].length)) maxNo = Math.max(maxNo, e.no || 0);
+    });
+    return maxNo;
+  }
   function vCodex(ep) {
     var unlocked = ep.codex_unlock || ep.cast || [];
     var all = (D.codex || []);
-    var latestNo = ep.no || 1;
-    var html = '<p class="mc-lead">이 만화에 나온 인물만 열립니다. 아직 나오지 않은 인물은 잠겨 있어요.</p><div class="mc-cd">';
+    var latestNo = Math.max(ep.no || 1, readUpTo());
+    var html = '<p class="mc-lead">읽은 화까지의 인물은 모두 열려 있어요. 아직 나오지 않은 인물만 잠겨 있습니다.</p><div class="mc-cd">';
     all.forEach(function (c) {
-      var openNow = (unlocked.indexOf(c.id) >= 0) || ((c.from_ep || 99) <= latestNo && S.done[eps()[ST.ep].id]);
-      var isOpen = (unlocked.indexOf(c.id) >= 0);
+      var isOpen = (unlocked.indexOf(c.id) >= 0) || ((c.from_ep || 99) <= latestNo);
       html += '<div class="mc-cd-card' + (isOpen ? '' : ' locked') + '">' +
         '<div class="mc-cd-pic">' +
           (c.img ? '<img src="' + esc(c.img) + '" alt="' + esc(c.name_ko) + '"' + (isOpen ? '' : ' style="filter:grayscale(1) brightness(.42)"') + ' loading="lazy">' : '') +
@@ -444,6 +459,22 @@
 
   /* --- 이벤트 --- */
   function wire(ep, body) {
+    /* v8.58 — 지역 탭: 핀 위치 계산 + 핀을 누르면 그 화로 */
+    if (body.querySelector('.mc-mapsvg')) {
+      placePins(body);
+      body.querySelectorAll('[data-mcmapgo]').forEach(function (g) {
+        g.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation();
+          var id = g.getAttribute('data-mcmapgo');
+          var list = eps(), k = -1;
+          for (var i = 0; i < list.length; i++) if (list[i].id === id) k = i;
+          if (k < 0) return;
+          ST.ep = k; ST.panel = 0; ST.tab = 'read';
+          paint();
+        });
+      });
+      return;
+    }
     body.querySelectorAll('[data-mcp]').forEach(function (b) {
       b.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
@@ -496,6 +527,54 @@
         if (st) { st.classList.add('flip'); }
       });
     }
+  }
+
+  /* ---------------------------------------------------------------- 🗺️ 지역
+     미국 지도(라이트업 잉글리시와 같은 50개 주 경로) 위에 이 만화의 사건을 핀으로 꽂는다.
+     읽은 화의 핀은 금빛, 아직 안 읽은 화는 흐린 회색. 핀을 누르면 그 화로 돌아간다. */
+  function vMap(ep) {
+    var shapes = window.YH_US_SHAPES || '';
+    if (!shapes) return '<p class="mc-lead">지도를 불러오는 중…</p>';
+    var list = eps().filter(function (e) { return e.place && e.place.st; });
+    var vb = window.YH_US_VIEWBOX || '0 0 340 208';
+    var pins = list.map(function (e) {
+      var pl = e.place, open = !!S.done[e.id];
+      return '<g class="mc-pin' + (open ? ' on' : '') + (e.id === ep.id ? ' cur' : '') + '" data-mcmapgo="' + e.id + '" ' +
+        'data-st="' + esc(pl.st) + '" data-fx="' + (pl.cx || 0.5) + '" data-fy="' + (pl.cy || 0.5) + '">' +
+        '<circle class="mc-pin-h" r="9"></circle>' +
+        '<circle class="mc-pin-d" r="3.4"></circle>' +
+        '<text class="mc-pin-t" y="-11" text-anchor="middle">' + (e.no || 1) + '화</text>' +
+      '</g>';
+    }).join('');
+    var cur = ep.place || {};
+    return '<p class="mc-lead">이 시리즈의 사건이 일어난 곳 — 핀을 누르면 그 화로 돌아갑니다.</p>' +
+      '<div class="mc-map"><svg viewBox="' + vb + '" class="mc-mapsvg" role="img" aria-label="미국 지도 — 사건이 일어난 지역">' +
+        '<defs><linearGradient id="mcPinG" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="#ffe9ae"/><stop offset="1" stop-color="#e0a83c"/></linearGradient></defs>' +
+        '<g class="mc-states">' + shapes + '</g>' +
+        '<g class="mc-pins">' + pins + '</g>' +
+      '</svg></div>' +
+      (cur.city_ko ? '<div class="mc-mapcard"><b>' + esc(cur.city_ko) + '</b>' +
+        '<span>' + esc(cur.spot_ko || '') + '</span><p>' + esc(cur.summary_ko || '') + '</p>' +
+        '<em>지금 화 · ' + esc(ep.label_ko || '') + '</em></div>' : '') +
+      '<p class="mc-note">핀이 흐린 화는 아직 안 읽은 화예요 — 읽고 완료하면 금빛으로 바뀝니다.</p>';
+  }
+  /* 핀 자리 — 주 경로의 실제 경계 상자 안 비율(fx·fy)로 놓는다 */
+  function placePins(root) {
+    var svg = root.querySelector('.mc-mapsvg');
+    if (!svg) return;
+    Array.prototype.forEach.call(svg.querySelectorAll('[data-mcmapgo]'), function (g) {
+      var st = g.getAttribute('data-st');
+      var path = svg.querySelector('.mc-states path[data-st="' + st + '"]');
+      if (!path) return;
+      var b = null;
+      try { b = path.getBBox(); } catch (e) { b = null; }
+      if (!b) return;
+      var fx = parseFloat(g.getAttribute('data-fx')) || 0.5;
+      var fy = parseFloat(g.getAttribute('data-fy')) || 0.5;
+      var x = b.x + b.width * fx, y = b.y + b.height * fy;
+      g.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')');
+    });
   }
 
   /* ---------------------------------------------------------------- 시작 */

@@ -26,8 +26,12 @@ window.YH_REAL_CLIPS = [
   /* v8.55 — 정현호 님 2026-12-08 전두동 원음(jeondoo_1208_v2 22.38~23.18초)을 3.05초로 이어 붙인 것.
      비브라토 시범과 같은 파일(audio/vib-jeondoo.mp3)을 데일리 발성 문제로도 쓴다.
      mix 는 앱의 YH_CAVE.ratios(bandRatios)에 이 클립을 62프레임(2048 FFT) 통과시킨 평균. */
-  { id: 'jeondoo', name: '전두동 원음', file: 'audio/vib-jeondoo.mp3',
+  /* v8.58 — 데일리 발성 4번이 '끊기던' 원인: 0.8초 조각을 이어 붙인 파일이라 경계가 들렸다.
+     22.55~23.25초 구간을 피치 동기 그레인(PSOLA)로 3.05초로 늘리고, 그레인마다 로컬 피치를
+     361.5Hz로 정규화해 비브라토까지 일직선으로 편 새 파일(audio/jeondoo-flat.mp3)을 쓴다.
+     (비브라토 시범용 audio/vib-jeondoo.mp3 는 자연 비브라토 그대로 따로 남겨 둔다) */
+  { id: 'jeondoo', name: '전두동 원음', file: 'audio/jeondoo-flat.mp3',
     note: '전두동 — 얼굴 앞쪽에 밝게 얹는 소리', midi: 66, noteName: 'F♯4', hz: 361.5,
-    dur: 3.05, mix: [0.4, 16.0, 12.9, 70.8], db: -14.5,
-    src: 'jeondoo_1208_v2.mp3 22.38~23.18초 (원음 361.5Hz → F♯4, 3.05초 반복 결합)' }
+    dur: 3.05, mix: [0.4, 16.0, 12.9, 70.8], db: -14.8,
+    src: 'jeondoo_1208_v2.mp3 22.55~23.25초 (원음 361.5Hz → F♯4 · PSOLA 3.05초 일직선)' }
 ];
