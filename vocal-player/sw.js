@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.60 · 나기·쿼카·쿼카女·눈쿼카 변위장 워핑 제거 → 실제 AI 루프 복원 + 나기 무변형 호흡 루프 · 눈쿼카 흰 후드 결함 구간 컷 — 월드팝 차트 12/12·12/14 · 리듬 3~5번 훈련소 연동 · 화음 완주/힌트 · 올클리어 불꽃놀이 · 마스터 클래스 확장 · 만화 지역 지도 · 피치 노트 아이보리)
+/* 연호 스튜디오 — 서비스워커 (v8.61 · 새 캐릭터 「이비」 · 스페셜 4인조 그룹을 캐릭터로(배경 OFF) · 여자쿼카 볼터치·오른손/눈쿼카 오른손/나기 겨드랑이 누끼 · 미코 흰 스타킹 복구 · 무대 영상이 밝은 테마·자동재생 차단에서도 움직이게 · 데일리 홈 아이콘·읽을거리 대비 · ★추가 버튼 하나씩 · 작곡 체험/자켓 풀화면 분리 + 심화 코드 + 유통 홍보 팁)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.60-2026-12-09-natural-loops';
+const CACHE = 'yh-studio-v8.61-2026-12-10-ebi-groups';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -91,7 +91,17 @@ const SINGERS = [
   'img/singers/quokkaf-wink.webp',
   'img/singers/snowquokka.webp',
   'img/singers/snowquokka-smile.webp',
-  'img/singers/snowquokka-wink.webp'
+  'img/singers/snowquokka-wink.webp',
+  /* v8.61 — 이비 · 스페셜 걸그룹/보이그룹 (캐릭터) */
+  'img/singers/ebi.webp',
+  'img/singers/ebi-smile.webp',
+  'img/singers/ebi-wink.webp',
+  'img/singers/girlgroup.webp',
+  'img/singers/girlgroup-smile.webp',
+  'img/singers/girlgroup-wink.webp',
+  'img/singers/boygroup.webp',
+  'img/singers/boygroup-smile.webp',
+  'img/singers/boygroup-wink.webp'
 ];
 
 /* v8.52 · 🎬 새 루프 영상 5종 (나기·노바·씨알티·구미호·꼬마 도깨비 콤비) — 알파 WebM 만 미리
@@ -104,7 +114,11 @@ const V852 = [
   'img/motion/dokkaebi-loop.webm',
   /* v8.54 — 새 쿼카 2종 루프 */
   'img/motion/quokkaf-loop.webm',
-  'img/motion/snowquokka-loop.webm'
+  'img/motion/snowquokka-loop.webm',
+  /* v8.61 — 이비 · 그룹 루프 */
+  'img/motion/ebi-loop.webm',
+  'img/motion/girlgroup-loop.webm',
+  'img/motion/boygroup-loop.webm'
 ];
 
 /* v8.35 · 🎬 새 캐릭터 루프 영상 (알파 WebM + Safari용 MP4 · 약 1.8MB) + 📚 읽을거리 데이터 4종 */
@@ -173,7 +187,9 @@ const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js',
   'audio/chime-major-vibraphone.mp3', 'audio/chime-major-acoustic.mp3', 'audio/jeondoo-flat.mp3',
   'js/us-map-paths.js', 'css/v858.css', 'js/v858.js',
   /* v8.58 — 손본 스크립트는 쿼리 버전을 올려 기기 캐시도 새로 받게 (처럼 ?v=858) */
-  'js/v845-real.js', 'js/v846.js', 'js/v851.js'];
+  'js/v845-real.js', 'js/v846.js', 'js/v851.js',
+  /* v8.61 — 새 개편 UI/동작 */
+  'css/v861.css', 'js/v861.js'];
 
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [

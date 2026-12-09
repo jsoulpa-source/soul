@@ -247,18 +247,10 @@
     }
   }
   function mountVoc() {
-    $$('.pf-stage').forEach(function (st) {
-      var b = st.querySelector('.pf-voc');
-      if (!b) {
-        b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'pf-voc';
-        b.setAttribute('data-voc', '1');
-        on(b, 'click', function (e) { e.preventDefault(); e.stopPropagation(); toggleVoc(); });
-        st.appendChild(b);
-      }
-      paintVocEl(b);
-    });
+    /* v8.61 — 정현호 님 확정: 무대의 🔇/🔊 보컬 토글은 뺀다 (v8.62에서 이비 쪽이 자작곡 배경음 토글로 이어받음).
+       이미 붙어 있는 버튼도 지운다. */
+    $$('.pf-stage .pf-voc').forEach(function (b) { if (b.parentNode) b.parentNode.removeChild(b); });
+    if (VOC.on) stopVoc();
   }
 
   /* ======================================================================
