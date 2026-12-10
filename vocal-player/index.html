@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.75-2026-12-11-shorts-feed-roa2-voice-vibrato3">
-<meta name="app-build" content="v8.75-2026-12-11-shorts-feed-roa2-voice-vibrato3">
+<meta name="build" content="v8.76-2026-12-11-miko-voice-rhythm2-chordreplay-comicflip-mapping-94">
+<meta name="app-build" content="v8.76-2026-12-11-miko-voice-rhythm2-chordreplay-comicflip-mapping-94">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7928,7 +7928,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 </style>
 <script src="audio/singer-clips.js"></script>
 <script src="js/v845-real.js?v=858"></script>
-<script src="js/v846.js?v=858"></script>
+<script src="js/v846.js?v=876e"></script>
 <script src="js/v850.js?v=850"></script>
 <script src="js/v854.js?v=854"></script>
 <script src="js/v855.js?v=855"></script>
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.75</span>
+      <span class="buildtag" id="buildTag">v8.76</span>
     </div>
   </header>
 
@@ -8699,7 +8699,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.75 · 📋 게시판 (Q&amp;A 비밀글 · 학생 피드백 · 쇼츠 위아래 넘김) · 📍 안내 옆으로 정리</div>
+    <div class="hm-foot">v8.76 · 🥁 리듬 2장르 듣고 찍기 · 🎵 화음 보기 4개 다시 듣기 · 🃏 카드 뒤집기 · 🗺️ 지도 핑</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -25193,7 +25193,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       rapId: pat.rapId, rapName: pat.rapName };
     var koSafe = String(it.ko || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
     q.prompt = '🥁 랩 박자 훈련소 <b>' + it.no + '번</b> · ' + koSafe + ' — 킥·스네어로 그대로 찍어 보세요';
-    q.sub = '훈련소 ' + it.no + '/27 · 같은 리듬 ' + pat.bars + '마디 · 통과하면 훈련소에도 완료로 저장돼요';
+    q.sub = '훈련소 ' + it.no + '/' + (window.VP && VP.rap && VP.rap.count ? VP.rap.count() : 94) + ' · 같은 리듬 ' + pat.bars + '마디 · 두 번 연속 통과하면 다음 단계';
     q.explain = '랩 박자 훈련소 <b>' + it.no + '. ' + it.ko + '</b> — 킥·스네어 자리를 그대로 찍으면 돼요.';
     return q;
   }
@@ -25672,12 +25672,38 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   /* ---------------- 리듬 문제 만들기 ---------------- */
+  /* v8.76 — 오늘의 두 장르: 서로 다른 결 두 개를 레벨 안에서 고른다 */
+  function rhyTwoGenres(lv, rnd) {
+    var pool = rhyPool(lv).map(function (g) { return g.id; });
+    if (pool.length < 2) pool = RHY_PACKS.map(function (g) { return g.id; });
+    var a = pool[Math.floor(rnd() * pool.length)];
+    var rest = pool.filter(function (id) { return id !== a; });
+    var b = rest.length ? rest[Math.floor(rnd() * rest.length)] : a;
+    return [a, b];
+  }
+  /* 한 장르의 킥·스네어 자리를 말로 (1·3박 / 2·4박) */
+  function rhyBeatWords(arr) {
+    var set = {};
+    (arr || []).forEach(function (st) { set[Math.floor(st / 4) + 1] = 1; });
+    var b = Object.keys(set).map(Number).sort(function (x, y) { return x - y; });
+    return b.length ? b.join('·') + '박' : '없음';
+  }
+
   function buildRhythmQ(type, lv, rnd, force) {
     /* v8.29 — force.pat 이 있으면 그 패턴 그대로 (오답 노트 되살리기) */
     var pat;
     if (force && force.pat && force.pat.genreId) {
       pat = { genre: genreById(force.pat.genreId), bpm: Math.round(+force.pat.bpm || 90),
         k: (force.pat.k || []).slice(), s: (force.pat.s || []).slice(), h: (force.pat.h || []).slice() };
+    } else if (force && force.genreId) {
+      /* v8.76 — 오늘의 장르 듣기: 그 장르 그루브를 그대로 */
+      var g0 = rhyPackById(force.genreId);
+      pat = { genre: g0, bpm: g0.bpm, k: g0.k.slice(), s: g0.s.slice(), h: g0.h.slice(), bars: lv >= 3 ? 4 : 3 };
+    } else if (force && force.pat && force.pat.genre) {
+      /* v8.76 — 방금 들은 그 리듬을 그대로 찍는다 */
+      pat = { genre: force.pat.genre, bpm: Math.round(+force.pat.bpm || 90),
+        k: (force.pat.k || []).slice(), s: (force.pat.s || []).slice(), h: (force.pat.h || []).slice(),
+        bars: Math.round(+force.pat.bars || (lv >= 3 ? 4 : 3)) };
     } else pat = rhythmPattern(lv, rnd);
     var q = { axis: 'rhythm', type: type, diff: lv, pat: pat, tries: 0, score: 0 };
     if (type === 'genre') {
@@ -25686,12 +25712,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var labels = shuffled([pat.genre.name].concat(picks), rnd);
       q.options = labels.map(function (n) { return { label: n }; });
       q.ans = labels.indexOf(pat.genre.name);
+      q.listenDry = true;   /* v8.76 — 하이햇 없이 킥·스네어만 */
       q.prompt = '이 리듬은 어떤 장르일까요?';
-      q.sub = '킥과 스네어가 놓이는 자리를 들어 보세요 · ' + pat.bars + '마디 반복';
-      q.explain = '정답은 <b>' + pat.genre.name + '</b>. ' + pat.bpm + ' BPM, 킥 ' + pat.k.length + '번 · 스네어 ' + pat.s.length + '번이에요.';
+      q.sub = '하이햇은 빼고 <b>킥·스네어만</b> 들려줘요 · ' + pat.bars + '마디 반복';
+      q.explain = '정답은 <b>' + pat.genre.name + '</b>. ' + pat.bpm + ' BPM — 킥 ' + rhyBeatWords(pat.k) +
+        ' · 스네어 ' + rhyBeatWords(pat.s) + '에 놓여요.';
     } else {
-      q.prompt = '리듬을 듣고 그대로 따라 찍어 보세요';
-      q.sub = '카운트 4박 → 같은 리듬 ' + pat.bars + '마디 — 킥·스네어 자리만 손으로 찍어요';
+      q.prompt = '방금 그 리듬, 킥·스네어로 그대로 찍어 보세요';
+      q.sub = pat.genre.name + ' · 카운트 4박 → 같은 리듬 ' + pat.bars + '마디 — 킥·스네어 자리만 손으로 찍어요';
       q.explain = '킥·스네어가 놓인 자리를 그대로 찍으면 돼요. ' + pat.genre.name + ' · ' + pat.bpm + ' BPM · ' + pat.bars + '마디.';
     }
     return q;
@@ -25981,17 +26009,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (axis === 'rhythm') {
       /* v8.45 — ① 듣고 장르 맞히기 → ② 그 장르의 킥·스네어 찍기
                 ③④⑤ 랩 박자 훈련소에서 아직 안 깬 패턴을 순서대로 3개 */
-      var g1 = buildRhythmQ('genre', lv, rnd);
+      /* v8.76 — 하루 2장르: ① 장르 듣기 → ② 같은 리듬 찍기 → ③ 다른 장르 듣기 → ④ 찍기
+                 → ⑤ 훈련소 응용 패턴 하나. (듣기는 하이햇을 빼고 킥·스네어만) */
+      var two = rhyTwoGenres(lv, rnd);
+      var g1 = buildRhythmQ('genre', lv, rnd, { genreId: two[0] });
       var t1 = buildRhythmQ('tap', lv, rnd, { pat: g1.pat });
-      out.push(g1, t1);
+      var g2 = buildRhythmQ('genre', lv, rnd, { genreId: two[1] });
+      var t2 = buildRhythmQ('tap', lv, rnd, { pat: g2.pat });
+      out.push(g1, t1, g2, t2);
       var used = {}, rapN = 0;
-      for (var r3 = 0; r3 < 3; r3++) {
+      for (var r3 = 0; r3 < 1; r3++) {
         var rq = buildRapTapQ(lv, rnd, used);
         if (!rq) break;
         used[rq.rapId] = 1; rapN++;
         out.push(rq);
       }
-      while (out.length < 5) out.push(buildRhythmQ('tap', lv, rnd));
+      while (out.length < 5) out.push(buildRhythmQ('tap', lv, rnd, { pat: (out.length % 2 ? g2.pat : g1.pat) }));
       return out;
     }
     if (axis === 'voice') {
@@ -26166,6 +26199,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   function openPlay() { $('#dlV9Play').hidden = false; }
   function closePlay() {
+    try { stopTapRun(); } catch (e) { /* noop */ }
+    try { if (window.YH_RHYTHM_STOP) window.YH_RHYTHM_STOP(); } catch (e) { /* noop */ }
     stopMic(true);
     Q.on = false; Q.cur = null;
     if (Q.lastOk != null) { var lk = Q.lastOk; Q.lastOk = null; setTimeout(function () { reactHome(lk ? 'ok' : 'no'); }, 120); }
@@ -26432,13 +26467,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }).join('');
     var paras = T.paras.map(function (p) { return '<p class="th-p">' + p + '</p>'; }).join('');
     var nowLv = axisLv(id);
+    var rhyNote = (id === 'rhythm') ? '<div class="th-eg wq-tip">🥁 <b>오늘 리듬 5분 코스</b> — 장르 두 개를 듣고 맞힌 뒤(듣기는 하이햇 빼고 킥·스네어만), 같은 리듬을 킥·스네어로 찍어요. 마지막 한 문제는 훈련소 응용 패턴이에요.</div>' : '';
     var lvNote = (id === 'pitch') ? '<div class="th-eg wq-tip">🎯 오늘 음정 Lv.' + nowLv + ' ' + lvName(id, nowLv) + ' — ' +
       (nowLv <= 1 ? '한 음을 듣고 같은 높이로 내는 연습만 나와요.'
         : (nowLv === 2 ? '한 음 위주, 마지막 한 문제만 쉬운 2음 멜로디예요.'
           : '1번은 한 음 몸풀기, 2~5번은 ' + (nowLv >= 5 ? '3~4음 텐션' : (nowLv === 4 ? '3음 팝·발라드' : '2~3음 팝·발라드')) + ' 멜로디예요.')) + '</div>' : '';
     return '<div class="th-card">' +
       '<span class="th-kick">' + T.kick + '</span>' +
-      '<h2 class="th-h">' + T.title + '</h2>' + paras + lvNote +
+      '<h2 class="th-h">' + T.title + '</h2>' + paras + lvNote + rhyNote +
       '<div class="th-fig">' + figFor(T.fig) + '</div>' +
       '<div class="th-eg">' + eg + '</div>' +
       '<button class="th-go" id="dlV9TheoryGo" type="button">듣고 바로 퀴즈 5문제 →</button>' +
@@ -26728,7 +26764,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (q.type === 'quality') return optHtml(q, '🎶 듣고 화음 이름 맞히기', '장3 · 단3 · 세븐스(7th)', '화음이 하나씩 쌓여 울려요');
     if (q.type === 'code') return optHtml(q, '🎹 듣고 코드 이름 맞히기', '근음 + 화음 종류', '근음과 화음 종류를 함께 들어요');
     if (q.type === 'missing') return optHtml(q, '🔍 빠진 음 찾기', '구성음 하나가 빠져 있어요', '들린 음을 하나씩 짚어 보세요');
-    if (q.type === 'genre') return optHtml(q, '🥁 장르 맞히기', '킥 · 스네어 · 하이햇', '두 마디를 듣고 골라요');
+    if (q.type === 'genre') return optHtml(q, '🥁 장르 맞히기', (q.listenDry ? '킥 · 스네어만' : '킥 · 스네어 · 하이햇'), '두 마디를 듣고 골라요');
     if (q.type === 'vquiz') return optHtml(q, '🎤 발성 상식', '하나를 골라요', '');
     if (q.type === 'wquiz') { q.listen = false; return optHtml(q, '🌍 세계관 퀴즈', q.world.mh ? ('음악사 · ' + q.world.mhLabel) : (q.world.level + ' · Day ' + q.world.day), ''); }
     if (q.type === 'scolor') return optHtml(q, '🎙️ 어느 동굴이 두꺼울까', '가수 목소리를 듣고', '들어 보고 골라요');
@@ -26810,7 +26846,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     } else if (q.type === 'quality' || q.type === 'code' || q.type === 'missing') {
       chordPlay(q.playNotes || q.play || q.chord, 1.6, 1, 90, false);
     } else if (q.type === 'genre') {
-      playRhythmOnce(q.pat, true);
+      playRhythmOnce(q.pat, true, !!q.listenDry);
     } else if (q.type === 'tap') {
       playRhythmOnce(q.pat, false);
     } else if (q.type === 'note') {
@@ -26828,17 +26864,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return true;
   }
 
-  function playRhythmOnce(pat, twoBars) {
+  function playRhythmOnce(pat, twoBars, dry) {
     var c = actx(); if (!c) return;
     var stepDur = 60 / pat.bpm / 4;
     var t0 = c.currentTime + 0.12;
-    for (var i = 0; i < 4; i++) drumHit('hat', t0 + i * stepDur * 4, 0.45);
+    /* v8.76 — dry: 하이햇 없이 킥·스네어만 (장르의 결은 킥·스네어 자리에서 나온다) */
+    for (var i = 0; i < 4; i++) drumHit('hat', t0 + i * stepDur * 4, dry ? 0.2 : 0.45);
     var bars = twoBars ? Math.max(2, +(pat.bars) || 3) : 1;
     for (var b = 0; b < bars; b++) {
       var barT = t0 + (16 + b * 16) * stepDur;
       pat.k.forEach(function (s) { drumHit('kick', barT + s * stepDur, 0.95); });
       pat.s.forEach(function (s) { drumHit('snare', barT + s * stepDur, 0.9); });
-      pat.h.forEach(function (s) { drumHit('hat', barT + s * stepDur, 0.6); });
+      if (!dry) pat.h.forEach(function (s) { drumHit('hat', barT + s * stepDur, 0.6); });
     }
   }
 
@@ -27636,7 +27673,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var card = document.createElement('div');
     card.className = 'qfb ' + (ok ? 'ok' : 'no');
     card.innerHTML = '<div class="qfb-h"><b>' + (ok ? '✓ ' : '✗ ') + title + '</b><span>' +
-      (practice ? '연습' : '') + '</span></div><p>' + body + '</p>' +
+      (practice ? '연습' : '') + '</span></div><p>' + body + '</p>' + chordReplayHtml(q) +
       '<div class="qfb-listen-row"><button class="qfb-listen" type="button">🔊 다시 듣기</button>' +
       (!ok ? '<button class="qfb-again" type="button">🔁 다시 듣고 다시 풀기</button>' : '') + '</div>' +
       '<button class="qfb-go" type="button">다음 문제 →</button>';
@@ -27656,6 +27693,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
     body_.appendChild(card);
     card.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    $$('.cropt', card).forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        $$('.cropt', card).forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        if (b.hasAttribute('data-cropt')) { playChordOpt(q, +b.getAttribute('data-cropt')); return; }
+        var k = b.getAttribute('data-crmiss');
+        actx();
+        chordPlay(k === 'all' ? (q.chord || []) : (q.heard || []), 1.6, 1, 80, false);
+      });
+    });
     var lis = card.querySelector('.qfb-listen');
     if (lis) lis.addEventListener('click', function () { playQuestion(q, true); });   /* v8.29 — 피드백 다시 듣기는 횟수·점수와 무관 */
     var ag = card.querySelector('.qfb-again');
@@ -28432,6 +28480,39 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       ' onerror="this.onerror=null;this.removeAttribute(\'srcset\');this.src=\'' + fb2 + '\'">';
   }
 
+  /* ======================================================================
+     v8.76 — 화음 문제 결과 화면: 보기 4개를 하나씩 다시 들어 보기
+       · 해설 아래에 작은 버튼 4개. 정답 화음과 내가 고른 화음을 번갈아 눌러
+         '2개 차이'가 무엇인지 귀로 바로 비교한다. (정답·내 답 표시)
+     ====================================================================== */
+  function chordReplayHtml(q) {
+    if (!q || q.axis !== 'chord') return '';
+    var opts = q.options || [];
+    var btns = '', i;
+    if (q.type === 'quality' || q.type === 'code') {
+      var any = false;
+      for (i = 0; i < opts.length; i++) {
+        var o = opts[i] || {};
+        var ct = o.ctype || q.ctype || '';
+        if (!CH[ct]) continue;
+        any = true;
+        var rt = (o.root != null) ? o.root : q.root;
+        var cls = 'cropt' + (i === q.ans ? ' ans' : '') + (i === q.__pick ? ' me' : '');
+        btns += '<button class="' + cls + '" type="button" data-cropt="' + i + '">' +
+          '<i>▶</i><b>' + chordName(rt, ct) + '</b>' +
+          '<em>' + (i === q.ans ? '정답' : (i === q.__pick ? '내 답' : (CHNAME[ct] || ''))) + '</em></button>';
+      }
+      if (!any) return '';
+    } else if (q.type === 'missing') {
+      btns = '<button class="cropt" type="button" data-crmiss="heard"><i>▶</i><b>들린 화음</b><em>' +
+        (q.heard || []).map(nameOf).join(' · ') + '</em></button>' +
+        '<button class="cropt" type="button" data-crmiss="all"><i>▶</i><b>전체 화음</b><em>' +
+        (q.chord || []).map(nameOf).join(' · ') + '</em></button>';
+    } else return '';
+    return '<div class="qcrop"><span class="qcrop-h">🎵 보기 하나씩 다시 듣기 — 정답과 내 답을 번갈아 눌러 비교해 보세요</span>' +
+      '<div class="qcrop-row">' + btns + '</div></div>';
+  }
+
   function fb(ok, pts, title, body, q, retry) {
     /* v8.30 — 격려 팝업: 최근 3문제 흐름 기록 + 하루 12문제째 쉬는 팝업 */
     ENC.last3.push(!!ok);
@@ -28453,7 +28534,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         (ok ? (usesListenScore(q) ? ('듣기 ' + heardN(q) + '회 · ' + pts + '점') : ('+' + pts + '점')) : '다음에 다시') +
       '</span>' +
       '<span class="qfb-revbadge">🗓 ' + revForecast(q, ok) + '</span></div>' +
-      '<p>' + body + '</p>';
+      '<p>' + body + '</p>' + chordReplayHtml(q);
     /* 크림 페이퍼 정리 카드 */
     var paper = document.createElement('div');
     paper.className = 'qfb-paper';
@@ -28484,6 +28565,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     card.appendChild(sub);
     body_.appendChild(card);
     card.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    /* v8.76 — 화음 보기 4개 다시 듣기 */
+    $$('.cropt', card).forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        $$('.cropt', card).forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        if (b.hasAttribute('data-cropt')) { playChordOpt(q, +b.getAttribute('data-cropt')); return; }
+        var k = b.getAttribute('data-crmiss');
+        actx();
+        chordPlay(k === 'all' ? (q.chord || []) : (q.heard || []), 1.6, 1, 80, false);
+      });
+    });
     /* 패턴 그림(정리 카드 안)의 솔로 버튼 */
     $$('.pg-solo,.pg-all', card).forEach(function (b) {
       b.addEventListener('click', function (e) {
@@ -28587,7 +28680,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     paintAxes();
   }
   /* ------------------------------------------------------------------ 문제 */
+  /* v8.76 — 리듬 채점 타이머·떨어지는 노트를 즉시 멈춘다 (다음 버튼) */
+  function stopTapRun() {
+    TAP.live = false; TAP.demo = false; TAP.on = false;
+    if (TAP.raf) { cancelAnimationFrame(TAP.raf); TAP.raf = 0; }
+    TAP.notes = []; TAP.taps = [];
+    var cd = $('#qzCd'); if (cd) cd.style.opacity = '0';
+    var jd = $('#qzJudge'); if (jd) jd.style.opacity = '0';
+  }
   function nextQuestion() {
+    /* v8.76 — 「다음 문제」를 누르면 지금 나오고 있던 리듬·비트·화음·타이머는 무조건 즉시 정지 */
+    try { stopTapRun(); } catch (e) { /* noop */ }
+    try { if (window.YH_RHYTHM_STOP) window.YH_RHYTHM_STOP(); } catch (e) { /* noop */ }
     stopMic(true);
     Q.busy = false;
     /* v8.34 — 떠나기 전 화면을 ‘이전 문제’용으로 저장 */
@@ -29011,6 +29115,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   function finishAxis() {
+    try { stopTapRun(); } catch (e) { /* noop */ }
+    try { if (window.YH_RHYTHM_STOP) window.YH_RHYTHM_STOP(); } catch (e) { /* noop */ }
     stopMic(true);
     var ax = AXES.filter(function (x) { return x.id === Q.axis; })[0] || { name: '', em: '' };
     var rec = todayRec(true);
@@ -29594,7 +29700,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var nm = String(q.rapName || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     var no = (String(q.prompt || '').match(/<b>(\d+)번<\/b>/) || [])[1] || '';
     return '<div class="qz qz-rapstage">' +
-      qKick('🥁 랩 박자 훈련소', '패턴 ' + no + '/27') +
+      qKick('🥁 랩 박자 훈련소', '패턴 ' + no + '/' + (window.VP && VP.rap && VP.rap.count ? VP.rap.count() : 94)) +
       '<div class="rps-card">' +
         '<span class="rps-em" aria-hidden="true">🥁</span>' +
         '<div class="rps-x"><b>' + no + '번 · ' + nm + '</b>' +
@@ -31450,7 +31556,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   <section class="rap rfl" id="rapRoot" hidden aria-label="랩 박자 훈련소">
     <div class="rap-top">
       <button class="rap-pill" id="rapHomeBtn" type="button">🏠 홈</button>
-      <div class="rap-ttl"><b>🥁 랩 박자 훈련소</b><span id="rapSub">사전 레벨 테스트 · 22개 리듬 · 힙합 세계관</span></div>
+      <div class="rap-ttl"><b>🥁 랩 박자 훈련소</b><span id="rapSub">94단계 커리큘럼 · 2연속 통과 · 힙합 세계관</span></div>
       <button class="rap-pill" id="rapProfBtn" type="button" data-rfl="profile">👤 프로필</button>
     </div>
 
@@ -31480,6 +31586,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
           </div>
           <div class="rfl-srow"><span class="lb">가이드</span>
             <div class="rfl-seg" id="rflGuideSeg">
+              <button type="button" data-rfl="guide" data-v="hiphop">힙합</button>
               <button type="button" data-rfl="guide" data-v="wood">우드</button>
               <button type="button" data-rfl="guide" data-v="rim">림샷</button>
               <button type="button" data-rfl="guide" data-v="pluck">플럭</button>
@@ -31504,7 +31611,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         </div>
 
         <div class="rap-sec"><b>🥁 연습</b>
-          <span id="rflProg">0 / 27 완료</span>
+          <span id="rflProg">0 / 94 완료</span>
           <button class="rfl-fold" id="rflFoldBtn" type="button" aria-pressed="false" title="완료한 리듬 접어 두기">완료 접기</button>
           <div class="rfl-chips" id="rflChips">
             <button type="button" data-rfl="filter" data-v="1" class="on">Lv1</button>
@@ -31524,7 +31631,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <button class="rap-world" type="button" data-rfl="legends" style="margin-top:6px">
           <span class="em" aria-hidden="true">🎤</span>
           <div><b>레전드 아티스트</b>
-            <span>나스 · 투팍 · BIG · 에미넴 · 켄드릭 … 타이거 JK · 빈지노 · 루피</span></div>
+            <span>나스 · 투팍 · BIG · 에미넴 · 켄드릭 … 타이거 JK · 다듀 · 이센스 · 빈지노 · 루피</span></div>
           <span class="go">열기 →</span>
         </button>
 
@@ -31622,7 +31729,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
      ================================================================== */
   var KEY = 'yhFlowV80';
   var DB = {
-    bpm: 90, beat: 'boombap', beatVol: 65, guide: 'wood', scroll: 'fall',
+    bpm: 90, beat: 'boombap', beatVol: 65, guide: 'hiphop', scroll: 'fall',
     lyric: 'ko', click: false, st: {}, place: null, days: {}, plays: 0, filter: 1
   };
   (function load() {
@@ -31824,13 +31931,114 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     notes: [n(0, 1), n(0.5, 0.62), n(1, 0.9), n(1.5, 0.62), n(2, 0.95), n(2 + 1 / 3, 0.5), n(2 + 2 / 3, 0.6), n(3, 0.95), n(3 + 1 / 3, 0.5), n(3 + 2 / 3, 0.6)]
   });
 
+  /* ==================================================================
+     v8.76 — 🎼 94단계 커리큘럼 (23~94번 응용 패턴)
+       「마스터의 길」 순서를 따라간다 —
+         8분음표 → 당김음 → 3개의 8분음표와 당김음 → 콤비네이션
+         → 3/4 · 8분음표 3연음 · 16분음표 3연음 → 실전 콤보
+       · 박의 칸(블록)을 조합해 만든다: 한 박에 한 번 / 8분 둘 / 엇박 / 16분 넷 /
+         3연음 / 3연음 스킵 / 16분 마지막 한 칸 / 쉼
+       · 모든 단계는 잠그지 않는다 — 아무 데나 눌러 바로 훈련.
+     ================================================================== */
+  var BLK = {
+    q: [0], e: [0, 0.5], o: [0.5], d: [0, 0.75],
+    s: [0, 0.25, 0.5, 0.75], m: [0.5, 0.75], x: [0.75],
+    t: [0, 1 / 3, 2 / 3], k: [0, 2 / 3], r: []
+  };
+  var BLK_SUB = { q: 1, e: 2, o: 2, d: 2, s: 4, m: 4, x: 4, t: 3, k: 3, r: 0 };
+  var BLK_SYL = { 0: '쿵', 0.25: '타', 0.5: '짝', 0.75: '카' };
+  function sylOf(off) {
+    var k = Math.round(off * 12) / 12;
+    if (k === 0) return '쿵';
+    if (Math.abs(k - 1 / 3) < 1e-6) return '타';
+    if (Math.abs(k - 2 / 3) < 1e-6) return '카';
+    if (k === 0.25) return '타';
+    if (k === 0.5) return '짝';
+    if (k === 0.75) return '카';
+    return '타';
+  }
+  var GRP94 = [
+    { grp: '④ 8분 · 당김음 콤비', ko: '8분 콤비', en: '8th Combo', lv: 1, from: 23, to: 38, bars: 1, beats: 4,
+      pool: ['e', 'o', 'q', 'd', 'e', 'o'], tip: '8분과 엇박을 섞어 한 마디' },
+    { grp: '⑤ 16분 콤비', ko: '16분 콤비', en: '16th Combo', lv: 2, from: 39, to: 54, bars: 1, beats: 4,
+      pool: ['s', 'm', 'x', 'e', 'd', 'q'], tip: '16분으로 쪼개고 다시 모으기' },
+    { grp: '⑥ 3연음 콤비', ko: '3연음 콤비', en: 'Triplet Combo', lv: 2, from: 55, to: 68, bars: 1, beats: 4,
+      pool: ['t', 'k', 'e', 'q', 'o'], tip: '한 박 셋으로 굴리기' },
+    { grp: '⑦ 3연음 · 셔플 변형', ko: '셔플 콤비', en: 'Shuffle Combo', lv: 2, from: 69, to: 78, bars: 1, beats: 4,
+      pool: ['q', 'e', 'o', 'k', 't', 'd'], tip: '3잇단과 셔플로 눕히기' },
+    { grp: '⑧ 실전 콤보 (2마디)', ko: '실전 콤보', en: 'Pro Combo', lv: 3, from: 79, to: 94, bars: 2, beats: 4,
+      pool: ['e', 's', 't', 'o', 'd', 'm', 'q', 'k'], tip: '두 마디를 한 숨에' }
+  ];
+  (function () {
+    var seen = {};
+    function rngOf(seed) {
+      var a = seed * 2654435761 % 4294967296;
+      return function () {
+        a = (a * 1103515245 + 12345) % 2147483648;
+        return a / 2147483648;
+      };
+    }
+    GRP94.forEach(function (G) {
+      for (var no = G.from; no <= G.to; no++) {
+        var rnd = rngOf(no * 7919 + G.from);
+        var blocks = null, sig = '', guard = 0;
+        while (guard++ < 90) {
+          blocks = [];
+          for (var i = 0; i < G.bars * G.beats; i++) {
+            var bi = i % G.beats;
+            var pool = G.pool;
+            var pick;
+            if (bi === 0) pick = rnd() < 0.62 ? (G.beats === 3 ? 'q' : 'e') : (rnd() < 0.5 ? 'q' : 'd');
+            else pick = pool[Math.floor(rnd() * pool.length)];
+            /* 같은 칸이 세 번 이어지지 않게 */
+            if (blocks.length >= 2 && blocks[blocks.length - 1] === pick && blocks[blocks.length - 2] === pick) {
+              pick = pool[Math.floor(rnd() * pool.length)];
+            }
+            blocks.push(pick);
+          }
+          var kinds = {};
+          blocks.forEach(function (b2) { kinds[b2] = 1; });
+          sig = blocks.join('');
+          if (Object.keys(kinds).length >= 2 && !seen[sig]) break;
+        }
+        seen[sig] = 1;
+        var notes = [], subs = [], lyr = [];
+        blocks.forEach(function (bk, i) {
+          var bi = i % G.beats, bar = Math.floor(i / G.beats);
+          subs.push(BLK_SUB[bk] || 2);
+          BLK[bk].forEach(function (off) {
+            var p2 = bar * G.beats + bi + off;
+            var acc = off === 0 ? (bi === 0 ? 1 : 0.88) : (Math.abs(off - 0.5) < 1e-6 ? 0.62 : 0.52);
+            notes.push({ p: p2, acc: acc, o: 0 });
+            lyr.push(sylOf(off));
+          });
+        });
+        if (!notes.length) { notes.push({ p: 0, acc: 1, o: 0 }); lyr.push('쿵'); subs.push(1); }
+        var varNo = no - G.from + 1;
+        add({
+          id: 'p' + (no < 10 ? '0' + no : no), no: no, lv: G.lv,
+          ko: G.ko + ' ' + varNo, en: G.en + ' ' + varNo,
+          bars: G.bars, subs: subs, grp: G.grp,
+          tip: G.tip + ' · ' + varNo + '번째 응용',
+          lyric: { ko: lyr.join(' '), en: '' },
+          notes: notes
+        });
+      }
+    });
+  })();
+
   var LV_LABEL = { 1: 'Lv1 기초', 2: 'Lv2 중급', 3: 'Lv3 실전' };
   var LV_NAME = { 1: '기초', 2: '중급', 3: '실전' };
   var tok = function (s) { return String(s || '').split(/[\s\-]+/).filter(Boolean); };
 
+  var GRP_DEF = {};
+  [1, 2, 3, 4, 5, 6].forEach(function (n2) { GRP_DEF[n2] = '① 기초 그루브'; });
+  [7, 8, 9, 10, 11, 12, 13].forEach(function (n2) { GRP_DEF[n2] = '② 중급 응용'; });
+  [14, 15, 16, 17, 18, 19, 20, 21, 22].forEach(function (n2) { GRP_DEF[n2] = '③ 실전 결'; });
   P.forEach(function (p) {
     p.notes.sort(function (a, b) { return a.p - b.p; });
     p.durBeats = p.bars * 4;
+    p.grp = p.grp || GRP_DEF[p.no] || ('Lv' + p.lv + ' 응용');
     p.lvLabel = LV_LABEL[p.lv];
     p.count = p.notes.length;
     p.byBar = [];
@@ -32277,6 +32485,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     guide: function (t, acc) {
       var kind = this.guideSound;
       var v = acc ? 1 : 0.72;
+      if (kind === 'hiphop') {
+        /* v8.76 — 틱 대신 힙합 드럼: 강한 자리는 스네어+햇, 약한 자리는 햇만 */
+        if (acc) { this.snare(t, 0.62); this.hat(t, 0.34); }
+        else { this.hat(t, 0.2); }
+        return;
+      }
       if (kind === 'rim') {
         this._noise(t, acc ? 0.07 : 0.05, 'bandpass', 2500, 1.4, (acc ? 0.5 : 0.34) * v, this.guideGain);
         this._osc('square', acc ? 980 : 760, t, 0.035, 0.09 * v, this.guideGain);
@@ -32301,7 +32515,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       }
     },
     metro: function (t, strong, v) {
-      this._osc('sine', strong ? 1400 : 1000, t, strong ? 0.05 : 0.035, (strong ? 0.22 : 0.13) * v, this.clickGain);
+      /* v8.76 — 메트로놈 틱(사인파) 대신 힙합 드럼으로 박을 센다 */
+      if (strong) { this.kick(t, 0.42 * v); this.hat(t, 0.3 * v); }
+      else { this.hat(t, 0.22 * v); }
     },
     countCue: function (t, strong) {
       this._osc('sine', strong ? 1240 : 940, t, 0.08, strong ? 0.42 : 0.28, this.clickGain);
@@ -32346,6 +32562,36 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       o.start(t);
       this._track(o, t + 0.2);
       this._noise(t, 0.012, 'lowpass', 900, 0, 0.05, this.tapGain);
+      /* v8.76 — 버튼 터치도 힙합 톤: 짧은 햇 + 살짝 스네어 결 */
+      this._noise(t, 0.028, 'highpass', 8200, 0.7, 0.05 * (v || 1), this.tapGain);
+      this._noise(t + 0.004, 0.05, 'bandpass', 1900, 1.1, 0.03 * (v || 1), this.tapGain);
+    },
+    /* v8.76 — 성공/실패를 힙합 톤으로 (성공: 808 상승 + 햇, 실패: 808 하강) */
+    verdict: function (pass) {
+      var ctx = this.ensure();
+      if (!ctx) return;
+      var t = ctx.currentTime + 0.01;
+      if (pass) {
+        this.sub808(t, PROG[0].root * 1.5, 0.34, 0.9);
+        this.snare(t + 0.02, 0.5);
+        this.hat(t + 0.06, 0.5);
+        this.hat(t + 0.12, 0.38);
+        this._osc('triangle', 640, t + 0.04, 0.22, 0.1, this.uiGain);
+        this._osc('triangle', 960, t + 0.13, 0.3, 0.09, this.uiGain);
+      } else {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(190, t);
+        o.frequency.exponentialRampToValueAtTime(52, t + 0.34);
+        o.detune.value = -18;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.42, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+        o.connect(g); g.connect(this.tapGain);
+        o.start(t);
+        this._track(o, t + 0.45);
+        this._noise(t + 0.02, 0.14, 'lowpass', 700, 0.8, 0.12, this.tapGain);
+      }
     },
     /* 비트 한 마디 */
     beatBar: function (t, bar) {
@@ -32652,7 +32898,19 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var shown = S.foldDone ? pats.filter(function (p) { return !cleared(p.id); }) : pats;
       html += '<div class="rfl-lvhead"><b>Lv' + l + '</b><span>' + LV_NAME[l] + '</span>' +
         '<em>' + done + '/' + pats.length + ' 완료' + (S.foldDone && done ? ' · 완료 ' + done + '개 접힘' : '') + '</em></div>';
-      shown.forEach(function (p) { html += patternCard(p); });
+      /* v8.76 — 94단계: 커리큘럼 묶음마다 작은 머리 */
+      var lastG = '';
+      shown.forEach(function (p) {
+        var g = p.grp || '';
+        if (g && g !== lastG) {
+          var gp = pats.filter(function (x) { return (x.grp || '') === g; });
+          var gd = gp.filter(function (x) { return cleared(x.id); }).length;
+          html += '<div class="rfl-grp"><b>' + esc(g) + '</b><span>' + esc(gp[0] ? gp[0].ko : '') + ' → ' +
+            esc(gp.length ? gp[gp.length - 1].ko : '') + '</span><em>' + gd + '/' + gp.length + '</em></div>';
+          lastG = g;
+        }
+        html += patternCard(p);
+      });
       if (S.foldDone && pats.length && !shown.length) html += '<div class="rfl-folded">✓ 이 레벨은 모두 완료 — ‘완료 펼치기’로 다시 볼 수 있어요</div>';
       if (tests.length) {
         html += '<div class="rfl-grp"><b>🔥 중간 테스트</b><span>배운 패턴을 이어서</span></div>';
@@ -32687,11 +32945,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<span class="rfl-p-h"><span class="rfl-p-no">' + p.no + '</span>' +
       '<span class="rfl-p-tx"><b>' + esc(p.ko) + '</b><span>' + esc(p.en) + ' · ' + p.count + '타 · ' + p.lvLabel + '</span></span>' +
       '<span class="rfl-p-st">' + starsHtml(rec ? rec.stars : 0) +
-      (rec && rec.best ? '<em>' + Math.round(rec.best) + '%</em>' : '') + '</span></span>' +
+      (rec && rec.best ? '<em>' + Math.round(rec.best) + '%</em>' : '') +
+      ((rec && !cleared(p.id) && +rec.streak > 0) ? '<em class="streak">연속 ' + (+rec.streak) + '/' + PASS_NEED + '</em>' : '') +
+      '</span></span>' +
       '<span class="rfl-p-mini"></span>' +
       '<span class="rfl-p-b"><span class="tip">' + esc(p.tip) + '</span>' +
       (cleared(p.id) ? '<span class="mk">✓ 완료</span>' : skip ? '<span class="mk go">건너뜀</span>'
-        : recmd ? '<span class="mk go">추천</span>' : '') + '</span>';
+        : (rec && +rec.streak > 0) ? '<span class="mk lock2">2연속 도전</span>'
+          : recmd ? '<span class="mk go">추천</span>' : '') + '</span>';
     var mw = b.querySelector('.rfl-p-mini');
     mw.appendChild(NOTE.mini(p));
     return b.outerHTML;
@@ -32802,6 +33063,30 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     $('#rflBpm2').textContent = E.bpm;
     cancelAnimationFrame(S.raf);
     S.raf = requestAnimationFrame(frame);
+    v876Intro(show);
+  }
+
+  /* v8.76 — 들어가면 «박자 설명 한 줄» 이 먼저 떴다가 사라지고, 곧바로 깔끔한 톡톡 화면.
+     화면 어디를 눌러도 바로 사라지고, 설명이 떠 있는 동안에도 치는 건 그대로 된다. */
+  function v876Intro(show) {
+    var lane = $('#rflLane');
+    if (!lane) return;
+    var old = $('#rflIntro');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (!show || show.kind !== 'pattern' || !S.stage) return;
+    var p = S.stage;
+    var syl = (p.lyric && p.lyric.ko || []).slice(0, 12).join(' · ');
+    var d = document.createElement('div');
+    d.className = 'rfl-intro';
+    d.id = 'rflIntro';
+    d.innerHTML = '<b>' + esc(p.ko) + '</b>' +
+      '<span>' + esc(p.tip || '') + '</span>' +
+      (syl ? '<em>구음 ' + esc(syl) + '</em>' : '') +
+      '<i>화면 아무 데나 톡톡 — 박에 맞으면 PERFECT</i>';
+    lane.appendChild(d);
+    var kill = function () { if (d.parentNode) { d.classList.add('out'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 320); } };
+    setTimeout(kill, 3000);
+    d.addEventListener('pointerdown', kill);
   }
 
   function buildBarStrip() {
@@ -33184,18 +33469,26 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     } catch (e) { /* noop */ }
   }
 
+  /* v8.76 — 「될 때까지 잡아 돌리기」
+     · 한 번 틀리면 연속 기록은 0으로 돌아가고 그 패턴을 다시 한다.
+     · 한 번 맞췄다고 바로 넘어가지 않고 2번 연속 맞춰야 다음 패턴이 열린다.
+     · 별(완료)도 2연속을 채운 순간에만 찍힌다. */
+  var PASS_NEED = 2;
   function recordRun(id, r) {
     if (!id) return;
-    var x = DB.st[id] || { best: 0, stars: 0, clears: 0 };
+    var x = DB.st[id] || { best: 0, stars: 0, clears: 0, streak: 0 };
     x.best = Math.max(x.best || 0, Math.round(r.acc * 10) / 10);
-    x.stars = Math.max(x.stars || 0, r.stars);
+    x.streak = r.pass ? Math.min(PASS_NEED, (+x.streak || 0) + 1) : 0;
+    if (x.streak >= PASS_NEED) x.stars = Math.max(x.stars || 0, r.stars || 1);
     if (r.pass) x.clears = (x.clears || 0) + 1;
+    x.lastPass = !!r.pass;
     x.at = Date.now();
     DB.st[id] = x;
     DB.plays = (DB.plays || 0) + 1;
     dayTick();
     save();
   }
+  function passStreak(id) { var x = DB.st[id]; return x ? Math.max(0, Math.min(PASS_NEED, +x.streak || 0)) : 0; }
 
   /* ---------------- 결과 ---------------- */
   function avgText(avg, hits) {
@@ -33216,10 +33509,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     })[0] : nextPattern(S.show.id);
     var order = ['perfect', 'good', 'fast', 'slow', 'miss'];
     var xp = 10 + r.stars * 15;
+    var stk = passStreak(S.show.id);
+    var ready = !!r.pass && stk >= PASS_NEED;
+    var streakBar = '<div class="rfl-streakbar">' +
+      [0, 1].map(function (i) { return '<i class="' + (stk > i ? 'on' : '') + '"></i>'; }).join('') +
+      '<span>' + (ready ? '2연속 통과 — 다음 단계 열렸어요' : ('연속 ' + stk + '/' + PASS_NEED + ' · 한 번 더 맞추면 다음')) + '</span></div>';
     var html =
       '<div class="rfl-hero-res">' +
       '<span class="rfl-verdict ' + (r.pass ? 'pass' : 'fail') + '">' + (r.pass ? 'PASS' : '한 번 더') + '</span>' +
       '<div class="rfl-big-acc">' + r.accR + '<small>%</small></div>' +
+      streakBar +
       '<div class="rfl-stars">' + starsHtml(r.stars) + '</div>' +
       '<p class="rfl-avg">' + avgText(r.avg, r.hits) + '</p>' +
       '<p class="rfl-nm">' + (isT ? '🔥 ' : '') + esc(S.show.title) + ' · ' + E.bpm + ' BPM</p>' +
@@ -33234,14 +33533,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<div id="rflAnIss"></div></div>';
 
     html += '<div class="rfl-res-acts">' +
-      (next ? '<button class="rap-btn primary' + (r.pass ? '' : '') + ' wide" type="button" data-rfl="next" data-id="' + next.id + '" data-kind="' + (isT ? 'test' : 'pat') + '">▶ 다음' +
+      (next && ready ? '<button class="rap-btn primary wide" type="button" data-rfl="next" data-id="' + next.id + '" data-kind="' + (isT ? 'test' : 'pat') + '">▶ 다음' +
         ' <span style="font-weight:800;opacity:.85">' + esc(next.ko) + '</span></button>' : '') +
-      '<button class="rap-btn" type="button" data-rfl="retry">↺ 한 번 더</button>' +
+      (next && r.pass && !ready ? '<span class="rfl-lockmsg">🔒 한 번 더 맞춰야 다음 단계 — 같은 리듬을 2번 연속으로</span>' : '') +
+      (!r.pass ? '<span class="rfl-lockmsg">틀린 자리를 다시 잡고 같은 패턴을 한 번 더</span>' : '') +
+      '<button class="rap-btn' + (!ready ? ' primary' : '') + '" type="button" data-rfl="retry">↺ ' + (r.pass && !ready ? '2연속 도전' : '한 번 더') + '</button>' +
       '<button class="rap-btn" type="button" data-rfl="close">목록</button>' +
       '</div>';
     host.innerHTML = html;
     host.hidden = false;
     host.scrollTop = 0;
+    try { E.verdict(!!r.pass); } catch (e) { /* noop */ }
     renderAnalysis(r);
     if (window.YHProfile && YHProfile.toast) {
       YHProfile.toast('⭐ XP +' + xp + (coin > 0 ? ' · 🎵 코인 +' + coin : ''));
@@ -33543,7 +33845,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!s) return;
     if (S.view === 'test') s.textContent = '사전 레벨 판정 테스트 · 1분 30초';
     else if (S.view === 'world') s.textContent = '힙합 세계관 · 레전드 아티스트';
-    else s.textContent = '사전 레벨 테스트 · 22개 리듬 · 힙합 세계관';
+    else s.textContent = '94단계 커리큘럼 · 2연속 통과 · 힙합 세계관';
   }
   function openRap() {
     var r = $('#rapRoot');
@@ -33705,7 +34007,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       ARTISTS.map(function (a) {
         return '<button class="rfl-acard' + (a.kr ? ' kr' : '') + '" type="button" data-rfl="artist" data-id="' + a.id + '">' +
           '<span class="ph' + (a.img ? '' : ' noimg') + '">' +
-          (a.img ? '<img src="' + a.img + '" alt="' + esc(a.ko) + '" loading="lazy" ' +
+          (a.img ? '<img src="' + a.img + '" alt="' + esc(a.ko) + '" loading="lazy"' +
+            (a.pos ? ' style="object-position:' + a.pos + '"' : '') + ' ' +
             'onerror="this.parentNode.classList.add(\'noimg\');this.remove()">' : '') +
           '<span class="iv">' + esc(a.ini) + '</span></span>' +
           '<span class="tx"><b>' + esc(a.name) + '</b><span>' + esc(a.ko) + '</span></span></button>';
@@ -33722,7 +34025,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     card.innerHTML =
       '<div class="rfl-am-top">' +
       '<div class="rfl-am-ph' + (a.img ? '' : ' noimg') + '">' +
-      (a.img ? '<img src="' + a.img + '" alt="' + esc(a.ko) + '" ' +
+      (a.img ? '<img src="' + a.img + '" alt="' + esc(a.ko) + '"' +
+        (a.pos ? ' style="object-position:' + a.pos + '"' : '') + ' ' +
         'onerror="this.parentNode.classList.add(\'noimg\');this.remove()">' : '') +
       '<span class="vb"><i>💿</i><b>' + esc(a.ini) + '</b><span>' + esc(a.name.toUpperCase()) + '</span></span></div>' +
       '<div class="rfl-am-id"><h3>' + esc(a.name) + '</h3><div class="ko">' + esc(a.ko) + ' · ' + esc(a.where) + '</div>' +
@@ -34002,12 +34306,21 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     },
     {
       id: 'dynamicduo', name: 'Dynamic Duo', ko: '다이나믹 듀오 (개코 · 최자)', where: '서울', era: '2000~', tag: '라임 · 대중화',
-      ini: 'DD', img: 'img/artists/dynamicduo.webp', kr: true,
+      ini: 'DD', img: 'img/artists/dynamicduo.webp', kr: true, pos: '50% 0%',
       songs: ['고백', '출첵'],
       flow: '두 사람이 <b>주고받듯</b> 박을 나눠 써요. 라임을 촘촘히 엮으면서도 말하듯 편안한 톤이라 귀에 잘 붙어요.',
       why: '한국 힙합이 <b>대중의 언어</b>가 된 지점. 두 명이 한 마디를 나누는 감각은 이 앱의 콤보 훈련과 닮았어요.',
       train: '<b>중간 테스트(콤보)</b>로 마디를 이어 붙이는 연습을 해 보세요.',
-      credit: 'Wikimedia Commons · CC BY'
+      credit: 'Wikimedia Commons · 여니수니 (CC BY 2.0 KR) · 개코·최자 두 사람 사진 합성'
+    },
+    {
+      id: 'esens', name: 'E Sens', ko: '이센스 (강민호)', where: '경북 경산 → 서울', era: '2009~', tag: '정박 · 문장의 무게',
+      ini: 'ES', img: 'img/artists/esens.webp', kr: true,
+      songs: ['그XX (슈프림팀)', '뭐! (슈프림팀)', 'The Anecdote'],
+      flow: '힘을 빼고 <b>정박 위에 또렷하게</b> 앉혀요. 자음을 하나하나 끊어 놓으면서도 문장이 길게 이어지고, 라임은 줄 끝이 아니라 <b>문장 안쪽</b>에 심어요.',
+      why: '한국어로 <b>무게를 싣는</b> 랩. 빠르지 않은데 한 줄도 흘리지 않게 들려요 — 다듬어진 발음과 호흡의 교과서.',
+      train: '<b>Lv1 정박 8분</b>을 가장 작은 힘으로 4마디 — 다듬어 치기.',
+      credit: 'Wikimedia Commons · GET CHEE$E (CC BY 3.0)'
     },
     {
       id: 'beenzino', name: 'Beenzino', ko: '빈지노', where: '서울', era: '2010년대~', tag: '레이백 · 한·영',
@@ -34366,7 +34679,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     close: closeRap,
     home: function () { stopAll(); renderHome(); showView('home'); },
     test: openTest,
-    stage: function (n2) { openPattern('p' + pad2(clamp(n2 | 0, 1, 22))); },
+    stage: function (n2) { var k = clamp(n2 | 0, 1, P.length); if (P[k - 1]) openPattern(P[k - 1].id); },
     /* v8.58 — 데일리 리듬 3~5번: 패턴 id(테스트 포함)로 바로 연다 */
     openId: function (id) {
       if (!id) return false;
@@ -34393,6 +34706,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     start: function () { if (S.stage) openPattern(S.stage.id || 'p01'); },
     stop: stopAll,
     preview: function () { return null; },
+    count: function () { return P.length; },
     /* 검수용 — 남은 노트를 지정 오차로 자동 타격 (음수=빠름, 양수=늦음) */
     auto: function (offset) {
       var cyc = S.cycle;
@@ -35633,7 +35947,7 @@ document.addEventListener('click', function (e) {
   function voiceOn(id) { return !!VOICE_ON[id]; }
   /* v8.70 — 보이스 교체(mask·ace) 뒤 예전 mp3 가 캐시에서 나오지 않게 버전 쿼리를 붙인다 (sw 미리 받기 목록과 같은 값)
      v8.72 — 소울 목소리를 새 녹음으로 교체하며 소울만 ?v=872 로 올렸다(나머지는 그대로). */
-  var VOICE_V = { soul: '872', guitar: '875', fred: '875' };   /* v8.75 — 그랜트·프레드 끝소리 복구 */
+  var VOICE_V = { soul: '872', guitar: '875', fred: '875', miko: '876' };   /* v8.76 — 미코 등장 보이스 교체(1.49초) */
   function voiceSrc(id) { return 'audio/voice/' + id + '.mp3?v=' + (VOICE_V[id] || '870'); }
   function warmMotion(id) {
     id = charOf(id).id;
@@ -41791,6 +42105,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v874.js?v=875a"></script>
 <!-- v8.75 — 🎬 쇼츠 위아래 넘김 피드 (scroll-snap · 위/아래 버튼 · 한 편씩 재생) -->
 <script src="js/v875.js?v=875h"></script>
+<!-- v8.76 — 🔇 「다음」이면 소리 즉시 정지 · 🥁 리듬 2장르 듣고찍기 · 🎵 화음 보기 4개 다시 듣기 -->
+<link rel="stylesheet" href="css/v876.css?v=876c">
+<script src="js/v876.js?v=876b"></script>
 </body>
 </html>
 

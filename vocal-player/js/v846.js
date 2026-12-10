@@ -450,18 +450,38 @@
       '</div>';
     var own = (D.cards || []).filter(function (c) { return got[c.id]; });
     if (own.length) {
+      /* v8.76 — 카드를 누르면 내 앞으로 당겨지며 3D 로 뒤집혀 인물 도감 상세가 열린다 */
       html += '<div class="mc-own">' + own.map(function (c) {
-        return '<figure><img src="' + esc(c.img) + '" alt="' + esc(c.name_ko) + '"><figcaption>' + esc(c.name_ko) + '</figcaption></figure>';
-      }).join('') + '</div>';
+        return '<figure data-mccard="' + esc(c.id) + '" role="button" tabindex="0" aria-label="' + esc(c.name_ko) + ' 카드 뒤집어 보기">' +
+          '<img src="' + esc(c.img) + '" alt="' + esc(c.name_ko) + '"><figcaption>' + esc(c.name_ko) + '</figcaption></figure>';
+      }).join('') + '</div>' +
+        '<p class="mc-note">카드를 누르면 뒤집혀서 인물 도감이 열려요.</p>';
     }
     return html;
   }
 
   /* --- 이벤트 --- */
   function wire(ep, body) {
+    /* v8.76 — 보유 카드 → 뒤집기 팝업 */
+    Array.prototype.forEach.call(body.querySelectorAll('[data-mccard]'), function (f) {
+      var go = function (e) { e.preventDefault(); e.stopPropagation(); openCardPop(f.getAttribute('data-mccard')); };
+      f.addEventListener('click', go);
+      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); });
+    });
     /* v8.58 — 지역 탭: 핀 위치 계산 + 핀을 누르면 그 화로 */
     if (body.querySelector('.mc-mapsvg')) {
       placePins(body);
+      mapIntro(body, ep);
+      body.querySelectorAll('[data-mczoom]').forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation();
+          var svg = body.querySelector('.mc-mapsvg');
+          if (!svg) return;
+          clearMapT();
+          if (b.getAttribute('data-mczoom') === 'all') animateVB(svg, baseVB(svg), 700);
+          else { var tb = regionBox(svg, ep); if (tb) animateVB(svg, tb, 700); }
+        });
+      });
       body.querySelectorAll('[data-mcmapgo]').forEach(function (g) {
         g.addEventListener('click', function (e) {
           e.preventDefault(); e.stopPropagation();
@@ -540,7 +560,11 @@
     var pins = list.map(function (e) {
       var pl = e.place, open = !!S.done[e.id];
       return '<g class="mc-pin' + (open ? ' on' : '') + (e.id === ep.id ? ' cur' : '') + '" data-mcmapgo="' + e.id + '" ' +
+        'data-no="' + (e.no || 1) + '" data-cur="' + (e.id === ep.id ? '1' : '0') + '" ' +
         'data-st="' + esc(pl.st) + '" data-fx="' + (pl.cx || 0.5) + '" data-fy="' + (pl.cy || 0.5) + '">' +
+        '<g class="mc-pin-ring"><circle r="8" fill="none" stroke="#ffd979" stroke-width="1.6"></circle>' +
+          '<circle r="8" fill="none" stroke="#ffd979" stroke-width="1.6"></circle>' +
+          '<circle r="8" fill="none" stroke="#ffd979" stroke-width="1.6"></circle></g>' +
         '<circle class="mc-pin-h" r="9"></circle>' +
         '<circle class="mc-pin-d" r="3.4"></circle>' +
         '<text class="mc-pin-t" y="-11" text-anchor="middle">' + (e.no || 1) + '화</text>' +
@@ -548,12 +572,17 @@
     }).join('');
     var cur = ep.place || {};
     return '<p class="mc-lead">이 시리즈의 사건이 일어난 곳 — 핀을 누르면 그 화로 돌아갑니다.</p>' +
-      '<div class="mc-map"><svg viewBox="' + vb + '" class="mc-mapsvg" role="img" aria-label="미국 지도 — 사건이 일어난 지역">' +
+      '<div class="mc-map"><svg viewBox="' + vb + '" class="mc-mapsvg" data-vb="' + vb + '" role="img" aria-label="미국 지도 — 사건이 일어난 지역">' +
         '<defs><linearGradient id="mcPinG" x1="0" y1="0" x2="1" y2="1">' +
           '<stop offset="0" stop-color="#ffe9ae"/><stop offset="1" stop-color="#e0a83c"/></linearGradient></defs>' +
-        '<g class="mc-states">' + shapes + '</g>' +
-        '<g class="mc-pins">' + pins + '</g>' +
-      '</svg></div>' +
+        '<g class="mc-zoom">' +
+          '<g class="mc-states">' + shapes + '</g>' +
+          '<g class="mc-pins">' + pins + '</g>' +
+        '</g>' +
+      '</svg>' +
+      '<span class="mc-map-hint" id="mcMapHint">' + esc(cur.city_ko || '') + ' 으로 줌인 중…</span></div>' +
+      '<div class="mc-mapbtns"><button class="mc-btn" type="button" data-mczoom="all">🇺🇸 전체 지도 보기</button>' +
+      '<button class="mc-btn" type="button" data-mczoom="cur">📍 이번 화 지역</button></div>' +
       (cur.city_ko ? '<div class="mc-mapcard"><b>' + esc(cur.city_ko) + '</b>' +
         '<span>' + esc(cur.spot_ko || '') + '</span><p>' + esc(cur.summary_ko || '') + '</p>' +
         '<em>지금 화 · ' + esc(ep.label_ko || '') + '</em></div>' : '') +
@@ -563,6 +592,7 @@
   function placePins(root) {
     var svg = root.querySelector('.mc-mapsvg');
     if (!svg) return;
+    var taken = [];
     Array.prototype.forEach.call(svg.querySelectorAll('[data-mcmapgo]'), function (g) {
       var st = g.getAttribute('data-st');
       var path = svg.querySelector('.mc-states path[data-st="' + st + '"]');
@@ -573,8 +603,197 @@
       var fx = parseFloat(g.getAttribute('data-fx')) || 0.5;
       var fy = parseFloat(g.getAttribute('data-fy')) || 0.5;
       var x = b.x + b.width * fx, y = b.y + b.height * fy;
+      /* v8.76 — 같은 지점에 화가 겹치지 않게: 이미 놓인 핀과 가까우면 살짝 비켜 놓는다 */
+      var guard = 0;
+      while (guard++ < 26 && taken.some(function (q) { return Math.abs(q[0] - x) < 26 && Math.abs(q[1] - y) < 22; })) {
+        var ang = 2.399 * guard;                      /* 황금각 — 규칙적으로 퍼진다 */
+        x += Math.cos(ang) * 20;
+        y += Math.sin(ang) * 14;
+      }
+      taken.push([x, y]);
+      g.__pos = [x, y];
       g.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')');
     });
+  }
+
+  /* ======================================================================
+     v8.76 — 🗺️ 지역 탭 연출
+       · 들어가면 미국 전체 지도 → 그 화의 지역(동부/서부…)으로 부드럽게 줌인
+       · 이전 화 핀부터 짧은 시차로 톡톡 꽂히고(팅팅), 마지막에 현재 화 핀이 반짝반짝
+       · 아직 안 온 화 핀은 맨 뒤에 흐리게
+     ====================================================================== */
+  var MAPT = [];
+  function clearMapT() { for (var i = 0; i < MAPT.length; i++) clearTimeout(MAPT[i]); MAPT = []; }
+  function setVB(svg, vb) { svg.setAttribute('viewBox', vb.map(function (v) { return Math.round(v * 100) / 100; }).join(' ')); }
+  function baseVB(svg) {
+    var v = (svg.getAttribute('data-vb') || '0 0 340 208').trim().split(/\s+/).map(Number);
+    if (v.length !== 4 || !isFinite(v[2]) || !v[2]) return [0, 0, 340, 208];
+    return v;
+  }
+  function animateVB(svg, to, dur, done) {
+    var from = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+    if (from.length !== 4) from = baseVB(svg);
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    function step(t) {
+      var now = (window.performance && performance.now) ? t : Date.now();
+      var k = Math.min(1, Math.max(0, (now - t0) / dur));
+      var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      setVB(svg, [0, 1, 2, 3].map(function (i) { return from[i] + (to[i] - from[i]) * e; }));
+      if (k < 1) requestAnimationFrame(step); else if (done) done();
+    }
+    requestAnimationFrame(step);
+  }
+  function regionBox(svg, ep) {
+    var full = baseVB(svg);
+    var st = (ep.place || {}).st;
+    var p = st ? svg.querySelector('.mc-states path[data-st="' + st + '"]') : null;
+    var b = null;
+    if (p) { try { b = p.getBBox(); } catch (e) { b = null; } }
+    /* 이 화의 주(州) 경계 + 핀이 모두 들어오는 상자 */
+    var xs = [], ys = [];
+    if (b && b.width) { xs.push(b.x, b.x + b.width); ys.push(b.y, b.y + b.height); }
+    Array.prototype.forEach.call(svg.querySelectorAll('[data-mcmapgo]'), function (g) {
+      var pos = g.__pos;
+      if (pos) { xs.push(pos[0]); ys.push(pos[1]); }
+    });
+    if (!xs.length) return b && b.width ? [b.x - 40, b.y - 40, b.width + 80, b.height + 80] : null;
+    var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs);
+    var miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
+    var w = maxx - minx, h = maxy - miny;
+    var pad = Math.max(w, h) * 0.55 + 12;
+    var box = [minx - pad, miny - pad, w + pad * 2, h + pad * 2];
+    /* 너무 당겨서 확대하지 않는다 — 최소 창은 전체 지도의 34% */
+    var minW = full[2] * 0.34, minH = full[3] * 0.34;
+    if (box[2] < minW) { box[0] -= (minW - box[2]) / 2; box[2] = minW; }
+    if (box[3] < minH) { box[1] -= (minH - box[3]) / 2; box[3] = minH; }
+    if (box[2] > full[2]) { box[0] = full[0]; box[2] = full[2]; }
+    if (box[3] > full[3]) { box[1] = full[1]; box[3] = full[3]; }
+    if (box[0] < full[0]) box[0] = full[0];
+    if (box[1] < full[1]) box[1] = full[1];
+    if (box[0] + box[2] > full[0] + full[2]) box[0] = full[0] + full[2] - box[2];
+    if (box[1] + box[3] > full[1] + full[3]) box[1] = full[1] + full[3] - box[3];
+    return box;
+  }
+  /* 겹친 핀은 작은 원 위에 나눠 놓는다 — 같은 지점에 화가 겹치지 않게 */
+  function spreadPins(svg) {
+    var pins = Array.prototype.slice.call(svg.querySelectorAll('[data-mcmapgo]')).filter(function (g) { return !!g.__pos; });
+    var items = pins.map(function (g) { return { g: g, x: g.__pos[0], y: g.__pos[1], done: 0 }; });
+    items.forEach(function (it) {
+      if (it.done) return;
+      it.done = 1;
+      var grp = [it];
+      items.forEach(function (o) {
+        if (o.done) return;
+        if (Math.abs(o.x - it.x) < 26 && Math.abs(o.y - it.y) < 22) { grp.push(o); o.done = 1; }
+      });
+      if (grp.length < 2) return;
+      var cx = 0, cy = 0;
+      grp.forEach(function (g) { cx += g.x; cy += g.y; });
+      cx /= grp.length; cy /= grp.length;
+      var R = 14 + grp.length * 5;
+      grp.forEach(function (g, i) {
+        var a = -Math.PI / 2 + (i * 2 * Math.PI / grp.length);
+        var nx = cx + Math.cos(a) * R, ny = cy + Math.sin(a) * R * 0.82;
+        g.x = nx; g.y = ny;
+        g.g.__pos = [nx, ny];
+        g.g.setAttribute('transform', 'translate(' + nx.toFixed(2) + ' ' + ny.toFixed(2) + ')');
+      });
+    });
+  }
+  function mapIntro(root, ep) {
+    clearMapT();
+    var svg = root.querySelector('.mc-mapsvg');
+    if (!svg) return;
+    spreadPins(svg);
+    var full = baseVB(svg);
+    var pins = Array.prototype.slice.call(svg.querySelectorAll('[data-mcmapgo]'));
+    if (!pins.length) return;
+    pins.forEach(function (g) { g.classList.add('mc-off'); g.classList.remove('mc-pop', 'mc-ping'); });
+    setVB(svg, full);
+    var target = regionBox(svg, ep) || full;
+    var curNo = +(ep.no || 1);
+    var cur = pins.filter(function (g) { return g.getAttribute('data-cur') === '1'; })[0] || null;
+    var past = pins.filter(function (g) { return g !== cur && +g.getAttribute('data-no') < curNo; })
+      .sort(function (a, b) { return +a.getAttribute('data-no') - +b.getAttribute('data-no'); });
+    var future = pins.filter(function (g) { return g !== cur && +g.getAttribute('data-no') > curNo; });
+    MAPT.push(setTimeout(function () { animateVB(svg, target, 950); }, 200));
+    var t = 560;
+    past.forEach(function (g) {
+      MAPT.push(setTimeout(function () {
+        g.classList.remove('mc-off'); g.classList.add('mc-pop');
+      }, t));
+      t += 175;
+    });
+    if (cur) {
+      MAPT.push(setTimeout(function () {
+        cur.classList.remove('mc-off'); cur.classList.add('mc-pop');
+      }, t));
+      MAPT.push(setTimeout(function () {
+        cur.classList.add('mc-ping');
+        var hint = root.querySelector('#mcMapHint');
+        if (hint) hint.textContent = ((ep.place || {}).city_ko || '') + ' · ' + (ep.label_ko || '') + ' 핀';
+      }, t + 320));
+      t += 340;
+    }
+    future.forEach(function (g, i) {
+      MAPT.push(setTimeout(function () {
+        g.classList.remove('mc-off'); g.classList.add('mc-future');
+      }, t + 120 + i * 60));
+    });
+  }
+
+  /* ======================================================================
+     v8.76 — 🃏 보유 카드 3D 뒤집기 팝업 (인물 도감 상세 그대로)
+     ====================================================================== */
+  function codexByCard(c) {
+    var list = (D && D.codex) || [];
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i];
+      if (x.img && c.img && x.img === c.img) return x;
+      if (x.id && c.id && (c.id === x.id || c.id.indexOf(x.id) === 0)) return x;
+    }
+    return null;
+  }
+  function openCardPop(id) {
+    var c = cardOf(id);
+    if (!c) return;
+    var x = codexByCard(c) || {};
+    var ep = null, all = eps();
+    for (var i = 0; i < all.length; i++) if (+(all[i].no || 0) === +(c.from_ep || 0)) ep = all[i];
+    var mask = document.createElement('div');
+    mask.className = 'mc-flipmask';
+    mask.innerHTML =
+      '<div class="mc-flip" role="dialog" aria-modal="true" aria-label="' + esc(c.name_ko) + ' 카드">' +
+        '<button class="mc-flip-x" type="button" aria-label="닫기">✕</button>' +
+        '<div class="mc-flip-in">' +
+          '<div class="mc-flip-face mc-flip-front"><img src="' + esc(c.img) + '" alt=""></div>' +
+          '<div class="mc-flip-face mc-flip-back">' +
+            '<div class="mc-flip-ph"><img src="' + esc(c.img) + '" alt="' + esc(c.name_ko) + '"></div>' +
+            '<span class="mc-flip-rar">' + esc(c.rarity || '') + '</span>' +
+            '<div class="mc-flip-b">' +
+              '<h4>' + esc(x.name_ko || c.name_ko) + '</h4>' +
+              (x.name_en ? '<span class="en">' + esc(x.name_en) + '</span>' : '') +
+              (x.role_ko ? '<span class="role">' + esc(x.role_ko) + '</span>' : '') +
+              '<p>' + esc(x.bio_ko || c.sub_ko || '') + '</p>' +
+              ((x.tags && x.tags.length) ? '<div class="mc-flip-tags">' + x.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+              (ep ? '<p class="from">' + esc(ep.label_ko || '') + ' 「' + esc(ep.title_ko) + '」에서 해금</p>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(mask);
+    requestAnimationFrame(function () { mask.querySelector('.mc-flip').classList.add('open'); });
+    function close() {
+      var f = mask.querySelector('.mc-flip');
+      if (f) f.classList.remove('open');
+      setTimeout(function () { if (mask.parentNode) mask.parentNode.removeChild(mask); }, 300);
+      document.removeEventListener('keydown', onEsc);
+    }
+    function onEsc(e) { if (e.key === 'Escape') close(); }
+    mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+    var xb = mask.querySelector('.mc-flip-x');
+    if (xb) xb.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    document.addEventListener('keydown', onEsc);
   }
 
   /* ---------------------------------------------------------------- 시작 */
