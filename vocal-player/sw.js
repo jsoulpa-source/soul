@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.63 · 🎬 나기·이비 실제 AI 노래·춤 루프(발끝·머리 여백, 알파 WebM) · 💜💗 스페셜 보이·걸그룹 전용 무대 복원(v8.57 통짜 영상) · 무대 영상 가장자리 페이드 제거)
+/* 연호 스튜디오 — 서비스워커 (v8.63 r2 · 🎬 나기·이비 실제 AI 노래·춤 루프(발끝·머리 여백, 알파 WebM) · 🩰 로아 Roa (댄서) 독립 캐릭터(v8.61 이비 춤 캐릭터) · 💜💗 스페셜 보이·걸그룹 전용 무대 복원 · 무대 영상 페이드 제거)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.63-2026-12-10-nagi-ebi-ai-loops-group-stage';
+const CACHE = 'yh-studio-v8.63-r2-2026-12-10-roa2-dancer-ebi-headroom';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -96,6 +96,10 @@ const SINGERS = [
   'img/singers/ebi.webp',
   'img/singers/ebi-smile.webp',
   'img/singers/ebi-wink.webp',
+  /* v8.63 — 로아 Roa (댄서) : v8.61 이비 춤 캐릭터를 독립 등록 */
+  'img/singers/roa2.webp',
+  'img/singers/roa2-smile.webp',
+  'img/singers/roa2-wink.webp',
   'img/singers/girlgroup.webp',
   'img/singers/girlgroup-smile.webp',
   'img/singers/girlgroup-wink.webp',
@@ -117,6 +121,7 @@ const V852 = [
   'img/motion/snowquokka-loop.webm',
   /* v8.61 — 이비 · 그룹 루프 */
   'img/motion/ebi-loop.webm',
+  'img/motion/roa2-loop.webm',
   'img/motion/girlgroup-loop.webm',
   'img/motion/boygroup-loop.webm'
 ];

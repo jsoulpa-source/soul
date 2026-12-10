@@ -27900,7 +27900,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     seoyeon: 1, ren: 1, nagi: 1, marcus: 1, ace: 1, quokka: 1, miko: 1, mask: 1, guitar: 1,
     nova: 1, crt: 1, gumiho: 1, dokkaebi: 1,
     /* v8.61 — 쿼카 2종이 데일리에서 이든으로 보이던 문제 + 이비 · 그룹 */
-    quokkaf: 1, snowquokka: 1, ebi: 1, girlgroup: 1, boygroup: 1 };
+    quokkaf: 1, snowquokka: 1, ebi: 1, girlgroup: 1, boygroup: 1,
+    /* v8.63 — v8.61 이비의 춤 캐릭터를 「로아 Roa (댄서)」로 독립 등록 */
+    roa2: 1 };
   function charId() {
     /* v8.33 — 데일리도 '지금 고른 캐릭터'를 그대로 쓴다 (프로필에서 바꾼 캐릭터 포함) */
     if (S && S.char) return CHAR_IDS[S.char] ? S.char : 'eden';
@@ -27964,6 +27966,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     dokkaebi:{ k: 'bounce',  amp: 9,  dur: 0.78, sway: 6,  rot: 2.0 },  /* v8.52 두 꼬마가 콩콩 까부는 바운스 */
     /* v8.61 — 이비 · 그룹(영상이 꺼질 때의 CSS 폴백) */
     ebi:     { k: 'bob',     amp: 7,  dur: 0.86, sway: 7,  rot: 1.8 },
+    roa2:    { k: 'sway',    amp: 5,  dur: 1.10, sway: 8,  rot: 2.2 },  /* v8.63 댄서 출신 파워 스웨이 */
     girlgroup: { k: 'bounce', amp: 7, dur: 0.92, sway: 5, rot: 1.4 },
     boygroup:  { k: 'twist',  amp: 5, dur: 0.78, sway: 6, rot: 2.4 }
   };
@@ -28038,6 +28041,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     snowquokka: { mp4: 'img/motion/snowquokka-loop.mp4', webm: 'img/motion/snowquokka-loop.webm' },
     /* v8.61 — 이비 · 스페셜 그룹 (그룹은 네 명이 한 화면) */
     ebi: { mp4: 'img/motion/ebi-loop.mp4', webm: 'img/motion/ebi-loop.webm' },
+    /* v8.63 — v8.61 이비 춤 캐릭터를 「로아 Roa (댄서)」로 (위·좌우 여백 덧댄 루프) */
+    roa2: { mp4: 'img/motion/roa2-loop.mp4', webm: 'img/motion/roa2-loop.webm' },
     girlgroup: { mp4: 'img/motion/girlgroup-loop.mp4', webm: 'img/motion/girlgroup-loop.webm' },
     boygroup:  { mp4: 'img/motion/boygroup-loop.mp4',  webm: 'img/motion/boygroup-loop.webm' }
   };
@@ -34827,7 +34832,9 @@ document.addEventListener('click', function (e) {
     { id: 'quokkaf', name: '쿼카 리아 Quokka Lia', tag: '여자 쿼카 · 커플 듀엣',  img: 'img/singers/quokkaf.webp' },
     { id: 'snowquokka', name: '눈쿼카 Snowy', tag: '눈사람 탈 · 겨울 노래',  img: 'img/singers/snowquokka.webp' },
     /* v8.61 — 보라·실버 아이돌 「이비」 (v8.63 — 이비는 정현호 님 원본 그림으로 교체) */
-    { id: 'ebi', name: '이비 Ebi', tag: '보라·실버 아이돌', img: 'img/singers/ebi.webp' }
+    { id: 'ebi', name: '이비 Ebi', tag: '보라·실버 아이돌', img: 'img/singers/ebi.webp' },
+    /* v8.63 — v8.61 이비의 춤 캐릭터는 「로아 Roa (댄서)」로 독립 (정현호 님 요청) */
+    { id: 'roa2', name: '로아 Roa (댄서)', tag: '폭발적 에너지 · 메인 댄서 보컬', img: 'img/singers/roa2.webp' }
     /* v8.63 — 스페셜 그룹은 다시 「전용 무대」다(캐릭터 목록에서 뺀다). */
   ];
   /* v8.7 — 예전에 저장된 동물 아바타(호랑이 포함)는 모두 이든으로 잇는다 */
@@ -34951,6 +34958,9 @@ document.addEventListener('click', function (e) {
     ebi:    { flag: '🇰🇷', nat: '대한민국', age: '21세', from: '서울 → 연남동',
               pos: '메인 보컬 · 일렉트로 아이돌 팝 · 보라·실버 퍼포먼스',
               line: '보랏빛 조명이 켜지면, 실버 부츠 끝부터 박자를 맞춰요.' },
+    roa2:   { flag: '🇰🇷', nat: '대한민국', age: '22세', from: '연남동 → 무대',
+              pos: '메인 댄서 출신 보컬 · 폭발적인 에너지 · 파워 댄스',
+              line: '춤으로 먼저 무대를 뜨겁게 만든 뒤, 첫 소절로 객석의 숨을 멈추게 해요.' },
     girlgroup: { flag: '🇰🇷', nat: '대한민국', age: '20~23세', from: '연남동 → 무대',
               pos: '4인조 걸그룹 · 칼군무 · 하모니',
               line: '네 명의 발끝이 한 박자에 떨어지면 무대가 정확히 반으로 갈라져요.' },
@@ -39958,6 +39968,8 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
     mask: 'img/motion/mask-loop.webm', guitar: 'img/motion/guitar-loop.webm',
     /* v8.54 */
     quokkaf: 'img/motion/quokkaf-loop.webm', snowquokka: 'img/motion/snowquokka-loop.webm',
+    /* v8.63 — 로아 Roa (댄서) 홈 무대 */
+    roa2: 'img/motion/roa2-loop.webm',
     /* v8.61 */
     ebi: 'img/motion/ebi-loop.webm',
     girlgroup: 'img/motion/girlgroup-loop.webm', boygroup: 'img/motion/boygroup-loop.webm'
