@@ -35261,7 +35261,7 @@ document.addEventListener('click', function (e) {
       fit: { s: 0.9, x: 50, y: 90 },
       drone: { img: 'img/stages/boygroup.webp', s: 0.9, x: 50, y: 90 } },
     { id: 'girlgroup', em: '💗', name: '스페셜 걸그룹', price: 200, sp: 'girl',
-      d: '4인조 칼군무 · 통짜 무대 영상', img: 'img/stages/girlgroup.webp', plain: true,
+      d: '5인조 칼군무 · 통짜 무대 영상', img: 'img/stages/girlgroup.webp', plain: true,
       fit: { s: 0.9, x: 50, y: 90 },
       drone: { img: 'img/stages/girlgroup.webp', s: 0.9, x: 50, y: 90 } }
   ];
@@ -35948,8 +35948,8 @@ document.addEventListener('click', function (e) {
           '<span class="pf-sp-tag">' + sd.em + ' <em>' + esc(sd.name) + '</em></span>' +
           '<span class="pf-coin">🎬 내 무대</span>' +
         '</div>' +
-        '<div class="stg-chips"><span>💜 4인조</span><span>' + sd.em + ' ' + esc(sd.name) + '</span></div>' +
-        '<p class="stg-note">네 명이 한 화면에서 추는 <b>통짜 무대 영상</b>이에요. 줌·조명을 따로 얹지 않아 화면이 깔끔해요.</p>' +
+        '<div class="stg-chips"><span>' + (sd.sp === 'girl' ? '💗 5인조' : '💜 4인조') + '</span><span>' + sd.em + ' ' + esc(sd.name) + '</span></div>' +
+        '<p class="stg-note">' + (sd.sp === 'girl' ? '다섯 명' : '네 명') + '이 한 화면에서 추는 <b>통짜 무대 영상</b>이에요. 줌·조명을 따로 얹지 않아 화면이 깔끔해요.</p>' +
         '</div>';
     }
     var figs = band.map(function (b) {
