@@ -20568,7 +20568,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       AU.chordBus.gain.value = PD.mixChord() / 100;
       AU.bassBus.gain.value = PD.mixBass() / 100;
       AU.drumBus.gain.value = PD.mixDrum() / 100;
-      AU.guideBus.gain.value = PD.guideOn ? 1 : 0;
+      AU.guideBus.gain.value = guideGain();
       AU.tone.gain.value = (PD.mixWarm() - 50) / 12;
       [AU.vocalBus, AU.bandBus, AU.voiceBus, AU.bassBus, AU.drumBus, AU.guideBus].forEach(b => b.connect(AU.master));
       AU.chordBus.connect(AU.tone); AU.tone.connect(AU.master);
@@ -20677,6 +20677,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   PD.mixRev = () => val('pdSpace');
   PD.mixWarm = () => val('pdWarm');
   PD.mixLimit = () => val('pdMaster');
+  /* v8.68 — 가이드 멜로디 음량 (0~100%) · 4. 멜로디 녹음 팝업의 좌우 슬라이더 */
+  PD.guideVol = (PD.guideVol == null ? 70 : PD.guideVol);
+  function guideGain() { return PD.guideOn ? Math.max(0, Math.min(100, PD.guideVol)) / 100 : 0; }
 
   function applyMix() {
     if (!AU.ctx) return;
@@ -20686,7 +20689,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (AU.chordBus) AU.chordBus.gain.value = PD.mixChord() / 100;
     if (AU.bassBus) AU.bassBus.gain.value = PD.mixBass() / 100;
     if (AU.drumBus) AU.drumBus.gain.value = PD.mixDrum() / 100;
-    if (AU.guideBus) AU.guideBus.gain.value = PD.guideOn ? 1 : 0;
+    if (AU.guideBus) AU.guideBus.gain.value = guideGain();
     if (AU.tone) AU.tone.gain.value = (PD.mixWarm() - 50) / 12;
     AU.comp.threshold.value = -6 - PD.mixLimit() / 12;
     AU.comp.ratio.value = 3 + PD.mixLimit() / 25;
@@ -21836,7 +21839,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (bk) bk.hidden = !which;
     const t = $('#pdTopTitle'), s = $('#pdTopSub');
     if (t) t.textContent = which === 'compose' ? '🎼 작곡 체험' : which === 'cover' ? '🎨 자켓 앨범' : '🎛️ 프로듀싱';
-    if (s) s.textContent = which === 'compose' ? '5단계 · 가사 → 코드 → 멜로디 → 믹스 → 유통'
+    if (s) s.textContent = which === 'compose' ? '6단계 · 가사 → 코드 → 리듬 → 멜로디 → 믹스 → 유통'
       : which === 'cover' ? '1:1 커버 · 3000×3000 PNG' : '작곡 · 자켓 앨범';
     const body = $('.pd-body'); if (body) body.scrollTop = 0;
     if (which === 'cover') {
@@ -22313,6 +22316,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       live: () => ({ nodes: LIVE_AUDIO.size, timers: progTimers.length + pdTimers.length }),
       stop: () => { stopStudioAudio(); return { nodes: LIVE_AUDIO.size, timers: progTimers.length + pdTimers.length }; },
       mixPreset: k => { applyMixPreset(k); return { voice: PD.mixVoice(), drum: PD.mixDrum() }; },
+      /* v8.68 — 가이드 멜로디 음량 0~100% (4. 멜로디 녹음 팝업의 좌우 슬라이더) */
+      guideLevel: v => {
+        if (v != null) { PD.guideVol = Math.max(0, Math.min(100, +v)); if (PD.guideVol > 0) PD.guideOn = true; }
+        try { if (AU.guideBus) AU.guideBus.gain.value = guideGain(); } catch (e) { /* noop */ }
+        return PD.guideVol;
+      },
       recStart: () => recVoiceToggle(),
       recPlay: () => { const c = actx(); if (!c || !RECP.buf) return false; playVoiceBuf(c.currentTime + 0.05); return true; },
       lyricSync: () => ({
@@ -40945,7 +40954,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 <link rel="stylesheet" href="css/v836.css">
 <link rel="stylesheet" href="css/v838.css">
 <link rel="stylesheet" href="css/v840.css">
-<link rel="stylesheet" href="css/v844.css?v=868a">
+<link rel="stylesheet" href="css/v844.css?v=868b">
 <link rel="stylesheet" href="css/v845.css">
 <link rel="stylesheet" href="css/v846.css?v=849">
 <link rel="stylesheet" href="css/v850.css?v=850">
@@ -41425,7 +41434,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.62 — 🎢 비브라토 시범 음원 · 🎙️ 목소리 저장 · 🎼 작곡 3·4단계 · 🎵 내 곡 배경음 -->
 <link rel="stylesheet" href="css/v862.css?v=862a">
 <script src="js/lame.min.js?v=862a"></script>
-<script src="js/v862-compose.js?v=862a"></script>
+<script src="js/v862-compose.js?v=868b"></script>
 <script src="js/v862-vibrato.js?v=862a"></script>
 <script src="js/v862-voice.js?v=862a"></script>
 <script src="js/v862-home.js?v=862a"></script>
@@ -41433,10 +41442,10 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.64 — 🎢 비브라토 전면 개편 · 🎼 작곡 6단계(리듬 신설) · 자유연습실 이름 · 연구실 비번 유지 · 프로필 모션 -->
 <link rel="stylesheet" href="css/v864.css?v=864a">
 <script src="js/v864-vibrato.js?v=866a"></script>
-<script src="js/v864-compose.js?v=864a"></script>
-<script src="js/v864-ui.js?v=868a"></script>
+<script src="js/v864-compose.js?v=868b"></script>
+<script src="js/v864-ui.js?v=868b"></script>
 <!-- v8.65 — 🎮 캐릭터 셀렉트 연출 · 🎧 캐릭터별 등장 보이스 · 📊 상세 카드 5각 스탯 -->
-<link rel="stylesheet" href="css/v865.css?v=868a">
+<link rel="stylesheet" href="css/v865.css?v=868b">
 <script src="js/v865.js?v=865a"></script>
 <!-- v8.66 — 🎵 비브라토 표준음 A=440 · 🎧 등장 보이스 8명만(guitar·ace·fred 새 녹음) · 👤 내 프로필 무대 분신술 수정 -->
 <!-- v8.67 — 🐯 연남동 호랭이 리뉴얼(늠름한 호랑이 마스크 · 오버핏 후드티+회색 추리닝+하이탑 · 기본/미소/윙크) · 실제 AI 노래·춤 루프 교체 · 상세 카드 MBTI ENTJ -->
