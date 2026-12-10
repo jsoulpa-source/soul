@@ -58,7 +58,7 @@
   var F = {
     open: false, posts: [], idx: 0, scroll: null, audio: null, dur: 10,
     wantPlay: true, playing: false, raf: 0, dirty: false, sheetWatch: null, dev: null,
-    prog: 0, progT: 0, audioFor: null
+    prog: 0, progT: 0, scrollT: 0, audioFor: null
   };
 
   function store() { return (window.YHBoard && window.YHBoard.store) ? window.YHBoard.store : null; }
@@ -102,7 +102,9 @@
   function ensureDom() {
     var box = playBox();
     if (!box) return null;
-    if ($('#bfScroll', box)) return box;
+    /* 두 번째부터는 이미 만든 무대를 그대로 쓴다 — F.scroll 도 다시 물려 준다(닫을 때 비웠으므로) */
+    var had = $('#bfScroll', box);
+    if (had) { F.scroll = had; return box; }
     var wrap = document.createElement('div');
     wrap.className = 'bf';
     wrap.id = 'bf';
@@ -125,6 +127,7 @@
     F.scroll = $('#bfScroll', box);
 
     box.addEventListener('click', onClick);
+    box.addEventListener('pointerdown', retryPlay);
     F.scroll.addEventListener('scroll', onScroll, { passive: true });
     F.scroll.addEventListener('scrollend', function () { F.prog = 0; });
     $('#bfX', box).addEventListener('click', function () { close(); });
@@ -160,24 +163,31 @@
     try { if (window.YH_SFX && YH_SFX.play) YH_SFX.play('open'); } catch (e) { /* noop */ }
   }
 
+  /* 손으로 넘길 때 — 멈춘 뒤에 그 편을 켠다 (지나가는 편의 소리가 잇달아 나지 않게) */
   function onScroll() {
-    if (F.raf) return;
-    F.raf = requestAnimationFrame(function () {
-      F.raf = 0;
-      if (!F.open || !F.scroll) return;
-      if (F.prog) return;                 /* 프로그램이 넘기는 중 — onScroll 로 두 번 켜지 않게 */
+    if (!F.open || !F.scroll || F.prog) return;
+    clearTimeout(F.scrollT);
+    F.scrollT = setTimeout(function () {
+      if (!F.open || !F.scroll || F.prog) return;
       var H = F.scroll.clientHeight || 1;
       var i = Math.round(F.scroll.scrollTop / H);
       i = Math.max(0, Math.min(F.posts.length - 1, i));
       if (i !== F.idx) setActive(i, false);
       paintCount();
-    });
+    }, 110);
+  }
+  /* 소리가 막혔을 때(자동재생 정책) — 다음 손짓에서 한 번 더 재생을 시도한다 */
+  function retryPlay() {
+    if (!F.wantPlay || !F.audio || !F.audio.paused) return;
+    var pr = F.audio.play();
+    if (pr && pr.then) pr.then(function () { F.playing = true; paintTg(); }).catch(function () { });
+    else { F.playing = true; paintTg(); }
   }
 
   function setActive(i, first) {
     if (!first && i !== F.idx) F.wantPlay = true;   /* 넘기면 새 편은 다시 재생 */
     F.idx = i;
-    var slides = $$('.bf-slide', F.scroll);
+    var slides = $$('.bf-slide', F.scroll || document);
     slides.forEach(function (s, k) {
       var v = s.querySelector('video');
       if (k === i) {
