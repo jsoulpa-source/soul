@@ -674,21 +674,30 @@
     if (box[1] + box[3] > full[1] + full[3]) box[1] = full[1] + full[3] - box[3];
     return box;
   }
-  /* 겹친 핀을 황금각으로 비켜 놓는다 — 지도 연출 직전에 한 번 더 확실하게 */
+  /* 겹친 핀은 작은 원 위에 나눠 놓는다 — 같은 지점에 화가 겹치지 않게 */
   function spreadPins(svg) {
-    var taken = [];
-    Array.prototype.forEach.call(svg.querySelectorAll('[data-mcmapgo]'), function (g) {
-      var pos = g.__pos;
-      if (!pos) return;
-      var x = pos[0], y = pos[1], guard = 0;
-      while (guard++ < 26 && taken.some(function (q) { return Math.abs(q[0] - x) < 26 && Math.abs(q[1] - y) < 22; })) {
-        var ang = 2.399 * guard;
-        x += Math.cos(ang) * 20;
-        y += Math.sin(ang) * 14;
-      }
-      taken.push([x, y]);
-      g.__pos = [x, y];
-      g.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')');
+    var pins = Array.prototype.slice.call(svg.querySelectorAll('[data-mcmapgo]')).filter(function (g) { return !!g.__pos; });
+    var items = pins.map(function (g) { return { g: g, x: g.__pos[0], y: g.__pos[1], done: 0 }; });
+    items.forEach(function (it) {
+      if (it.done) return;
+      it.done = 1;
+      var grp = [it];
+      items.forEach(function (o) {
+        if (o.done) return;
+        if (Math.abs(o.x - it.x) < 26 && Math.abs(o.y - it.y) < 22) { grp.push(o); o.done = 1; }
+      });
+      if (grp.length < 2) return;
+      var cx = 0, cy = 0;
+      grp.forEach(function (g) { cx += g.x; cy += g.y; });
+      cx /= grp.length; cy /= grp.length;
+      var R = 14 + grp.length * 5;
+      grp.forEach(function (g, i) {
+        var a = -Math.PI / 2 + (i * 2 * Math.PI / grp.length);
+        var nx = cx + Math.cos(a) * R, ny = cy + Math.sin(a) * R * 0.82;
+        g.x = nx; g.y = ny;
+        g.g.__pos = [nx, ny];
+        g.g.setAttribute('transform', 'translate(' + nx.toFixed(2) + ' ' + ny.toFixed(2) + ')');
+      });
     });
   }
   function mapIntro(root, ep) {
