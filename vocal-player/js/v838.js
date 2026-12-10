@@ -273,8 +273,11 @@
         var next = !isOn();
         setOn(next);
         if (next) {
-          var p = pair();
-          if (!p.length) setPair([curId()]);
+          /* v8.78 — 「듀엣」을 누르면 기존에 골라 둔 두 사람은 모두 취소되고 0/2 에서
+             새로 두 명을 고른다 (정현호 님 요청). 예전에는 지금 캐릭터 한 명이
+             자동으로 1/2 로 남아 있었다. */
+          setPair([]);
+          try { if (window.YH873 && YH873.close) YH873.close(); } catch (er) { /* noop */ }
         }
         paintToggle();
         apply();

@@ -27,27 +27,31 @@
 .duet-slot { contain: layout style !important; }
 
 /* ==========================================================================
-   ② 위가 잘린 캐릭터 — 카드 프레임에서 머리끝을 감춘다
-      (그림 자체의 위 여백이 0이라, 카드 안에서 잘린 선이 보이던 것)
+   ② 위아래가 잘리지 않게 — v8.77 의 확대(scale 1.13)는 오히려 더 잘랐다
+      · v8.77 은 그린 그림 윗변에 닿은 머리끝을 프레임 밖으로 밀어 숨기려고
+        카드 그림을 13% 키우고 4% 위로 올렸다. 그 때문에 로아·쿼카 리아·눈쿼카·
+        아리의 머리(모자·리본·헤어라인)가 카드 위에서 더 크게 잘렸다.
+      · v8.78 은 확대를 걷어내고, 어떤 프레임도 그림을 자르지 않게 한다.
+        (그림은 늘 object-fit: contain + 아래 기준 · 프레임은 overflow: visible)
    ========================================================================== */
-.chr-cell .ci { overflow: hidden; }
-.story-card .sc-av { overflow: hidden; }
-.chr-cell[data-char="roa"] .ci img,
-.chr-cell[data-char="quokkaf"] .ci img,
-.chr-cell[data-char="snowquokka"] .ci img,
-.chr-cell[data-char="roa2"] .ci img {
-  scale: 1.13;
-  translate: 0 -4%;
+.chr-cell .ci { overflow: visible !important; }
+.story-card .sc-av { overflow: visible !important; }
+.chr-cell .ci .chr img,
+.story-card .sc-av img {
+  scale: none !important;
+  translate: none !important;
   transform-origin: 50% 100%;
+  object-fit: contain !important;
+  object-position: 50% 100% !important;
 }
-.story-card .sc-av img { transform-origin: 50% 100%; }
-.story-card[data-char="roa"] .sc-av img,
-.story-card[data-char="quokkaf"] .sc-av img,
-.story-card[data-char="snowquokka"] .sc-av img,
-.story-card[data-char="roa2"] .sc-av img {
-  scale: 1.13;
-  translate: 0 -4%;
-}
+/* 그림 가장자리에 몸이 닿는 세 명 — 카드 안에서 위·좌우로 1px 도 잘리지 않도록
+   프레임에 안쪽 여유를 조금 준다 */
+.chr-cell[data-char="quokkaf"] .ci,
+.chr-cell[data-char="snowquokka"] .ci,
+.chr-cell[data-char="roa2"] .ci { padding: 2px 3px 0 !important; }
+.story-card[data-char="quokkaf"] .sc-av,
+.story-card[data-char="snowquokka"] .sc-av,
+.story-card[data-char="roa2"] .sc-av { padding: 2px 3px 0 !important; }
 
 /* ==========================================================================
    ③ 랩 박자 훈련소 — 🧱 힙합 그래피티 스킨

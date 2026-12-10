@@ -1,0 +1,71 @@
+/* ==========================================================================
+   연호 스튜디오 v8.78 — 🎬 듀엣 미리보기 잔상 제거 · ⏹ 화음 및 기교 정지 버튼
+   ========================================================================== */
+
+/* ==========================================================================
+   ① 🎬 듀엣 미리보기 카드 — 영상이 뜨면 그 아래 정지 그림을 감춘다
+      · 카드 1번(왼쪽) 뒤로 상체 그림(-smile)이 겹쳐 '잔상'처럼 보이던 문제
+      · 영상이 없는 캐릭터는 그대로 정지 그림이 보인다 (has-vid 가 안 붙는다)
+   ========================================================================== */
+.dpr-fig.has-vid > img { opacity: 0 !important; }
+.dpr-fig > img { transition: opacity .16s linear; }
+
+/* ==========================================================================
+   ①-2 상세 카드 — 아리(roa2)도 전신을 다 보여 준다
+      · v8.65 는 꼬마도깨비·쿼카·눈쿼카·기타만 '통째로 상자 안에' 넣고
+        아리는 사람 비율 확대(190%)로 당겼다 → 키 큰 아리는 머리끝과 발이 잘렸다.
+      · 넣어 두는 방식(contain)이면 위·아래·좌우 어느 곳도 자르지 않는다.
+   ========================================================================== */
+.cpick-fig img[data-pk="roa2"] {
+  left: 0 !important; top: 0 !important;
+  width: 100% !important; height: 100% !important;
+  object-fit: contain !important;
+  object-position: 50% 100% !important;
+}
+
+/* ==========================================================================
+   ② ⏹ 정지 — 화음 및 기교(기준음 · 3·5도 · 코드 · 멜리즈마 · 비브라토)
+      · 재생 중이면 또렷하게, 조용하면 흐리게 (누르면 그 자리에서 멈춘다)
+   ========================================================================== */
+.hx-stoprow {
+  display: flex; justify-content: center; margin: 6px 0 2px;
+}
+.hx-btn.hx-stop {
+  min-height: 40px; padding: 0 16px; border-radius: 12px;
+  font-size: 13px; font-weight: 900; letter-spacing: -.02em;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .06);
+  color: #cfc3ea;
+}
+html[data-theme="light"] .hx-btn.hx-stop {
+  border-color: #e3d7f4; background: #f7f2ff; color: #6b5a8a;
+}
+.hx-btn.hx-stop:active { transform: scale(.98); }
+.hx-btn.hx-stop.on {
+  border-color: #e7c477; color: #2a1d05;
+  background: linear-gradient(150deg, #fbe9b8, #e2bf6a 70%, #cfa64f);
+  box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .9), 0 0 0 3px rgba(231, 196, 119, .16);
+}
+html[data-theme="vip"] .hx-btn.hx-stop.on,
+html[data-theme="dark"] .hx-btn.hx-stop.on { color: #2a1d05; }
+
+/* 상단 고정 정지 버튼 — 화면 어디에 있든 손 닿는 자리 */.rt-pill.hx-stop-top {
+  display: inline-flex; align-items: center; gap: 5px;
+  opacity: .55; transition: opacity .15s linear, transform .12s ease;
+}
+.rt-pill.hx-stop-top.on { opacity: 1; border-color: #e7c477; color: #f3d795; }
+html[data-theme="light"] .rt-pill.hx-stop-top.on { color: #8a6420; }
+.rt-pill.hx-stop-top:active { transform: scale(.97); }
+.rt-pill.hx-stop-top b { font-weight: 900; }
+
+/* 재생 중인 버튼을 한 번 더 누르면 정지 — 그 순간만 살짝 표시 */
+.hx-btn.stopped-hit, .hx-mel.stopped-hit, .hx-opt.stopped-hit {
+   animation: hxStopHit .3s ease-out both;
+}
+@keyframes hxStopHit {
+  0% { box-shadow: 0 0 0 0 rgba(231, 196, 119, .55); }
+  100% { box-shadow: 0 0 0 8px rgba(231, 196, 119, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-btn.stopped-hit, .hx-mel.stopped-hit, .hx-opt.stopped-hit { animation: none; }
+}

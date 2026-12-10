@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
+<meta name="build" content="v8.78-2026-12-11-duet-reset-preview-ghost-girlgroup-sound-charcut-chord-stop">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18723,6 +18723,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     });
     for (let i = 1; i <= 6; i++) { const p = $('#hxP' + i); if (p) p.hidden = (i !== n); }
     const meter = $('#hxMeter'); if (meter) meter.setAttribute('data-st', String(n));
+    /* v8.78 — 단계를 옮기면 지금 울리던 화음·멜리즈마·비브라토 소리와
+       예약해 둔 타이머(차례로 쌓기)를 무조건 즉시 끊는다. */
+    try { clearSeq(); stopHarmonyAudio(); } catch (e) { /* noop */ }
+    try { if (window.YH_AUDIO_KILL) window.YH_AUDIO_KILL(); } catch (e) { /* noop */ }
     holdStop();
     if (n !== 4) { backStop(); recStop(); }
     paintTarget();
@@ -20366,6 +20370,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     window.VP = window.VP || {};
     VP.harmony = {
       open, hide,
+      /* v8.78 — 화면 밖에서도 화음·멜리즈마 소리를 바로 끊을 수 있게 */
+      stop: () => { stopAll(); return true; },
       step: n => setStep(n),
       state: () => ({
         step: H.step, root: H.root, interval: H.interval, chord: H.chord,
@@ -35789,6 +35795,20 @@ document.addEventListener('click', function (e) {
   function stageDef() {
     return findIn(STAGE_LIST, SDB.eq.stage) || STAGE_LIST[0];
   }
+  /* v8.78 — 스페셜 그룹 무대에 서기 바로 전의 무대를 기억한다.
+     그 무대에 서 있는 동안 일반 캐릭터를 고르면 기억해 둔 배경으로 돌아간다. */
+  var PREV_STAGE_KEY = 'yhPrevStageV878';
+  function savePrevStageV878() {
+    var cur = findIn(STAGE_LIST, SDB.eq.stage);
+    if (!cur || cur.sp) return;
+    try { localStorage.setItem(PREV_STAGE_KEY, cur.id); } catch (e) { /* noop */ }
+  }
+  function prevStageV878() {
+    var id = '';
+    try { id = localStorage.getItem(PREV_STAGE_KEY) || ''; } catch (e) { id = ''; }
+    var it = findIn(STAGE_LIST, id);
+    return (it && !it.sp) ? it.id : 'yeonnam';
+  }
   function lightDef() { return findIn(LIGHT_LIST, SDB.eq.light) || LIGHT_LIST[0]; }
   /* v8.6 · 무대 배경 변수 — 일반 사진 + 🛸 드론샷 원경 사진과 인물 크기 */
   function droneOf(sd) {
@@ -36213,8 +36233,18 @@ document.addEventListener('click', function (e) {
     var cards = el.querySelectorAll('.dpr-pick');
     /* 움직임 영상 */
     Array.prototype.forEach.call(el.querySelectorAll('.dpr-fig video'), function (v) {
-      v.addEventListener('playing', function () { v.classList.add('on'); });
-      v.addEventListener('error', function () { try { v.remove(); } catch (e2) { /* noop */ } });
+      /* v8.78 — 영상이 뜨면 그 아래 정지 그림(-smile 상체)은 감춘다.
+         둘을 같이 두면 카드 1번 뒤로 다른 그림(잔상)이 겹쳐 보였다. */
+      v.addEventListener('playing', function () {
+        v.classList.add('on');
+        var fig = v.closest ? v.closest('.dpr-fig') : null;
+        if (fig) fig.classList.add('has-vid');
+      });
+      v.addEventListener('error', function () {
+        try { v.remove(); } catch (e2) { /* noop */ }
+        var fig = v.closest ? v.closest('.dpr-fig') : null;
+        if (fig) fig.classList.remove('has-vid');
+      });
       try { v.load(); } catch (e2) { /* noop */ }
       var pr = v.play(); if (pr && pr.catch) pr.catch(function () { /* noop */ });
     });
@@ -36259,6 +36289,15 @@ document.addEventListener('click', function (e) {
     } catch (e) { /* noop */ }
     try { if (window.__DLV9 && window.__DLV9.setChar) window.__DLV9.setChar(p.av); } catch (e) { /* noop */ }
     try { if (window.YH_MOTION_SYNC) window.YH_MOTION_SYNC(); } catch (e) { /* noop */ }
+    /* v8.78 — 스페셜 걸그룹·보이그룹 무대 위에서 일반 캐릭터를 고르면
+       그 무대는 자동으로 해제되고, 기억해 둔 원래 배경에서 새 캐릭터가 춤춘다. */
+    try {
+      var sdx = stageDef();
+      if (sdx && sdx.sp) {
+        SDB.eq.stage = prevStageV878();
+        saveShop();
+      }
+    } catch (e) { /* noop */ }
     paint();
     if (MODAL === 'char') {
       refreshModal();
@@ -36831,6 +36870,7 @@ document.addEventListener('click', function (e) {
     if (kind === 'member') {
       if (SDB.eq.members.length < 5) SDB.eq.members.push(id);
     } else {
+      if (kind === 'stage') savePrevStageV878();
       SDB.eq[kind] = id;
     }
     saveShop();
@@ -36845,6 +36885,7 @@ document.addEventListener('click', function (e) {
       if (SDB.eq.members.length >= 5) { toast('무대에는 5명까지 설 수 있어요'); return; }
       SDB.eq.members.push(id);
     } else {
+      if (kind === 'stage') savePrevStageV878();
       SDB.eq[kind] = id;
     }
     saveShop();
@@ -40961,7 +41002,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 <!-- ===================== v8.35 · 읽을거리 · 신문 · 심화 리듬 (동작) ===================== -->
 <script src="js/worldpop-newspaper.js"></script>
 <script src="js/v836.js?v=866a"></script>
-<script src="js/v838.js?v=873"></script>
+<script src="js/v838.js?v=878a"></script>
 <script src="js/v844.js"></script>
 <script>
 /* =====================================================================
@@ -42086,7 +42127,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v864-ui.js?v=873"></script>
 <!-- v8.65 — 🎮 캐릭터 셀렉트 연출 · 🎧 캐릭터별 등장 보이스 · 📊 상세 카드 5각 스탯 -->
 <link rel="stylesheet" href="css/v865.css?v=868b">
-<script src="js/v865.js?v=865a"></script>
+<script src="js/v865.js?v=878a"></script>
 <!-- v8.70 — 🚫 부팅 자동 재생 차단 · 🎨 질감(무대 안쪽만 제외) · 5모드 가독성 · 🖼️ 상세 카드 @2x · 🧵 프로필 스티치 · 🎹 스타일 고르기 분리 -->
 <!-- v8.71 — 🐯 연남동 호랭이 3차: v8.67 탄탄한 얼굴·몸 그대로 · 머리만 살짝 크게 · 회색 후드+회색 추리닝 셋업 · 가슴 YH STUDIO · 새 AI 노래·춤 루프 -->
 <link rel="stylesheet" href="css/v870.css?v=870c">
@@ -42107,10 +42148,13 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v875.js?v=875h"></script>
 <!-- v8.76 — 🔇 「다음」이면 소리 즉시 정지 · 🥁 리듬 2장르 듣고찍기 · 🎵 화음 보기 4개 다시 듣기 -->
 <link rel="stylesheet" href="css/v876.css?v=876c">
-<script src="js/v876.js?v=876b"></script>
+<script src="js/v876.js?v=878a"></script>
 <!-- v8.77 — 🎨 캐릭터 발끝 바닥 정렬 · 로아·쿼카 리아·눈쿼카·아리 잘림 보완 · 나나세/홍총망총/이비 EVIE · 기본 캐릭터 연남동 호랭이 · 🥁 랩 박자 훈련소 힙합 그래피티 스킨 -->
-<link rel="stylesheet" href="css/v877.css?v=877a">
+<link rel="stylesheet" href="css/v877.css?v=878a">
 <script src="js/v877.js?v=877a"></script>
+<!-- v8.78 — 🎬 듀엣 미리보기 잔상 제거 · 🔁 듀엣 버튼은 0/2부터 · 🔊 걸그룹 무대 소리(따로 뽑은 비트) · 🎤 일반 캐릭터 선택 시 스페셜 무대 해제 · ✂️ 쿼카 리아·눈쿼카·아리 잘림 복구 · ⏹ 화음 및 기교 정지 + 화면 이동 시 즉시 정지 -->
+<link rel="stylesheet" href="css/v878.css?v=878a">
+<script src="js/v878.js?v=878a"></script>
 </body>
 </html>
 
