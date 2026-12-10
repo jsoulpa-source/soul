@@ -8228,7 +8228,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.66</span>
+      <span class="buildtag" id="buildTag">v8.67</span>
     </div>
   </header>
 
@@ -34816,7 +34816,7 @@ document.addEventListener('click', function (e) {
     /* v8.43 — 새 싱어 3종 (행복한 쿼카 · 2D 아이돌 · 괴짜 마스크 — v8.66 '연남동 호랭이') */
     { id: 'quokka', name: '쿼카 Quokka', tag: '행복 전도사 보컬',      img: 'img/singers/quokka.webp' },
     { id: 'miko',   name: '미코 Miko',   tag: '2D 아이돌 보컬',        img: 'img/singers/miko.webp' },
-    { id: 'mask',   name: '연남동 호랭이', tag: '호랭이 마스크 괴짜 보컬',  img: 'img/singers/mask.webp' },
+    { id: 'mask',   name: '연남동 호랭이', tag: '호랭이 마스크 보컬',  img: 'img/singers/mask.webp' },
     /* v8.43 — 앉아서 기타 치며 노래하는 백발 아저씨 */
     { id: 'guitar', name: '그랜트 Grant', tag: '어쿠스틱 포크 보컬',    img: 'img/singers/guitar.webp' },
     /* v8.50 — 새 싱어 4종 */
@@ -34851,8 +34851,8 @@ document.addEventListener('click', function (e) {
   /* v8.38 — 캐릭터 고르기 카드에서는 살짝 웃는 표정 컷을 보여 준다 */
   function chrImgSmile(id, cls) {
     var c = charOf(id);
-    return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="img/singers/' + id + '-smile.webp?v=863"' +
-      ' srcset="img/singers/' + id + '-smile@2x.webp?v=863 2x" alt="' + esc(c.name) + '" decoding="async"></span>';
+    return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="img/singers/' + id + '-smile.webp?v=867"' +
+      ' srcset="img/singers/' + id + '-smile@2x.webp?v=867 2x" alt="' + esc(c.name) + '" decoding="async"></span>';
   }
 
   /* 🎸 밴드 멤버 5명 */
@@ -34944,9 +34944,9 @@ document.addEventListener('click', function (e) {
               line: '의자에 앉아 기타를 치면, 노래가 먼저 방 안을 채워요.',
               mbti: 'ISFP', st: [86, 72, 84, 80, 60] },
     mask:   { flag: '🇰🇷', nat: '대한민국', age: '??', from: '연남동 지하 연습실',
-              pos: '메인 보컬 · 괴짜 퍼포먼스 · 즉흥 스캣',
-              line: '가면에 그린 눈으로도 관객을 한 명씩 찾아내요.',
-              mbti: 'ENTP', st: [72, 80, 78, 54, 95] },
+              pos: '메인 보컬 · 호랑이 마스크 퍼포먼스 · 즉흥 스캣',
+              line: '가면 너머 눈빛만으로도 관객을 한 명씩 찾아내요.',
+              mbti: 'ENTJ', st: [72, 80, 78, 54, 95] },
     /* v8.50 — 새 싱어 4종 */
     nova:   { flag: '🪐', nat: '화성', age: '??', from: '화성 올림푸스 몬스',
               pos: '메인 보컬 · 우주 오페라 · 홀로그램 공명',
@@ -35631,7 +35631,7 @@ document.addEventListener('click', function (e) {
     el.innerHTML = '<div class="cpick-card" role="dialog" aria-modal="true" aria-label="' + esc(c.name) + ' 미리보기">' +
       '<div class="cpick-hd"><b>🎤 ' + esc(c.name) + '</b><button class="cpick-x" type="button" aria-label="닫기">✕</button></div>' +
       '<div class="cpick-body">' +
-        '<div class="cpick-fig"><img src="img/singers/' + cid + '-smile.webp?v=863" srcset="img/singers/' + cid + '-smile@2x.webp?v=863 2x" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체"><i aria-hidden="true"></i></div>' +
+        '<div class="cpick-fig"><img src="img/singers/' + cid + '-smile.webp?v=867" srcset="img/singers/' + cid + '-smile@2x.webp?v=867 2x" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체"><i aria-hidden="true"></i></div>' +
         '<div class="cpick-side"><span class="crs-ttl">캐릭터 스탯</span>' + radarSvg(cid) + '</div>' +
         '<div class="cpick-tx"><b>' + esc(c.name) + '</b><span>' + esc(c.tag) + '</span>' + meta +
           (st ? '<p>' + esc(st.pos) + '</p><p class="ln">“' + esc(st.line) + '”</p>' : '') + '</div>' +
@@ -41420,6 +41420,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <link rel="stylesheet" href="css/v865.css?v=865a">
 <script src="js/v865.js?v=865a"></script>
 <!-- v8.66 — 🎵 비브라토 표준음 A=440 · 🎧 등장 보이스 8명만(guitar·ace·fred 새 녹음) · 👤 내 프로필 무대 분신술 수정 -->
+<!-- v8.67 — 🐯 연남동 호랭이 리뉴얼(늠름한 호랑이 마스크 · 오버핏 후드티+회색 추리닝+하이탑 · 기본/미소/윙크) · 실제 AI 노래·춤 루프 교체 · 상세 카드 MBTI ENTJ -->
 </body>
 </html>
 
