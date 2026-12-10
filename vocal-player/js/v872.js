@@ -23,6 +23,19 @@
     return !h || h.hidden || document.hidden;
   }
 
+  /* 팝업(풀 밴드 무대·샵·상세 카드·컬러 모드 시트 …)이 무대 위를 덮고 있으면
+     홈 영상은 멈춘다 — 안 그러면 같은 영상이 팝업과 홈에서 두 번 들린다. */
+  function covered() {
+    var st = stage();
+    if (!st) return false;
+    var r = st.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    try {
+      var el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !(el && (st === el || st.contains(el)));
+    } catch (e) { return false; }
+  }
+
   function sleep() {
     var st = stage();
     if (!st) return;
@@ -53,8 +66,8 @@
     try {
       var st = stage();
       if (!st) return;
-      if (away()) {
-        /* 홈이 가려졌는데 (프로필·다른 화면·탭) 그룹 영상이 되살아나 있으면 다시 잠재운다.
+      if (away() || covered()) {
+        /* 홈이 가려졌는데 (프로필·다른 화면·팝업·탭) 그룹 영상이 되살아나 있으면 다시 잠재운다.
            syncHomeStage 가 홈을 다시 그리면 영상과 .pf-sp 가 돌아오므로 매번 확인한다. */
         if (st.classList.contains('pf-sp') || st.querySelector('.pf-spvid')) sleep();
       } else {
