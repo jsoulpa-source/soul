@@ -174,7 +174,7 @@
   function playStraight() {
     if (ST.busy) return false;
     playFile(straightFile());
-    setTx('🔊 비브라토 없는 <b>' + NOTES[ST.note].ko + '</b> 직선음 — 흔들리지 않는 ‘아—’');
+    setTx('🔊 비브라토 없는 <b>' + NOTES[ST.note].ko + '</b> 직선음 — 곧게 내는 ‘아—’');
     return true;
   }
   /* ② 속도별 비브라토 시범만 듣기 */
