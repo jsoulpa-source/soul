@@ -15,9 +15,11 @@
   window.__YH876 = 1;
 
   var LIVE = [];
+  window.__YH876_STAT = { made: 0, killed: 0 };   /* 검수용 — 만든 소리 수 / 한 번에 끈 소리 수 */
   function track(node) {
     try {
       LIVE.push(node);
+      window.__YH876_STAT.made++;
       if (LIVE.length > 600) LIVE.splice(0, LIVE.length - 600);   /* 오래된 것부터 버린다 */
       node.addEventListener('ended', function () {
         var i = LIVE.indexOf(node);
@@ -51,6 +53,7 @@
     var list = LIVE.slice();
     LIVE.length = 0;
     for (var i = 0; i < list.length; i++) { stopNode(list[i]); n++; }
+    window.__YH876_STAT.killed += n;
     /* <audio> 재생 중인 것 */
     try {
       var auds = document.querySelectorAll('audio');

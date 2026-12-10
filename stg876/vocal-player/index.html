@@ -26199,6 +26199,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   function openPlay() { $('#dlV9Play').hidden = false; }
   function closePlay() {
+    try { stopTapRun(); } catch (e) { /* noop */ }
     try { if (window.YH_RHYTHM_STOP) window.YH_RHYTHM_STOP(); } catch (e) { /* noop */ }
     stopMic(true);
     Q.on = false; Q.cur = null;
@@ -26763,7 +26764,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (q.type === 'quality') return optHtml(q, '🎶 듣고 화음 이름 맞히기', '장3 · 단3 · 세븐스(7th)', '화음이 하나씩 쌓여 울려요');
     if (q.type === 'code') return optHtml(q, '🎹 듣고 코드 이름 맞히기', '근음 + 화음 종류', '근음과 화음 종류를 함께 들어요');
     if (q.type === 'missing') return optHtml(q, '🔍 빠진 음 찾기', '구성음 하나가 빠져 있어요', '들린 음을 하나씩 짚어 보세요');
-    if (q.type === 'genre') return optHtml(q, '🥁 장르 맞히기', '킥 · 스네어 · 하이햇', '두 마디를 듣고 골라요');
+    if (q.type === 'genre') return optHtml(q, '🥁 장르 맞히기', (q.listenDry ? '킥 · 스네어만' : '킥 · 스네어 · 하이햇'), '두 마디를 듣고 골라요');
     if (q.type === 'vquiz') return optHtml(q, '🎤 발성 상식', '하나를 골라요', '');
     if (q.type === 'wquiz') { q.listen = false; return optHtml(q, '🌍 세계관 퀴즈', q.world.mh ? ('음악사 · ' + q.world.mhLabel) : (q.world.level + ' · Day ' + q.world.day), ''); }
     if (q.type === 'scolor') return optHtml(q, '🎙️ 어느 동굴이 두꺼울까', '가수 목소리를 듣고', '들어 보고 골라요');
@@ -28679,8 +28680,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     paintAxes();
   }
   /* ------------------------------------------------------------------ 문제 */
+  /* v8.76 — 리듬 채점 타이머·떨어지는 노트를 즉시 멈춘다 (다음 버튼) */
+  function stopTapRun() {
+    TAP.live = false; TAP.demo = false; TAP.on = false;
+    if (TAP.raf) { cancelAnimationFrame(TAP.raf); TAP.raf = 0; }
+    TAP.notes = []; TAP.taps = [];
+    var cd = $('#qzCd'); if (cd) cd.style.opacity = '0';
+    var jd = $('#qzJudge'); if (jd) jd.style.opacity = '0';
+  }
   function nextQuestion() {
     /* v8.76 — 「다음 문제」를 누르면 지금 나오고 있던 리듬·비트·화음·타이머는 무조건 즉시 정지 */
+    try { stopTapRun(); } catch (e) { /* noop */ }
     try { if (window.YH_RHYTHM_STOP) window.YH_RHYTHM_STOP(); } catch (e) { /* noop */ }
     stopMic(true);
     Q.busy = false;
@@ -29105,6 +29115,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   function finishAxis() {
+    try { stopTapRun(); } catch (e) { /* noop */ }
     try { if (window.YH_RHYTHM_STOP) window.YH_RHYTHM_STOP(); } catch (e) { /* noop */ }
     stopMic(true);
     var ax = AXES.filter(function (x) { return x.id === Q.axis; })[0] || { name: '', em: '' };
@@ -31620,7 +31631,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <button class="rap-world" type="button" data-rfl="legends" style="margin-top:6px">
           <span class="em" aria-hidden="true">🎤</span>
           <div><b>레전드 아티스트</b>
-            <span>나스 · 투팍 · BIG · 에미넴 · 켄드릭 … 타이거 JK · 빈지노 · 루피</span></div>
+            <span>나스 · 투팍 · BIG · 에미넴 · 켄드릭 … 타이거 JK · 다듀 · 이센스 · 빈지노 · 루피</span></div>
           <span class="go">열기 →</span>
         </button>
 
@@ -33834,7 +33845,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!s) return;
     if (S.view === 'test') s.textContent = '사전 레벨 판정 테스트 · 1분 30초';
     else if (S.view === 'world') s.textContent = '힙합 세계관 · 레전드 아티스트';
-    else s.textContent = '사전 레벨 테스트 · 22개 리듬 · 힙합 세계관';
+    else s.textContent = '94단계 커리큘럼 · 2연속 통과 · 힙합 세계관';
   }
   function openRap() {
     var r = $('#rapRoot');
@@ -34668,7 +34679,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     close: closeRap,
     home: function () { stopAll(); renderHome(); showView('home'); },
     test: openTest,
-    stage: function (n2) { openPattern('p' + pad2(clamp(n2 | 0, 1, 22))); },
+    stage: function (n2) { var k = clamp(n2 | 0, 1, P.length); if (P[k - 1]) openPattern(P[k - 1].id); },
     /* v8.58 — 데일리 리듬 3~5번: 패턴 id(테스트 포함)로 바로 연다 */
     openId: function (id) {
       if (!id) return false;

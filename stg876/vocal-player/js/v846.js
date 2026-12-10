@@ -605,10 +605,10 @@
       var x = b.x + b.width * fx, y = b.y + b.height * fy;
       /* v8.76 — 같은 지점에 화가 겹치지 않게: 이미 놓인 핀과 가까우면 살짝 비켜 놓는다 */
       var guard = 0;
-      while (guard++ < 26 && taken.some(function (q) { return Math.abs(q[0] - x) < 12 && Math.abs(q[1] - y) < 12; })) {
+      while (guard++ < 26 && taken.some(function (q) { return Math.abs(q[0] - x) < 16 && Math.abs(q[1] - y) < 14; })) {
         var ang = 2.399 * guard;                      /* 황금각 — 규칙적으로 퍼진다 */
-        x += Math.cos(ang) * 10;
-        y += Math.sin(ang) * 7;
+        x += Math.cos(ang) * 13;
+        y += Math.sin(ang) * 9;
       }
       taken.push([x, y]);
       g.__pos = [x, y];
@@ -644,15 +644,35 @@
     requestAnimationFrame(step);
   }
   function regionBox(svg, ep) {
+    var full = baseVB(svg);
     var st = (ep.place || {}).st;
-    var p = null;
-    if (st) p = svg.querySelector('.mc-states path[data-st="' + st + '"]');
-    if (!p) return null;
+    var p = st ? svg.querySelector('.mc-states path[data-st="' + st + '"]') : null;
     var b = null;
-    try { b = p.getBBox(); } catch (e) { b = null; }
-    if (!b || !b.width) return null;
-    var pad = Math.max(b.width, b.height) * 0.95;
-    return [b.x - pad, b.y - pad, b.width + pad * 2, b.height + pad * 2];
+    if (p) { try { b = p.getBBox(); } catch (e) { b = null; } }
+    /* 이 화의 주(州) 경계 + 핀이 모두 들어오는 상자 */
+    var xs = [], ys = [];
+    if (b && b.width) { xs.push(b.x, b.x + b.width); ys.push(b.y, b.y + b.height); }
+    Array.prototype.forEach.call(svg.querySelectorAll('[data-mcmapgo]'), function (g) {
+      var pos = g.__pos;
+      if (pos) { xs.push(pos[0]); ys.push(pos[1]); }
+    });
+    if (!xs.length) return b && b.width ? [b.x - 40, b.y - 40, b.width + 80, b.height + 80] : null;
+    var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs);
+    var miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
+    var w = maxx - minx, h = maxy - miny;
+    var pad = Math.max(w, h) * 0.55 + 12;
+    var box = [minx - pad, miny - pad, w + pad * 2, h + pad * 2];
+    /* 너무 당겨서 확대하지 않는다 — 최소 창은 전체 지도의 34% */
+    var minW = full[2] * 0.34, minH = full[3] * 0.34;
+    if (box[2] < minW) { box[0] -= (minW - box[2]) / 2; box[2] = minW; }
+    if (box[3] < minH) { box[1] -= (minH - box[3]) / 2; box[3] = minH; }
+    if (box[2] > full[2]) { box[0] = full[0]; box[2] = full[2]; }
+    if (box[3] > full[3]) { box[1] = full[1]; box[3] = full[3]; }
+    if (box[0] < full[0]) box[0] = full[0];
+    if (box[1] < full[1]) box[1] = full[1];
+    if (box[0] + box[2] > full[0] + full[2]) box[0] = full[0] + full[2] - box[2];
+    if (box[1] + box[3] > full[1] + full[3]) box[1] = full[1] + full[3] - box[3];
+    return box;
   }
   function mapIntro(root, ep) {
     clearMapT();
