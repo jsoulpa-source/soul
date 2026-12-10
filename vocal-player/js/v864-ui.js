@@ -86,11 +86,40 @@
     img.style.display = '';
   }
 
-  /* ① 프로필 — 내 캐릭터(큰 무대)는 늘 영상 */
+  /* ① 프로필 — 내 캐릭터(큰 무대)는 늘 영상
+     v8.73 — 듀엣(#pfAv.duet-on)일 때는 이 모듈이 손대지 않는다.
+       전에는 듀엣 슬롯의 그림까지 v864 영상으로 바꿔 놓고, 그 영상은 opacity 0 인 채로
+       남아 두 사람이 통째로 사라졌다(민정님 제보). 한 명짜리 바탕 영상도 함께 걷어낸다. */
   function sweepProfile() {
     var root = $('#profRoot');
     if (!root || root.hidden) return;
-    $$('#profRoot .pf-lead img, #profRoot .pf-av img', root).forEach(function (img) { upgrade(img); });
+    $$('#profRoot .pf-lead, #profRoot .pf-av', root).forEach(function (lead) {
+      var duet = lead.classList.contains('duet-on');
+      var kids = Array.prototype.slice.call(lead.children);
+      if (duet) {
+        kids.forEach(function (el) {
+          if (el.tagName === 'VIDEO' && el.classList.contains('v864-mv')) {
+            try { el.pause(); el.remove(); } catch (e) { /* noop */ }
+          }
+          if (el.tagName === 'IMG' && el.__v864mv === '1') downgrade(el);
+        });
+        /* 듀엣 슬롯은 v8.38 엔진이 직접 움직인다 — 그림도 그대로 둔다 */
+        $$('.duet-slot img', lead).forEach(function (img) {
+          if (img.__v864mv === '1') downgrade(img);
+          img.style.display = '';
+        });
+        return;
+      }
+      kids.forEach(function (el) {
+        if (el.tagName === 'IMG') upgrade(el);
+      });
+    });
+    /* 슬롯 밖(예: 프로필 전환 칩)은 예전처럼 */
+    $$('#profRoot .pf-lead img, #profRoot .pf-av img', root).forEach(function (img) {
+      if (img.closest('.duet-slot')) return;
+      if (img.closest('.pf-lead.duet-on')) return;
+      upgrade(img);
+    });
   }
 
   /* ② 캐릭터 바꾸기 — 지금 고른 카드만 영상 (나머지는 정지 그림) */

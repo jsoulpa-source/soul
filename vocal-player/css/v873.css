@@ -1,0 +1,234 @@
+/* ==========================================================================
+   연호 스튜디오 v8.73 · 🎬 듀엣 2장 카드 · 듀엣 프로필/홈 무대 수정
+     ① 듀엣에서 2명을 고르면 좌우 2장 카드가 '딴-딴' 하고 순서대로 뜬다
+     ② 카드가 다 뜬 뒤 1번째 → 2번째 순서로 등장 보이스 (겹치지 않는다)
+     ③ 내 프로필(#pfAv)에서 두 명이 사라지던 문제 (v8.64 영상 업그레이드 충돌)
+     ④ 듀엣 선택 칸의 큰 보라 원(::after 배지가 inset:0 을 물려받아 타원이 됨) 제거
+   ========================================================================== */
+
+/* ---------- ① 듀엣 선택 칸 — 두 칸이 똑같이 깔끔하게 ---------- */
+/* v8.64 의 '.chr-cell.on' 은 보라 타원 배경 + 반짝임을 깐다. 듀엣에서는 두 칸이
+   똑같이 보여야 하므로 그 장식을 끄고, 고른 칸 테두리만 남긴다. */
+#yhModalBody.duet-mode .chr-cell.on{
+  background:#faf7f2 !important;
+  animation:none !important;
+  box-shadow:none !important;
+  border:1px solid #eee6f6 !important;
+}
+#yhModalBody.duet-mode .chr-cell.on .ci::after{content:none !important; display:none !important}
+#yhModalBody.duet-mode .chr-cell.on::after{background:none !important; animation:none !important}
+html[data-theme="vip"] #yhModalBody.duet-mode .chr-cell.on{
+  background:#110b1b !important; border-color:#251b33 !important;
+}
+#yhModalBody.duet-mode .chr-cell.duet-sel,
+#yhModalBody.duet-mode .chr-cell.on.duet-sel{
+  border:2px solid #8b4ff0 !important;
+  background:#f6ecff !important;
+  box-shadow:0 0 0 2px rgba(139,79,240,.28) !important;
+}
+html[data-theme="vip"] #yhModalBody.duet-mode .chr-cell.duet-sel,
+html[data-theme="vip"] #yhModalBody.duet-mode .chr-cell.on.duet-sel{
+  background:#1b1026 !important; border-color:#6d3ee0 !important;
+  box-shadow:0 0 0 2px rgba(139,79,240,.34) !important;
+}
+/* '듀엣' 배지 — v8.64 의 inset:0 을 물려받아 칸 전체를 덮는 타원이 되던 것.
+   작은 알약 하나로 못 박는다. (inset:auto 를 쓰면 left/top 까지 지워져 가운데로 가므로 쓰지 않는다) */
+#yhModalBody.duet-mode .chr-cell.ck, #yhModalBody.duet-mode .chr-cell .ck{display:none !important}
+#yhModalBody.duet-mode .chr-cell.duet-sel::after{
+  content:'듀엣';
+  position:absolute; left:6px; top:6px; right:auto; bottom:auto;
+  width:auto; height:auto;
+  display:block; box-sizing:border-box;
+  padding:2px 6px; border-radius:999px;
+  font-size:8px; font-weight:900; line-height:1.35; letter-spacing:0;
+  color:#fff !important;
+  background-color:#7c3aed !important; background-image:none !important;
+  box-shadow:none; animation:none !important;
+}
+
+/* ---------- ② 내 프로필 — 듀엣일 때 한 명짜리 영상은 확실히 감춘다 ---------- */
+.pf-lead.duet-on > video.v864-mv,
+.pf-lead.duet-on > video.pf-loopvid,
+.pf-lead.duet-on > video.loopvid,
+.pf-lead.duet-on > img{display:none !important}
+/* 듀엣 슬롯의 루프 영상은 v8.38 엔진이 붙인다 (.on 이면 보인다) */
+.duet-slot > video{opacity:0}
+.duet-slot > video.on{opacity:1}
+.duet-slot.has-vid > img{opacity:0}
+
+/* ---------- ②-1 두 사람 간격 — 가운데서 겹치지 않게 더 벌린다 ---------- */
+/* v8.38 은 31% / 69% 였는데, 프로필·홈 무대 폭에서는 두 사람 중심이 60px 남짓이라
+   어깨가 겹쳤다. 왼쪽은 왼쪽으로, 오른쪽은 오른쪽으로 더 밀어 좌우 대칭을 살린다. */
+.pf-bandcard .pf-lead.duet-on .duet-slot{left:27% !important; width:43% !important}
+.pf-bandcard .pf-lead.duet-on .duet-slot.duet-r{left:73% !important}
+.home .hm-stagewin .pf-lead.duet-on .duet-slot{left:29% !important; width:43% !important}
+.home .hm-stagewin .pf-lead.duet-on .duet-slot.duet-r{left:71% !important}
+.dlv9-char.duet-on .duet-slot{left:28% !important; width:42% !important}
+.dlv9-char.duet-on .duet-slot.duet-r{left:72% !important}
+.v9n-main.duet-on .duet-slot{left:28% !important; width:44% !important}
+.v9n-main.duet-on .duet-slot.duet-r{left:72% !important}
+/* '가까이'·'완전 가까이' 클로즈업에서도 어깨가 겹치지 않게 (v8.40 은 39%/61%) */
+.pf-stage.pf-band.duet-stage[data-cam="close"] .duet-slot,
+.pf-stage.pf-band.duet-stage[data-cam="close2"] .duet-slot{left:34% !important}
+.pf-stage.pf-band.duet-stage[data-cam="close"] .duet-slot.duet-r,
+.pf-stage.pf-band.duet-stage[data-cam="close2"] .duet-slot.duet-r{left:66% !important}
+
+/* ==========================================================================
+   ③ 🎬 듀엣 2장 카드 팝업
+   ========================================================================== */
+.dpr-mask{
+  position:fixed; inset:0; z-index:1700;
+  display:flex; align-items:center; justify-content:center;
+  padding:10px;
+  background:rgba(10,6,20,.62);
+  -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
+  opacity:0; transition:opacity .16s ease;
+}
+.dpr-mask.on{opacity:1}
+.dpr-card{
+  position:relative; width:100%; max-width:560px; max-height:calc(100dvh - 20px);
+  display:flex; flex-direction:column; gap:8px;
+  padding:11px 11px calc(11px + env(safe-area-inset-bottom));
+  border-radius:24px;
+  background:linear-gradient(168deg,#fffdf8,#f8f1ff 62%,#fdf7ff);
+  border:1px solid #ece2f6;
+  box-shadow:0 28px 64px -30px rgba(24,10,48,.75);
+  transform:translateY(10px) scale(.97);
+  transition:transform .2s cubic-bezier(.2,.9,.3,1);
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+}
+.dpr-mask.on .dpr-card{transform:none}
+html[data-theme="vip"] .dpr-card,
+html[data-theme="dark"] .dpr-card{
+  background:linear-gradient(168deg,#191338,#120c22 62%,#150e28);
+  border-color:#33244f;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);
+}
+html[data-theme="cm"] .dpr-card{
+  background:linear-gradient(168deg,var(--card2,#241b4b),var(--card,#191338));
+  border-color:var(--line,#3b2f6c);
+}
+
+.dpr-hd{display:flex; align-items:baseline; gap:7px; padding:1px 3px 2px; flex:none}
+.dpr-hd b{font-size:14.5px; font-weight:900; letter-spacing:-.03em; color:#2c2444}
+.dpr-hd span{font-size:9.5px; font-weight:800; color:#9a8bb5; letter-spacing:-.02em}
+html[data-theme="vip"] .dpr-hd b, html[data-theme="dark"] .dpr-hd b, html[data-theme="cm"] .dpr-hd b{color:#f5efff}
+html[data-theme="vip"] .dpr-hd span, html[data-theme="dark"] .dpr-hd span, html[data-theme="cm"] .dpr-hd span{color:#a99cd0}
+
+/* 좌우 2장 — 390px 폰에서도 겹치지 않게 1fr 1fr */
+.dpr-stage{display:grid; grid-template-columns:1fr 1fr; gap:7px; align-items:start; flex:none}
+
+.dpr-pick{
+  position:relative; min-width:0;
+  padding:7px 7px 9px; border-radius:18px;
+  background:#fffdfa; border:1px solid #efe6f8;
+  box-shadow:0 12px 24px -20px rgba(60,30,110,.7);
+  opacity:0;
+}
+html[data-theme="vip"] .dpr-pick, html[data-theme="dark"] .dpr-pick{
+  background:#1d1533; border-color:#37295a;
+  box-shadow:0 12px 26px -18px rgba(0,0,0,.95);
+}
+html[data-theme="cm"] .dpr-pick{background:var(--card2,#241b4b); border-color:var(--line,#3b2f6c)}
+
+/* 카드가 '딴' 하고 들어온다 — 왼쪽은 왼쪽에서, 오른쪽은 오른쪽에서 */
+.dpr-pick.in{animation:dprIn .34s cubic-bezier(.22,.9,.26,1.06) both}
+.dpr-pick.dpr-l.in{animation-name:dprInL}
+.dpr-pick.dpr-r.in{animation-name:dprInR}
+@keyframes dprInL{
+  0%{opacity:0; transform:translateX(-24px) scale(.88)}
+  62%{opacity:1; transform:translateX(3px) scale(1.025)}
+  100%{opacity:1; transform:none}
+}
+@keyframes dprInR{
+  0%{opacity:0; transform:translateX(24px) scale(.88)}
+  62%{opacity:1; transform:translateX(-3px) scale(1.025)}
+  100%{opacity:1; transform:none}
+}
+/* 카드가 떨어질 때 한 번 반짝 (딴!) */
+.dpr-pick .dpr-flash{position:absolute; inset:0; border-radius:18px; pointer-events:none; z-index:6;
+  opacity:0; background:radial-gradient(60% 50% at 50% 34%, rgba(255,244,214,.92), rgba(255,244,214,0) 72%);
+  mix-blend-mode:screen}
+.dpr-pick.in .dpr-flash{animation:dprFlash .42s ease-out both}
+@keyframes dprFlash{0%{opacity:0} 18%{opacity:1} 100%{opacity:0}}
+
+/* 말하는 카드에 금빛 테두리 */
+.dpr-pick.say{border-color:#e7c477}
+html[data-theme="vip"] .dpr-pick.say, html[data-theme="dark"] .dpr-pick.say{border-color:#e7c477}
+.dpr-pick.say::after{content:''; position:absolute; inset:-1px; border-radius:18px; pointer-events:none;
+  box-shadow:0 0 0 2px rgba(244,214,143,.55), 0 16px 30px -20px rgba(244,214,143,.6)}
+
+/* 상체 · 모션 */
+.dpr-fig{position:relative; height:146px; border-radius:13px; overflow:hidden;
+  background:
+    radial-gradient(90% 70% at 50% 8%, rgba(124,58,237,.16), rgba(124,58,237,0) 72%),
+    #f4eefc}
+html[data-theme="vip"] .dpr-fig, html[data-theme="dark"] .dpr-fig{
+  background:
+    radial-gradient(90% 70% at 50% 8%, rgba(124,58,237,.32), rgba(124,58,237,0) 72%),
+    #120c1f;
+}
+html[data-theme="cm"] .dpr-fig{background:
+    radial-gradient(90% 70% at 50% 8%, rgba(124,58,237,.26), rgba(124,58,237,0) 72%), var(--card,#191338)}
+.dpr-fig img, .dpr-fig video{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:50% 6%;
+  display:block; border:0;
+}
+.dpr-fig.dpr-wide img, .dpr-fig.dpr-wide video{object-fit:contain; object-position:50% 50%}
+.dpr-fig video{opacity:0; transition:opacity .18s linear; z-index:2}
+.dpr-fig video.on{opacity:1}
+
+.dpr-nm{display:block; margin-top:6px; font-size:12px; font-weight:900; letter-spacing:-.04em;
+  color:#2c2444; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+html[data-theme="vip"] .dpr-nm, html[data-theme="dark"] .dpr-nm, html[data-theme="cm"] .dpr-nm{color:#f5efff}
+.dpr-tag{display:block; font-size:9.5px; font-weight:900; color:#7c3aed; letter-spacing:-.02em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+html[data-theme="vip"] .dpr-tag, html[data-theme="dark"] .dpr-tag{color:#c4a2ff}
+html[data-theme="cm"] .dpr-tag{color:var(--cm-acc,#e8c98a)}
+.dpr-meta{display:block; margin-top:3px; font-size:8.5px; font-weight:800; color:#8f84b5;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dpr-meta em{font-style:normal; color:#b0842c; font-weight:900}
+html[data-theme="vip"] .dpr-meta, html[data-theme="dark"] .dpr-meta{color:#a196c8}
+.dpr-radar{margin-top:2px}
+.dpr-radar svg{width:100%; height:auto; display:block; overflow:visible}
+.dpr-radar .crs-nm{font-size:9.5px}
+.dpr-radar .crs-vl{font-size:8.5px}
+.dpr-radar .crs-ttl{display:none}
+.dpr-pos{margin:3px 0 0; font-size:9px; font-weight:800; line-height:1.4; color:#5d527a;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+html[data-theme="vip"] .dpr-pos, html[data-theme="dark"] .dpr-pos{color:#c8bdea}
+.dpr-line{margin:4px 0 0; font-size:9px; font-weight:800; line-height:1.45; color:#8a6a2a;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+html[data-theme="vip"] .dpr-line, html[data-theme="dark"] .dpr-line{color:#e7c477}
+html[data-theme="cm"] .dpr-line{color:var(--cm-acc,#e8c98a)}
+
+/* 좌우 표시 (1번째 / 2번째) */
+.dpr-order{position:absolute; right:6px; top:6px; z-index:5;
+  display:inline-grid; place-items:center; min-width:16px; height:16px; padding:0 5px;
+  border-radius:999px; font-size:8.5px; font-weight:900; color:#2a1d05;
+  background:linear-gradient(150deg,#fbe9b8,#e2bf6a); box-shadow:0 4px 10px -6px rgba(0,0,0,.7)}
+
+/* 하단 버튼 */
+.dpr-btns{display:grid; grid-template-columns:1fr 1.45fr; gap:8px; margin-top:2px; flex:none}
+.dpr-btns button{min-height:48px; border-radius:15px; font-family:inherit; font-size:13.5px;
+  font-weight:900; letter-spacing:-.02em; cursor:pointer; border:0}
+.dpr-close{border:1px solid #e6d9f9 !important; background:#fff; color:#6b5a8a}
+html[data-theme="vip"] .dpr-close, html[data-theme="dark"] .dpr-close{
+  background:#1d1533; border-color:#37295a !important; color:#c8bdea}
+html[data-theme="cm"] .dpr-close{background:var(--card2,#241b4b); border-color:var(--line,#3b2f6c) !important; color:#e8dcc4}
+.dpr-ok{color:#2a1d05; background:linear-gradient(150deg,#fbe9b8,#e2bf6a 70%,#cfa64f);
+  box-shadow:0 14px 26px -16px rgba(180,130,30,.85), inset 0 1px 0 rgba(255,255,255,.55)}
+.dpr-btns button:active{transform:scale(.985)}
+
+/* 아주 낮은 화면(폰 가로·작은 폰) — 카드 그림을 줄여 다 보이게 */
+@media (max-height:700px){
+  .dpr-fig{height:112px}
+  .dpr-card{gap:6px; padding:9px 9px calc(9px + env(safe-area-inset-bottom))}
+  .dpr-btns button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dpr-pick.in{animation:none; opacity:1}
+  .dpr-pick.in .dpr-flash{animation:none}
+  .dpr-mask, .dpr-card{transition:none}
+}
