@@ -487,7 +487,29 @@
       matched++; sum += bd;
       out.push({ i: k, k: Math.abs(bd) <= 70 ? 'ok' : (bd < 0 ? 'fast' : 'slow'), ms: Math.round(bd) });
     }
-    return { list: out, matched: matched, mean: matched ? sum / matched : 0 };
+    /* v8.79 — 마이크 입력 지연 보정: 흩어짐이 작고 한쪽으로 쏠렸으면 그만큼 정렬 */
+    var lag = 0;
+    var offs = out.filter(function (x) { return x.k !== 'miss'; }).map(function (x) { return x.ms; });
+    if (offs.length >= 4) {
+      var mo = med(offs);
+      var mad = med(offs.map(function (x) { return Math.abs(x - mo); }));
+      if (mad <= 45 && Math.abs(mo) >= 22) {
+        lag = Math.max(-130, Math.min(130, Math.round(mo)));
+        out.forEach(function (x) {
+          if (x.k === 'miss') return;
+          x.ms = x.ms - lag;
+          x.k = Math.abs(x.ms) <= 70 ? 'ok' : (x.ms < 0 ? 'fast' : 'slow');
+        });
+        matched = 0; sum = 0;
+        out.forEach(function (x) { if (x.k !== 'miss') { matched++; sum += x.ms; } });
+      }
+    }
+    return { list: out, matched: matched, mean: matched ? sum / matched : 0, lag: lag };
+  }
+  function med(a) {
+    var b = a.slice().sort(function (x, y) { return x - y; });
+    var m = b.length >> 1;
+    return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2;
   }
   function report() {
     var an = null, samples = [];
