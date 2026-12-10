@@ -60,6 +60,12 @@
     img.style.animation = 'none';
     img.style.display = 'none';
     host.appendChild(v);
+    /* v8.66 — 같은 무대에 다른 모듈(v8.33 홈/프로필 루프 영상)이 붙인 영상이 남아 있으면 걷어낸다.
+       두 영상이 같이 돌면 캐릭터가 두 마리로 어긋나 보인다(정현호 님 제보). */
+    $$('video.pf-loopvid, video.loopvid', host).forEach(function (o) {
+      if (o === v) return;
+      try { o.pause(); o.removeAttribute('src'); o.load(); o.remove(); } catch (e) { /* noop */ }
+    });
     v.addEventListener('playing', function () { img.style.display = 'none'; }, { once: true });
     v.addEventListener('error', function () {
       try { v.remove(); } catch (e) { /* noop */ }
