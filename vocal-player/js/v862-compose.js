@@ -485,6 +485,130 @@
     }
   }
 
+  /* ==================================================================
+     v8.68 — 🎤 가사 낙하 (리듬게임처럼)
+       4. 멜로디에서 [가이드 보컬 듣기] · [반주 + 가이드] · [내 부르기] 를 켜면
+       1단계 가사 음절이 멜로디 음표 타이밍에 맞춰 판정선으로 내려온다.
+       · 음표마다 가사 한 글자 + 음이름(A4) 을 함께 보여 준다
+     ================================================================== */
+  var RAIN_LEAD = 2.4;      /* 음이 울리기 2.4초 전에 레인 위에서 출발 */
+  function rainEvents() {
+    var m = melody();
+    if (!m || !m.notes || !m.notes.length) return null;
+    var sy = lyrics();
+    var beat = 60 / BPM;
+    var notes = m.notes;
+    var assign = sy.map(function (_, i) {
+      return Math.min(notes.length - 1, Math.floor(i * notes.length / Math.max(1, sy.length)));
+    });
+    var evs = [];
+    if (sy.length) {
+      var used = {};
+      sy.forEach(function (ch, i) {
+        var k = assign[i];
+        evs.push({ ch: ch, note: nm(notes[k][0]), at: notes[k][1] * beat, k: k, more: used[k] ? true : false });
+        used[k] = 1;
+      });
+    } else {
+      notes.forEach(function (n, k) { evs.push({ ch: '', note: nm(n[0]), at: n[1] * beat, k: k }); });
+    }
+    return evs;
+  }
+  function rainStop(lane) {
+    if (!lane) return;
+    if (lane.__raf) { cancelAnimationFrame(lane.__raf); lane.__raf = 0; }
+    lane.classList.remove('on');
+    $$('.v862-rain-chip', lane).forEach(function (x) { x.remove(); });
+  }
+  function rainStart(lane, delayMs) {
+    if (!lane) return false;
+    var evs = rainEvents();
+    if (!evs) return false;
+    rainStop(lane);
+    var H = lane.clientHeight || 240;
+    var lineY = Math.round(H * 0.74);
+    var chips = evs.map(function (ev) {
+      var sp = document.createElement('span');
+      sp.className = 'v862-rain-chip' + (ev.ch ? '' : ' noteonly');
+      sp.innerHTML = (ev.ch ? '<b>' + esc(ev.ch) + '</b>' : '') + '<i>' + esc(ev.note) + '</i>';
+      sp.style.opacity = '0';
+      lane.appendChild(sp);
+      return { at: ev.at, el: sp };
+    });
+    lane.classList.add('on');
+    var t0 = performance.now() + (delayMs || 0);
+    var last = 0;
+    chips.forEach(function (c) { last = Math.max(last, c.at); });
+    function frame() {
+      var el = (performance.now() - t0) / 1000;
+      chips.forEach(function (c) {
+        var until = c.at - el;
+        if (until > RAIN_LEAD || until < -1.1) { c.el.style.opacity = '0'; return; }
+        var y = lineY * (1 - until / RAIN_LEAD);
+        c.el.style.opacity = '1';
+        c.el.style.transform = 'translate3d(-50%, ' + y.toFixed(1) + 'px, 0)';
+        c.el.classList.toggle('hit', until <= 0.08 && until > -0.5);
+      });
+      if (el < last + 1.4) lane.__raf = requestAnimationFrame(frame);
+      else {
+        lane.__raf = 0;
+        /* 레인이 끝나면 화면 아래 패널도 알아서 접는다 (팝업 레인은 그대로) */
+        if (lane.id === 'v862RainLane') setTimeout(function () { lane.classList.remove('on'); var box = $('#v862Rain'); if (box) box.classList.remove('on'); }, 900);
+      }
+    }
+    lane.__raf = requestAnimationFrame(frame);
+    return true;
+  }
+  /* 4. 멜로디 화면 — 아랫쪽에 잠깐 떠오르는 가사 레인 */
+  function rainPanel() {
+    var d = $('#v862Rain');
+    if (d) return d;
+    d = document.createElement('div');
+    d.id = 'v862Rain';
+    d.className = 'v862-rain';
+    d.setAttribute('role', 'region');
+    d.setAttribute('aria-label', '가사 낙하');
+    d.innerHTML = '<div class="v862-rain-hd"><b>🎤 가사로 불러요</b><span>가사가 판정선에 닿을 때 소리 내요</span>' +
+      '<button type="button" class="v862-rain-x" data-rain-close="1" aria-label="가사 레인 닫기">✕</button></div>' +
+      '<div class="v862-rain-lane" id="v862RainLane"><i class="v862-rain-line"></i></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.getAttribute && t.getAttribute('data-rain-close')) { d.classList.remove('on'); rainStop($('#v862RainLane', d)); }
+    });
+    return d;
+  }
+  function rainShow(delayMs) {
+    var d = rainPanel();
+    d.classList.add('on');
+    var lane = $('#v862RainLane', d);
+    /* 보이게 만든 뒤에 높이를 재야 한다 */
+    requestAnimationFrame(function () { rainStart(lane, (delayMs || 0) + 60); });
+  }
+  function rainHide() {
+    var d = $('#v862Rain');
+    if (!d) return;
+    d.classList.remove('on');
+    rainStop($('#v862RainLane', d));
+  }
+  /* 팝업·외부에서 쓰는 음표 정보 (이름·편집값·배지) */
+  function noteInfo() {
+    var m = melody();
+    if (!m) return null;
+    var ed = S.edits[S.melIdx] || {};
+    var k = clamp(S.selNote || 0, 0, m.notes.length - 1);
+    var n = m.notes[k];
+    return {
+      sel: k,
+      total: m.notes.length,
+      notes: m.notes.map(function (nn, i) {
+        var e = ed[i] || {};
+        return { name: nm(nn[0]), ko: KO[pc(nn[0])], p: +e.p || 0, l: +e.l || 1, at: nn[1] };
+      }),
+      badge: hbOf(n[0], n[1])
+    };
+  }
+
   /* ------------------------------------------------------- 재생 (미리듣기) */
   function ctx() {
     if (!S.ctx) {
@@ -636,11 +760,12 @@
 
   function melCardHtml() {
     return '<div class="v862-card v862-pp" id="v862MelCard">' +
-      '<div class="v862-hd"><span class="v862-em">' + ICO_MIC + '</span><b>가이드 보컬 · 멜로디 에디팅</b>' +
+      '<div class="v862-hd"><span class="v862-em">' + ICO_MIC + '</span><b>가이드 멜로디 · 에디팅</b>' +
         '<span>코드 + 리듬 + 가사에 맞춰</span></div>' +
-      '<div class="v862-note" id="v862MelTx">추천 멜로디를 고르고 <b>가이드 보컬</b>을 들어 보세요 — 가사로 불러 줍니다.</div>' +
+      '<div class="v862-note" id="v862MelTx">추천 멜로디를 고르고 <b>가이드 멜로디</b>를 들어 보세요 — 아래 가사를 보며 직접 불러 보세요!</div>' +
+      '<div class="v862-lyr" id="v862MelLyrics"></div>' +
       '<div class="v862-row" style="margin-top:8px">' +
-        '<button class="v862-btn primary" type="button" id="v862MelGuide">🎤 가이드 보컬 듣기</button>' +
+        '<button class="v862-btn primary" type="button" id="v862MelGuide">🎤 가이드 멜로디 듣기</button>' +
         '<button class="v862-btn" type="button" id="v862MelBack">🎹 반주 + 가이드</button>' +
       '</div>' +
       '<div class="v862-row" style="margin-top:6px">' +
@@ -649,6 +774,7 @@
       '</div>' +
       '<div class="v862-lab">가이드 멜로디 에디팅 <em style="font-style:normal;font-weight:800;color:var(--dim)">— 음을 누르고 높이·길이</em></div>' +
       '<div class="v862-notes" id="v862MelNotes"></div>' +
+      '<div class="v862-hbadge" id="v862HarmBadge" aria-live="polite"></div>' +
       '<div class="v862-row" style="margin-top:2px">' +
         '<button class="v862-btn" type="button" data-v862shift="-1">♭ 반음 ↓</button>' +
         '<button class="v862-btn" type="button" data-v862shift="1">♯ 반음 ↑</button>' +
@@ -791,8 +917,146 @@
     if (t) {
       var named = baseMelody();
       t.innerHTML = (named ? '<b>' + esc(named.name) + '</b> · ' + m.notes.length + '음' : '') +
-        ' — 음을 눌러 높이·길이를 고쳐요. 가이드는 <b>가사로</b> 불러 줍니다.';
+        ' — 음을 눌러 높이·길이를 고쳐요. 가이드 <b>멜로디</b>를 들려줍니다.';
     }
+    paintHarmBadge(m);
+    paintLyrics();
+  }
+  /* v8.68 — 고른 음이 지금 마디의 코드와 어떻게 맞는지 실시간 배지 */
+  function hbOf(midi, pos) {
+    var pr = prog();
+    var beat16 = pos || 0;
+    var bar = Math.floor(beat16 / 16) % Math.max(1, pr.length);
+    var ch = pr[bar] || pr[0] || { root: 60, type: 'maj' };
+    var tones = ctones(ch.root, ch.type) || [ch.root];
+    var p = pc(midi);
+    var inChord = tones.some(function (t) { return pc(t) === p; });
+    var root0 = pr[0] ? pr[0].root : 60;
+    var minor = /min/i.test((pr[0] && pr[0].type) || '');
+    var deg = ((p - pc(root0)) % 12 + 12) % 12;
+    var scale = minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11];
+    var nName = nm(midi) + '(' + KO[p] + ')', cName = cname(ch);
+    if (inChord) return { k: 'ok', badge: '✅ 코드 안 (안정)', name: nName, bar: bar + 1, chord: cName,
+      tx: '코드 ' + cName + '의 구성음이에요 — 코드와 딱 어울려 안정적인 음이에요.' };
+    if (scale.indexOf(deg) >= 0) return { k: 'ten', badge: '✨ 텐션음 (세련)', name: nName, bar: bar + 1, chord: cName,
+      tx: '코드 ' + cName + ' 밖이지만 키 안에 있어 세련된 여운이 나요.' };
+    return { k: 'out', badge: '⚠️ 화성 밖 (긴장)', name: nName, bar: bar + 1, chord: cName,
+      tx: '화음에서 벗어난 음이에요. 불법은 아니지만 길게 끌면 어색하고, 짧게 스쳐 지나가면 개성 있는 느낌이 돼요.' };
+  }
+  function paintHarmBadge(m) {
+    var el = $('#v862HarmBadge');
+    if (!el) return;
+    var mm = m || melody();
+    if (!mm || !mm.notes.length) { el.innerHTML = ''; return; }
+    var k = clamp(S.selNote || 0, 0, mm.notes.length - 1);
+    var n = mm.notes[k];
+    var hb = hbOf(n[0], n[1]);
+    el.className = 'v862-hbadge ' + hb.k;
+    el.innerHTML = '<b>' + hb.badge + '</b>' +
+      '<span class="n">' + (k + 1) + '번째 음 · <b>' + esc(hb.name) + '</b> · ' + hb.bar + '마디 <b>' + esc(hb.chord) + '</b></span>' +
+      '<p>' + esc(hb.tx) + '</p>';
+  }
+
+  /* v8.68 — 음표를 위/아래로 끌면 반음씩 (터치 드래그) */
+  function beepNote(midi) {
+    var c = ctx(); if (!c) return;
+    try {
+      var t = c.currentTime + 0.01, f = freqOf(midi);
+      var o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      o2.type = 'sine'; o2.frequency.value = f * 2.002;
+      var g2 = c.createGain(); g2.gain.value = 0.18;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.2, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(c.destination);
+      o.start(t); o2.start(t); o.stop(t + 0.46); o2.stop(t + 0.46);
+    } catch (e) { /* noop */ }
+  }
+  function setNotePitch(k, p) {
+    var ed = S.edits[S.melIdx] || (S.edits[S.melIdx] = {});
+    var e = ed[k] || (ed[k] = {});
+    if (e.p === p) return false;
+    e.p = clamp(p, -12, 12);
+    saveUI();
+    return true;
+  }
+  function setNoteLen(k, l) {
+    var ed = S.edits[S.melIdx] || (S.edits[S.melIdx] = {});
+    var e = ed[k] || (ed[k] = {});
+    var v = Math.max(0.35, Math.min(3, Math.round(l * 100) / 100));
+    if (e.l === v) return false;
+    e.l = v;
+    saveUI();
+    return true;
+  }
+  function wireNoteDrag(root, cb) {
+    if (!root || root.__v868drag) return;
+    root.__v868drag = 1;
+    var drag = null;
+    function busy() {
+      if (S.playing) return true;
+      try { if (window.YH864C && YH864C.recording && YH864C.recording()) return true; } catch (e) { /* noop */ }
+      return false;
+    }
+    root.addEventListener('pointerdown', function (e) {
+      var c = e.target && e.target.closest ? e.target.closest('[data-v862noteidx]') : null;
+      if (!c || busy()) return;
+      var k = +c.getAttribute('data-v862noteidx');
+      var ed = S.edits[S.melIdx] || {};
+      var rect = c.getBoundingClientRect();
+      /* 오른쪽 초 26px 를 잡으면 길이, 그 밖은 음정 (위/아래) */
+      var mode = (e.clientX > rect.right - 26) ? 'len' : 'pitch';
+      drag = { k: k, y0: e.clientY, x0: e.clientX, base: +((ed[k] || {}).p || 0), baseL: +((ed[k] || {}).l || 1),
+        applied: 0, appliedL: null, mode: mode };
+      S.selNote = k;
+      paintMelody();
+      if (cb) cb();
+      try { root.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+      if (e.cancelable) e.preventDefault();
+    });
+    root.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (e.cancelable) e.preventDefault();
+      if (drag.mode === 'len') {
+        var L = Math.round((drag.baseL + ((e.clientX - drag.x0) / 26) * 0.1) * 100) / 100;
+        if (L === drag.appliedL) return;
+        drag.appliedL = L;
+        if (!setNoteLen(drag.k, L)) { paintMelody(); return; }
+        var m0 = melody();
+        if (m0 && m0.notes[drag.k]) beepNote(m0.notes[drag.k][0]);
+      } else {
+        var d = Math.round((drag.y0 - e.clientY) / 14);
+        if (d === drag.applied) return;
+        drag.applied = d;
+        if (!setNotePitch(drag.k, drag.base + d)) { paintMelody(); return; }
+        var m = melody();
+        if (m && m.notes[drag.k]) beepNote(m.notes[drag.k][0]);
+      }
+      paintMelody();
+      if (cb) cb();
+    });
+    function end() { drag = null; }
+    root.addEventListener('pointerup', end);
+    root.addEventListener('pointercancel', end);
+    root.addEventListener('pointerleave', function (e) { if (e.buttons === 0) end(); });
+  }
+  /* v8.68 — 1단계 가사가 이 단계에서도 보이게 (보고 부를 수 있게) */
+  function lyricText() {
+    var el = $('#pdLyrics');
+    return el && el.value ? String(el.value) : '';
+  }
+  function paintLyrics() {
+    var box = $('#v862MelLyrics');
+    if (!box) return;
+    var t = lyricText().trim();
+    if (!t) {
+      box.className = 'v862-lyr empty';
+      box.innerHTML = '<b>📝 1단계 가사</b><span>1단계에 가사를 적으면 여기에 보여요 — 그 가사로 불러 보세요.</span>';
+      return;
+    }
+    box.className = 'v862-lyr';
+    box.innerHTML = '<b>📝 1단계 가사</b><span>' + esc(t).replace(/\n/g, '<br>') + '</span>';
   }
   function shiftNote(p) {
     var ed = S.edits[S.melIdx] || (S.edits[S.melIdx] = {});
@@ -920,15 +1184,23 @@
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
-      if (t.closest('#v862MelGuide')) { playSong({ song: snapshot(), guide: true, tx: '🎤 가이드 보컬 — 가사로 불러요' }); return; }
-      if (t.closest('#v862MelBack')) { playSong({ song: snapshot(), guide: true, tx: '🎹 반주 + 가이드 보컬' }); return; }
+      if (t.closest('#v862MelGuide')) {
+        playSong({ song: snapshot(), guide: true, tx: '🎤 가이드 멜로디 — 아래 가사를 보며 불러 보세요' }).then(function (ok) { if (ok) rainShow(0); });
+        return;
+      }
+      if (t.closest('#v862MelBack')) {
+        playSong({ song: snapshot(), guide: true, tx: '🎹 반주 + 가이드 멜로디 — 아래 가사를 보며 불러 보세요' }).then(function (ok) { if (ok) rainShow(0); });
+        return;
+      }
       if (t.closest('#v862MelMine')) {
+        /* v8.68 — 거의 전체 화면 녹음 팝업 (가사 레인 + 가이드 음량) */
+        if (window.YH864C && window.YH864C.openSing) { window.YH864C.openSing(); return; }
         var b = $('#pdRecBtn');
         if (b) b.click();
         else toasts('이 화면에서 녹음을 켤 수 없어요');
         return;
       }
-      if (t.closest('#v862MelStop') || t.closest('#v862MixStop')) { stopPlay(); setTx('⏹ 멈췄어요'); stopLegacy(); return; }
+      if (t.closest('#v862MelStop') || t.closest('#v862MixStop')) { stopPlay(); rainHide(); setTx('⏹ 멈췄어요'); stopLegacy(); return; }
       var idx = t.closest('[data-v862noteidx]');
       if (idx) { S.selNote = +idx.getAttribute('data-v862noteidx'); paintMelody(); return; }
       var sh = t.closest('[data-v862shift]');
@@ -1028,6 +1300,12 @@
       saveUI(); paintMelody();
     },
     melody: melody,
+    /* v8.68 — 가사 레인 · 음표 에디팅 · 화성 배지 */
+    rain: { start: rainStart, show: rainShow, hide: rainHide, stop: rainStop },
+    lyricsText: lyricText,
+    wireNoteDrag: wireNoteDrag,
+    selectNote: function (i) { S.selNote = Math.max(0, +i || 0); paintMelody(); return S.selNote; },
+    noteInfo: noteInfo,
     state: function () {
       return { preset: S.preset, tone: S.tone, inst: S.inst, rev: S.rev, revAmt: S.revAmt, dly: S.dly,
         vol: S.vol, master: S.master, melIdx: S.melIdx, harm: S.harm, harmDone: S.harmDone,

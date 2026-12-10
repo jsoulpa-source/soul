@@ -75,8 +75,16 @@
       return '<div class="v864-rhy-cat">' +
         '<div class="v864-rhy-h"><b>' + esc(cat) + '</b><span>' + list.length + '종</span></div>' +
         '<div class="v864-rhy-grid">' + list.map(function (g) {
-          return '<button class="v864-rhy' + (S.genre === g.id ? ' on' : '') + '" type="button" data-v864genre="' + g.id + '">' +
-            '<b>' + esc(g.name) + '</b><small>' + esc(g.sub) + '</small></button>';
+          var on = S.genre === g.id;
+          /* v8.68 — 리듬 카드마다 [▶ 리듬] · [⏹ 정지] · [🎹 코드와 함께 재생]
+             (정현호 님: "비트별로 바로 들어 보게" · 2단계에서 고른 코드와 같이 듣기) */
+          return '<div class="v864-rhy' + (on ? ' on' : '') + '" data-v864genre="' + g.id + '" role="button" tabindex="0" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+            '<span class="v864-rhy-tx"><b>' + esc(g.name) + '</b><small>' + esc(g.sub) + '</small></span>' +
+            '<span class="v864-rhy-act">' +
+              '<button class="v864-rhy-b play" type="button" data-rhy-play="' + g.id + '" aria-label="' + esc(g.name) + ' 리듬 8마디 듣기">▶ 리듬</button>' +
+              '<button class="v864-rhy-b stop" type="button" data-rhy-stop="1" aria-label="' + esc(g.name) + ' 리듬 정지">⏹ 정지</button>' +
+              '<button class="v864-rhy-b chord" type="button" data-rhy-chord="' + g.id + '" aria-label="' + esc(g.name) + ' 리듬을 2단계 코드와 함께 듣기">🎹 코드와 함께 재생</button>' +
+            '</span></div>';
         }).join('') + '</div></div>';
     }).join('');
     return '' +
@@ -207,7 +215,7 @@
     if (nav) p4.insertBefore(bar, nav); else p4.appendChild(bar);
   }
 
-  /* -------------------------------------------------- 내가 직접 부르기 팝업 */
+  /* -------------------------------------------------- 내가 직접 부르기 팝업 (v8.68 풀스크린) */
   var POP = null;
   function popBuild() {
     if (POP) return POP;
@@ -219,39 +227,138 @@
     d.setAttribute('aria-label', '내가 직접 부르기');
     d.innerHTML =
       '<div class="v864-pop2-in">' +
-        '<div class="v864-pop-top"><b>🎙️ 내가 직접 부르기 — 반주 8마디</b>' +
+        '<div class="v864-pop-top"><b>🎙️ 따라 불러요 — 8마디</b>' +
         '<button class="v864-x" type="button" id="v864SingClose" aria-label="닫기">✕</button></div>' +
         '<div class="v864-pop-stage">' +
           '<div class="v864-pop2-big" id="v864SingBig">준비</div>' +
-          '<div class="v864-pop-sub" id="v864SingSub">반주를 먼저 들어 보고, 녹음을 시작해요</div>' +
+          '<div class="v864-pop-sub" id="v864SingSub">가사를 보며 3·2·1 뒤에 불러요</div>' +
         '</div>' +
-        '<div class="v864-again" style="margin-top:0">' +
-          '<button class="v864-big demo" type="button" id="v864MrPlay">🎹 반주(MR) 미리 듣기</button>' +
-          '<button class="v864-big pink" type="button" id="v864RecStart">🎙️ 녹음 시작</button>' +
+        /* ① 가사 낙하 레인 — 판정선에 가사가 닿을 때 부른다 */
+        '<div class="v862-rain-lane v864-sing-lane" id="v864SingLane"><i class="v862-rain-line"></i></div>' +
+        '<div class="v864-lyr" id="v864SingLyrics"></div>' +
+        /* ② 멜로디 다시 듣기 / 따라 부르기 */
+        '<div class="v864-again" style="margin-top:8px">' +
+          '<button class="v864-big demo" type="button" id="v864MrPlay">🔊 멜로디 다시 들어보기</button>' +
+          '<button class="v864-big pink" type="button" id="v864RecStart">🎤 따라 부르기</button>' +
+        '</div>' +
+        /* ③ 가이드 멜로디 음량 (0~100%) */
+        '<div class="v864-vol">' +
+          '<b>가이드 멜로디</b>' +
+          '<input type="range" id="v864GuideVol" min="0" max="100" step="5" value="70" aria-label="가이드 멜로디 음량">' +
+          '<span id="v864GuideVolN">70%</span>' +
+        '</div>' +
+        /* ④ 정지 상태 — 음표를 눌러 고치기 (터치 드래그로 반음) */
+        '<div class="v864-sing-notes" id="v864SingNotes"></div>' +
+        '<div class="v862-hbadge" id="v864SingBadge" aria-live="polite"></div>' +
+        '<div class="v864-row4" id="v864SingEdit">' +
+          '<button type="button" data-sing-shift="-1">♭ 반음 ↓</button>' +
+          '<button type="button" data-sing-shift="1">♯ 반음 ↑</button>' +
+          '<button type="button" data-sing-len="0.8">길이 −</button>' +
+          '<button type="button" data-sing-len="1.25">길이 +</button>' +
         '</div>' +
         '<div class="v864-again" style="margin-top:8px">' +
-          '<button class="v864-big" type="button" id="v864RecPlay" disabled>▶ 내 녹음 듣기</button>' +
+          '<button class="v864-big" type="button" id="v864RecPlay" disabled>▶ 내 목소리 듣기</button>' +
           '<button class="v864-big" type="button" id="v864RecDone">✅ 완료 — 5. 믹스로</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(d);
     POP = d;
+    /* 가이드 멜로디 음량 — 좌우로 밀어 바로 조절 */
+    var sl = d.querySelector('#v864GuideVol');
+    if (sl) {
+      sl.addEventListener('input', function () {
+        var v = +sl.value;
+        var n = d.querySelector('#v864GuideVolN');
+        if (n) n.textContent = v + '%';
+        try { if (VP.produce && VP.produce.guideLevel) VP.produce.guideLevel(v); } catch (e) { /* noop */ }
+      });
+    }
+    d.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var sh = t.closest('[data-sing-shift]');
+      if (sh) { popEdit(+sh.getAttribute('data-sing-shift'), 0); return; }
+      var ln = t.closest('[data-sing-len]');
+      if (ln) { popEdit(0, +ln.getAttribute('data-sing-len')); return; }
+    });
+    /* 음표 끌기 (위/아래 = 반음) — 손가락이 화면 스크롤과 겹치지 않게 touch-action:none */
+    if (window.YH862C && YH862C.wireNoteDrag) YH862C.wireNoteDrag(d.querySelector('#v864SingNotes'), popPaintNotes);
     return d;
+  }
+  function popSelNote() {
+    var st = (window.YH862C && YH862C.state) ? YH862C.state() : null;
+    return 0;
+  }
+  function popEdit(semi, len) {
+    if (!window.YH862C) return;
+    var info = YH862C.noteInfo ? YH862C.noteInfo() : null;
+    if (!info) return;
+    var k = info.sel;
+    var n = info.notes[k];
+    if (!n) return;
+    if (semi) YH862C.editNote(k, (n.p || 0) + semi, null);
+    if (len) YH862C.editNote(k, null, Math.max(0.35, Math.min(3, Math.round((n.l || 1) * len * 100) / 100)));
+    popPaintNotes();
+  }
+  function popPaintNotes() {
+    var host = POP && POP.querySelector('#v864SingNotes');
+    if (!host || !window.YH862C || !YH862C.noteInfo) return;
+    var info = YH862C.noteInfo();
+    if (!info) { host.innerHTML = ''; return; }
+    host.innerHTML = info.notes.map(function (n, k) {
+      var tags = [];
+      if (+n.p) tags.push((n.p > 0 ? '♯+' : '♭') + Math.abs(n.p));
+      if (+n.l && +n.l !== 1) tags.push('×' + n.l);
+      return '<button type="button" class="v862-notechip v864-singchip' + (k === info.sel ? ' on' : '') + '" data-v862noteidx="' + k + '">' +
+        (n.name || '') + '<small>' + (n.ko || '') + (tags.length ? ' ' + tags.join(' ') : '') + '</small></button>';
+    }).join('');
+    /* 배지 */
+    var bd = POP.querySelector('#v864SingBadge');
+    if (bd && info.badge) {
+      bd.className = 'v862-hbadge ' + info.badge.k;
+      bd.innerHTML = '<b>' + info.badge.badge + '</b><span class="n">' + info.badge.name + ' · ' + info.badge.bar + '마디 ' + info.badge.chord + '</span><p>' + info.badge.tx + '</p>';
+    }
+  }
+  function popLyrics() {
+    var el = POP && POP.querySelector('#v864SingLyrics');
+    if (!el) return;
+    var st = (window.YH862C && YH862C.lyricsText) ? YH862C.lyricsText() : '';
+    var t = (st || '').trim();
+    el.innerHTML = t ? '<b>📝 가사</b><span>' + t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>') + '</span>'
+      : '<b>📝 가사</b><span>1단계에 가사를 적으면 여기에 보여요.</span>';
+    el.classList.toggle('empty', !t);
   }
   function popOpen2() {
     var d = popBuild();
     d.classList.add('on');
     document.body.style.overflow = 'hidden';
+    /* v8.68 — 멜로디 화면에서 틀어 둔 소리는 멈추고 깨끗하게 시작 */
+    try { if (window.YH862C && YH862C.stop) YH862C.stop(); } catch (e) { /* noop */ }
+    try { if (window.YH862C && YH862C.rain && YH862C.rain.hide) YH862C.rain.hide(); } catch (e) { /* noop */ }
+    try { if (VP.produce && VP.produce.stop) VP.produce.stop(); } catch (e) { /* noop */ }
+    var lane = d.querySelector('#v864SingLane');
+    try { if (window.YH862C && YH862C.rain && lane) YH862C.rain.stop(lane); } catch (e) { /* noop */ }
     var big = $('#v864SingBig'); if (big) big.textContent = '준비';
-    var sub = $('#v864SingSub'); if (sub) sub.textContent = '반주를 먼저 들어 보고, 녹음을 시작해요';
+    var sub = $('#v864SingSub'); if (sub) sub.textContent = '가사를 보며 3·2·1 뒤에 불러요';
+    var sl = d.querySelector('#v864GuideVol');
+    if (sl) { var cur = 70; try { cur = (VP.produce.guideLevel && VP.produce.guideLevel()) || 70; } catch (e) { cur = 70; } sl.value = cur; var n = d.querySelector('#v864GuideVolN'); if (n) n.textContent = cur + '%'; }
+    popLyrics();
+    popPaintNotes();
     return d;
   }
   function popClose2() {
     stopAllAudio();
     micOff2();
+    try { if (window.YH862C && YH862C.rain) YH862C.rain.stop(POP && POP.querySelector('#v864SingLane')); } catch (e) { /* noop */ }
     if (POP) POP.classList.remove('on');
     document.body.style.overflow = '';
     S.singing = false;
+  }
+  function isRecording() { return !!(S.singing || (REC.mr && REC.mr.state === 'recording')); }
+  /* 팝업 레인에 가사 낙하 시작 */
+  function singRain(delayMs) {
+    try {
+      if (window.YH862C && YH862C.rain) YH862C.rain.start(POP && POP.querySelector('#v864SingLane'), delayMs || 0);
+    } catch (e) { /* noop */ }
   }
   function micOff2() {
     try { if (window.VP && VP.harmony && VP.harmony.mic && VP.harmony.mic.off) VP.harmony.mic.off(); } catch (e) { /* noop */ }
@@ -342,6 +449,7 @@
       if (big) big.textContent = '🎙️ 녹음 중';
       if (sub) sub.textContent = '8마디 — 같은 가사로 끝까지 불러 보세요';
       playMix(8);
+      singRain(140);
       REC.timer = setTimeout(finishCapture, 8 * 4 * (60 / 78) * 1000 + 500);
     }).catch(function () {
       var sub = $('#v864SingSub');
@@ -413,10 +521,20 @@
       }
 
       /* 3. 리듬 */
+      /* v8.68 — 카드 안 재생·정지·코드와 함께 (카드 선택보다 먼저 받는다) */
+      var rp = t.closest('[data-rhy-play]');
+      if (rp) { playGenre(rp.getAttribute('data-rhy-play')); return; }
+      if (t.closest('[data-rhy-stop]')) { stopRhythm(); return; }
+      var rc = t.closest('[data-rhy-chord]');
+      if (rc) { playWithChords(rc.getAttribute('data-rhy-chord')); return; }
       var g = t.closest('[data-v864genre]');
       if (g) {
         S.genre = g.getAttribute('data-v864genre');
-        $$('.v864-rhy').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v864genre') === S.genre); });
+        $$('.v864-rhy').forEach(function (b) {
+          var on = b.getAttribute('data-v864genre') === S.genre;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
         S.barA = patOf(S.genre); S.barB = patOf(S.genre); S.editing = 'A';
         $$('.v864-bar-tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v864bar') === 'A'); });
         try { if (VP.produce && VP.produce.beat) VP.produce.beat(S.genre); } catch (e) { /* noop */ }
@@ -455,10 +573,15 @@
       if (t.closest('#v864SingOpen')) { popOpen2(); return; }
       if (t.closest('#v864SingClose')) { popClose2(); return; }
       if (t.closest('#v864MrPlay')) {
+        /* v8.68 — 멜로디 다시 들어보기 (가사 레인과 함께) */
         var big = $('#v864SingBig'), sub = $('#v864SingSub');
-        if (big) big.textContent = '🎹 반주';
-        if (sub) sub.textContent = 'MR을 8마디 들어 봐요';
-        playMix(8);
+        if (big) big.textContent = '🔊 멜로디';
+        if (sub) sub.textContent = '가이드 멜로디를 가사와 함께 들어 봐요';
+        if (window.YH862C && YH862C.play) {
+          YH862C.play({ song: YH862C.snapshot(), guide: true, tx: '🔊 가이드 멜로디 — 가사를 보며 불러 보세요' }).then(function (ok) {
+            if (ok) singRain(0);
+          });
+        } else { playMix(8); singRain(140); }
         return;
       }
       if (t.closest('#v864RecStart')) { recStart(); return; }
@@ -487,17 +610,57 @@
   }
 
   function playGenre(id) {
+    try { if (VP.produce && VP.produce.stop) VP.produce.stop(); } catch (e2) { /* noop */ }
     try {
       if (VP.produce && VP.produce.beat) VP.produce.beat(id);
       if (VP.produce && VP.produce.rhythm8) VP.produce.rhythm8(id, 8);
     } catch (e) { /* noop */ }
     /* 장르를 고르면 마디 A·B 도 그 장르 패턴으로 채운다 */
+    S.genre = id;
+    $$('.v864-rhy').forEach(function (b) {
+      var on = b.getAttribute('data-v864genre') === id;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     S.barA = patOf(id); S.barB = patOf(id); S.editing = 'A';
     $$('.v864-bar-tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v864bar') === 'A'); });
     try { VP.produce.setPat(S.barA); } catch (e) { /* noop */ }
     var gg = GENRES.filter(function (x) { return x.id === id; })[0] || {};
     var tx = $('#v864RhyTx');
     if (tx) tx.textContent = '🔊 ' + (gg.name || id) + ' · 8마디 — 이 리듬으로 곡이 만들어져요';
+  }
+
+  /* v8.68 — ⏹ 정지 : 지금 울리는 리듬을 바로 끊는다 */
+  function stopRhythm() {
+    try { if (VP.produce && VP.produce.stop) VP.produce.stop(); } catch (e) { /* noop */ }
+    try { if (window.YH862C && YH862C.stop) YH862C.stop(); } catch (e) { /* noop */ }
+    var tx = $('#v864RhyTx');
+    if (tx) tx.textContent = '⏹ 멈췄어요 — 다시 들으려면 ▶ 리듬';
+  }
+
+  /* v8.68 — 🎹 코드와 함께 재생 : 2단계에서 고른 코드 진행 위에 고른 리듬을 엮어 8마디 */
+  function playWithChords(id) {
+    var gg = GENRES.filter(function (x) { return x.id === id; })[0] || {};
+    S.genre = id;
+    $$('.v864-rhy').forEach(function (b) {
+      var on = b.getAttribute('data-v864genre') === id;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    S.barA = patOf(id); S.barB = patOf(id); S.editing = 'A';
+    $$('.v864-bar-tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v864bar') === 'A'); });
+    try { VP.produce.setPat(S.barA); } catch (e) { /* noop */ }
+    try { VP.produce.stop(); } catch (e) { /* noop */ }
+    var names = '';
+    try {
+      var pr = (window.YHCOMP && YHCOMP.PD && YHCOMP.PD.prog) ? YHCOMP.PD.prog : [];
+      names = pr.map(function (c) { return (window.YHCOMP.cname ? YHCOMP.cname(c.root, c.type) : ''); }).join(' - ');
+    } catch (e) { names = ''; }
+    var barSec = 4 * (60 / 78);
+    try { if (VP.produce.playProg) VP.produce.playProg(); } catch (e) { /* noop */ }
+    setTimeout(function () { try { if (VP.produce.playProg) VP.produce.playProg(); } catch (e) { /* noop */ } }, barSec * 1000);
+    var tx = $('#v864RhyTx');
+    if (tx) tx.textContent = '🎹 ' + (gg.name || id) + ' 리듬 + 코드' + (names ? ' (' + names + ')' : '') + ' · 8마디';
   }
 
   /* 나만의 리듬 — A/B 두 마디 (기존 16칸 시퀀서를 그대로 쓴다) */
@@ -569,7 +732,9 @@
     },
     playGenre: playGenre,
     state: function () { return { genre: S.genre, editing: S.editing, singing: S.singing, recorded: !!REC.buf }; },
-    singOpen: popOpen2, singClose: popClose2
+    singOpen: popOpen2, singClose: popClose2, openSing: popOpen2,
+    recording: isRecording,
+    stopRhythm: stopRhythm, playWithChords: playWithChords
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

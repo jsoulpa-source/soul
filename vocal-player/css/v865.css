@@ -145,3 +145,148 @@ html[data-tex="paper"] .chr-cell.on b{ color:#7a4a0a !important }
 @media (min-width:560px){
   .chr-cell b{ font-size:14px }
 }
+
+/* ==========================================================================
+   v8.68 ③ 작곡 체험 — 3·4단계 UI (리듬 카드 버튼 · 단계 탭 대비 · 가사 낙하 · 음표 배지)
+   ========================================================================== */
+
+/* 단계 탭 — 6칸 한 줄 · 활성 탭은 어떤 테마에서도 흰 글씨가 읽히게 */
+.pd-steps{ grid-template-columns:repeat(6,minmax(0,1fr)); }
+.pd-st.on{ color:#fff !important; background:linear-gradient(140deg,#7c3aed,#5b21b6) !important; border-color:#7c3aed !important; }
+html[data-theme="vip"] .pd-st.on{ color:#fff !important; background:linear-gradient(140deg,#7c3aed,#4c1d95) !important; border-color:#8b5cf6 !important; }
+html[data-theme="cm"] .pd-st.on{ color:var(--cm-accink,#2a1d05) !important; background:var(--cm-acc,#e8c98a) !important; border-color:var(--cm-acc,#e8c98a) !important; }
+@media (max-width:360px){ .pd-st{ font-size:8px; padding:6px 0 } }
+
+/* 3. 리듬 — 카드마다 [▶ 리듬] · [⏹ 정지] · [🎹 코드와 함께 재생] */
+.v864-rhy{ display:block; padding:9px 10px 8px; }
+.v864-rhy-tx{ display:flex; flex-direction:column; gap:2px; width:100%; }
+.v864-rhy-act{ display:flex; flex-wrap:wrap; gap:4px; margin-top:7px; width:100%; }
+.v864-rhy-b{ flex:1 1 0; min-height:28px; padding:0 4px; border-radius:9px; cursor:pointer;
+  border:1px solid #ddd0f5; background:#f8f4ff; color:#5b21b6;
+  font-family:inherit; font-size:9.5px; font-weight:900; letter-spacing:-.03em; white-space:nowrap;
+  display:inline-flex; align-items:center; justify-content:center; gap:2px; }
+.v864-rhy-b.chord{ flex:1 1 100%; min-height:30px; font-size:10px; background:#efe6ff; border-color:#c9b2f2; }
+.v864-rhy-b:active{ transform:scale(.97); }
+.v864-rhy-b.stop{ background:#fdf1f3; border-color:#f3ccd5; color:#a3223c; }
+.v864-rhy.on .v864-rhy-b{ background:#fff; }
+html[data-theme="vip"] .v864-rhy{ background:#110b1b; border-color:#2a1c3d; }
+html[data-theme="vip"] .v864-rhy b{ color:#e6d9ff; }
+html[data-theme="vip"] .v864-rhy small{ color:#9a86bd; }
+html[data-theme="vip"] .v864-rhy.on{ background:linear-gradient(160deg,#1c1230,#241540); border-color:#8b5cf6; }
+html[data-theme="vip"] .v864-rhy.on b{ color:#d8c6ff; }
+html[data-theme="vip"] .v864-rhy-b{ background:#170f24; border-color:#33224a; color:#c9b3ff; }
+html[data-theme="vip"] .v864-rhy-b.chord{ background:#1d1330; border-color:#4a2f75; }
+html[data-theme="vip"] .v864-rhy-b.stop{ background:#221019; border-color:#4a2433; color:#ffb3c2; }
+html[data-theme="vip"] .v864-rhy.on .v864-rhy-b{ background:#1a1129; }
+
+/* 4. 멜로디 — 1단계 가사 보기 */
+.v862-lyr{ display:flex; flex-direction:column; gap:3px; margin-top:7px; padding:9px 11px; border-radius:12px;
+  border:1px solid #e6dbf7; background:#fbf8ff; max-height:132px; overflow:auto; }
+.v862-lyr b{ font-size:10px; font-weight:900; color:#7c5fb4; letter-spacing:-.02em; }
+.v862-lyr span{ font-size:13px; font-weight:800; color:#3b2a63; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere; }
+.v862-lyr.empty span{ font-size:11px; font-weight:700; color:#a094b8; }
+
+/* 화성 피드백 배지 */
+.v862-hbadge{ display:none; margin-top:7px; padding:8px 10px; border-radius:12px; border:1px solid #e6dbf7; background:#fbf8ff; }
+.v862-hbadge b{ display:inline-block; font-size:11px; font-weight:900; letter-spacing:-.02em; }
+.v862-hbadge .n{ display:block; margin-top:3px; font-size:10px; font-weight:800; color:#7a6d96; }
+.v862-hbadge .n b{ font-size:10px; color:#3b2a63; }
+.v862-hbadge p{ margin:4px 0 0; font-size:10px; font-weight:700; color:#6f6488; line-height:1.5; word-break:keep-all; }
+.v862-hbadge.ok{ display:block; background:#f2fbf5; border-color:#c6e7d2; }
+.v862-hbadge.ok b{ color:#15803d; }
+.v862-hbadge.ten{ display:block; background:#f6f2ff; border-color:#d9c9f7; }
+.v862-hbadge.ten b{ color:#7c3aed; }
+.v862-hbadge.out{ display:block; background:#fff8ef; border-color:#f4dfc0; }
+.v862-hbadge.out b{ color:#a35c07; }
+html[data-theme="vip"] .v862-lyr,
+html[data-theme="vip"] .v862-hbadge{ background:#120c1e; border-color:#2c1f42; }
+html[data-theme="vip"] .v862-lyr b{ color:#b9a3e6; }
+html[data-theme="vip"] .v862-lyr span{ color:#efe7ff; }
+html[data-theme="vip"] .v862-hbadge .n{ color:#a496c4; }
+html[data-theme="vip"] .v862-hbadge .n b{ color:#efe7ff; }
+html[data-theme="vip"] .v862-hbadge p{ color:#bdb0d8; }
+html[data-theme="vip"] .v862-hbadge.ok{ background:#0e1a13; border-color:#1e3a28; }
+html[data-theme="vip"] .v862-hbadge.ten{ background:#171028; border-color:#33224a; }
+html[data-theme="vip"] .v862-hbadge.out{ background:#1c1408; border-color:#3f2f14; }
+
+/* 음표는 손가락 드래그 (스크롤과 겹치지 않게) */
+.v862-notes, .v864-sing-notes{ touch-action:none; }
+.v862-notechip{ touch-action:none; position:relative; }
+.v864-singchip{ flex:0 0 auto; }
+
+/* 가사 낙하 레인 */
+.v862-rain{ position:fixed; left:0; right:0; bottom:0; z-index:2147481500; display:none;
+  padding:8px 10px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, rgba(24,14,40,.92), rgba(14,8,26,.97));
+  border-top:1px solid rgba(160,120,230,.35); box-shadow:0 -18px 40px -24px rgba(0,0,0,.9); }
+.v862-rain.on{ display:block; animation:v868Up .22s ease-out; }
+@keyframes v868Up{ from{ transform:translateY(24px); opacity:0 } to{ transform:none; opacity:1 } }
+.v862-rain-hd{ display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+.v862-rain-hd b{ font-size:12px; font-weight:900; color:#f4ecff; letter-spacing:-.02em; }
+.v862-rain-hd span{ font-size:9.5px; font-weight:800; color:#b9a8dc; }
+.v862-rain-x{ margin-left:auto; width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08); color:#fff; font-size:12px; font-weight:900; cursor:pointer; }
+.v862-rain-lane{ position:relative; height:210px; overflow:hidden; border-radius:14px;
+  background:radial-gradient(120% 90% at 50% 100%, rgba(124,58,237,.22), rgba(10,6,20,.2) 70%);
+  border:1px solid rgba(150,110,220,.28); touch-action:none; }
+.v862-rain-line{ position:absolute; left:6%; right:6%; top:74%; height:3px; border-radius:3px;
+  background:linear-gradient(90deg, rgba(255,214,102,0), #ffd666 22%, #ffd666 78%, rgba(255,214,102,0));
+  box-shadow:0 0 14px rgba(255,214,102,.75); }
+.v862-rain-chip{ position:absolute; left:50%; top:0; transform:translate3d(-50%,0,0); will-change:transform;
+  display:inline-flex; align-items:baseline; gap:5px; padding:4px 10px; border-radius:999px;
+  background:rgba(255,255,255,.94); box-shadow:0 6px 14px -8px rgba(0,0,0,.8); }
+.v862-rain-chip b{ font-size:19px; font-weight:900; color:#2a1d05; letter-spacing:-.02em; line-height:1.1; }
+.v862-rain-chip i{ font-style:normal; font-size:9.5px; font-weight:900; color:#7c3aed; }
+.v862-rain-chip.noteonly{ background:rgba(255,255,255,.72); }
+.v862-rain-chip.hit{ background:#ffe9a8; box-shadow:0 0 0 2px #ffd666, 0 8px 18px -8px rgba(0,0,0,.85); }
+.v862-rain-chip.hit b{ color:#5b3a00; }
+@media (prefers-reduced-motion:reduce){ .v862-rain.on{ animation:none } }
+
+/* 녹음 팝업 — 모바일 거의 전체 화면 */
+.v864-pop2{ padding:0; }
+.v864-pop2-in{ width:100vw; height:100dvh; max-width:none; border-radius:0; padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:6px; }
+@media (min-width:720px){
+  .v864-pop2{ padding:2vh 2vw; }
+  .v864-pop2-in{ width:min(96vw,760px); height:min(96dvh,920px); border-radius:22px; padding:12px 14px; }
+}
+.v864-pop-stage{ flex:0 0 auto; display:flex; align-items:baseline; gap:8px; }
+.v864-pop2-big{ font-size:24px; text-align:left; }
+.v864-pop-sub{ font-size:11px; font-weight:800; color:#7a6d96; text-align:left; }
+.v864-sing-lane{ flex:1 1 auto; min-height:150px; height:auto; }
+.v864-lyr{ display:flex; flex-direction:column; gap:2px; max-height:92px; overflow:auto; padding:7px 10px;
+  border-radius:12px; border:1px solid #e6dbf7; background:#fbf8ff; }
+.v864-lyr b{ font-size:9.5px; font-weight:900; color:#7c5fb4; }
+.v864-lyr span{ font-size:12px; font-weight:800; color:#3b2a63; line-height:1.45; word-break:keep-all; }
+.v864-lyr.empty span{ font-size:10.5px; font-weight:700; color:#a094b8; }
+html[data-theme="vip"] .v864-lyr{ background:#120c1e; border-color:#2c1f42; }
+html[data-theme="vip"] .v864-lyr b{ color:#b9a3e6; }
+html[data-theme="vip"] .v864-lyr span{ color:#efe7ff; }
+.v864-vol{ display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:12px;
+  border:1px solid #e6dbf7; background:#fbf8ff; }
+.v864-vol b{ font-size:10px; font-weight:900; color:#5b21b6; white-space:nowrap; }
+.v864-vol input[type=range]{ flex:1 1 auto; min-width:0; accent-color:#7c3aed; height:28px; }
+.v864-vol span{ font-size:10.5px; font-weight:900; color:#3b2a63; min-width:36px; text-align:right; }
+html[data-theme="vip"] .v864-vol{ background:#120c1e; border-color:#2c1f42; }
+html[data-theme="vip"] .v864-vol b{ color:#c9b3ff; }
+html[data-theme="vip"] .v864-vol span{ color:#efe7ff; }
+.v864-sing-notes{ display:flex; gap:5px; overflow-x:auto; padding:4px 2px 6px; -webkit-overflow-scrolling:touch; }
+.v864-row4{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+.v864-row4 button{ min-height:34px; border-radius:10px; border:1px solid #e6dbf7; background:#fff;
+  font-family:inherit; font-size:10.5px; font-weight:900; color:#6b4f9c; cursor:pointer; }
+.v864-row4 button:active{ transform:scale(.97); }
+html[data-theme="vip"] .v864-row4 button{ background:#170f24; border-color:#33224a; color:#c9b3ff; }
+
+/* v8.68 — 녹음 팝업 레인은 어둡게 (흰 가사 칩·노란 판정선이 또렷하게) */
+.v864-sing-lane{ background:
+  radial-gradient(120% 90% at 50% 100%, rgba(124,58,237,.34), rgba(10,6,20,.9) 72%),
+  linear-gradient(180deg,#1c1230,#0d0818); border-color:rgba(150,110,220,.45); }
+.v862-rain-lane::before{ content:'▶ 를 누르면 가사가 이 판정선으로 내려와요';
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  padding:0 14px; text-align:center; font-size:11px; font-weight:800; color:rgba(230,220,255,.55); letter-spacing:-.02em; }
+.v862-rain-lane.on::before{ display:none; }
+
+/* v8.68 — 가사 레인은 어둡게 (카드 글자가 비쳐 보이지 않게) */
+.v862-rain-lane{ background:
+  radial-gradient(120% 90% at 50% 100%, rgba(124,58,237,.30), rgba(10,6,20,.9) 72%),
+  linear-gradient(180deg,#1c1230,#0d0818); }
