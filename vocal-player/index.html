@@ -5705,8 +5705,10 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 /* v8.7 — 무대 사진마다 무대가 있는 자리가 달라서, 인물 그룹의 발끝을 그 자리에 맞춘다.
    --st-x/--st-y(무대 전체) · --dr-x/--dr-y(드론샷) 는 무대별 값(STAGE_LIST 의 fit / drone),
    --feet-d 는 리드의 발끝 높이(100% - bottom), --cam-k 는 화면 크기에 따른 보정. */
-.pf-stage.pf-band{--feet-d:37%; --cam-k:1; --head-y:7%; --c2-head:15%; --c2:2.6}
+.pf-stage.pf-band{--feet-d:37%; --cam-k:1; --head-y:7%; --c2-head:15%; --c2:2.55}
 .pf-bandcard .pf-stage.pf-band{--feet-d:38%; --cam-k:.84}
+/* v8.69 — 가까이/완전 가까이 배율은 css/v840.css · 아래 값은 그 CSS 가 없을 때의 기본값.
+   실내(연남동) '가까이'는 v840.css 에서 1.28 → 1.22 로 살짝 물러서 머리끝이 무대 위 끝에 닿지 않게 했다. */
 .pf-stage.pf-band[data-cam="close"]{--bg-s:1.16;
   --cam-s:calc(var(--st-s,1) * var(--cam-k,1) * 1.12);
   --cam-x:calc(var(--st-x,50%) - 50%);
@@ -5715,9 +5717,9 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
    발끝이 아니라 '머리 끝'을 위에 맞춰서 얼굴·마이크가 화면을 채운다.
    캐릭터 머리가 위쪽 카메라 버튼·동전 배지에 가리지 않게 머리 끝을 7%(홈 창은 22%)에 둔다. */
 .pf-stage.pf-band[data-cam="close2"]{--bg-s:1.42;
-  --cam-s:calc(var(--st-s,1) * var(--cam-k,1) * var(--c2,2.6));
+  --cam-s:calc(var(--st-s,1) * var(--cam-k,1) * var(--c2,2.55));
   --cam-x:calc(var(--st-x,50%) - 50%);
-  --cam-y:calc(var(--c2-head,15%) - 60% + (60% - var(--head-y,7%)) * var(--st-s,1) * var(--cam-k,1) * var(--c2,2.6))}
+  --cam-y:calc(var(--c2-head,15%) - 60% + (60% - var(--head-y,7%)) * var(--st-s,1) * var(--cam-k,1) * var(--c2,2.55))}
 .pf-stage.pf-band[data-cam="full"]{--bg-s:1;
   --cam-s:calc(var(--st-s,1) * var(--cam-k,1));
   --cam-x:calc(var(--st-x,50%) - 50%);
@@ -8229,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.68</span>
+      <span class="buildtag" id="buildTag">v8.69</span>
     </div>
   </header>
 
@@ -34861,8 +34863,8 @@ document.addEventListener('click', function (e) {
   /* v8.38 — 캐릭터 고르기 카드에서는 살짝 웃는 표정 컷을 보여 준다 */
   function chrImgSmile(id, cls) {
     var c = charOf(id);
-    return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="img/singers/' + id + '-smile.webp?v=867"' +
-      ' srcset="img/singers/' + id + '-smile@2x.webp?v=867 2x" alt="' + esc(c.name) + '" decoding="async"></span>';
+    return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="img/singers/' + id + '-smile.webp?v=869"' +
+      ' srcset="img/singers/' + id + '-smile@2x.webp?v=869 2x" alt="' + esc(c.name) + '" decoding="async"></span>';
   }
 
   /* 🎸 밴드 멤버 5명 */
@@ -35659,7 +35661,7 @@ document.addEventListener('click', function (e) {
     el.innerHTML = '<div class="cpick-card" role="dialog" aria-modal="true" aria-label="' + esc(c.name) + ' 미리보기">' +
       '<div class="cpick-hd"><b>🎤 ' + esc(c.name) + '</b><button class="cpick-x" type="button" aria-label="닫기">✕</button></div>' +
       '<div class="cpick-body">' +
-        '<div class="cpick-fig"><img src="img/singers/' + cid + '-smile.webp?v=867" srcset="img/singers/' + cid + '-smile@2x.webp?v=867 2x" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체"><i aria-hidden="true"></i></div>' +
+        '<div class="cpick-fig"><img src="img/singers/' + cid + '-smile.webp?v=869" srcset="img/singers/' + cid + '-smile@2x.webp?v=869 2x" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체"><i aria-hidden="true"></i></div>' +
         '<div class="cpick-side"><span class="crs-ttl">캐릭터 스탯</span>' + radarSvg(cid) + '</div>' +
         '<div class="cpick-tx"><b>' + esc(c.name) + '</b><span>' + esc(c.tag) + '</span>' + meta +
           (st ? '<p>' + esc(st.pos) + '</p><p class="ln">“' + esc(st.line) + '”</p>' : '') + '</div>' +
