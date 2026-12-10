@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.70</span>
+      <span class="buildtag" id="buildTag">v8.71</span>
     </div>
   </header>
 
@@ -27961,19 +27961,23 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     try { var __c = localStorage.getItem('yhCharId'); if (__c) return __c; } catch (e) { /* noop */ }
     return 'eden';
   }
+  /* v8.71 — 「연남동 호랭이」 그림을 갈아 끼웠다. 예전 그림이 캐시에서 나오지 않게
+     바뀐 캐릭터만 버전 쿼리를 붙인다 (sw 미리 받기 목록과 같은 값). */
+  var FACEVER = { mask: '871' };
   function faceFile(kind, sid) {
     var id = sid || charId();
-    return 'img/singers/' + id + (kind ? '-' + kind : '') + '.webp';
+    return 'img/singers/' + id + (kind ? '-' + kind : '') + '.webp' +
+      (FACEVER[id] ? '?v=' + FACEVER[id] : '');
   }
   /* v8.30 — @2x 자산(1280×1600): 배율 높은 화면·확대에서 또렷하게.
      원본이 없는 파일(예: -wink)은 1x 만 쓰고 브라우저가 알아서 고른다. */
   function srcsetOf(path) {
-    var m = /^(img\/(?:singers|band)\/[a-z0-9]+(?:-(?:smile|wink))?)\.webp$/.exec(path || '');
-    return m ? (path + ' 1x, ' + m[1] + '@2x.webp 2x') : '';
+    var m = /^(img\/(?:singers|band)\/[a-z0-9]+(?:-(?:smile|wink))?)\.webp(\?v=\d+)?$/.exec(path || '');
+    return m ? (path + ' 1x, ' + m[1] + '@2x.webp' + (m[2] || '') + ' 2x') : '';
   }
   function srcsetOneX(path) {
-    var m = /^(img\/(?:singers|band)\/[a-z0-9]+)\.webp$/.exec(path || '');   /* -wink/-smile 은 @2x 없음 */
-    return m ? (m[1] + '@2x.webp 2x') : '';
+    var m = /^(img\/(?:singers|band)\/[a-z0-9]+)\.webp(\?v=\d+)?$/.exec(path || '');   /* -wink/-smile 은 @2x 없음 */
+    return m ? (m[1] + '@2x.webp' + (m[2] || '') + ' 2x') : '';
   }
   function setFaceSrc(img, kind, sid) {
     if (!img) return;
@@ -28081,7 +28085,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.43 — 새 싱어 3종 (같은 720×900 · 3.2초 완전 루프 · 알파 WebM + 무대 판 MP4) */
     quokka:  { mp4: 'img/motion/quokka-loop.mp4',  webm: 'img/motion/quokka-loop.webm' },
     miko:    { mp4: 'img/motion/miko-loop.mp4',    webm: 'img/motion/miko-loop.webm' },
-    mask:    { mp4: 'img/motion/mask-loop.mp4',    webm: 'img/motion/mask-loop.webm' },
+    /* v8.71 — 회색 셋업·YH STUDIO·살짝 큰 머리로 새로 만든 AI 노래·춤 루프 */
+    mask:    { mp4: 'img/motion/mask-loop.mp4?v=871', webm: 'img/motion/mask-loop.webm?v=871' },
     /* v8.43 — 기타 스트러밍 + 노래하는 입 (표정 크로스페이드) */
     guitar:  { mp4: 'img/motion/guitar-loop.mp4',  webm: 'img/motion/guitar-loop.webm' },
     /* v8.60 — 나기·쿼카·쿼카女·눈쿼카: 변위장 워핑(종이 꿀렁임) 폐기.
@@ -34889,7 +34894,7 @@ document.addEventListener('click', function (e) {
     /* v8.43 — 새 싱어 3종 (행복한 쿼카 · 2D 아이돌 · 괴짜 마스크 — v8.66 '연남동 호랭이') */
     { id: 'quokka', name: '쿼카 Quokka', tag: '행복 전도사 보컬',      img: 'img/singers/quokka.webp' },
     { id: 'miko',   name: '미코 Miko',   tag: '2D 아이돌 보컬',        img: 'img/singers/miko.webp' },
-    { id: 'mask',   name: '연남동 호랭이', tag: '호랭이 마스크 보컬',  img: 'img/singers/mask.webp' },
+    { id: 'mask',   name: '연남동 호랭이', tag: '호랭이 마스크 보컬',  img: 'img/singers/mask.webp?v=871' },
     /* v8.43 — 앉아서 기타 치며 노래하는 백발 아저씨 */
     { id: 'guitar', name: '그랜트 Grant', tag: '어쿠스틱 포크 보컬',    img: 'img/singers/guitar.webp' },
     /* v8.50 — 새 싱어 4종 */
@@ -34924,8 +34929,9 @@ document.addEventListener('click', function (e) {
   /* v8.38 — 캐릭터 고르기 카드에서는 살짝 웃는 표정 컷을 보여 준다 */
   function chrImgSmile(id, cls) {
     var c = charOf(id);
-    return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="img/singers/' + id + '-smile.webp?v=869"' +
-      ' srcset="img/singers/' + id + '-smile@2x.webp?v=869 2x" alt="' + esc(c.name) + '" decoding="async"></span>';
+    var vq = ({ mask: '871' }[id]) ? '?v=871' : '?v=869';   /* v8.71 — 새 그림만 새 주소로 */
+    return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="img/singers/' + id + '-smile.webp' + vq + '"' +
+      ' srcset="img/singers/' + id + '-smile@2x.webp' + vq + ' 2x" alt="' + esc(c.name) + '" decoding="async"></span>';
   }
 
   /* 🎸 밴드 멤버 5명 */
@@ -35723,7 +35729,7 @@ document.addEventListener('click', function (e) {
     el.innerHTML = '<div class="cpick-card" role="dialog" aria-modal="true" aria-label="' + esc(c.name) + ' 미리보기">' +
       '<div class="cpick-hd"><b>🎤 ' + esc(c.name) + '</b><button class="cpick-x" type="button" aria-label="닫기">✕</button></div>' +
       '<div class="cpick-body">' +
-        '<div class="cpick-fig"><img src="img/singers/' + cid + '-smile@2x.webp?v=870" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체" onerror="this.onerror=null;this.src=\'img/singers/' + cid + '-smile.webp\'"><i aria-hidden="true"></i></div>' +
+        '<div class="cpick-fig"><img src="img/singers/' + cid + '-smile@2x.webp' + ({ mask: '871' }[cid] ? '?v=871' : '?v=870') + '" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체" onerror="this.onerror=null;this.src=\'img/singers/' + cid + '-smile.webp\'"><i aria-hidden="true"></i></div>' +
         '<div class="cpick-side"><span class="crs-ttl">캐릭터 스탯</span>' + radarSvg(cid) + '</div>' +
         '<div class="cpick-tx"><b>' + esc(c.name) + '</b><span>' + esc(c.tag) + '</span>' + meta +
           (st ? '<p>' + esc(st.pos) + '</p><p class="ln">“' + esc(st.line) + '”</p>' : '') + '</div>' +
@@ -39036,7 +39042,7 @@ body:not(.cm-on-home) .g-theme{display:none !important}
       var raw = localStorage.getItem('yhDailyV9');
       var o = raw ? JSON.parse(raw) : null;
       var id = (o && o.char) || 'eden';
-      if (!m.getAttribute('src') || /tiger/i.test(m.getAttribute('src') || '')) m.src = 'img/singers/' + id + '.webp';
+      if (!m.getAttribute('src') || /tiger/i.test(m.getAttribute('src') || '')) m.src = 'img/singers/' + id + '.webp' + (FACEVER[id] ? '?v=' + FACEVER[id] : '');
     } catch (e) { m.src = 'img/singers/eden.webp'; }
     m.classList.add('ready');
   }
@@ -40264,7 +40270,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
     gumiho: 'img/motion/gumiho-loop.webm', dokkaebi: 'img/motion/dokkaebi-loop.webm',
     /* v8.44 — 진짜 AI 영상(그린 스크린 → 알파)으로 다시 만든 4종 */
     quokka: 'img/motion/quokka-loop.webm', miko: 'img/motion/miko-loop.webm',
-    mask: 'img/motion/mask-loop.webm', guitar: 'img/motion/guitar-loop.webm',
+    mask: 'img/motion/mask-loop.webm?v=871', guitar: 'img/motion/guitar-loop.webm',
     /* v8.54 */
     quokkaf: 'img/motion/quokkaf-loop.webm', snowquokka: 'img/motion/snowquokka-loop.webm',
     /* v8.63 — 로아 Roa (댄서) 홈 무대 */
@@ -41512,6 +41518,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <link rel="stylesheet" href="css/v865.css?v=868b">
 <script src="js/v865.js?v=865a"></script>
 <!-- v8.70 — 🚫 부팅 자동 재생 차단 · 🎨 질감(무대 안쪽만 제외) · 5모드 가독성 · 🖼️ 상세 카드 @2x · 🧵 프로필 스티치 · 🎹 스타일 고르기 분리 -->
+<!-- v8.71 — 🐯 연남동 호랭이 3차: v8.67 탄탄한 얼굴·몸 그대로 · 머리만 살짝 크게 · 회색 후드+회색 추리닝 셋업 · 가슴 YH STUDIO · 새 AI 노래·춤 루프 -->
 <link rel="stylesheet" href="css/v870.css?v=870c">
 <script src="js/v870.js?v=870c"></script>
 <!-- v8.66 — 🎵 비브라토 표준음 A=440 · 🎧 등장 보이스 8명만(guitar·ace·fred 새 녹음) · 👤 내 프로필 무대 분신술 수정 -->
