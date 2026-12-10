@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.68 · 🎯 작업실 방 무대 정중앙 · 캐릭터 이름만 한 줄 · 아리 Ari · 등장 보이스 21명)
+/* 연호 스튜디오 — 서비스워커 (v8.69 · 🐯 연남동 호랭이 2차 리뉴얼 · 민화 호랑이 얼굴 · 회색 셋업 · YH STUDIO · 전 캐릭터 여백 점검)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.68-r3-2026-12-10-room-center-nameonly-ari-voices-all25-compose-ui';
+const CACHE = 'yh-studio-v8.69-r1-2026-12-10-mask-tiger-minhwa-grey-set-yhstudio-framing-audit';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [

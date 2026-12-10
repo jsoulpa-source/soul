@@ -85,10 +85,12 @@
 .pf-stage.pf-band[data-cam="close2"] .pf-fig{display:none}   /* 클로즈업은 가수만 (밴드가 화면 귀퉁이에 크게 걸리지 않게) */
 .pf-stage.pf-band[data-cam="close"] .pf-bg{background-position:50% 58%}
 .pf-stage.pf-band[data-cam="close2"]{--bg-s:1.42}
-/* 실내 '가까이'는 방 안 구도 그대로 두고 가수만 조금 크게 */
+/* 실내 '가까이'는 방 안 구도 그대로 두고 가수만 조금 크게
+   v8.69 — 1.28 → 1.22. 발끝은 그대로 무대 바닥(둘레 계산식 동일)이고, 머리끝이 무대 위 끝(카메라 알약 줄)에
+   닿던 캐릭터들(쿼카 리아·눈쿼카 5.7px)이 15px 이상 여유를 두게 살짝만 물러선다. */
 .pf-stage.pf-plain[data-cam="close"]{
-  --cam-s:calc(var(--st-s,1) * var(--cam-k,1) * 1.28);
-  --cam-y:calc(var(--st-y,97%) - 60% - var(--feet-d,37%) * var(--st-s,1) * var(--cam-k,1) * 1.28);
+  --cam-s:calc(var(--st-s,1) * var(--cam-k,1) * 1.22);
+  --cam-y:calc(var(--st-y,97%) - 60% - var(--feet-d,37%) * var(--st-s,1) * var(--cam-k,1) * 1.22);
 }
 /* '가까이' 전용 배경(화성 — 우주복 관객)은 index.html 안에서 건다
    (외부 CSS 에서 --st-close 를 쓰면 url 이 css/ 폴더 기준으로 풀려 404 가 난다) */
