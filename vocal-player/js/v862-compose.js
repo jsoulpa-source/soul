@@ -740,7 +740,8 @@
     '<path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="8" cy="17" r="1.8"/></svg>';
 
   function mount() {
-    var p3 = $('#pdPages .pd-pg[data-pd="3"]');
+    /* v8.64 — 6단계로 바뀌어 멜로디=4, 믹스=5 */
+    var p3 = $('#pdPages .pd-pg[data-pd="4"]');
     if (p3 && !$('#v862MelCard')) {
       var d = document.createElement('div');
       d.innerHTML = melCardHtml();
@@ -750,7 +751,7 @@
       if (nav) p3.insertBefore(frag, nav);
       else p3.appendChild(frag);
     }
-    var p4 = $('#pdPages .pd-pg[data-pd="4"]');
+    var p4 = $('#pdPages .pd-pg[data-pd="5"]');
     if (p4 && !$('#v862MixCard')) {
       var d2 = document.createElement('div');
       d2.innerHTML = mixCardHtml();
