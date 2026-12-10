@@ -48,6 +48,18 @@
     try { node.disconnect(); } catch (e3) { /* noop */ }
   }
 
+  /* v8.78 — 지금 살아 있는 소리가 있는지 (정지 버튼 표시등이 쓴다) */
+  window.YH_AUDIO_HAS = function () {
+    if (LIVE.length > 0) return true;
+    try {
+      var auds = document.querySelectorAll('audio');
+      for (var a = 0; a < auds.length; a++) {
+        if (!auds[a].paused && !auds[a].ended) return true;
+      }
+    } catch (e) { /* noop */ }
+    return false;
+  };
+
   window.YH_AUDIO_KILL = function () {
     var n = 0;
     var list = LIVE.slice();

@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.77 · 🎨 캐릭터 발끝 바닥 정렬 · 나나세/홍총망총/이비 EVIE · 기본 캐릭터 연남동 호랭이 · 🥁 랩 박자 훈련소 그래피티)
+/* 연호 스튜디오 — 서비스워커 (v8.78 · 🎬 듀엣 0/2부터 · 🖼️ 잔상 제거 · 🔊 걸그룹 무대 비트 · ✂️ 쿼카 리아·눈쿼카·아리 잘림 복구 · ⏹ 화음 및 기교 정지)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.77-2026-12-11-comic-ep04';
+const CACHE = 'yh-studio-v8.78-2026-12-11-duet-sound-cut-stop';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -270,8 +270,18 @@ const V865 = [
 
 /* v8.77 · 🎨 캐릭터 발끝 정렬 · 🥁 랩 박자 훈련소 그래피티 스킨 (새 파일) */
 const V877 = [
-  'css/v877.css?v=877a',
+  'css/v877.css?v=878a',
   'js/v877.js?v=877a'
+];
+
+/* v8.78 · 🎬 듀엣 0/2 · 🖼️ 잔상 제거 · 🔊 걸그룹 무대 비트 · ✂️ 캐릭터 잘림 복구 · ⏹ 화음 정지 */
+const V878 = [
+  'css/v878.css?v=878a',
+  'js/v878.js?v=878a',
+  'js/v865.js?v=878a',
+  'js/v876.js?v=878a',
+  'js/v838.js?v=878a',
+  'audio/bgm/girlgroup-bgm.mp3'
 ];
 
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
@@ -319,7 +329,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }
