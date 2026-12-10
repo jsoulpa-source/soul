@@ -1,0 +1,218 @@
+/* ==========================================================================
+   연호 스튜디오 v8.58 — 정현호 님 2026-12-09 QA 후속 개편 (맨 마지막에 덧입힌다)
+     ① 데일리 리듬 3~5번 — 랩 박자 훈련소 화면으로 넘기는 카드
+     ② 올 클리어 — 캐릭터 뒤 방사형 선(일장기) 제거 · ★추가 ○○ 버튼
+     ③ 4동굴 설명 한 줄에 하나씩 · 🔁 3번 · 읽기 완료 버튼 글자 대비
+     ④ 올 클리어 전체 화면 — 캐릭터 + 다채로운 불꽃놀이 + 연속일
+   v857.css(푸딩이 v8.57 컬러모드 가독성) 는 그대로 두고, 이 파일은 그 위에 얹는다.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- ② 방사형 선 제거
+   .ax5-aura i.rays = 캐릭터 발밑에서 퍼지는 부채꼴 빛줄기(일장기 모양).
+   5축 완주 배경에서 이 선만 지우고, 바닥 후광·스포트라이트는 남긴다. */
+.ax5-aura i.rays{display:none !important}
+.ax5-badge{display:none !important}
+
+/* ---------------------------------------------------------------- ② ★추가 ○○ 버튼 */
+#dailyRoot #dlV9Tip{display:flex; flex-wrap:wrap; gap:6px; align-items:center;
+  justify-content:center; background:rgba(18,10,38,.55); border-radius:14px;
+  padding:7px 8px; border:1px solid rgba(244,214,143,.22)}
+#dailyRoot #dlV9Tip .v858-tiplb{font-size:10.5px; font-weight:900; color:#f4d68f;
+  letter-spacing:-.02em; margin-right:2px}
+#dailyRoot #dlV9Tip .v858-add{
+  -webkit-appearance:none; appearance:none; font-family:inherit; cursor:pointer;
+  border-radius:11px; padding:7px 10px; font-size:11.5px; font-weight:900; letter-spacing:-.02em;
+  color:#2a1d05; border:1px solid #e6c877;
+  background:linear-gradient(150deg,#fbe9b8,#e2bf6a);
+  box-shadow:0 8px 16px -12px rgba(60,40,0,.9), inset 0 1px 0 rgba(255,255,255,.7)}
+#dailyRoot #dlV9Tip .v858-add:active{transform:scale(.97)}
+html[data-theme="light"] #dailyRoot #dlV9Tip{background:rgba(255,253,247,.92);
+  border-color:rgba(180,150,80,.35)}
+html[data-theme="light"] #dailyRoot #dlV9Tip .v858-tiplb{color:#7a5a12}
+/* 캐릭터를 가리지 않게 — 무대 아래쪽 한 줄 */
+@media (max-height:700px){
+  #dailyRoot #dlV9Tip .v858-add{padding:6px 8px; font-size:10.5px}
+}
+
+/* ---------------------------------------------------------------- ③ 4동굴 줄바꿈 */
+#dlV9Body .th-caves, #dlV9ThBody .th-caves{display:flex; flex-direction:column; gap:3px; margin:6px 0 2px}
+#dlV9Body .th-caves span, #dlV9ThBody .th-caves span{display:block; line-height:1.45}
+#dlV9Body .th-band, #dlV9ThBody .th-band{line-height:1.5}
+#dlV9Body .th-dim, #dlV9ThBody .th-dim{opacity:.72; font-size:11.5px}
+/* 이론 한 장 팝업은 크림 카드 — 4동굴 이름·수치를 한 줄씩 또렷하게 */
+#dlV9ThBody .th-caves{border:1px solid #e7dcc3; border-radius:12px; padding:8px 10px;
+  background:linear-gradient(180deg,#fffdf6,#f8f1e0)}
+#dlV9ThBody .th-caves span{font-size:13px; font-weight:800; color:#3d3222}
+#dlV9ThBody .th-caves b{color:#8a5a06}
+#dlV9ThBody .th-band{font-size:12px; color:#5b4a28}
+
+/* ---------------------------------------------------------------- ③ 🔁 3번 가독성
+   크림 바탕에서 흰 글씨로 보이던 버튼 — 어두운 잉크 + 또렷한 테두리 */
+#dlV9Body .qz-rep, #dlV9Body .qz-tips span, #dlV9Body .qz-hint,
+#dlV9Body .qz-note, #dlV9Body .qz-guide{
+  color:#3a2a5e !important; text-shadow:none !important}
+#dlV9Body .qz-rep{background:linear-gradient(160deg,#fffdf7,#f2e9ff) !important;
+  border:1px solid #cbb9ea !important; font-weight:900 !important}
+/* v857 의 VIP(다크) 규칙이 이 버튼만 어둡게+흰 글씨로 덮고 있었다 —
+   문제 카드는 두 테마 모두 크림 종이니까, 버튼도 크림 + 먹색으로 통일한다 */
+html[data-theme="vip"] #dlV9Body .qz-rep{background:linear-gradient(160deg,#fffdf7,#f0e6ff) !important;
+  border-color:#c6b2ea !important; color:#33215c !important}
+html[data-theme="vip"] #dlV9Body .qz-tips span{color:#4a3a5e !important}
+
+/* ---------------------------------------------------------------- ① 리듬 → 훈련소 카드 */
+#dlV9Body .qz-rapstage{padding-bottom:10px}
+#dlV9Body .qz-rapstage .rps-card{
+  display:flex; gap:10px; align-items:center; margin:10px 0 6px; padding:11px 12px;
+  border-radius:16px; border:1px solid rgba(124,58,237,.30);
+  background:linear-gradient(150deg,rgba(168,85,247,.14),rgba(124,58,237,.06))}
+#dlV9Body .qz-rapstage .rps-em{font-size:26px; line-height:1}
+#dlV9Body .qz-rapstage .rps-x b{display:block; font-size:14.5px; font-weight:900; letter-spacing:-.03em; color:var(--d-ink,#2b1e4d)}
+#dlV9Body .qz-rapstage .rps-x span{display:block; margin-top:3px; font-size:11px; font-weight:700; line-height:1.45; color:var(--d-mut,#6a5c8e)}
+html[data-theme="vip"] #dlV9Body .qz-rapstage .rps-x b{color:#f2e9ff}
+html[data-theme="vip"] #dlV9Body .qz-rapstage .rps-x span{color:#bcafdc}
+#dlV9Body .qz-rapstage .rps-grid{
+  display:grid; grid-template-columns:repeat(16,1fr); gap:2px; margin:8px 0 12px;
+  padding:8px; border-radius:12px; background:rgba(124,58,237,.07); border:1px solid rgba(124,58,237,.14)}
+#dlV9Body .qz-rapstage .rps-grid i{display:block; height:22px; border-radius:4px; background:rgba(120,100,170,.13)}
+#dlV9Body .qz-rapstage .rps-grid i.k{background:linear-gradient(180deg,#5aa8ff,#3d7fd8)}
+#dlV9Body .qz-rapstage .rps-grid i.s{background:linear-gradient(180deg,#ffc247,#e0a11c)}
+#dlV9Body .qz-rapstage .rps-go{
+  display:flex; flex-direction:column; align-items:center; gap:2px; width:100%;
+  padding:13px 10px; border-radius:16px; border:0; cursor:pointer; font-family:inherit;
+  color:#fff; font-weight:900; letter-spacing:-.02em;
+  background:linear-gradient(150deg,#a855f7,#7c3aed 60%,#6d28d9);
+  box-shadow:0 14px 26px -16px rgba(88,28,180,.95), inset 0 1px 0 rgba(255,255,255,.25)}
+#dlV9Body .qz-rapstage .rps-go b{font-size:15px}
+#dlV9Body .qz-rapstage .rps-go span{font-size:10.5px; font-weight:700; opacity:.88}
+#dlV9Body .qz-rapstage .rps-go:active{transform:scale(.99)}
+.rfl-embed-tip{margin:10px 0 4px; text-align:center; font-size:11.5px; font-weight:800; color:#8b7fae}
+
+/* ---------------------------------------------------------------- ④ 올 클리어 전체 화면 */
+.dlv9-celeb.v858-on{padding:0 !important; background:rgba(6,3,18,.92) !important; backdrop-filter:blur(8px)}
+.v858-celeb2{position:absolute; inset:0; overflow:hidden;
+  background:
+    radial-gradient(60% 46% at 50% 24%, rgba(244,214,143,.16), rgba(244,214,143,0) 70%),
+    radial-gradient(90% 70% at 50% 104%, rgba(124,58,237,.42), rgba(8,4,22,0) 66%),
+    linear-gradient(180deg,#150f34,#0b0820 72%)}
+.v858-celeb2 .v858-fwc{position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none}
+.v858-celeb2 .v858-in{position:absolute; inset:0; z-index:3; display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-end; padding:18px 16px calc(18px + env(safe-area-inset-bottom)); text-align:center}
+.v858-celeb2 .v858-k{position:absolute; top:calc(18px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%);
+  padding:6px 14px; border-radius:999px; font-size:12.5px; font-weight:900; letter-spacing:-.02em;
+  color:#2a1d05; background:linear-gradient(150deg,#fbe9b8,#e2bf6a); border:1px solid #f4d68f;
+  box-shadow:0 10px 20px -14px rgba(0,0,0,.9)}
+.v858-celeb2 .v858-charbox{position:absolute; inset:auto 0 22%; display:flex; justify-content:center; align-items:flex-end; pointer-events:none}
+.v858-celeb2 .v858-face{height:min(58vh, 460px); width:auto; max-width:94vw; object-fit:contain;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.62))}
+.v858-celeb2 .v858-streak{display:flex; align-items:baseline; gap:6px; margin:0 0 2px}
+.v858-celeb2 .v858-streak b{font-size:52px; font-weight:900; line-height:1; letter-spacing:-.04em;
+  color:#ffe9a8; text-shadow:0 0 24px rgba(255,214,120,.55), 0 4px 12px rgba(0,0,0,.6);
+  font-variant-numeric:tabular-nums}
+.v858-celeb2 .v858-streak span{font-size:14px; font-weight:900; color:#f4d68f}
+.v858-celeb2 .v858-subtx{margin:2px 0 12px; font-size:12.5px; font-weight:800; color:#d9cdf5}
+.v858-celeb2 .v858-subtx b{color:#fff}
+.v858-celeb2 .v858-addrow{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-bottom:10px}
+.v858-celeb2 .v858-cadd{
+  font-family:inherit; cursor:pointer; border-radius:11px; padding:8px 11px;
+  font-size:11.5px; font-weight:900; letter-spacing:-.02em;
+  color:#2a1d05; border:1px solid #e6c877; background:linear-gradient(150deg,#fbe9b8,#e2bf6a)}
+.v858-celeb2 .v858-cadd:active{transform:scale(.97)}
+.v858-celeb2 .v858-ok{
+  font-family:inherit; cursor:pointer; min-width:190px; padding:13px 18px; border-radius:16px;
+  font-size:14.5px; font-weight:900; color:#fff; border:0;
+  background:linear-gradient(150deg,#a855f7,#7c3aed 60%,#6d28d9);
+  box-shadow:0 16px 28px -18px rgba(88,28,180,.95)}
+.v858-celeb2 .v858-ok:active{transform:scale(.99)}
+
+/* ---------------------------------------------------------------- ③ 읽을거리 글자 대비
+   골드 카드 위 흰 글씨가 묻히던 것 — 어두운 잉크로 */
+.yh35-rc .yh35-rc-tx b, .yh35-rc .yh35-rc-tx span, .yh35-rc .yh35-rc-tx em{color:#2c1e06 !important; text-shadow:none !important}
+.yh35-rc .yh35-rc-tx span{font-weight:900 !important}
+.yh35-rc .yh35-rc-tx em{opacity:.82}
+html[data-theme="vip"] .yh35-rc .yh35-rc-tx b, html[data-theme="vip"] .yh35-rc .yh35-rc-tx span,
+html[data-theme="vip"] .yh35-rc .yh35-rc-tx em{color:#2c1e06 !important}
+/* 「🏆 읽기 완료」 버튼 */
+.wpc-done, #yh35HistBody [data-histdone], [data-histdone]{
+  color:#2a1d05 !important; text-shadow:none !important; font-weight:900 !important}
+.wpc-done.on, [data-histdone].on{color:#0d3d24 !important}
+
+@media (prefers-reduced-motion:reduce){
+  .v858-celeb2 .v858-face{filter:none}
+}
+
+
+/* ---------------------------------------------------------------- ① 플레이어 반복 버튼 */
+.transport .tbtn.loop1{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+  color:#8b7bb0; font-weight:900}
+.transport .tbtn.loop1 .l1svg{width:24px; height:24px}
+.transport .tbtn.loop1 .l1n{font-size:9.5px; font-weight:900; fill:currentColor; font-family:inherit}
+.transport .tbtn.loop1 em{font-style:normal; font-size:8px; font-weight:900; letter-spacing:-.02em; margin-top:1px; opacity:.85}
+.transport .tbtn.loop1.on{color:#7c3aed}
+html[data-theme="vip"] .transport .tbtn.loop1{color:#c4a6ff}
+html[data-theme="vip"] .transport .tbtn.loop1.on{color:#f2d488}
+#fvSwitch .fv-tab[data-view="rec"]{display:none !important}
+
+/* ---------------------------------------------------------------- ② 차트인 — 7일 막대 · 스와이프 */
+#wpcBody .c858-wrap{touch-action:pan-y}
+#wpcBody .c858-hint{display:flex; align-items:center; justify-content:center; gap:6px; margin:2px 0 8px;
+  font-size:10.5px; font-weight:800; color:#8a7a5c; letter-spacing:-.02em}
+#wpcBody .c858-bars{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; align-items:end;
+  padding:9px 8px 6px; border-radius:14px; border:1px solid #e7dcc3;
+  background:linear-gradient(180deg,#fffdf6,#f8f2e4)}
+#wpcBody .c858-col{-webkit-appearance:none; appearance:none; background:none; border:0; padding:0; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:2px; font-family:inherit; min-width:0}
+#wpcBody .c858-col i{display:block; width:100%; border-radius:6px 6px 3px 3px; min-height:14px;
+  background:linear-gradient(180deg,#f2d488,#d9b25c); opacity:.55}
+#wpcBody .c858-col.on i{opacity:1; background:linear-gradient(180deg,#fbe9b8,#c99a2e); box-shadow:0 6px 12px -10px rgba(120,80,0,.9)}
+#wpcBody .c858-col b{font-size:11px; font-weight:900; color:#5b4a28; line-height:1}
+#wpcBody .c858-col span{font-size:9px; font-weight:900; color:#8a7a5c}
+#wpcBody .c858-col em{font-style:normal; font-size:8px; font-weight:700; color:#7d6e52; width:100%;
+  text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+#wpcBody .c858-col.on em{color:#3a2f1e; font-weight:900}
+
+
+/* ---------------------------------------------------------------- ③ 만화 지역 지도 */
+.mc-map{margin:6px 0 2px; border-radius:16px; overflow:hidden; border:1px solid rgba(201,162,76,.28);
+  background:linear-gradient(180deg,#1a1430,#120d24)}
+html[data-theme="light"] .mc-map{background:linear-gradient(180deg,#fffdf6,#f6efdd); border-color:#e0d3b6}
+.mc-map .mc-mapsvg{display:block; width:100%; height:auto}
+.mc-map .mc-states path{fill:rgba(255,255,255,.06); stroke:rgba(255,255,255,.16); stroke-width:.5; transition:fill .4s}
+html[data-theme="light"] .mc-map .mc-states path{fill:#efe7d6; stroke:#d9c9a6}
+.mc-map .mc-pin{cursor:pointer}
+.mc-map .mc-pin .mc-pin-h{fill:rgba(160,150,190,.22); stroke:rgba(200,190,220,.35); stroke-width:.8}
+.mc-map .mc-pin .mc-pin-d{fill:#b9add4}
+.mc-map .mc-pin .mc-pin-t{font-size:6.4px; font-weight:900; fill:#cfc4e8; letter-spacing:-.02em}
+.mc-map .mc-pin.on .mc-pin-h{fill:rgba(244,214,143,.30); stroke:#f4d68f; stroke-width:1}
+.mc-map .mc-pin.on .mc-pin-d{fill:url(#mcPinG)}
+.mc-map .mc-pin.on .mc-pin-t{fill:#fbe9b8}
+.mc-map .mc-pin.cur .mc-pin-h{stroke:#fff3cf; stroke-width:1.4}
+html[data-theme="light"] .mc-map .mc-pin .mc-pin-t{fill:#7d6e52}
+html[data-theme="light"] .mc-map .mc-pin.on .mc-pin-t{fill:#5b4310}
+.mc-mapcard{margin:8px 0 4px; padding:10px 12px; border-radius:14px; border:1px solid rgba(201,162,76,.3);
+  background:linear-gradient(150deg,rgba(244,214,143,.14),rgba(244,214,143,.04))}
+.mc-mapcard b{display:block; font-size:13px; font-weight:900; color:#fbe9b8; letter-spacing:-.02em}
+.mc-mapcard span{display:block; margin-top:2px; font-size:10.5px; font-weight:800; color:#c9bda0}
+.mc-mapcard p{margin:5px 0 0; font-size:11.5px; line-height:1.55; color:#e6dcc4; font-weight:600}
+.mc-mapcard em{display:block; margin-top:6px; font-style:normal; font-size:10px; font-weight:900; color:#f4d68f}
+html[data-theme="light"] .mc-mapcard{background:linear-gradient(150deg,#fff8e6,#fdf1d6); border-color:#e6cf95}
+html[data-theme="light"] .mc-mapcard b{color:#6b4a06}
+html[data-theme="light"] .mc-mapcard span{color:#8a7a5c}
+html[data-theme="light"] .mc-mapcard p{color:#4a3d28}
+html[data-theme="light"] .mc-mapcard em{color:#8a6a12}
+
+
+/* 리듬 → 훈련소 카드: 크림 종이 위에서도 글자가 또렷하게 (다크 테마 색이 덮이던 것) */
+#dailyRoot #dlV9Body .qz-rapstage .qz-kick span:first-child,
+#dailyRoot #dlV9Body .qz-rapstage .qz-kick span:last-child{color:#6b5a3c !important}
+#dlV9Body .qz-rapstage .qz-kick b{color:#3a2f1e !important}
+#dlV9Body .qz-rapstage .rps-card{background:linear-gradient(150deg,#fffdf6,#f4ecdb) !important;
+  border:1px solid #e0cf9f !important}
+#dlV9Body .qz-rapstage .rps-x b{color:#3a2f1e !important}
+#dlV9Body .qz-rapstage .rps-x span{color:#6b5a3c !important}
+#dlV9Body .qz-rapstage .qz-q{color:#2b1e4d !important}
+#dlV9Body .qz-rapstage .qz-q small{color:#6b5a3c !important}
+#dlV9Body .qz-rapstage .rps-grid{background:#f6efdd !important; border-color:#e6d7b4 !important}
+#dlV9Body .qz-rapstage .rps-grid i{background:#e9dfc6 !important}
+#dlV9Body .qz-rapstage .rps-grid i.k{background:linear-gradient(180deg,#5aa8ff,#3d7fd8) !important}
+#dlV9Body .qz-rapstage .rps-grid i.s{background:linear-gradient(180deg,#ffc247,#e0a11c) !important}
+html[data-theme="vip"] #dlV9Body .qz-rapstage .qz-q{color:#2b1e4d !important}

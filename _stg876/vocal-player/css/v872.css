@@ -1,0 +1,57 @@
+/* ==========================================================================
+   v8.72 · 🎬 홈 무대(#hmStage) — 스페셜 보이그룹·걸그룹 통짜 영상
+   --------------------------------------------------------------------------
+   · v8.57 에서 프로필 무대(#pfStage)만 `.pf-sp` 를 붙여 그룹 영상을 걸었고,
+     홈 무대(syncHomeStage)에는 그 분기가 없어 boygroup/girlgroup 무대 사진 위에
+     메인 캐릭터(#hmLead)와 밴드(#hmBandFigs)가 그대로 겹쳐 나왔다.
+   · 이제 홈 무대도 `.pf-sp` 를 쓴다 — 캐릭터·밴드·배경·조명·카메라 토글을 가리는
+     규칙은 css/v857.css 의 `.pf-stage.pf-sp` 가 이미 갖고 있다(홈 무대도 pf-stage).
+   · 여기서는 홈 무대에만 필요한 것만 더한다:
+       ① 캐릭터 말풍선·두 번 탭 힌트 감추기
+       ② 소리 버튼을 프로필 버튼(#hmProfBtn) 왼쪽에 겹침 없이 앉히기
+       ③ 무대 이름(#hmStageCap)을 그룹 이름만 남기기
+       ④ 일반 무대로 돌아왔을 때 영상·소리 버튼이 남지 않게
+   ========================================================================== */
+
+/* ① 메인 캐릭터에 붙은 말풍선·힌트 — 그룹 영상 위에 뜨면 안 된다 */
+.home .hm-stagewin.pf-sp .hm-angry,
+.home .hm-stagewin.pf-sp .hm-angry-tail,
+.home .hm-stagewin.pf-sp .hm-taphint{ display:none !important; }
+
+/* ② 소리 버튼 — 우측 하단 「내 프로필」(#hmProfBtn, right:7 bottom:7) 왼쪽 옆.
+      좌측 하단은 「내 곡」(#v862BgmBtn) 자리라 비운다. */
+.home .hm-stagewin.pf-sp .pf-sp-snd{
+  right:58px; left:auto; top:auto; bottom:7px; z-index:9;
+  min-height:26px; padding:0 9px; gap:4px; font-size:9.5px;
+  background:rgba(10,5,22,.55); border-color:rgba(255,255,255,.22); color:#f4eeff;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  box-shadow:0 6px 16px -10px rgba(0,0,0,.9);
+}
+.home .hm-stagewin.pf-sp .pf-sp-snd span{ font-size:11px; }
+.home .hm-stagewin.pf-sp .pf-sp-snd b{ font-size:9.5px; }
+.home .hm-stagewin.pf-sp .pf-sp-snd.on{
+  color:#2a1d05; border-color:#e7c477;
+  background:linear-gradient(150deg,#fbe9b8,#e2bf6a 70%,#cfa64f);
+}
+
+/* ③ 무대 이름 — 실제 보이는 글자는 .hm-stagecap em 쪽 (index.html 의 syncHomeStage 가
+      그룹 무대일 때만 「💜 스페셜 보이그룹」으로 바꾼다). 폭이 넘치면 앞을 줄인다. */
+.home .hm-stagewin.pf-sp .hm-stagecap{ max-width:calc(100% - 14px); }
+.home .hm-stagewin.pf-sp .hm-stagecap em{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* ④ 일반 무대 복구 — 영상·소리 버튼은 홈 안에서만 보인다 */
+.home .hm-stagewin:not(.pf-sp) .pf-spvid,
+.home .hm-stagewin:not(.pf-sp) .pf-sp-snd{ display:none !important; }
+
+/* 그룹 영상은 16:9 그대로 — 홈 무대 틀도 16:9 로 맞춰 네 명이 잘리지 않게 */
+.home .hm-stagewin.pf-sp{
+  aspect-ratio:16/9; height:auto !important; min-height:0 !important;
+  background:#0b0714;
+}
+.home .hm-stagewin.pf-sp .pf-spvid{ object-fit:contain; object-position:50% 50%; }
+
+/* 아주 좁은 화면 — 소리 버튼 글자를 줄여 프로필 버튼과 붙지 않게 */
+@media (max-width:340px){
+  .home .hm-stagewin.pf-sp .pf-sp-snd{ right:52px; padding:0 8px; }
+  .home .hm-stagewin.pf-sp .pf-sp-snd b{ display:none; }
+}

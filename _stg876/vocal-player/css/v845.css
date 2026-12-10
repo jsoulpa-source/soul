@@ -1,0 +1,211 @@
+/* =====================================================================
+   연호 스튜디오 v8.45 — 통합 개편 보조 스타일
+     ① 5 비브라토 4·3·2·1 카운트다운 + 박자별 판정 칩
+     ② 데일리 5축 올 클리어 — 화려한 배경 · 축하 카드 · 요일 칸 팝
+     ③ 크림(light·cm) 테마 글자 대비 (소리 듣기 버튼 · 나의 총점)
+     ④ 읽을거리·포인트 배지
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   ① 5 비브라토 — 카운트다운
+   --------------------------------------------------------------------- */
+#harmonyRoot .vb-count{
+  position:fixed; inset:0; z-index:400;   /* 집중 팝업(340)보다 위 */ display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:10px; padding:24px;
+  background:radial-gradient(120% 90% at 50% 42%, rgba(20,12,40,.62), rgba(10,6,22,.86));
+  opacity:0; pointer-events:none; transition:opacity .16s ease}
+#harmonyRoot .vb-count.on{opacity:1}
+#harmonyRoot .vb-count[hidden]{display:none !important}
+#harmonyRoot .vb-count b{
+  font-size:clamp(84px,30vw,148px); line-height:.9; font-weight:900; letter-spacing:-.05em;
+  color:#fbe9b8; text-shadow:0 14px 46px rgba(244,214,143,.45), 0 2px 0 rgba(0,0,0,.35)}
+#harmonyRoot .vb-count b.pop{animation:vbCountPop .42s cubic-bezier(.2,1.5,.4,1)}
+@keyframes vbCountPop{0%{transform:scale(.72); opacity:.35}60%{transform:scale(1.06); opacity:1}100%{transform:scale(1); opacity:1}}
+#harmonyRoot .vb-count span{
+  max-width:330px; text-align:center; font-size:13.5px; line-height:1.5; font-weight:800;
+  color:#fff4d9; background:rgba(28,18,52,.72); border:1px solid rgba(244,214,143,.42);
+  border-radius:14px; padding:10px 14px; letter-spacing:-.02em}
+html[data-theme="light"] #harmonyRoot .vb-count{background:radial-gradient(120% 90% at 50% 42%, rgba(255,252,244,.86), rgba(248,240,255,.94))}
+html[data-theme="light"] #harmonyRoot .vb-count b{color:#7c3aed; text-shadow:0 12px 34px rgba(124,58,237,.28)}
+html[data-theme="light"] #harmonyRoot .vb-count span{color:#3a2410; background:#fffdf8; border-color:#e6d5b0}
+
+/* 박자별 판정 칩 + 팩트 줄 */
+#harmonyRoot .vb-beatbox{margin-top:9px; border-radius:14px; padding:9px 10px;
+  border:1px solid rgba(244,214,143,.30); background:rgba(255,255,255,.05)}
+#harmonyRoot .vb-beath{display:flex; align-items:center; justify-content:space-between; margin-bottom:7px}
+#harmonyRoot .vb-beath b{font-size:11.5px; font-weight:900; color:#fbe9b8}
+#harmonyRoot .vb-beath span{font-size:10px; font-weight:900; color:#b7a9de}
+#harmonyRoot .vb-beats{display:flex; flex-wrap:wrap; gap:5px}
+#harmonyRoot .vb-beat{display:inline-flex; align-items:center; gap:4px; padding:4px 8px 4px 4px;
+  border-radius:999px; font-size:10.5px; font-weight:900; letter-spacing:-.02em;
+  border:1px solid; background:#fff}
+#harmonyRoot .vb-beat b{display:inline-grid; place-items:center; width:19px; height:19px; border-radius:50%;
+  font-size:10.5px; font-weight:900; background:rgba(0,0,0,.08)}
+#harmonyRoot .vb-beat.ok{color:#0e6b45; border-color:#9fdcbf; background:#e9fbf1}
+#harmonyRoot .vb-beat.ok b{background:#bfe9d3}
+#harmonyRoot .vb-beat.fast{color:#8a4b00; border-color:#f0cf9b; background:#fff5e4}
+#harmonyRoot .vb-beat.fast b{background:#f7ddb4}
+#harmonyRoot .vb-beat.slow{color:#8f1230; border-color:#f0b6c4; background:#ffeef3}
+#harmonyRoot .vb-beat.slow b{background:#f7c8d4}
+#harmonyRoot .vb-beat.miss{color:#4b4058; border-color:#d8cfe4; background:#f3eef9}
+#harmonyRoot .vb-beat.miss b{background:#e3d8ee}
+html[data-theme="vip"] #harmonyRoot .vb-beat{color:#f4eeff; border-color:#33284d; background:#150f24}
+html[data-theme="vip"] #harmonyRoot .vb-beat b{background:rgba(255,255,255,.10)}
+html[data-theme="vip"] #harmonyRoot .vb-beat.ok{color:#adfde6; border-color:#1d352b; background:#0e1a15}
+html[data-theme="vip"] #harmonyRoot .vb-beat.fast{color:#fcddab; border-color:#3a2f1b; background:#1c170c}
+html[data-theme="vip"] #harmonyRoot .vb-beat.slow{color:#f89fb4; border-color:#3a1f28; background:#1c0b10}
+html[data-theme="vip"] #harmonyRoot .vb-beat.miss{color:#b9aede; border-color:#2b2350; background:#120d24}
+#harmonyRoot .vb-facts{margin-top:8px; display:flex; flex-direction:column; gap:5px}
+#harmonyRoot .vb-facts p{margin:0; font-size:11.5px; line-height:1.45; font-weight:700; color:#d9cdf5}
+#harmonyRoot .vb-facts b{color:#fbe9b8; font-weight:900}
+html[data-theme="light"] #harmonyRoot .vb-facts p{color:#4b3f63}
+html[data-theme="light"] #harmonyRoot .vb-facts b{color:#7c3aed}
+
+/* 집중 모드 — 샘플 다시 듣기 */
+#harmonyRoot .hf-rep{display:flex; gap:6px}
+#harmonyRoot .hf-rep .hf-seqb{flex:1}
+
+/* ---------------------------------------------------------------------
+   ② 데일리 5축 올 클리어 — 뒤배경 · 축하 카드 · 요일 칸 팝
+   --------------------------------------------------------------------- */
+/* 희미한 골드 원(일장기 느낌)은 올 클리어에서 지운다 */
+#dailyRoot.allclear .dlv9-stage:before,
+#dailyRoot.allclear .v9n-main:before{opacity:0 !important}
+/* 올 클리어 — 확실하게 화려한 색(노을 · 보라 · 하늘) */
+#dailyRoot.allclear .dlv9-stage,
+#dailyRoot.allclear .v9n-main{
+  /* 한 겹짜리 그라디언트 — 확실하게 화려한 노을(금 → 자홍 → 보라 → 하늘) */
+  background:linear-gradient(158deg,#ffcf7a 0%,#ff8fbf 26%,#b45ce2 52%,#6a5cf0 74%,#47b6ff 100%) !important;
+  border-color:rgba(255,224,150,.85) !important;
+  box-shadow:inset 0 0 70px rgba(255,236,190,.22)}
+#dailyRoot.allclear .v9n-main .rays,
+#dailyRoot.allclear .v9n-main .glow{opacity:.28 !important}
+#dailyRoot.allclear .v9n-title b,
+#dailyRoot.allclear .v9n-title em,
+#dailyRoot.allclear .v9n-ring b{color:#2a1636 !important; text-shadow:0 1px 0 rgba(255,255,255,.35)}
+html[data-theme="light"] #dailyRoot.allclear .dlv9-stage,
+html[data-theme="light"] #dailyRoot.allclear .v9n-main{
+  background:
+    linear-gradient(158deg,#ffe7b8 0%,#ffd0e6 30%,#e9d3ff 58%,#d9e9ff 100%) !important;
+  background-size:100% 100%,100% 100%,100% 100%,100% 100% !important}
+#dailyRoot.allclear .dlv9-stage:after{background:radial-gradient(closest-side, rgba(255,226,160,.85), rgba(255,226,160,0) 74%)}
+
+/* 축하 카드 — 캐릭터 앞으로 팍 튀어나온다 */
+.aclr{position:fixed; inset:0; z-index:320; display:grid; place-items:center; padding:22px;
+  background:radial-gradient(120% 90% at 50% 40%, rgba(18,10,38,.42), rgba(8,5,18,.72))}
+.aclr[hidden]{display:none !important}
+.aclr-card{
+  width:100%; max-width:340px; padding:22px 18px 16px; border-radius:26px; text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  background:linear-gradient(168deg,#2a1d5c,#1b1442 55%,#160f36);
+  border:1.5px solid rgba(255,214,120,.62);
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 6px rgba(255,214,120,.10);
+  transform:scale(.62) translateY(16px); opacity:0}
+.aclr.on .aclr-card{animation:aclrPop .62s cubic-bezier(.2,1.35,.35,1) forwards}
+@keyframes aclrPop{0%{transform:scale(.62) translateY(16px); opacity:0}
+  62%{transform:scale(1.05) translateY(0); opacity:1}100%{transform:scale(1); opacity:1}}
+.aclr.out .aclr-card{animation:aclrOut .34s ease-in forwards}
+@keyframes aclrOut{to{transform:scale(.86) translateY(10px); opacity:0}}
+.aclr-em{font-size:34px; line-height:1}
+.aclr-t{font-size:30px; font-weight:900; letter-spacing:-.04em;
+  background:linear-gradient(100deg,#fff3cf,#ffd479 46%,#fff3cf);
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.aclr-sub{font-size:12.5px; font-weight:900; letter-spacing:.02em; color:#cbc0f0}
+.aclr-stats{margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+.aclr-stats span{font-size:11px; font-weight:900; color:#f6e7bf; background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,214,120,.32); border-radius:999px; padding:5px 10px}
+.aclr-go{margin-top:12px; width:100%; border:none; border-radius:16px; padding:13px;
+  font-size:14px; font-weight:900; color:#2a1d05;
+  background:linear-gradient(140deg,#ffeab5,#e8c477 60%,#d7ac5c);
+  box-shadow:0 12px 26px -16px rgba(255,214,120,.9)}
+.aclr-go:active{transform:scale(.985)}
+html[data-theme="light"] .aclr{background:radial-gradient(120% 90% at 50% 40%, rgba(255,252,244,.62), rgba(240,232,255,.86))}
+html[data-theme="light"] .aclr-card{background:linear-gradient(168deg,#fffdf7,#fbf4e6 60%,#f7efff);
+  border-color:#e2c78a; box-shadow:0 26px 60px -30px rgba(90,60,20,.45), 0 0 0 6px rgba(226,199,138,.16)}
+html[data-theme="light"] .aclr-t{background:linear-gradient(100deg,#8a5200,#c2872a 46%,#8a5200);
+  -webkit-background-clip:text; background-clip:text}
+html[data-theme="light"] .aclr-sub{color:#7a6a95}
+html[data-theme="light"] .aclr-stats span{color:#5a4220; background:#fff8e6; border-color:#e6d5b0}
+
+/* 요일 칸 — 완료일은 꽉 찬 컬러, 오늘은 뽀용 튀어 오른다 */
+#dailyRoot .dlv9-day.done,
+#dailyRoot .v9n-day.done{
+  background:linear-gradient(160deg,#ffe9a8,#e8b53c 62%,#b9862a) !important;
+  border-color:#d7ac5c !important}
+#dailyRoot .dlv9-day.done b, #dailyRoot .v9n-day.done b,
+#dailyRoot .dlv9-day.done em, #dailyRoot .v9n-day.done em{color:#2a1d05 !important}
+.dlv9-day.pop,.v9n-day.pop{animation:dayPop .72s cubic-bezier(.2,1.5,.35,1)}
+@keyframes dayPop{0%{transform:scale(1)}28%{transform:scale(1.22) translateY(-6px)}58%{transform:scale(.96)}100%{transform:scale(1)}}
+.dlv9-day.pop::after,.v9n-day.pop::after{
+  content:''; position:absolute; inset:-4px; border-radius:14px; pointer-events:none;
+  box-shadow:0 0 0 2px rgba(255,226,160,.85), 0 8px 22px -8px rgba(255,214,120,.9);
+  animation:dayGlow .9s ease-out forwards}
+@keyframes dayGlow{0%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  .aclr.on .aclr-card,.aclr.out .aclr-card,.dlv9-day.pop,.v9n-day.pop,#dailyRoot.allclear .dlv9-stage{animation:none !important}
+}
+
+/* ---------------------------------------------------------------------
+   ③ 크림 테마 대비 — 흰 글씨/연한 글씨가 배경에 묻히던 곳
+   --------------------------------------------------------------------- */
+/* 리듬 연습 ‘🔊 소리 듣기’(nb-btn.primary) · 화음 primary/pink · on */
+html[data-theme="cm"] :is(#rhythmRoot,#harmonyRoot,#produceRoot) :is(.nb-btn,.rt-btn,.hx-btn,.pd-btn).primary{
+  background:linear-gradient(140deg,#a855f7,#6d28d9) !important;
+  border-color:#7c3aed !important; color:#fff !important}
+html[data-theme="cm"] #harmonyRoot .hx-btn.pink{
+  background:linear-gradient(140deg,#ec4899,#be185d) !important;
+  border-color:#db2777 !important; color:#fff !important}
+html[data-theme="cm"] :is(#rhythmRoot,#harmonyRoot,#produceRoot) :is(.nb-btn,.rt-btn,.hx-btn,.pd-btn).on{
+  background:linear-gradient(140deg,#a855f7,#7c3aed) !important;
+  border-color:#8b5cf6 !important; color:#fff !important}
+html[data-theme="cm"] :is(#rhythmRoot,#harmonyRoot,#produceRoot) .hx-tab.on,
+html[data-theme="cm"] :is(#rhythmRoot,#harmonyRoot,#produceRoot) .rt-tab.on{
+  background:linear-gradient(140deg,#a855f7,#7c3aed) !important;
+  border-color:#8b5cf6 !important; color:#fff !important}
+/* 크림 배경 위 흰 글씨 일반 — 밝은 바탕 테마에서 흰색은 진한 잉크로 */
+html[data-theme="light"] :is(#rhythmRoot,#harmonyRoot,#produceRoot) :is(.nb-btn,.rt-btn,.hx-btn,.pd-btn):not(.primary):not(.on):not(.pink){
+  color:#4b2380 !important}
+
+/* 능력치 팝업 — 나의 총점(연한 노랑)이 크림 배경에서 묻히지 않게 */
+html[data-theme="light"] .v9s-total b,
+html[data-theme="cm"] .v9s-total b{color:#33206b !important}
+html[data-theme="light"] .v9s-total b small,
+html[data-theme="cm"] .v9s-total b small{color:#5b4a86 !important}
+html[data-theme="vip"] .v9s-total b{color:#fbe9b8 !important}
+
+/* ---------------------------------------------------------------------
+   ④ 포인트 배지
+   --------------------------------------------------------------------- */
+.pts-chip{display:inline-flex; align-items:center; gap:3px; font-weight:900;
+  color:#7a4d05; background:linear-gradient(140deg,#fff6dc,#fde3a2);
+  border:1px solid #edcf8a; border-radius:999px; padding:2px 8px; font-size:11px}
+html[data-theme="vip"] .pts-chip{color:#fcddab; background:linear-gradient(140deg,#1d190c,#221b0c); border-color:#39301c}
+.sum-chip.pts{background:linear-gradient(140deg,#fff6dc,#fde3a2) !important; color:#6b4305 !important; border-color:#edcf8a !important}
+
+/* ---------------------------------------------------------------------
+   ⑤ 자유 연습실 — 뮤직 플레이어 타일 제거 (홈에 따로 있음)
+   --------------------------------------------------------------------- */
+#modeVocal{display:none !important}
+
+/* 데일리 발성 — ‘가사·멜로디 말고 아— 한 음으로’ 안내 */
+.qz-guide{display:block; margin-top:8px; padding:8px 11px; border-radius:12px; text-align:center;
+  font-size:11.5px; font-weight:800; line-height:1.55; letter-spacing:-.02em;
+  color:#3a2a6b !important; background:linear-gradient(140deg,#f6efff,#eee2ff) !important;
+  border:1px solid #ddc9fb !important}
+.qz-guide b{font-weight:900; color:#5b21b6}
+#dailyRoot .qz-guide{color:#3a2a6b !important}
+html[data-theme="vip"] #dailyRoot .qz-guide,
+html[data-theme="vip"] .qz-guide{
+  color:#f0e9ff !important; background:linear-gradient(140deg,#241a44,#1c1436) !important;
+  border-color:#41336b !important}
+html[data-theme="vip"] .qz-guide b{color:#d9c4ff}
+html[data-theme="light"] .qz-guide,
+html[data-theme="cm"] .qz-guide{color:#3a2a6b !important; background:linear-gradient(140deg,#f8f2ff,#efe4ff) !important}
+
+/* 짧은 화면(가로 태블릿·673×748) — 문제 카드가 잘리지 않게 스크롤 허용 */
+#dailyRoot #dlV9Body{overflow-y:auto !important; -webkit-overflow-scrolling:touch}
+@media (max-height:820px){
+  #dailyRoot #dlV9 .pl-top{padding-bottom:4px !important}
+  #dailyRoot #dlV9Body .qz{margin-top:6px !important}
+  #dailyRoot #dlV9Body .qz-tap{padding-top:10px !important}
+}

@@ -1,0 +1,329 @@
+/* 연호 스튜디오 — 서비스워커 (v8.76 · 🔇 다음이면 소리 정지 · 🥁 리듬 2장르 듣고찍기 · 🎵 화음 보기 4개 · 🃏 카드 뒤집기 · 🗺️ 지도 핑 · 🎼 94단계)
+   캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
+   → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
+const CACHE = 'yh-studio-v8.76-2026-12-11-miko-voice-rhythm2-chord-replay-comic-flip-map-ping-94';
+
+/* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
+const PETS = [
+  'img/pet-tiger.webp',
+  'img/pet-cat.webp',
+  'img/pet-dog.webp',
+  'img/pet-bunny.webp',
+  'img/pet-capybara.webp',
+  'img/pet-panda.webp',
+  'img/pet-quokka.webp',
+  'img/pet-redpanda.webp',
+  'img/pet-otter.webp',
+  'img/pet-penguin.webp',
+  'img/pet-alpaca.webp'
+];
+
+/* v8.0 · 🎤 레전드 아티스트 사진 (360×420 webp · 합계 약 260KB) */
+const ARTISTS = [
+  'img/artists/nas.webp',
+  'img/artists/tupac.webp',
+  'img/artists/eminem.webp',
+  'img/artists/kendrick.webp',
+  'img/artists/jayz.webp',
+  'img/artists/snoop.webp',
+  'img/artists/drdre.webp',
+  'img/artists/laurynhill.webp',
+  'img/artists/jcole.webp',
+  'img/artists/rakim.webp',
+  'img/artists/tigerjk.webp',
+  'img/artists/dynamicduo.webp',
+  'img/artists/beenzino.webp',
+  'img/artists/loopy.webp'
+];
+
+/* v8.1 · 🎤 오리지널 싱어 10종 (640×800 webp · 합계 약 400KB) */
+const SINGERS = [
+  'img/singers/noah.webp',
+  'img/singers/roa.webp',
+  'img/singers/leo.webp',
+  'img/singers/sera.webp',
+  'img/singers/fred.webp',
+  'img/singers/julian.webp',
+  'img/singers/soul.webp',
+  'img/singers/eden.webp',
+  'img/singers/seoyeon.webp',
+  'img/singers/ren.webp',
+  /* v8.35 — 새 싱어 3종 (표정 컷 포함) */
+  'img/singers/nagi.webp',
+  'img/singers/marcus.webp',
+  'img/singers/ace.webp',
+  'img/singers/nagi-smile.webp',
+  'img/singers/nagi-wink.webp',
+  'img/singers/marcus-smile.webp',
+  'img/singers/marcus-wink.webp',
+  'img/singers/ace-smile.webp',
+  'img/singers/ace-wink.webp',
+  /* v8.43 — 새 싱어 3종 (쿼카 · 미코 · 마크) + 표정 컷 */
+  'img/singers/quokka.webp',
+  'img/singers/quokka-smile.webp',
+  'img/singers/quokka-wink.webp',
+  'img/singers/miko.webp',
+  'img/singers/miko-smile.webp',
+  'img/singers/miko-wink.webp',
+  'img/singers/mask.webp?v=871',
+  'img/singers/mask-smile.webp?v=871',
+  'img/singers/mask-wink.webp?v=871',
+  /* v8.43 — 앉아서 기타 치는 그랜트 */
+  'img/singers/guitar.webp',
+  'img/singers/guitar-smile.webp',
+  'img/singers/guitar-wink.webp',
+  /* v8.50 — 새 싱어 4종 (화성 외계인 디바·레트로 브라운관 로봇·한복 구미호·도깨비 록커) + 표정 컷 */
+  'img/singers/nova.webp',
+  'img/singers/nova-smile.webp',
+  'img/singers/nova-wink.webp',
+  'img/singers/crt.webp',
+  'img/singers/crt-smile.webp',
+  'img/singers/crt-wink.webp',
+  'img/singers/gumiho.webp',
+  'img/singers/gumiho-smile.webp',
+  'img/singers/gumiho-wink.webp',
+  'img/singers/dokkaebi.webp',
+  'img/singers/dokkaebi-smile.webp',
+  'img/singers/dokkaebi-wink.webp',
+  /* v8.54 — 여자 쿼카(커플 듀엣) · 눈사람 탈 쿼카 */
+  'img/singers/quokkaf.webp',
+  'img/singers/quokkaf-smile.webp',
+  'img/singers/quokkaf-wink.webp',
+  'img/singers/snowquokka.webp',
+  'img/singers/snowquokka-smile.webp',
+  'img/singers/snowquokka-wink.webp',
+  /* v8.61 — 이비 · 스페셜 걸그룹/보이그룹 (캐릭터) */
+  'img/singers/ebi.webp',
+  'img/singers/ebi-smile.webp',
+  'img/singers/ebi-wink.webp',
+  /* v8.63 — 로아 Roa (댄서) : v8.61 이비 춤 캐릭터를 독립 등록 */
+  'img/singers/roa2.webp?v=875',
+  'img/singers/roa2-smile.webp?v=875',
+  'img/singers/roa2-wink.webp?v=875',
+  'img/singers/girlgroup.webp',
+  'img/singers/girlgroup-smile.webp',
+  'img/singers/girlgroup-wink.webp',
+  'img/singers/boygroup.webp',
+  'img/singers/boygroup-smile.webp',
+  'img/singers/boygroup-wink.webp'
+];
+
+/* v8.52 · 🎬 새 루프 영상 5종 (나기·노바·씨알티·구미호·꼬마 도깨비 콤비) — 알파 WebM 만 미리
+   v8.53 — 나기(코드 제작 호흡)·꼬마 도깨비(콤비 좌우 여백) 재제작, 노바·씨알티·구미호는 발끝 착지로 재정렬 */
+const V852 = [
+  'img/motion/nagi-loop.webm',
+  'img/motion/nova-loop.webm',
+  'img/motion/crt-loop.webm',
+  'img/motion/gumiho-loop.webm',
+  'img/motion/dokkaebi-loop.webm',
+  /* v8.54 — 새 쿼카 2종 루프 */
+  'img/motion/quokkaf-loop.webm',
+  'img/motion/snowquokka-loop.webm',
+  /* v8.61 — 이비 · 그룹 루프 */
+  'img/motion/ebi-loop.webm',
+  'img/motion/roa2-loop.webm',
+  'img/motion/girlgroup-loop.webm',
+  'img/motion/boygroup-loop.webm'
+];
+
+/* v8.35 · 🎬 새 캐릭터 루프 영상 (알파 WebM + Safari용 MP4 · 약 1.8MB) + 📚 읽을거리 데이터 4종 */
+const V835 = [
+  'img/motion/marcus-loop.webm',
+  'img/motion/marcus-loop.mp4',
+  'img/motion/ace-loop.webm',
+  'img/motion/ace-loop.mp4',
+  /* v8.36 — 렌 루프 영상 (나기 영상은 v8.38 에서 내렸다 — v8.35 얼굴과 달라서) */
+  'img/motion/ren-loop.webm',
+  'img/motion/ren-loop.mp4',
+  /* v8.43 — 새 싱어 3종 알파 루프 (webm 만 미리 / mp4 는 필요할 때) */
+  'img/motion/quokka-loop.webm',
+  'img/motion/miko-loop.webm',
+  'img/motion/mask-loop.webm?v=871',
+  'img/motion/guitar-loop.webm',
+  /* v8.38 — 이든·세라 루프 재제작본과 로아·연희 새 루프는 캐릭터를 고를 때 받는다
+     (설치 때 4MB 를 더 받지 않게 미리 받기 목록에는 넣지 않는다) */
+  'data/worldpop-newspaper.json',
+  'data/music-history-series.json',
+  'data/rhythm-advanced-patterns.json',
+  /* v8.43 — 이비가 파일만 갈아 끼우면 바로 반영되는 데이터 3종 */
+  'data/worldpop-chart.json',
+  'data/worldpop-column.json',
+  'data/daily-reading.json',
+  /* v8.61 — 🎶 오늘의 가사 (하루 한 곡 · oEmbed 확인 링크) */
+  'data/daily-lyrics.json',
+  /* v8.46 — 📚 음악 역사 연재 만화 (데이터 + 카드 그림 + 1화 첫 세 컷) */
+  'data/music-comics.json',
+  'img/comic/cards/herc.webp',
+  'img/comic/cards/cokelarock.webp',
+  'img/comic/cards/flash.webp',
+  'img/comic/cards/sedgwick.webp',
+  'img/comic/ep01/p01.webp',
+  'img/comic/ep01/p02.webp',
+  'img/comic/ep01/p03.webp',
+  /* v8.56 — 📚 2화 첫 세 컷 + 새 인물 카드 (할리우드·시어도어·밤바타) */
+  'img/comic/ep02/p01.webp',
+  'img/comic/ep02/p02.webp',
+  'img/comic/ep02/p03.webp',
+  'img/comic/cards/hollywood.webp',
+  'img/comic/cards/theodore.webp',
+  'img/comic/cards/bambaataa.webp',
+  /* v8.62 — 📚 3화 첫 세 컷 + 새 인물 카드 (멜레 멜·카우보이·키드 크리올) */
+  'img/comic/ep03/p01.webp',
+  'img/comic/ep03/p02.webp',
+  'img/comic/ep03/p03.webp',
+  'img/comic/cards/mellemel.webp',
+  'img/comic/cards/cowboy.webp',
+  'img/comic/cards/kidcreole.webp'
+];
+
+/* v8.1 · 🎸 밴드 멤버 5명 (320×400 webp · 합계 약 110KB) */
+const BAND = [
+  'img/band/drummer.webp',
+  'img/band/guitarist.webp',
+  'img/band/bassist.webp',
+  'img/band/keyboardist.webp',
+  'img/band/chorus.webp'
+];
+
+/* v8.23 · 🎙️ 실제 가수 보컬 클립 40개 (base64 MP3 · 약 660KB) — 오프라인에서도 들리게 미리 받아 둔다 */
+/* v8.28 · 🔔 미리 렌더링한 UI 효과음(base64 MP3 · 약 100KB) — 첫 버튼부터 늦지 않게 미리 받아 둔다 */
+const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js',
+  /* v8.54 — 새 UI 팩(질감·아이콘·읽을거리 장식) */
+  'css/v854.css', 'js/v854.js',
+  /* v8.45 — 실제 사람 목소리 3종 + 비브라토 시범(바리톤) + 그 스크립트 */
+  'js/v845-real.js',
+  'audio/real-baritone.mp3', 'audio/real-tenor.mp3', 'audio/real-soprano.mp3',
+  'audio/vib-baritone.mp3',
+  /* v8.55 — 전두동 원음 비브라토 시범 · 아날로그(종이·연필) 효과음 · 새 UI */
+  'audio/vib-jeondoo.mp3', 'audio/paper1.mp3', 'audio/paper2.mp3', 'audio/page.mp3', 'audio/pencil.mp3',
+  'css/v855.css', 'js/v855.js',
+  /* v8.58 — 데일리 완료 차임 2종 · 전두동 원음 일직선(3.05초) · 미국 지도 경로 · 후속 개편 UI */
+  'audio/chime-major-vibraphone.mp3', 'audio/chime-major-acoustic.mp3', 'audio/jeondoo-flat.mp3',
+  'js/us-map-paths.js', 'css/v858.css', 'js/v858.js',
+  /* v8.58 — 손본 스크립트는 쿼리 버전을 올려 기기 캐시도 새로 받게 (처럼 ?v=858) */
+  'js/v845-real.js', 'js/v846.js', 'js/v851.js',
+  /* v8.61 — 새 개편 UI/동작 */
+  'css/v861.css', 'js/v861.js', 'js/v861-lyrics.js',
+  /* v8.62 — 비브라토 시범 음원 18종 · 목소리 저장 · 작곡 3·4단계 · 내 곡 배경음 · MP3 인코더 */
+  'css/v862.css', 'js/v862-compose.js', 'js/v862-vibrato.js', 'js/v862-voice.js', 'js/v862-home.js',
+  'js/lame.min.js',
+  /* v8.63 — 무대 캐릭터 여백(안내 띠 높이만큼 띄우기) */
+  'js/v863.js',
+  'audio/vibrato/straight_mi5.mp3', 'audio/vibrato/straight_sol5.mp3', 'audio/vibrato/straight_do6.mp3',
+  'audio/vibrato/vib_mi5_slow.mp3', 'audio/vibrato/vib_mi5_mid.mp3', 'audio/vibrato/vib_mi5_fast.mp3',
+  'audio/vibrato/vib_sol5_slow.mp3', 'audio/vibrato/vib_sol5_mid.mp3', 'audio/vibrato/vib_sol5_fast.mp3',
+  'audio/vibrato/vib_do6_slow.mp3', 'audio/vibrato/vib_do6_mid.mp3', 'audio/vibrato/vib_do6_fast.mp3',
+  'audio/vibrato/count4_60bpm.mp3', 'audio/vibrato/count4_80bpm.mp3', 'audio/vibrato/count4_100bpm.mp3',
+  'audio/vibrato/demo_slow.mp3', 'audio/vibrato/demo_mid.mp3', 'audio/vibrato/demo_fast.mp3'];
+
+
+/* v8.65 · 🎧 캐릭터 등장 보이스 25종(각국 언어 1~1.5초 mp3 · 합계 약 275KB) + 새 화면/스크립트
+   · 💗 새 스페셜 걸그룹 4인조 무대 영상(소리 포함)은 처음 열 때 받는다(약 3.8MB) */
+const V865 = [
+  'css/v865.css',
+  'js/v865.js',
+  'css/v870.css',
+  'js/v870.js',
+  'css/v873.css',
+  'js/v838.js',
+  /* v8.74 — 📋 연호 게시판 (Q&A 비밀글 · 학생 피드백 · 쇼츠) 화면/동작 */
+  'css/v874.css?v=874a',
+  'js/v874.js?v=874a',
+  'audio/voice/ace.mp3?v=870',
+  'audio/voice/crt.mp3?v=870',
+  'audio/voice/dokkaebi.mp3?v=870',
+  'audio/voice/ebi.mp3?v=870',
+  'audio/voice/eden.mp3?v=870',
+  'audio/voice/fred.mp3?v=875',
+  'audio/voice/guitar.mp3?v=875',
+  'audio/voice/gumiho.mp3?v=870',
+  'audio/voice/julian.mp3?v=870',
+  'audio/voice/leo.mp3?v=870',
+  'audio/voice/marcus.mp3?v=870',
+  'audio/voice/mask.mp3?v=870',
+  'audio/voice/miko.mp3?v=876',
+  'audio/voice/nagi.mp3?v=870',
+  'audio/voice/noah.mp3?v=870',
+  'audio/voice/nova.mp3?v=870',
+  'audio/voice/quokka.mp3?v=870',
+  'audio/voice/quokkaf.mp3?v=870',
+  'audio/voice/ren.mp3?v=870',
+  'audio/voice/roa.mp3?v=870',
+  'audio/voice/roa2.mp3?v=870',
+  'audio/voice/seoyeon.mp3?v=870',
+  'audio/voice/sera.mp3?v=870',
+  'audio/voice/snowquokka.mp3?v=870',
+  'audio/voice/soul.mp3?v=872',
+  /* v8.76 — 🔇 소리 정지 스위치 · 🥁 리듬 2장르 · 🎵 화음 보기 4개 · 🃏 카드 뒤집기 · 🗺️ 지도 핑 */
+  'css/v876.css?v=876a',
+  'js/v876.js?v=876a',
+  'img/artists/esens.webp',
+  'img/artists/dynamicduo.webp'
+];
+
+/* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
+const BACKDROPS = [
+  'img/backdrops/lesson.webp',
+  'img/backdrops/rhythm.webp',
+  'img/backdrops/harmony.webp',
+  'img/backdrops/world.webp',
+  'img/backdrops/produce.webp',
+  'img/backdrops/rap.webp'
+];
+
+/* v8.6 · 🛸 무대 8종 드론샷 원경 배경 — 무대 중심으로 다시 잘라 정렬 (합계 약 540KB) */
+const DRONES = [
+  'img/stages/yeonnam-drone.webp',
+  'img/stages/hongdae-drone.webp',
+  'img/stages/yonsei-drone.webp',
+  'img/stages/mnet-drone.webp',
+  'img/stages/haeundae-drone.webp',
+  'img/stages/songdo-drone.webp',
+  'img/stages/gocheok-drone.webp',
+  'img/stages/mars-drone.webp'
+];
+
+/* v8.2 · 🏟️ KOF 리얼 콘서트 무대 8종 (960×600 webp · 합계 약 900KB) */
+const STAGES = [
+  'img/stages/yeonnam.webp',
+  'img/stages/hongdae.webp',
+  'img/stages/yonsei.webp',
+  'img/stages/mnet.webp',
+  'img/stages/haeundae.webp',
+  'img/stages/songdo.webp',
+  'img/stages/gocheok.webp',
+  'img/stages/mars.webp',
+  /* v8.40 — 화성 '가까이' 새 배경 (우주복 관객) */
+  'img/stages/mars-close.webp',
+  /* v8.57 — 스페셜 보이·걸그룹 무대 썸네일 */
+  'img/stages/boygroup.webp',
+  'img/stages/girlgroup.webp'
+];
+
+self.addEventListener('install', function (e) {
+  self.skipWaiting();
+  e.waitUntil((async function () {
+    try {
+      const c = await caches.open(CACHE);
+      /* 하나가 실패해도 설치가 멈추지 않게 */
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865).map(function (p) {
+        return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
+      }));
+    } catch (err) { /* noop */ }
+  })());
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil((async function () {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    } catch (err) { /* noop */ }
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('fetch', function (e) {
+  /* 오프라인이면 미리 받아 둔 그림·화면을, 온라인이면 최신을 그대로 */
+  if (self.navigator && self.navigator.onLine === false) {
+    e.respondWith(caches.match(e.request).then(function (hit) { return hit || fetch(e.request); }));
+  }
+});
