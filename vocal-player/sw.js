@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.63 r2 · 🎬 나기·이비 실제 AI 노래·춤 루프(발끝·머리 여백, 알파 WebM) · 🩰 로아 Roa (댄서) 독립 캐릭터(v8.61 이비 춤 캐릭터) · 💜💗 스페셜 보이·걸그룹 전용 무대 복원 · 무대 영상 페이드 제거)
+/* 연호 스튜디오 — 서비스워커 (v8.65 · 🎮 캐릭터 셀렉트 연출 · 🎧 등장 보이스 25종 · 📊 상세 카드 5각 스탯 · 💗 스페셜 걸그룹 새 4인조 영상 + 소리)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.64-r1-2026-12-10-vibrato-compose6-lab-pw-profile-motion';
+const CACHE = 'yh-studio-v8.65-r1-2026-12-10-char-select-fx-voice-radar-girlgroup';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -216,6 +216,39 @@ const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js',
   'audio/vibrato/count4_60bpm.mp3', 'audio/vibrato/count4_80bpm.mp3', 'audio/vibrato/count4_100bpm.mp3',
   'audio/vibrato/demo_slow.mp3', 'audio/vibrato/demo_mid.mp3', 'audio/vibrato/demo_fast.mp3'];
 
+
+/* v8.65 · 🎧 캐릭터 등장 보이스 25종(각국 언어 1~1.5초 mp3 · 합계 약 275KB) + 새 화면/스크립트
+   · 💗 새 스페셜 걸그룹 4인조 무대 영상(소리 포함)은 처음 열 때 받는다(약 3.8MB) */
+const V865 = [
+  'css/v865.css',
+  'js/v865.js',
+  'audio/voice/ace.mp3',
+  'audio/voice/crt.mp3',
+  'audio/voice/dokkaebi.mp3',
+  'audio/voice/ebi.mp3',
+  'audio/voice/eden.mp3',
+  'audio/voice/fred.mp3',
+  'audio/voice/guitar.mp3',
+  'audio/voice/gumiho.mp3',
+  'audio/voice/julian.mp3',
+  'audio/voice/leo.mp3',
+  'audio/voice/marcus.mp3',
+  'audio/voice/mask.mp3',
+  'audio/voice/miko.mp3',
+  'audio/voice/nagi.mp3',
+  'audio/voice/noah.mp3',
+  'audio/voice/nova.mp3',
+  'audio/voice/quokka.mp3',
+  'audio/voice/quokkaf.mp3',
+  'audio/voice/ren.mp3',
+  'audio/voice/roa.mp3',
+  'audio/voice/roa2.mp3',
+  'audio/voice/seoyeon.mp3',
+  'audio/voice/sera.mp3',
+  'audio/voice/snowquokka.mp3',
+  'audio/voice/soul.mp3'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -261,7 +294,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }

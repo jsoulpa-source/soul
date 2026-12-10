@@ -1,0 +1,124 @@
+/* =====================================================================
+   v8.65 · 🎮 캐릭터 셀렉트 연출 + 🎧 등장 보이스 + 📊 상세 카드(왼쪽 설명 · 오른쪽 5각 레이더)
+   ===================================================================== */
+
+/* ---------- ① 상세 카드 — 가로로 살짝 넓히고 오른쪽에 5각 스탯 ---------- */
+.cpick-mask{padding:10px}
+.cpick-card{max-width:min(94vw, 620px); padding:11px 12px 13px}
+.cpick-hd{padding:2px 2px 7px}
+.cpick-hd b{font-size:14.5px}
+
+.cpick-body{display:grid; gap:8px 10px;
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  grid-template-areas:"fig side" "tx side"; align-items:start}
+
+.cpick-fig{grid-area:fig; position:relative; height:min(33dvh, 252px);
+  border-radius:16px; overflow:hidden;
+  background:radial-gradient(circle at 50% 30%, #f6efff, #e7dbfc 68%, #dccbf6)}
+.cpick-fig img{position:absolute; left:-45%; top:-2%; width:190%; height:auto; display:block}
+/* 두 마리(도깨비)처럼 옆으로 넓은 컷은 잘리지 않게 통째로 */
+.cpick-fig img[data-pk="dokkaebi"],
+.cpick-fig img[data-pk="quokka"],
+.cpick-fig img[data-pk="quokkaf"],
+.cpick-fig img[data-pk="snowquokka"],
+.cpick-fig img[data-pk="guitar"]{left:0; top:0; width:100%; height:100%; object-fit:contain; object-position:50% 8%}
+.cpick-fig i{position:absolute; left:0; right:0; bottom:0; height:44px; pointer-events:none;
+  background:linear-gradient(180deg, rgba(251,246,234,0), #fbf6ea)}
+
+.cpick-side{grid-area:side; display:flex; flex-direction:column; align-items:center;
+  align-self:stretch; justify-content:flex-start; gap:1px; padding:4px 0 4px; min-width:0}
+.crs-ttl{font-size:8.5px; font-weight:900; letter-spacing:.16em; color:#a390c6}
+.crs-svg{width:100%; height:auto; display:block; margin-top:1px; overflow:visible}
+.crs-grid polygon{fill:none; stroke:rgba(124,58,237,.15); stroke-width:1}
+.crs-grid line{stroke:rgba(124,58,237,.13); stroke-width:1}
+.crs-area{fill:rgba(168,85,247,.24); stroke:#8b3ef0; stroke-width:2; stroke-linejoin:round;
+  filter:drop-shadow(0 2px 4px rgba(124,58,237,.16))}
+.crs-dots circle{fill:#fff; stroke:#8b3ef0; stroke-width:1.8; opacity:0; animation:crsDotIn .3s ease .42s forwards}
+@keyframes crsDotIn{to{opacity:1}}
+.crs-nm{font-size:11px; font-weight:900; fill:#4c3a6e; letter-spacing:-.02em}
+.crs-vl{font-size:10px; font-weight:900; fill:#b0842c}
+
+.cpick-tx{grid-area:tx; padding:1px 2px 0; min-width:0}
+.cpick-tx b{font-size:15.5px}
+.cpick-tx > span{font-size:10px; margin-top:1px}
+.cpick-tx .cpick-meta{display:flex; align-items:center; gap:4px; flex-wrap:nowrap; margin-top:5px;
+  font-style:normal; font-size:10.5px; font-weight:900; color:#4c3a6e; white-space:nowrap; line-height:1.35}
+.cpick-tx .cpick-meta i{font-style:normal; font-weight:700; color:#c6b7dd; font-size:10px}
+.cpick-tx .cpick-meta .mb{font-style:normal; font-weight:900; color:#6d28d9; letter-spacing:.03em;
+  background:rgba(124,58,237,.10); border-radius:6px; padding:1px 5px}
+.cpick-tx p{font-size:10.5px; margin-top:4px; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere}
+.cpick-tx p.ln{font-size:10.5px}
+.cpick-btns{margin-top:9px}
+.cpick-btns button{min-height:44px}
+
+/* 좁은 폰 — 사진·글자를 조금 줄여 레이더 자리를 비운다 */
+@media (max-width:430px){
+  .cpick-card{padding:10px 10px 12px}
+  .cpick-fig{height:min(28dvh, 204px)}
+  .cpick-tx b{font-size:14px}
+  .cpick-tx p{font-size:10px}
+  .cpick-meta{font-size:9.5px; gap:3px}
+  .crs-nm{font-size:10px}
+  .crs-vl{font-size:9.5px}
+  .crs-ttl{font-size:8px}
+  .cpick-btns button{min-height:42px; font-size:12px}
+}
+@media (max-width:360px){
+  .cpick-fig{height:min(24dvh, 176px)}
+  .cpick-meta{font-size:9px}
+}
+/* 넓은 화면 — 사진을 키우고 카드도 여유 있게 */
+@media (min-width:620px){
+  .cpick-card{max-width:620px; padding:13px 14px 15px}
+  .cpick-fig{height:310px}
+  .cpick-tx b{font-size:17px}
+  .cpick-tx p{font-size:11.5px}
+  .cpick-meta{font-size:12px}
+  .crs-nm{font-size:12px}
+  .crs-vl{font-size:11px}
+}
+
+/* ---------- ② 게임식 셀렉트 연출 (카드 안에서 한 번 춤추고 → 포즈에서 상세 카드) ---------- */
+.chr-cell{transition:transform .18s ease, opacity .2s ease, box-shadow .2s ease, filter .2s ease}
+.chr-grid.cs-lock .chr-cell{opacity:.34; filter:saturate(.4) brightness(.92)}
+.chr-grid.cs-lock .chr-cell.cs-on{opacity:1; filter:none; z-index:4}
+/* v8.64 의 카드 장식(!important)보다 세게 — 연출 중인 칸만 금빛으로 확실히 */
+html[data-theme] .chr-cell.cs-on,
+html[data-theme] .chr-grid.cs-lock .chr-cell.cs-on{transform:scale(1.05);
+  border:2px solid #e7c477 !important;
+  box-shadow:0 22px 40px -22px rgba(0,0,0,.9), 0 0 0 4px rgba(244,214,143,.20) !important}
+.chr-cell.cs-on .ci{position:relative; overflow:hidden; border-radius:12px}
+.chr-cell.cs-on.has-vid .ci .chr{opacity:0}
+.cs-vid{position:absolute; left:0; right:0; bottom:0; width:100%; height:100%;
+  object-fit:contain; object-position:50% 100%; z-index:3; pointer-events:none}
+.chr-cell.cs-on::after{content:''; position:absolute; inset:0; border-radius:18px; pointer-events:none; z-index:2;
+  background:radial-gradient(circle at 50% 62%, rgba(255,232,168,.5), rgba(255,232,168,0) 66%);
+  animation:csFlash .9s ease-out both}
+@keyframes csFlash{0%{opacity:0} 20%{opacity:1} 100%{opacity:0}}
+/* 영상이 늦게 오면 정지 그림이라도 살짝 들썩이게 (춤 영상이 오면 바로 영상으로) */
+.chr-cell.cs-still .ci > .chr{animation:csStill .46s ease-in-out infinite alternate}
+@keyframes csStill{from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.035)}}
+html[data-theme] .chr-cell.cs-pose{transform:scale(1);
+  box-shadow:0 0 0 3px rgba(244,214,143,.95), 0 20px 40px -20px rgba(0,0,0,.9) !important}
+@media (prefers-reduced-motion: reduce){
+  .chr-cell.cs-on{transform:none}
+  .chr-cell.cs-still .ci > .chr{animation:none}
+  .chr-cell.cs-on::after{animation:none}
+}
+
+/* ---------- ③ 스페셜 그룹 무대 — 소리 켜기 버튼 ---------- */
+.pf-stage.pf-sp .pf-sp-snd{position:absolute; right:8px; bottom:8px; z-index:7;
+  display:inline-flex; align-items:center; gap:5px; min-height:30px; padding:0 11px;
+  border-radius:999px; cursor:pointer; font-family:inherit; font-weight:900; font-size:10.5px;
+  color:#ffe9b8; background:rgba(10,7,20,.62); border:1px solid rgba(244,214,143,.45);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  box-shadow:0 4px 12px -6px rgba(0,0,0,.9); transition:background .18s, color .18s, transform .12s}
+.pf-stage.pf-sp .pf-sp-snd span{font-size:13px; line-height:1}
+.pf-stage.pf-sp .pf-sp-snd b{font-size:10.5px; font-weight:900; letter-spacing:-.02em}
+.pf-stage.pf-sp .pf-sp-snd:active{transform:scale(.96)}
+.pf-stage.pf-sp .pf-sp-snd.on{color:#2a1d05; border-color:#e7c477;
+  background:linear-gradient(150deg,#fbe9b8,#e2bf6a 70%,#cfa64f)}
+
+/* 스페셜 그룹 무대 — 영상(16:9)이 잘리지 않게 무대 틀도 16:9 로 (네 명 모두 보이게) */
+.pf-stage.pf-sp{aspect-ratio:16/9; height:auto !important; min-height:0 !important}
+.pf-stage.pf-sp .pf-spvid{object-fit:contain; background:#0b0714}
