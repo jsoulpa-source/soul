@@ -118,16 +118,17 @@
     p2.setAttribute('data-v864', '1');
     var pre = $('#pdProgPresets');
     if (pre) {
-      /* 스타일 목록은 접어 두고, 고르면 한 줄만 보이게 */
+      /* 스타일 목록은 접어 두고, 고르면 한 줄만 보이게 (v8.70 — 처음에도 접힌 채로) */
       var wrap = document.createElement('div');
       wrap.className = 'v864-prestyle';
       wrap.id = 'v864PreBar';
       wrap.innerHTML =
-        '<button type="button" class="v864-chip" id="v864PreOpen">🎹 스타일 고르기 ▾</button>' +
+        '<button type="button" class="v864-chip again" id="v864PreOpen">🎹 스타일 고르기</button>' +
         '<span class="v864-sub" id="v864PreSel" style="margin:0">—</span>';
       pre.parentNode.insertBefore(wrap, pre);
       pre.classList.add('v864-prel');
       pre.hidden = false;
+      setTimeout(function () { closePresets(); paintPreBar(); }, 0);
     }
     /* 대리 코드 설명은 아코디언으로 접는다 */
     var beg = $('#pdSubGuide');
@@ -154,13 +155,19 @@
   }
   function paintPreBar() {
     var sel = $('#v864PreSel');
-    if (!sel) return;
+    var open = $('#v864PreOpen');
     var on = $$('#pdProgPresets .pd-pp').filter(function (b) { return b.classList.contains('on'); })[0];
-    if (!on) { sel.textContent = '—'; return; }
-    var name = (on.textContent || '').trim();
-    sel.innerHTML = '선택됨: <b>' + esc(name) + '</b> ▾ (다시 고르기)';
-    var list = $('#pdProgPresets');
-    if (list && !list.classList.contains('open')) list.hidden = false;
+    if (open) {
+      open.innerHTML = on ? '🎹 스타일 다시 고르기' : '🎹 스타일 고르기';
+      open.classList.add('again');
+    }
+    if (!on) {
+      if (sel) sel.textContent = '아직 고르지 않았어요';
+      return;
+    }
+    var nm = on.querySelector('.pd-pp-nm');
+    var name = ((nm ? nm.textContent : on.textContent) || '').replace(/^\u2713\s*/, '').trim();
+    if (sel) sel.innerHTML = '지금 스타일 <b>' + esc(name) + '</b>';
   }
   function closePresets() {
     var list = $('#pdProgPresets');
@@ -487,11 +494,11 @@
 
   /* ------------------------------------------------------------- 이벤트 */
   function wire() {
-    /* 스타일 목록은 앱 쪽 클릭 처리가 먼저 끝나므로 캡처에서 잡아 접는다 */
+    /* v8.70 — 목록은 [✓ 선택] 을 눌렀을 때만 접는다 (▶ 미리 듣기·⏹ 정지는 열어 둔다) */
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
-      if (t.closest('#pdProgPresets .pd-pp')) {
+      if (t.closest('#pdProgPresets [data-ppsel]')) {
         setTimeout(function () { closePresets(); paintPreBar(); }, 80);
       }
     }, true);
@@ -504,7 +511,9 @@
       if (t.closest('#v864PreSel')) { openPresets(); return; }
       var pp = t.closest('#pdProgPresets .pd-pp');
       if (pp) {
-        setTimeout(function () { closePresets(); paintPreBar(); }, 60);
+        /* v8.70 — 목록 안의 ▶·⏹·✓ 선택 버튼은 각자 일을 하고, 접는 것은 ✓ 선택만 */
+        if (t.closest('[data-ppplay]') || t.closest('[data-ppstop]')) return;
+        if (t.closest('[data-ppsel]')) return;   /* 캡처 단계에서 처리 */
         return;
       }
       if (t.closest('#v864Prog8')) {
@@ -680,7 +689,11 @@
       host.setAttribute('data-built', '1');
       S.barA = S.barA || patOf(S.genre);
       S.barB = S.barB || patOf(S.genre);
-      try { if (VP.produce && VP.produce.beat) VP.produce.beat(S.genre); } catch (e) { /* noop */ }
+      /* v8.70 — 부팅에서는 소리를 내지 않는다 (beatSet = 패턴만 세팅) */
+      try {
+        if (VP.produce && VP.produce.beatSet) VP.produce.beatSet(S.genre);
+        else if (VP.produce && VP.produce.beat) VP.produce.beat(S.genre);
+      } catch (e) { /* noop */ }
       setTimeout(function () { try { VP.produce.seqPaint(); } catch (e) { /* noop */ } }, 60);
     }
     tidyCodes();
