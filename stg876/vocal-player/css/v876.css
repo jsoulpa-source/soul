@@ -148,6 +148,8 @@ html[data-theme="dark"] .cropt.on{background:#3b3060}
 .rfl-intro i{display:block; margin-top:4px; font-style:normal; font-size:9.5px; font-weight:800; color:#c9b8e6}
 
 /* v8.76 보정 — 지도는 화면 안에 고정 (확대해도 카드가 화면을 넘지 않게) */
-.mc-map{height:min(46vh, 330px); background:#150e22; border:1px solid rgba(255,233,174,.18)}
+/* 지도 상자는 지도 비율(340:208) 그대로 — 확대해도 늘어나지 않는다 */
+.mc-map{height:min(46vh, 330px); width:min(100%, calc(min(46vh, 330px) * 340 / 208));
+  margin:0 auto; background:#150e22; border:1px solid rgba(255,233,174,.18)}
 .mc-map .mc-mapsvg{width:100%; height:100%; display:block}
 .mc-map-hint{bottom:6px}
