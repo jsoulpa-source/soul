@@ -66,6 +66,10 @@
     s = Math.max(0, Math.round(s || 0));
     return Math.floor(s / 60) + ':' + pad2(s % 60);
   }
+  function fmtFull(ts) {
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
   function fmtDate(ts) {
     var d = new Date(ts), n = new Date();
     if (d.toDateString() === n.toDateString()) return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
@@ -496,7 +500,7 @@
     h += '<div class="bd-dt-hd">' + tag + '</div>';
     h += '<h2 class="bd-dt-t">' + esc(p.title) + '</h2>';
     h += '<div class="bd-dt-meta"><span class="by">' + esc(p.author) + '</span><i>·</i><span>' +
-      new Date(p.ts).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) +
+      fmtFull(p.ts) +
       '</span><i>·</i><span>💬 ' + cm.length + '</span></div>';
     if (p.body) h += '<div class="bd-dt-body">' + esc(p.body) + '</div>';
     if (p.audio) {
@@ -925,12 +929,16 @@
     var vid = document.createElement('video');
     vid.muted = true; vid.loop = true; vid.autoplay = true; vid.playsInline = true;
     vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); vid.preload = 'auto';
-    vid.style.opacity = '0'; vid.style.position = 'absolute'; vid.style.inset = '0';
+    vid.style.opacity = '0'; vid.style.position = 'absolute'; vid.style.inset = '0'; vid.style.margin = 'auto';
     var mv = 'img/motion/' + c.id + '-loop.webm';
     vid.innerHTML = '<source src="' + mv + '" type="video/webm">' +
       '<source src="img/motion/' + c.id + '-loop.mp4" type="video/mp4">';
     stage.appendChild(vid);
-    vid.addEventListener('playing', function () { vid.style.opacity = '1'; });
+    vid.addEventListener('playing', function () {
+      vid.style.opacity = '1';
+      /* 알파 WebM 이라 뒤의 정지 그림이 비쳐 보인다 — 영상이 뜨면 그림은 숨긴다 */
+      var po = $('#bdPlImg'); if (po) po.style.opacity = '0';
+    });
     try { vid.load(); var pp = vid.play(); if (pp && pp.catch) pp.catch(noop); } catch (e) { /* noop */ }
     PLAY.video = vid;
 
