@@ -377,6 +377,19 @@ html[data-theme="vip"]:not(#vh817) .bd-err{ color:#f47d9a }
   border-left:11px solid currentColor; border-top:6.5px solid transparent; border-bottom:6.5px solid transparent;
   margin-left:3px }
 .bd-play .pl-cap .pl-meta .pl-like:active{ transform:scale(.96) }
+/* 데스크톱 — 영상 폭에 맞춰 자막·진행 막대를 가운데로 (화면 끝까지 늘어나지 않게) */
+@media (min-width:720px){
+  .bd-play .pl-cap{ left:50%; right:auto; bottom:calc(30px + env(safe-area-inset-bottom));
+    width:100%; max-width:min(620px,86vw); transform:translateX(-50%);
+    padding:15px 18px 14px; border-radius:18px; background:rgba(10,6,20,.52);
+    border:1px solid rgba(255,255,255,.12); box-shadow:0 20px 50px rgba(0,0,0,.42);
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px) }
+  .bd-play .pl-cap h3{ font-size:17px }
+  .bd-play .pl-bar{ left:50%; right:auto; width:min(590px,82vw); bottom:calc(18px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) }
+  .bd-play .pl-top{ left:50%; right:auto; width:100%; max-width:900px; transform:translateX(-50%) }
+  .bd-play .pl-stage img, .bd-play .pl-stage video{ max-width:min(560px, 44vw) }
+}
 
 /* 데스크톱 — 카드 두 칸 · 저장 안내는 바닥에 */
 @media (min-width:900px){
