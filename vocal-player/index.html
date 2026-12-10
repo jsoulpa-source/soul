@@ -35515,15 +35515,13 @@ document.addEventListener('click', function (e) {
     requestAnimationFrame(step);
   }
 
-  /* 🎧 등장 보이스 — 클릭 제스처 안에서 미리 깨워 두고, 포즈에서 소리를 켠다
-     · v8.66 — 정현호 님 확정: 아래 9명만 등장 보이스를 재생하고, 나머지 16명은 끈다.
-       (춤 1.3초 · 스포트라이트 · 확정 효과음은 그대로 / guitar·ace·fred·mask 는 새로 녹음한 목소리로 교체) */
+  /* 🎧 등장 보이스 — v8.68 · 카드를 누르는 그 순간(사용자 제스처) 안에서 바로 재생한다.
+     (예전에는 1.3초 춤이 끝난 뒤 포즈에서 소리를 켜서 늦게 들렸다 — 정현호 님 요청으로 클릭 즉시·춤과 동시에)
+     · v8.68 — 새로 녹음한 목소리로 바꾸며 25명 전원 활성화 (eden·soul 포함) */
   var FX_BUSY = false, FX_TIMER = 0, FX_WARM = {};
   var VOICE_ON = { sera: 1, crt: 1, quokka: 1, quokkaf: 1, snowquokka: 1, guitar: 1, ace: 1, fred: 1, mask: 1,
-    /* v8.68 — 새로 녹음한 목소리로 교체하며 등장 보이스를 24명으로 늘렸다 (정현호 님 확정).
-       아직 목소리가 없는 soul 한 명만 끈다. */
     ebi: 1, roa: 1, roa2: 1, miko: 1, seoyeon: 1, nova: 1, gumiho: 1, julian: 1, nagi: 1,
-    dokkaebi: 1, marcus: 1, ren: 1, leo: 1, noah: 1, eden: 1 };
+    dokkaebi: 1, marcus: 1, ren: 1, leo: 1, noah: 1, eden: 1, soul: 1 };
   function voiceOn(id) { return !!VOICE_ON[id]; }
   function voiceSrc(id) { return 'audio/voice/' + id + '.mp3'; }
   function warmMotion(id) {
@@ -35548,35 +35546,52 @@ document.addEventListener('click', function (e) {
     }
     return v;
   }
-  function armVoice(id) {
+  /* v8.68 — 등장 보이스는 클릭 즉시. 미리 만들어 둔 Audio 를 돌려 쓰고(늦지 않게),
+     없으면 그 자리에서 만들어 바로 재생한다. */
+  var VOICE_POOL = {};
+  function playVoiceNow(id) {
     if (!voiceOn(id)) return null;
     try {
-      var a = new Audio();
-      a.preload = 'auto'; a.src = voiceSrc(id); a.muted = true;
-      var p = a.play();
-      if (p && p.then) p.then(function () { try { a.pause(); a.currentTime = 0; } catch (e) { /* noop */ } }).catch(function () { /* noop */ });
-      return a;
-    } catch (e) { return null; }
-  }
-  function fireVoice(a, id) {
-    if (!voiceOn(id)) return;
-    try {
-      if (!a) { a = new Audio(); a.src = voiceSrc(id); }
+      var a = VOICE_POOL[id];
+      if (!a) { a = new Audio(); a.preload = 'auto'; a.src = voiceSrc(id); VOICE_POOL[id] = a; }
+      /* 미리 받기용으로 mute 로 열어 둔 것을 푼다 — 사용자 제스처 안이라 재생이 막히지 않는다 */
       a.muted = false; a.volume = 1;
       try { a.currentTime = 0; } catch (e) { /* noop */ }
       var p = a.play();
-      if (p && p.catch) p.catch(function () { /* noop */ });
-    } catch (e) { /* noop */ }
+      if (p && p.catch) p.catch(function () { /* 재생이 막히면 조용히 넘긴다 */ });
+      return a;
+    } catch (e) { return null; }
+  }
+  /* 화면이 뜬 뒤 목소리 25개를 미리 받아 둔다(합계 약 0.5MB · 서비스워커 미리 받기 목록과 같다).
+     캐릭터를 고를 때 첫 클릭부터 0초 지연으로 들리게. */
+  function warmVoices() {
+    Object.keys(VOICE_ON).forEach(function (id) {
+      if (VOICE_POOL[id]) return;
+      try {
+        var a = new Audio();
+        a.preload = 'auto'; a.muted = true; a.src = voiceSrc(id);
+        try { a.load(); } catch (e2) { /* noop */ }
+        VOICE_POOL[id] = a;
+      } catch (e) { /* noop */ }
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(warmVoices, 1200);
+  else window.addEventListener('load', function () { setTimeout(warmVoices, 1200); });
+  function fireVoice(a, id) {
+    /* v8.68 — 예전 '포즈에서 소리 켜기' 경로(다른 곳에서 쓰면 그대로 동작) */
+    if (!voiceOn(id)) return;
+    playVoiceNow(id);
   }
 
-  /* 카드 안에서 1.3초 춤 → 포즈에서 등장 보이스 + 상세 카드 */
+  /* 카드 안에서 1.3초 춤 → 포즈에서 상세 카드 (목소리는 클릭한 그 순간에 이미 울린다) */
   function charSelectFx(cell, cid) {
     if (FX_BUSY || !cell) return;
     var id = charOf(cid).id;
     var reduced = false;
     try { reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { reduced = false; }
-    var aud = armVoice(id);
-    if (reduced) { fireVoice(aud, id); openCharPick(id); return; }
+    /* v8.68 — 춤과 동시에, 누르는 즉시 재생 */
+    playVoiceNow(id);
+    if (reduced) { openCharPick(id); return; }
     FX_BUSY = true;
     clearTimeout(FX_TIMER);
     var grid = cell.parentNode;
@@ -35594,7 +35609,6 @@ document.addEventListener('click', function (e) {
       if (opened) return; opened = true;
       cell.classList.add('cs-pose');
       if (vid) { try { vid.pause(); } catch (e) { /* noop */ } }
-      fireVoice(aud, id);
       openCharPick(id);
       FX_TIMER = setTimeout(cleanup, 260);
     }
