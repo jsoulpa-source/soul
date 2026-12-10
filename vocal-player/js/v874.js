@@ -102,15 +102,20 @@
     for (var i = 0; i < CHARS.length; i++) if (CHARS[i][0] === id) return { id: CHARS[i][0], nm: CHARS[i][1], tag: CHARS[i][2] };
     return { id: 'eden', nm: '이든', tag: '' };
   }
+  /* v8.75 — 바뀐 그림·목소리만 새 주소로 (아리 누끼 6장 · 그랜트/프레드 끝소리 복구) */
+  var IMG_V = { mask: '871', roa2: '875' };
+  var VOICE_Q = { soul: '872', guitar: '875', fred: '875' };
+  var DEMO_DUR = { guitar: 3.4, fred: 2.1 };
   function charImg(id) {
     var c = charOf(id);
-    return 'img/singers/' + c.id + '-smile.webp' + (c.id === 'mask' ? '?v=871' : '?v=870');
+    return 'img/singers/' + c.id + '-smile.webp' + (IMG_V[c.id] ? '?v=' + IMG_V[c.id] : '?v=870');
   }
   function charImgFallback(id) { return 'img/singers/' + charOf(id).id + '.webp'; }
   function demoVoice(id) {
     if (VOCAL10[id]) return { kind: 'demo', src: 'audio/vocal/' + id + '.mp3', dur: 10, nm: '캐릭터 보이스 · 10초' };
-    return { kind: 'demo', src: 'audio/voice/' + id + '.mp3?v=' + (id === 'soul' ? '872' : '870'), dur: 1.5,
-      nm: '인트로 보이스 · 약 1.5초' };
+    var d = DEMO_DUR[id] || 1.5;
+    return { kind: 'demo', src: 'audio/voice/' + id + '.mp3?v=' + (VOICE_Q[id] || '870'), dur: d,
+      nm: '인트로 보이스 · 약 ' + d + '초' };
   }
 
   /* ==========================================================================
@@ -1105,7 +1110,11 @@
       var id = it.getAttribute('data-id');
       var p = Store.get(id);
       if (!p) return;
-      if (p.board === 'sh' && canOpen(p)) { playShorts(p); return; }
+      /* v8.75 — 쇼츠는 위아래로 넘기는 피드로 연다 (없으면 예전 한 편 재생기) */
+      if (p.board === 'sh' && canOpen(p)) {
+        if (window.YHFeed && YHFeed.open) { YHFeed.open(p.id); return; }
+        playShorts(p); return;
+      }
       openPost(id);
     });
     var bd = $('#hmBoardBtn');

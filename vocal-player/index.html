@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.74-2026-12-10-board-qa-feedback-shorts">
-<meta name="app-build" content="v8.74-2026-12-10-board-qa-feedback-shorts">
+<meta name="build" content="v8.75-2026-12-11-shorts-feed-roa2-voice-vibrato3">
+<meta name="app-build" content="v8.75-2026-12-11-shorts-feed-roa2-voice-vibrato3">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.73</span>
+      <span class="buildtag" id="buildTag">v8.75</span>
     </div>
   </header>
 
@@ -8699,7 +8699,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.74 · 📋 게시판 (Q&amp;A 비밀글 · 학생 피드백 · 쇼츠) · 📍 안내 옆으로 정리</div>
+    <div class="hm-foot">v8.75 · 📋 게시판 (Q&amp;A 비밀글 · 학생 피드백 · 쇼츠 위아래 넘김) · 📍 안내 옆으로 정리</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -27993,7 +27993,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   /* v8.71 — 「연남동 호랭이」 그림을 갈아 끼웠다. 예전 그림이 캐시에서 나오지 않게
      바뀐 캐릭터만 버전 쿼리를 붙인다 (sw 미리 받기 목록과 같은 값). */
-  var FACEVER = { mask: '871' };
+  var FACEVER = { mask: '871', roa2: '875' };   /* v8.75 — 아리 누끼 6장 교체 */
   function faceFile(kind, sid) {
     var id = sid || charId();
     return 'img/singers/' + id + (kind ? '-' + kind : '') + '.webp' +
@@ -34959,7 +34959,7 @@ document.addEventListener('click', function (e) {
   /* v8.38 — 캐릭터 고르기 카드에서는 살짝 웃는 표정 컷을 보여 준다 */
   function chrImgSmile(id, cls) {
     var c = charOf(id);
-    var vq = ({ mask: '871' }[id]) ? '?v=871' : '?v=869';   /* v8.71 — 새 그림만 새 주소로 */
+    var vq = ({ mask: '871', roa2: '875' }[id]) ? '?v=' + ({ mask: '871', roa2: '875' }[id]) : '?v=869';   /* v8.71 — 새 그림만 새 주소로 */
     return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="img/singers/' + id + '-smile.webp' + vq + '"' +
       ' srcset="img/singers/' + id + '-smile@2x.webp' + vq + ' 2x" alt="' + esc(c.name) + '" decoding="async"></span>';
   }
@@ -35633,7 +35633,7 @@ document.addEventListener('click', function (e) {
   function voiceOn(id) { return !!VOICE_ON[id]; }
   /* v8.70 — 보이스 교체(mask·ace) 뒤 예전 mp3 가 캐시에서 나오지 않게 버전 쿼리를 붙인다 (sw 미리 받기 목록과 같은 값)
      v8.72 — 소울 목소리를 새 녹음으로 교체하며 소울만 ?v=872 로 올렸다(나머지는 그대로). */
-  var VOICE_V = { soul: '872' };
+  var VOICE_V = { soul: '872', guitar: '875', fred: '875' };   /* v8.75 — 그랜트·프레드 끝소리 복구 */
   function voiceSrc(id) { return 'audio/voice/' + id + '.mp3?v=' + (VOICE_V[id] || '870'); }
   function warmMotion(id) {
     id = charOf(id).id;
@@ -35761,7 +35761,7 @@ document.addEventListener('click', function (e) {
     el.innerHTML = '<div class="cpick-card" role="dialog" aria-modal="true" aria-label="' + esc(c.name) + ' 미리보기">' +
       '<div class="cpick-hd"><b>🎤 ' + esc(c.name) + '</b><button class="cpick-x" type="button" aria-label="닫기">✕</button></div>' +
       '<div class="cpick-body">' +
-        '<div class="cpick-fig"><img src="img/singers/' + cid + '-smile@2x.webp' + ({ mask: '871' }[cid] ? '?v=871' : '?v=870') + '" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체" onerror="this.onerror=null;this.src=\'img/singers/' + cid + '-smile.webp\'"><i aria-hidden="true"></i></div>' +
+        '<div class="cpick-fig"><img src="img/singers/' + cid + '-smile@2x.webp' + ({ mask: '871', roa2: '875' }[cid] ? '?v=' + ({ mask: '871', roa2: '875' }[cid]) : '?v=870') + '" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체" onerror="this.onerror=null;this.src=\'img/singers/' + cid + '-smile.webp\'"><i aria-hidden="true"></i></div>' +
         '<div class="cpick-side"><span class="crs-ttl">캐릭터 스탯</span>' + radarSvg(cid) + '</div>' +
         '<div class="cpick-tx"><b>' + esc(c.name) + '</b><span>' + esc(c.tag) + '</span>' + meta +
           (st ? '<p>' + esc(st.pos) + '</p><p class="ln">“' + esc(st.line) + '”</p>' : '') + '</div>' +
@@ -35854,7 +35854,7 @@ document.addEventListener('click', function (e) {
   function dprCardHtml(cid, side, order) {
     var c = charOf(cid) || { name: cid, tag: '' };
     var st = (typeof STORY !== 'undefined' && STORY[cid]) ? STORY[cid] : null;
-    var src = 'img/singers/' + cid + '-smile@2x.webp' + ({ mask: '871' }[cid] ? '?v=871' : '?v=870');
+    var src = 'img/singers/' + cid + '-smile@2x.webp' + ({ mask: '871', roa2: '875' }[cid] ? '?v=' + ({ mask: '871', roa2: '875' }[cid]) : '?v=870');
     var wide = DPR_WIDE[cid] ? ' dpr-wide' : '';
     var mp4 = DPR_NOP4.test(cid) ? '' : '<source src="img/motion/' + cid + '-loop.mp4" type="video/mp4">';
     return '<article class="dpr-pick dpr-' + side + '" data-id="' + cid + '">' +
@@ -41784,9 +41784,13 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <link rel="stylesheet" href="css/v873.css?v=873a">
 <!-- v8.74 — 📋 홈 2열(안내 왼쪽 · 게시판 오른쪽) · 게시판 3종(Q&A 비밀글 · 학생끼리 피드백 · 쇼츠) -->
 <link rel="stylesheet" href="css/v874.css?v=874a">
+<!-- v8.75 — 🎬 쇼츠 위아래 넘김 피드 · 아리 누끼 6장 · 그랜트/프레드 끝소리 · 비브라토 3음 · 상세 카드 닫기 가독성 -->
+<link rel="stylesheet" href="css/v875.css?v=875a">
 <!-- v8.66 — 🎵 비브라토 표준음 A=440 · 🎧 등장 보이스 8명만(guitar·ace·fred 새 녹음) · 👤 내 프로필 무대 분신술 수정 -->
 <!-- v8.67 — 🐯 연남동 호랭이 리뉴얼(늠름한 호랑이 마스크 · 오버핏 후드티+회색 추리닝+하이탑 · 기본/미소/윙크) · 실제 AI 노래·춤 루프 교체 · 상세 카드 MBTI ENTJ -->
 <script src="js/v874.js?v=874a"></script>
+<!-- v8.75 — 🎬 쇼츠 위아래 넘김 피드 (scroll-snap · 위/아래 버튼 · 한 편씩 재생) -->
+<script src="js/v875.js?v=875a"></script>
 </body>
 </html>
 

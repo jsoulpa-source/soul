@@ -9,8 +9,8 @@
    --------------------------------------------------------------------------
    · 음원 audio/vibrato2/{음}_{BPM}.mp3 — 정현호님 원본(misoldo_vibrato_60_80.mp3 · A≈432)의
      실제 목소리를 v8.66 에서 표준음 A=440Hz 평균율로 다시 만들어 둔 것
-     (미4·솔4·도5는 원본 목소리 그대로 음정만 +21~+61센트, 레4·파4·라4·시4는 이웃 원본에서
-      자연 피치 시프트, 2옥 도(C4)는 준비 중)
+     (v8.75 — 정현호 님 요청으로 원본 목소리 그대로인 미4·솔4·도5 3음만 남기고
+      2옥 도(C4)를 비롯한 파생 음정은 목록에서 뺐다)
    · 마이크는 [🎙️ 따라 부르기]를 눌러 내 차례가 될 때만 켜고, 끝나면 바로 끈다
    ========================================================================== */
 (function () {
@@ -21,20 +21,15 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var DIR = 'audio/vibrato2/';
 
-  /* 음 — 이든이 그림판 그대로 8음 (2옥 도는 정현호 님이 녹음해 주실 때까지 준비 중) */
+  /* 음 — v8.75: 원본 목소리 3음(미4·솔4·도5)만. 2옥 도(C4)는 버튼째 뺐다. */
   var NOTES = [
-    { id: 'c4', ko: 'C4', sub: '도4', ready: false },
-    { id: 'd4', ko: 'D4', sub: '레4', ready: true },
     { id: 'e4', ko: 'E4', sub: '미4', ready: true },
-    { id: 'f4', ko: 'F4', sub: '파4', ready: true },
     { id: 'g4', ko: 'G4', sub: '솔4', ready: true },
-    { id: 'a4', ko: 'A4', sub: '라4', ready: true },
-    { id: 'b4', ko: 'B4', sub: '시4', ready: true },
     { id: 'c5', ko: 'C5', sub: '도5', ready: true }
   ];
-  /* 각 음의 목표 소리(Hz) — v8.66 표준음 A=440 평균율(D4·E4·F4·G4·A4·B4·C5). 채점도 이 소리에 맞춘다 */
-  var HZ = { d4: 293.66, e4: 329.63, f4: 349.23, g4: 392, a4: 440, b4: 493.88, c5: 523.25 };
-  var MIDI = { c4: 60, d4: 62, e4: 64, f4: 65, g4: 67, a4: 69, b4: 71, c5: 72 };
+  /* 각 음의 목표 소리(Hz) — v8.66 표준음 A=440 평균율. 채점도 이 소리에 맞춘다 */
+  var HZ = { e4: 329.63, g4: 392, c5: 523.25 };
+  var MIDI = { e4: 64, g4: 67, c5: 72 };
   var BPMS = [50, 55, 60, 65, 70, 75, 80, 85, 90];
   var REPS = [4, 8, 16];
 
@@ -130,9 +125,9 @@
         '<span>같은 음을 박자에 맞춰 <b>N번</b> 정확히 끊어 내는 연습이에요. 시범을 듣고 그대로 따라 내 봐요.</span>' +
       '</div>' +
       '<div class="v864-step">' +
-        '<div class="v864-sh"><b>① 음정</b><span>8음</span></div>' +
+        '<div class="v864-sh"><b>① 음정</b><span>3음</span></div>' +
         '<div class="v864-notes" id="v864Notes">' + noteBtns + '</div>' +
-        '<div class="v864-sub" id="v864NoteSub">2옥 도(C4)는 정현호 님 녹음이 오면 열려요.</div>' +
+        '<div class="v864-sub" id="v864NoteSub">미4 · 솔4 · 도5 — 정현호 님 원본 목소리 3음이에요.</div>' +
       '</div>' +
       '<div class="v864-step">' +
         '<div class="v864-sh"><b>② 속도</b><span id="v864SpeedTx">' + S.bpm + ' BPM</span></div>' +
@@ -180,7 +175,7 @@
       var n = NOTES.filter(function (x) { return x.id === S.note; })[0] || {};
       sub.innerHTML = n.ready
         ? '<b>' + n.ko + ' · ' + n.sub + ' ' + Math.round(HZ[S.note]) + 'Hz</b> — 표준음(A=440)에 맞춘 목소리예요.'
-        : '2옥 도(C4)는 정현호 님 녹음이 오면 열려요.';
+        : '미4 · 솔4 · 도5 3음 중에서 골라 주세요.';
     }
     var tx = $('#v864Tx', el.host);
     if (tx && S.phase === 'idle') tx.textContent = S.bpm + ' BPM · ' + (n2(S.note)) + ' · ' + S.reps + '번 — 시범을 먼저 들어 봐요.';
@@ -634,7 +629,7 @@
       if (nb) {
         var id = nb.getAttribute('data-v864note');
         var n = NOTES.filter(function (x) { return x.id === id; })[0];
-        if (!n || !n.ready) { toast('2옥 도(C4)는 정현호 님 녹음이 오면 열려요'); return; }
+        if (!n || !n.ready) return;
         S.note = id; S.phase = 'idle'; paint(); return;
       }
       var bb = t.closest('[data-v864bpm]');
@@ -685,8 +680,8 @@
     paint();
   }
 
-  /* 데일리 발성(비브라토) 문제도 같은 음원으로 시범을 들려준다 */
-  var BY_MIDI = { 62: 'd4', 64: 'e4', 65: 'f4', 67: 'g4', 69: 'a4', 71: 'b4', 72: 'c5' };
+  /* 데일리 발성(비브라토) 문제도 같은 음원으로 시범을 들려준다 — v8.75: 3음만 */
+  var BY_MIDI = { 64: 'e4', 67: 'g4', 72: 'c5' };
   function nearNote(midi) {
     if (BY_MIDI[midi]) return BY_MIDI[midi];
     var best = 'g4', bd = 99;
