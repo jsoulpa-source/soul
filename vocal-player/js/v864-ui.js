@@ -35,9 +35,10 @@
     v.setAttribute('aria-hidden', 'true');
     v.preload = 'auto';
     if (m.mp4) {
+      /* 알파(투명) WebM 을 먼저 — 무대 배경이 그대로 비친다. 못 트는 기기만 MP4(불투명)로 */
       var s0 = document.createElement('source'); s0.src = m.webm; s0.type = 'video/webm';
       var s1 = document.createElement('source'); s1.src = m.mp4; s1.type = 'video/mp4';
-      v.appendChild(s1); v.appendChild(s0);
+      v.appendChild(s0); v.appendChild(s1);
     } else {
       var s2 = document.createElement('source'); s2.src = m.webm; s2.type = 'video/webm';
       v.appendChild(s2);
