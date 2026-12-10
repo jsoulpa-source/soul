@@ -1,7 +1,7 @@
 /* 연호 스튜디오 — 서비스워커 (v8.76 · 🔇 다음이면 소리 정지 · 🥁 리듬 2장르 듣고찍기 · 🎵 화음 보기 4개 · 🃏 카드 뒤집기 · 🗺️ 지도 핑 · 🎼 94단계)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.76-r2-2026-12-11-miko-voice-rhythm2-chord-replay-comic-flip-map-ping-94';
+const CACHE = 'yh-studio-v8.76-r3-2026-12-11-miko-voice-rhythm2-chord-replay-comic-flip-map-ping-94';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -201,7 +201,7 @@ const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js',
   'audio/chime-major-vibraphone.mp3', 'audio/chime-major-acoustic.mp3', 'audio/jeondoo-flat.mp3',
   'js/us-map-paths.js', 'css/v858.css', 'js/v858.js',
   /* v8.58 — 손본 스크립트는 쿼리 버전을 올려 기기 캐시도 새로 받게 (처럼 ?v=858) */
-  'js/v845-real.js', 'js/v846.js?v=876b', 'js/v851.js',
+  'js/v845-real.js', 'js/v846.js?v=876c', 'js/v851.js',
   /* v8.61 — 새 개편 UI/동작 */
   'css/v861.css', 'js/v861.js', 'js/v861-lyrics.js',
   /* v8.62 — 비브라토 시범 음원 18종 · 목소리 저장 · 작곡 3·4단계 · 내 곡 배경음 · MP3 인코더 */

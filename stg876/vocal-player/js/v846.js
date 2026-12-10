@@ -674,10 +674,28 @@
     if (box[1] + box[3] > full[1] + full[3]) box[1] = full[1] + full[3] - box[3];
     return box;
   }
+  /* 겹친 핀을 황금각으로 비켜 놓는다 — 지도 연출 직전에 한 번 더 확실하게 */
+  function spreadPins(svg) {
+    var taken = [];
+    Array.prototype.forEach.call(svg.querySelectorAll('[data-mcmapgo]'), function (g) {
+      var pos = g.__pos;
+      if (!pos) return;
+      var x = pos[0], y = pos[1], guard = 0;
+      while (guard++ < 26 && taken.some(function (q) { return Math.abs(q[0] - x) < 16 && Math.abs(q[1] - y) < 14; })) {
+        var ang = 2.399 * guard;
+        x += Math.cos(ang) * 13;
+        y += Math.sin(ang) * 9;
+      }
+      taken.push([x, y]);
+      g.__pos = [x, y];
+      g.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')');
+    });
+  }
   function mapIntro(root, ep) {
     clearMapT();
     var svg = root.querySelector('.mc-mapsvg');
     if (!svg) return;
+    spreadPins(svg);
     var full = baseVB(svg);
     var pins = Array.prototype.slice.call(svg.querySelectorAll('[data-mcmapgo]'));
     if (!pins.length) return;
