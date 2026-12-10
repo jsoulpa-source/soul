@@ -91,9 +91,9 @@
         (p.body ? '<p>' + esc(p.body) + '</p>' : '') +
         '<div class="bf-meta">' +
           '<span class="bf-by">' + esc(p.author) + ' · ' + fmtDate(p.ts) + ' · ' + fmtDur(p.audio && p.audio.dur) + '</span>' +
-          '<button class="bf-like' + (like ? ' on' : '') + '" type="button" data-like="' + esc(p.id) + '" ' +
+          '<button class="bf-like' + (like ? ' on' : '') + '" type="button" data-bflike="' + esc(p.id) + '" ' +
             'aria-pressed="' + (like ? 'true' : 'false') + '">' + (like ? '❤️' : '🤍') + ' <b>' + (p.likes || []).length + '</b></button>' +
-          '<button class="bf-cm" type="button" data-cm="' + esc(p.id) + '">💬 <b>' + (p.comments || []).length + '</b></button>' +
+          '<button class="bf-cm" type="button" data-bfcm="' + esc(p.id) + '">💬 <b>' + (p.comments || []).length + '</b></button>' +
         '</div>' +
       '</div>' +
     '</section>';
@@ -330,10 +330,10 @@
     var t = e.target;
     if (!t || !t.closest) return;
     tr('clk:' + (t.id || t.className || t.tagName));
-    var lk = t.closest('[data-like]');
-    if (lk) { tr('->like'); e.preventDefault(); e.stopPropagation(); toggleLike(lk.getAttribute('data-like'), lk); return; }
-    var cm = t.closest('[data-cm]');
-    if (cm) { tr('->cm'); e.preventDefault(); e.stopPropagation(); openComments(cm.getAttribute('data-cm')); return; }
+    var lk = t.closest('[data-bflike]');
+    if (lk) { tr('->like'); e.preventDefault(); e.stopPropagation(); toggleLike(lk.getAttribute('data-bflike'), lk); return; }
+    var cm = t.closest('[data-bfcm]');
+    if (cm) { tr('->cm'); e.preventDefault(); e.stopPropagation(); openComments(cm.getAttribute('data-bfcm')); return; }
     if (t.closest('#bfTg')) { tr('->tg'); e.preventDefault(); togglePlay(); return; }
     var nav = t.closest('[data-bf]');
     if (nav) {
