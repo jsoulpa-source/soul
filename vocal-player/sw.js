@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.73 · 🎬 듀엣 2장 카드(좌우·순차 보이스·[이 듀엣으로]) · 내 프로필/홈 듀엣 2명 표시 수정)
+/* 연호 스튜디오 — 서비스워커 (v8.74 · 📋 홈 2열(안내·게시판) · 게시판 3종(Q&A 비밀글·학생 피드백·쇼츠))
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.73-r1-2026-12-10-duet-two-cards-profile-duet-fix';
+const CACHE = 'yh-studio-v8.74-r1-2026-12-10-board-qa-feedback-shorts';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -226,6 +226,9 @@ const V865 = [
   'js/v870.js',
   'css/v873.css',
   'js/v838.js',
+  /* v8.74 — 📋 연호 게시판 (Q&A 비밀글 · 학생 피드백 · 쇼츠) 화면/동작 */
+  'css/v874.css?v=874a',
+  'js/v874.js?v=874a',
   'audio/voice/ace.mp3?v=870',
   'audio/voice/crt.mp3?v=870',
   'audio/voice/dokkaebi.mp3?v=870',
