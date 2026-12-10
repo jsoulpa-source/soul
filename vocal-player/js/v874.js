@@ -29,12 +29,12 @@
     ['sera', '세라', '파워 디바'], ['fred', '프레드', '록'],
     ['julian', '줄리안', '로큰롤'], ['soul', '소울', '맑은 보컬'],
     ['seoyeon', '연희', '한복 퓨전'], ['ren', '렌', '일렉트로'],
-    ['nagi', '나기', '프릴 아이돌'], ['marcus', '마커스', 'R&B'],
+    ['nagi', '나나세', '프릴 아이돌'], ['marcus', '마커스', 'R&B'],
     ['ace', '에이스', '힙합'], ['quokka', '쿼카', '행복 전도사'],
     ['miko', '미코', '2D 아이돌'], ['mask', '호랭이', '마스크 보컬'],
     ['guitar', '그랜트', '포크'], ['nova', '노바', '화성 디바'],
     ['crt', '씨알티', '브라운관'], ['gumiho', '구미호', '록커'],
-    ['dokkaebi', '도깨비', '2인조'], ['quokkaf', '쿼카 리아', '커플 듀엣'],
+    ['dokkaebi', '홍총망총', '2인조'], ['quokkaf', '쿼카 리아', '커플 듀엣'],
     ['snowquokka', '눈쿼카', '겨울 노래'], ['ebi', '이비', '보라 실버'],
     ['roa2', '아리', '메인 댄서']
   ];
@@ -129,7 +129,7 @@
       v: 1,
       posts: [
         /* ---- Q&A ---- */
-        { id: 'seed-qa-1', board: 'qa', ts: now - 2 * H, author: '나기', secret: true, pin: '1234',
+        { id: 'seed-qa-1', board: 'qa', ts: now - 2 * H, author: '나나세', secret: true, pin: '1234',
           title: '고음에서 목이 자꾸 조여요',
           body: '후렴에서 높은 음으로 올라가면 목이 조이고 쉰 소리가 나요.\n집에서 혼자 해 볼 수 있는 방법이 있을까요?',
           likes: [], comments: [
@@ -150,7 +150,7 @@
           likes: [], comments: [] },
 
         /* ---- 학생끼리 피드백 ---- */
-        { id: 'seed-fb-1', board: 'fb', cat: 'rec', ts: now - 5 * H, author: '나기',
+        { id: 'seed-fb-1', board: 'fb', cat: 'rec', ts: now - 5 * H, author: '나나세',
           title: '오늘 “밤편지” 한 소절 녹음했어요',
           body: '끝 음이 자꾸 흔들리는데, 들어 보시고 한마디씩 부탁드려요 🙏',
           likes: ['seed-a', 'seed-b', 'seed-c'], comments: [
@@ -169,12 +169,12 @@
           likes: ['seed-a', 'seed-b', 'seed-c', 'seed-d', 'seed-e'], comments: [] },
 
         /* ---- 쇼츠 ---- */
-        { id: 'seed-sh-1', board: 'sh', ts: now - 8 * H, author: '나기', char: 'nagi',
-          title: '나기 — 밤편지 한 소절',
+        { id: 'seed-sh-1', board: 'sh', ts: now - 8 * H, author: '나나세', char: 'nagi',
+          title: '나나세 — 밤편지 한 소절',
           body: '아직 삐끗하는데 한 번만 봐 주세요 🙏',
           audio: { kind: 'demo', src: 'audio/vocal/nagi.mp3', dur: 10 },
           likes: ['seed-a', 'seed-b', 'seed-c'], comments: [
-            { id: 'seed-c7', ts: now - 7 * H, author: '쿼카', by: 0, body: '나기 움직이는 거랑 목소리랑 너무 잘 어울려요 😍' }
+            { id: 'seed-c7', ts: now - 7 * H, author: '쿼카', by: 0, body: '나나세 움직이는 거랑 목소리랑 너무 잘 어울려요 😍' }
           ] },
         { id: 'seed-sh-2', board: 'sh', ts: now - 27 * H, author: '쿼카 리아', char: 'quokkaf',
           title: '쿼카 리아 — 아침 워밍업',
@@ -625,7 +625,7 @@
   function nameField(v) {
     return '<div class="bd-f"><label for="bdAuthor">이름</label>' +
       '<input class="bd-in" id="bdAuthor" type="text" maxlength="12" value="' + esc(v || memName()) +
-      '" placeholder="예: 나기 (비우면 ‘학생’)"></div>';
+      '" placeholder="예: 나나세 (비우면 ‘학생’)"></div>';
   }
   function titleField(ph, v) {
     return '<div class="bd-f"><label for="bdTitle">제목</label>' +
@@ -763,7 +763,7 @@
       '<button class="bd-chip' + (mode === 'demo' ? ' on' : '') + '" type="button" data-s="demo">🎵 캐릭터 보이스</button></div>' +
       '<div id="bdSrcBox">' + box + '</div>' +
       '<p class="bd-note-in" id="bdSrcNote">' + note + '</p></div>' +
-      nameField(E ? E.author : '') + titleField('예: 나기 — 밤편지 한 소절', E ? E.title : '') +
+      nameField(E ? E.author : '') + titleField('예: 나나세 — 밤편지 한 소절', E ? E.title : '') +
       '<div class="bd-f"><label for="bdBody">한 줄 소개</label>' +
       '<input class="bd-in" id="bdBody" type="text" maxlength="120" value="' + esc(E ? E.body : '') +
       '" placeholder="듣는 사람에게 한마디"></div>' +

@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.76 · 🔇 다음이면 소리 정지 · 🥁 리듬 2장르 듣고찍기 · 🎵 화음 보기 4개 · 🃏 카드 뒤집기 · 🗺️ 지도 핑 · 🎼 94단계)
+/* 연호 스튜디오 — 서비스워커 (v8.77 · 🎨 캐릭터 발끝 바닥 정렬 · 나나세/홍총망총/이비 EVIE · 기본 캐릭터 연남동 호랭이 · 🥁 랩 박자 훈련소 그래피티)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.76-r6-2026-12-11-miko-voice-rhythm2-chord-replay-comic-flip-map-ping-94';
+const CACHE = 'yh-studio-v8.77-r1-2026-12-11-foot-floor-nanase-hongchong-ebi-horang-graffiti';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -261,6 +261,12 @@ const V865 = [
   'img/artists/dynamicduo.webp'
 ];
 
+/* v8.77 · 🎨 캐릭터 발끝 정렬 · 🥁 랩 박자 훈련소 그래피티 스킨 (새 파일) */
+const V877 = [
+  'css/v877.css?v=877a',
+  'js/v877.js?v=877a'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -306,7 +312,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }

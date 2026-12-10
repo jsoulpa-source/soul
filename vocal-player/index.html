@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.76-2026-12-11-miko-voice-rhythm2-chordreplay-comicflip-mapping-94">
-<meta name="app-build" content="v8.76-2026-12-11-miko-voice-rhythm2-chordreplay-comicflip-mapping-94">
+<meta name="build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
+<meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.76</span>
+      <span class="buildtag" id="buildTag">v8.77</span>
     </div>
   </header>
 
@@ -25219,14 +25219,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     { id: 'noah', name: '노아', em: '🌊', mix: [24, 16, 38, 22], note: 65, vowel: '아' },
     { id: 'ren', name: '렌', em: '🎧', mix: [30, 38, 22, 10], note: 61, vowel: '어' },
     /* v8.35 — 새 싱어 3종 (프릴 드레스 아이돌 · 브리티시 소울 · 힙합 래퍼) */
-    { id: 'nagi',   name: '나기',  em: '🎀', mix: [30, 22, 28, 20], note: 69, vowel: '이' },
+    { id: 'nagi',   name: '나나세',  em: '🎀', mix: [30, 22, 28, 20], note: 69, vowel: '이' },
     { id: 'marcus', name: '마커스', em: '🎷', mix: [26, 20, 30, 24], note: 62, vowel: '오' },
     { id: 'ace',    name: '에이스', em: '🎧', mix: [18, 14, 34, 34], note: 65, vowel: '아' },
     /* v8.50 — 독특 컨셉 새 싱어 4종 (화성 외계인 디바 · 레트로 브라운관 로봇 · 한복 구미호 · 도깨비 록커) */
     { id: 'nova',    name: '노바',   em: '🪐', mix: [18, 14, 30, 38], note: 74, vowel: '이' },
     { id: 'crt',     name: '씨알티', em: '📺', mix: [34, 22, 26, 18], note: 60, vowel: '오' },
     { id: 'gumiho',  name: '구미호', em: '🦊', mix: [22, 16, 34, 28], note: 64, vowel: '아' },
-    { id: 'dokkaebi', name: '꼬마 도깨비', em: '👺', mix: [12, 10, 30, 48], note: 64, vowel: '이' }
+    { id: 'dokkaebi', name: '홍총망총', em: '👺', mix: [12, 10, 30, 48], note: 64, vowel: '이' }
   ];
   function singerById(id) { for (var i = 0; i < SINGERS.length; i++) if (SINGERS[i].id === id) return SINGERS[i]; return SINGERS[0]; }
   function caveOf(mix) { var m = -1, k = 0; for (var i = 0; i < mix.length; i++) if (mix[i] > m) { m = mix[i]; k = i; } return k; }
@@ -28034,10 +28034,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     roa2: 1 };
   function charId() {
     /* v8.33 — 데일리도 '지금 고른 캐릭터'를 그대로 쓴다 (프로필에서 바꾼 캐릭터 포함) */
-    if (S && S.char) return CHAR_IDS[S.char] ? S.char : 'eden';
+    if (S && S.char) return CHAR_IDS[S.char] ? S.char : 'mask';
     try { var __o = JSON.parse(localStorage.getItem('yhDailyV9') || '{}'); if (__o && __o.char) return __o.char; } catch (e) { /* noop */ }
     try { var __c = localStorage.getItem('yhCharId'); if (__c) return __c; } catch (e) { /* noop */ }
-    return 'eden';
+    return 'mask';
   }
   /* v8.71 — 「연남동 호랭이」 그림을 갈아 끼웠다. 예전 그림이 캐시에서 나오지 않게
      바뀐 캐릭터만 버전 쿼리를 붙인다 (sw 미리 받기 목록과 같은 값). */
@@ -30008,7 +30008,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         lv: S.level, startPop: S.startPop, doneQ: doneToday() };
     },
     setReview: function (list) { S.review = (list || []).slice(); save(); paintHome(); return S.review.length; },
-    setChar: function (id) { S.char = id || 'eden'; save(); try { LOOP.id = ''; LOOP.cuts = null; } catch (e) { /* noop */ } paintHome(); return S.char; },
+    setChar: function (id) { S.char = id || 'mask'; save(); try { LOOP.id = ''; LOOP.cuts = null; } catch (e) { /* noop */ } paintHome(); return S.char; },
     motion: function () { return MOTION; },
     curChar: function () { return charId(); },
     makeItem: function (axis, type, lv) {
@@ -35232,7 +35232,7 @@ document.addEventListener('click', function (e) {
     { id: 'seoyeon', name: '연희 Yeonhee', tag: '한복 퓨전 보컬',   img: 'img/singers/seoyeon.webp' },
     { id: 'ren',    name: '렌 Ren',      tag: '일렉트로 서브컬처', img: 'img/singers/ren.webp' },
     /* v8.35 */
-    { id: 'nagi',   name: '나기 Nagi',   tag: '프릴 드레스 아이돌',     img: 'img/singers/nagi.webp' },
+    { id: 'nagi',   name: '나나세 Nanase',   tag: '프릴 드레스 아이돌',     img: 'img/singers/nagi.webp' },
     { id: 'marcus', name: '마커스 Marcus', tag: '브리티시 소울·R&B',     img: 'img/singers/marcus.webp' },
     { id: 'ace',    name: '에이스 Ace',   tag: '힙합 래퍼',             img: 'img/singers/ace.webp' },
     /* v8.43 — 새 싱어 3종 (행복한 쿼카 · 2D 아이돌 · 괴짜 마스크 — v8.66 '연남동 호랭이') */
@@ -35245,12 +35245,12 @@ document.addEventListener('click', function (e) {
     { id: 'nova',     name: '노바 Nova',     tag: '화성 외계인 디바',    img: 'img/singers/nova.webp' },
     { id: 'crt',      name: '씨알티 C.R.T.', tag: '레트로 브라운관 로봇', img: 'img/singers/crt.webp' },
     { id: 'gumiho',   name: '구미호 Gumiho', tag: '한복 구미호 록커',    img: 'img/singers/gumiho.webp' },
-    { id: 'dokkaebi', name: '꼬마 도깨비', tag: '까불기 대장 2인조 콤비',  img: 'img/singers/dokkaebi.webp' },
+    { id: 'dokkaebi', name: '홍총망총', tag: '까불기 대장 2인조 콤비',  img: 'img/singers/dokkaebi.webp' },
     /* v8.54 — 여자 쿼카(미키·미니처럼 커플 듀엣) · 눈사람 탈 쿼카 */
     { id: 'quokkaf', name: '쿼카 리아 Quokka Lia', tag: '여자 쿼카 · 커플 듀엣',  img: 'img/singers/quokkaf.webp' },
     { id: 'snowquokka', name: '눈쿼카 Snowy', tag: '눈사람 탈 · 겨울 노래',  img: 'img/singers/snowquokka.webp' },
     /* v8.61 — 보라·실버 아이돌 「이비」 (v8.63 — 이비는 정현호 님 원본 그림으로 교체) */
-    { id: 'ebi', name: '이비 Ebi', tag: '보라·실버 아이돌', img: 'img/singers/ebi.webp' },
+    { id: 'ebi', name: '이비 EVIE', tag: '보라·실버 아이돌', img: 'img/singers/ebi.webp' },
     /* v8.63 — v8.61 이비의 춤 캐릭터는 「로아 Roa (댄서)」로 독립 (정현호 님 요청) */
     { id: 'roa2', name: '아리 Ari', tag: '폭발적 에너지 · 메인 댄서 보컬', img: 'img/singers/roa2.webp' }
     /* v8.63 — 스페셜 그룹은 다시 「전용 무대」다(캐릭터 목록에서 뺀다). */
@@ -35826,7 +35826,7 @@ document.addEventListener('click', function (e) {
   function ensure() {
     if (!DB.list.length) {
       var id = uid();
-      DB.list.push({ id: id, name: '연호', av: 'eden', at: Date.now() });
+      DB.list.push({ id: id, name: '연호', av: 'mask', at: Date.now() });
       DB.data[id] = { keys: snapshotKeys(), base: axes(), at: Date.now() };
       DB.active = id;
       saveDB();
@@ -39611,9 +39611,9 @@ body:not(.cm-on-home) .g-theme{display:none !important}
     try {
       var raw = localStorage.getItem('yhDailyV9');
       var o = raw ? JSON.parse(raw) : null;
-      var id = (o && o.char) || 'eden';
+      var id = (o && o.char) || 'mask';
       if (!m.getAttribute('src') || /tiger/i.test(m.getAttribute('src') || '')) m.src = 'img/singers/' + id + '.webp' + (FACEVER[id] ? '?v=' + FACEVER[id] : '');
-    } catch (e) { m.src = 'img/singers/eden.webp'; }
+    } catch (e) { m.src = 'img/singers/mask.webp?v=871'; }
     m.classList.add('ready');
   }
 
@@ -40866,7 +40866,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
       if (o && o.char) return o.char;
     } catch (e) { /* noop */ }
     try { var c = localStorage.getItem('yhCharId'); if (c) return c; } catch (e) { /* noop */ }
-    return 'eden';
+    return 'mask';
   }
   function hardOff(id) {
     var lead = document.getElementById('hmLead');
@@ -42108,6 +42108,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.76 — 🔇 「다음」이면 소리 즉시 정지 · 🥁 리듬 2장르 듣고찍기 · 🎵 화음 보기 4개 다시 듣기 -->
 <link rel="stylesheet" href="css/v876.css?v=876c">
 <script src="js/v876.js?v=876b"></script>
+<!-- v8.77 — 🎨 캐릭터 발끝 바닥 정렬 · 로아·쿼카 리아·눈쿼카·아리 잘림 보완 · 나나세/홍총망총/이비 EVIE · 기본 캐릭터 연남동 호랭이 · 🥁 랩 박자 훈련소 힙합 그래피티 스킨 -->
+<link rel="stylesheet" href="css/v877.css?v=877a">
+<script src="js/v877.js?v=877a"></script>
 </body>
 </html>
 
