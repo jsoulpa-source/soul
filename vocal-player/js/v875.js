@@ -206,6 +206,7 @@
     if (next) next.disabled = (i >= F.posts.length - 1);
     var nm = $('#bfNm');
     if (nm) nm.textContent = charNm(F.posts[i]) + ' · ' + F.posts[i].title;
+    paintCount();
     loadAudio(i, first);
   }
 
