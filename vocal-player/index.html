@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.78-2026-12-11-duet-reset-preview-ghost-girlgroup-sound-charcut-chord-stop">
+<meta name="build" content="v8.79-2026-12-11-tap-sync-daily7-rap-loop-vibrato">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.77</span>
+      <span class="buildtag" id="buildTag">v8.79</span>
     </div>
   </header>
 
@@ -17895,12 +17895,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return a[Math.floor(a.length / 2)];
   }
 
-  function pitchOf(buf, sr) {
+  var MIC_GATE = 0.0063;      /* v8.79 — RMS 무음 기준선 (≈ -44 dBFS) */
+  /* v8.79 — gate 를 넘기면 그 기준선을 쓴다 (비브라토는 -44dB로 낮춰 노래 중간에 끊기지 않게).
+     넘기지 않으면 예전 그대로 -38dB — 음정 채점·표시는 조용한 방 소음에 흔들리지 않는다. */
+  function pitchOf(buf, sr, gate) {
     const N = buf.length;
     let rms = 0;
     for (let i = 0; i < N; i++) rms += buf[i] * buf[i];
     rms = Math.sqrt(rms / N);
-    if (rms < 0.012) return { f: 0, rms: rms };
+    if (rms < (gate == null ? 0.012 : gate)) return { f: 0, rms: rms };
     const minLag = Math.max(2, Math.floor(sr / 1100));
     const maxLag = Math.min(N - 3, Math.floor(sr / 65));
     if (maxLag <= minLag + 2) return { f: 0, rms: rms };
@@ -17915,7 +17918,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
     let maxV = 0;
     for (let lag = minLag; lag <= maxLag; lag++) if (nsdf[lag] > maxV) maxV = nsdf[lag];
-    if (maxV < 0.62) return { f: 0, rms: rms };
+    if (maxV < (gate == null ? 0.62 : 0.55)) return { f: 0, rms: rms };
     const thr = Math.max(0.76, maxV * 0.9);
     let bestLag = -1;
     for (let lag = minLag + 1; lag < maxLag; lag++) {
@@ -19755,12 +19758,50 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return s[i];
   }
 
-  /* 고른 음에 맞춰 재생 배속만 바꾼다 (출력 음높이 = 목표음) */
+  /* v8.79 — robot 목소리 해결
+     예전엔 전두동 원음(361Hz) 하나를 목표 음까지 배속(0.45~1.65배)해 썼다. 배속이
+     커지면 포먼트(울림 자리)까지 같이 늘어나 '다람쥐/로봇'이 됐다.
+     → audio/vibrato2/{음}_{BPM}.mp3 (A=440으로 이미 사람 목소리로 만들어 둔 파일)에서
+       목표 음에 가장 가까운 음을 골라 쓰고, 배속은 반음 3개(±18%) 안으로만. */
+  var VB_NAT = [
+    { id: 'd4', hz: 293.66 }, { id: 'e4', hz: 329.63 }, { id: 'f4', hz: 349.23 },
+    { id: 'g4', hz: 392.00 }, { id: 'a4', hz: 440.00 }, { id: 'b4', hz: 493.88 }, { id: 'c5', hz: 523.25 }
+  ];
+  function vbNatBpm(bpm) { return Math.max(50, Math.min(90, Math.round((+bpm || 70) / 5) * 5)); }
   function vbSource(midi) {
-    var f = freqOf(midi), e = VB_EX[0];
+    var f = freqOf(midi), best = null, bd = 1e9;
+    for (var i = 0; i < VB_NAT.length; i++) {
+      var c = Math.abs(1200 * Math.log2(f / VB_NAT[i].hz));
+      if (c < bd) { bd = c; best = VB_NAT[i]; }
+    }
+    if (best && bd <= 320) {
+      var cents = 1200 * Math.log2(f / best.hz);
+      return {
+        id: best.id, rate: f / best.hz, nat: true, bpm: vbNatBpm(VIB.bpm),
+        nm: best.id.toUpperCase() + ' 원음' + (Math.abs(cents) > 15
+          ? ' (' + (cents > 0 ? '+' : '−') + Math.round(Math.abs(cents)) + '센트)' : ' · A=440')
+      };
+    }
+    var e = VB_EX[0];
     var rate = f / VB_F0[e.id];
     if (!isFinite(rate)) rate = 1;
     return { id: e.id, rate: Math.max(0.45, Math.min(1.65, rate)), nm: e.nm };
+  }
+  var VB_NATBUF = {};
+  function vbLoadNat(id, bpm) {
+    var key = id + '_' + vbNatBpm(bpm);
+    if (VB_NATBUF[key]) return Promise.resolve(VB_NATBUF[key]);
+    var c = ctxOn();
+    if (!c) return Promise.resolve(null);
+    return fetch('audio/vibrato2/' + key + '.mp3').then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (ab) {
+      return new Promise(function (res) {
+        try { c.decodeAudioData(ab, function (b) { VB_NATBUF[key] = b; res(b); }, function () { res(null); }); }
+        catch (e) { res(null); }
+      });
+    }).catch(function () { return null; });
   }
 
   function vbLoadClip(id) {
@@ -19805,7 +19846,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* 파바로티 목소리 한 펄스 — 16분음표 길이만큼 끊어 울리고, 그 안에 비브라토를 얹는다 */
   function vbPulseAt(t, dur, src, offset, lfoHz, lfoCents) {
     var c = AU.ctx; if (!c || !src) return;
-    var buf = VIB.clip[src.id]; if (!buf) return;
+    var buf = src.buf || VIB.clip[src.id]; if (!buf) return;
     var off = Math.max(0, Math.min(offset, Math.max(0, buf.duration - 0.2)));
     var node = c.createBufferSource();
     node.buffer = buf;
@@ -19820,6 +19861,20 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     lfo.type = 'sine'; lfo.frequency.value = lfoHz || 5.4;
     lg.gain.value = lfoCents == null ? 30 : lfoCents;
     lfo.connect(lg); lg.connect(node.detune);
+    /* v8.79 — 배속으로 살짝 옮긴 만큼 포먼트가 따라 움직여 먹먹/날카로워지는 것을
+       보정한다 (내려가면 1.7k·3.2k를 살짝 올리고, 올라가면 살짝 눌러 준다) */
+    var prate = node.playbackRate.value || 1;
+    var dev = Math.abs(1 - prate);
+    if (dev > 0.02) {
+      var pk = c.createBiquadFilter(); pk.type = 'peaking';
+      pk.frequency.value = 1700; pk.Q.value = 0.8;
+      pk.gain.value = (prate < 1 ? 3.4 : -2.8) * Math.min(1, dev * 4.5);
+      var pk2 = c.createBiquadFilter(); pk2.type = 'peaking';
+      pk2.frequency.value = 3200; pk2.Q.value = 1.0;
+      pk2.gain.value = (prate < 1 ? 2.4 : -2.0) * Math.min(1, dev * 4.5);
+      g.disconnect();
+      g.connect(pk); pk.connect(pk2); pk2.connect(AU.master);
+    }
     var playDur = Math.min(dur + 0.06, Math.max(0.1, buf.duration - off - 0.01));
     try { node.start(t, off, playDur); } catch (e) { /* noop */ }
     try { lfo.start(t); lfo.stop(t + dur + 0.12); } catch (e) { /* noop */ }
@@ -19952,8 +20007,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     VIB.busy = true;
     try {
       var src = vbSource(VIB.midi);
-      var buf = await vbLoadClip(src.id);
+      var buf = src.nat ? await vbLoadNat(src.id, VIB.bpm) : await vbLoadClip(src.id);
       if (!buf) { setFb('#hxP6Fb', '시범 음원을 불러오지 못했어요 — 잠시 뒤 다시 시도해 주세요', 'warn'); return false; }
+      src.buf = buf;
       holdStop();
       var plan = vbSchedule(src, true);
       vbStrip('', VIB.reps);
@@ -20002,7 +20058,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (VIB.busy) return false;
     VIB.busy = true;
     var src = vbSource(VIB.midi);
-    var buf = await vbLoadClip(src.id);
+    var buf = src.nat ? await vbLoadNat(src.id, VIB.bpm) : await vbLoadClip(src.id);
+    if (buf) src.buf = buf;
     if (!buf) {
       VIB.busy = false;
       setFb('#hxP6Fb', '시범 음원을 불러오지 못했어요 — 잠시 뒤 다시 시도해 주세요', 'warn');
@@ -20119,7 +20176,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function vbRecStart(dur, pulseMs) {
     if (!MIC.an || !AU.ctx) return;
     var c = AU.ctx, an = MIC.an;
-    VIB.rec = { on: true, t0: nowMs(), dur: dur, samples: [], bands: [], dbs: [],
+    VIB.rec = { on: true, t0: nowMs(), t0perf: (window.performance ? performance.now() : Date.now()),
+      dur: dur, samples: [], bands: [], dbs: [], lastGood: -1,
       pulse: (pulseMs || []).slice() };
     /* v8.55 — 채점과 함께 내 소리도 담아 둔다(▶ 내 소리 다시 듣기) */
     vbMineStart();
@@ -20131,10 +20189,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var R = VIB.rec;
       if (!R || !R.on || !MIC.an) return;
       MIC.an.getFloatTimeDomainData(buf);
-      var r = pitchOf(buf, c.sampleRate);
+      var r = pitchOf(buf, c.sampleRate, MIC_GATE);
       var el = nowMs() - R.t0;
-      if (r.f > 60 && r.rms > 0.012) {
+      if (r.f > 60 && r.rms > MIC_GATE * 0.82) {
         R.samples.push([el, r.f]);
+        R.lastGood = el;
         R.dbs.push(20 * Math.log10(r.rms));      /* v8.43 — 성량(dB) 비교용 */
         var k = Math.min(VIB.reps - 1, Math.floor(el / (R.dur / VIB.reps)));
         vbLight(k);
@@ -20180,10 +20239,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var amp = Math.max(1, (vbPct(cents, 92) - vbPct(cents, 8)) / 2);
     var thr = Math.max(5, amp * 0.4);
     var state = 0, ups = [], crossT = [];
-    dev.forEach(function (d, i) {
-      if (d > thr && state <= 0) { ups.push(ts[i]); state = 1; }
-      else if (d < -thr && state >= 0) { state = -1; }
-    });
+    /* v8.79 — '넘은 샘플'이 아니라 '넘는 순간'을 두 점 선형보간으로 잡는다.
+       샘플 간격은 32ms지만 교차 시각은 ±1ms 수준으로 정밀해진다. */
+    for (var ii = 0; ii < dev.length; ii++) {
+      var dv = dev[ii];
+      if (dv > thr && state <= 0) {
+        var ip = ii - 1;
+        var dp = ip >= 0 ? dev[ip] : thr;
+        var tp = ip >= 0 ? ts[ip] : ts[ii];
+        var fr = (dv - dp) !== 0 ? (thr - dp) / (dv - dp) : 1;
+        if (!isFinite(fr) || fr < 0 || fr > 1) fr = 1;
+        ups.push(tp + (ts[ii] - tp) * fr);
+        state = 1;
+      } else if (dv < -thr && state >= 0) {
+        state = -1;
+      }
+    }
     var rate = 0, reg = 0;
     if (ups.length >= 2) {
       var gaps = [];
@@ -20226,6 +20297,24 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   /* 박자별(1…N) 판정 — 정박 / 빠름 / 느림 / 빠짐 (측정값만) */
+  /* v8.79 — 마이크 입력 지연은 사람마다·기기마다 다르고, 한 번 정해지면 일정하다.
+     흩어짐(MAD)이 작은데 한쪽으로 쏠려 있으면 그건 박자 실력이 아니라 입력 지연이므로
+     그만큼 정렬한 뒤 정박/빠름/늦음을 다시 판정한다. */
+  function vbAlign(out, lagLimit) {
+    var offs = out.filter(function (x) { return x.k !== 'miss'; }).map(function (x) { return x.ms; });
+    if (offs.length < 4) return 0;
+    var mo = vbMedian(offs);
+    var mad = vbMedian(offs.map(function (x) { return Math.abs(x - mo); }));
+    if (mad > 45 || Math.abs(mo) < 22) return 0;
+    var lag = Math.max(-lagLimit, Math.min(lagLimit, mo));
+    out.forEach(function (x) {
+      if (x.k === 'miss') return;
+      x.ms = Math.round(x.ms - lag);
+      x.raw = Math.round(x.ms);
+      x.k = Math.abs(x.ms) <= 70 ? 'ok' : (x.ms < 0 ? 'fast' : 'slow');
+    });
+    return Math.round(lag);
+  }
   function vbBeatJudge(R, an) {
     var pulses = (R && R.pulse) || [], ups = (an && an.ups) || [];
     var out = [], matched = 0, sum = 0;
@@ -20239,7 +20328,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       matched++; sum += bd;
       out.push({ i: i, k: Math.abs(bd) <= 70 ? 'ok' : (bd < 0 ? 'fast' : 'slow'), ms: Math.round(bd) });
     }
-    return { list: out, matched: matched, mean: matched ? sum / matched : 0 };
+    var lag = vbAlign(out, 130);
+    if (lag) {
+      matched = 0; sum = 0;
+      out.forEach(function (x) { if (x.k !== 'miss') { matched++; sum += x.ms; } });
+    }
+    return { list: out, matched: matched, mean: matched ? sum / matched : 0, lag: lag };
   }
   function vbJoinNo(a) {
     if (!a.length) return '';
@@ -25086,7 +25180,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     { id: 'boom',  name: '힙합 · 붐뱁', lv: 2, k: [0, 7, 10],   s: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], bpm: 90,  tip: '살짝 늦게 툭, 엇박 킥' },
     { id: 'rock',  name: '록 · 밴드', lv: 2, k: [0, 6, 8, 14], s: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], bpm: 120, tip: '앞으로 달리는 8비트' },
     { id: 'funk',  name: 'R&B · 펑크', lv: 3, k: [0, 7, 10, 13], s: [4, 12], h: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bpm: 104, tip: '촘촘한 16비트 그루브' },
-    { id: 'trap',  name: '로파이 · 트랩', lv: 3, k: [0, 3, 10],  s: [8],     h: [0, 2, 4, 6, 8, 10, 12, 14], bpm: 88,  tip: '느긋한 두 발 킥, 2박 스네어' }
+    /* v8.79 — 실제 트랩: 느긋한 킥 · 3박 스네어 · 16분/롤 하이햇 */
+    { id: 'trap',  name: '로파이 · 트랩', lv: 3, k: [0, 3, 10],  s: [8],
+      h: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 14.5, 15, 15.5], bpm: 88,
+      tip: '킥 1·3박 · 스네어 3박 · 하이햇 16분과 롤' }
   ];
   function rhyPackById(id) { for (var i = 0; i < RHY_PACKS.length; i++) if (RHY_PACKS[i].id === id) return RHY_PACKS[i]; return RHY_PACKS[0]; }
   function rhyPool(lv) {
@@ -25199,8 +25296,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       rapId: pat.rapId, rapName: pat.rapName };
     var koSafe = String(it.ko || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
     q.prompt = '🥁 랩 박자 훈련소 <b>' + it.no + '번</b> · ' + koSafe + ' — 킥·스네어로 그대로 찍어 보세요';
-    q.sub = '훈련소 ' + it.no + '/' + (window.VP && VP.rap && VP.rap.count ? VP.rap.count() : 94) + ' · 같은 리듬 ' + pat.bars + '마디 · 두 번 연속 통과하면 다음 단계';
-    q.explain = '랩 박자 훈련소 <b>' + it.no + '. ' + it.ko + '</b> — 킥·스네어 자리를 그대로 찍으면 돼요.';
+    q.sub = '훈련소 ' + it.no + '/' + (window.VP && VP.rap && VP.rap.count ? VP.rap.count() : 94) + ' · 같은 리듬 ' + pat.bars + '마디 · 80% 넘으면 훈련소 진도에 저장';
+    q.explain = '랩 박자 훈련소 <b>' + it.no + '. ' + it.ko + '</b> — 킥·스네어 자리를 그대로 찍으면 돼요.' +
+      ' 통과하면 랩 훈련소 목록에도 <b>완료</b>로 접혀요.';
     return q;
   }
 
@@ -25718,11 +25816,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var labels = shuffled([pat.genre.name].concat(picks), rnd);
       q.options = labels.map(function (n) { return { label: n }; });
       q.ans = labels.indexOf(pat.genre.name);
-      q.listenDry = true;   /* v8.76 — 하이햇 없이 킥·스네어만 */
+      q.listenDry = false;  /* v8.79 — 하이햇까지 포함한 풀비트 (패턴 전체 듣기와 같은 소리) */
       q.prompt = '이 리듬은 어떤 장르일까요?';
-      q.sub = '하이햇은 빼고 <b>킥·스네어만</b> 들려줘요 · ' + pat.bars + '마디 반복';
+      q.sub = '킥 · 스네어 · 하이햇 <b>풀비트</b>로 ' + pat.bars + '마디 — 패턴 전체 듣기와 같은 소리';
       q.explain = '정답은 <b>' + pat.genre.name + '</b>. ' + pat.bpm + ' BPM — 킥 ' + rhyBeatWords(pat.k) +
-        ' · 스네어 ' + rhyBeatWords(pat.s) + '에 놓여요.';
+        ' · 스네어 ' + rhyBeatWords(pat.s) + ', 하이햇은 ' +
+        (pat.h && pat.h.length >= 14 ? '16분음표' : (pat.h && pat.h.length >= 8 ? '8분음표' : '2·4박')) +
+        '로 깔려요.';
     } else {
       q.prompt = '방금 그 리듬, 킥·스네어로 그대로 찍어 보세요';
       q.sub = pat.genre.name + ' · 카운트 4박 → 같은 리듬 ' + pat.bars + '마디 — 킥·스네어 자리만 손으로 찍어요';
@@ -26013,25 +26113,26 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       return shuffled(out, rnd);
     }
     if (axis === 'rhythm') {
-      /* v8.45 — ① 듣고 장르 맞히기 → ② 그 장르의 킥·스네어 찍기
-                ③④⑤ 랩 박자 훈련소에서 아직 안 깬 패턴을 순서대로 3개 */
-      /* v8.76 — 하루 2장르: ① 장르 듣기 → ② 같은 리듬 찍기 → ③ 다른 장르 듣기 → ④ 찍기
-                 → ⑤ 훈련소 응용 패턴 하나. (듣기는 하이햇을 빼고 킥·스네어만) */
+      /* v8.79 — 데일리 리듬 7문제 풀코스 (훈련소 페이지로 나가지 않는다)
+           ① 장르1 듣기(풀비트) → ② 그 리듬 따라치기(2테이크)
+           ③ 장르2 듣기(풀비트) → ④ 그 리듬 따라치기(2테이크)
+           ⑤⑥⑦ 랩 박자 훈련소 패턴 3개 — 데일리 화면 안에서 그대로 치고 넘어간다 */
       var two = rhyTwoGenres(lv, rnd);
       var g1 = buildRhythmQ('genre', lv, rnd, { genreId: two[0] });
       var t1 = buildRhythmQ('tap', lv, rnd, { pat: g1.pat });
       var g2 = buildRhythmQ('genre', lv, rnd, { genreId: two[1] });
       var t2 = buildRhythmQ('tap', lv, rnd, { pat: g2.pat });
+      t1.takes = 2; t2.takes = 2;
       out.push(g1, t1, g2, t2);
-      var used = {}, rapN = 0;
-      for (var r3 = 0; r3 < 1; r3++) {
+      var used = {}, rapN = 0, guard = 0;
+      while (rapN < 3 && guard++ < 10) {
         var rq = buildRapTapQ(lv, rnd, used);
         if (!rq) break;
         used[rq.rapId] = 1; rapN++;
         out.push(rq);
       }
-      while (out.length < 5) out.push(buildRhythmQ('tap', lv, rnd, { pat: (out.length % 2 ? g2.pat : g1.pat) }));
-      return out;
+      while (out.length < 7) out.push(buildRhythmQ('tap', lv, rnd, { pat: (out.length % 2 ? g2.pat : g1.pat) }));
+      return out.slice(0, 7);
     }
     if (axis === 'voice') {
       /* v8.45 — 지정 음(note)·비브라토 문제는 데일리에서 뺀다.
@@ -26216,8 +26317,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   function setDots() {
     var host = $('#dlV9Dots'); if (!host) return;
+    var tot = (Q.axis === 'rhythm') ? Math.max(7, (Q.queue ? Q.queue.length : 0) + Q.solved + (Q.cur ? 0 : 1)) : 5;
+    if (tot < 5) tot = 5;
     var html = '';
-    for (var i = 0; i < 5; i++) {
+    for (var i = 0; i < tot; i++) {
       var cls = i < Q.solved ? 'done' : (i === Q.solved ? 'now' : '');
       html += '<i class="' + cls + '"></i>';
     }
@@ -26652,7 +26755,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         '<em>' + tapIco(l) + '</em><b>' + m.nm + '</b><span class="tap-ring"></span></button>';
     }).join('');
     var _nb = (q.pat && q.pat.bars) || 2;
-    return '<div class="qz qz-tap">' + qKick('🥁 리듬 찍기', '카운트 4박 → ' + (_nb === 2 ? '두' : _nb === 3 ? '세' : '네') + ' 마디') +
+    return '<div class="qz qz-tap">' + qKick(q.rapId ? '🥁 랩 박자 훈련소 패턴' : '🥁 리듬 찍기',
+      '카운트 4박 → ' + (_nb === 2 ? '두' : _nb === 3 ? '세' : '네') + ' 마디' + (q.takes > 1 ? ' × ' + q.takes + '번' : '')) +
       '<div class="tap-head"><h2 class="qz-q">' + q.prompt + '</h2>' +
       '<div class="tap-speed" id="qzSpeed" role="group" aria-label="노트 속도">' +
         '<button type="button" data-spd="0.75">느리게</button>' +
@@ -26774,7 +26878,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (q.type === 'vquiz') return optHtml(q, '🎤 발성 상식', '하나를 골라요', '');
     if (q.type === 'wquiz') { q.listen = false; return optHtml(q, '🌍 세계관 퀴즈', q.world.mh ? ('음악사 · ' + q.world.mhLabel) : (q.world.level + ' · Day ' + q.world.day), ''); }
     if (q.type === 'scolor') return optHtml(q, '🎙️ 어느 동굴이 두꺼울까', '가수 목소리를 듣고', '들어 보고 골라요');
-    if (q.type === 'tap') return (q.rapId ? rapStageHtml(q) : tapHtml(q));   /* v8.58 — 3~5번은 훈련소 그대로 */
+    /* v8.79 — 5~7번 랩 훈련소 패턴도 데일리 화면 안에서 그대로 (훈련소로 튕기지 않는다) */
+    if (q.type === 'tap') return tapHtml(q);
     if (q.type === 'note') return singBody(q, '기준음 → 목표음');
     if (q.type === 'singer') return singerHtml(q);
     if (q.type === 'real') return realHtml(q);
@@ -26796,6 +26901,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
        보기를 눌러도 아무 반응이 없었다(마지막 5/5 에서 멈춤). 화면을 그릴 때마다 새 시도로 되돌린다. */
     q.__answered = false;
     q.__pick = null;
+    q.__take = 0;
+    q.__takeAcc = [];
     /* v8.58 — 틀린 문제 복습까지 붙으면 총 문제 수가 6~10으로 늘어난다 */
     var _tot = Math.max(5, Q.solved + (Q.queue ? Q.queue.length : 0) + 1);
     $('#dlV9PlSub').textContent = '퀴즈 ' + Math.min(Q.solved + 1, _tot) + '/' + _tot + ' · ' + (SUBLABEL[q.type] || '');
@@ -27090,6 +27197,26 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     tapCtl('ready');
   }
 
+  /* 검수용 — 데일리 리듬 문제를 지정 오차로 자동 타격 (VP.rap.auto 와 같은 결) */
+  window.__YH_DTAP = {
+    expect: function () { return (TAP.expect || []).map(function (n) { return { t: n.t, lane: n.lane }; }); },
+    live: function () { return !!TAP.live && !TAP.demo; },
+    lanes: function () { return tapLanes(TAP.q || {}); },
+    hit: function (lane) { tapHit(lane); },
+    auto: function (off) {
+      if (!TAP.live || TAP.demo) return 0;
+      var lanes = tapLanes(TAP.q || {}), n = 0;
+      TAP.expect.forEach(function (e) {
+        var d = (e.t - tapMusicNow()) * 1000 - (off || 0);
+        if (d < -120) return;
+        n++;
+        var li = lanes.indexOf(e.lane);
+        setTimeout(function () { tapHit(li < 0 ? 0 : li); }, Math.max(0, d));
+      });
+      return n;
+    }
+  };
+
   function scoreTaps(expect, taps) {
     var W = 0.12, used = {}, errs = [], hits = 0;
     if (!expect.length) return { acc: 0, err: W, hit: 0 };
@@ -27118,14 +27245,28 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var cd = $('#qzCd'); if (cd) cd.style.opacity = '0';
     var r = scoreTaps(TAP.expect, TAP.taps);
     var ms = Math.round(r.err * 1000);
-    /* v8.45 — 랩 박자 훈련소 패턴이면 통과 즉시 훈련소 목록에도 완료(별)로 저장 */
-    if (q && q.rapId && r.acc >= 80 && window.VP && VP.rap && VP.rap.markDone) {
-      try { VP.rap.markDone(q.rapId, r.acc >= 96 ? 3 : (r.acc >= 88 ? 2 : 1)); } catch (e) { /* noop */ }
+    /* v8.79 — 장르 따라치기는 2테이크: 두 번 치고 평균으로 채점 */
+    q.__take = (+q.__take || 0) + 1;
+    q.__takeAcc = (q.__takeAcc || []).concat([r.acc]);
+    if (+q.takes >= 2 && q.__take < q.takes) {
+      toast(q.__take + '차 ' + r.acc + '% — 같은 리듬 한 번 더!');
+      var nEl = $('#qzNote');
+      if (nEl) nEl.innerHTML = '<b>' + q.__take + '차 ' + r.acc + '%</b> — 한 번 더 치면 두 번 평균으로 채점해요';
+      setTimeout(function () { if (Q.cur === q && !TAP.live) tapRun(q, false); }, 950);
+      return;
+    }
+    var accAll = q.__takeAcc || [r.acc];
+    var acc = Math.round(accAll.reduce(function (a, b) { return a + b; }, 0) / accAll.length);
+    /* v8.45/v8.79 — 랩 박자 훈련소 패턴이면 통과 즉시 훈련소 진도(완료·별)에 저장 */
+    if (q && q.rapId && acc >= 80 && window.VP && VP.rap && VP.rap.markDone) {
+      try { VP.rap.markDone(q.rapId, acc >= 96 ? 3 : (acc >= 88 ? 2 : 1)); } catch (e) { /* noop */ }
       if (!q.__rapMarked) { q.__rapMarked = true; toast('🥁 랩 박자 훈련소 · ' + (q.rapName || q.rapId) + ' 완료로 저장했어요'); }
     }
-    answerAcc(q, r.acc, r.acc >= 60 ? '리듬 통과!' : '조금 아쉬워요',
+    var okAt = q.rapId ? 80 : 60;
+    answerAcc(q, acc, acc >= okAt ? '리듬 통과!' : '조금 아쉬워요',
+      (q.takes > 1 ? '두 번 평균 <b>' + accAll.join('% · ') + '%</b>.<br>' : '') +
       '평균 오차 <b>' + ms + 'ms</b> · 맞춘 타점 <b>' + r.hit + '/' + TAP.expect.length + '</b> — 정확도 <b>' + r.acc + '%</b>.<br>' +
-      (r.acc >= 85 ? '아주 안정적이에요!' : '네모가 선에 닿는 순간을 몸으로 먼저 세어 보세요.'), r.acc < 50 && q.tries < 1);
+      (acc >= 85 ? '아주 안정적이에요!' : '네모가 선에 닿는 순간을 몸으로 먼저 세어 보세요.'), r.acc < 50 && q.tries < 1);
   }
   /* ---------------- 마이크 ---------------- */
   function wireQuestion(q) {
@@ -28561,7 +28702,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var isWorld = !!(q && (q.axis === 'world' || q.type === 'wquiz' || q.type === 'world'));
     acts.innerHTML = '<button class="qfb-theory" type="button">📖 이론 한 장</button>' +
       (isWorld ? '' : '<button class="qfb-listen" type="button">🔊 다시 듣기</button>') +
-      '<button class="qfb-go qfb-next" type="button">' + (ok && Q.solved >= 5 && !Q.queue.length ? '결과 보기 →' : '다음 문제 →') + '</button>';
+      '<button class="qfb-go qfb-next" type="button">' + (ok && !Q.queue.length ? '결과 보기 →' : '다음 문제 →') + '</button>';
     card.appendChild(acts);
     var sub = document.createElement('div');
     sub.className = 'qfb-sub';
@@ -28672,7 +28813,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var wi = queue.indexOf(fresh[0]);
       if (wi > 0) { queue.splice(wi, 1); queue.unshift(fresh[0]); }
     }
-    Q.queue = queue.slice(0, 5);
+    /* v8.79 — 리듬 축은 7문제 풀코스(복습은 그 앞에 더해진다) */
+    var qn = 5;
+    if (id === 'rhythm') {
+      qn = 7;
+      if (revs.length) Q.queue = queue;
+      else Q.queue = queue.slice(0, qn);
+    } else {
+      Q.queue = queue.slice(0, qn);
+    }
+
     Q.cur = null;
     window.__DLV9.inAxisNow = id;
     actx();
@@ -30973,6 +31123,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 .rfl-phase{flex:none; padding:6px 9px; border-radius:99px; font-size:9.5px; font-weight:900; white-space:nowrap;
   color:#a79dc2; background:#fff; border:1px solid #ece2fb}
 .rfl-phase.call{color:#0e7490; background:#ecfeff; border-color:#bae6fd}
+.rfl-syncchip{font-size:9px; font-weight:900; color:#6d28d9; background:#f3ecff; border:1px solid #ddd0fb;
+  border-radius:999px; padding:3px 6px; white-space:nowrap}
 .rfl-phase.resp{color:#fff; background:linear-gradient(140deg,#a855f7,#7c3aed); border-color:#8b4ff0}
 
 .rfl-bars{flex:none; display:flex; gap:3px; margin-top:7px; height:4px}
@@ -30997,6 +31149,21 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 .rfl-lane.flow .lnotes{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 26px,#000 calc(100% - 20px),rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 26px,#000 calc(100% - 20px),rgba(0,0,0,0) 100%)}
 .rfl-lane .centerline{position:absolute; left:0; right:0; top:50%; height:1px; background:#f0e8fb}
+.rfl-p4{position:absolute; inset:0; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:0 12px;
+  align-content:center; pointer-events:none}
+.rfl-p4 i{position:relative; display:flex; align-items:center; justify-content:center; border-radius:12px; height:92px;
+  background:#faf7ff; border:1px solid #eee5fb; transition:background .09s, transform .09s}
+.rfl-p4 i b{font-size:15px; font-weight:900; color:#cfc3e6; letter-spacing:-.5px}
+.rfl-p4 i s{position:absolute; left:14%; right:14%; bottom:11px; height:2.5px; border-radius:2px; background:#eee3fb}
+.rfl-p4 i.on{background:linear-gradient(150deg,#b07cf7,#7c3aed); border-color:#8b4ff0; transform:scale(1.015)}
+.rfl-p4 i.on b{color:#fff}
+.rfl-p4 i.on s{background:rgba(255,255,255,.72)}
+.rfl-p4cap{position:absolute; left:0; right:0; bottom:18px; text-align:center; font-style:normal;
+  font-size:11px; font-weight:800; color:#b9adcf; letter-spacing:-.2px}
+.rfl-lmsg{position:absolute; left:0; right:0; top:calc(50% + 64px); text-align:center; font-style:normal;
+  font-size:13.5px; font-weight:900; color:#e6dcf7; letter-spacing:-.2px; text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.rfl-p4.call i{background:#f6fbff; border-color:#dcefff}
+.rfl-p4.call i.on{background:linear-gradient(150deg,#7dd3fc,#0ea5e9); border-color:#38bdf8}
 .rfl-n{position:absolute; left:0; top:0; font-style:normal; display:flex; align-items:center; justify-content:center;
   min-width:30px; height:23px; padding:0 6px; border-radius:8px; will-change:transform;
   background:var(--pct,rgba(124,58,237,.13)); border:1.5px solid var(--pcb,rgba(124,58,237,.5));
@@ -31033,6 +31200,21 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 .rfl-ripple{position:absolute; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%;
   background:rgba(255,255,255,.9); border:1.5px solid rgba(124,58,237,.35); animation:rflRip .42s ease-out forwards}
 @keyframes rflRip{to{transform:scale(3.6); opacity:0}}
+
+.staff-svg .ntj-tick{stroke:#ded3ef; stroke-width:.9}
+.staff-svg .ntj{font-size:8.2px; font-weight:900; letter-spacing:-.2px; fill:#c9bede; opacity:0; transition:opacity .1s}
+.staff-svg .ntj.on{opacity:1}
+.staff-svg .ntj.g-perfect{fill:#0e8f5f}
+.staff-svg .ntj.g-good{fill:#237a4e}
+.staff-svg .ntj.g-fast{fill:#b5761a}
+.staff-svg .ntj.g-slow{fill:#3b4fa8}
+.staff-svg .ntj.g-miss{fill:#c2415f}
+
+.rfl-retry{position:absolute; left:12px; right:12px; bottom:104px; z-index:6; padding:9px 12px; border-radius:14px;
+  background:rgba(36,29,49,.93); color:#fff; font-size:12px; font-weight:900; line-height:1.35;
+  box-shadow:0 12px 26px -14px rgba(36,29,49,.9)}
+.rfl-retry b{color:#f4d68f; margin-right:5px}
+.rfl-retry span{display:block; font-size:10.5px; font-weight:700; color:#cfc3e6; margin-top:2px}
 
 .rfl-jline{flex:none; height:2px; margin:0 10px; border-radius:2px;
   background:linear-gradient(90deg,rgba(168,85,247,0),#a855f7,rgba(168,85,247,0))}
@@ -31660,6 +31842,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <div class="val"><b id="rflBpm2">90</b><small>BPM</small></div>
         <button class="stp" type="button" data-rfl="bpmup" aria-label="빠르게">+</button>
         <button class="rfl-ly" type="button" data-rfl="lyric" id="rflLyBtn">가사 KO</button>
+        <span class="rfl-syncchip" id="rflSyncChip" hidden></span>
         <span class="rfl-phase" id="rflPhase">준비</span>
       </div>
       <div class="rfl-bars" id="rflBars"></div>
@@ -31673,6 +31856,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         <div class="rfl-fx" id="rflFx"></div>
       </div>
       <div class="rfl-jline"></div>
+      <div class="rfl-retry" id="rflRetry" hidden></div>
       <div class="rfl-pad" id="rflPad" role="button" tabindex="0" aria-label="박자 탭">
         <span class="rfl-judge" id="rflJudge"></span>
         <span>톡톡</span>
@@ -31687,11 +31871,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     <div class="rfl-sync" id="rflSync" hidden>
       <div class="rfl-sync-h">
         <div class="tx"><b>🎯 싱크 맞추기</b>
-          <span>이어폰·블루투스는 소리가 <b>늦게</b> 들려요. 얼마나 늦는지 재서 판정할 때 미리 당겨 줄게요.</span></div>
+          <span>이어폰·블루투스는 소리가 <b>늦게</b> 들려요. 소리와 <b>동시에</b> 톡톡 — 반응하지 말고 박에 맞춰 계속 눌러 주세요.</span></div>
         <button class="rap-pill" type="button" data-rfl="syncclose" aria-label="닫기">✕</button>
       </div>
-      <div class="rfl-sync-big" id="rflSyncBig">준비! <b>1 · 2 · 3 · 4</b> 카운트 뒤 6번 똑똑
-        <small>아래 큰 버튼을 누르면 시작해요</small></div>
+      <div class="rfl-sync-big" id="rflSyncBig">준비! <b>1 · 2 · 3 · 4</b> 카운트 뒤 똑똑 ×6
+        <small>아래 큰 버튼을 누르면 시작해요 — 들리는 순간이 아니라 <b>박에 맞춰</b></small></div>
       <div class="rfl-dots" id="rflSyncDots"></div>
       <div class="rfl-off" id="rflSyncOff">지금 보정 <b>+0ms</b></div>
       <div class="rfl-tapbig" id="rflSyncPad" role="button" tabindex="0" aria-label="싱크 탭">
@@ -32135,8 +32319,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     function renderBar(bar, opts) {
       var o = opts || {}, pat = bar.pat, bi = bar.idx;
       var list = (pat.byBar[bi] || []);
+      var HH = o.live ? 100 : H;          /* v8.79 — 음표 밑 판정 줄 */
       var svg = el('svg', {
-        viewBox: '0 0 ' + W + ' ' + H, class: 'staff-svg' + (o.small ? ' small' : ''),
+        viewBox: '0 0 ' + W + ' ' + HH, class: 'staff-svg' + (o.small ? ' small' : ''),
         role: 'img', 'aria-label': pat.ko + ' ' + (bi + 1) + '마디 악보'
       });
       if (o.color) svg.style.setProperty('--pc', o.color);
@@ -32235,6 +32420,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
           svg.appendChild(tn);
         }
       }
+      /* v8.79 — 음표 바로 밑에 '내가 어느 타이밍에 눌렀는지' 실시간으로 */
+      var badge = {};
+      if (o.live) {
+        list.forEach(function (item) {
+          var bx = xOf(item.pInBar);
+          svg.appendChild(el('line', { x1: bx, y1: 69, x2: bx, y2: 73, class: 'ntj-tick' }));
+          var tx = el('text', { x: bx, y: 87, class: 'ntj', 'text-anchor': 'middle' });
+          tx.textContent = '';
+          svg.appendChild(tx);
+          badge[item.i] = tx;
+        });
+      }
       if (o.barLabel) {
         var lb = el('text', { x: 2, y: 11, class: 'barlbl' });
         lb.textContent = o.barLabel;
@@ -32242,6 +32439,24 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       }
       return {
         svg: svg, noteEls: noteEls,
+        /* perfect/good = ms, fast = -ms, slow = +ms, miss = ✕ */
+        setJudge: function (idx, grade, d) {
+          var t2 = badge[idx]; if (!t2) return;
+          var ms = Math.round(Math.abs(+d || 0));
+          if (ms > 99) ms = 99;
+          var txt = grade === 'perfect' ? ((ms < 3) ? '0' : (d < 0 ? '−' : '+') + ms)
+            : grade === 'good' ? (d < 0 ? '−' : '+') + ms
+              : grade === 'fast' ? '−' + ms
+                : grade === 'slow' ? '+' + ms : '✕';
+          t2.textContent = txt;
+          t2.setAttribute('class', 'ntj g-' + grade + ' on');
+          t2.setAttribute('aria-label',
+            (grade === 'perfect' ? '정확 ' : grade === 'good' ? '좋음 ' : grade === 'fast' ? '빠름 ' : grade === 'slow' ? '늦음 ' : '놓침 ') +
+            (grade === 'miss' ? '' : ((d > 0 ? '+' : '') + Math.round(+d || 0) + 'ms')));
+        },
+        clearJudge: function () {
+          Object.keys(badge).forEach(function (k) { badge[k].textContent = ''; badge[k].setAttribute('class', 'ntj'); });
+        },
         setActive: function (idx) {
           if (this._active === idx) return;
           if (this._active != null && this.noteEls[this._active]) this.noteEls[this._active].g.classList.remove('on');
@@ -32293,14 +32508,30 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* ==================================================================
      3. 비트 엔진 — Web Audio 합성 (붐뱁 · 트랩 · 로파이) + 고정밀 스케줄러
      ================================================================== */
+  var SYNC_KEY = 'yhRapSyncV879';
   function syncMs() {
     try {
-      var v = localStorage.getItem('yhRapSyncMs');
+      var v = localStorage.getItem(SYNC_KEY);
       if (v == null) return null;
       var x = parseFloat(v);
-      return isFinite(x) ? x : null;
+      if (!isFinite(x)) return null;
+      return clamp(x, -180, 180);
     } catch (e) { return null; }
   }
+  function setSyncMs(v) {
+    try { localStorage.setItem(SYNC_KEY, String(Math.round(v))); } catch (e) { /* noop */ }
+  }
+  /* v8.79 — 왜 -125ms 였나
+     v8.78까지 저장하던 yhRapSyncMs 는 '소리를 듣고 나서 반응해 누른 시간'
+     (출력 지연 + 손가락 반응 ≈ +125ms)까지 보정값에 섞였다. 그 값을 판정에서
+     그대로 빼니, 박에 맞춰 미리 치는 실제 플레이가 통째로 -125ms '빠름'이 됐다.
+     → 옛 값은 한 번 지우고, 새 보정값은 (a) 판정과 같은 시계로 재고
+       (b) 실제 플레이의 중앙값으로 스스로 맞춘다. */
+  (function () {
+    try {
+      if (localStorage.getItem('yhRapSyncMs') != null) localStorage.removeItem('yhRapSyncMs');
+    } catch (e) { /* noop */ }
+  })();
   var E = {
     ctx: null, master: null, comp: null,
     tGain: null, drumBus: null, beatGain: null, guideGain: null, clickGain: null, tapGain: null, uiGain: null,
@@ -32357,21 +32588,26 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       this.updateLatency();
       return ctx;
     },
+    /* latency = '누른 시각에서 빼 줄 보정'(초). 0 이면 박에 맞춰 친 그대로 0ms.
+       기기·이어폰 지연은 outputLatency 를 무조건 빼는 대신, 실제 플레이의
+       중앙값(autoSync)으로만 맞춘다 — 그래야 정박이 정확히 0ms 로 찍힌다. */
     updateLatency: function () {
       var c = this.ctx;
       if (!c) { this.latency = 0; return 0; }
       var s = syncMs();
-      if (s != null) {
-        /* 🎯 싱크 맞추기로 잰 기기 보정값이 있으면 그것을 우선 */
-        this.latency = clamp(s / 1000, -0.25, 0.3);
-        return this.latency;
-      }
-      var l = c.outputLatency;
-      if (typeof l !== 'number' || !isFinite(l) || l <= 0) l = c.baseLatency || 0;
-      if (!isFinite(l) || l < 0) l = 0;
-      /* 안드로이드 크롬은 실제보다 크게 보고하기도 해서 35ms 로 상한 */
-      this.latency = Math.min(0.035, l);
+      this.latency = clamp((s || 0) / 1000, -0.18, 0.18);
       return this.latency;
+    },
+    /* v8.79 — 손가락이 닿은 순간의 오디오 시계. 이벤트 처리(메인 스레드)가
+       늦어도 event.timeStamp 로 되돌려 계산하므로 ±수 ms 로 정확하다. */
+    ctxAtEvent: function (ev) {
+      var c = this.ctx; if (!c) return 0;
+      var ts = ev && ev.timeStamp;
+      var now = (window.performance && performance.now) ? performance.now() : Date.now();
+      var lag = (ts && isFinite(ts) && ts > 0) ? (now - ts) : 0;
+      if (lag < 0) lag = 0;
+      if (lag > 300) lag = 300;
+      return c.currentTime - lag / 1000;
     },
     _track: function (node, stopAt) {
       var self = this;
@@ -32492,9 +32728,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var kind = this.guideSound;
       var v = acc ? 1 : 0.72;
       if (kind === 'hiphop') {
-        /* v8.76 — 틱 대신 힙합 드럼: 강한 자리는 스네어+햇, 약한 자리는 햇만 */
-        if (acc) { this.snare(t, 0.62); this.hat(t, 0.34); }
-        else { this.hat(t, 0.2); }
+        /* v8.79 — 강한 자리는 808 킥 + 림샷, 약한 자리는 햇 — MPC 패드 결 */
+        if (acc) { this.kick(t, 0.58); this.rim(t, 0.62); this.hat(t, 0.26); }
+        else { this.hat(t, 0.24); if (this.bpm <= 84) this.rim(t, 0.14); }
         return;
       }
       if (kind === 'rim') {
@@ -32533,7 +32769,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var ctx = this.ensure();
       if (!ctx) return;
       if (ctx.state === 'suspended') ctx.resume().catch(function () { });
-      this.marimba(ctx.currentTime + 0.001, 880, 0.12);
+      var t = ctx.currentTime + 0.001;
+      /* v8.79 — 버튼도 마림바 '깡' 대신 짧은 힙합 드럼 톡 */
+      this._osc('sine', 210, t, 0.055, 0.1, this.uiGain);
+      this._noise(t, 0.019, 'highpass', 7800, 0.8, 0.06, this.uiGain);
     },
     marimba: function (t, f, v) {
       var ctx = this.ctx;
@@ -32553,24 +32792,33 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         self._track(o, t + 0.36);
       });
     },
+    /* v8.79 — '깡깡깡' 우드블록/메트로놈 대신 MPC 패드처럼 묵직한 힙합 드럼.
+       808 킥 몸통 + 림샷 + 짧은 햇을 한 번에 겹쳐 '퍽' 하고 떨어지게. */
     tapHit: function (v) {
       var ctx = this.ctx;
       if (!ctx) return;
-      var t = ctx.currentTime + 0.001;
+      var t = ctx.currentTime + 0.001, k = v || 1;
       var o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'sine';
-      o.frequency.setValueAtTime(150, t);
-      o.frequency.exponentialRampToValueAtTime(56, t + 0.08);
+      o.frequency.setValueAtTime(168, t);
+      o.frequency.exponentialRampToValueAtTime(46, t + 0.085);
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.45 * (v || 1), t + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
+      g.gain.linearRampToValueAtTime(0.66 * k, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.27);
       o.connect(g); g.connect(this.tapGain);
       o.start(t);
-      this._track(o, t + 0.2);
-      this._noise(t, 0.012, 'lowpass', 900, 0, 0.05, this.tapGain);
-      /* v8.76 — 버튼 터치도 힙합 톤: 짧은 햇 + 살짝 스네어 결 */
-      this._noise(t, 0.028, 'highpass', 8200, 0.7, 0.05 * (v || 1), this.tapGain);
-      this._noise(t + 0.004, 0.05, 'bandpass', 1900, 1.1, 0.03 * (v || 1), this.tapGain);
+      this._track(o, t + 0.3);
+      /* 패드 어택 — 클릭 + 림샷 + 햇 */
+      this._noise(t, 0.013, 'highpass', 3200, 0.7, 0.16 * k, this.tapGain);
+      this._noise(t + 0.002, 0.052, 'bandpass', 2100, 1.55, 0.2 * k, this.tapGain);
+      this._osc('triangle', 425, t + 0.002, 0.055, 0.12 * k, this.tapGain);
+      this._noise(t + 0.004, 0.045, 'highpass', 9600, 0.8, 0.09 * k, this.tapGain);
+    },
+    /* 림샷 — 가이드·탭에 힙합 결을 더한다 */
+    rim: function (t, v) {
+      this._noise(t, 0.055, 'bandpass', 2400, 1.7, 0.34 * (v || 1), this.drumBus);
+      this._osc('triangle', 430, t, 0.05, 0.16 * (v || 1), this.drumBus);
+      this._noise(t, 0.02, 'highpass', 6800, 0.8, 0.1 * (v || 1), this.drumBus);
     },
     /* v8.76 — 성공/실패를 힙합 톤으로 (성공: 808 상승 + 햇, 실패: 808 하강) */
     verdict: function (pass) {
@@ -32833,6 +33081,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     notation: null, laneEls: [], barMarks: [], targets: null, raf: 0,
     extraTaps: 0, result: null, wasTest: false, testMode: false, testDone: null,
     cdN: -1, tapGuard: 0, view: 'home', stage: null, filter: DB.filter || 1,
+    rawD: [], retries: 0, lastAutoMs: 0,
     legendOpen: false, foldDone: (function () { try { return localStorage.getItem('yhRflFold') === '1'; } catch (e) { return false; } })()
   };
   var W = { perfect: 1, good: 0.72, fast: 0.3, slow: 0.3, miss: 0 };
@@ -33041,6 +33290,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     S.barMarks = [];
     S.cdN = -1;
     S.result = null;
+    S.rawD = [];
+    S.retries = 0;
     S.testMode = !!opts.testMode;
     S.testDone = opts.onDone || null;
 
@@ -33065,9 +33316,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
     pushBeats();
     if (opts.bpm) E.bpm = clamp(opts.bpm, 55, 150);
+    S.coinBase = coinNow();
     E.start(show, { bpm: opts.bpm || DB.bpm, loop: !!DB.loop && !opts.testMode, lead: 0.5 });
     $('#rflBpm2').textContent = E.bpm;
     cancelAnimationFrame(S.raf);
+    paintSyncChip();
     S.raf = requestAnimationFrame(frame);
     v876Intro(show);
   }
@@ -33115,7 +33368,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!wrap) return;
     wrap.innerHTML = '';
     var nb = NOTE.renderBar({ pat: slot.pat, idx: slot.idx }, {
-      lyric: DB.lyric, color: patColor(slot.pat), barLabel: n2 > 1 ? (si + 1) + '/' + n2 : null
+      lyric: DB.lyric, color: patColor(slot.pat), barLabel: n2 > 1 ? (si + 1) + '/' + n2 : null, live: true
     });
     wrap.appendChild(nb.svg);
     wrap.classList.remove('swap');
@@ -33143,36 +33396,35 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         (((si + 1) % n2) + 1) + '마디</b> ' + esc(nx.pat.ko) + '</span>' : '');
   }
 
+  /* v8.79 — 위에서 떨어지는 글자 노트는 없앴다(헷갈린다는 피드백).
+     무대에는 4박 펄스와 큰 판정만 남기고, 타이밍은 악보 음표 밑에 바로 찍는다. */
   function buildLane(cyc) {
-    var box = $('#rflLaneNotes');
-    if (!box) return;
-    box.innerHTML = '';
+    S.targets = E.targetsFor(cyc);
     S.laneEls = [];
     S.barMarks = [];
-    var targets = E.targetsFor(cyc);
-    S.targets = targets;
-    targets.forEach(function (tg) {
-      var slot = S.show.slots[tg.slot];
-      var lines = slot.pat.lyricByBar[DB.lyric] || [];
-      var idxInBar = slot.pat.byBar[slot.idx].findIndex(function (it) { return it.i === tg.noteIdx; });
-      var syl = (lines[slot.idx] || [])[idxInBar] || '';
-      var el = document.createElement('i');
-      el.className = 'rfl-n' + (tg.acc >= 0.9 ? ' acc' : '');
-      el.setAttribute('data-i', String(tg.i));
-      el.innerHTML = '<b>' + esc(syl) + '</b>';
-      paintAccent(el, patColor(slot.pat));
-      box.appendChild(el);
-      S.laneEls[tg.i] = el;
-    });
-    S.show.slots.forEach(function (sl, si) {
-      var m = document.createElement('i');
-      m.className = 'rfl-mark';
-      m.innerHTML = '<b>' + (si + 1) + '마디</b>';
-      paintAccent(m, patColor(sl.pat));
-      m.style.color = patColor(sl.pat);
-      box.appendChild(m);
-      S.barMarks[si] = m;
-    });
+    var lane = $('#rflLane');
+    var old = $('#rflP4');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var box = $('#rflLaneNotes');
+    if (box) box.innerHTML = '';
+    if (!lane) return;
+    var g = document.createElement('div');
+    g.className = 'rfl-p4';
+    g.id = 'rflP4';
+    for (var b = 0; b < 4; b++) {
+      var c = document.createElement('i');
+      c.innerHTML = '<b>' + (b + 1) + '</b><s></s>';
+      g.appendChild(c);
+    }
+    lane.insertBefore(g, lane.firstChild);
+    var msg = document.createElement('em');
+    msg.className = 'rfl-lmsg';
+    msg.id = 'rflLMsg';
+    lane.appendChild(msg);
+    var cap = document.createElement('em');
+    cap.className = 'rfl-p4cap';
+    cap.textContent = '음표 바로 밑에 내가 친 타이밍이 찍혀요';
+    lane.appendChild(cap);
   }
 
   function lookSec() {
@@ -33184,45 +33436,23 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return (tResp - now > look) ? tResp - n2 * E.barSec() : tResp;
   }
   function updateLane(cyc, barF, phase) {
-    var lane = $('#rflLane');
-    if (!lane) return;
-    var H = lane.clientHeight, Wd = lane.clientWidth;
-    var now = E.tapTime();
-    var n2 = Math.max(1, S.show.slots.length);
-    var look = lookSec();
-    var fall = DB.scroll !== 'flow';
-    for (var i = 0; i < S.laneEls.length; i++) {
-      var tg = S.targets[i], el = S.laneEls[i];
-      if (!el || !tg) continue;
-      var dt = dispTime(tg.t, now, look, n2) - now;
-      if (dt > look + 0.08 || dt < -0.13) {
-        if (el.style.display !== 'none') el.style.display = 'none';
-        continue;
-      }
-      if (el.style.display === 'none') el.style.display = '';
-      var prog = clamp(1 - dt / look, 0, 1);
-      el.style.opacity = dt < 0 ? String(Math.max(0, 1 + dt / 0.13).toFixed(2)) : '';
-      el.classList.toggle('past', dt < -0.04);
-      if (fall) {
-        var y = 12 + prog * (H - 34);
-        el.style.transform = 'translate3d(' + (Wd / 2) + 'px,' + y.toFixed(1) + 'px,0) translate(-50%,-50%)';
-      } else {
-        var x = 16 + prog * (Wd - 34);
-        el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (H * 0.55).toFixed(1) + 'px,0) translate(-50%,-50%)';
-      }
-      el.classList.toggle('near', Math.abs(dt) < 0.1 && phase === 'resp');
-      el.classList.toggle('dim', phase !== 'resp');
+    var p4 = $('#rflP4');
+    if (!p4) return;
+    var f = barF - Math.floor(barF);
+    if (f < 0) f += 1;
+    var beat = Math.floor(f * 4 + 1e-9);
+    for (var i = 0; i < p4.children.length; i++) {
+      p4.children[i].classList.toggle('on', i === beat && phase !== 'count');
     }
-    (S.barMarks || []).forEach(function (m, si) {
-      if (!m) return;
-      var dt = dispTime(E.barTime(cyc.respStart + si), now, look, n2) - now;
-      if (dt > look + 0.08 || dt < -0.13) { m.style.display = 'none'; return; }
-      m.style.display = '';
-      var prog = clamp(1 - dt / look, 0, 1);
-      m.style.transform = fall
-        ? 'translate3d(6px,' + (12 + prog * (H - 34)).toFixed(1) + 'px,0)'
-        : 'translate3d(' + (16 + prog * (Wd - 34)).toFixed(1) + 'px,6px,0)';
-    });
+    p4.classList.toggle('resp', phase === 'resp');
+    p4.classList.toggle('call', phase === 'call');
+    var msg = $('#rflLMsg');
+    if (msg) {
+      var t = phase === 'resp' ? '🥁 내 차례 — 음표 밑 숫자를 보세요'
+        : phase === 'call' ? '🎧 듣기 — 이 리듬을 귀로 담아 두세요'
+          : '준비 — 곧 시작해요';
+      if (msg.textContent !== t) msg.textContent = t;
+    }
   }
   function resetLane() {
     S.laneEls.forEach(function (el, i) {
@@ -33230,6 +33460,39 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var tg = S.targets && S.targets[i];
       el.className = 'rfl-n' + (tg && tg.acc >= 0.9 ? ' acc' : '');
     });
+    if (S.notation && S.notation.clearJudge) S.notation.clearJudge();
+  }
+
+  /* v8.79 — 실제 플레이 오차의 중앙값으로 기기 싱크를 스스로 맞춘다.
+     정박에 치면 0ms, 블루투스·스피커로 소리가 늦게 들리면 그만큼 당겨 준다. */
+  function medOf(a) {
+    var b = a.slice().sort(function (x, y) { return x - y; });
+    var m = b.length >> 1;
+    return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2;
+  }
+  function autoSync() {
+    var arr = S.rawD || [];
+    if (arr.length < 6) return 0;
+    var m = medOf(arr);
+    /* 한쪽으로 일정하게 쏠릴 때만 기기 지연으로 본다 (흩어지면 내 박자 문제) */
+    var mad = medOf(arr.map(function (x) { return Math.abs(x - m); }));
+    if (Math.abs(m) < 18 || mad > 55) { S.rawD = []; return 0; }
+    var next = clamp((E.latency || 0) + m / 1000, -0.18, 0.18);
+    E.latency = next;
+    setSyncMs(next * 1000);
+    S.rawD = [];
+    S.lastAutoMs = Math.round(next * 1000);
+    paintSyncChip();
+    toast('🎧 기기 싱크 자동 보정 ' + (next * 1000 > 0 ? '+' : '') + Math.round(next * 1000) + 'ms');
+    return m;
+  }
+  function paintSyncChip() {
+    var c = $('#rflSyncChip');
+    if (!c) return;
+    var v = Math.round((E.latency || 0) * 1000);
+    c.hidden = !v;
+    c.textContent = '🎧 ' + (v > 0 ? '+' : '') + v + 'ms';
+    c.setAttribute('title', '기기 싱크 자동 보정 ' + (v > 0 ? '+' : '') + v + 'ms — 정박이 0ms로 찍혀요');
   }
 
   function frame() {
@@ -33338,14 +33601,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return beat + '박';
   }
 
-  function tap(x, y) {
+  function tap(x, y, ev) {
     if (!S.playing || !S.cycle || !E.ctx) return;
     if (E.ctx.state === 'suspended') E.ctx.resume().catch(function () { });
     var nowMs = Date.now();
     if (nowMs - S.tapGuard < 60) return;
     S.tapGuard = nowMs;
     var cyc = S.cycle;
-    var tNow = E.tapTime();
+    /* v8.79 — currentTime 을 '지금' 읽지 않고, 손가락이 닿은 순간으로 되돌린다 */
+    var tNow = E.ctxAtEvent(ev) - E.latency;
     var respT0 = E.barTime(cyc.respStart);
     if (tNow < respT0 - 0.05) { flashJudge('wait'); return; }
     var targets = E.targetsFor(cyc);
@@ -33364,6 +33628,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var grade = ad <= 35 ? 'perfect' : ad <= 70 ? 'good' : (bd < 0 ? 'fast' : 'slow');
     best.d = Math.round(bd);
     best.grade = grade;
+    /* v8.79 — 기기 싱크 자동 보정 재료 (박 근처에 친 것만, 튄 값은 버린다) */
+    if (ad <= 160) {
+      S.rawD.push(Math.round(bd));
+      if (S.rawD.length > 64) S.rawD.shift();
+    }
+    /* 음표 바로 밑 실시간 표시 */
+    if (S.notation && best.slot === S.slotIdx) S.notation.setJudge(best.noteIdx, grade, bd);
     var el = S.laneEls[best.i];
     if (el) {
       el.classList.add('hit', 'g-' + grade);
@@ -33442,6 +33713,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (typeof done === 'function') done(r);
       return;
     }
+    /* v8.79 — 싱크는 실제 플레이의 중앙값으로 스스로 맞춘다 */
+    autoSync();
+    var before = S.coinBase != null ? S.coinBase : coinNow();
+    recordRun(S.show.id, r);
+    /* v8.79 — 한 번 틀렸다고 끝내지 않는다. 통과(80%)할 때까지 같은 리듬을 계속 돌린다.
+       통과하면 결과 화면 — 거기서 2연속(별·다음 단계)까지 이어진다. */
+    if (!DB.loop && !r.pass) { autoRetry(r); return; }
     if (DB.loop) {
       toast((r.pass ? '🎉 PASS' : '다시') + ' · ' + r.accR + '%');
       S.phase = '';
@@ -33453,8 +33731,6 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     S.playing = false;
     E.stop();
     cancelAnimationFrame(S.raf);
-    var before = coinNow();
-    recordRun(S.show.id, r);
     var coin = coinDelta(before);
     if (window.YHProfile) { try { YHProfile.refresh(); } catch (e) { /* noop */ } }
     showResult(r, coin);
@@ -33495,6 +33771,37 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     save();
   }
   function passStreak(id) { var x = DB.st[id]; return x ? Math.max(0, Math.min(PASS_NEED, +x.streak || 0)) : 0; }
+
+  /* v8.79 — 틀린 자리를 알려 주고, 같은 리듬을 처음부터 다시 돌린다 */
+  function autoRetry(r) {
+    S.retries = (S.retries || 0) + 1;
+    var bits = [];
+    if (r.counts.miss) bits.push('놓침 ' + r.counts.miss);
+    if (r.counts.fast) bits.push('빠름 ' + r.counts.fast);
+    if (r.counts.slow) bits.push('늦음 ' + r.counts.slow);
+    toast('다시 — 통과할 때까지 계속 (' + r.accR + '%)' + (bits.length ? ' · ' + bits.join(' · ') : ''));
+    var banner = $('#rflRetry');
+    if (banner) {
+      banner.hidden = false;
+      banner.innerHTML = '<b>다시!</b>' + r.accR + '% · 연속 ' + passStreak(S.show.id) + '/' + PASS_NEED +
+        (bits.length ? ' · ' + esc(bits.join(' · ')) : '') +
+        '<span>통과(80%)할 때까지 같은 리듬을 계속 돌려요 — 그만두려면 왼쪽 ←</span>';
+      clearTimeout(banner._t);
+      banner._t = setTimeout(function () { banner.hidden = true; }, 3200);
+    }
+    E.start(S.show, { bpm: E.bpm, loop: false, lead: 1.15 });
+    S.playing = true;
+    S.cycle = null;
+    S.phase = '';
+    S.slotIdx = -1;
+    S.extraTaps = 0;
+    S.rawD = [];
+    S.notation = null;
+    var ph = $('#rflPhase');
+    if (ph) { ph.textContent = '다시'; ph.className = 'rfl-phase'; }
+    cancelAnimationFrame(S.raf);
+    S.raf = requestAnimationFrame(frame);
+  }
 
   /* ---------------- 결과 ---------------- */
   function avgText(avg, hits) {
@@ -34068,7 +34375,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (pad) pad.classList.remove('on');
     var tx = $('#rflSyncPadTx'), em = $('#rflSyncPadEm');
     if (tx) tx.textContent = '탭';
-    if (em) em.textContent = '카운트 뒤, 들리는 순간 눌러요';
+    if (em) em.textContent = '카운트 뒤, 박에 맞춰 계속 톡톡';
     paintSyncOff();
   }
   function closeSyncUi() {
@@ -34130,17 +34437,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         paintSync('이제 소리에 맞춰 눌러요!<small>똑 · 똑 · 똑 — 들리는 순간</small>');
         var pad = $('#rflSyncPad'); if (pad) pad.classList.add('on');
         var tx = $('#rflSyncPadTx'); if (tx) tx.textContent = '탭!';
-        var em = $('#rflSyncPadEm'); if (em) em.textContent = '지금 — 소리에 맞춰';
+        var em = $('#rflSyncPadEm'); if (em) em.textContent = '지금 — 소리와 동시에';
       }
     }, 60);
     if (SY.to) clearTimeout(SY.to);
     SY.to = setTimeout(endSync, Math.round((4 * cb + 0.55 + 6 * bd + 0.7) * 1000));
   }
-  function tapSync() {
+  function tapSync(ev) {
     if (!SY.on || SY.cnt) return;
     var A = E.ensure();
     if (!A) return;
-    var t = A.currentTime;
+    var t = E.ctxAtEvent(ev);
     if (SY.lastTap && Math.abs(t - SY.lastTap) < 0.09) return;
     SY.lastTap = t;
     var bi = -1, bd = 9;
@@ -34169,32 +34476,48 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (go) { go.className = 'go'; go.textContent = '▶ 다시 해 보기'; }
       return;
     }
-    var sum = arr.reduce(function (a, b) { return a + b; }, 0);
-    var val = clamp(Math.round(sum / arr.length), -250, 300);
-    try { localStorage.setItem('yhRapSyncMs', String(val)); } catch (e) { /* noop */ }
+    /* v8.79 — 평균 대신 중앙값. 한두 번 튄 값에 끌려가지 않는다. */
+    var clean = arr.filter(function (v2) { return isFinite(v2) && Math.abs(v2) <= 300; });
+    if (!clean.length) clean = arr.slice();
+    var med = medOf(clean);
     SY.done = true;
     E.updateLatency();
+    if (Math.abs(med) > 110) {
+      /* 사람이 '듣고 반응'하면 반응 지연(≈120ms)이 섞인다 — 그 값을 빼면 정박이 '빠름'이 된다 */
+      paintSync('보정하지 않았어요 (0ms)<small>박보다 <b>' + Math.round(Math.abs(med)) + 'ms ' +
+        (med > 0 ? '늦게' : '일찍') + '</b> 누르셨어요 — 소리와 동시에, 박에 맞춰 한 번 더!</small>');
+      if (go) { go.className = 'go'; go.textContent = '▶ 다시 해 보기'; }
+      syncSettingsUI();
+      toast('🎯 다시 — 소리와 동시에 눌러 주세요');
+      return;
+    }
+    var val = clamp(Math.round(med), -110, 110);
+    setSyncMs(val);
+    E.latency = clamp(val / 1000, -0.18, 0.18);
     paintSync('보정 <b>' + (val > 0 ? '+' : '') + val + 'ms</b>' +
       '<small>' + (val > 0 ? '소리가 늦게 들려서 그만큼 미리 당겨요' : val < 0 ? '조금 일러 들려서 살짝 늦춰요' : '딱 맞았어요') +
       ' · 이제 0ms에 맞춰요!</small>');
     if (go) { go.className = 'go done'; go.textContent = '✅ 보정 완료 · 돌아가기'; }
+    paintSyncChip();
     syncSettingsUI();
     toast('🎯 기기 보정 ' + (val > 0 ? '+' : '') + val + 'ms');
   }
   function syncAdjust(d) {
     var cur = syncMs();
     if (cur == null) cur = 0;
-    var val = clamp(cur + d, -250, 300);
-    try { localStorage.setItem('yhRapSyncMs', String(val)); } catch (e) { /* noop */ }
-    E.updateLatency();
+    var val = clamp(cur + d, -180, 180);
+    setSyncMs(val);
+    E.latency = clamp(val / 1000, -0.18, 0.18);
     paintSyncOff();
+    paintSyncChip();
     syncSettingsUI();
   }
   function syncReset() {
-    try { localStorage.removeItem('yhRapSyncMs'); } catch (e) { /* noop */ }
+    try { localStorage.removeItem(SYNC_KEY); } catch (e) { /* noop */ }
     SY.done = false;
-    E.updateLatency();
+    E.latency = 0;
     paintSync('보정을 지웠어요 (0ms)');
+    paintSyncChip();
     syncSettingsUI();
   }
 
@@ -34554,19 +34877,19 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         if (t.closest('button')) return;
         if (!S.playing) return;
         e.preventDefault();
-        tap(e.clientX, e.clientY);
+        tap(e.clientX, e.clientY, e);
       }, { passive: false });
       play.addEventListener('keydown', function (e) {
-        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tap(window.innerWidth / 2, window.innerHeight * 0.8); }
+        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tap(window.innerWidth / 2, window.innerHeight * 0.8, e); }
       });
     }
 
     /* 싱크 탭 */
     var sp = $('#rflSyncPad');
     if (sp) {
-      sp.addEventListener('pointerdown', function (e) { e.preventDefault(); tapSync(); }, { passive: false });
+      sp.addEventListener('pointerdown', function (e) { e.preventDefault(); tapSync(e); }, { passive: false });
       sp.addEventListener('keydown', function (e) {
-        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tapSync(); }
+        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tapSync(e); }
       });
     }
     /* 아티스트 팝업 바깥 누르면 닫기 */
