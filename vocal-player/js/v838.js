@@ -23,8 +23,13 @@
     mask: 'img/motion/mask-loop.webm', guitar: 'img/motion/guitar-loop.webm',
     nagi: 'img/motion/nagi-loop.webm', nova: 'img/motion/nova-loop.webm',
     crt: 'img/motion/crt-loop.webm', gumiho: 'img/motion/gumiho-loop.webm',
-    dokkaebi: 'img/motion/dokkaebi-loop.webm'
+    dokkaebi: 'img/motion/dokkaebi-loop.webm',
+    /* v8.73 — CHAR 25명 전원 반영 (이비·아리·쿼카 리아·눈쿼카가 빠져 있었다) */
+    ebi: 'img/motion/ebi-loop.webm', roa2: 'img/motion/roa2-loop.webm',
+    quokkaf: 'img/motion/quokkaf-loop.webm', snowquokka: 'img/motion/snowquokka-loop.webm'
   };
+  /* v8.73 — mp4 대체본이 아직 없는 5명 (알파 webm 만) */
+  var WEBM_ONLY = { fred: 1, julian: 1, leo: 1, noah: 1, soul: 1 };
   var MOT = {
     eden:   { k: 'bounce',  amp: 10, dur: 0.90, sw: 0,  rot: 0 },
     roa:    { k: 'sway',    amp: 3,  dur: 3.20, sw: 9,  rot: 1.4 },
@@ -43,7 +48,16 @@
     nova:   { k: 'breathe', amp: 7,  dur: 3.60, sw: 6,  rot: 1.0 },
     crt:    { k: 'bounce',  amp: 9,  dur: 0.80, sw: 3,  rot: 0.8 },
     gumiho: { k: 'sway',    amp: 3,  dur: 2.60, sw: 11, rot: 2.2 },
-    dokkaebi:{ k: 'bounce', amp: 9,  dur: 0.78, sw: 6,  rot: 2.0 }
+    dokkaebi:{ k: 'bounce', amp: 9,  dur: 0.78, sw: 6,  rot: 2.0 },
+    /* v8.73 — MOT 목록에 없던 캐릭터 (이든 모션으로 대신 흔들리던 것) */
+    quokka: { k: 'bounce',  amp: 10, dur: 0.86, sw: 2,  rot: 0.4 },
+    miko:   { k: 'sway',    amp: 3,  dur: 2.90, sw: 9,  rot: 1.2 },
+    mask:   { k: 'bounce',  amp: 9,  dur: 0.82, sw: 4,  rot: 1.0 },
+    guitar: { k: 'sway',    amp: 3,  dur: 3.60, sw: 5,  rot: 1.0 },
+    ebi:    { k: 'sway',    amp: 4,  dur: 2.60, sw: 10, rot: 1.6 },
+    roa2:   { k: 'bounce',  amp: 8,  dur: 0.78, sw: 3,  rot: 0.8 },
+    quokkaf:{ k: 'sway',    amp: 3,  dur: 3.00, sw: 9,  rot: 1.2 },
+    snowquokka:{ k: 'bounce', amp: 9, dur: 0.86, sw: 2, rot: 0.6 }
   };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -96,7 +110,7 @@
     img.style.setProperty('--m-base', 'translateX(0)');
   }
   function makeVideo(id, slot) {
-    if (!LOOP[id] || failed[id] || !alphaOK() || reduced()) return;
+    if (!LOOP[id] || failed[id] || reduced()) return;
     if (!visible(slot.parentNode)) return;
     if (document.documentElement.getAttribute('data-theme') === 'light') return;
     var v = document.createElement('video');
@@ -108,14 +122,24 @@
     v.addEventListener('playing', function () {
       v.classList.add('on');
       slot.classList.add('has-vid');
-    }, { once: true });
+    });
     v.addEventListener('error', function () {
       failed[id] = 1;
       try { v.remove(); } catch (e) { /* noop */ }
       slot.classList.remove('has-vid');
     });
-    v.src = LOOP[id];
+    /* v8.73 — 알파 webm 을 못 트는 기기(iOS 사파리 등)는 mp4 로 내려간다.
+       전에는 webm 하나만 걸어 두어 사파리에서 정지 그림으로 남았다. */
+    var s0 = document.createElement('source');
+    s0.src = LOOP[id]; s0.type = 'video/webm';
+    v.appendChild(s0);
+    if (!WEBM_ONLY[id]) {
+      var s1 = document.createElement('source');
+      s1.src = LOOP[id].replace(/\.webm$/, '.mp4'); s1.type = 'video/mp4';
+      v.appendChild(s1);
+    }
     slot.appendChild(v);
+    try { v.load(); } catch (e) { /* noop */ }
     var p = v.play(); if (p && p.catch) p.catch(function () { /* noop */ });
   }
   function buildSlot(id, right) {
@@ -277,6 +301,11 @@
     setPair(p);
     paintToggle();
     try { if (window.YH_SFX) window.YH_SFX.play('tap'); } catch (er) { /* noop */ }
+    /* v8.73 — 듀엣에서 두 번째 캐릭터를 고른 순간: 춤 대기 없이 곧바로 좌우 2장 카드
+       (1명째는 선택 표시만 · 카드가 다 뜬 뒤 1번째 → 2번째 순서로 등장 보이스) */
+    if (p.length >= 2) {
+      try { if (window.YH873 && YH873.duet) setTimeout(function () { YH873.duet(); }, 40); } catch (er) { /* noop */ }
+    }
   }, true);
 
   /* ---------- 시작 ---------- */
@@ -315,6 +344,8 @@
 
   window.YH_DUET = {
     pair: pair, isOn: isOn, set: setPair, toggle: function (v) { setOn(!!v); paintToggle(); apply(); },
+    /* v8.73 — 내 프로필로 들어올 때 두 명이 곧바로 서 있게 (다른 모듈이 슬롯을 건드린 뒤에도) */
+    refresh: function () { apply(); setTimeout(apply, 120); setTimeout(apply, 420); },
     apply: apply,
     status: function () {
       var hosts = ['hmLead', 'pfAv', 'dlV9Char'];

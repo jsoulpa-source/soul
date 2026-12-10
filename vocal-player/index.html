@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.72</span>
+      <span class="buildtag" id="buildTag">v8.73</span>
     </div>
   </header>
 
@@ -35748,6 +35748,159 @@ document.addEventListener('click', function (e) {
     el.querySelector('.cpick-ok').addEventListener('click', function () { setChar(cid); close(); });
   }
 
+  /* ==================================================================
+     v8.73 — 🎬 듀엣 2장 카드 (민정님 요청)
+       · 듀엣에서 두 번째 캐릭터를 고르면, 1.3초 춤 대기 없이 곧바로
+         왼쪽 → 오른쪽 순서로 카드 2장이 '딴-딴' 하고 뜬다
+       · 2장이 다 뜬 뒤 1번째 → 2번째 순서로 등장 보이스 (겹치지 않는다)
+       · 아래 [닫기] · [ 이 듀엣으로 ] — 확정하면 곧바로 내 프로필로
+     ================================================================== */
+  var DPR_SEQ = 0;
+  /* 두 사람이 다 들어가야 하는 컷 (옆으로 넓은 2인조 · 동물 · 앉아 있는 모습) */
+  var DPR_WIDE = { dokkaebi: 1, quokka: 1, quokkaf: 1, snowquokka: 1, guitar: 1, crt: 1, ebi: 1 };
+  var DPR_NOP4 = /^(fred|julian|leo|noah|soul)$/;
+
+  function dprStopVoice() {
+    DPR_SEQ++;
+    try {
+      Object.keys(VOICE_POOL).forEach(function (k) {
+        var a = VOICE_POOL[k];
+        if (!a) return;
+        try { a.onended = null; a.onerror = null; } catch (e) { /* noop */ }
+        try { if (!a.paused) a.pause(); } catch (e) { /* noop */ }
+      });
+    } catch (e) { /* noop */ }
+  }
+  function dprClosePreview() {
+    var el = document.getElementById('yhDuetPick');
+    dprStopVoice();
+    if (!el) return;
+    el.classList.remove('on');
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 170);
+  }
+  /* 1번째 → 2번째 순서로 한 명씩 (끝나면 다음 · 실패해도 다음) */
+  function dprPlaySeq(ids, el) {
+    var gen = ++DPR_SEQ;
+    var i = 0;
+    function mark(idx) {
+      if (!el) return;
+      var cards = el.querySelectorAll('.dpr-pick');
+      Array.prototype.forEach.call(cards, function (c, k) { c.classList.toggle('say', k === idx); });
+    }
+    function next() {
+      if (gen !== DPR_SEQ) return;
+      if (i >= ids.length) { mark(-1); return; }
+      var k = i, id = ids[i++];
+      mark(k);
+      if (!voiceOn(id)) { setTimeout(next, 120); return; }
+      var a;
+      try {
+        a = VOICE_POOL[id];
+        if (!a) { a = new Audio(); a.preload = 'auto'; VOICE_POOL[id] = a; }
+        a.onended = null; a.onerror = null;
+        a.muted = false; a.volume = 1;
+        if (a.src.indexOf('voice/' + id + '.mp3') < 0) a.src = voiceSrc(id);
+        try { a.currentTime = 0; } catch (e) { /* noop */ }
+      } catch (e) { a = null; }
+      if (!a) { setTimeout(next, 120); return; }
+      var done = false;
+      var fin = function () {
+        if (done || gen !== DPR_SEQ) { done = true; return; }
+        done = true;
+        try { a.onended = null; a.onerror = null; } catch (e) { /* noop */ }
+        mark(-1);
+        setTimeout(next, 180);   /* 앞사람이 끝난 뒤 다음 사람 */
+      };
+      a.onended = fin;
+      a.onerror = fin;
+      var pr = null;
+      try { pr = a.play(); } catch (e) { pr = null; }
+      if (pr && pr.catch) pr.catch(fin);
+      /* 소리가 아예 안 나는 기기 — 그래도 순서가 막히지 않게 */
+      setTimeout(function () { if (!done && (a.ended || a.paused)) fin(); }, 2600);
+    }
+    next();
+  }
+  function dprCardHtml(cid, side, order) {
+    var c = charOf(cid) || { name: cid, tag: '' };
+    var st = (typeof STORY !== 'undefined' && STORY[cid]) ? STORY[cid] : null;
+    var src = 'img/singers/' + cid + '-smile@2x.webp' + ({ mask: '871' }[cid] ? '?v=871' : '?v=870');
+    var wide = DPR_WIDE[cid] ? ' dpr-wide' : '';
+    var mp4 = DPR_NOP4.test(cid) ? '' : '<source src="img/motion/' + cid + '-loop.mp4" type="video/mp4">';
+    return '<article class="dpr-pick dpr-' + side + '" data-id="' + cid + '">' +
+        '<span class="dpr-order" aria-hidden="true">' + order + '</span>' +
+        '<div class="dpr-flash" aria-hidden="true"></div>' +
+        '<div class="dpr-fig' + wide + '">' +
+          '<img src="' + src + '" alt="' + esc(c.name) + ' 상체" decoding="async" ' +
+            'onerror="this.onerror=null;this.src=\'img/singers/' + cid + '-smile.webp\'">' +
+          '<video muted loop playsinline autoplay preload="auto" aria-hidden="true" data-id="' + cid + '">' +
+            '<source src="img/motion/' + cid + '-loop.webm" type="video/webm">' + mp4 +
+          '</video>' +
+        '</div>' +
+        '<b class="dpr-nm">' + esc(c.name) + '</b>' +
+        '<span class="dpr-tag">' + esc(c.tag) + '</span>' +
+        (st ? '<span class="dpr-meta">' + st.flag + ' ' + esc(st.nat) + ' · ' + esc(st.age) +
+          (st.mbti ? ' · <em>' + esc(st.mbti) + '</em>' : '') + '</span>' : '') +
+        '<div class="dpr-radar">' + radarSvg(cid) + '</div>' +
+        (st ? '<p class="dpr-pos">' + esc(st.pos) + '</p>' : '') +
+        (st ? '<p class="dpr-line">“' + esc(st.line) + '”</p>' : '') +
+      '</article>';
+  }
+  function openDuetPick() {
+    var p = (window.YH_DUET && YH_DUET.pair) ? YH_DUET.pair() : [];
+    if (!p || p.length < 2) return;
+    var ids = [p[0], p[1]];
+    dprClosePreview();
+    var el = document.getElementById('yhDuetPick');
+    if (el) el.parentNode.removeChild(el);
+    el = document.createElement('div');
+    el.id = 'yhDuetPick';
+    el.className = 'dpr-mask';
+    el.innerHTML = '<div class="dpr-card" role="dialog" aria-modal="true" aria-label="듀엣 미리보기">' +
+        '<div class="dpr-hd"><b>🎬 듀엣 미리보기</b><span>왼쪽 → 오른쪽 순서로 무대에 서요</span></div>' +
+        '<div class="dpr-stage">' + dprCardHtml(ids[0], 'l', 1) + dprCardHtml(ids[1], 'r', 2) + '</div>' +
+        '<div class="dpr-btns">' +
+          '<button class="dpr-close" type="button">닫기</button>' +
+          '<button class="dpr-ok" type="button">이 듀엣으로</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('on'); });
+    var cards = el.querySelectorAll('.dpr-pick');
+    /* 움직임 영상 */
+    Array.prototype.forEach.call(el.querySelectorAll('.dpr-fig video'), function (v) {
+      v.addEventListener('playing', function () { v.classList.add('on'); });
+      v.addEventListener('error', function () { try { v.remove(); } catch (e2) { /* noop */ } });
+      try { v.load(); } catch (e2) { /* noop */ }
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () { /* noop */ });
+    });
+    Array.prototype.forEach.call(el.querySelectorAll('.dpr-radar'), function (r) { animCrsRadar(r); });
+    /* 딴 — 왼쪽 먼저, 이어서 오른쪽 (카드가 다 뜬 뒤 목소리) */
+    setTimeout(function () { if (cards[0]) cards[0].classList.add('in'); }, 70);
+    setTimeout(function () { if (cards[1]) cards[1].classList.add('in'); }, 300);
+    setTimeout(function () { dprPlaySeq(ids, el); }, 700);
+
+    el.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('.dpr-close') || t === el) { dprClosePreview(); return; }
+      if (t.closest('.dpr-ok')) {
+        dprStopVoice();
+        try { if (window.YH864UI && YH864UI.sfx) YH864UI.sfx(); } catch (er) { /* noop */ }
+        try { if (window.YH_DUET && YH_DUET.set) YH_DUET.set(ids); } catch (er) { /* noop */ }
+        dprClosePreview();
+        try { if (window.YHModal) YHModal.close(); } catch (er) { /* noop */ }
+        var nm = ids.map(function (x) { return (charOf(x) || {}).name || x; }).join(' & ');
+        toast('🎬 듀엣 확정 — ' + nm);
+        setTimeout(function () {
+          try { if (window.YHProfile && YHProfile.open) YHProfile.open(); } catch (er) { /* noop */ }
+          try { if (window.YH_DUET && YH_DUET.refresh) YH_DUET.refresh(); } catch (er) { /* noop */ }
+        }, 260);
+      }
+    });
+  }
+  window.YH873 = { duet: openDuetPick, close: dprClosePreview };
+
   function setChar(cid) {
     var p = current();
     if (!p) return;
@@ -40448,7 +40601,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 <!-- ===================== v8.35 · 읽을거리 · 신문 · 심화 리듬 (동작) ===================== -->
 <script src="js/worldpop-newspaper.js"></script>
 <script src="js/v836.js?v=866a"></script>
-<script src="js/v838.js"></script>
+<script src="js/v838.js?v=873"></script>
 <script src="js/v844.js"></script>
 <script>
 /* =====================================================================
@@ -41079,7 +41232,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 
 </script>
 <link rel="stylesheet" href="css/v836.css">
-<link rel="stylesheet" href="css/v838.css">
+<link rel="stylesheet" href="css/v838.css?v=873">
 <link rel="stylesheet" href="css/v840.css">
 <link rel="stylesheet" href="css/v844.css?v=868b">
 <link rel="stylesheet" href="css/v845.css">
@@ -41570,7 +41723,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <link rel="stylesheet" href="css/v864.css?v=864a">
 <script src="js/v864-vibrato.js?v=866a"></script>
 <script src="js/v864-compose.js?v=868b"></script>
-<script src="js/v864-ui.js?v=868b"></script>
+<script src="js/v864-ui.js?v=873"></script>
 <!-- v8.65 — 🎮 캐릭터 셀렉트 연출 · 🎧 캐릭터별 등장 보이스 · 📊 상세 카드 5각 스탯 -->
 <link rel="stylesheet" href="css/v865.css?v=868b">
 <script src="js/v865.js?v=865a"></script>
@@ -41581,6 +41734,8 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.72 — 🎬 홈 무대에서도 스페셜 보이그룹·걸그룹 통짜 영상 (메인 캐릭터·밴드 겹침 수정) -->
 <link rel="stylesheet" href="css/v872.css?v=872a">
 <script src="js/v872.js?v=872a"></script>
+<!-- v8.73 — 🎬 듀엣 2장 카드(좌우 · 순차 보이스 · [이 듀엣으로]) · 내 프로필/홈 듀엣 2명 표시 수정 -->
+<link rel="stylesheet" href="css/v873.css?v=873a">
 <!-- v8.66 — 🎵 비브라토 표준음 A=440 · 🎧 등장 보이스 8명만(guitar·ace·fred 새 녹음) · 👤 내 프로필 무대 분신술 수정 -->
 <!-- v8.67 — 🐯 연남동 호랭이 리뉴얼(늠름한 호랑이 마스크 · 오버핏 후드티+회색 추리닝+하이탑 · 기본/미소/윙크) · 실제 AI 노래·춤 루프 교체 · 상세 카드 MBTI ENTJ -->
 </body>
