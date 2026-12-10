@@ -58,7 +58,7 @@
   var F = {
     open: false, posts: [], idx: 0, scroll: null, audio: null, dur: 10,
     wantPlay: true, playing: false, raf: 0, dirty: false, sheetWatch: null, dev: null,
-    prog: 0, progT: 0, scrollT: 0, audioFor: null, trace: []
+    prog: 0, progT: 0, scrollT: 0, audioFor: null
   };
 
   function store() { return (window.YHBoard && window.YHBoard.store) ? window.YHBoard.store : null; }
@@ -185,7 +185,6 @@
   }
 
   function setActive(i, first) {
-    tr('act' + i + (first ? '*' : ''));
     if (!first && i !== F.idx) F.wantPlay = true;   /* 넘기면 새 편은 다시 재생 */
     F.idx = i;
     var slides = $$('.bf-slide', F.scroll || document);
@@ -312,7 +311,6 @@
     }
   }
   function go(i) {
-    tr('go' + i + '/scroll=' + (!!F.scroll));
     if (!F.scroll) return;
     i = Math.max(0, Math.min(F.posts.length - 1, i));
     var H = F.scroll.clientHeight || 1;
@@ -326,26 +324,22 @@
   }
 
   /* ---------------------------------------------------------- 좋아요·댓글 */
-  function tr(s) { try { F.trace.push(s); if (F.trace.length > 40) F.trace.shift(); } catch (e) { /* noop */ } }
   function onClick(e) {
     var t = e.target;
     if (!t || !t.closest) return;
-    tr('clk:' + (t.id || t.className || t.tagName));
     var lk = t.closest('[data-bflike]');
-    if (lk) { tr('->like'); e.preventDefault(); e.stopPropagation(); toggleLike(lk.getAttribute('data-bflike'), lk); return; }
+    if (lk) { e.preventDefault(); e.stopPropagation(); toggleLike(lk.getAttribute('data-bflike'), lk); return; }
     var cm = t.closest('[data-bfcm]');
-    if (cm) { tr('->cm'); e.preventDefault(); e.stopPropagation(); openComments(cm.getAttribute('data-bfcm')); return; }
-    if (t.closest('#bfTg')) { tr('->tg'); e.preventDefault(); togglePlay(); return; }
+    if (cm) { e.preventDefault(); e.stopPropagation(); openComments(cm.getAttribute('data-bfcm')); return; }
+    if (t.closest('#bfTg')) { e.preventDefault(); togglePlay(); return; }
     var nav = t.closest('[data-bf]');
     if (nav) {
-      tr('->nav:' + nav.getAttribute('data-bf') + ' idx=' + F.idx);
       e.preventDefault();
       go(F.idx + (nav.getAttribute('data-bf') === 'next' ? 1 : -1));
       return;
     }
     /* 화면(영상)을 누르면 재생/일시정지 — 캡션 글씨를 누를 때는 그대로 */
-    if (t.closest('.bf-stage') || t.classList.contains('bf-slide')) { tr('->stage'); togglePlay(); }
-    else tr('->none');
+    if (t.closest('.bf-stage') || t.classList.contains('bf-slide')) togglePlay();
   }
 
   function toggleLike(id, btn) {
@@ -467,7 +461,7 @@
     open: openFeed, close: close, next: function () { go(F.idx + 1); }, prev: function () { go(F.idx - 1); },
     state: function () {
       return { open: F.open, idx: F.idx, count: F.posts.length, playing: F.playing,
-        audio: !!F.audio, scroll: !!F.scroll, prog: F.prog, want: F.wantPlay, trace: F.trace.slice(-25) };
+        audio: !!F.audio, scroll: !!F.scroll, prog: F.prog, want: F.wantPlay };
     }
   };
 
