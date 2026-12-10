@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.63-2026-12-10-nagi-ebi-ai-loops-group-stage">
-<meta name="app-build" content="v8.63-2026-12-10-nagi-ebi-ai-loops-group-stage">
+<meta name="build" content="v8.74-2026-12-10-board-qa-feedback-shorts">
+<meta name="app-build" content="v8.74-2026-12-10-board-qa-feedback-shorts">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8646,9 +8646,21 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     </div>
 
     <!-- v6.1 · 📍 연호 스튜디오 안내 · 레슨 문의 (네이버 1순위 → 구글)
-         v8.0.1 — 기본은 접힘. 머리줄을 누르면 네이버 · 구글 플레이스가 펼쳐진다 -->
-    <div class="hm-links" id="hmLinks" data-open="0" aria-label="연호 스튜디오 안내와 레슨 문의">
-      <button class="hlt" id="hmLinksT" type="button" aria-expanded="false" aria-controls="hmLinksBody">📍 연호 스튜디오 안내 · 레슨 문의<i class="hlt-ch" aria-hidden="true">▼</i></button>
+         v8.0.1 — 기본은 접힘. 머리줄을 누르면 네이버 · 구글 플레이스가 펼쳐진다
+         v8.74 — 왼쪽 칸으로 옮기고 바로 오른쪽에 「📋 게시판」을 나란히 (모바일 390 · 데스크톱 모두 한 줄) -->
+    <div class="hm-links" id="hmLinks" data-open="0" aria-label="연호 스튜디오 안내와 레슨 문의 · 게시판">
+      <div class="hd-row">
+        <button class="hlt info" id="hmLinksT" type="button" aria-expanded="false" aria-controls="hmLinksBody" aria-label="연호 스튜디오 안내 · 레슨 문의 펼치기">
+          <span class="hlt-em" aria-hidden="true">📍</span>
+          <span class="hlt-tx"><b>연호 스튜디오</b><span>안내 · 레슨 문의</span></span>
+          <i class="hlt-ch" aria-hidden="true">▼</i>
+        </button>
+        <button class="hlt bd" id="hmBoardBtn" type="button" aria-label="연호 게시판 열기 — Q&amp;A · 학생 피드백 · 쇼츠">
+          <span class="hlt-em" aria-hidden="true">📋</span>
+          <span class="hlt-tx"><b>게시판</b><span>Q&amp;A · 피드백 · 쇼츠</span></span>
+          <i class="hlt-ar" aria-hidden="true">›</i>
+        </button>
+      </div>
       <div class="hml-body" id="hmLinksBody">
       <a class="hm-link naver" href="https://naver.me/FzSE5UYm" target="_blank" rel="noopener">
         <i aria-hidden="true">📍</i><b>네이버 플레이스</b><span>전화 · 레슨 문의 ›</span>
@@ -8687,7 +8699,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.63 · 🎬 나기·이비 실제 AI 노래·춤 루프(발끝·머리 여백) · 💜💗 스페셜 보이·걸그룹 전용 무대 복원</div>
+    <div class="hm-foot">v8.74 · 📋 게시판 (Q&amp;A 비밀글 · 학생 피드백 · 쇼츠) · 📍 안내 옆으로 정리</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -8863,7 +8875,23 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
    </div>
+  <!-- v8.74 · 📋 연호 게시판 — Q&A 비밀글 · 학생끼리 피드백 · 쇼츠 (시트·재생기는 js/v874.js 가 붙인다) -->
+   <div class="bd-root" id="boardRoot" hidden aria-label="연호 게시판">
+    <div class="bd-top">
+      <button class="bd-back" id="bdBack" type="button" aria-label="홈으로 돌아가기">← 홈</button>
+      <div class="bd-ttl"><b>📋 연호 게시판</b><span id="bdSub">Q&amp;A · 학생 피드백 · 쇼츠</span></div>
+      <button class="bd-write" id="bdNewBtn" type="button" aria-label="글쓰기">✏️ 글쓰기</button>
+    </div>
+    <div class="bd-tabs" role="tablist" aria-label="게시판 종류">
+      <button class="bd-tab on" id="bdTab_qa" type="button" role="tab" aria-selected="true" data-b="qa"><em aria-hidden="true">🔒</em><b>Q&amp;A</b></button>
+      <button class="bd-tab" id="bdTab_fb" type="button" role="tab" aria-selected="false" data-b="fb"><em aria-hidden="true">🤝</em><b>학생 피드백</b></button>
+      <button class="bd-tab" id="bdTab_sh" type="button" role="tab" aria-selected="false" data-b="sh"><em aria-hidden="true">🎬</em><b>쇼츠</b></button>
+    </div>
+    <div class="bd-list" id="bdList" role="tabpanel" aria-label="글 목록"></div>
+    <p class="bd-note">📱 <b>이 기기 저장 모드</b> · 정현호 님 Firebase 연결 시 실시간 공유로 바뀝니다</p>
   </div>
+  </div>
+
 </section>
 
 <!-- ===================== v6.0 · 📚 데일리 레슨 (리듬 6강 · 화음 6강) ===================== -->
@@ -22960,11 +22988,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const hero = $('#hmHero'); if (hero) hero.hidden = false;
     const main = $('#homeMain'); if (main) main.hidden = false;
     const st = $('#studioView'); if (st) st.hidden = true;
-    const h = $('#homeScreen'); if (h) h.classList.remove('studio-open');
+    const bd = $('#boardRoot'); if (bd) bd.hidden = true;
+    const h = $('#homeScreen'); if (h) { h.classList.remove('studio-open'); h.classList.remove('board-open'); }
   }
   function showStudio() {
     const hero = $('#hmHero'); if (hero) hero.hidden = true;
     const main = $('#homeMain'); if (main) main.hidden = true;
+    const bd = $('#boardRoot'); if (bd) bd.hidden = true;
     const st = $('#studioView'); if (st) st.hidden = false;
     const h = $('#homeScreen'); if (h) { h.hidden = false; h.classList.add('studio-open'); }
     const d = $('#dailyRoot'); if (d) d.hidden = true;
@@ -37129,6 +37159,12 @@ document.addEventListener('click', function (e) {
     if (window.YHModal && YHModal.isOpen && YHModal.isOpen()) return 'modal';
     /* v8.37 — 📰·🎼·🌐 읽을거리 시트도 한 겹으로 센다 */
     if (anyVis('.yh35-sheet')) return 'sheet';
+    /* v8.74 — 📋 연호 게시판: 재생기 → 글 보기 → 목록 순으로 한 겹씩 */
+    if (vis('#boardRoot')) {
+      if (vis('#bdPlay')) return 'board:play';
+      if (vis('#bdSheet')) return 'board:post';
+      return 'board';
+    }
     if (vis('#profRoot')) return 'profile';
     if (vis('#rapRoot')) {
       var st = rapState() || {};
@@ -37163,7 +37199,8 @@ document.addEventListener('click', function (e) {
     if (k && k.indexOf('daily:') === 0) return 2;
     if (!k || k === 'home') return 0;
     if (k === 'studio' || k === 'profile' || k === 'daily' || k === 'rhythm' ||
-        k === 'harmony' || k === 'produce' || k === 'player') return 1;
+        k === 'harmony' || k === 'produce' || k === 'player' || k === 'board') return 1;
+    if (k.indexOf('board:') === 0) return 2;
     if (k === 'lab' || k === 'rap' || k === 'pitch') return 2;
     if (k === 'hx:focus') return 2;
     if (k.indexOf('rap:') === 0) return 3;
@@ -37244,6 +37281,14 @@ document.addEventListener('click', function (e) {
     if (k === 'news') { closeNews(); return; }
     if (k === 'sheet') { closeSheetTop(); return; }
     if (k === 'hx:focus') { closeHxFocus(); return; }
+    /* v8.74 — 📋 연호 게시판 한 겹씩 닫기 */
+    if (k.indexOf('board') === 0) {
+      if (window.YHBoard) {
+        if (k === 'board') YHBoard.backToList();
+        else YHBoard.backToPost();
+      }
+      return;
+    }
     if (k === 'daily:stat') { closeCal(); closeTh(); closeStart(); closeCeleb(); closePlay(); return; }
     if (k === 'daily:cal') { closeStat(); closeTh(); closeStart(); closeCeleb(); closePlay(); return; }
     if (k === 'daily:theory') { closeStat(); closeCal(); closeStart(); closeCeleb(); return; }
@@ -39216,7 +39261,8 @@ body:not(.cm-on-home) .g-theme{display:none !important}
       var h = $('#homeScreen');
       on = !!(h && !h.hidden && h.getClientRects().length > 0 && !$('#studioView:not([hidden])') &&
         !$('#profRoot:not([hidden])') && !$('#dailyRoot:not([hidden])') && !$('#rhythmRoot:not([hidden])') &&
-        !$('#harmonyRoot:not([hidden])') && !$('#produceRoot:not([hidden])') && !$('#rapRoot:not([hidden])'));
+        !$('#harmonyRoot:not([hidden])') && !$('#produceRoot:not([hidden])') && !$('#rapRoot:not([hidden])') &&
+        !$('#boardRoot:not([hidden])'));
     }
     document.body.classList.toggle('cm-on-home', !!on);
   }
@@ -41736,8 +41782,11 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v872.js?v=872a"></script>
 <!-- v8.73 — 🎬 듀엣 2장 카드(좌우 · 순차 보이스 · [이 듀엣으로]) · 내 프로필/홈 듀엣 2명 표시 수정 -->
 <link rel="stylesheet" href="css/v873.css?v=873a">
+<!-- v8.74 — 📋 홈 2열(안내 왼쪽 · 게시판 오른쪽) · 게시판 3종(Q&A 비밀글 · 학생끼리 피드백 · 쇼츠) -->
+<link rel="stylesheet" href="css/v874.css?v=874a">
 <!-- v8.66 — 🎵 비브라토 표준음 A=440 · 🎧 등장 보이스 8명만(guitar·ace·fred 새 녹음) · 👤 내 프로필 무대 분신술 수정 -->
 <!-- v8.67 — 🐯 연남동 호랭이 리뉴얼(늠름한 호랑이 마스크 · 오버핏 후드티+회색 추리닝+하이탑 · 기본/미소/윙크) · 실제 AI 노래·춤 루프 교체 · 상세 카드 MBTI ENTJ -->
+<script src="js/v874.js?v=874a"></script>
 </body>
 </html>
 
