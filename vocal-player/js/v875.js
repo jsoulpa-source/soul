@@ -57,7 +57,8 @@
 
   var F = {
     open: false, posts: [], idx: 0, scroll: null, audio: null, dur: 10,
-    wantPlay: true, playing: false, raf: 0, dirty: false, sheetWatch: null, dev: null
+    wantPlay: true, playing: false, raf: 0, dirty: false, sheetWatch: null, dev: null,
+    prog: 0, progT: 0, audioFor: null
   };
 
   function store() { return (window.YHBoard && window.YHBoard.store) ? window.YHBoard.store : null; }
@@ -125,6 +126,7 @@
 
     box.addEventListener('click', onClick);
     F.scroll.addEventListener('scroll', onScroll, { passive: true });
+    F.scroll.addEventListener('scrollend', function () { F.prog = 0; });
     $('#bfX', box).addEventListener('click', function () { close(); });
     return box;
   }
@@ -163,6 +165,7 @@
     F.raf = requestAnimationFrame(function () {
       F.raf = 0;
       if (!F.open || !F.scroll) return;
+      if (F.prog) return;                 /* 프로그램이 넘기는 중 — onScroll 로 두 번 켜지 않게 */
       var H = F.scroll.clientHeight || 1;
       var i = Math.round(F.scroll.scrollTop / H);
       i = Math.max(0, Math.min(F.posts.length - 1, i));
@@ -218,7 +221,7 @@
   /* --------------------------------------------------------------- 소리 */
   function stopAudio() {
     if (F.audio) {
-      try { F.audio.pause(); F.audio.onended = null; F.audio = null; } catch (e) { /* noop */ }
+      try { var a = F.audio; F.audio = null; a.pause(); a.src = ''; } catch (e) { /* noop */ }
     }
     F.playing = false;
     paintTg();
@@ -234,15 +237,18 @@
     a.preload = 'auto';
     a.src = p.audio.src;
     F.audio = a;
+    /* 예전 편의 소리가 늦게 '끝'을 알려도 지금 편을 건드리지 않게 — 이 객체가 아직 주인공일 때만 */
     a.addEventListener('loadedmetadata', function () {
+      if (a !== F.audio) return;
       if (a.duration && isFinite(a.duration) && a.duration > 0) F.dur = a.duration;
     });
     a.addEventListener('ended', function () {
+      if (a !== F.audio) return;
       F.playing = false; paintTg();
       var bar = $('#bfProg'); if (bar) bar.style.width = '100%';
       if (F.idx < F.posts.length - 1) go(F.idx + 1);   /* 쇼츠처럼 끝나면 다음 편으로 */
     });
-    a.addEventListener('error', function () { toast('소리를 재생할 수 없어요'); });
+    a.addEventListener('error', function () { if (a !== F.audio) return; toast('소리를 재생할 수 없어요'); });
     if (F.wantPlay) {
       var pr = a.play();
       if (pr && pr.then) pr.then(function () { F.playing = true; paintTg(); tick(); })
@@ -297,9 +303,13 @@
     if (!F.scroll) return;
     i = Math.max(0, Math.min(F.posts.length - 1, i));
     var H = F.scroll.clientHeight || 1;
+    /* 누른 그 순간(제스처 안)에 새 편을 켠다 — 스크롤이 끝난 뒤 켜면 브라우저가 소리를 막는다 */
+    if (i !== F.idx) setActive(i, false);
+    F.prog = 1;
+    clearTimeout(F.progT);
+    F.progT = setTimeout(function () { F.prog = 0; }, 700);   /* scrollend 가 없는 브라우저 대비 */
     try { F.scroll.scrollTo({ top: i * H, behavior: 'smooth' }); }
     catch (e) { F.scroll.scrollTop = i * H; }
-    if (i === F.idx) setActive(i, false);
   }
 
   /* ---------------------------------------------------------- 좋아요·댓글 */
@@ -438,7 +448,10 @@
   /* 바깥에서 쓸 이름 */
   window.YHFeed = {
     open: openFeed, close: close, next: function () { go(F.idx + 1); }, prev: function () { go(F.idx - 1); },
-    state: function () { return { open: F.open, idx: F.idx, count: F.posts.length, playing: F.playing }; }
+    state: function () {
+      return { open: F.open, idx: F.idx, count: F.posts.length, playing: F.playing,
+        audio: !!F.audio, scroll: !!F.scroll, prog: F.prog, want: F.wantPlay };
+    }
   };
 
   function boot() { patchBoard(); }
