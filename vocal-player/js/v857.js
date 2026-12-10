@@ -157,7 +157,7 @@
     return curChar();
   }
   var VOC_NAME = {
-    dokkaebi: '도깨비 보컬', nagi: '나기 보컬', quokkaf: '쿼카 리아 보컬', snowquokka: '눈쿼카 보컬',
+    dokkaebi: '홍총망총 보컬', nagi: '나나세 보컬', quokkaf: '쿼카 리아 보컬', snowquokka: '눈쿼카 보컬',
     boygroup: '보이그룹 보컬', girlgroup: '걸그룹 보컬'
   };
 
