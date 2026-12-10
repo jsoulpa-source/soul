@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.69 · 🐯 연남동 호랭이 2차 리뉴얼 · 민화 호랑이 얼굴 · 회색 셋업 · YH STUDIO · 전 캐릭터 여백 점검)
+/* 연호 스튜디오 — 서비스워커 (v8.70 · 🚫 부팅 자동 재생 차단 · 🎨 질감(무대 안쪽만) · 5모드 가독성 · 🖼️ @2x · 🧵 스티치 · 🎹 스타일 고르기)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.69-r1-2026-12-10-mask-tiger-minhwa-grey-set-yhstudio-framing-audit';
+const CACHE = 'yh-studio-v8.70-r1-2026-12-10-no-boot-audio-texture-hole-theme-contrast-2x-card-stitch-style-picker';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -222,30 +222,32 @@ const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js',
 const V865 = [
   'css/v865.css',
   'js/v865.js',
-  'audio/voice/ace.mp3',
-  'audio/voice/crt.mp3',
-  'audio/voice/dokkaebi.mp3',
-  'audio/voice/ebi.mp3',
-  'audio/voice/eden.mp3',
-  'audio/voice/fred.mp3',
-  'audio/voice/guitar.mp3',
-  'audio/voice/gumiho.mp3',
-  'audio/voice/julian.mp3',
-  'audio/voice/leo.mp3',
-  'audio/voice/marcus.mp3',
-  'audio/voice/mask.mp3',
-  'audio/voice/miko.mp3',
-  'audio/voice/nagi.mp3',
-  'audio/voice/noah.mp3',
-  'audio/voice/nova.mp3',
-  'audio/voice/quokka.mp3',
-  'audio/voice/quokkaf.mp3',
-  'audio/voice/ren.mp3',
-  'audio/voice/roa.mp3',
-  'audio/voice/roa2.mp3',
-  'audio/voice/seoyeon.mp3',
-  'audio/voice/sera.mp3',
-  'audio/voice/snowquokka.mp3',
+  'css/v870.css',
+  'js/v870.js',
+  'audio/voice/ace.mp3?v=870',
+  'audio/voice/crt.mp3?v=870',
+  'audio/voice/dokkaebi.mp3?v=870',
+  'audio/voice/ebi.mp3?v=870',
+  'audio/voice/eden.mp3?v=870',
+  'audio/voice/fred.mp3?v=870',
+  'audio/voice/guitar.mp3?v=870',
+  'audio/voice/gumiho.mp3?v=870',
+  'audio/voice/julian.mp3?v=870',
+  'audio/voice/leo.mp3?v=870',
+  'audio/voice/marcus.mp3?v=870',
+  'audio/voice/mask.mp3?v=870',
+  'audio/voice/miko.mp3?v=870',
+  'audio/voice/nagi.mp3?v=870',
+  'audio/voice/noah.mp3?v=870',
+  'audio/voice/nova.mp3?v=870',
+  'audio/voice/quokka.mp3?v=870',
+  'audio/voice/quokkaf.mp3?v=870',
+  'audio/voice/ren.mp3?v=870',
+  'audio/voice/roa.mp3?v=870',
+  'audio/voice/roa2.mp3?v=870',
+  'audio/voice/seoyeon.mp3?v=870',
+  'audio/voice/sera.mp3?v=870',
+  'audio/voice/snowquokka.mp3?v=870',
   'audio/voice/soul.mp3'
 ];
 

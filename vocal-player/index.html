@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.69</span>
+      <span class="buildtag" id="buildTag">v8.70</span>
     </div>
   </header>
 
@@ -20798,12 +20798,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return Object.keys(PROG_PRESETS).filter(k =>
       PROG_PRESETS[k].chords.map(x => x[0] + ':' + x[1] + (x[2] == null ? '' : ':' + x[2])).join('|') === sig)[0] || '';
   }
+  /* v8.70 — 스타일 프리셋마다 [▶ 미리 듣기] · [⏹ 정지] · [✓ 선택] 세 버튼을 또렷하게 분리.
+     [▶] 를 눌러도 목록은 그대로 열려 있어 귀비교를 할 수 있고, [✓ 선택] 을 눌렀을 때만 접힌다. */
   function paintProgPresets() {
     const el = $('#pdProgPresets'); if (!el) return;
     const cur = progKeyOf();
-    el.innerHTML = Object.keys(PROG_PRESETS).map(k =>
-      '<button class="pd-pp' + (k === cur ? ' on' : '') + '" type="button" data-prog="' + k + '" aria-pressed="' + (k === cur ? 'true' : 'false') + '">' +
-      esc(PROG_PRESETS[k].name) + '</button>').join('');
+    el.innerHTML = Object.keys(PROG_PRESETS).map(k => {
+      const on = (k === cur);
+      const nm = esc(PROG_PRESETS[k].name);
+      return '<div class="pd-pp' + (on ? ' on' : '') + '" data-pp="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="pd-pp-nm">' + (on ? '✓ ' : '') + nm + '</span>' +
+        '<span class="pd-pp-act">' +
+          '<button class="pd-pp-b play" type="button" data-ppplay="' + k + '" aria-label="' + nm + ' 미리 듣기">▶</button>' +
+          '<button class="pd-pp-b stop" type="button" data-ppstop="' + k + '" aria-label="' + nm + ' 정지">⏹</button>' +
+          '<button class="pd-pp-b sel" type="button" data-ppsel="' + k + '" aria-label="' + nm + ' 선택">✓ 선택</button>' +
+        '</span></div>';
+    }).join('');
   }
   function paintBars3() {
     ['#pdBars3', '#pdBars4'].forEach(sel => {
@@ -21102,9 +21112,60 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       });
     }
   }
+  /* ==================================================================
+     v8.70 — 🚫 부팅 자동 재생 차단
+     크롬 시크릿 탭에서 URL 을 열자마자 드럼 비트가 울리던 문제.
+     원인: 작곡 체험 mount() 가 화면을 그릴 때 VP.produce.beat() 를 불러
+           previewBeat() → playBeat() 로 킥(150→48Hz)·하이햇(7kHz) 을 예약했다.
+           브라우저가 AudioContext 를 재개하면(첫 터치) 그 예약이 그대로 울렸다.
+     대책: 사용자가 화면을 한 번 만지기 전에는 어떤 소리도 내지 않는다.
+     ================================================================== */
+  var YH_GESTURED = false;
+  (function () {
+    var mark = function () { YH_GESTURED = true; };
+    ['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (t) {
+      try { window.addEventListener(t, mark, { capture: true, passive: true }); }
+      catch (e) { try { window.addEventListener(t, mark, true); } catch (e2) { /* noop */ } }
+    });
+  })();
+  function yhAudioUnlocked() { return YH_GESTURED === true; }
+  window.YH_AUDIO_UNLOCKED = yhAudioUnlocked;
+
   function previewBeat() {
+    if (!yhAudioUnlocked()) return;      /* v8.70 — 제스처 전에는 조용히 넘긴다 */
     const c = actx(); if (!c) return;
     playBeat(c.currentTime + 0.06, 60 / 78, 1);
+  }
+  /* v8.70 — 2. 코드 · 스타일 목록 [▶] 미리 듣기 (고르지 않고 소리만, 목록은 그대로 열려 있다) */
+  function previewPreset(key) {
+    const pre = PROG_PRESETS[key]; if (!pre) return false;
+    const c = actx(); if (!c) return false;
+    progTimers.forEach(t => clearTimeout(t)); progTimers = [];
+    const beat = 60 / 78, barSec = beat * 4, t0 = c.currentTime + 0.08;
+    pre.chords.forEach((x, i) => {
+      const bar = { root: x[0], type: x[1], bass: x[2] };
+      const t = t0 + i * barSec;
+      const tones = ctones(bar.root, bar.type);
+      pad2(tones, t, barSec * 0.95, 0.75);
+      tones.forEach(m => ep2(m, t, barSec * 0.5, 0.6));
+      tones.forEach(m => ep2(m, t + barSec * 0.5, barSec * 0.4, 0.45));
+      bass2(bar.root - 12, t, barSec * 0.45, 0.8);
+      bass2(bar.root - 12, t + barSec * 0.5, barSec * 0.4, 0.6);
+      playBeat(t, beat, 1);
+    });
+    const note = $('#pdChordNote');
+    if (note) note.textContent = '▶ 미리 듣기 — ' + pre.name + ' (' + pre.chords.map(x => cname(x[0], x[1], x[2])).join(' - ') + ') · 고르려면 ✓ 선택';
+    return true;
+  }
+  function selectPreset(key) {
+    const pre = PROG_PRESETS[key]; if (!pre) return false;
+    PD.prog = pre.chords.map(x => ({ root: x[0], type: x[1], bass: x[2] }));
+    PD.sel = 0;
+    paintBars();
+    if (actx()) playChord(PD.prog[0]);
+    const n = $('#pdChordNote');
+    if (n) n.textContent = '✓ ' + pre.name + ' — ' + PD.prog.map(x => cname(x.root, x.type, x.bass)).join(' - ');
+    return true;
   }
   /* v8.64 — 3. 리듬 단계: 고른 리듬을 8마디로 들려준다 (A·B 마디 교대 지원) */
   function rhythm8(key, bars, patB) {
@@ -21915,16 +21976,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     });
     const pps = $('#pdProgPresets');
     if (pps) pps.addEventListener('click', e => {
-      const b = e.target.closest('.pd-pp');
-      if (!b) return;
-      const pre = PROG_PRESETS[b.dataset.prog];
-      if (!pre) return;
-      PD.prog = pre.chords.map(x => ({ root: x[0], type: x[1], bass: x[2] }));
-      PD.sel = 0;
-      paintBars();
-      if (actx()) playChord(PD.prog[0]);
-      const n = $('#pdChordNote');
-      if (n) n.textContent = '▶ ' + pre.name + ' — ' + PD.prog.map(x => cname(x.root, x.type, x.bass)).join(' - ');
+      const pl = e.target.closest('[data-ppplay]');
+      if (pl) { previewPreset(pl.getAttribute('data-ppplay')); return; }
+      if (e.target.closest('[data-ppstop]')) { stopStudioAudio(); return; }
+      const sb = e.target.closest('[data-ppsel]');
+      if (sb) { selectPreset(sb.getAttribute('data-ppsel')); return; }
     });
     ['#pdBars3', '#pdBars4'].forEach(sel => {
       const el = $(sel);
@@ -22300,6 +22356,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       playMix: () => { const r = performMix({ back: true, guide: PD.guideOn, voice: true, karaoke: true }); return { guide: PD.guideOn, voice: !!RECP.buf, beat: PD.beat }; },
       /* v8.64 — 4. 멜로디 '내가 직접 부르기' 는 8마디 반주로 녹음한다 */
       playMix8: () => { const r = performMix({ back: true, guide: PD.guideOn, voice: true, karaoke: true, bars: 8 }); return { guide: PD.guideOn, voice: !!RECP.buf, beat: PD.beat, bars: 8 }; },
+      /* v8.70 — 스타일 목록을 고르지 않고 소리만 들어보기 (+ 조용한 세팅) */
+      previewPreset: k => previewPreset(k),
+      selectPreset: k => selectPreset(k),
+      /* v8.70 — 부팅 시 화면만 세팅하고 소리는 내지 않는다 */
+      beatSet: b => { PD.beat = b; if (b !== 'custom') PD.pat = seqFrom(b); else if (!PD.pat) PD.pat = seqEmpty(); applyBeatUI(); paintSeq(); return PD.beat; },
       beat: b => { PD.beat = b; if (b !== 'custom') PD.pat = seqFrom(b); else if (!PD.pat) PD.pat = seqEmpty(); applyBeatUI(); paintSeq(); previewBeat(); return PD.beat; },
       rhythm8: (k, bars, patB) => { PD.beat = k; if (k !== 'custom') PD.pat = seqFrom(k); applyBeatUI(); paintSeq(); previewBeat(); return rhythm8(k, bars || 8, patB || null); },
       /* v8.64 — 3. 리듬 단계의 16칸 시퀀서(마디 A·B)를 화면 밖에서도 다룰 수 있게 */
@@ -35534,7 +35595,8 @@ document.addEventListener('click', function (e) {
     ebi: 1, roa: 1, roa2: 1, miko: 1, seoyeon: 1, nova: 1, gumiho: 1, julian: 1, nagi: 1,
     dokkaebi: 1, marcus: 1, ren: 1, leo: 1, noah: 1, eden: 1, soul: 1 };
   function voiceOn(id) { return !!VOICE_ON[id]; }
-  function voiceSrc(id) { return 'audio/voice/' + id + '.mp3'; }
+  /* v8.70 — 보이스 교체(mask·ace) 뒤 예전 mp3 가 캐시에서 나오지 않게 버전 쿼리를 붙인다 (sw 미리 받기 목록과 같은 값) */
+  function voiceSrc(id) { return 'audio/voice/' + id + '.mp3?v=870'; }
   function warmMotion(id) {
     id = charOf(id).id;
     var src = 'img/motion/' + id + '-loop.webm';
@@ -35661,7 +35723,7 @@ document.addEventListener('click', function (e) {
     el.innerHTML = '<div class="cpick-card" role="dialog" aria-modal="true" aria-label="' + esc(c.name) + ' 미리보기">' +
       '<div class="cpick-hd"><b>🎤 ' + esc(c.name) + '</b><button class="cpick-x" type="button" aria-label="닫기">✕</button></div>' +
       '<div class="cpick-body">' +
-        '<div class="cpick-fig"><img src="img/singers/' + cid + '-smile.webp?v=869" srcset="img/singers/' + cid + '-smile@2x.webp?v=869 2x" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체"><i aria-hidden="true"></i></div>' +
+        '<div class="cpick-fig"><img src="img/singers/' + cid + '-smile@2x.webp?v=870" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체" onerror="this.onerror=null;this.src=\'img/singers/' + cid + '-smile.webp\'"><i aria-hidden="true"></i></div>' +
         '<div class="cpick-side"><span class="crs-ttl">캐릭터 스탯</span>' + radarSvg(cid) + '</div>' +
         '<div class="cpick-tx"><b>' + esc(c.name) + '</b><span>' + esc(c.tag) + '</span>' + meta +
           (st ? '<p>' + esc(st.pos) + '</p><p class="ln">“' + esc(st.line) + '”</p>' : '') + '</div>' +
@@ -41449,6 +41511,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.65 — 🎮 캐릭터 셀렉트 연출 · 🎧 캐릭터별 등장 보이스 · 📊 상세 카드 5각 스탯 -->
 <link rel="stylesheet" href="css/v865.css?v=868b">
 <script src="js/v865.js?v=865a"></script>
+<!-- v8.70 — 🚫 부팅 자동 재생 차단 · 🎨 질감(무대 안쪽만 제외) · 5모드 가독성 · 🖼️ 상세 카드 @2x · 🧵 프로필 스티치 · 🎹 스타일 고르기 분리 -->
+<link rel="stylesheet" href="css/v870.css?v=870c">
+<script src="js/v870.js?v=870c"></script>
 <!-- v8.66 — 🎵 비브라토 표준음 A=440 · 🎧 등장 보이스 8명만(guitar·ace·fred 새 녹음) · 👤 내 프로필 무대 분신술 수정 -->
 <!-- v8.67 — 🐯 연남동 호랭이 리뉴얼(늠름한 호랑이 마스크 · 오버핏 후드티+회색 추리닝+하이탑 · 기본/미소/윙크) · 실제 AI 노래·춤 루프 교체 · 상세 카드 MBTI ENTJ -->
 </body>

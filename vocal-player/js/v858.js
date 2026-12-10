@@ -47,8 +47,9 @@
     var on1 = src.getAttribute('aria-pressed') === 'true';
     b.setAttribute('aria-pressed', on1 ? 'true' : 'false');
     b.classList.toggle('on', on1);
-    var em = b.querySelector('em');
-    if (em) em.textContent = on1 ? '반복 중' : '반복';
+    /* v8.70 — 한글 '반복' 글자는 지운다. 상태는 아이콘 색(.on)과 aria 로만 알린다 */
+    b.setAttribute('aria-label', on1 ? '한 곡 반복 켜짐 — 누르면 꺼져요' : '한 곡 반복 꺼짐 — 누르면 이 곡을 반복해요');
+    b.title = on1 ? '한 곡 반복 켜짐' : '한 곡 반복';
   }
 
   function buildLoop1() {
@@ -61,7 +62,7 @@
     b.type = 'button';
     b.setAttribute('aria-label', '한 곡 반복');
     b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = LOOP_SVG + '<em>반복</em>';
+    b.innerHTML = LOOP_SVG;   /* v8.70 — 아이콘 안의 숫자 1 만 */
     if (next && next.nextSibling) tr.insertBefore(b, next.nextSibling);
     else tr.appendChild(b);
     on(b, 'click', function () {
