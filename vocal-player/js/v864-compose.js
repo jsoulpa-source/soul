@@ -379,6 +379,14 @@
 
   /* ------------------------------------------------------------- 이벤트 */
   function wire() {
+    /* 스타일 목록은 앱 쪽 클릭 처리가 먼저 끝나므로 캡처에서 잡아 접는다 */
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#pdProgPresets .pd-pp')) {
+        setTimeout(function () { closePresets(); paintPreBar(); }, 80);
+      }
+    }, true);
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
