@@ -533,9 +533,11 @@ html[data-theme="vip"] .cpick-pic{
    ========================================================================== */
 .pf-lead > video.pf-loopvid,
 .pf-lead > video.loopvid{
-  /* v8.44 — 홈 무대 영상은 left:0/width:100% 로 리드 박스를 그대로 채운다.
-     여기에 translateX(-50%) 까지 걸리면 반 칸 왼쪽으로 밀려 캐릭터가 무대 밖으로 비켜선다. */
-  transform:translateZ(0) !important;
+  /* v8.68 — v8.64 에서 리드 영상은 left:50% + width:auto 로 바뀌었다(그림과 같은 자리).
+     그런데 여기서 translateZ(0) 만 남겨 두는 바람에 가운데 정렬(-50%)이 지워져,
+     홈·내 프로필 작업실 방 무대의 캐릭터가 오른쪽 창가로 밀려 서 있었다(정현호 님 제보).
+     합성 분리(translateZ)는 그대로 두고 가운데 정렬을 함께 준다. */
+  transform:translateX(-50%) translateZ(0) !important;
 }
 .dlv9-char > video.loopvid,
 .v9n-main > video.loopvid{

@@ -5,6 +5,7 @@
      ③ ✅ 캐릭터 확정 효과음 — 맑은 기타 스트럼 + 스파클 (Web Audio 합성 · 0KB)
      ④ 🎓 자유 연습실 「기타 심화 연습」에서는 상단 '오늘 / 데일리 레슨' 표시를 감춘다
      ⑤ 🎤 마이크는 [녹음]을 누를 때만 — 화면을 벗어나면 바로 끈다
+   v8.68 · 캐릭터 바꾸기 카드 이름을 한 줄에 다 보이게 (긴 이름은 글자를 줄여 맞춤)
    ========================================================================== */
 (function () {
   'use strict';
@@ -93,9 +94,28 @@
   }
 
   /* ② 캐릭터 바꾸기 — 지금 고른 카드만 영상 (나머지는 정지 그림) */
+  /* v8.68 — 카드 아래 이름은 한 줄. 카드 폭보다 길면 글자를 조금씩 줄여 다 보이게
+     (쿼카 리아 Quokka Lia 처럼 긴 이름도 390px 폰에서 잘리지 않는다) */
+  function fitNames() {
+    var body = $('#yhModalBody');
+    if (!body) return;
+    $$('.chr-cell b', body).forEach(function (b) {
+      if (!b || !b.textContent) return;
+      if (b.__v868n === b.textContent && b.__v868w === b.clientWidth) return;
+      b.style.fontSize = '';
+      var sz = parseFloat(getComputedStyle(b).fontSize) || 12.5;
+      for (var i = 0; i < 10 && b.scrollWidth > b.clientWidth + 0.5 && sz > 9; i++) {
+        sz -= 0.5;
+        b.style.fontSize = sz + 'px';
+      }
+      b.__v868n = b.textContent;
+      b.__v868w = b.clientWidth;
+    });
+  }
   function sweepCharGrid() {
     var body = $('#yhModalBody');
     if (!body) return;
+    if ($('.chr-grid', body)) fitNames();
     $$('.chr-cell', body).forEach(function (cell) {
       var img = cell.querySelector('.ci img');
       if (!img) return;
