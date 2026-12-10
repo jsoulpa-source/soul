@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.70 · 🚫 부팅 자동 재생 차단 · 🎨 질감(무대 안쪽만) · 5모드 가독성 · 🖼️ @2x · 🧵 스티치 · 🎹 스타일 고르기)
+/* 연호 스튜디오 — 서비스워커 (v8.71 · 🐯 연남동 호랭이 3차 — 머리 살짝 크게 · 회색 셋업 · YH STUDIO · 새 AI 노래·춤 루프)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.70-r1-2026-12-10-no-boot-audio-texture-hole-theme-contrast-2x-card-stitch-style-picker';
+const CACHE = 'yh-studio-v8.71-r1-2026-12-10-mask-head-scale-grey-hoodie-yh-print-new-loop';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -65,9 +65,9 @@ const SINGERS = [
   'img/singers/miko.webp',
   'img/singers/miko-smile.webp',
   'img/singers/miko-wink.webp',
-  'img/singers/mask.webp',
-  'img/singers/mask-smile.webp',
-  'img/singers/mask-wink.webp',
+  'img/singers/mask.webp?v=871',
+  'img/singers/mask-smile.webp?v=871',
+  'img/singers/mask-wink.webp?v=871',
   /* v8.43 — 앉아서 기타 치는 그랜트 */
   'img/singers/guitar.webp',
   'img/singers/guitar-smile.webp',
@@ -138,7 +138,7 @@ const V835 = [
   /* v8.43 — 새 싱어 3종 알파 루프 (webm 만 미리 / mp4 는 필요할 때) */
   'img/motion/quokka-loop.webm',
   'img/motion/miko-loop.webm',
-  'img/motion/mask-loop.webm',
+  'img/motion/mask-loop.webm?v=871',
   'img/motion/guitar-loop.webm',
   /* v8.38 — 이든·세라 루프 재제작본과 로아·연희 새 루프는 캐릭터를 고를 때 받는다
      (설치 때 4MB 를 더 받지 않게 미리 받기 목록에는 넣지 않는다) */
