@@ -8228,7 +8228,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.65</span>
+      <span class="buildtag" id="buildTag">v8.66</span>
     </div>
   </header>
 
@@ -34813,10 +34813,10 @@ document.addEventListener('click', function (e) {
     { id: 'nagi',   name: '나기 Nagi',   tag: '프릴 드레스 아이돌',     img: 'img/singers/nagi.webp' },
     { id: 'marcus', name: '마커스 Marcus', tag: '브리티시 소울·R&B',     img: 'img/singers/marcus.webp' },
     { id: 'ace',    name: '에이스 Ace',   tag: '힙합 래퍼',             img: 'img/singers/ace.webp' },
-    /* v8.43 — 새 싱어 3종 (행복한 쿼카 · 2D 아이돌 · 마크 마스크 괴짜) */
+    /* v8.43 — 새 싱어 3종 (행복한 쿼카 · 2D 아이돌 · 괴짜 마스크 — v8.66 '연남동 호랭이') */
     { id: 'quokka', name: '쿼카 Quokka', tag: '행복 전도사 보컬',      img: 'img/singers/quokka.webp' },
     { id: 'miko',   name: '미코 Miko',   tag: '2D 아이돌 보컬',        img: 'img/singers/miko.webp' },
-    { id: 'mask',   name: '마크 Mark',   tag: '마크 마스크 괴짜 보컬',  img: 'img/singers/mask.webp' },
+    { id: 'mask',   name: '연남동 호랭이', tag: '호랭이 마스크 괴짜 보컬',  img: 'img/singers/mask.webp' },
     /* v8.43 — 앉아서 기타 치며 노래하는 백발 아저씨 */
     { id: 'guitar', name: '그랜트 Grant', tag: '어쿠스틱 포크 보컬',    img: 'img/singers/guitar.webp' },
     /* v8.50 — 새 싱어 4종 */
@@ -35514,8 +35514,12 @@ document.addEventListener('click', function (e) {
     requestAnimationFrame(step);
   }
 
-  /* 🎧 등장 보이스 — 클릭 제스처 안에서 미리 깨워 두고, 포즈에서 소리를 켠다 */
+  /* 🎧 등장 보이스 — 클릭 제스처 안에서 미리 깨워 두고, 포즈에서 소리를 켠다
+     · v8.66 — 정현호 님 확정: 아래 9명만 등장 보이스를 재생하고, 나머지 16명은 끈다.
+       (춤 1.3초 · 스포트라이트 · 확정 효과음은 그대로 / guitar·ace·fred·mask 는 새로 녹음한 목소리로 교체) */
   var FX_BUSY = false, FX_TIMER = 0, FX_WARM = {};
+  var VOICE_ON = { sera: 1, crt: 1, quokka: 1, quokkaf: 1, snowquokka: 1, guitar: 1, ace: 1, fred: 1, mask: 1 };
+  function voiceOn(id) { return !!VOICE_ON[id]; }
   function voiceSrc(id) { return 'audio/voice/' + id + '.mp3'; }
   function warmMotion(id) {
     id = charOf(id).id;
@@ -35540,6 +35544,7 @@ document.addEventListener('click', function (e) {
     return v;
   }
   function armVoice(id) {
+    if (!voiceOn(id)) return null;
     try {
       var a = new Audio();
       a.preload = 'auto'; a.src = voiceSrc(id); a.muted = true;
@@ -35549,6 +35554,7 @@ document.addEventListener('click', function (e) {
     } catch (e) { return null; }
   }
   function fireVoice(a, id) {
+    if (!voiceOn(id)) return;
     try {
       if (!a) { a = new Audio(); a.src = voiceSrc(id); }
       a.muted = false; a.volume = 1;
@@ -40286,7 +40292,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 
 <!-- ===================== v8.35 · 읽을거리 · 신문 · 심화 리듬 (동작) ===================== -->
 <script src="js/worldpop-newspaper.js"></script>
-<script src="js/v836.js"></script>
+<script src="js/v836.js?v=866a"></script>
 <script src="js/v838.js"></script>
 <script src="js/v844.js"></script>
 <script>
@@ -41407,12 +41413,13 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v863.js?v=863a"></script>
 <!-- v8.64 — 🎢 비브라토 전면 개편 · 🎼 작곡 6단계(리듬 신설) · 자유연습실 이름 · 연구실 비번 유지 · 프로필 모션 -->
 <link rel="stylesheet" href="css/v864.css?v=864a">
-<script src="js/v864-vibrato.js?v=864a"></script>
+<script src="js/v864-vibrato.js?v=866a"></script>
 <script src="js/v864-compose.js?v=864a"></script>
-<script src="js/v864-ui.js?v=864a"></script>
+<script src="js/v864-ui.js?v=866a"></script>
 <!-- v8.65 — 🎮 캐릭터 셀렉트 연출 · 🎧 캐릭터별 등장 보이스 · 📊 상세 카드 5각 스탯 -->
 <link rel="stylesheet" href="css/v865.css?v=865a">
 <script src="js/v865.js?v=865a"></script>
+<!-- v8.66 — 🎵 비브라토 표준음 A=440 · 🎧 등장 보이스 8명만(guitar·ace·fred 새 녹음) · 👤 내 프로필 무대 분신술 수정 -->
 </body>
 </html>
 

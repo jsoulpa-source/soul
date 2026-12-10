@@ -85,6 +85,13 @@
   function applyProfileMotion() {
     var host = document.getElementById('pfAv');
     if (!host || host.classList.contains('duet-on')) return;
+    /* v8.66 — v8.64 이 붙인 모션 영상(video.v864-mv)이 이 무대의 주인이다.
+       둘 다 붙이면 캐릭터가 두 마리로 보인다(정현호 님 제보) → 우리 영상은 걷어내고 비워 둔다. */
+    if (host.querySelector('video.v864-mv')) {
+      var dup = host.querySelector('.pf-loopvid');
+      if (dup) { try { dup.pause(); dup.remove(); } catch (e) { /* noop */ } }
+      return;
+    }
     var img = host.querySelector('img:not(.pf-loopvid)');
     if (!img) return;
     var id = curId();
