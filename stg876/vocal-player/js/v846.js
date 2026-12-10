@@ -605,10 +605,10 @@
       var x = b.x + b.width * fx, y = b.y + b.height * fy;
       /* v8.76 — 같은 지점에 화가 겹치지 않게: 이미 놓인 핀과 가까우면 살짝 비켜 놓는다 */
       var guard = 0;
-      while (guard++ < 26 && taken.some(function (q) { return Math.abs(q[0] - x) < 16 && Math.abs(q[1] - y) < 14; })) {
+      while (guard++ < 26 && taken.some(function (q) { return Math.abs(q[0] - x) < 26 && Math.abs(q[1] - y) < 22; })) {
         var ang = 2.399 * guard;                      /* 황금각 — 규칙적으로 퍼진다 */
-        x += Math.cos(ang) * 13;
-        y += Math.sin(ang) * 9;
+        x += Math.cos(ang) * 20;
+        y += Math.sin(ang) * 14;
       }
       taken.push([x, y]);
       g.__pos = [x, y];
@@ -681,10 +681,10 @@
       var pos = g.__pos;
       if (!pos) return;
       var x = pos[0], y = pos[1], guard = 0;
-      while (guard++ < 26 && taken.some(function (q) { return Math.abs(q[0] - x) < 16 && Math.abs(q[1] - y) < 14; })) {
+      while (guard++ < 26 && taken.some(function (q) { return Math.abs(q[0] - x) < 26 && Math.abs(q[1] - y) < 22; })) {
         var ang = 2.399 * guard;
-        x += Math.cos(ang) * 13;
-        y += Math.sin(ang) * 9;
+        x += Math.cos(ang) * 20;
+        y += Math.sin(ang) * 14;
       }
       taken.push([x, y]);
       g.__pos = [x, y];
