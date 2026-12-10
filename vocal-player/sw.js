@@ -1,7 +1,7 @@
 /* 연호 스튜디오 — 서비스워커 (v8.77 · 🎨 캐릭터 발끝 바닥 정렬 · 나나세/홍총망총/이비 EVIE · 기본 캐릭터 연남동 호랭이 · 🥁 랩 박자 훈련소 그래피티)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.77-r1-2026-12-11-foot-floor-nanase-hongchong-ebi-horang-graffiti';
+const CACHE = 'yh-studio-v8.77-2026-12-11-comic-ep04';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -173,7 +173,14 @@ const V835 = [
   'img/comic/ep03/p03.webp',
   'img/comic/cards/mellemel.webp',
   'img/comic/cards/cowboy.webp',
-  'img/comic/cards/kidcreole.webp'
+  'img/comic/cards/kidcreole.webp',
+  /* v8.77 데이터 — 📚 4화 첫 세 컷 + 새 인물 카드 (실비아 로빈슨·슈가힐 갱·그랜드마스터 카즈) */
+  'img/comic/ep04/p01.webp',
+  'img/comic/ep04/p02.webp',
+  'img/comic/ep04/p03.webp',
+  'img/comic/cards/sylvia.webp',
+  'img/comic/cards/sugarhill.webp',
+  'img/comic/cards/caz.webp'
 ];
 
 /* v8.1 · 🎸 밴드 멤버 5명 (320×400 webp · 합계 약 110KB) */
