@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.74 · 📋 홈 2열(안내·게시판) · 게시판 3종(Q&A 비밀글·학생 피드백·쇼츠))
+/* 연호 스튜디오 — 서비스워커 (v8.75 · 🎬 쇼츠 위아래 넘김 피드 · 아리 누끼 6장 · 그랜트/프레드 끝소리 · 비브라토 3음)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.74-r1-2026-12-10-board-qa-feedback-shorts';
+const CACHE = 'yh-studio-v8.75-r1-2026-12-11-shorts-feed-roa2-voice';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -97,9 +97,9 @@ const SINGERS = [
   'img/singers/ebi-smile.webp',
   'img/singers/ebi-wink.webp',
   /* v8.63 — 로아 Roa (댄서) : v8.61 이비 춤 캐릭터를 독립 등록 */
-  'img/singers/roa2.webp',
-  'img/singers/roa2-smile.webp',
-  'img/singers/roa2-wink.webp',
+  'img/singers/roa2.webp?v=875',
+  'img/singers/roa2-smile.webp?v=875',
+  'img/singers/roa2-wink.webp?v=875',
   'img/singers/girlgroup.webp',
   'img/singers/girlgroup-smile.webp',
   'img/singers/girlgroup-wink.webp',
@@ -234,8 +234,8 @@ const V865 = [
   'audio/voice/dokkaebi.mp3?v=870',
   'audio/voice/ebi.mp3?v=870',
   'audio/voice/eden.mp3?v=870',
-  'audio/voice/fred.mp3?v=870',
-  'audio/voice/guitar.mp3?v=870',
+  'audio/voice/fred.mp3?v=875',
+  'audio/voice/guitar.mp3?v=875',
   'audio/voice/gumiho.mp3?v=870',
   'audio/voice/julian.mp3?v=870',
   'audio/voice/leo.mp3?v=870',
