@@ -224,8 +224,10 @@
     paintTg();
   }
   function loadAudio(i, first) {
-    stopAudio();
     var p = F.posts[i];
+    if (p && F.audioFor === p.id && F.audio) return;      /* 같은 편이면 그대로 */
+    stopAudio();
+    F.audioFor = p ? p.id : null;
     if (!p || !p.audio || !p.audio.src) { var pr0 = $('#bfProg'); if (pr0) pr0.style.width = '0%'; return; }
     F.dur = p.audio.dur || 10;
     var a = new Audio();
@@ -394,8 +396,9 @@
       box.classList.remove('feed-on');
       box.hidden = true;
     }
-    var bf = $('#bf'); if (bf) bf.remove();
-    F.scroll = null; F.posts = [];
+    /* 무대 DOM 은 남겨 둔다 — 다시 열 때 클릭 리스너가 겹치지 않게 (한 번만 붙인다) */
+    var body = $('#bfScroll'); if (body) body.innerHTML = '';
+    F.scroll = null; F.posts = []; F.audioFor = null;
     if (window.YHBoard && F.dirty) { try { YHBoard.setTab('sh'); } catch (e) { /* noop */ } }
   }
 
