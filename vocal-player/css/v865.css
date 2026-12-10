@@ -122,3 +122,26 @@ html[data-theme] .chr-cell.cs-pose{transform:scale(1);
 /* 스페셜 그룹 무대 — 영상(16:9)이 잘리지 않게 무대 틀도 16:9 로 (네 명 모두 보이게) */
 .pf-stage.pf-sp{aspect-ratio:16/9; height:auto !important; min-height:0 !important}
 .pf-stage.pf-sp .pf-spvid{object-fit:contain; background:#0b0714}
+
+/* ==========================================================================
+   v8.68 ① 무대 리드 캐릭터 — 작업실 방(홈·내 프로필)에서도 사진 정중앙에
+   ─ CSS 모션(mBounce·mSway·mBreathe …)이 transform 으로 --m-base 를 다시 쓰는
+     바람에 .pf-lead img 의 translateX(-50%) 가 지워지고, 캐릭터가 자기 그림
+     반폭만큼 오른쪽(창가 쪽)으로 밀려 서 있었다(정현호 님 제보).
+     모션이 도는 동안에도 중심을 지키도록 --m-base 에 중심 이동을 넣는다.
+     (무대 자리 --st-x 는 그대로 — 무대 사진의 가운데가 곧 서는 자리다) */
+.pf-lead > img, .pf-lead > video { --m-base: translateX(-50%) !important; }
+
+/* ② 캐릭터 바꾸기 — 카드 아래에는 이름만, 한 줄로 크고 또렷하게
+   (리듬 보컬·감성 팝 보컬 같은 부제는 정현호 님 확정으로 뺐다) */
+.chr-cell b{ color:#241a3a }
+.chr-cell.on b{ color:#5b21b6 }
+html[data-theme="vip"] .chr-cell b{ color:#f7f2ff }
+html[data-theme="vip"] .chr-cell.on b{ color:#e9d8ff }
+html[data-theme="cm"] .chr-cell b{ color:var(--cm-ink,#fbefdc) }
+html[data-theme="cm"] .chr-cell.on b{ color:var(--cm-acc,#e8c98a) }
+html[data-tex="paper"] .chr-cell b{ color:#241f16 !important }
+html[data-tex="paper"] .chr-cell.on b{ color:#7a4a0a !important }
+@media (min-width:560px){
+  .chr-cell b{ font-size:14px }
+}
