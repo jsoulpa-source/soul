@@ -444,7 +444,7 @@
     if (!s || s.hidden) return;
     if (REC.on) recStop();
     if (AUD.audio) { try { AUD.audio.pause(); } catch (e) { /* noop */ } }
-    s.hidden = true; UI.sheet = false; UI.postId = null; UI.teacher = false;
+    s.hidden = true; UI.sheet = false; UI.postId = null; UI.teacher = false; UI.edit = null;
     if (force !== true) render();
   }
 
@@ -567,11 +567,14 @@
     if (cmInp) cmInp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); goCm(); } });
 
     if (isMine(p.id)) {
-      var del = document.createElement('button');
-      del.type = 'button'; del.className = 'bd-btn del'; del.id = 'bdDel'; del.textContent = '🗑 내 글 삭제';
       var drow = document.createElement('div');
       drow.className = 'ft-row'; drow.style.marginTop = '8px';
-      drow.appendChild(del);
+      var ed = document.createElement('button');
+      ed.type = 'button'; ed.className = 'bd-btn edit'; ed.id = 'bdEdit'; ed.textContent = '✏️ 수정';
+      ed.addEventListener('click', function () { openEdit(Store.get(p.id)); });
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'bd-btn del'; del.id = 'bdDel'; del.textContent = '🗑 내 글 삭제';
+      drow.appendChild(ed); drow.appendChild(del);
       $('#bdShBody', s).appendChild(drow);
       del.addEventListener('click', function () {
         if (!window.confirm('이 글을 지울까요? 되돌릴 수 없어요.')) return;
@@ -596,34 +599,52 @@
   /* ---------------- 글쓰기 ---------------- */
   function openWrite() {
     var b = UI.tab;
+    UI.edit = null;
     UI.w = { board: b, cat: 'rec', char: 'nagi', secret: false, audio: null };
     if (b === 'qa') writeQa();
     else if (b === 'fb') writeFb();
     else writeSh();
   }
 
-  function nameField() {
-    return '<div class="bd-f"><label for="bdAuthor">이름</label>' +
-      '<input class="bd-in" id="bdAuthor" type="text" maxlength="12" value="' + esc(memName()) +
-      '" placeholder="예: 나기 (비우면 ‘학생’)"></div>';
-  }
-  function titleField(ph) {
-    return '<div class="bd-f"><label for="bdTitle">제목</label>' +
-      '<input class="bd-in" id="bdTitle" type="text" maxlength="60" placeholder="' + esc(ph) + '"></div>';
+  /* 내 글 고치기 — 같은 시트를 값만 채워 다시 연다 */
+  function openEdit(p) {
+    if (!p) return;
+    UI.edit = p;
+    UI.w = { board: p.board, cat: p.cat || 'rec', char: p.char || 'nagi',
+      secret: !!p.secret, audio: p.audio || null };
+    if (p.board === 'qa') writeQa(p);
+    else if (p.board === 'fb') writeFb(p);
+    else writeSh(p);
   }
 
-  function writeQa() {
-    var html = nameField() + titleField('궁금한 것을 한 줄로 적어 주세요') +
+  function nameField(v) {
+    return '<div class="bd-f"><label for="bdAuthor">이름</label>' +
+      '<input class="bd-in" id="bdAuthor" type="text" maxlength="12" value="' + esc(v || memName()) +
+      '" placeholder="예: 나기 (비우면 ‘학생’)"></div>';
+  }
+  function titleField(ph, v) {
+    return '<div class="bd-f"><label for="bdTitle">제목</label>' +
+      '<input class="bd-in" id="bdTitle" type="text" maxlength="60" value="' + esc(v || '') +
+      '" placeholder="' + esc(ph) + '"></div>';
+  }
+
+  var EDIT_NOTE = '<p class="bd-note-in">✏️ 고친 내용은 이 기기의 글에 그대로 반영돼요.</p>';
+
+  function writeQa(E) {
+    var html = nameField(E ? E.author : '') + titleField('궁금한 것을 한 줄로 적어 주세요', E ? E.title : '') +
       '<div class="bd-f"><label for="bdBody">내용</label>' +
-      '<textarea class="bd-ta" id="bdBody" maxlength="1200" placeholder="어떤 상황인지 적어 주시면 더 정확히 답할 수 있어요."></textarea></div>' +
-      '<button class="bd-sw" id="bdSecret" type="button" aria-pressed="false">' +
+      '<textarea class="bd-ta" id="bdBody" maxlength="1200" placeholder="어떤 상황인지 적어 주시면 더 정확히 답할 수 있어요.">' +
+      esc(E ? E.body : '') + '</textarea></div>' +
+      '<button class="bd-sw" id="bdSecret" type="button" aria-pressed="' + (E && E.secret ? 'true' : 'false') + '">' +
       '<span class="sw-t">🔒 비밀글<em>나와 선생님만 볼 수 있어요</em></span><span class="sw-b" aria-hidden="true"></span></button>' +
-      '<div class="bd-f" id="bdPinWrap" hidden><label for="bdPinNew">비밀번호 (숫자 4자리)</label>' +
-      '<input class="bd-in pin" id="bdPinNew" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>' +
+      '<div class="bd-f" id="bdPinWrap"' + (E && E.secret ? '' : ' hidden') + '><label for="bdPinNew">비밀번호 (숫자 4자리)</label>' +
+      '<input class="bd-in pin" id="bdPinNew" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" ' +
+      'placeholder="••••" value="' + esc(E && E.pin ? E.pin : '') + '"></div>' +
+      (E ? EDIT_NOTE : '') +
       '<div class="bd-err" id="bdErr" hidden></div>';
-    var s = openSheet('🔒 Q&A 질문 쓰기', html,
+    var s = openSheet(E ? '🔒 질문 수정' : '🔒 Q&A 질문 쓰기', html,
       '<div class="ft-row"><button class="bd-btn" id="bdCancel" type="button">취소</button>' +
-      '<button class="bd-btn prm" id="bdSave" type="button">질문 올리기</button></div>');
+      '<button class="bd-btn prm" id="bdSave" type="button">' + (E ? '수정 저장' : '질문 올리기') + '</button></div>');
 
     $('#bdSecret', s).addEventListener('click', function () {
       UI.w.secret = !UI.w.secret;
@@ -640,11 +661,23 @@
     var title = ($('#bdTitle', s).value || '').trim();
     var body = ($('#bdBody', s).value || '').trim();
     var author = ($('#bdAuthor', s).value || '').trim() || '학생';
+    saveMemName(author);
     var pin = ($('#bdPinNew', s) ? $('#bdPinNew', s).value || '' : '').replace(/\D/g, '');
     function bad(m) { err.textContent = m; err.hidden = false; }
     if (!title) return bad('제목을 적어 주세요');
     if (!body) return bad('내용을 적어 주세요');
     if (UI.w.secret && pin.length !== 4) return bad('비밀번호 숫자 4자리를 정해 주세요');
+    var E = UI.edit;
+    if (E) {
+      var id = E.id;
+      Store.touch(id, function (q) {
+        q.author = author; q.title = title; q.body = body;
+        q.secret = !!UI.w.secret; q.pin = UI.w.secret ? pin : '';
+      });
+      closeSheet(true); setTab('qa'); markSeen(id);
+      toast('✏️ 질문을 고쳤어요'); showPost(Store.get(id));
+      return;
+    }
     var p = {
       id: uid('p'), board: 'qa', ts: Date.now(), author: author, title: title, body: body,
       secret: !!UI.w.secret, pin: UI.w.secret ? pin : '', likes: [], comments: []
@@ -655,22 +688,29 @@
     showPost(Store.get(p.id));
   }
 
-  function writeFb() {
+  function writeFb(E) {
+    var sel = (E && E.cat) || UI.w.cat || 'rec';
     var chips = '<div class="bd-chips" id="bdCats">' + CATS.map(function (c) {
-      return '<button class="bd-chip' + (c.id === 'rec' ? ' on' : '') + '" type="button" data-c="' + c.id + '">' +
+      return '<button class="bd-chip' + (c.id === sel ? ' on' : '') + '" type="button" data-c="' + c.id + '">' +
         c.em + ' ' + esc(c.nm) + '</button>';
     }).join('') + '</div>';
+    var aud = '';
+    if (E && E.audio) {
+      aud = audBlockHtml(E.audio, E.audio.kind === 'mic' ? '🎤 올린 녹음' : '🎵 캐릭터 보이스');
+    } else aud = recBlockHtml();
     var html = '<div class="bd-f"><label>어떤 이야기인가요?</label>' + chips + '</div>' +
-      nameField() + titleField('예: 오늘 “밤편지” 한 소절 녹음했어요') +
+      nameField(E ? E.author : '') + titleField('예: 오늘 “밤편지” 한 소절 녹음했어요', E ? E.title : '') +
       '<div class="bd-f"><label for="bdBody">내용</label>' +
-      '<textarea class="bd-ta" id="bdBody" maxlength="1200" placeholder="연습 기록·고민·팁 무엇이든 좋아요."></textarea></div>' +
-      '<div class="bd-f"><label>🎙 녹음 (선택)</label>' + recBlockHtml() + '</div>' +
+      '<textarea class="bd-ta" id="bdBody" maxlength="1200" placeholder="연습 기록·고민·팁 무엇이든 좋아요.">' +
+      esc(E ? E.body : '') + '</textarea></div>' +
+      '<div class="bd-f"><label>🎙 녹음 (선택)</label><div id="bdSrcBox">' + aud + '</div></div>' +
+      (E ? EDIT_NOTE : '') +
       '<div class="bd-err" id="bdErr" hidden></div>';
-    var s = openSheet('🤝 피드백 글쓰기', html,
+    var s = openSheet(E ? '🤝 피드백 글 수정' : '🤝 피드백 글쓰기', html,
       '<div class="ft-row"><button class="bd-btn" id="bdCancel" type="button">취소</button>' +
-      '<button class="bd-btn prm" id="bdSave" type="button">올리기</button></div>');
+      '<button class="bd-btn prm" id="bdSave" type="button">' + (E ? '수정 저장' : '올리기') + '</button></div>');
     wireCats(s);
-    wireRec(s);
+    if (E && E.audio) wireAud(s); else wireRec(s);
     $('#bdCancel', s).addEventListener('click', function () { closeSheet(); });
     $('#bdSave', s).addEventListener('click', function () {
       var err = $('#bdErr', s);
@@ -678,6 +718,16 @@
       var body = ($('#bdBody', s).value || '').trim();
       var author = ($('#bdAuthor', s).value || '').trim() || '학생'; saveMemName(author);
       if (!title) { err.textContent = '제목을 적어 주세요'; err.hidden = false; return; }
+      var ed = UI.edit;
+      if (ed) {
+        var id = ed.id;
+        Store.touch(id, function (q) {
+          q.cat = UI.w.cat; q.author = author; q.title = title; q.body = body;
+          q.audio = UI.w.audio || null;
+        });
+        closeSheet(true); setTab('fb'); toast('✏️ 글을 고쳤어요');
+        return;
+      }
       var p = {
         id: uid('p'), board: 'fb', cat: UI.w.cat, ts: Date.now(), author: author, title: title, body: body,
         likes: [], comments: [], audio: UI.w.audio || null
@@ -687,26 +737,36 @@
     });
   }
 
-  function writeSh() {
+  function writeSh(E) {
     var grid = '<div class="bd-chr" id="bdChr">' + CHARS.map(function (c) {
       return '<button class="c' + (c[0] === UI.w.char ? ' on' : '') + '" type="button" data-c="' + c[0] + '">' +
         '<img src="' + esc(charImg(c[0])) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + esc(charImgFallback(c[0])) + '\'">' +
         '<span>' + esc(c[1]) + '</span></button>';
     }).join('') + '</div>';
+    var cur = UI.w.audio;
+    var mode = cur ? cur.kind : 'mic';
+    var box = '';
+    var note = '최대 30초 · 동영상 없이 목소리만 올라가요.';
+    if (cur) {
+      box = audBlockHtml(cur, cur.kind === 'mic' ? '🎤 내 녹음' : charOf(UI.w.char).nm + ' · ' + demoVoice(UI.w.char).nm);
+      note = '지금 올린 목소리예요. 다른 목소리로 바꾸려면 위에서 다시 골라 주세요.';
+    } else box = recBlockHtml();
     var html = '<div class="bd-f"><label>캐릭터</label>' + grid + '</div>' +
       '<div class="bd-f"><label>🎧 목소리</label>' +
       '<div class="bd-chips" id="bdSrc">' +
-      '<button class="bd-chip on" type="button" data-s="mic">🎤 직접 녹음</button>' +
-      '<button class="bd-chip" type="button" data-s="demo">🎵 캐릭터 보이스</button></div>' +
-      '<div id="bdSrcBox">' + recBlockHtml() + '</div>' +
-      '<p class="bd-note-in" id="bdSrcNote">최대 30초 · 동영상 없이 목소리만 올라가요.</p></div>' +
-      nameField() + titleField('예: 나기 — 밤편지 한 소절') +
+      '<button class="bd-chip' + (mode === 'mic' ? ' on' : '') + '" type="button" data-s="mic">🎤 직접 녹음</button>' +
+      '<button class="bd-chip' + (mode === 'demo' ? ' on' : '') + '" type="button" data-s="demo">🎵 캐릭터 보이스</button></div>' +
+      '<div id="bdSrcBox">' + box + '</div>' +
+      '<p class="bd-note-in" id="bdSrcNote">' + note + '</p></div>' +
+      nameField(E ? E.author : '') + titleField('예: 나기 — 밤편지 한 소절', E ? E.title : '') +
       '<div class="bd-f"><label for="bdBody">한 줄 소개</label>' +
-      '<input class="bd-in" id="bdBody" type="text" maxlength="120" placeholder="듣는 사람에게 한마디"></div>' +
+      '<input class="bd-in" id="bdBody" type="text" maxlength="120" value="' + esc(E ? E.body : '') +
+      '" placeholder="듣는 사람에게 한마디"></div>' +
+      (E ? EDIT_NOTE : '') +
       '<div class="bd-err" id="bdErr" hidden></div>';
-    var s = openSheet('🎬 쇼츠 올리기', html,
+    var s = openSheet(E ? '🎬 쇼츠 수정' : '🎬 쇼츠 올리기', html,
       '<div class="ft-row"><button class="bd-btn" id="bdCancel" type="button">취소</button>' +
-      '<button class="bd-btn prm" id="bdSave" type="button">쇼츠 올리기</button></div>');
+      '<button class="bd-btn prm" id="bdSave" type="button">' + (E ? '수정 저장' : '쇼츠 올리기') + '</button></div>');
 
     $('#bdChr', s).addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.c') : null; if (!b) return;
@@ -714,9 +774,7 @@
       $$('#bdChr .c', s).forEach(function (x) { x.classList.toggle('on', x === b); });
       if (!UI.w.audio || UI.w.audio.kind === 'demo') setSrc('demo');
     });
-    var srcMode = 'mic';
     function setSrc(m) {
-      srcMode = m;
       $$('#bdSrc .bd-chip', s).forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-s') === m); });
       if (m === 'mic') {
         $('#bdSrcBox', s).innerHTML = recBlockHtml();
@@ -735,7 +793,7 @@
       var b = e.target.closest ? e.target.closest('.bd-chip') : null; if (!b) return;
       setSrc(b.getAttribute('data-s'));
     });
-    wireRec(s);
+    if (cur) wireAud(s); else wireRec(s);
     $('#bdCancel', s).addEventListener('click', function () { closeSheet(); });
     $('#bdSave', s).addEventListener('click', function () {
       var err = $('#bdErr', s);
@@ -744,11 +802,21 @@
       var author = ($('#bdAuthor', s).value || '').trim() || '학생'; saveMemName(author);
       if (!title) { err.textContent = '제목을 적어 주세요'; err.hidden = false; return; }
       if (!UI.w.audio) { err.textContent = '먼저 목소리를 녹음하거나 캐릭터 보이스를 골라 주세요'; err.hidden = false; return; }
+      var ed = UI.edit;
+      if (ed) {
+        var id = ed.id;
+        Store.touch(id, function (q) {
+          q.char = UI.w.char; q.charName = charOf(UI.w.char).nm;
+          q.author = author; q.title = title; q.body = body; q.audio = UI.w.audio;
+        });
+        closeSheet(true); setTab('sh'); toast('✏️ 쇼츠를 고쳤어요');
+        return;
+      }
       var p = {
         id: uid('p'), board: 'sh', ts: Date.now(), author: author, title: title, body: body,
         char: UI.w.char, charName: charOf(UI.w.char).nm, audio: UI.w.audio, likes: [], comments: []
       };
-      Store.add(p);
+      Store.add(p); markMine(p.id);
       closeSheet(true); setTab('sh'); toast('🎬 쇼츠를 올렸어요');
     });
   }
@@ -1059,7 +1127,7 @@
 
   window.YHBoard = {
     open: open, close: close, backToList: backToList, backToPost: backToPost,
-    setTab: setTab, openPost: openPost, play: playShorts, store: Store,
+    setTab: setTab, openPost: openPost, play: playShorts, store: Store, edit: openEdit,
     tab: function () { return UI.tab; }
   };
 })();
