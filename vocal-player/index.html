@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.62-2026-12-10-vibrato-voice-song">
-<meta name="app-build" content="v8.62-2026-12-10-vibrato-voice-song">
+<meta name="build" content="v8.63-2026-12-10-nagi-ebi-ai-loops-group-stage">
+<meta name="app-build" content="v8.63-2026-12-10-nagi-ebi-ai-loops-group-stage">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2432,14 +2432,16 @@ html[data-theme="light"] .dlv9-stage{
 .dlv9-stage:after{content:""; position:absolute; left:50%; bottom:5%; width:78%; height:13px;
   transform:translateX(-50%); border-radius:50%;
   background:radial-gradient(closest-side, rgba(244,214,143,.5), rgba(244,214,143,0) 74%); pointer-events:none}
-.dlv9-char{position:relative; z-index:2; height:100%; width:100%; display:flex; align-items:flex-end; justify-content:center}
+.dlv9-char{position:relative; z-index:2; height:100%; width:100%; display:flex; align-items:flex-end; justify-content:center;
+  padding-bottom:var(--v863lift, 0px)}
+/* v8.63 — 아래 안내 띠 높이(--v863lift)만큼 캐릭터를 띄워 발목이 가리지 않게 (띠가 없으면 0px) */
 .dlv9-char img{height:94%; width:auto; max-width:none; object-fit:contain; object-position:bottom;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.55)); transform-origin:50% 100%}
 html[data-theme="light"] .dlv9-char img{filter:drop-shadow(0 10px 16px rgba(80,50,140,.28))}
 /* v8.30 — 무대 표정 컷(윙크·미소) : 같은 자리에 겹쳐 0.3s 크로스페이드로 갈아입힌다 */
 .exprcut{position:absolute; opacity:0; max-width:none; width:auto; pointer-events:none; z-index:3;
   transition:opacity .3s ease}
-.dlv9-char .exprcut{left:50%; bottom:0; height:94%; transform:translateX(-50%);
+.dlv9-char .exprcut{left:50%; bottom:var(--v863lift, 0px); height:94%; transform:translateX(-50%);
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
 .v9n-main .exprcut{left:50%; bottom:58px; height:64%; transform:translateX(-50%)}
 html[data-theme="light"] .dlv9-char .exprcut{filter:drop-shadow(0 10px 16px rgba(80,50,140,.28))}
@@ -2448,8 +2450,8 @@ html[data-theme="light"] .dlv9-char .exprcut{filter:drop-shadow(0 10px 16px rgba
   display:none; pointer-events:none; z-index:2; background:transparent;
   -webkit-mask-image:radial-gradient(72% 62% at 50% 46%, #000 60%, rgba(0,0,0,0) 100%);
   mask-image:radial-gradient(72% 62% at 50% 46%, #000 60%, rgba(0,0,0,0) 100%)}
-.dlv9-char .loopvid{bottom:0; height:94%}
-.v9n-main .loopvid{bottom:58px; height:64%}
+.dlv9-char .loopvid{bottom:var(--v863lift, 0px); height:calc(100% - var(--v863lift, 0px))}
+.v9n-main .loopvid{bottom:58px; height:70%}
 .loopvid.on{display:block}
 .dlv9-char.has-loop>img#dlV9Face,.v9n-main.has-loop>img#v9nFace{opacity:0}
 @media (prefers-reduced-motion: reduce){
@@ -8226,7 +8228,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.62</span>
+      <span class="buildtag" id="buildTag">v8.63</span>
     </div>
   </header>
 
@@ -8682,7 +8684,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.62 · 🎢 비브라토 시범 음원(직선음·속도·하나 둘 셋 넷) · 🎙️ 목소리 저장 · 🎼 작곡 3·4단계(가이드 보컬·화음·믹스·WAV/MP3) · 🎵 내 곡 무대 배경음</div>
+    <div class="hm-foot">v8.63 · 🎬 나기·이비 실제 AI 노래·춤 루프(발끝·머리 여백) · 💜💗 스페셜 보이·걸그룹 전용 무대 복원</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -28156,7 +28158,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var host = stageHosts()[0];
     if (!host) { LOOP.reason = 'no-stage'; return false; }
     var v = document.createElement('video');
-    v.className = 'loopvid'; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    /* v8.63 — 알파 WebM 은 진짜 투명 영상이라 가장자리 페이드 마스크를 걸지 않는다
+       (마스크가 위·아래를 흐리게 해 머리끝·발목이 잘린 것처럼 보였다) */
+    v.className = 'loopvid' + (/\.webm($|\?)/.test(src) ? ' alpha' : '');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
     v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
     v.addEventListener('error', function () { loopOff('video-error'); });
@@ -28190,7 +28195,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var ent = LOOP_VIDEO[id];
       var one = (ent && ent.mp4 && !alphaVideoOK() && host.id !== 'hmLead') ? ent.mp4 : srcs[0];
       var v = document.createElement('video');
-      v.className = 'loopvid'; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.className = 'loopvid' + (/\.webm($|\?)/.test(one) ? ' alpha' : ''); v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
       v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
       v.addEventListener('error', function () { if (v.parentNode) v.parentNode.removeChild(v); host.classList.remove('has-loop'); });
@@ -34821,10 +34826,9 @@ document.addEventListener('click', function (e) {
     /* v8.54 — 여자 쿼카(미키·미니처럼 커플 듀엣) · 눈사람 탈 쿼카 */
     { id: 'quokkaf', name: '쿼카 리아 Quokka Lia', tag: '여자 쿼카 · 커플 듀엣',  img: 'img/singers/quokkaf.webp' },
     { id: 'snowquokka', name: '눈쿼카 Snowy', tag: '눈사람 탈 · 겨울 노래',  img: 'img/singers/snowquokka.webp' },
-    /* v8.61 — 보라·실버 아이돌 「이비」 + 스페셜 4인조 그룹(무대 배경 → 캐릭터로) */
-    { id: 'ebi', name: '이비 Ebi', tag: '보라·실버 아이돌', img: 'img/singers/ebi.webp' },
-    { id: 'girlgroup', name: '스페셜 걸그룹', tag: '4인조 칼군무 · 걸그룹', img: 'img/singers/girlgroup.webp' },
-    { id: 'boygroup', name: '스페셜 보이그룹', tag: '4인조 칼군무 · 보이그룹', img: 'img/singers/boygroup.webp' }
+    /* v8.61 — 보라·실버 아이돌 「이비」 (v8.63 — 이비는 정현호 님 원본 그림으로 교체) */
+    { id: 'ebi', name: '이비 Ebi', tag: '보라·실버 아이돌', img: 'img/singers/ebi.webp' }
+    /* v8.63 — 스페셜 그룹은 다시 「전용 무대」다(캐릭터 목록에서 뺀다). */
   ];
   /* v8.7 — 예전에 저장된 동물 아바타(호랑이 포함)는 모두 이든으로 잇는다 */
   var ALIAS = {
@@ -34844,8 +34848,8 @@ document.addEventListener('click', function (e) {
   /* v8.38 — 캐릭터 고르기 카드에서는 살짝 웃는 표정 컷을 보여 준다 */
   function chrImgSmile(id, cls) {
     var c = charOf(id);
-    return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="img/singers/' + id + '-smile.webp?v=853"' +
-      ' srcset="img/singers/' + id + '-smile@2x.webp?v=853 2x" alt="' + esc(c.name) + '" decoding="async"></span>';
+    return '<span class="chr' + (cls ? ' ' + cls : '') + '"><img src="img/singers/' + id + '-smile.webp?v=863"' +
+      ' srcset="img/singers/' + id + '-smile@2x.webp?v=863 2x" alt="' + esc(c.name) + '" decoding="async"></span>';
   }
 
   /* 🎸 밴드 멤버 5명 */
@@ -35040,6 +35044,11 @@ document.addEventListener('click', function (e) {
       DB.active = raw.active || '';
       DB.list = raw.list.filter(function (p) { return p && p.id && p.name; });
       DB.data = (raw.data && typeof raw.data === 'object') ? raw.data : {};
+      /* v8.63 — v8.61에서 「캐릭터」로 고를 수 있던 스페셜 그룹은 다시 전용 무대다.
+         그 캐릭터를 고른 프로필은 이든으로 되돌리고, 고른 무대는 그룹 무대로 옮겨 준다. */
+      DB.list.forEach(function (p) {
+        if (p.av === 'girlgroup' || p.av === 'boygroup') p.av = 'eden';
+      });
     }
   } catch (e) { /* noop */ }
   function saveDB() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* noop */ } }
@@ -35245,7 +35254,16 @@ document.addEventListener('click', function (e) {
       fit: { s: 0.20, x: 50, y: 64 },
       close: { s: 1.55, head: 8, bg: 'img/stages/mars-close.webp', bgS: 1.0 },
       drone: { img: 'img/stages/mars-drone.webp', s: 0.12, x: 50, y: 66 } },
-    /* v8.61 — 스페셜 그룹은 무대 배경이 아니라 「캐릭터」로 옮겼다 (CHAR 목록의 girlgroup·boygroup) */
+    /* v8.63 — 🎬 스페셜 그룹 무대 복원(v8.57 그대로): 네 명이 한 화면에서 추는 통짜 AI 영상 한 개.
+       이 무대에서는 카메라 줌·배경 사진·조명을 얹지 않는다(영상이 곧 무대). */
+    { id: 'boygroup', em: '💜', name: '스페셜 보이그룹', price: 200, sp: 'boy',
+      d: '4인조 칼군무 · 통짜 무대 영상', img: 'img/stages/boygroup.webp', plain: true,
+      fit: { s: 0.9, x: 50, y: 90 },
+      drone: { img: 'img/stages/boygroup.webp', s: 0.9, x: 50, y: 90 } },
+    { id: 'girlgroup', em: '💗', name: '스페셜 걸그룹', price: 200, sp: 'girl',
+      d: '4인조 칼군무 · 통짜 무대 영상', img: 'img/stages/girlgroup.webp', plain: true,
+      fit: { s: 0.9, x: 50, y: 90 },
+      drone: { img: 'img/stages/girlgroup.webp', s: 0.9, x: 50, y: 90 } }
   ];
   var LIGHT_LIST = [
     { id: 'basic', em: '💡', name: '기본 조명', price: 0, d: '따뜻한 연습실 불빛', cls: 'l-basic' },
@@ -35283,6 +35301,19 @@ document.addEventListener('click', function (e) {
     SDB.eq.members = SDB.eq.members.filter(function (id) {
       return SDB.own.member.indexOf(id) >= 0 || (SHOP_UNLOCK_ALL && !!findIn(BAND, id));
     });
+    /* v8.63 — v8.61에서 「캐릭터」로 고를 수 있던 스페셜 그룹: 캐릭터 선택은 이든으로 되돌리고,
+       그 그룹은 「전용 무대」로 옮겨 준다(고른 사람이 그대로 그 무대에 서 있게). */
+    try {
+      var d9m = JSON.parse(localStorage.getItem('yhDailyV9') || '{}');
+      var cid9 = (d9m && d9m.char) || localStorage.getItem('yhCharId') || '';
+      if (cid9 === 'girlgroup' || cid9 === 'boygroup') {
+        if (SDB.own.stage.indexOf(cid9) < 0) SDB.own.stage.push(cid9);
+        SDB.eq.stage = cid9;
+        if (d9m && d9m.char) { d9m.char = 'eden'; localStorage.setItem('yhDailyV9', JSON.stringify(d9m)); }
+        localStorage.setItem('yhCharId', 'eden');
+        try { localStorage.setItem(SHOP_KEY, JSON.stringify(SDB)); } catch (e2) { /* noop */ }
+      }
+    } catch (e3) { /* noop */ }
   })();
   function saveShop() { try { localStorage.setItem(SHOP_KEY, JSON.stringify(SDB)); } catch (e) { /* noop */ } }
 
@@ -35302,8 +35333,6 @@ document.addEventListener('click', function (e) {
     return false;
   }
   function stageDef() {
-    /* v8.61 — 예전에 고른 스페셜 그룹 무대는 이제 캐릭터다 → 연남동으로 되돌린다 */
-    if (SDB.eq.stage === 'girlgroup' || SDB.eq.stage === 'boygroup') SDB.eq.stage = 'yeonnam';
     return findIn(STAGE_LIST, SDB.eq.stage) || STAGE_LIST[0];
   }
   function lightDef() { return findIn(LIGHT_LIST, SDB.eq.light) || LIGHT_LIST[0]; }
@@ -35396,7 +35425,7 @@ document.addEventListener('click', function (e) {
     el.id = 'chrPick'; el.className = 'cpick-mask';
     el.innerHTML = '<div class="cpick-card" role="dialog" aria-modal="true" aria-label="' + esc(c.name) + ' 미리보기">' +
       '<div class="cpick-hd"><b>🎤 ' + esc(c.name) + '</b><button class="cpick-x" type="button" aria-label="닫기">✕</button></div>' +
-      '<div class="cpick-pic"><img src="img/singers/' + cid + '-smile.webp?v=853" srcset="img/singers/' + cid + '-smile@2x.webp?v=853 2x" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체"><i aria-hidden="true"></i></div>' +
+      '<div class="cpick-pic"><img src="img/singers/' + cid + '-smile.webp?v=863" srcset="img/singers/' + cid + '-smile@2x.webp?v=863 2x" data-pk="' + cid + '" alt="' + esc(c.name) + ' 상체"><i aria-hidden="true"></i></div>' +
       '<div class="cpick-tx"><b>' + esc(c.name) + '</b><span>' + esc(c.tag) + '</span>' +
         (st ? '<em>' + st.flag + ' ' + st.nat + ' · ' + st.age + ' · ' + st.from + '</em><p>' + st.pos + '</p><p class="ln">“' + st.line + '”</p>' : '') +
       '</div>' +
@@ -41072,7 +41101,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
   .v9n-start{min-height:46px; margin:0 9px 8px; font-size:14px; letter-spacing:-.03em}
   .v9n-face{height:65%; bottom:62px}
   .v9n-main .exprcut{height:65%; bottom:62px}
-  .v9n-main .loopvid{height:65%; bottom:62px}
+  .v9n-main .loopvid{height:70%; bottom:62px}
   .v9n-main::after{bottom:72px}
   .v9n-zoom{bottom:76px}
 
@@ -41162,6 +41191,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v862-vibrato.js?v=862a"></script>
 <script src="js/v862-voice.js?v=862a"></script>
 <script src="js/v862-home.js?v=862a"></script>
+<script src="js/v863.js?v=863a"></script>
 </body>
 </html>
 
