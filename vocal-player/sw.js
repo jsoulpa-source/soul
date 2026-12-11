@@ -1,10 +1,10 @@
-/* 연호 스튜디오 — 서비스워커 (v8.84 · 🎀 루미 C안 전신·표정·루프 · 캐릭터 여백/키 · 듀엣 '가까이' 중앙 정렬 · 🐱 미코 머리 흰 구멍 정리)
+/* 연호 스튜디오 — 서비스워커 (v8.85 · 🎤 4동굴 순수/믹스 소리만 · 🎹 화음 성질만 · 🥁 리듬 7문제(5~7 랩 훈련소 인라인) · 📒 오답 노트 · 3D 큐브 결과지 · 피치 노트 30초·핀치 줌)
    (v8.83까지: 🎨 그래피티 모드·골목길 무대 · 🦭 하프물범 · 🥁 크림 아이보리 악보 · 🏅 100% 축하 · 한 곡 반복 아이콘 · 녹음실 ON/OFF)
    (v8.82까지: ⚙ 설정(옵션) · 🎉 고득점 폭죽·팡파레 · 🎨 스튜디오 꾸미기 · 🫧 발성·공명 · 음각·양각 아이콘 · 🎤 나나세 새 보이스)
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.84-2026-12-12-lumi-c-cheer-duet-center-miko-clear';
+const CACHE = 'yh-studio-v8.85-2026-12-12-daily-vocal-4cave-chord-quality-rhythm7-notebook';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -211,7 +211,7 @@ const CLIPS = ['audio/singer-clips.js', 'audio/ui-sfx.js',
   'audio/chime-major-vibraphone.mp3', 'audio/chime-major-acoustic.mp3', 'audio/jeondoo-flat.mp3',
   'js/us-map-paths.js', 'css/v858.css', 'js/v858.js',
   /* v8.58 — 손본 스크립트는 쿼리 버전을 올려 기기 캐시도 새로 받게 (처럼 ?v=858) */
-  'js/v845-real.js', 'js/v846.js?v=876e', 'js/v851.js',
+  'js/v845-real.js', 'js/v846.js?v=876e', 'js/v851.js?v=885a',
   /* v8.61 — 새 개편 UI/동작 */
   'css/v861.css', 'js/v861.js', 'js/v861-lyrics.js',
   /* v8.62 — 비브라토 시범 음원 18종 · 목소리 저장 · 작곡 3·4단계 · 내 곡 배경음 · MP3 인코더 */
@@ -315,6 +315,8 @@ const V883 = [
    (그림 안 투명 여백이 넉넉해 머리·손·폼폼이 가장자리에 닿지 않는다) */
 const V884 = [
   'css/v884.css?v=884a',
+  'css/v885.css?v=885a',
+  'js/v885.js?v=885a',
   'img/singers/ebi.webp',
   'img/singers/ebi@2x.webp',
   'img/singers/ebi-smile.webp',

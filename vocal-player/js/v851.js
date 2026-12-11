@@ -16,7 +16,9 @@
   'use strict';
   if (window.YHPitch) return;
 
-  var MAXSEC = 10;                 /* 한 번에 담는 길이 */
+  var MAXSEC = 30;                 /* v8.85 — 10초 → 30초 */
+  /* v8.85 — 보이는 구간(줌). 두 손가락 핀치로 3~30초 사이를 오간다 */
+  var VISZ = { span: 30, start: 0, pinch: false };
   /* v8.55 — 인식 음역대 50Hz ~ 6,500Hz.
      · 66~93Hz 초저음(다양한소리.m4a)과 5,600Hz 초고음까지 잡는다.
      · 낮은 음은 4분의 1로 줄인 신호에서, 높은 음은 원래 속도에서 잰다(두 번 잼). */
@@ -440,8 +442,12 @@
   }
   function xOf(t, dur, now, live) {
     var plotW = W - GUT - 4;
-    if (!live) return GUT + (dur > 0 ? clamp(t / dur, 0, 1) : 0) * plotW;
-    return GUT + (1 - clamp((now - t) / MAXSEC, 0, 1)) * plotW;
+    var span = Math.max(0.6, Math.min(VISZ.span, Math.max(0.6, (live ? MAXSEC : (dur || 1)))));
+    if (!live) {
+      var s0 = clamp(VISZ.start, 0, Math.max(0, (dur || 0) - span));
+      return GUT + (span > 0 ? clamp((t - s0) / span, 0, 1) : 0) * plotW;
+    }
+    return GUT + (1 - clamp((now - t) / span, 0, 1)) * plotW;
   }
   /* v8.62 — 찍힌 음 하나를 집어 내는 계산 (그리기와 터치가 같은 값을 쓴다) */
   function plotGeo() {
@@ -474,8 +480,12 @@
   function tOf(x, dur, now, live) {
     var plotW = Math.max(1, W - GUT - 4);
     var k = clamp((x - GUT) / plotW, 0, 1);
-    if (!live) return k * dur;
-    return clamp(now - (1 - k) * MAXSEC, 0, now);
+    var span = Math.max(0.6, Math.min(VISZ.span, Math.max(0.6, (live ? MAXSEC : (dur || 1)))));
+    if (!live) {
+      var s0 = clamp(VISZ.start, 0, Math.max(0, (dur || 0) - span));
+      return clamp(s0 + k * span, 0, dur || 0);
+    }
+    return clamp(now - (1 - k) * span, 0, now);
   }
 
   function draw() {
@@ -520,8 +530,11 @@
     /* 시간 눈금 */
     g.textAlign = 'center'; g.textBaseline = 'top';
     g.font = '700 8px system-ui,-apple-system,Pretendard,sans-serif';
-    var step = live ? 1 : (dur > 5 ? 1 : 0.5);
-    for (var tt = 0; tt <= (live ? MAXSEC : dur) + 0.001; tt += step) {
+    var visSpan = Math.max(0.6, Math.min(VISZ.span, Math.max(0.6, (live ? MAXSEC : (dur || 1)))));
+    var step = visSpan > 18 ? 5 : (visSpan > 8 ? 1 : (visSpan > 3.5 ? 0.5 : 0.25));
+    var tA = live ? Math.max(0, now - visSpan) : clamp(VISZ.start, 0, Math.max(0, dur - visSpan));
+    var tB = live ? now : Math.min(dur, tA + visSpan);
+    for (var tt = Math.ceil(tA / step) * step; tt <= tB + 0.001; tt += step) {
       var xx = xOf(tt, dur, now, live);
       if (xx < GUT + 1 || xx > W - 1) continue;
       g.strokeStyle = pal.grid; g.globalAlpha = 0.45; g.lineWidth = 0.6;
@@ -914,6 +927,7 @@
       S.cursor = 0; S.pinT = null; S.lastFrameT = -9; S.lastMid = 0; S.selSeg = null;
       S.st = 'rec';
       S.range = { lo: 52, hi: 76 };
+      VISZ.span = MAXSEC; VISZ.start = 0;
       startCapture();
       paintControls();
       setStatus('🎤 듣는 중 — 소리를 내 보세요');
@@ -945,7 +959,7 @@
     stopAllVoices();
     paintControls();
     if (S.st === 'review') {
-      setStatus(auto ? '⏹ 10초 가득 — 이제 타임라인을 톡 누르면 그 순간이 다시 들려요'
+      setStatus(auto ? '⏹ 30초 가득 — 이제 타임라인을 톡 누르면 그 순간이 다시 들려요'
         : '👆 타임라인을 톡 누르면 그 순간 내 목소리가 다시 들려요');
     } else {
       setStatus('▶ 시작을 누르면 내 소리가 흐르기 시작해요');
@@ -955,8 +969,16 @@
   function toggleRec() {
     if (S.st === 'rec') { stopRec(false); return; }
     if (S.st === 'paused') { resumeRec(); return; }
+    /* v8.85 — 이미 담아 둔 소리가 있으면 먼저 물어본다 (취소 / 확인) */
+    if (S.take && curDur() > 0.15) { askNew(); return; }
     startRec();
   }
+  function askNew() {
+    var box = $('#ptAsk');
+    if (!box) { startRec(); return; }
+    box.hidden = false;
+  }
+  function closeAsk() { var b = $('#ptAsk'); if (b) b.hidden = true; }
   function toggleAllPlay() {
     if (PLAY.on) { stopPlayback(); paintControls(); draw(); return; }
     if (S.st === 'rec' || S.st === 'paused') return;
@@ -991,7 +1013,7 @@
       b.setAttribute('aria-pressed', S.st === 'rec' ? 'true' : 'false');
     }
     var dur = curDur();
-    if (tm) tm.textContent = dur > 0 ? dur.toFixed(1) + '초 / 10초' : '0.0초 / 10초';
+    if (tm) tm.textContent = dur > 0 ? dur.toFixed(1) + '초 / 30초' : '0.0초 / 30초';
     if (all) {
       var can = (S.st === 'review' || (S.st === 'paused' && !!S.take)) && dur > 0.2 && !!S.take;
       all.disabled = !can;
@@ -999,6 +1021,7 @@
       all.classList.toggle('is-on', PLAY.on);
     }
     if (hint) hint.hidden = !(S.st === 'idle');
+    try { paintZoom(VISZ.span); } catch (e) { /* noop */ }
   }
 
   /* ---------------- 그리기 루프 ---------------- */
@@ -1012,7 +1035,7 @@
       var tm = $('#ptTime');
       if (tm) {
         var dd = curDur();
-        tm.textContent = dd > 0 ? dd.toFixed(1) + '초 / 10초' : '0.0초 / 10초';
+        tm.textContent = dd > 0 ? dd.toFixed(1) + '초 / 30초' : '0.0초 / 30초';
       }
     }
     if (PLAY.on && AC) {
@@ -1057,7 +1080,7 @@
         '<div class="pt-top">' +
           '<button class="pt-pill" id="ptBack" type="button">← 자유 연습실</button>' +
           '<div class="pt-ttl"><b>🎹 피치 노트 &amp; 건반</b><span>내 소리가 어느 음인지 — 흐르는 타임라인과 건반으로</span></div>' +
-          '<span class="pt-badge" aria-hidden="true">10초</span>' +
+          '<span class="pt-badge" aria-hidden="true">30초</span>' +
         '</div>' +
 
         '<div class="pt-mon">' +
@@ -1072,11 +1095,12 @@
           '<div class="pt-status" id="ptStatus">▶ 시작을 누르면 내 소리가 흐르기 시작해요</div>' +
           '<div class="pt-cvwrap"><canvas id="ptCv" aria-label="피치 타임라인"></canvas>' +
             '<div class="pt-cvhint" id="ptCvHint">🎤 눌러서 시작</div>' +
+            '<span class="pt-zoom" id="ptZoom" aria-live="polite">🔍 30초 구간</span>' +
           '</div>' +
           '<div class="pt-ctl">' +
             '<button class="pt-main" id="ptRec" type="button">🎤 ▶ 시작</button>' +
             '<button class="pt-play" id="ptAll" type="button" disabled>▶ 전체 듣기</button>' +
-            '<span class="pt-time" id="ptTime">0.0초 / 10초</span>' +
+            '<span class="pt-time" id="ptTime">0.0초 / 30초</span>' +
           '</div>' +
         '</div>' +
 
@@ -1091,6 +1115,16 @@
             '<span class="pt-octlbl" id="ptOctLbl">1옥~2옥</span>' +
           '</div>' +
           '<div class="pt-kscroll" id="ptKScroll"><div class="pt-keys" id="ptKeys"></div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pt-ask" id="ptAsk" hidden>' +
+        '<div class="pt-ask-card" role="dialog" aria-modal="true" aria-label="다시 시작 확인">' +
+          '<b>다시 하시겠습니까?</b>' +
+          '<p>지금 담아 둔 소리가 지워지고 <b>처음부터</b> 다시 시작해요.</p>' +
+          '<div class="pt-ask-btns">' +
+            '<button class="pt-ask-no" id="ptAskNo" type="button">취소</button>' +
+            '<button class="pt-ask-yes" id="ptAskYes" type="button">확인</button>' +
+          '</div>' +
         '</div>' +
       '</div>' +
     '</section>';
@@ -1109,9 +1143,107 @@
     t._t = setTimeout(function () { t.classList.remove('on'); }, 2300);
   }
 
+
+  /* ---------------- v8.85 · 줌(두 손가락) · 구간 이동 ---------------- */
+  function spanLabel(sp) {
+    return sp >= 25 ? '30초 구간' : (sp >= 8 ? Math.round(sp) + '초 구간' : sp.toFixed(1) + '초 구간');
+  }
+  function paintZoom(sp) {
+    var el = $('#ptZoom');
+    if (!el) return;
+    var z = MAXSEC / Math.max(0.6, sp);
+    el.textContent = (z > 1.05 ? '🔍 ×' + z.toFixed(1) + ' · ' : '🔍 ') + spanLabel(sp);
+    el.classList.toggle('on', z > 1.05);
+  }
+  function setSpan(sp, anchorT) {
+    var dur = curDur();
+    var maxS = Math.max(0.6, Math.min(MAXSEC, Math.max(MAXSEC, dur || MAXSEC)));
+    sp = clamp(sp, 0.8, Math.max(0.8, dur > 0.8 ? Math.min(MAXSEC, dur) : MAXSEC));
+    var live = (S.st === 'rec' || S.st === 'paused');
+    if (!live) {
+      var a = anchorT == null ? (VISZ.start + VISZ.span / 2) : anchorT;
+      VISZ.span = sp;
+      VISZ.start = clamp(a - sp / 2, 0, Math.max(0, (dur || 0) - sp));
+    } else {
+      VISZ.span = sp;
+      VISZ.start = 0;
+    }
+    paintZoom(VISZ.span);
+    draw();
+  }
+  function wireZoom(cv) {
+    var pt = {};            /* 지금 닿아 있는 손가락 */
+    var st = { d0: 0, span0: 30, x0: 0, start0: 0, panning: false };
+    function dist() {
+      var ids = Object.keys(pt);
+      if (ids.length < 2) return 0;
+      var a = pt[ids[0]], b = pt[ids[1]];
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+    function midX() {
+      var ids = Object.keys(pt);
+      if (ids.length < 2) return 0;
+      var a = pt[ids[0]], b = pt[ids[1]];
+      return (a.x + b.x) / 2;
+    }
+    cv.addEventListener('pointerdown', function (e) {
+      pt[e.pointerId] = { x: e.clientX, y: e.clientY };
+      st.panning = false;
+      if (Object.keys(pt).length === 2) {
+        VISZ.pinch = true;
+        st.d0 = dist(); st.span0 = VISZ.span; st.start0 = VISZ.start;
+      } else if (Object.keys(pt).length === 1 && VISZ.span < MAXSEC - 0.2 && S.st !== 'rec') {
+        st.x0 = e.clientX; st.start0 = VISZ.start; st.panning = true;
+      }
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!pt[e.pointerId]) return;
+      pt[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var n = Object.keys(pt).length;
+      if (n >= 2) {
+        var d = dist();
+        if (st.d0 > 4) {
+          var k = st.d0 / Math.max(4, d);
+          var sp = clamp(st.span0 * k, 1.2, MAXSEC);
+          var live = (S.st === 'rec' || S.st === 'paused');
+          VISZ.span = sp;
+          if (!live) VISZ.start = clamp(st.start0 + (st.span0 - sp) / 2, 0, Math.max(0, curDur() - sp));
+          paintZoom(sp); draw();
+        }
+        if (e.cancelable) e.preventDefault();
+      } else if (st.panning) {
+        var w = Math.max(1, W - GUT - 4);
+        var dt = (e.clientX - st.x0) / w * VISZ.span;
+        VISZ.start = clamp(st.start0 - dt, 0, Math.max(0, curDur() - VISZ.span));
+        draw();
+      }
+    });
+    function up(e) {
+      delete pt[e.pointerId];
+      if (Object.keys(pt).length < 2) VISZ.pinch = false;
+      if (!Object.keys(pt).length) st.panning = false;
+    }
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+    cv.addEventListener('pointerleave', up);
+    /* 휠 · 트랙패드 핀치 (ctrl+wheel) */
+    cv.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey && Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      var k = e.ctrlKey ? Math.exp(e.deltaY / 180) : (e.deltaY > 0 ? 1.15 : 0.87);
+      setSpan(VISZ.span * k);
+    }, { passive: false });
+    /* 두 번 톡 → 30초 전체로 */
+    cv.addEventListener('dblclick', function () { setSpan(MAXSEC); });
+  }
+
   function wire() {
     var rec = $('#ptRec'), all = $('#ptAll'), back = $('#ptBack');
     if (rec) rec.addEventListener('click', toggleRec);
+    var an = $('#ptAskNo'), ay = $('#ptAskYes'), ask = $('#ptAsk');
+    if (an) an.addEventListener('click', closeAsk);
+    if (ay) ay.addEventListener('click', function () { closeAsk(); startRec(); });
+    if (ask) ask.addEventListener('click', function (e) { if (e.target === ask) closeAsk(); });
     if (all) all.addEventListener('click', toggleAllPlay);
     if (back) back.addEventListener('click', close);
 
@@ -1119,8 +1251,11 @@
     if (cv) {
       cv.addEventListener('pointerdown', function (e) {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (VISZ.pinch) return;
         onCanvasTap(e);
       });
+      /* v8.85 — 두 손가락 핀치 줌(3~30초) · 한 손가락 드래그로 구간 이동 · 휠 줌 */
+      wireZoom(cv);
     }
 
     var host = $('#ptKeys');
