@@ -7,7 +7,11 @@
   ③ 듀엣 '가까이'·'완전 가까이'에서 두 사람이 좌우로 밀려 잘림 → 가운데로
   ④ 캐릭터 선택 → 카드로 넘어갈 때 '스튜디오 꾸미기' 화면이 번쩍임
   ⑤ 미코 쌍둥이 머리 고리 안에 갇힌 흰 배경 제거(흰 스타킹·부츠·셔츠는 보존)
+- 배포: main `0ef54fa` → 보정 `8b31d62` / gh-pages `be35f76` → 보정 `864a852` · 라이브 `https://jsoulpa-source.github.io/soul/vocal-player/`
 - 새 파일: `css/v884.css` · `img/singers/ebi-face.webp`(+`lumi-face.webp`)
+- 검수(라이브 · Playwright 390×844): `v8.84` 확인 · 새 에셋 27/27 HTTP 200 · console error 0 · pageerror 0
+  스크린샷 `downloads/v884-live/`: `m-01-lumi-home.png` · `m-02-lumi-card.png` · `m-03-lumi-close.png` ·
+  `m-04-duet-lumi-nagi-close2.png` · `m-05-miko-close2.png` · `m-06-duet-quokkaf-snow.png`
 
 ## 1. 루미 C안 (정현호 님 확정안)
 - `images` 로 C안 얼굴·머리(갈색 단발 + 라벤더 리본 핀)·라벤더/화이트 치어리더복·라벤더 폼폼을 그대로 이어
@@ -40,3 +44,8 @@
   흰 스타킹·부츠·셔츠·코트는 손대지 않았다(주변 밑그림·피부색이라 판정에서 제외).
 - 표정 컷(`miko-smile`·`miko-wink`)에 있던 **검은 얼룩**(예전 합성 사고)도 같은 자리의 기본 그림 픽셀로 복구.
 - 루프 `miko-loop.webm` 152프레임 모두 같은 처리 후 재인코딩.
+
+### 배포 뒤 발견해 고친 것
+- v8.80 에서 이비→루미로 이름만 바꾸면서 옛 `img/motion/ebi-loop.webm`(흰 보디슈트 옛 이비)이 저장소에 남아 있었다.
+  `js/v864-ui.js`·`js/v874.js`·`js/v875.js` 는 `img/motion/<id>-loop.webm` 로 영상을 찾기 때문에,
+  '가까이' 화면과 일부 카드가 **옛 이비**를 보여 주고 있었다 → 새 루미 루프를 `ebi-loop.webm`·`ebi-loop.mp4` 로도 넣어 해결.
