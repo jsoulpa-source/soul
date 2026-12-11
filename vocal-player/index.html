@@ -30969,10 +30969,85 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (q && q.__cave) return v885CaveHtml(q);
     return _v885QHtml(q);
   };
+  /* v8.85 — 음정: 기준음(벨·패드) → 0.8초 쉼 → 문제음/멜로디(피아노) */
+  function v885Bell(midi, at, dur) {
+    var c = actx(); if (!c) return;
+    var t = c.currentTime + at;
+    [[1, 'sine', 0.2], [2, 'sine', 0.05], [3, 'triangle', 0.02]].forEach(function (h) {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = h[1]; o.frequency.value = freqOf(midi) * h[0];
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(h[2], t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      v885Track(o);
+      try { o.start(t); o.stop(t + dur + 0.04); } catch (e) { /* noop */ }
+    });
+  }
+  function v885Piano(midi, at, dur) {
+    var c = actx(); if (!c) return;
+    var t = c.currentTime + at;
+    [[1, 'triangle', 0.24], [2, 'sine', 0.07], [4, 'sine', 0.02]].forEach(function (h) {
+      var o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter();
+      o.type = h[1]; o.frequency.value = freqOf(midi) * h[0];
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(h[2], t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      lp.type = 'lowpass'; lp.frequency.value = 5200;
+      o.connect(g); g.connect(lp); lp.connect(c.destination);
+      v885Track(o);
+      try { o.start(t); o.stop(t + dur + 0.04); } catch (e) { /* noop */ }
+    });
+  }
+  function v885Badge(txt) {
+    var el = $('#v885LBadge');
+    if (!el) return;
+    if (!txt) { el.classList.remove('on', 'mel'); return; }
+    el.classList.add('on');
+    el.classList.toggle('mel', txt !== '기준음');
+    el.innerHTML = '<i>' + (txt === '기준음' ? '🔔' : '🎹') + '</i><b>' + txt + '</b>';
+  }
+  function v885PitchPlay(q) {
+    var c = actx(); if (!c || !q) return false;
+    v885Stop();
+    var seq = (q.seq && q.seq.length) ? q.seq : [q.midi == null ? 60 : q.midi];
+    v885Bell(60, 0.06, 0.9);
+    v885Badge('기준음');
+    var start2 = 0.06 + 0.9 + 0.8;              /* 기준음 → 0.8초 쉼 → 문제 */
+    seq.forEach(function (m, i) { v885Piano(m, start2 + i * 0.62, 0.78); });
+    clearTimeout(V885A.bg);
+    V885A.bg = setTimeout(function () { v885Badge('멜로디'); }, Math.round(start2 * 1000) - 40);
+    V885A.bg2 = setTimeout(function () { v885Badge(''); }, Math.round((start2 + seq.length * 0.62 + 0.5) * 1000));
+    var nt = $('#qzNote');
+    if (nt) nt.innerHTML = '🔔 <b>기준음</b> → (0.8초) → 🎹 <b>' + (q.type === 'melody' ? '멜로디' : '문제음') + '</b>';
+    return true;
+  }
   var _v885PlayQ = playQuestion;
   playQuestion = function (q, free) {
     if (q && q.__cave) return v885PlayCave(q, free);
+    if (q && q.axis === 'pitch' && (q.type === 'name' || q.type === 'melody' || q.type === 'sing')) {
+      if (!free) q.listens = (+q.listens || 0) + 1;
+      return v885PitchPlay(q);
+    }
     return _v885PlayQ(q, free);
+  };
+  /* 음정 화면에 기준음/멜로디 배지 */
+  var _v885RenderQ = renderQuestion;
+  renderQuestion = function (q) {
+    _v885RenderQ(q);
+    try {
+      if (q && q.axis === 'pitch') {
+        var qz = $('#dlV9Body .qz');
+        if (qz && !qz.querySelector('#v885LBadge')) {
+          var b = document.createElement('div');
+          b.id = 'v885LBadge';
+          b.className = 'v885-lbadge';
+          b.setAttribute('aria-live', 'polite');
+          b.innerHTML = '<i>🔔</i><b>기준음</b>';
+          qz.insertBefore(b, qz.firstChild.nextSibling || qz.firstChild);
+        }
+      }
+    } catch (e) { /* noop */ }
   };
   var _v885RevMark = revMark;
   revMark = function (q, ok) {
