@@ -1,7 +1,7 @@
 /* 연호 스튜디오 — 서비스워커 (v8.79 · 🥁 박자 싱크(터치 타임스탬프·자동 보정) · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.79-2026-12-11-tap-sync-daily7-rap-loop-vibrato';
+const CACHE = 'yh-studio-v8.80-2026-12-11-lumi-rap-graffiti-map-pins';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -284,6 +284,28 @@ const V878 = [
   'audio/bgm/girlgroup-bgm.mp3'
 ];
 
+/* v8.80 · 치어리더 「루미 Lumi」 (표정 컷 6종 · 새 루프 영상) + 새 화면/스크립트 */
+const V880 = [
+  'img/singers/lumi.webp',
+  'img/singers/lumi-smile.webp',
+  'img/singers/lumi-wink.webp',
+  'img/singers/lumi@2x.webp',
+  'img/singers/lumi-smile@2x.webp',
+  'img/singers/lumi-wink@2x.webp',
+  /* 저장 ID 가 ebi 인 곳(쇼츠 얼굴·선택 카드)도 같은 그림을 쓴다 */
+  'img/singers/ebi.webp',
+  'img/singers/ebi-smile.webp',
+  'img/singers/ebi-wink.webp',
+  'css/v880.css?v=880a',
+  'js/v880.js?v=880a',
+  'js/v846.js?v=880a',
+  'js/v874.js?v=880a',
+  'js/v875.js?v=880a',
+  'js/v838.js?v=880a',
+  'img/motion/lumi-loop.webm',
+  'img/stages/girlgroup.webp'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -320,7 +342,8 @@ const STAGES = [
   'img/stages/mars-close.webp',
   /* v8.57 — 스페셜 보이·걸그룹 무대 썸네일 */
   'img/stages/boygroup.webp',
-  'img/stages/girlgroup.webp'
+  'img/stages/girlgroup.webp',
+  'img/stages/th/girlgroup.webp'
 ];
 
 self.addEventListener('install', function (e) {
@@ -329,7 +352,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }

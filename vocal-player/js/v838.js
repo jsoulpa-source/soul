@@ -25,7 +25,7 @@
     crt: 'img/motion/crt-loop.webm', gumiho: 'img/motion/gumiho-loop.webm',
     dokkaebi: 'img/motion/dokkaebi-loop.webm',
     /* v8.73 — CHAR 25명 전원 반영 (이비·아리·쿼카 리아·눈쿼카가 빠져 있었다) */
-    ebi: 'img/motion/ebi-loop.webm', roa2: 'img/motion/roa2-loop.webm',
+    ebi: 'img/motion/lumi-loop.webm?v=880', roa2: 'img/motion/roa2-loop.webm',
     quokkaf: 'img/motion/quokkaf-loop.webm', snowquokka: 'img/motion/snowquokka-loop.webm'
   };
   /* v8.73 — mp4 대체본이 아직 없는 5명 (알파 webm 만) */
