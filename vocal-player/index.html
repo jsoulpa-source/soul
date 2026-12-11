@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.80-2026-12-11-lumi-rap-graffiti-map-pins">
+<meta name="build" content="v8.81-2026-12-11-nanase-feet-picker-profile">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.80</span>
+      <span class="buildtag" id="buildTag">v8.81</span>
     </div>
   </header>
 
@@ -36501,7 +36501,21 @@ document.addEventListener('click', function (e) {
     el.addEventListener('click', function (e) { if (e.target === el) close(); });
     el.querySelector('.cpick-x').addEventListener('click', close);
     el.querySelector('.cpick-cancel').addEventListener('click', close);
-    el.querySelector('.cpick-ok').addEventListener('click', function () { setChar(cid); close(); });
+    /* v8.81 — 「이 캐릭터로」를 누르면 곧바로 내 프로필로 (민정 님 요청)
+       예전: 캐릭터를 확정해도 캐릭터 바꾸기 창이 그대로 남아, OK 를 한 번 더 눌러야
+       프로필로 갔다. 이제는 카드·캐릭터 창을 함께 닫고 바로 프로필로 돌아간다.
+       (듀엣 2장 카드의 「이 듀엣으로」 동작은 그대로 — v8.73) */
+    el.querySelector('.cpick-ok').addEventListener('click', function () {
+      var nm = charOf(cid) ? charOf(cid).name : cid;
+      close();
+      try { if (window.YHModal) YHModal.close(); } catch (e) { /* noop */ }
+      setChar(cid);
+      toast('🎤 ' + nm + ' — 내 프로필로');
+      setTimeout(function () {
+        try { if (window.YHProfile && YHProfile.open) YHProfile.open(); } catch (e) { /* noop */ }
+        try { if (window.YH_DUET && YH_DUET.refresh) YH_DUET.refresh(); } catch (e) { /* noop */ }
+      }, 240);
+    });
   }
 
   /* ==================================================================
@@ -42544,8 +42558,8 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <link rel="stylesheet" href="css/v876.css?v=876c">
 <script src="js/v876.js?v=878a"></script>
 <!-- v8.77 — 🎨 캐릭터 발끝 바닥 정렬 · 로아·쿼카 리아·눈쿼카·아리 잘림 보완 · 나나세/홍총망총/이비 EVIE · 기본 캐릭터 연남동 호랭이 · 🥁 랩 박자 훈련소 힙합 그래피티 스킨 -->
-<link rel="stylesheet" href="css/v877.css?v=878a">
-<script src="js/v877.js?v=877a"></script>
+<link rel="stylesheet" href="css/v877.css?v=881a">
+<script src="js/v877.js?v=881a"></script>
 <!-- v8.78 — 🎬 듀엣 미리보기 잔상 제거 · 🔁 듀엣 버튼은 0/2부터 · 🔊 걸그룹 무대 소리(따로 뽑은 비트) · 🎤 일반 캐릭터 선택 시 스페셜 무대 해제 · ✂️ 쿼카 리아·눈쿼카·아리 잘림 복구 · ⏹ 화음 및 기교 정지 + 화면 이동 시 즉시 정지 -->
 <link rel="stylesheet" href="css/v878.css?v=878a">
 <script src="js/v878.js?v=878a"></script>

@@ -19,9 +19,17 @@
 .pf-fig[data-foot] {
   translate: 0 var(--fy, 0%);
 }
-/* 발밑 그림자도 함께 내려간다 */
-.pf-lead[data-foot]::after,
-.duet-slot[data-foot]::after { translate: 0 var(--fy, 0%); }
+/* v8.81 — 발끝 보정은 «영상 속 사람»에게만: 그림자(::after)는 무대 바닥에 그대로 두고
+   루프 영상만 내려, 발끝이 그림자 위에 딱 닿게 한다.
+   (v8.77~v8.80 은 판을 통째로 내려 그림자까지 함께 내려갔다 → 틈이 그대로 남았다)
+   · 정지 그림(.webp)은 아래 여백이 0.2~0.6%뿐이라 보정하지 않는다(움직임을 끈 기기에서 그림이 잠기지 않게) */
+.pf-lead[data-foot] > video,
+.dlv9-char[data-foot] > video,
+.v9n-main[data-foot] > video,
+.duet-slot[data-foot] > video,
+.pf-fig[data-foot] > video {
+  translate: 0 var(--fyv, 0%);
+}
 
 /* 듀엣 — 옆으로 넓은 캐릭터(쿼카·미코·홍총망총)가 슬롯 밖으로 잘리지 않게 */
 .duet-slot { contain: layout style !important; }
