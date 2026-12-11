@@ -62,6 +62,10 @@ html[data-theme="light"] .v886-rig::before{mix-blend-mode:normal; opacity:.6}
   filter:blur(2.6px); opacity:0; transition:opacity .75s ease;
   mix-blend-mode:screen}
 .v886-pair.on .v886-beam{opacity:1}
+/* 빛줄기 가운데 — 심지처럼 밝은 한 줄 (부피감) */
+.v886-beam::after{content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(255,246,222,.55) 0%, rgba(255,232,186,.14) 42%, rgba(255,226,176,0) 88%);
+  clip-path:polygon(47.6% 0, 52.4% 0, 78% 100%, 22% 100%); filter:blur(1.4px)}
 .v886-pair.up .v886-beam{background:linear-gradient(0deg,
     rgba(255,232,182,.55) 0%, rgba(255,206,132,.26) 40%, rgba(255,196,112,0) 92%)}
 /* 뒤 바닥 림라이트 — 캐릭터 뒤에서 올라와 머리·어깨를 살짝 태운다 */
@@ -214,7 +218,7 @@ html[data-theme="light"] .v886-mute{color:#7a5410; border-color:rgba(176,132,44,
   100%{opacity:0; transform:translateY(-64px) scale(1.06) rotate(10deg)}
 }
 /* 홈 무대 오른쪽 위 — 🏆 오늘 완료 · 🔥 N일 연속 (풀 밴드 단추 아래) */
-.v886-hbadge{position:absolute; top:7px; right:52px; z-index:6; display:inline-flex; align-items:center; gap:3px;
+.v886-hbadge{position:absolute; top:7px; right:56px; z-index:6; display:inline-flex; align-items:center; gap:3px;
   padding:2.5px 7px 2.5px 6px; border-radius:999px; pointer-events:none;
   font-size:8.5px; font-weight:900; letter-spacing:-.02em; white-space:nowrap;
   color:#fbeecb; background:linear-gradient(150deg,rgba(46,32,20,.78),rgba(24,16,10,.82));
