@@ -28887,7 +28887,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
     /* v8.58 — 5문제를 다 풀어도, 틀린 문제(복습)가 큐에 남아 있으면 계속 낸다.
        최대 10문제(5문제 + 5복습)까지. 3연속 오답으로 끊지 않는다. */
-    if (!Q.queue.length || Q.solved >= 10) { finishAxis(); return; }
+    if (!Q.queue.length || Q.solved >= (Q.cap || 10)) { finishAxis(); return; }
     var q = Q.queue.shift();
     Q.cur = q;
     renderQuestion(q);
@@ -30448,6 +30448,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* 세션 시작 — 복습이 있어도 ‘슬롯을 대체’할 뿐 9·10문제로 늘리지 않는다 */
   var _v885StartAxis = startAxis;
   startAxis = function (id) {
+    Q.__wrong = []; Q.__pass2 = false; Q.cap = (id === 'rhythm' ? 14 : 10);
     _v885StartAxis(id);
     if (id === 'rhythm') {
       var fresh = (Q.queue || []).filter(function (q) { return !q.__rev; });
@@ -30673,6 +30674,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var sk = $('#v885Skip');
       if (sk) sk.addEventListener('click', function () {
         v885Stop(); stopTapRun();
+        q.__skipW = true;
         q.score = 0; Q.scores.push(0); Q.solved++;
         afterAnswer(q, false);
         fb(false, 0, '스킵했어요', '괜찮아요 — 이 패턴은 <b>내일 다시</b> 나와요. 오늘은 여기까지만 하고 넘어갈게요.', q);
@@ -31027,7 +31029,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   var _v885Fb = fb;
   fb = function (ok, pts, title, body, q, retry) {
-    _v885Fb(ok, pts, title, body, q, retry);
+    /* v8.85 — 틀렸다고 같은 문제를 그 자리에서 또 내지 않는다.
+       한 바퀴 끝까지 → 틀린 문제만 마지막에 한 번 더 (말해보카 방식) */
+    _v885Fb(ok, pts, title, body, q, false);
     try {
       var cards = $$('#dlV9Body .qfb');
       var card = cards[cards.length - 1];
@@ -31069,17 +31073,47 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     hd.appendChild(b);
   }
   /* 다음 문제로 넘어갈 때 이 패치의 소리도 즉시 정지 */
+  function v885StartPass2() {
+    var list = (Q.__wrong || []).slice(), seen = {}, uniq = [];
+    list.forEach(function (q) {
+      var k = '';
+      try { k = revId(q); } catch (e) { k = (q.type || '') + (q.midi || '') + (q.rapId || '') + (q.root || ''); }
+      if (seen[k]) return;
+      seen[k] = 1; uniq.push(q);
+    });
+    uniq = uniq.slice(0, 5);                 /* 지치지 않게 최대 5문제 */
+    if (!uniq.length) return false;
+    uniq.forEach(function (q) {
+      q.__pass2 = true; q.__retry = false; q.__answered = false; q.__pick = null;
+      q.tries = 0; q.listens = 0; q.plays = 0; q.relisten = false;
+      q.__snapDone = true; q.__snap = null; q.__take = 0; q.__takeAcc = [];
+    });
+    Q.queue = uniq; Q.__pass2 = true;
+    Q.cap = Q.solved + uniq.length + 1;
+    try { toast('한 바퀴 끝! 틀린 ' + uniq.length + '문제만 다시 볼게요'); } catch (e) { /* noop */ }
+    return true;
+  }
   var _v885Next = nextQuestion;
   nextQuestion = function () {
     v885Stop();
     v885PadClose();
     var rb = $('#v885Rhy'); if (rb) rb.hidden = true;
+    /* v8.85 — 정해진 문제를 다 풀었으면, 틀린 것만 모아 한 번 더 */
+    if (Q.on && !Q.__noteMode && !Q.__pass2 && Q.queue && !Q.queue.length &&
+        (Q.__wrong || []).length) {
+      v885StartPass2();
+    }
     return _v885Next.apply(null, arguments);
   };
   /* 화음 정답/오답을 종류별로 기억 (약한 화음 우선 출제) */
   var _v885AfterAnswer = afterAnswer;
   afterAnswer = function (q, ok) {
     _v885AfterAnswer(q, ok);
+    /* v8.85 — 1바퀴에서 틀린 문제를 모아 둔다 (2차전 대상 · 스킵은 제외) */
+    if (!ok && q && !q.__pass2 && !q.__skipW && !Q.__noteMode) {
+      if (!Array.isArray(Q.__wrong)) Q.__wrong = [];
+      if (Q.__wrong.indexOf(q) < 0) Q.__wrong.push(q);
+    }
     if (q && q.axis === 'chord' && q.ctype) {
       v885ChordMark(q.ctype, ok);
       save();
