@@ -109,8 +109,8 @@ html[data-theme="vip"]:not(#vh817) .transport .tbtn.loop1.on{
     0 0 0 1.5px rgba(255,255,255,.10),
     0 0 8px 1px rgba(224,69,90,.55);
 }
-/* 비브라토 — 시작/정지 두 버튼을 하나의 녹음실 스위치로 (위쪽 중복 정지 제거) */
-#vbfStop{ display:none !important }
+/* 비브라토 — 시작/정지는 원래대로 두 버튼(녹음 중에는 정지만 보인다).
+   둘 다 녹음실 스위치 결로 맞춘다 */
 #vbfStart{
   position:relative; padding-left:26px !important;
   background:linear-gradient(180deg,#3a3339 0%,#241f26 62%,#1b171d 100%) !important;
@@ -123,17 +123,6 @@ html[data-theme="vip"]:not(#vh817) .transport .tbtn.loop1.on{
   background:radial-gradient(circle at 34% 30%, #d9d4d2 0 18%, #6b6360 70%);
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.6);
 }
-#vbfStart.rec-on{
-  color:#ffe9ec !important;
-  border-color:rgba(224,69,90,.42) !important;
-}
-#vbfStart.rec-on::before{
-  background:radial-gradient(circle at 34% 30%, #ffd7d7 0 18%, #e0455a 70%);
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.45), 0 0 10px 2px rgba(224,69,90,.6);
-  animation:v883Led 1.15s ease-in-out infinite;
-}
-@keyframes v883Led{ 0%,100%{ opacity:1 } 50%{ opacity:.45 } }
-@media (prefers-reduced-motion: reduce){ #vbfStart.rec-on::before{ animation:none } }
 
 
 /* --- 화음 및 기교: 파트마다 붙던 「정지」 줄은 지운다 (위쪽 스위치 하나로) --- */
@@ -168,6 +157,20 @@ html[data-theme="vip"]:not(#vh817) .transport .tbtn.loop1.on{
   color:#2a1d05 !important;
   background:linear-gradient(150deg,#fbe9b8,#e2bf6a 70%,#cfa64f) !important;
 }
+
+
+/* 녹음 중인 정지 버튼 — 램프가 빨갛게 살아 있다 */
+.vbf-btn.stop.rec-live{
+  border-color:rgba(224,69,90,.42) !important;
+  color:#ffe9ec !important;
+}
+.vbf-btn.stop.rec-live::before{
+  --led:#e0455a;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.45), 0 0 10px 2px rgba(224,69,90,.55);
+  animation:v883Led 1.15s ease-in-out infinite;
+}
+@keyframes v883Led{ 0%,100%{ opacity:1 } 50%{ opacity:.45 } }
+@media (prefers-reduced-motion: reduce){ .vbf-btn.stop.rec-live::before{ animation:none } }
 
 /* ==========================================================================
    ③ 그래피티 — 랩 박자 훈련소 벽 사진 · 랩 박자 아이콘
