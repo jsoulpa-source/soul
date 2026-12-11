@@ -31038,6 +31038,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (card) v885WireCard(card, q || Q.cur);
       if (q && q.axis === 'chord') v885AddChordPad(card, q);
       if (q && q.axis === 'rhythm') v885AddRhyPad(card, q);
+      if (q && q.axis === 'pitch') v885AddPitchPad(card, q);
     } catch (e) { /* noop */ }
   };
   var _v885FbQ = fbQ;
@@ -31061,8 +31062,96 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     b.addEventListener('click', function (e) { e.stopPropagation(); v885PadOpen(q); });
     hd.appendChild(b);
   }
-  function v885AddRhyPad(card, q) {
+  /* 🎵 다른 음정 들어보기 — 기준음(2옥 도) 대비 반음~옥타브 */
+  var V885_INT = [
+    { n: 1, nm: '반음' }, { n: 2, nm: '온음' }, { n: 3, nm: '단3도' }, { n: 4, nm: '장3도' },
+    { n: 5, nm: '완전4도' }, { n: 6, nm: '증4도' }, { n: 7, nm: '완전5도' }, { n: 8, nm: '단6도' },
+    { n: 9, nm: '장6도' }, { n: 10, nm: '단7도' }, { n: 11, nm: '장7도' }, { n: 12, nm: '옥타브' }
+  ];
+  function v885Tone(midi, at, dur, vol) {
+    var c = actx(); if (!c) return;
+    var t = c.currentTime + (at || 0.05);
+    [['triangle', 1, 0.2], ['sine', 2, 0.04]].forEach(function (h) {
+      var o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter();
+      o.type = h[0]; o.frequency.value = freqOf(midi) * h[1];
+      var amp = h[2] * (vol == null ? 1 : vol);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(amp, t + 0.015);
+      g.gain.setValueAtTime(amp * 0.85, t + dur * 0.6);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      lp.type = 'lowpass'; lp.frequency.value = 4200;
+      o.connect(g); g.connect(lp); lp.connect(c.destination);
+      v885Track(o);
+      try { o.start(t); o.stop(t + dur + 0.05); } catch (e) { /* noop */ }
+    });
+  }
+  function v885IntPlay(base, semi) {
+    v885Stop();
+    v885Tone(base, 0.04, 0.62, 1);
+    v885Tone(base + semi, 0.72, 0.95, 1);
+    v885Tone(base + semi, 0.72, 0.95, 0.5);
+  }
+  function v885PitchOpen(q) {
+    var box = $('#v885Pit');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'v885Pit';
+      box.className = 'v885-pad';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', '다른 음정 들어보기');
+      document.body.appendChild(box);
+    }
+    var base = 60;
+    var curSemi = 0;
+    try {
+      if (q && q.seq && q.seq.length > 1) curSemi = Math.abs(q.seq[1] - q.seq[0]);
+      else if (q && q.midi != null) curSemi = Math.abs(q.midi - 60);
+    } catch (e) { curSemi = 0; }
+    if (curSemi > 12) curSemi = curSemi % 12 || 12;
+    box.innerHTML = '<div class="v885-pad-card">' +
+      '<div class="v885-pad-hd"><b>🎵 다른 음정 들어보기</b>' +
+      '<button class="v885-pad-x" type="button" aria-label="닫기">✕</button></div>' +
+      '<div class="v885-pad-memo" id="v885PitMemo"></div>' +
+      '<div class="v885-pad-grid">' + V885_INT.map(function (it) {
+        return '<button class="v885-pad-k' + (it.n === curSemi ? ' on' : '') + '" type="button" data-int="' + it.n + '">' +
+          '<b>' + it.nm + '</b><span>도 → ' + v885H(nameOf(60 + it.n)) + '</span></button>';
+      }).join('') + '</div>' +
+      '<div class="v885-pad-ft">기준음(2옥 도)을 먼저 들려주고 그 음을 울려요 · 다른 패드를 누르면 바로 바뀌어요</div>' +
+      '</div>';
+    box.hidden = false;
+    var memo = box.querySelector('#v885PitMemo');
+    function paint(semi) {
+      var nm = (V885_INT.filter(function (x) { return x.n === semi; })[0] || {}).nm || '기준음';
+      if (memo) memo.innerHTML = '<b>' + v885H(nm) + '</b><span>' + v885H(nameOf(60)) + ' → ' +
+        v885H(nameOf(60 + semi)) + ' · ' + semi + '반음</span>';
+    }
+    paint(curSemi || 1);
+    box.querySelector('.v885-pad-x').addEventListener('click', function () { v885Stop(); box.hidden = true; });
+    Array.prototype.forEach.call(box.querySelectorAll('.v885-pad-k'), function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(box.querySelectorAll('.v885-pad-k'), function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        var semi = +b.getAttribute('data-int');
+        paint(semi);
+        v885IntPlay(base, semi);
+      });
+    });
+    box.addEventListener('click', function (e) { if (e.target === box) { v885Stop(); box.hidden = true; } });
+  }
+  function v885AddPitchPad(card, q) {
     if (!card) return;
+    var hd = card.querySelector('.qfb-h');
+    if (!hd || hd.querySelector('.v885-padbtn')) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'v885-padbtn pit';
+    b.innerHTML = '🎵 다른 음정 들어보기';
+    b.addEventListener('click', function (e) { e.stopPropagation(); v885PitchOpen(q); });
+    hd.appendChild(b);
+  }
+
+  function v885AddRhyPad(card, q) {    if (!card) return;
     var hd = card.querySelector('.qfb-h');
     if (!hd || hd.querySelector('.v885-padbtn')) return;
     var b = document.createElement('button');
