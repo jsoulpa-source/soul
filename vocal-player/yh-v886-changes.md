@@ -9,7 +9,7 @@
   ⑤ 홈 — 데일리 카드 금빛 ✓ 완료 인장, 무대 금빛 핀조명·음표, `🏆 오늘 완료 · 🔥 N일 연속`
 - 참고 그림: 이비가 보낸 `stage_lights_a.png`(마트 블랙 + 골드 핀조명 5쌍) · `stage_lights_concert_rig.png`(천장 2 + 좌우 대각 2 + 뒤 바닥 림 1 + 앞 풋라이트)
 - 새 파일: `css/v886.css` · `js/v886.js`
-- 배포: (아래 「배포·검수」에 기입)
+- 배포: main `deccbd1` / gh-pages `04108e9` (vocal-player 바이트 동일) · 라이브 `https://jsoulpa-source.github.io/soul/vocal-player/`
 
 ## 1. 데일리 무대 — 콘서트 조명 리그 5쌍(10등)
 - 무대 양식: **매트 블랙 배럴 + 골드 링** 조명 10개. 천장 조명 바(트러스)에 핀 2쌍,
@@ -45,4 +45,15 @@
 - 홈 무대 오른쪽 위 **`🏆 오늘 완료 · 🔥 N일 연속`** — `풀 밴드` 단추·카메라 단추와 겹치지 않게 그 줄 안쪽에 앉힌다.
 
 ## 배포·검수
-- (배포 후 기입)
+- 배포: main `deccbd1` → gh-pages `04108e9` · `git diff origin/main origin/gh-pages -- vocal-player` = 0줄(같은 바이트)
+- 라이브 검수(Playwright, `https://jsoulpa-source.github.io/soul/vocal-player/`):
+  - `v8.86` 확인(`#buildTag`) · **console error 0 · pageerror 0 · HTTP 4xx/5xx 0** (4회 로드)
+  - 390×844 폰(접은 화면) · 673×841 폴드(넓은 화면) 두 레이아웃 모두
+  - 축 상태별: 0축 → 조명 0쌍(등 10개 대기) · 3축 → 3쌍(빛줄기 6개) · 5축 → 5쌍(빛줄기 10개)
+  - 5축 완주: 배지 `🎵 라틴 · G` 표시 → 코드가 `G → Am → F → C` 로 실제로 바뀜 · 🔊/🔇 토글 동작 · 홈으로 나가면 소리 정지
+  - 홈: 데일리 카드 `✓ 완료` 인장+금테, 무대 금빛 핀조명·음표, `🏆 오늘 완료 · 🔥 N일 연속`(풀 밴드 단추와 3px 간격)
+  - 캐릭터: 데일리 무대에서 루프 영상 재생(paused=false) 확인
+  - 오답 노트: 5문제를 끝까지 풀자 `v886-foot/mist boost` 로 바뀌고 `yhV886.foot`=오늘 저장(로컬 검수)
+  - 성능: 피날레 켠 상태 rAF 평균 16.67ms(60fps) — 조명 켜기 전과 차이 없음
+  - 스크린샷 `downloads/v886-live/`: `m-full-01-home` · `m-full-02-stage` · `m-full-03-daily` · `m-full-04-finale` ·
+    `f-full-01~04` · `m-zero-01~03` · `f-three-01~03`
