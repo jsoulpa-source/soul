@@ -141,35 +141,17 @@
   }
 
   /* ======================================================================
-     ③ 비브라토 — 시작/정지 두 버튼 → 하나의 녹음실 ON/OFF 스위치
-        (#vbfStart 를 누르면 ON, 다시 누르면 정지. #vbfStop 은 숨긴다)
+     ③ 비브라토 — 시작/정지 버튼에 녹음실 램프가 켜지고 꺼진다
+        (v8.44 가 녹음 중에는 「시작」을 숨기고 「정지」를 보여 준다 → 그 결을 그대로 둔다)
      ====================================================================== */
   function wireVbf() {
     var iv = setInterval(function () {
-      var start = document.getElementById('vbfStart');
       var stop = document.getElementById('vbfStop');
-      if (!start || !stop) return;
-      if (!start.__v883) {
-        start.__v883 = 1;
-        start.addEventListener('click', function (e) {
-          if (!start.classList.contains('rec-on')) {
-            start.classList.add('rec-on');
-            start.textContent = '● REC ON';
-            return;
-          }
-          e.preventDefault(); e.stopPropagation();
-          start.classList.remove('rec-on');
-          start.textContent = '▶ 시작';
-          try { stop.click(); } catch (err) { /* noop */ }
-        }, true);
-      }
-      /* 채점이 끝나 저절로 멈추면 스위치도 OFF 로 */
-      if (stop.hidden && start.classList.contains('rec-on')) {
-        start.classList.remove('rec-on');
-        start.textContent = '▶ 시작';
-      }
+      if (!stop) return;
+      /* 정지가 보이면 = 녹음 중 → 램프를 켠다 */
+      stop.classList.toggle('rec-live', !stop.hidden);
       clearInterval(iv);
-      setTimeout(wireVbf, 4000);   /* 팝업이 닫혔다 다시 열려도 다시 연결 */
+      setTimeout(wireVbf, 4000);
     }, 700);
   }
 
