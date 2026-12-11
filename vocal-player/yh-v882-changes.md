@@ -1,7 +1,7 @@
 # 연호 스튜디오 v8.82 — ⚙ 설정(옵션) · 🎉 고득점 축하 · 🎨 스튜디오 꾸미기 · 🫧 발성·공명 · 음각·양각 아이콘
 
 - 기준: `v8.81` (main `c112560` / gh-pages `0ecfb53`) · 작업 범위: **`vocal-player/`만** (`yh-vocal-lab/` 손대지 않음)
-- 배포: main `4770476` / gh-pages `75b60c3` (같은 바이트) · 라이브 `https://jsoulpa-source.github.io/soul/vocal-player/`
+- 배포: main `9ff68c4` / gh-pages `69b7936` (앱 파일 같은 바이트 · 이 문서만 뒤따르는 커밋) · 라이브 `https://jsoulpa-source.github.io/soul/vocal-player/`
 - 요청: 정현호 님(@junghyeonho25) → 이비 경유 5건 (2026-12-12 04:01)
   1. `설정(옵션)` 메뉴 신설 + 아이폰 감성 음각·양각 톱니바퀴 아이콘
   2. 고득점(80~85% 이상) 축하 폭죽·팡파레 이펙트
