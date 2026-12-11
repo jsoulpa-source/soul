@@ -1,11 +1,14 @@
 /* ==========================================================================
    연호 스튜디오 v8.77 — 🎨 캐릭터 발끝 정렬 · 🥁 랩 박자 훈련소 그래피티 스킨
+   (v8.81 — 발끝 보정을 «사람»에게만 걸도록 고침 · 나나세가 공중에 떠 보이던 문제)
    --------------------------------------------------------------------------
    · 이 파일은 화면을 새로 그리지 않는다. 이미 있는 무대·카드에
      「발끝선」과 「질감·아이콘」만 덧입힌다. (랩 박자 훈련소의 94단계 로직은 건드리지 않음)
    · 캐릭터 발끝: 루프 영상 안에서 인물이 차지하는 아래 여백을 실측해
      모두 같은 바닥선(대부분 캐릭터가 서 있는 선)에 서게 맞춘다.
-     나나세(nagi) 영상은 아래 여백이 유독 커서 그만큼 내려 준다.
+   · v8.81: FOOT(--fy)는 무대 판(사람+그림자)을 통째로 내려 «무대 바닥선»에 맞추는 값,
+     FOOT_V(--fyv)는 그 위에서 «사람만» 더 내려 발끝이 발밑 그림자에 닿게 하는 값이다.
+     (v8.80까지는 판을 통째로 내려 그림자도 같이 내려가, 발끝과 그림자 사이 틈이 그대로 남았다)
    ========================================================================== */
 (function () {
   'use strict';
@@ -21,6 +24,15 @@
     nagi: 2.6, sera: 1.4, ebi: 1.2, eden: 1.0, seoyeon: 0.9, dokkaebi: 0.8,
     roa: 0.7, roa2: 0.5, crt: 0.4, nova: 0.3, gumiho: 0.3
   };
+  /* v8.81 — 루프 영상에서 인물 아래로 남는 여백(프레임 알파 실측 %)에서
+     「바닥선 위로 남길 0.3%」를 뺀 값. 그림(영상·정지 그림)에만 적용한다.
+     실측: 나나세 3.07%(루프마다 3.07~3.20) · 루미(ebi) 3.67% · 세라 1.83% · 이든 1.78%
+     · 연희·로아 1.5% · 도깨비 1.33% · 로아2 1.0% · 씨알티 0.93% · 노바·구미호 0.8% — 나머지는 0.8% 이하
+     (빛나는 구두처럼 밝은 캐릭터는 그림자에 조금 더 잠겨야 바닥에 붙어 보인다) */
+  var FOOT_V = {
+    nagi: 2.8, ebi: 3.4, sera: 1.5, eden: 1.5, seoyeon: 1.2, roa: 1.2,
+    dokkaebi: 1.0, roa2: 0.7, crt: 0.6, nova: 0.5, gumiho: 0.5
+  };
   function curId() {
     var m = document.getElementById('hmMascot');
     var src = (m && m.getAttribute('src')) || '';
@@ -34,8 +46,12 @@
     if (!el || !id) return;
     var dy = FOOT[id] || 0;
     var v = dy ? dy.toFixed(1) + '%' : '0%';
+    /* v8.81 — 사람만 내려 발끝을 그림자에 닿게 */
+    var dv = FOOT_V[id] || 0;
+    var vv = dv ? dv.toFixed(1) + '%' : '0%';
     if (el.getAttribute('data-foot') !== id) el.setAttribute('data-foot', id);
     if (el.style.getPropertyValue('--fy') !== v) el.style.setProperty('--fy', v);
+    if (el.style.getPropertyValue('--fyv') !== vv) el.style.setProperty('--fyv', vv);
   }
   function syncFeet() {
     var id = curId();
@@ -159,7 +175,7 @@
       if (r && !r.hidden) { if (!r.querySelector('.rg-wall')) dressRap(); }
     }, 2500);
   }
-  window.YH877 = { syncFeet: syncFeet, dress: dressRap, iconize: iconize, foot: FOOT };
+  window.YH877 = { syncFeet: syncFeet, dress: dressRap, iconize: iconize, foot: FOOT, footV: FOOT_V };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
