@@ -329,6 +329,8 @@ const V884 = [
   'img/singers/lumi-wink.webp',
   'img/singers/lumi-wink@2x.webp',
   'img/motion/lumi-loop.webm',
+  /* 같은 영상의 ebi-loop 사본 — 옛 경로(img/motion/ebi-loop)로 여는 화면도 새 루미가 나오게 */
+  'img/motion/ebi-loop.webm',
   'img/singers/quokka.webp',
   'img/singers/quokka@2x.webp',
   'img/singers/quokka-smile.webp',
