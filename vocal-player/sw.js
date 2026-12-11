@@ -1,9 +1,10 @@
-/* 연호 스튜디오 — 서비스워커 (v8.83 · 🎨 그래피티 모드·골목길 무대 · 🦭 하프물범 · 🥁 크림 아이보리 악보 · 🏅 100% 축하 · 한 곡 반복 아이콘 · 녹음실 ON/OFF)
+/* 연호 스튜디오 — 서비스워커 (v8.84 · 🎀 루미 C안 전신·표정·루프 · 캐릭터 여백/키 · 듀엣 '가까이' 중앙 정렬 · 🐱 미코 머리 흰 구멍 정리)
+   (v8.83까지: 🎨 그래피티 모드·골목길 무대 · 🦭 하프물범 · 🥁 크림 아이보리 악보 · 🏅 100% 축하 · 한 곡 반복 아이콘 · 녹음실 ON/OFF)
    (v8.82까지: ⚙ 설정(옵션) · 🎉 고득점 폭죽·팡파레 · 🎨 스튜디오 꾸미기 · 🫧 발성·공명 · 음각·양각 아이콘 · 🎤 나나세 새 보이스)
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.83-2026-12-13-graffiti-cream-notes-seal-100';
+const CACHE = 'yh-studio-v8.84-2026-12-12-lumi-c-cheer-duet-center-miko-clear';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -310,6 +311,48 @@ const V883 = [
   'img/stages/graffiti-drone.webp'
 ];
 
+/* v8.84 · 🎀 루미(구 이비) C안 — 전신·표정 컷·루프 새로 만듦 + 여백을 넣은 캐릭터들
+   (그림 안 투명 여백이 넉넉해 머리·손·폼폼이 가장자리에 닿지 않는다) */
+const V884 = [
+  'css/v884.css?v=884a',
+  'img/singers/ebi.webp',
+  'img/singers/ebi@2x.webp',
+  'img/singers/ebi-smile.webp',
+  'img/singers/ebi-smile@2x.webp',
+  'img/singers/ebi-wink.webp',
+  'img/singers/ebi-wink@2x.webp',
+  'img/singers/ebi-face.webp',
+  'img/singers/lumi.webp',
+  'img/singers/lumi@2x.webp',
+  'img/singers/lumi-smile.webp',
+  'img/singers/lumi-smile@2x.webp',
+  'img/singers/lumi-wink.webp',
+  'img/singers/lumi-wink@2x.webp',
+  'img/motion/lumi-loop.webm',
+  'img/singers/quokka.webp',
+  'img/singers/quokka@2x.webp',
+  'img/singers/quokka-smile.webp',
+  'img/singers/quokka-smile@2x.webp',
+  'img/singers/quokka-wink.webp',
+  'img/singers/quokkaf.webp',
+  'img/singers/quokkaf@2x.webp',
+  'img/singers/snowquokka.webp',
+  'img/singers/snowquokka@2x.webp',
+  'img/singers/seal.webp',
+  'img/singers/seal@2x.webp',
+  'img/motion/quokka-loop.webm',
+  'img/motion/quokkaf-loop.webm',
+  'img/motion/snowquokka-loop.webm',
+  'img/motion/seal-loop.webm',
+  'img/singers/miko.webp',
+  'img/singers/miko@2x.webp',
+  'img/singers/miko-smile.webp',
+  'img/singers/miko-smile@2x.webp',
+  'img/singers/miko-wink.webp',
+  'img/singers/miko-wink@2x.webp',
+  'img/motion/miko-loop.webm'
+];
+
 /* v8.80 · 치어리더 「루미 Lumi」 (표정 컷 6종 · 새 루프 영상) + 새 화면/스크립트 */
 const V880 = [
   'img/singers/lumi.webp',
@@ -378,7 +421,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }
