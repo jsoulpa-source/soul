@@ -22,7 +22,7 @@
      ====================================================================== */
   var FOOT = {
     nagi: 2.6, sera: 1.4, ebi: 1.2, eden: 1.0, seoyeon: 0.9, dokkaebi: 0.8,
-    roa: 0.7, roa2: 0.5, crt: 0.4, nova: 0.3, gumiho: 0.3
+    roa: 0.7, roa2: 0.5, crt: 0.4, nova: 0.3, gumiho: 0.3, seal: 0
   };
   /* v8.81 — 루프 영상에서 인물 아래로 남는 여백(프레임 알파 실측 %)에서
      「바닥선 위로 남길 0.3%」를 뺀 값. 그림(영상·정지 그림)에만 적용한다.
@@ -31,7 +31,9 @@
      (빛나는 구두처럼 밝은 캐릭터는 그림자에 조금 더 잠겨야 바닥에 붙어 보인다) */
   var FOOT_V = {
     nagi: 2.8, ebi: 3.4, sera: 1.5, eden: 1.5, seoyeon: 1.2, roa: 1.2,
-    dokkaebi: 1.0, roa2: 0.7, crt: 0.6, nova: 0.5, gumiho: 0.5
+    dokkaebi: 1.0, roa2: 0.7, crt: 0.6, nova: 0.5, gumiho: 0.5,
+    /* v8.83 — 하프물범 루프: 프레임 아래 여백 실측 1.48% → 0.3% 남기고 내림 */
+    seal: 1.2
   };
   function curId() {
     var m = document.getElementById('hmMascot');

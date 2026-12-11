@@ -1,8 +1,9 @@
-/* 연호 스튜디오 — 서비스워커 (v8.82 · ⚙ 설정(옵션) · 🎉 고득점 폭죽·팡파레 · 🎨 스튜디오 꾸미기 · 🫧 발성·공명 · 음각·양각 아이콘 · 🎤 나나세 새 보이스)
+/* 연호 스튜디오 — 서비스워커 (v8.83 · 🎨 그래피티 모드·골목길 무대 · 🦭 하프물범 · 🥁 크림 아이보리 악보 · 🏅 100% 축하 · 한 곡 반복 아이콘 · 녹음실 ON/OFF)
+   (v8.82까지: ⚙ 설정(옵션) · 🎉 고득점 폭죽·팡파레 · 🎨 스튜디오 꾸미기 · 🫧 발성·공명 · 음각·양각 아이콘 · 🎤 나나세 새 보이스)
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.82-2026-12-12-settings-confetti-studio-decor-resonance';
+const CACHE = 'yh-studio-v8.83-2026-12-13-graffiti-cream-notes-seal-100';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -292,6 +293,23 @@ const V882 = [
   'audio/voice/nagi.mp3?v=882'
 ];
 
+/* v8.83 · 🎨 그래피티 · 🦭 하프물범 · 크림 악보 · 100% 축하 */
+const V883 = [
+  'css/v883.css?v=883a',
+  'js/v883.js?v=883a',
+  'img/singers/seal.webp',
+  'img/singers/seal@2x.webp',
+  'img/singers/seal-smile.webp',
+  'img/singers/seal-smile@2x.webp',
+  'img/singers/seal-wink.webp',
+  'img/singers/seal-face.webp',
+  'img/motion/seal-loop.webm',
+  'img/graffiti/rap-wall.webp',
+  'img/graffiti/rap-icon.webp',
+  'img/stages/graffiti.webp',
+  'img/stages/graffiti-drone.webp'
+];
+
 /* v8.80 · 치어리더 「루미 Lumi」 (표정 컷 6종 · 새 루프 영상) + 새 화면/스크립트 */
 const V880 = [
   'img/singers/lumi.webp',
@@ -360,7 +378,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }
