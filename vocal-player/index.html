@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.85-2026-12-12-daily-vocal-4cave-chord-quality-rhythm7-notebook">
+<meta name="build" content="v8.86-2026-12-12-daily-stage-lights-finale-home-reward">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v8.85</span>
+      <span class="buildtag" id="buildTag">v8.86</span>
     </div>
   </header>
 
@@ -8699,7 +8699,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.85 · 🎤 4동굴 소리 · 🎹 화음 색깔 · 🥁 리듬 7문제 · 📒 오답 노트</div>
+    <div class="hm-foot">v8.86 · 🎛️ 무대 조명 5쌍 · 🎵 피날레 · 🏆 완료 보상</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -23349,6 +23349,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (o.xp && typeof o.xp === 'object') S.xp = o.xp;
       if (o.extra && typeof o.extra === 'object') S.extra = o.extra;   /* v8.47 — 축 추가 연습 완주 기록 */
       if (o.revLog && typeof o.revLog === 'object') S.revLog = o.revLog;
+      /* v8.86 — 📒 오답 노트도 다시 열 때 그대로 남는다 (예전엔 저장만 하고 읽지 않아 새로 열면 비었다) */
+      if (Array.isArray(o.v85note)) S.v85note = o.v85note.filter(function (it) { return it && it.id && it.axis; });
       S.startPop = typeof o.startPop === 'string' ? o.startPop : '';
       /* v8.29 — 예전 전역 레벨을 축별 레벨의 출발점으로 옮긴다(기존 사용자 난이도 유지) */
       if (!o.lvA || !Object.keys(o.lvA).length) {
@@ -24809,6 +24811,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     paintAxes();
     paintNarrow();
     updateStageMedia(charId());   /* v8.30 — 무대 표정 컷·루프 영상 */
+    /* v8.86 — 무대 조명 리그·홈 완료 보상이 이 시점에 다시 그린다 */
+    try { window.dispatchEvent(new CustomEvent('yh:daily-home')); } catch (e86) { /* noop */ }
 
     /* 무대 위 캐릭터는 오늘 가장 잘한 표정으로 */
     var face = $('#dlV9Face');
@@ -31551,6 +31555,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   finishAxis = function () {
     if (Q.__noteMode) {
       /* 오답 노트 연습은 오늘의 축 점수·로그를 건드리지 않는다 */
+      /* v8.86 — 5문제를 끝까지 풀었으면 앞바닥 풋라이트를 한 단계 따뜻하게 */
+      if ((Q.scores || []).length >= 5) {
+        try { window.dispatchEvent(new CustomEvent('yh:note-clear')); } catch (e86) { /* noop */ }
+      }
       Q.__noteMode = false;
       try { stopMic(true); } catch (e) { /* noop */ }
       setTimeout(function () { v885NoteOpen(); }, 60);
@@ -31597,6 +31605,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       });
     },
     statHtml: function () { return statHtml(); },
+    /* v8.86 — 검증·조명용: 오늘 5축 각각의 완료 여부 */
+    axesDone: function () { var o = {}; AX5.forEach(function (id) { o[id] = axisDone(id); }); return o; },
     badge: function () { return { lv: ($('#dlV9Lv') || {}).textContent, name: ($('#dlV9LvName') || {}).textContent }; },
     start: function (id) { startAxis(id || 'pitch'); },
     theory: function () { return !!$('#dlV9TheoryGo'); },
@@ -44103,6 +44113,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.85 — 🎤 4동굴 순수/믹스 소리만 · 🎹 화음 성질만 · 🥁 리듬 7문제(5~7 랩 훈련소) · 📒 오답 노트 · 3D 큐브 결과지 -->
 <link rel="stylesheet" href="css/v885.css?v=885a">
 <script src="js/v885.js?v=885a"></script>
+<!-- v8.86 — 🎛️ 데일리 무대 조명 5쌍(10등)·오답 노트 풋라이트 · 🎵 5축 피날레(장르 BPM·4마디 화음) · 🏆 홈 완료 보상 -->
+<link rel="stylesheet" href="css/v886.css?v=886a">
+<script src="js/v886.js?v=886a"></script>
 </body>
 </html>
 
