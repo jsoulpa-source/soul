@@ -1,7 +1,7 @@
 # 연호 스튜디오 v8.80 — UI · 루미 · 랩 박자 훈련소 · 만화 지도 개편 (vocal-player)
 
 - 기준: `v8.79` (main `3c67bbf` / gh-pages `f53b888`) · 작업 범위: `vocal-player/`만
-- 배포: main `…` / gh-pages `…` (같은 바이트) · 라이브 `https://jsoulpa-source.github.io/soul/vocal-player/`
+- 배포: main `c363e51` / gh-pages `a59ce60` (같은 바이트) · 라이브 `https://jsoulpa-source.github.io/soul/vocal-player/`
 
 ## 1. 🎢 비브라토 UI 2건
 - **점선 링**: `css/v880.css`가 `.v864-pop .v864-pop-stage`를 다시 세로 중앙 정렬로 되돌리고
