@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.82-2026-12-12-settings-confetti-studio-decor-resonance">
+<meta name="build" content="v8.83-2026-12-13-graffiti-cream-notes-seal-100">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v8.82</span>
+      <span class="buildtag" id="buildTag">v8.83</span>
     </div>
   </header>
 
@@ -8699,7 +8699,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.82 · ⚙ 설정(옵션) · 🎉 고득점 폭죽·팡파레 · 🎨 스튜디오 꾸미기 · 🫧 발성·공명</div>
+    <div class="hm-foot">v8.83 · 🎨 그래피티 모드·골목길 무대 · 🦭 하프물범 · 🥁 크림 악보 · 🏅 100% 축하</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -28332,6 +28332,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     ebi: { mp4: 'img/motion/lumi-loop.mp4', webm: 'img/motion/lumi-loop.webm' },
     /* v8.63 — v8.61 이비 춤 캐릭터를 「로아 Roa (댄서)」로 (위·좌우 여백 덧댄 루프) */
     roa2: { mp4: 'img/motion/roa2-loop.mp4', webm: 'img/motion/roa2-loop.webm' },
+    /* v8.83 — 🦭 하프물범: 알파 WebM 하나만 (사파리는 CSS 율동 + 정지 그림으로) */
+    seal: { webm: 'img/motion/seal-loop.webm' },
     girlgroup: { mp4: 'img/motion/girlgroup-loop.mp4', webm: 'img/motion/girlgroup-loop.webm' },
     boygroup:  { mp4: 'img/motion/boygroup-loop.mp4',  webm: 'img/motion/boygroup-loop.webm' }
   };
@@ -29972,10 +29974,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var tip = $('#dlV9Tip');
     if (!tip) return;
     if (!dayAllDone(todayKey())) return;
-    tip.innerHTML = '<span class="v858-tiplb">더 하고 싶으면</span>' +
-      AXES.filter(function (a) { return a.ready; }).map(function (a) {
+    tip.innerHTML = AXES.filter(function (a) { return a.ready; }).map(function (a) {
         return '<button class="v858-add" type="button" data-add-axis="' + a.id + '"' +
-          (axisDone(a.id) ? '' : ' data-new="1"') + '>★ 추가 ' + (a.shortName || a.name) + '</button>';
+          ' aria-label="★ 추가 ' + (a.shortName || a.name) + ' 연습"' +
+          (axisDone(a.id) ? '' : ' data-new="1"') + '>★ ' + (a.shortName || a.name) + '</button>';
       }).join('');
     if (!tip.__v858wire) {
       tip.__v858wire = 1;
@@ -30067,7 +30069,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         '<canvas class="v858-fwc" id="v858Fwc" aria-hidden="true"></canvas>' +
         '<div class="v858-in">' +
           '<span class="v858-k">🎉 오늘 5축 완주</span>' +
-          '<div class="v858-charbox">' + faceTag('wink', '', 'v858-face', '이든') + '</div>' +
+          '<div class="v858-charbox">' +
+            /* v8.83 — 캐릭터 뒤 반짝임(금빛 별가루 + 숨쉬는 후광) */
+            '<div class="v883-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+            faceTag('wink', '', 'v858-face', '이든') +
+          '</div>' +
+          /* v8.83 — 큰 금빛 100% 배지 (반짝이며 숫자가 올라간다) */
+          '<div class="v883-p100" id="v883P100" role="img" aria-label="오늘 미션 100퍼센트 완료">' +
+            '<b><span id="v883P100N">0</span><i>%</i></b><em>ALL CLEAR</em>' +
+          '</div>' +
           '<div class="v858-streak"><b id="v858Streak">0</b><span>일 연속</span></div>' +
           '<p class="v858-subtx">합계 <b>' + tot + '점</b> · 수고했어요!</p>' +
           '<div class="v858-addrow">' + adds + '</div>' +
@@ -30075,6 +30085,19 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         '</div>' +
       '</div>';
     box.hidden = false;
+    /* v8.83 — 「오늘도 끝!」 목소리 + 100% 숫자 올라가기 */
+    try { if (window.YH883 && window.YH883.sayTodayDone) window.YH883.sayTodayDone(); } catch (e) { /* noop */ }
+    (function () {
+      var el = document.getElementById('v883P100N');
+      if (!el) return;
+      var t0 = performance.now(), dur = 1100;
+      (function tick() {
+        var k = Math.min(1, (performance.now() - t0) / dur);
+        var e2 = 1 - Math.pow(1 - k, 3);
+        el.textContent = String(Math.round(100 * e2));
+        if (k < 1) requestAnimationFrame(tick);
+      })();
+    })();
     try { if (navigator.vibrate) navigator.vibrate([26, 40, 26, 40, 60]); } catch (e) { /* noop */ }
     chimeClear();
     setTimeout(function () { fireSfx(0.02); }, 260);
@@ -32343,7 +32366,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   var NOTE = (function () {
     var NS = 'http://www.w3.org/2000/svg';
     var W = 360, H = 84, STAFF = [20, 26, 32, 38, 44], MID = 32;
-    var X0 = 46, XEND = 350, STEM = 23;
+    var X0 = 46, XEND = 350, STEM = 20;   /* v8.83 — 기둥을 조금 짧게(깃발·붙임줄이 가사 줄을 가리지 않게) */
     function el(name, attrs) {
       var e = document.createElementNS(NS, name);
       if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
@@ -32357,6 +32380,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (dur >= 0.42) return 'e8';
       if (dur >= 0.19) return 's16';
       return 's32';
+    }
+    /* v8.83 — 8분음표 깃발. 가운데 줄에 놓인 음표는 기둥이 «아래»로 내려가고
+       깃발은 기둥 끝에서 오른쪽 위로 휘어 오른다(표준 악보 방향).
+       down = +1 이면 아래(기본), -1 이면 위. */
+    function flagPath(sx, tip, down) {
+      var d = (down == null ? 1 : down);
+      return 'M' + sx + ',' + tip +
+        ' C' + (sx + 6.2) + ',' + (tip - d * 1.8) + ' ' + (sx + 8.8) + ',' + (tip - d * 5.8) + ' ' + (sx + 7.2) + ',' + (tip - d * 10.8) +
+        ' L' + (sx + 4.9) + ',' + (tip - d * 9.9) +
+        ' C' + (sx + 6.5) + ',' + (tip - d * 6.2) + ' ' + (sx + 4.9) + ',' + (tip - d * 3.2) + ' ' + sx + ',' + (tip - d * 1.9) + ' Z';
     }
     function renderBar(bar, opts) {
       var o = opts || {}, pat = bar.pat, bi = bar.idx;
@@ -32388,10 +32421,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       rests.forEach(function (r) {
         var x = xOf(r.b) + (r.kind === 'q' ? 6 : 4);
         if (r.kind === 'q') {
-          svg.appendChild(el('path', { d: 'M' + (x - 1) + ',19.5 l5,3.6 -3.6,2.6 4.4,3.4 -3.6,2.8 4,3.2', class: 'rest' }));
+          /* v8.83 — 4분 쉼표: 가운데 줄을 기준으로 부드러운 갈고리 모양 */
+          var q = 'M' + (x + 0.4) + ',24.2 C' + (x + 4.8) + ',26.4 ' + (x + 5.4) + ',29.2 ' + (x + 2.6) + ',31.4';
+          q += ' C' + (x + 6) + ',32.8 ' + (x + 6.4) + ',35.8 ' + (x + 3.2) + ',38.2';
+          q += ' C' + (x + 5.8) + ',39.6 ' + (x + 5.8) + ',41.4 ' + (x + 3.6) + ',42.6';
+          svg.appendChild(el('path', { d: q, class: 'rest' }));
         } else {
-          svg.appendChild(el('circle', { cx: x + 1.6, cy: 30.5, r: 1.9, class: 'rest-fill' }));
-          svg.appendChild(el('path', { d: 'M' + (x + 3) + ',19.5 q5.4,3.4 1.4,7 q-1.6,1.4 -0.4,3', class: 'rest' }));
+          /* v8.83 — 8분 쉼표: 위 가로획 + 비스듬한 기둥 + 점 (표준 ‘7’ 꼴) */
+          svg.appendChild(el('path', { d: 'M' + x + ',22.6 H' + (x + 5.6), class: 'rest' }));
+          svg.appendChild(el('path', { d: 'M' + (x + 5.6) + ',22.6 L' + (x + 1.6) + ',33.2', class: 'rest' }));
+          svg.appendChild(el('circle', { cx: x + 5.1, cy: 31.8, r: 1.7, class: 'rest-fill' }));
         }
       });
 
@@ -32413,27 +32452,33 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
           var dur = item.dur != null ? item.dur : 1;
           var kind = triple ? 'e8' : kindOf(dur);
           var x = xOf(item.pInBar);
+          /* v8.83 — 음표 모양 교정 (정현호 님: “8분음표가 거꾸로 그려졌어”)
+             · 머리는 줄 위에, 기둥은 머리 오른쪽에서 위로 — 8분·16분 깃발은
+               기둥 꼭대기에서 오른쪽 아래로 휘어지는 표준 모양으로 채운다.
+             · 붙임줄(beam)은 두 기둥 사이를 정확히 잇고, 16분은 둘째 줄을 더한다. */
           var g = el('g', { class: 'nt g-' + (o.grades ? (o.grades[item.i] || 'none') : 'none') });
+          var sx = x + 4.7;
+          var tip = MID + STEM;          /* v8.83 — 가운데 줄 음표는 기둥이 아래로 */
           g.appendChild(el('ellipse', {
-            cx: x, cy: MID, rx: 4.5, ry: 3.3, transform: 'rotate(-20 ' + x + ' ' + MID + ')',
+            cx: x, cy: MID, rx: 4.7, ry: 3.4, transform: 'rotate(-21 ' + x + ' ' + MID + ')',
             class: 'nh' + (nt.acc >= 0.9 ? ' acc' : '')
           }));
-          g.appendChild(el('line', { x1: x + 3.9, y1: MID - 1, x2: x + 3.9, y2: MID - STEM, class: 'stem' }));
-          if (kind === 'qd' || kind === 'hd') g.appendChild(el('circle', { cx: x + 8.2, cy: MID, r: 1.5, class: 'dot' }));
+          g.appendChild(el('line', { x1: sx, y1: MID + 0.8, x2: sx, y2: tip, class: 'stem' }));
+          if (kind === 'qd' || kind === 'hd') g.appendChild(el('circle', { cx: x + 9.4, cy: MID, r: 1.6, class: 'dot' }));
           if (!beamed && (kind === 'e8' || kind === 's16' || kind === 's32')) {
-            var fy = MID - STEM;
-            g.appendChild(el('path', { d: 'M' + (x + 3.9) + ',' + fy + ' q7,5 1.6,12.5', class: 'flag' }));
-            if (kind === 's16' || kind === 's32') g.appendChild(el('path', { d: 'M' + (x + 3.9) + ',' + (fy + 5) + ' q7,5 1.6,12.5', class: 'flag' }));
+            g.appendChild(el('path', { d: flagPath(sx, tip, 1), class: 'flag' }));
+            if (kind === 's16' || kind === 's32') g.appendChild(el('path', { d: flagPath(sx, tip - 4.8, 1), class: 'flag' }));
           }
           svg.appendChild(g);
           noteEls[item.i] = { g: g, head: null };
         });
         if (beamed) {
           var first = gr.items[0], last = gr.items[gr.items.length - 1];
-          var xa = xOf(first.pInBar) + 3.9, xb = xOf(last.pInBar) + 3.9;
+          /* v8.83 — 붙임줄은 첫 기둥에서 끝 기둥까지만 (삐져나오지 않게) */
+          var xa = xOf(first.pInBar) + 4.7, xb = xOf(last.pInBar) + 4.7;
           for (var k = 0; k < beams; k++) {
             svg.appendChild(el('rect', {
-              x: xa, y: MID - STEM + k * 4.4, width: Math.max(2, xb - xa), height: 2.7, rx: 1, class: 'beam'
+              x: xa, y: MID + STEM - 1.6 + k * 4.6, width: Math.max(2, xb - xa), height: 3, rx: 1.5, class: 'beam'
             }));
           }
           if (triple) {
@@ -35666,7 +35711,10 @@ document.addEventListener('click', function (e) {
        (같은 그림을 img/singers/lumi*.webp 로도 함께 넣어 두었다) */
     { id: 'ebi', name: '루미 Lumi', tag: '치어리더 아이돌', img: 'img/singers/ebi.webp' },
     /* v8.63 — v8.61 이비의 춤 캐릭터는 「로아 Roa (댄서)」로 독립 (정현호 님 요청) */
-    { id: 'roa2', name: '아리 Ari', tag: '폭발적 에너지 · 메인 댄서 보컬', img: 'img/singers/roa2.webp' }
+    { id: 'roa2', name: '아리 Ari', tag: '폭발적 에너지 · 메인 댄서 보컬', img: 'img/singers/roa2.webp' },
+    /* v8.83 — 🦭 하프물범 (정현호 님 요청 · 1080 원본에서 내려받은 그림)
+       표정·루프·보이스가 모두 id 로 이어지므로 파일 이름은 seal 그대로 둔다. */
+    { id: 'seal', name: '하프물범 Seal', tag: '몽글몽글 바다 친구', img: 'img/singers/seal.webp' }
     /* v8.63 — 스페셜 그룹은 다시 「전용 무대」다(캐릭터 목록에서 뺀다). */
   ];
   /* v8.7 — 예전에 저장된 동물 아바타(호랑이 포함)는 모두 이든으로 잇는다 */
@@ -35722,7 +35770,7 @@ document.addEventListener('click', function (e) {
               pos: '메인 보컬 · K-POP · 카메라 워크',
               line: '노래보다 표정이 먼저 무대를 훑고 지나가요.',
               mbti: 'ISTP', st: [86, 80, 72, 70, 92] },
-    leo:    { flag: '🇹🇼', nat: '대만', age: '26세', from: '타이베이',
+    leo:    { flag: '🇨🇳', nat: '중국', age: '26세', from: '타이베이',
               pos: '메인 보컬 · 댄스 · 리듬 브레이크',
               line: '춤추면서도 숨소리가 박자에 딱 붙어 있어요.',
               mbti: 'ESFP', st: [74, 88, 70, 64, 96] },
@@ -35817,8 +35865,13 @@ document.addEventListener('click', function (e) {
               mbti: 'ENFP', st: [88, 84, 72, 70, 96] },
     roa2:   { flag: '🇰🇷', nat: '대한민국', age: '22세', from: '연남동',
               pos: '메인 댄서 출신 보컬 · 폭발적인 에너지 · 파워 댄스',
-              line: '춤으로 먼저 무대를 뜨겁게 만든 뒤, 첫 소절로 객석의 숨을 멈추게 해요.',
+              line: '춤으로 먼저 무대를 뜨겁게 만들며, 첫 소절로 객석의 숨을 멈추게 해요.',
               mbti: 'ESTP', st: [78, 94, 70, 62, 98] },
+    /* v8.83 — 🦭 하프물범 · 몽글몽글 바다 친구 (얼음빛 아쿠아 카드) */
+    seal:   { flag: '🌊', nat: '그린란드', age: '2살', from: '북극해 얼음 바다',
+              pos: '바다 친구 보컬 · 손흔들 인사 · 몽글몽글 저음 허밍',
+              line: '빙하가 갈라지는 소리를 박자로 기억하는 아기 물범. 손을 흔들면 무대 공기가 몽글몽글해져요.',
+              mbti: 'ISFP', st: [84, 72, 60, 88, 90] },
     girlgroup: { flag: '🇰🇷', nat: '대한민국', age: '20~23세', from: '연남동',
               pos: '4인조 걸그룹 · 칼군무 · 하모니',
               line: '네 명의 발끝이 한 박자에 떨어지면 무대가 정확히 반으로 갈라져요.' },
@@ -36122,6 +36175,11 @@ document.addEventListener('click', function (e) {
       fit: { s: 0.20, x: 50, y: 64 },
       close: { s: 1.55, head: 8, bg: 'img/stages/mars-close.webp', bgS: 1.0 },
       drone: { img: 'img/stages/mars-drone.webp', s: 0.12, x: 50, y: 66 } },
+    /* v8.83 — 🎨 그래피티 가득한 골목길 (정현호 님 요청 · images 생성 1280×800) */
+    { id: 'graffiti', em: '🎨', name: '그래피티 가득한 골목길', price: 260, d: '스프레이 벽 · 골목 네온 · 젖은 아스팔트', img: 'img/stages/graffiti.webp', plain: true,
+      fit: { s: 0.84, x: 50, y: 92 },
+      close: { s: 1.95, head: 10 },
+      drone: { img: 'img/stages/graffiti-drone.webp', s: 0.30, x: 50, y: 72 } },
     /* v8.63 — 🎬 스페셜 그룹 무대 복원(v8.57 그대로): 네 명이 한 화면에서 추는 통짜 AI 영상 한 개.
        이 무대에서는 카메라 줌·배경 사진·조명을 얹지 않는다(영상이 곧 무대). */
     { id: 'boygroup', em: '💜', name: '스페셜 보이그룹', price: 200, sp: 'boy',
@@ -41312,6 +41370,8 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
     roa2: 'img/motion/roa2-loop.webm',
     /* v8.61 · v8.80 — 치어리더 루미 Lumi */
     ebi: 'img/motion/lumi-loop.webm?v=880',
+    /* v8.83 — 🦭 하프물범 */
+    seal: 'img/motion/seal-loop.webm',
     girlgroup: 'img/motion/girlgroup-loop.webm', boygroup: 'img/motion/boygroup-loop.webm'
   };
   function alphaOK() {
@@ -42585,6 +42645,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.82 — ⚙ 설정(옵션) · 🎉 고득점(80~85%↑) 폭죽·팡파레 · 🎨 스튜디오 꾸미기 · 🫧 발성·공명 · 아이폰 감성 음각·양각 아이콘 -->
 <link rel="stylesheet" href="css/v882.css?v=882a">
 <script src="js/v882.js?v=882a"></script>
+<!-- v8.83 — 🎨 그래피티 모드·골목길 무대 · 🦭 하프물범 · 🥁 크림 악보(음표 방향 교정) · 한 곡 반복 아이콘 정중앙 · 정지=녹음실 ON/OFF · 🏅 100% 축하·「오늘도 끝!」 · 만화 좌우 스와이프·인물 도감 자동 스크롤 -->
+<link rel="stylesheet" href="css/v883.css?v=883a">
+<script src="js/v883.js?v=883a"></script>
 </body>
 </html>
 

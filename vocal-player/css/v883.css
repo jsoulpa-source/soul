@@ -1,0 +1,543 @@
+/* ==========================================================================
+   연호 스튜디오 v8.83 — 🎨 그래피티 · 🥁 크림 악보 · 🏅 100% 축하 · 🦭 하프물범
+   (정현호 님 2026-12-12 요청 8건 · vocal-player 만)
+   --------------------------------------------------------------------------
+   ① 한 곡 반복 아이콘 — 정중앙 · 음각/양각
+   ② 「정지」 버튼 — 녹음실 ON/OFF 인디케이터
+   ③ 그래피티 — 랩 박자 훈련소 벽 사진 · 자유 연습실 랩 박자 아이콘 · 컬러 모드
+   ④ 무대 슬롯 여유 — 위·좌우 잘림 방지
+   ⑤ 데일리 레슨 — ★추가 5개를 한 줄로
+   ⑥ 100% 축하 — 금빛 100% 배지 · 캐릭터 뒤 반짝임 · 「오늘도 끝!」
+   ⑦ 만화 인물 도감 — 오늘 인물 금빛 테두리
+   ⑧ 랩 박자 훈련소 — 크림 아이보리 악보 · 음표 방향
+   ========================================================================== */
+
+/* ==========================================================================
+   ⓪ 읽을거리 완료 색종이 (YHAward 위에 한 겹)
+   ========================================================================== */
+.v883-confetti{ position:fixed; inset:0; z-index:9999; pointer-events:none; overflow:hidden }
+.v883-confetti i{
+  position:absolute; top:-6vh; width:9px; height:14px; border-radius:2px; opacity:0;
+  animation-name:v883Fall; animation-timing-function:linear; animation-fill-mode:forwards;
+  animation-duration:2.2s;
+}
+@keyframes v883Fall{
+  0%{ opacity:0; transform:translateY(0) rotate(0) }
+  8%{ opacity:1 }
+  100%{ opacity:0; transform:translateY(112vh) rotate(520deg) }
+}
+@media (prefers-reduced-motion: reduce){ .v883-confetti{ display:none } }
+
+/* ==========================================================================
+   ① 플레이어 — 한 곡 반복 아이콘 (숫자 1 이 정확히 가운데)
+   ========================================================================== */
+.transport .tbtn.loop1 .l1svg{ width:26px; height:26px; overflow:visible }
+.transport .tbtn.loop1 .l1p{
+  fill:currentColor;
+  /* 음각·양각: 위는 밝은 테, 아래는 어두운 테 — v8.82 아이콘과 같은 결 */
+  filter:
+    drop-shadow(0 1px 0 var(--yhi-hi, rgba(255,255,255,.55)))
+    drop-shadow(0 -1px 0 var(--yhi-lo, rgba(0,0,0,.42)));
+}
+.transport .tbtn.loop1.on .l1p{
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.45))
+    drop-shadow(0 0 5px currentColor);
+}
+
+
+/* 한 곡 반복이 켜졌을 때 — 금빛 아이콘 + 옅은 금빛 칩 (흰 원 위 흰 아이콘 금지) */
+.transport .tbtn.loop1.on{
+  color:#c98b12 !important;
+  background:rgba(240,201,106,.22) !important;
+}
+.transport .tbtn.loop1.on .l1p{
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.5)) drop-shadow(0 0 4px rgba(240,201,106,.55)) !important;
+}
+html[data-theme="vip"]:not(#vh817) .transport .tbtn.loop1.on{
+  color:#ffe6a6 !important;
+  background:rgba(240,201,106,.18) !important;
+  border-color:rgba(240,201,106,.38) !important;
+}
+
+/* ==========================================================================
+   ② 「정지」 — 완전 빨강 대신 녹음실 ON/OFF 인디케이터
+      · 짙은 금속 판 + 작은 LED + OFF/ON 글자
+   ========================================================================== */
+.vbf-btn.stop,
+.fv-stop,
+.pd-pp-b.stop,
+.v864-rhy-b.stop,
+#pdStopMix,
+#yh35AdvStop,
+#flStop,
+.rt-btn[id^="stop"]{
+  --led:#8a3b45;
+  position:relative;
+  color:#efe7e3 !important;
+  background:linear-gradient(180deg,#3a3339 0%,#241f26 62%,#1b171d 100%) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -2px 5px rgba(0,0,0,.55),
+    0 8px 18px -14px rgba(0,0,0,.9) !important;
+  text-shadow:0 1px 0 rgba(0,0,0,.55);
+  letter-spacing:-.01em;
+  padding-left:26px !important;
+}
+.vbf-btn.stop::before,
+.fv-stop::before,
+.pd-pp-b.stop::before,
+.v864-rhy-b.stop::before,
+#pdStopMix::before,
+#yh35AdvStop::before,
+#flStop::before{
+  content:''; position:absolute; left:9px; top:50%; width:8px; height:8px; margin-top:-4px;
+  border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #ffd7d7 0 18%, var(--led) 70%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0,0,0,.55),
+    0 0 0 1.5px rgba(255,255,255,.08),
+    0 1px 2px rgba(0,0,0,.6);
+}
+.vbf-btn.stop:not([hidden])::before,
+#flStop.on::before,
+.fv-stop:not([disabled])::before{
+  --led:#e0455a;
+  box-shadow:
+    inset 0 0 0 1px rgba(0,0,0,.5),
+    0 0 0 1.5px rgba(255,255,255,.10),
+    0 0 8px 1px rgba(224,69,90,.55);
+}
+/* 비브라토 — 시작/정지 두 버튼을 하나의 녹음실 스위치로 (위쪽 중복 정지 제거) */
+#vbfStop{ display:none !important }
+#vbfStart{
+  position:relative; padding-left:26px !important;
+  background:linear-gradient(180deg,#3a3339 0%,#241f26 62%,#1b171d 100%) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  color:#efe7e3 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 5px rgba(0,0,0,.55) !important;
+}
+#vbfStart::before{
+  content:''; position:absolute; left:9px; top:50%; width:8px; height:8px; margin-top:-4px; border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #d9d4d2 0 18%, #6b6360 70%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.6);
+}
+#vbfStart.rec-on{
+  color:#ffe9ec !important;
+  border-color:rgba(224,69,90,.42) !important;
+}
+#vbfStart.rec-on::before{
+  background:radial-gradient(circle at 34% 30%, #ffd7d7 0 18%, #e0455a 70%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.45), 0 0 10px 2px rgba(224,69,90,.6);
+  animation:v883Led 1.15s ease-in-out infinite;
+}
+@keyframes v883Led{ 0%,100%{ opacity:1 } 50%{ opacity:.45 } }
+@media (prefers-reduced-motion: reduce){ #vbfStart.rec-on::before{ animation:none } }
+
+
+/* --- 화음 및 기교: 파트마다 붙던 「정지」 줄은 지운다 (위쪽 스위치 하나로) --- */
+#harmonyRoot .hx-stoprow{ display:none !important }
+/* 남는 위쪽 정지 = 녹음실 ON/OFF 스위치 */
+.rt-pill.hx-stop-top{
+  position:relative; padding-left:23px !important;
+  color:#efe7e3 !important;
+  background:linear-gradient(180deg,#3a3339 0%,#241f26 62%,#1b171d 100%) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 5px rgba(0,0,0,.5) !important;
+  opacity:1 !important;
+}
+.rt-pill.hx-stop-top::before{
+  content:''; position:absolute; left:8px; top:50%; width:8px; height:8px; margin-top:-4px; border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #d9d4d2 0 18%, #6b6360 70%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.6);
+}
+.rt-pill.hx-stop-top.on{
+  color:#ffe9d0 !important; border-color:rgba(240,201,106,.45) !important;
+}
+.rt-pill.hx-stop-top.on::before{
+  background:radial-gradient(circle at 34% 30%, #fff3d0 0 18%, #f0c96a 70%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.4), 0 0 9px 2px rgba(240,201,106,.55);
+}
+.hx-btn.hx-stop{
+  color:#efe7e3 !important;
+  background:linear-gradient(180deg,#3a3339 0%,#241f26 62%,#1b171d 100%) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+}
+.hx-btn.hx-stop.on{
+  color:#2a1d05 !important;
+  background:linear-gradient(150deg,#fbe9b8,#e2bf6a 70%,#cfa64f) !important;
+}
+
+/* ==========================================================================
+   ③ 그래피티 — 랩 박자 훈련소 벽 사진 · 랩 박자 아이콘
+   ========================================================================== */
+#rapRoot[data-rg] .rg-photo{
+  position:absolute; inset:-6% -4%; pointer-events:none;
+  background-image:url('../img/graffiti/rap-wall.webp');
+  background-size:cover; background-position:center 42%;
+  opacity:.42;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.55) 58%, rgba(0,0,0,.9) 100%);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.55) 58%, rgba(0,0,0,.9) 100%);
+}
+html[data-theme="light"] #rapRoot[data-rg] .rg-photo,
+html[data-cm="ivory"] #rapRoot[data-rg] .rg-photo{ opacity:.16; mix-blend-mode:multiply }
+/* 자유 연습실 「랩 박자」 아이콘 — 스프레이 캔 그림 */
+.stu-row .si .v883-si-img{
+  width:100%; height:100%; object-fit:contain; display:block;
+  filter:drop-shadow(0 3px 6px rgba(20,8,40,.35));
+}
+html[data-theme="light"] .stu-row .si .v883-si-img,
+html[data-cm="ivory"] .stu-row .si .v883-si-img{ filter:drop-shadow(0 3px 6px rgba(70,40,20,.18)) }
+
+/* --- 컬러 모드 시트의 그래피티 블록 --- */
+.cm-blk.cm-grf{ position:relative; overflow:hidden }
+.cm-blk.cm-grf .cm-bsw{
+  background:
+    radial-gradient(circle at 30% 26%, #ff5d8f 0 22%, transparent 46%),
+    radial-gradient(circle at 72% 34%, #f0c96a 0 24%, transparent 48%),
+    radial-gradient(circle at 52% 82%, #57d3ff 0 22%, transparent 46%),
+    linear-gradient(150deg,#241d2a,#0d0a10) !important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18), inset 0 -2px 6px rgba(0,0,0,.6);
+}
+.cm-blk.cm-grf[aria-pressed="true"]{
+  box-shadow:0 0 0 2px #f0c96a, 0 12px 22px -18px rgba(0,0,0,.95);
+}
+html[data-grf="1"] .cm-blk.cm-grf .cm-btx b{ color:#f0c96a }
+
+/* --- 그래피티 모드 스킨 (짙은 아스팔트 + 네온 스프레이) --- */
+html[data-grf="1"] .home .hm-in,
+html[data-grf="1"] #dailyRoot,
+html[data-grf="1"] .app .card{
+  background-image:url('../img/graffiti/rap-wall.webp');
+  background-size:cover; background-position:center 40%;
+  background-blend-mode:soft-light;
+}
+html[data-grf="1"] .app .card{ background-blend-mode:multiply }
+html[data-grf="1"] .hm-foot,
+html[data-grf="1"] .buildtag{ color:#e7c98a }
+html[data-grf="1"] .home .hm-in::after{
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(46% 26% at 8% 4%, rgba(255,93,143,.18), transparent 70%),
+    radial-gradient(40% 24% at 96% 10%, rgba(87,211,255,.14), transparent 72%),
+    radial-gradient(52% 30% at 50% 104%, rgba(240,201,106,.16), transparent 74%);
+}
+
+
+/* --- 그래피티 모드의 --sg-* 토큰 (v857 의 컬러 모드 스킨이 이 변수만 쓴다) --- */
+html[data-cm="graffiti"]{
+  --sg-bg1:#1d1820; --sg-bg2:#0c0a0e;
+  --sg-card:#241f26; --sg-card2:#1b171d;
+  --sg-ink:#f7f1e6; --sg-mut:#c8bfb4; --sg-dim:#9c938a;
+  --sg-line:rgba(240,201,106,.28); --sg-line2:rgba(255,255,255,.10);
+  --sg-acc:#f0c96a; --sg-accink:#2a1d05;
+  --sg-acc2:#ff5d8f; --sg-acc2ink:#2a0716;
+  --sg-good:#8ee0ad; --sg-goodbg:rgba(40,120,80,.22); --sg-goodline:rgba(142,224,173,.38);
+  --sg-soft:rgba(255,255,255,.07);
+}
+
+/* ==========================================================================
+   ④ 무대 슬롯 여유 — 위·좌우 잘림 방지
+      (그림은 늘 아래 기준 · 좌우는 슬롯 안에서 줄어들어 잘리지 않는다)
+   ========================================================================== */
+.pf-lead img, .pf-lead .pf-loopvid,
+.dlv9-char img, .dlv9-char .loopvid, .dlv9-char .exprcut,
+.duet-slot img, .duet-slot video,
+.v9n-main img, .v9n-main video,
+.hm-stagewin .pf-lead img, .hm-stagewin .pf-lead .pf-loopvid{
+  max-width:100% !important;
+  object-fit:contain !important;
+  object-position:50% 100% !important;
+}
+.pf-lead, .dlv9-char, .duet-slot, .v9n-main{ padding-inline:2px }
+.duet-slot{ padding-inline:4px }
+/* 위가 잘리지 않게 — 판을 살짝 낮춰 머리 위 여유를 남긴다(발끝은 그대로) */
+.home .hm-stagewin .pf-lead{ height:73% }
+.stg-full .pf-lead{ height:73% }
+
+/* ==========================================================================
+   ⑤ 데일리 레슨 — ★추가 5개를 한 줄로 (「더 하고 싶으면」 글자 없음)
+   ========================================================================== */
+#dailyRoot #dlV9Tip{
+  flex-wrap:nowrap !important;
+  overflow-x:auto; overflow-y:hidden;
+  gap:4px !important;
+  padding:6px 6px !important;
+  scrollbar-width:none;
+}
+#dailyRoot #dlV9Tip::-webkit-scrollbar{ display:none }
+#dailyRoot #dlV9Tip .v858-add{
+  flex:1 1 0; min-width:0;
+  padding:7px 4px !important;
+  font-size:10.5px !important;
+  white-space:nowrap;
+  border-radius:10px;
+}
+#dailyRoot #dlV9Tip .v858-add[data-new="1"]{
+  background:linear-gradient(150deg,#fff3cf,#f0d089);
+  border-color:#e6c877;
+}
+
+
+/* ==========================================================================
+   ⑤-2 차트인 분석 — 요일 칩(화수목금토일월) · 읽은 날 금빛 · 아래 〈지난/다음〉
+   ========================================================================== */
+.c883-days{
+  display:grid; grid-template-columns:repeat(7, 1fr); gap:4px;
+  margin:2px 0 10px;
+}
+.c883-day{
+  position:relative; font-family:inherit; cursor:pointer;
+  border-radius:11px; padding:8px 0 7px;
+  font-size:12px; font-weight:900; letter-spacing:-.02em;
+  color:#7a6a4a; background:#FFFDF6;
+  border:1.5px solid #E7DCC3;
+  box-shadow:inset 0 1px 0 #fff;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.c883-day:active{ transform:scale(.97) }
+/* 이미 읽은 날 — 금빛 배경 + 진한 금 테두리 */
+.c883-day.read{
+  color:#2a1d05;
+  background:linear-gradient(160deg,#fbe9b8 0%,#ecca7c 58%,#e2bf6a 100%);
+  border-color:#a37c0a;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 4px 10px -8px rgba(90,60,0,.7);
+}
+/* 지금 보고 있는 날 */
+.c883-day.on{
+  color:#231703;
+  background:linear-gradient(160deg,#fff7dc 0%,#f6d98f 52%,#eecb72 100%);
+  border-color:#7a5606;
+  box-shadow:
+    0 0 0 2px rgba(122,86,6,.22),
+    inset 0 1px 0 #fff,
+    0 8px 16px -12px rgba(90,60,0,.85);
+}
+.c883-day.on.read{
+  background:linear-gradient(160deg,#ffe9a8 0%,#f0cf7a 52%,#dfb85c 100%);
+}
+/* 오늘 표시 — 숫자 대신 작은 점 하나 */
+.c883-day.today::after{
+  content:''; position:absolute; left:50%; bottom:3px;
+  width:4px; height:4px; margin-left:-2px; border-radius:50%;
+  background:#c2410c;
+}
+.c883-nav{
+  display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px;
+}
+.c883-nav button{
+  font-family:inherit; cursor:pointer; text-align:left;
+  padding:8px 10px; border-radius:12px;
+  background:#FFFDF6; border:1px solid #E7DCC3; color:#5b4a2a;
+  box-shadow:inset 0 1px 0 #fff;
+}
+.c883-nav button:last-child{ text-align:right }
+.c883-nav button b{ display:block; font-size:11px; font-weight:900; letter-spacing:-.01em }
+.c883-nav button span{
+  display:block; margin-top:2px; font-size:9.5px; font-weight:700;
+  opacity:.78; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.c883-nav button:disabled{ opacity:.42; cursor:default }
+.c883-nav button:active:not(:disabled){ transform:scale(.98) }
+
+/* ==========================================================================
+   ⑥ 100% 축하 — 금빛 배지 · 캐릭터 뒤 반짝임
+   ========================================================================== */
+/* 캐릭터 자리는 v8.58 그대로 절대 배치 — 그 안에 반짝임만 얹는다 */
+.v858-celeb2 .v858-face{ height:min(50vh, 400px) !important; }
+.v858-celeb2 .v858-charbox{
+  position:absolute !important;
+  inset:auto 0 34% !important;
+  display:flex !important; justify-content:center; align-items:flex-end;
+  pointer-events:none;
+}
+.v883-spark{ position:absolute; inset:-30% -34%; pointer-events:none; z-index:0 }
+.v858-celeb2 .v858-charbox > img, .v858-celeb2 .v858-charbox > .v858-face{ position:relative; z-index:2 }
+.v883-spark::before{
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 56%, rgba(255,226,158,.55), rgba(255,200,90,.16) 42%, transparent 68%);
+  animation:v883Halo 2.8s ease-in-out infinite;
+}
+.v883-spark i{
+  position:absolute; width:8px; height:8px; border-radius:50%;
+  background:radial-gradient(circle, #fff8e2 0 30%, #ffcf6a 70%, transparent 72%);
+  box-shadow:0 0 10px 2px rgba(255,207,106,.7);
+  animation:v883Tw 2.2s ease-in-out infinite;
+}
+.v883-spark i:nth-child(1){ left:8%;   top:24% }
+.v883-spark i:nth-child(2){ left:24%;  top:8%;  animation-delay:.35s }
+.v883-spark i:nth-child(3){ left:76%;  top:12%; animation-delay:.7s }
+.v883-spark i:nth-child(4){ left:90%;  top:32%; animation-delay:1.05s }
+.v883-spark i:nth-child(5){ left:14%;  top:62%; animation-delay:.5s }
+.v883-spark i:nth-child(6){ left:86%;  top:66%; animation-delay:.9s }
+.v883-spark i:nth-child(7){ left:46%;  top:2%;  animation-delay:1.2s }
+.v883-spark i:nth-child(8){ left:62%;  top:84%; animation-delay:.2s }
+@keyframes v883Tw{ 0%,100%{ transform:scale(.5); opacity:.35 } 50%{ transform:scale(1.15); opacity:1 } }
+@keyframes v883Halo{ 0%,100%{ opacity:.55; transform:scale(.96) } 50%{ opacity:.95; transform:scale(1.04) } }
+@media (prefers-reduced-motion: reduce){
+  .v883-spark i, .v883-spark::before{ animation:none }
+}
+.v883-p100{
+  position:relative; display:grid; place-items:center; gap:2px;
+  margin:6px auto 2px; padding:2px 10px;
+}
+.v883-p100 b{
+  display:flex; align-items:baseline; gap:1px;
+  font-size:54px; font-weight:900; line-height:1; letter-spacing:-.05em;
+  color:#ffe6a6;
+  background:linear-gradient(178deg,#fff8e0 0%,#ffd777 42%,#e0a334 78%,#fff3cb 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(120,70,0,.45)) drop-shadow(0 0 14px rgba(255,206,110,.55));
+  animation:v883P100 2.4s ease-in-out infinite;
+}
+.v883-p100 b i{ font-style:normal; font-size:24px }
+.v883-p100 em{
+  font-style:normal; font-size:8.5px; font-weight:900; letter-spacing:.22em;
+  color:#f2d488; opacity:.9;
+}
+@keyframes v883P100{
+  0%,100%{ filter:drop-shadow(0 2px 0 rgba(120,70,0,.45)) drop-shadow(0 0 10px rgba(255,206,110,.45)) }
+  50%{ filter:drop-shadow(0 2px 0 rgba(120,70,0,.45)) drop-shadow(0 0 22px rgba(255,225,150,.9)) }
+}
+@media (prefers-reduced-motion: reduce){ .v883-p100 b{ animation:none } }
+/* 홈의 100% 링도 금빛으로 (모든 미션 완료) */
+.dlv9-score.full .dlv9-ring,
+.dlv9-score[data-full="1"] .dlv9-ring{
+  box-shadow:0 0 0 2px rgba(240,201,106,.55), 0 0 18px rgba(240,201,106,.35);
+}
+
+/* ==========================================================================
+   ⑦ 만화 — 인물 도감 오늘 인물 / 스와이프 안내
+   ========================================================================== */
+.mc-cd-card.today{
+  box-shadow:0 0 0 2px rgba(240,201,106,.85), 0 14px 26px -20px rgba(0,0,0,.9);
+  border-radius:16px;
+}
+.mc-cd-card.today::after{
+  content:'오늘 나온 인물'; position:absolute; top:6px; left:6px;
+  font-size:8px; font-weight:900; color:#2a1d05; padding:2px 6px; border-radius:999px;
+  background:linear-gradient(150deg,#fbe9b8,#e2bf6a);
+}
+.mc-cd-card{ position:relative }
+.mc-panel{ touch-action:pan-y }
+
+/* ==========================================================================
+   ⑧ 랩 박자 훈련소 — 크림 아이보리 악보 · 음표 방향
+   ========================================================================== */
+/* v857.css 의 컬러 모드 규칙(#rapRoot.rfl)과 같은 무게로, 더 뒤에서 덮어쓴다 */
+html[data-cm] #rapRoot.rfl .rfl-no,
+html[data-theme] #rapRoot.rfl .rfl-no,
+.rfl-no{
+  background:linear-gradient(180deg,#FFFDF6 0%,#FDF8EC 62%,#F8F1E1 100%) !important;
+  border:1px solid #E7DCC3 !important;
+  box-shadow:0 10px 22px -22px rgba(60,40,10,.55), inset 0 1px 0 #fff !important;
+}
+html[data-theme="vip"]:not(#vh817) #rapRoot.rfl .rfl-no,
+html[data-cm] #rapRoot.rfl .rfl-no{
+  background:linear-gradient(180deg,#FFFDF6 0%,#FDF8EC 62%,#F6EEDA 100%) !important;
+  border:1px solid #E3D6B8 !important;
+}
+/* 오선·음표는 크림 종이 위 잉크색 (테마와 상관없이 같은 결)
+   index.html 의 vip 규칙(.rfl .staff-svg ...)보다 무게를 높여 덮어쓴다 */
+html[data-theme] #rapRoot.rfl .staff-svg .st-lines line{ stroke:#4a3a55; stroke-opacity:.42; stroke-width:.9 }
+html[data-theme] #rapRoot.rfl .staff-svg .beat-tick{ stroke:#4a3a55; stroke-opacity:.16; stroke-width:.8 }
+html[data-theme] #rapRoot.rfl .staff-svg .clef{ fill:#3c2f47; fill-opacity:.72 }
+html[data-theme] #rapRoot.rfl .staff-svg .ts{ fill:#3c2f47; fill-opacity:.8 }
+html[data-theme] #rapRoot.rfl .staff-svg .nh{ fill:#2b2440 }
+html[data-theme] #rapRoot.rfl .staff-svg .nh.acc{ fill:var(--pc,#7c3aed); stroke:#5b21b6; stroke-width:.5 }
+html[data-theme] #rapRoot.rfl .staff-svg .stem{ stroke:#2b2440; stroke-width:1.7; fill:#2b2440 }
+html[data-theme] #rapRoot.rfl .staff-svg .beam{ fill:#2b2440; stroke:none }
+html[data-theme] #rapRoot.rfl .staff-svg .flag{ fill:#2b2440; stroke:none }
+html[data-theme] #rapRoot.rfl .staff-svg .dot{ fill:#2b2440 }
+html[data-theme] #rapRoot.rfl .staff-svg .rest{ stroke:#5c5168; stroke-width:2.1; fill:none }
+html[data-theme] #rapRoot.rfl .staff-svg .rest-fill{ fill:#5c5168 }
+html[data-theme] #rapRoot.rfl .staff-svg .lyr{ fill:#6b5f78 }
+html[data-theme] #rapRoot.rfl .staff-svg .beatnum{ fill:#a89daf }
+html[data-theme] #rapRoot.rfl .staff-svg .barlbl{ fill:var(--pc,#8a5fb0) }
+html[data-theme] #rapRoot.rfl .staff-svg .ntj{ fill:#8a7f95 }
+html[data-theme] #rapRoot.rfl .staff-svg .nt.on .nh{ fill:#7c3aed; stroke:#fff; stroke-width:.9 }
+html[data-theme] #rapRoot.rfl .staff-svg .nt.on .stem,
+html[data-theme] #rapRoot.rfl .staff-svg .nt.on .flag{ fill:#7c3aed; stroke:#7c3aed }
+html[data-theme] #rapRoot.rfl .staff-svg .nt.on .beam{ fill:#7c3aed }
+html[data-theme] #rapRoot.rfl .staff-svg .nt.g-perfect .nh{ fill:#d9a92c; stroke:#a37c0a }
+html[data-theme] #rapRoot.rfl .staff-svg .nt.g-good .nh{ fill:#2e8f5b }
+html[data-theme] #rapRoot.rfl .staff-svg .nt.g-fast .nh{ fill:#c47f1c }
+html[data-theme] #rapRoot.rfl .staff-svg .nt.g-slow .nh{ fill:#33449b }
+html[data-theme] #rapRoot.rfl .staff-svg .nt.g-miss .nh{ fill:#fff; stroke:#d0567c; stroke-width:1.3 }
+html[data-theme] #rapRoot.rfl .staff-svg .nt.g-perfect .stem{ stroke:#a37c0a; fill:#a37c0a }
+html[data-theme] #rapRoot.rfl .staff-svg .nt.g-fast .stem,
+html[data-theme] #rapRoot.rfl .staff-svg .nt.g-slow .stem{ stroke:#8a7f95; fill:#8a7f95 }
+
+/* 떨어지는 음표 라벨 — 크림 아이보리 카드 */
+.rfl-n{
+  background:linear-gradient(180deg,#FFFDF6,#FDF8EC) !important;
+  border:1.5px solid #E2D3AE !important;
+  color:#43331a !important;
+  box-shadow:0 2px 5px rgba(20,12,0,.28), inset 0 1px 0 #fff !important;
+}
+.rfl-n.acc{ border-color:#C9A45C !important; color:#2f2205 !important }
+.rfl-n.near{
+  border-color:#C9A45C !important;
+  box-shadow:0 0 0 3px rgba(240,201,106,.35), 0 2px 6px rgba(20,12,0,.3) !important;
+}
+.rfl-n.dim{ opacity:.8 }
+.rfl-n.past{ opacity:.5 }
+/* 판정 뒤에는 원래 색으로 돌아간다 (perfect 골드 등은 위 규칙 뒤에) */
+.rfl-n.hit.g-perfect{ background:linear-gradient(180deg,#f7dc92,#e0b249) !important; border-color:#a37c0a !important; color:#3d2c00 !important }
+.rfl-n.hit.g-good{ background:#2e8f5b !important; border-color:#20713f !important; color:#fff !important }
+.rfl-n.hit.g-fast{ background:#c47f1c !important; border-color:#9c6110 !important; color:#fff !important }
+.rfl-n.hit.g-slow{ background:#33449b !important; border-color:#2b3a86 !important; color:#fff !important }
+html[data-theme="vip"]:not(#vh817) .rfl-n{
+  background:linear-gradient(180deg,#FFFDF6,#FDF8EC) !important;
+  border:1.5px solid #E2D3AE !important;
+  color:#43331a !important;
+}
+html[data-theme="vip"]:not(#vh817) .rfl-n.near{ border-color:#C9A45C !important }
+html[data-theme="vip"]:not(#vh817) .rfl-n.hit.g-perfect{ background:linear-gradient(180deg,#f7dc92,#e0b249) !important; color:#3d2c00 !important }
+html[data-theme="vip"]:not(#vh817) .rfl-n.hit.g-fast{ background:#c47f1c !important }
+html[data-theme="vip"]:not(#vh817) .rfl-n.hit.g-slow{ background:#33449b !important }
+
+/* ==========================================================================
+   ⑨ 하프물범 — 얼음빛 아쿠아 카드
+   ========================================================================== */
+.story-card[data-char="seal"],
+.chr-cell[data-char="seal"] .ci{
+  background:
+    radial-gradient(120% 84% at 24% 12%, rgba(214,247,255,.95), rgba(160,222,244,.55) 46%, rgba(120,186,224,.28) 74%, transparent 88%),
+    linear-gradient(168deg,#f2fdff 0%,#d8f3fb 46%,#bfe7f6 100%) !important;
+  border-color:rgba(120,186,224,.45) !important;
+}
+html[data-theme="vip"]:not(#vh817) .story-card[data-char="seal"],
+html[data-theme="vip"]:not(#vh817) .chr-cell[data-char="seal"] .ci{
+  background:
+    radial-gradient(120% 84% at 24% 12%, rgba(180,238,255,.28), rgba(80,170,200,.18) 46%, rgba(30,80,110,.22) 74%, transparent 90%),
+    linear-gradient(168deg,#12212b 0%,#0f1a22 60%,#0b1319 100%) !important;
+  border-color:rgba(140,220,244,.34) !important;
+}
+.story-card[data-char="seal"] .sc-chip{
+  background:rgba(255,255,255,.72) !important;
+  border-color:rgba(120,186,224,.42) !important;
+  color:#255a70 !important;
+}
+html[data-theme="vip"]:not(#vh817) .story-card[data-char="seal"] .sc-chip{
+  background:rgba(150,225,250,.14) !important;
+  border-color:rgba(150,225,250,.28) !important;
+  color:#cfeeff !important;
+}
+.story-card[data-char="seal"] .sc-pos{ color:#1d7f9e !important }
+html[data-theme="vip"]:not(#vh817) .story-card[data-char="seal"] .sc-pos{ color:#8fe3ff !important }
+
+/* 하프물범 상세 카드의 사진 자리도 얼음빛 아쿠아로 */
+.cpick-fig:has(img[data-pk="seal"]),
+.cpick-fig.v883-seal{
+  background:
+    radial-gradient(120% 90% at 26% 14%, rgba(226,250,255,.98), rgba(168,226,246,.62) 48%, rgba(126,192,228,.34) 76%, transparent 92%),
+    linear-gradient(168deg,#f4feff 0%,#dcf4fc 52%,#c3e9f7 100%) !important;
+}
+html[data-theme="vip"]:not(#vh817) .cpick-fig:has(img[data-pk="seal"]),
+html[data-theme="vip"]:not(#vh817) .cpick-fig.v883-seal{
+  background:
+    radial-gradient(120% 90% at 26% 14%, rgba(190,242,255,.30), rgba(90,180,210,.20) 48%, rgba(30,80,110,.24) 76%, transparent 92%),
+    linear-gradient(168deg,#12212b 0%,#0f1a22 60%,#0b1319 100%) !important;
+}

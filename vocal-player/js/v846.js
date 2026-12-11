@@ -287,6 +287,8 @@
     tabs.querySelectorAll('[data-mctab]').forEach(function (b) {
       b.addEventListener('click', function () {
         ST.tab = b.getAttribute('data-mctab');
+        /* v8.83 — 만화에서 「인물 도감」을 열면 오늘 화에 나온 인물로 바로 스크롤 */
+        if (ST.tab === 'codex') ST.jumpCodex = ep.id;
         if (S.done[ep.id]) {
           if (ST.tab === 'codex') lightBadge('mc', '인물 도감');
           else if (ST.tab === 'rel') lightBadge('bboy', '관계도');
@@ -303,6 +305,30 @@
     else body.innerHTML = vCard(ep);
     wire(ep, body);
     body.scrollTop = 0;
+    /* v8.83 — 인물 도감: 오늘 화에 나온 인물 카드가 화면 가운데로 */
+    if (ST.tab === 'codex' && ST.jumpCodex === ep.id) {
+      ST.jumpCodex = '';
+      setTimeout(function () { jumpCodex(body, ep); }, 70);
+    }
+  }
+
+  /* v8.83 — 오늘 화에 등장한 인물 카드로 스크롤 + 금빛 테두리 */
+  function jumpCodex(body, ep) {
+    if (!body) return;
+    var cast = ep.codex_unlock || ep.cast || [];
+    var cards = Array.prototype.slice.call(body.querySelectorAll('.mc-cd-card'));
+    cards.forEach(function (c) {
+      if (cast.indexOf(c.getAttribute('data-cid')) >= 0) c.classList.add('today');
+    });
+    var hit = null;
+    for (var i = 0; i < cast.length && !hit; i++) {
+      hit = body.querySelector('.mc-cd-card[data-cid="' + cast[i] + '"]');
+    }
+    if (!hit) return;
+    var top = 0, n = hit;
+    while (n && n !== body) { top += n.offsetTop || 0; n = n.offsetParent; }
+    var to = Math.max(0, top - 84);
+    try { body.scrollTo({ top: to, behavior: 'smooth' }); } catch (e) { body.scrollTop = to; }
   }
 
   /* --- 만화 컷 --- */
@@ -326,7 +352,7 @@
       '</div>' +
       '<div class="mc-say"><p>' + esc(p.ko) + '</p>' +
         (p.en ? '<p class="mc-en">' + esc(p.en) + '</p>' : '') +
-        '<p class="mc-hint">화면 왼쪽을 누르면 이전 컷, 오른쪽을 누르면 다음 컷이에요.</p></div>' +
+        '<p class="mc-hint">화면을 <b>좌우로 밀면</b> 다음·이전 컷 — 왼쪽을 누르면 이전, 오른쪽을 누르면 다음이에요.</p></div>' +
       '<div class="mc-move">' +
         '<button type="button" data-mcp="prev"' + (i === 0 ? ' disabled' : '') + '>← 이전 컷</button>' +
         '<button type="button" class="pri" data-mcp="next"' + (i === ps.length - 1 ? ' disabled' : '') + '>다음 컷 →</button>' +
@@ -371,7 +397,7 @@
     var html = '<p class="mc-lead">읽은 화까지의 인물은 모두 열려 있어요. 아직 나오지 않은 인물만 잠겨 있습니다.</p><div class="mc-cd">';
     all.forEach(function (c) {
       var isOpen = (unlocked.indexOf(c.id) >= 0) || ((c.from_ep || 99) <= latestNo);
-      html += '<div class="mc-cd-card' + (isOpen ? '' : ' locked') + '">' +
+      html += '<div class="mc-cd-card' + (isOpen ? '' : ' locked') + '" data-cid="' + esc(c.id) + '">' +
         '<div class="mc-cd-pic">' +
           (c.img ? '<img src="' + esc(c.img) + '" alt="' + esc(c.name_ko) + '"' + (isOpen ? '' : ' style="filter:grayscale(1) brightness(.42)"') + ' loading="lazy">' : '') +
           (isOpen ? '' : '<div class="mc-cd-lock">🔒<b>제' + (c.from_ep || '?') + '화에서 해금</b></div>') +
@@ -494,6 +520,32 @@
         });
       });
       return;
+    }
+    /* v8.83 — 만화 좌우 스와이프 (왼쪽으로 밀면 다음 컷, 오른쪽으로 밀면 이전 컷) */
+    if (ST.tab === 'read' && (ep.panels || []).length > 1) {
+      var bx = 0, by = 0, bl = '', bt = 0;
+      body.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) return;
+        var tg = e.target;
+        if (tg && tg.closest && tg.closest('button,a,input,textarea')) return;
+        bx = e.touches[0].clientX; by = e.touches[0].clientY; bl = ''; bt = Date.now();
+      }, { passive: true });
+      body.addEventListener('touchmove', function (e) {
+        if (e.touches.length !== 1) return;
+        var dx = e.touches[0].clientX - bx, dy = e.touches[0].clientY - by;
+        if (!bl && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) bl = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+      }, { passive: true });
+      body.addEventListener('touchend', function (e) {
+        if (bl !== 'x') return;
+        var t = e.changedTouches && e.changedTouches[0]; if (!t) return;
+        var dx = t.clientX - bx;
+        if (Math.abs(dx) < 44 || Date.now() - bt > 1400) return;
+        var n = (ep.panels || []).length;
+        var k = (ST.panel || 0) + (dx < 0 ? 1 : -1);
+        k = Math.max(0, Math.min(n - 1, k));
+        if (k === ST.panel) return;
+        ST.panel = k; paint();
+      }, { passive: true });
     }
     body.querySelectorAll('[data-mcp]').forEach(function (b) {
       b.addEventListener('click', function (e) {

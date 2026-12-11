@@ -31,13 +31,16 @@
   /* =====================================================================
      ① 플레이어 — 컨트롤 정리
      ===================================================================== */
+  /* v8.83 — 한 곡 반복 아이콘: 아이콘 안 숫자 1 을 정확한 가운데로
+     (v8.70까지는 반지 모양 양끝 화살표가 비대칭이라 1 이 왼쪽으로 치우쳐 보였고,
+      화살표는 아래쪽에만 붙어 "거꾸로"처럼 읽혔다. 이제 위·아래 두 화살표가
+      좌우 대칭인 repeat_one 글자를 한 path 로 쓰고, 1 은 글자 상자 가운데에 둔다.)
+     음각·양각은 css/v883.css 의 .loop1 .l1p 가 테마 변수로 그린다. */
   var LOOP_SVG =
-    '<svg class="l1svg" viewBox="0 0 24 24" aria-hidden="true">' +
-      '<path d="M4 9.2A5.2 5.2 0 0 1 9.2 4h5.6A5.2 5.2 0 0 1 20 9.2v.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
-      '<path d="M20 14.8A5.2 5.2 0 0 1 14.8 20H9.2A5.2 5.2 0 0 1 4 14.8v-.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
-      '<path d="M18.1 6.6h3.3V3.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<path d="M5.9 17.4H2.6v3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<text x="12" y="12.9" text-anchor="middle" class="l1n">1</text>' +
+    '<svg class="l1svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      /* 위·아래 두 화살표가 좌우 대칭인 repeat-one — 1 은 두 화살표 사이 정가운데.
+         (v8.70까지는 아래쪽 화살표 하나가 왼쪽으로 삐져나와 1 이 치우쳐 보였다) */
+      '<path class="l1p" d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z"/>' +
     '</svg>';
 
   function paintLoop1() {
@@ -105,37 +108,94 @@
     return (m ? (+m[1]) + '/' + (+m[2]) + ' ' : '') + (c.day || '');
   }
 
+  /* v8.83 — 차트인 분석: 요일 칩(화수목금토일월) · 오늘 자동 선택 · 지난 분석은 아래 〈이전/다음〉
+     · 요일 칩 위의 순위 숫자는 지운다 (정현호 님 요청)
+     · 이미 읽은 날은 금빛 배경 + 진한 금 테두리
+     · 오늘이 처음 열리므로 화요일에 머물러 있던 문제를 없앤다 */
+  var DAYORDER = ['화', '수', '목', '금', '토', '일', '월'];
+  var READKEY = 'yhChartRead883';
+  function readSet() {
+    try { var a = JSON.parse(localStorage.getItem(READKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function markRead(c) {
+    var d = String((c && c.date) || '');
+    if (!d) return;
+    var a = readSet();
+    if (a.indexOf(d) >= 0) return;
+    a.push(d);
+    try { localStorage.setItem(READKEY, JSON.stringify(a.slice(-40))); } catch (e) { /* noop */ }
+  }
+  function isoToday() {
+    var t = new Date();
+    return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+  }
+  function todayDow() { return DAYORDER[(new Date().getDay() + 5) % 7]; }   /* 일=0 → 월 … 화=화 */
+  function ordered() {
+    var arr = CH.list.slice();
+    arr.sort(function (a, b) {
+      var da = DAYORDER.indexOf(a.day), db = DAYORDER.indexOf(b.day);
+      if (da < 0) da = 9; if (db < 0) db = 9;
+      return (da - db) || String(a.date).localeCompare(String(b.date));
+    });
+    return arr;
+  }
+  function idxOfToday() {
+    var arr = ordered();
+    var iso = isoToday(), dow = todayDow();
+    for (var i = 0; i < arr.length; i++) if (String(arr[i].date) === iso) return i;
+    for (var j = 0; j < arr.length; j++) if (arr[j].day === dow) return j;
+    /* 오늘 칸이 자료에 없으면 — 가장 최근 지난 날 */
+    var best = 0, bestD = '';
+    for (var k = 0; k < arr.length; k++) {
+      var d = String(arr[k].date);
+      if (d <= iso && d > bestD) { bestD = d; best = k; }
+    }
+    return best;
+  }
+
   function renderChart(day) {
     var body = document.querySelector('#wpcBody');
     if (!body || !CH.list.length) return;
-    var c = day || CH.list[CH.idx];
+    CH.ord = ordered();
+    var c = day || CH.ord[CH.idx];
     if (!c) return;
-    var i = CH.list.indexOf(c);
+    var i = CH.ord.indexOf(c);
     if (i >= 0) CH.idx = i;
-    var bars = CH.list.map(function (x, k) {
-      var r = +x.rank || 1;
-      var h = Math.max(18, 100 - (r - 1) * 22);
-      return '<button class="c858-col' + (k === CH.idx ? ' on' : '') + '" type="button" data-c858="' + k + '" aria-label="' + fmtDay(x) + ' ' + (x.title || '') + '">' +
-        '<i style="height:' + h + '%"></i><b>' + r + '</b><span>' + (x.day || '') + '</span>' +
-        '<em>' + String(x.title || '').slice(0, 12) + '</em></button>';
+    var reads = readSet();
+    var dowT = todayDow(), isoT = isoToday();
+    var chips = CH.ord.map(function (x, k) {
+      var read = reads.indexOf(String(x.date)) >= 0;
+      var cls = 'c883-day' + (k === CH.idx ? ' on' : '') + (read ? ' read' : '') +
+        (String(x.date) === isoT ? ' today' : '');
+      return '<button class="' + cls + '" type="button" data-c883="' + k + '"' +
+        ' aria-label="' + fmtDay(x) + ' 분석' + (read ? ' — 읽음' : '') + (String(x.date) === isoT ? ' — 오늘' : '') + '">' +
+        '<b>' + (x.day || '') + '</b></button>';
     }).join('');
+    var prev = CH.ord[CH.idx - 1], next = CH.ord[CH.idx + 1];
     var blocks = [
       ['가수', c.who], ['보컬 · 음악 분석', c.analysis], ['데뷔 준비생 연습 포인트', c.practice]
     ].filter(function (b) { return b[1]; }).map(function (b) {
       return '<div class="wpc-blk"><span class="lb">' + b[0] + '</span><p>' + b[1] + '</p></div>';
     }).join('');
+    markRead(c);
     body.innerHTML =
-      '<div class="c858-wrap" id="c858Wrap">' +
-        '<div class="c858-hint">← 옆으로 밀면 지난 분석 · 막대를 누르면 그날로</div>' +
-        '<div class="c858-bars">' + bars + '</div>' +
+      '<div class="c883-wrap" id="c883Wrap">' +
+        '<div class="c883-days">' + chips + '</div>' +
         '<div class="wpc-cd">' +
           '<div class="wpc-kick"><span class="dt">' + fmtDay(c) + '</span>' +
             (c.source ? '<span class="src">' + c.source + '</span>' : '') +
-            (c.rank ? '<span class="rk">' + c.rank + '위</span>' : '') + '</div>' +
+            (c.rank ? '<span class="rk">' + c.rank + '위</span>' : '') +
+            '<span class="c883-today">' + (String(c.date) === isoT ? '오늘' : (c.day || '')) + '</span></div>' +
           '<h3 class="wpc-ti">' + (c.title || '') + '</h3>' +
           '<p class="wpc-ar">' + (c.artist || '') + '</p>' +
           (c.why ? '<p class="wpc-why">' + c.why + '</p>' : '') +
           blocks +
+        '</div>' +
+        '<div class="c883-nav">' +
+          '<button type="button" data-c883nav="-1"' + (prev ? '' : ' disabled') + '>' +
+            '<b>← 지난 분석</b><span>' + (prev ? fmtDay(prev) + ' · ' + String(prev.title || '').slice(0, 14) : '이번 주 처음이에요') + '</span></button>' +
+          '<button type="button" data-c883nav="1"' + (next ? '' : ' disabled') + '>' +
+            '<b>다음 분석 →</b><span>' + (next ? fmtDay(next) + ' · ' + String(next.title || '').slice(0, 14) : '오늘이 마지막이에요') + '</span></button>' +
         '</div>' +
       '</div>';
     var ft = document.querySelector('#wpcFt'), yt = document.querySelector('#wpcYt');
@@ -144,14 +204,19 @@
       if (/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u)) { yt.setAttribute('href', u); ft.hidden = false; }
       else { yt.removeAttribute('href'); ft.hidden = true; }
     }
-    /* 막대 클릭 */
-    Array.prototype.forEach.call(body.querySelectorAll('[data-c858]'), function (b) {
+    /* 요일 칩 · 아래 〈지난/다음〉 */
+    Array.prototype.forEach.call(body.querySelectorAll('[data-c883]'), function (b) {
+      b.addEventListener('click', function () { renderChart(CH.ord[+b.getAttribute('data-c883')]); });
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-c883nav]'), function (b) {
       b.addEventListener('click', function () {
-        renderChart(CH.list[+b.getAttribute('data-c858')]);
+        var k = CH.idx + (+b.getAttribute('data-c883nav'));
+        if (k < 0 || k >= CH.ord.length) return;
+        renderChart(CH.ord[k]);
       });
     });
-    /* 스와이프 */
-    var wrap = body.querySelector('#c858Wrap');
+    /* 스와이프 — 왼쪽으로 밀면 다음(최근), 오른쪽으로 밀면 지난 */
+    var wrap = body.querySelector('#c883Wrap');
     if (wrap) {
       var x0 = 0, y0 = 0, lock = '', t0 = 0;
       wrap.addEventListener('touchstart', function (e) {
@@ -169,8 +234,8 @@
         var dx = t.clientX - x0;
         if (Math.abs(dx) < 46 || Date.now() - t0 > 1200) return;
         var k = CH.idx + (dx < 0 ? 1 : -1);
-        if (k < 0 || k >= CH.list.length) { toast(dx < 0 ? '오늘이 마지막 분석이에요' : '이번 주 처음 분석이에요'); return; }
-        renderChart(CH.list[k]);
+        if (k < 0 || k >= CH.ord.length) { toast(dx < 0 ? '오늘이 마지막 분석이에요' : '이번 주 처음 분석이에요'); return; }
+        renderChart(CH.ord[k]);
       }, { passive: true });
     }
   }
@@ -180,6 +245,8 @@
     fetch('data/worldpop-column.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
       CH.data = j;
       CH.list = (j.columns || []).slice().sort(function (a, b) { return kDate(a.date).localeCompare(kDate(b.date)); });
+      /* v8.83 — 열면 언제나 '오늘' 분석부터 */
+      CH.idx = idxOfToday();
       renderChart();
     }).catch(function () { /* 오프라인 */ });
   }
@@ -228,6 +295,10 @@
 
   window.YH858 = {
     v: V,
-    chart: { state: function () { return { n: CH.list.length, idx: CH.idx }; }, open: function (d) { renderChart(d); } }
+    chart: {
+      state: function () { return { n: CH.list.length, idx: CH.idx, today: idxOfToday(), day: (CH.ord || [])[CH.idx] && (CH.ord || [])[CH.idx].day }; },
+      open: function (d) { renderChart(d); },
+      todayIdx: idxOfToday
+    }
   };
 })();

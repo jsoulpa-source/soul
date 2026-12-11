@@ -51,7 +51,7 @@
     julian: '줄리안', soul: '소울', seoyeon: '연희', ren: '렌', nagi: '나나세', marcus: '마커스',
     ace: '에이스', quokka: '쿼카', miko: '미코', mask: '호랭이', guitar: '그랜트', nova: '노바',
     crt: '씨알티', gumiho: '구미호', dokkaebi: '홍총망총', quokkaf: '쿼카 리아',
-    snowquokka: '눈쿼카', ebi: '루미', roa2: '아리'
+    snowquokka: '눈쿼카', ebi: '루미', roa2: '아리', seal: '하프물범'
   };
   function charNm(p) { return p.charName || NM[p.char] || p.author || '학생'; }
 

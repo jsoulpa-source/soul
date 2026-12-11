@@ -1,5 +1,5 @@
 /* ==========================================================================
-   연호 스튜디오 v8.82
+   연호 스튜디오 v8.83
    --------------------------------------------------------------------------
    ① 아이폰 감성 단색 '음각·양각' SVG 아이콘
       · 버튼·메뉴·카드에 남은 기본 이모지를 한 가지 결로 바꾼다 (⚙ 톱니바퀴 포함)
@@ -220,7 +220,7 @@
       '<div class="yh-set" id="yhSet" role="dialog" aria-modal="true" aria-label="설정">' +
       '<div class="yh-set-grab" aria-hidden="true"></div>' +
       '<div class="yh-set-hd">' + ico('gear', 'd') +
-      '<b>설정</b><span id="yhSetVer">v8.82</span>' +
+      '<b>설정</b><span id="yhSetVer">v8.83</span>' +
       '<button class="yh-set-x" id="yhSetX" type="button" aria-label="설정 닫기">✕</button></div>' +
 
       '<div class="yh-set-sec"><h3>소리</h3><div class="yh-set-box">' +
@@ -247,12 +247,12 @@
       '</span></div></div></div>' +
 
       '<div class="yh-set-sec"><h3>앱 정보</h3><div class="yh-set-box">' +
-      '<div class="yh-row"><span class="yh-row-k"><b>버전</b><span id="yhSetBuild">v8.82 · 2026-12-12</span></span>' +
+      '<div class="yh-row"><span class="yh-row-k"><b>버전</b><span id="yhSetBuild">v8.83 · 2026-12-13</span></span>' +
       '<button class="yh-mini" id="yhCache" type="button">캐시 지우기</button></div>' +
       '<div class="yh-row"><span class="yh-row-k"><b>내 소리·음원</b><span>모두 이 기기 안에서만 처리되고 서버로 올라가지 않아요</span></span></div>' +
       '</div></div>' +
 
-      '<p class="yh-set-foot">연호 스튜디오 v8.82 — 설정은 이 기기에 저장돼요.</p>' +
+      '<p class="yh-set-foot">연호 스튜디오 v8.83 — 설정은 이 기기에 저장돼요.</p>' +
       '</div>';
     document.body.appendChild(bd);
 
@@ -366,7 +366,7 @@
 
   function versionTag() {
     var tag = document.getElementById('buildTag');
-    return (tag && tag.textContent) ? tag.textContent.trim() : 'v8.82';
+    return (tag && tag.textContent) ? tag.textContent.trim() : 'v8.83';
   }
 
   function openSheet() {
