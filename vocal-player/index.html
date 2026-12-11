@@ -31090,6 +31090,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   };
 
   /* ---------------- ⑤ 📒 오답 노트 (6번째 선택 챕터) ---------------- */
+  /* 검수용 — 마이크 없이 ‘내 4동굴’ 값을 넣어 결과지 큐브를 확인한다 (VP.rap.auto 와 같은 결) */
+  try {
+    window.__YH885 = window.__YH885 || {};
+    window.__YH885.caveFeed = function (mix, db, cents) {
+      var m = (mix || [28, 22, 32, 18]).slice();
+      MIC.bands = [m, m, m, m, m, m];
+      MIC.dbs = [db == null ? -20 : db, db == null ? -20 : db];
+      MIC.samples = [cents == null ? 0 : cents, 0, 0, 0, 0, 0, 0, 0];
+      return true;
+    };
+    window.__YH885.note = function (q) {
+      /* 검수용 — 오답 항목을 직접 심는다 */
+      if (q && q.axis) v885NoteTouch(q, false);
+      return v885NoteList().length;
+    };
+  } catch (e) { /* noop */ }
   function v885NoteList() {
     if (!Array.isArray(S.v85note)) S.v85note = [];
     return S.v85note;
