@@ -1,6 +1,7 @@
 # 연호 스튜디오 v8.83 — 🎨 그래피티 · 🥁 크림 악보 · 🏅 100% 축하 · 🦭 하프물범
 
 - 기준: `v8.82` (main `4b29366` / gh-pages `c5c0d3d`) · 작업 범위: **`vocal-player/`만** (`yh-vocal-lab/` 손대지 않음)
+- 배포: main `adf7834` / gh-pages `7421f8f` · 라이브 `https://jsoulpa-source.github.io/soul/vocal-player/`
 - 요청: 정현호 님(@junghyeonho25) 2026-12-12 (스크린샷 9장 · 이비 경유) → 8개 항목
 - 새 파일: `css/v883.css` · `js/v883.js` · `img/graffiti/rap-wall.webp` · `img/graffiti/rap-icon.webp` ·
   `img/stages/graffiti.webp` · `img/stages/graffiti-drone.webp` · `img/singers/seal*`(6장) · `img/motion/seal-loop.webm`
@@ -59,7 +60,16 @@
 
 ## 배포·검수
 - `sw.js` 캐시 `yh-studio-v8.83-2026-12-13-graffiti-cream-notes-seal-100`, `V883` 목록 추가. v8.76~v8.82 캐시 목록·로직은 그대로.
-- 라이브 검수(Playwright, 390×844 · 1280×900): console error 0 · pageerror 0, 새 자산 HTTP 200.
+- 라이브 검수(Playwright, 390×844 · 1280×900): **console error 0 · pageerror 0**, 새 자산 전부 **HTTP 200**
+  (`index.html`·`sw.js`·`css/v883.css?v=883a`·`js/v883.js?v=883a`·`js/v858.js`·`js/v846.js`·`js/v877.js`·
+   `img/singers/seal*` 6장·`img/motion/seal-loop.webm`·`img/graffiti/*`·`img/stages/graffiti*.webp`)
+- 차트인 분석 기본 선택 검수: `{n:7, idx:4, today:4, day:'토'}` (오늘 12/12 토요일)
 - 화면 확인: 홈(그래피티 무대) · 자유 연습실(랩 박자 아이콘) · 랩 박자 훈련소(크림 악보·음표) · 화음 및 기교(정지 스위치) ·
   비브라토(녹음 ON/OFF) · 플레이어 반복 아이콘 · 컬러 모드(그래피티) · 데일리 100% 축하 · 차트인 분석 · 만화 인물 도감 · 하프물범 카드.
-- 스크린샷: `downloads/v883-live/`
+- 스크린샷: `downloads/v883-live/` — 모바일 390×844 `m-01~16`, 데스크톱 1280×900 `d-01~16`
+  (반복 아이콘 · 정지/REC 스위치 · 그래피티 아이콘·모드·무대 · 크림 악보 · 하프물범 카드 · 차트인 · 100% 축하 · 만화 인물 도감 · ★추가 5개 한 줄)
+
+## 남은 것 (다음 버전)
+- 🦭 하프물범 전용 **등장 보이스**는 아직 없음 (`audio/voice/seal.mp3` 자리).
+- 루미(구 이비) 얼굴 3안 중 정현호 님이 **C안**을 고르셨으므로, 얼굴·루프 재제작은 **v8.84**로 이어서.
+- 브리프 8개 밖 요청(피치 노트 10→30초·두 손가락 확대, '다시 하기' OX, 퀴즈 결과 [앞으로]/[계속하기], 발성 채점 방식, 기존 캐릭터 1080 업스케일, 랩 훈련소 BGM)은 손대지 않음.
