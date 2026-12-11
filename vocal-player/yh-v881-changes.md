@@ -1,7 +1,7 @@
 # 연호 스튜디오 v8.81 — 나나세 발끝·그림자 접지 · 「이 캐릭터로」 → 바로 내 프로필 (vocal-player)
 
 - 기준: `v8.80` (main `11c109c` / gh-pages `bfd83bd`) · 작업 범위: `vocal-player/`만 (`yh-vocal-lab/` 손대지 않음)
-- 배포: main `______` / gh-pages `______` (같은 바이트) · 라이브 `https://jsoulpa-source.github.io/soul/vocal-player/`
+- 배포: main `cf274f6` / gh-pages `3ab17ad` (v8.81 코드, 같은 바이트) · 변경 문서 커밋 `f003b99` · 라이브 `https://jsoulpa-source.github.io/soul/vocal-player/`
 - 민정 님 피드백 2건:
   1. "나나세가 그림자랑 발끝이 안 맞아서 공중에 뜬 것처럼 보이는데, 그거 수정해 줘."
   2. "캐릭터 선택에서 캐릭터를 고르면 카드가 뜨잖아. 그때 「이 캐릭터로」를 누르면 바로 내 프로필로 가게 해줘."
