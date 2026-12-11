@@ -104,7 +104,7 @@
   }
   /* v8.75 — 바뀐 그림·목소리만 새 주소로 (아리 누끼 6장 · 그랜트/프레드 끝소리 복구) */
   var IMG_V = { mask: '871', roa2: '875' };
-  var VOICE_Q = { soul: '872', guitar: '875', fred: '875' };
+  var VOICE_Q = { soul: '872', guitar: '875', fred: '875', nagi: '882' };   /* v8.82 — 나나세 새 보이스 */
   var DEMO_DUR = { guitar: 3.4, fred: 2.1 };
   function charImg(id) {
     var c = charOf(id);
@@ -165,7 +165,7 @@
           ] },
         { id: 'seed-fb-3', board: 'fb', cat: 'tip', ts: now - 2 * D, author: '그랜트',
           title: '저만의 목 풀기 루틴 공유해요',
-          body: '1) 따뜻한 물 한 모금\n2) 립트릴 30초\n3) “으”로 낮게 흥얼거리기 1분\n이 세 개만 해도 수업 때 훨씬 편해요.',
+          body: '1) 따뜻한 물 한 모금\n2) 상악동 “어” 4초 × 4회 (비강 공명 dB 유지)\n3) 전두동 “아” 3초 × 3회 · 나비굴 “오” 3초 × 3회\n이 세 동굴만 열어도 수업 때 훨씬 편해요.',
           likes: ['seed-a', 'seed-b', 'seed-c', 'seed-d', 'seed-e'], comments: [] },
 
         /* ---- 쇼츠 ---- */

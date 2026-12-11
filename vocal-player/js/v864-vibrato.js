@@ -368,7 +368,7 @@
 
       setTimeout(function () {
         var e1 = $('#v864PopBig'); if (e1) e1.textContent = '이제 여러분의 차례입니다!';
-        var e2 = $('#v864PopSub'); if (e2) e2.textContent = '숨을 고르고, 배에 힘을 준비하세요';
+        var e2 = $('#v864PopSub'); if (e2) e2.textContent = '상악·비강 공명을 열고, 내 기본음 기준으로 준비하세요';
         paintDots(n, -1);
       }, Math.max(0, (tReady - c.currentTime) * 1000));
 

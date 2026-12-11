@@ -1,7 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v8.81 · 🥁 박자 싱크(터치 타임스탬프·자동 보정) · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
+/* 연호 스튜디오 — 서비스워커 (v8.82 · ⚙ 설정(옵션) · 🎉 고득점 폭죽·팡파레 · 🎨 스튜디오 꾸미기 · 🫧 발성·공명 · 음각·양각 아이콘) 🥁 박자 싱크(터치 타임스탬프·자동 보정) · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.81-2026-12-11-nanase-feet-picker-profile';
+const CACHE = 'yh-studio-v8.82-2026-12-12-settings-confetti-studio-decor-resonance';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -249,7 +249,7 @@ const V865 = [
   'audio/voice/marcus.mp3?v=870',
   'audio/voice/mask.mp3?v=870',
   'audio/voice/miko.mp3?v=876',
-  'audio/voice/nagi.mp3?v=870',
+  'audio/voice/nagi.mp3?v=882',
   'audio/voice/noah.mp3?v=870',
   'audio/voice/nova.mp3?v=870',
   'audio/voice/quokka.mp3?v=870',
@@ -282,6 +282,13 @@ const V878 = [
   'js/v876.js?v=878a',
   'js/v838.js?v=878a',
   'audio/bgm/girlgroup-bgm.mp3'
+];
+
+/* v8.82 · ⚙ 설정(옵션) · 🎉 고득점 축하 · 🎨 스튜디오 꾸미기 · 🫧 발성·공명 · 음각·양각 아이콘 */
+const V882 = [
+  'css/v882.css?v=882a',
+  'js/v882.js?v=882a',
+  'audio/voice/nagi.mp3?v=882'
 ];
 
 /* v8.80 · 치어리더 「루미 Lumi」 (표정 컷 6종 · 새 루프 영상) + 새 화면/스크립트 */
@@ -352,7 +359,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }

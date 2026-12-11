@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.81-2026-12-11-nanase-feet-picker-profile">
+<meta name="build" content="v8.82-2026-12-12-settings-confetti-studio-decor-resonance">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8230,8 +8230,8 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
     <div class="topctl">
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
-      <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.81</span>
+      <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
+      <span class="buildtag" id="buildTag">v8.82</span>
     </div>
   </header>
 
@@ -8541,8 +8541,8 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
             <span id="hmStageCapTx">🏟️ 무대</span><em>풀 밴드</em>
           </button>
           <!-- v8.16 — 무대 우측 하단 작은 프로필 버튼 (더블탭을 모르는 사람을 위해) -->
-          <button class="hm-prof" id="hmProfBtn" type="button" aria-label="내 프로필 열기">
-            <span aria-hidden="true">👤</span> 프로필
+          <button class="hm-prof" id="hmProfBtn" type="button" aria-label="스튜디오 꾸미기 열기" title="스튜디오 꾸미기 — 무대 · 캐릭터 · 테마">
+            <span aria-hidden="true">🎨</span> 스튜디오 꾸미기
           </button>
           <!-- 캐릭터가 혼내는 말풍선 — v8.15부터 머리 오른쪽 + 꼬리가 머리에 (위치는 JS) -->
           <!-- v8.15 — 말풍선 꼬리(머리로) · 캐릭터 두 번 탭 힌트 -->
@@ -8699,7 +8699,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.76 · 🥁 리듬 2장르 듣고 찍기 · 🎵 화음 보기 4개 다시 듣기 · 🃏 카드 뒤집기 · 🗺️ 지도 핑</div>
+    <div class="hm-foot">v8.82 · ⚙ 설정(옵션) · 🎉 고득점 폭죽·팡파레 · 🎨 스튜디오 꾸미기 · 🫧 발성·공명</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -18539,6 +18539,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const good = points.filter(p => p.diff <= 0.5).length;
     const res = $('#hxRunResult');
     if (res) res.innerHTML = runReport(score, good, points.length, points, kind);
+    /* v8.82 — 🎉 따라 부르기 고득점 축하 */
+    try { if (window.YH882) window.YH882.celebrate({ score: score, tag: '화음 따라 부르기', label: LV_NAME(), sub: good + '/' + points.length + '개 음이 딱 맞았어요', key: 'run-' + kind }); } catch (e) { /* noop */ }
     setFb('#hxP4Fb', '🎧 ' + LV_NAME() + ' · 샘플 ' + (kind + 1) + ' <b>' + score + '점</b> — ' + good + '/' + points.length + '개 음이 딱 맞았어요');
   }
 
@@ -20366,6 +20368,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var okAmp = an.amp >= 12;
     var okPitch = Math.abs(an.int) <= 50;
     var verdict, cls;
+    /* v8.82 — 🎉 비브라토 고득점 축하 */
+    try { if (window.YH882) window.YH882.celebrate({ score: an.score, tag: '비브라토', label: '비브라토 정확도', key: 'vib' }); } catch (e) { /* noop */ }
     if (an.score >= 80) { verdict = '🏆 ' + bj.matched + '/' + (R.pulse ? R.pulse.length : VIB.reps) + '번 정박 · 비브라토 ' + an.rate.toFixed(1) + 'Hz'; cls = 'good'; }
     else if (an.score >= 55) {
       cls = '';
@@ -25453,11 +25457,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   /* ---------------- 발성 퀴즈(마이크 없이) ---------------- */
   var VQUIZ = [
-    { q: '노래하기 전 숨을 가장 편하게 채우는 방법은?', o: ['어깨를 올리며 짧게 들이쉰다', '배와 옆구리가 천천히 넓어지게 들이쉰다', '숨을 끝까지 참는다', '입으로 세게 빨아들인다'], a: 1,
-      e: '배와 옆구리가 넓어지게, 소리 없이 채우는 숨이 가장 오래 편하게 갑니다.' },
+    { q: '소리를 내기 전, 4동굴 공명을 가장 편하게 여는 순서는?', o: ['어깨를 올리며 짧게 들이쉰다', '상악동 → 비강으로 공기를 올리며 4초 들이쉰다', '숨을 끝까지 참는다', '입으로 세게 빨아들인다'], a: 1,
+      e: '상악동과 비강 쪽으로 4초 동안 소리 없이 채우면 첫 음부터 dB가 안정적으로 잡힙니다.' },
     { q: '‘믹스드 보이스’에 가장 가까운 설명은?', o: ['가슴소리와 머리소리를 한 음 안에서 섞은 소리', '무조건 크게 지르는 소리', '숨을 섞어 속삭이는 소리', '코로만 내는 비음'], a: 0,
       e: '아래(가슴)와 위(머리) 공명을 한 음에서 자연스럽게 섞는 것이 믹스드 보이스예요.' },
-    { q: '고음에서 목이 조이는 가장 흔한 원인은?', o: ['성대를 과하게 조이고 숨을 밀어붙임', '배에 힘을 주지 않음', '입을 크게 벌림', '천천히 숨을 내쉼'], a: 0,
+    { q: '고음에서 목이 조이는 가장 흔한 원인은?', o: ['성대 접촉을 과하게 조이고 공기를 밀어붙임', '상악동 공명을 열지 않음', '입을 크게 벌림', '전두동 dB를 낮게 유지함'], a: 0,
       e: '숨을 밀어붙이면 성대가 더 조여요. 압력을 낮추고 공명을 위로 올리는 쪽이 편해요.' },
     { q: '한 음을 오래 유지하려면?', o: ['숨을 아껴 일정한 압력으로 내보낸다', '숨을 한 번에 다 내보낸다', '숨을 참고 버틴다', '빠르게 끊어 낸다'], a: 0,
       e: '일정한 숨 압력이 음을 흔들리지 않게 잡아 줍니다.' },
@@ -27262,6 +27266,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       try { VP.rap.markDone(q.rapId, acc >= 96 ? 3 : (acc >= 88 ? 2 : 1)); } catch (e) { /* noop */ }
       if (!q.__rapMarked) { q.__rapMarked = true; toast('🥁 랩 박자 훈련소 · ' + (q.rapName || q.rapId) + ' 완료로 저장했어요'); }
     }
+    /* v8.82 — 🎉 리듬 정확도가 기준 이상이면 폭죽·팡파레 */
+    try {
+      if (window.YH882) window.YH882.celebrate({ score: acc, tag: '리듬', label: '박자 정확도', key: 'rhythm' });
+    } catch (e) { /* noop */ }
     var okAt = q.rapId ? 80 : 60;
     answerAcc(q, acc, acc >= okAt ? '리듬 통과!' : '조금 아쉬워요',
       (q.takes > 1 ? '두 번 평균 <b>' + accAll.join('% · ') + '%</b>.<br>' : '') +
@@ -29318,6 +29326,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.45 — 좋은 점수를 받지 못해도 5문제를 끝까지 풀었으면 완료 도장 */
     if (Q.solved >= 5) { rec.full = rec.full || {}; rec.full[Q.axis] = 1; }
     writeLog(Q.axis, Math.max(prev, avg));      /* v8.23 — 그날 최고 점수 · 시도 횟수 */
+    /* v8.82 — 🎉 고득점 축하 (80~85% 이상 · 설정에서 기준·ON/OFF) */
+    try {
+      if (window.YH882) window.YH882.celebrate({ score: avg, tag: '데일리 레슨', label: AXLONG[Q.axis] || Q.axis,
+        sub: Q.solved + '문제 · 첫 시도 정답 ' + Q.first + '개', key: 'daily-' + Q.axis + '-' + todayKey() });
+    } catch (e) { /* noop */ }
     /* v8.47 — ★추가(이미 끝낸 축) 5문제 완주 = 보너스 +4 (하루 한 축 5회까지, 기록에서 계산) */
     var extraPt = 0, extraCapHit = false;
     if (Q.extra && Q.solved >= 5) {
@@ -34086,6 +34099,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var last = PT.i + 1 >= PT_STEPS.length;
     var nxt = PT_STEPS[PT.i + 1];
     var em = r.acc >= 86 ? '🎉' : r.acc >= 70 ? '👏' : '🥁';
+    /* v8.82 — 🎉 단계 정확도 고득점 축하 */
+    try { if (window.YH882) window.YH882.celebrate({ score: r.acc, tag: '레벨 테스트', label: esc(st.name) + ' 정확도', key: 'pt-' + PT.i }); } catch (e) { /* noop */ }
     host.innerHTML =
       '<div class="rap-thd"><b>리듬 ' + (PT.i + 1) + ' / ' + PT_STEPS.length + '</b><span>' + esc(st.name) + ' 끝!</span></div>' +
       testDots(PT.i + 1) +
@@ -34167,6 +34182,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<div class="rap-thd"><b>🎯 시작 레벨</b><span>준비 끝!</span></div>' +
       '<div class="rap-result" style="margin-top:9px">' +
       '<span class="em">🥁</span>' +
+      (window.YH882 ? (function(){ try { window.YH882.celebrate({ score: accAvg, tag: '레벨 테스트', label: '평균 정확도', sub: '시작 레벨 LV.' + lv, key: 'pt-all' }); } catch (e) {} return ''; })() : '') +
       '<b>내 시작 레벨은 <em>LV.' + lv + ' ' + (LV_NAME[lv] || '') + '</em></b>' +
       '<span>정확도 ' + accAvg + '% · 평균 ±' + msAvg + 'ms · ⭐ XP +50' + (coin > 0 ? ' · 🎵 +' + coin : '') + '</span>' +
       '<div class="rfl-tones">' + tone + '</div>' +
@@ -35175,7 +35191,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   <div class="prof-deco" aria-hidden="true"><i>♪</i><i>♫</i><i>♬</i><i>♩</i></div>
   <div class="prof-top">
     <button class="rap-pill" id="profClose" type="button">🏠 홈</button>
-    <div class="rap-ttl"><b>👤 내 프로필</b><span>5축 오각형 · 무대 · 캐릭터</span></div>
+    <div class="rap-ttl"><b>🎨 스튜디오 꾸미기</b><span>무대 · 캐릭터 · 테마 · 레슨 기록</span></div>
     <button class="rap-pill" id="profPlayer" type="button">🎵 플레이어</button>
   </div>
   <div class="prof-body" id="profBody"></div>
@@ -36359,7 +36375,7 @@ document.addEventListener('click', function (e) {
   function voiceOn(id) { return !!VOICE_ON[id]; }
   /* v8.70 — 보이스 교체(mask·ace) 뒤 예전 mp3 가 캐시에서 나오지 않게 버전 쿼리를 붙인다 (sw 미리 받기 목록과 같은 값)
      v8.72 — 소울 목소리를 새 녹음으로 교체하며 소울만 ?v=872 로 올렸다(나머지는 그대로). */
-  var VOICE_V = { soul: '872', guitar: '875', fred: '875', miko: '876' };   /* v8.76 — 미코 등장 보이스 교체(1.49초) */
+  var VOICE_V = { soul: '872', guitar: '875', fred: '875', miko: '876', nagi: '882' };   /* v8.82 — 나나세(Nanase) 새 등장 보이스 */   /* v8.76 — 미코 등장 보이스 교체(1.49초) */
   function voiceSrc(id) { return 'audio/voice/' + id + '.mp3?v=' + (VOICE_V[id] || '870'); }
   function warmMotion(id) {
     id = charOf(id).id;
@@ -36731,7 +36747,7 @@ document.addEventListener('click', function (e) {
     { k: 'r', em: '🥁', name: '박자·리듬', a: -90, anchor: 'middle', dx: 0, dy: -22 },
     { k: 'f', em: '🎤', name: '랩·플로우', a: -18, anchor: 'start', dx: 15, dy: -1 },
     { k: 'p', em: '🎹', name: '음정·화음', a: 54, anchor: 'start', dx: 12, dy: 13 },
-    { k: 'v', em: '🗣️', name: '발성·호흡', a: 126, anchor: 'end', dx: -12, dy: 13 },
+    { k: 'v', em: '🫧', name: '발성·공명', a: 126, anchor: 'end', dx: -12, dy: 13 },
     { k: 'w', em: '📚', name: '세계관·꾸준함', a: 198, anchor: 'end', dx: -15, dy: -1 }
   ];
   function pt(i, val) {
@@ -36782,7 +36798,7 @@ document.addEventListener('click', function (e) {
     }
     var zero = [];
     for (var z = 0; z < AX.length; z++) zero.push(CX + ',' + CY);
-    return '<svg viewBox="0 0 360 274" role="img" aria-label="5축 오각형 실력 그래프 — 박자·리듬, 랩·플로우, 음정·화음, 발성·호흡, 세계관·꾸준함">' +
+    return '<svg viewBox="0 0 360 274" role="img" aria-label="5축 오각형 실력 그래프 — 박자·리듬, 랩·플로우, 음정·화음, 발성·공명, 세계관·꾸준함">' +
       '<defs><radialGradient id="pfFill" cx="50%" cy="46%" r="60%">' +
       '<stop offset="0%" stop-color="#a855f7" stop-opacity=".62"/><stop offset="100%" stop-color="#7c3aed" stop-opacity=".34"/>' +
       '</radialGradient></defs>' +
@@ -37096,7 +37112,7 @@ document.addEventListener('click', function (e) {
       stat('🥁', '박자·리듬', cur.r, diff ? diff.r : 0) +
       stat('🎤', '랩·플로우', cur.f, diff ? diff.f : 0) +
       stat('🎹', '음정·화음', cur.p, diff ? diff.p : 0) +
-      stat('🗣️', '발성·호흡', cur.v, diff ? diff.v : 0) +
+      stat('🫧', '발성·공명', cur.v, diff ? diff.v : 0) +
       stat('📚', '세계관·꾸준함', cur.w, diff ? diff.w : 0) +
       '</div>' +
       '</div>' +
@@ -37136,7 +37152,7 @@ document.addEventListener('click', function (e) {
       '<div class="lg-grp">🎛️ 자유 연습실 · 내 속도로</div>' +
       '<div class="lg-list">' +
       logPart('rap', '🎧', '랩 박자 훈련소', 'LV.' + lv + ' · 완료 ' + rapDone + '/' + rapTot + (rap.tested ? ' · ±' + rap.ms + 'ms' : ' · 테스트 전'), rapDone / Math.max(1, rapTot) * 100) +
-      logPart('breath', '🗣️', '발성·호흡', '가사(숨·호흡) ' + rap.lyric + '/12 · 내 음원·가사로', rap.lyric / 12 * 100) +
+      logPart('breath', '🫧', '발성·공명', '4동굴 공명(상악·전두·나비·비강) ' + rap.lyric + '/12 · dB·Hz 기록', rap.lyric / 12 * 100) +
       logPart('produce', '🎹', '프로듀싱', '작곡 체험 5단계 · 자켓 앨범 만들기', null) +
       logPart('fav', '⭐', '즐겨찾기', '리듬 · 화음 · 필인 모아 두기 ' + fav.length + '개', null) +
       '</div>';
@@ -42566,6 +42582,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.80 — 🎢 비브라토 점선 링·✕ 한 번에 닫기 · 치어리더 루미 Lumi · 걸그룹 썸네일 · 🥁 힙합 그래피티 배경·홈 아이콘·잠시 쉬기·세계관 아코디언·레전드 별도 페이지 · 📚 만화 인물 팝업·지도 핀 -->
 <link rel="stylesheet" href="css/v880.css?v=880b">
 <script src="js/v880.js?v=880b"></script>
+<!-- v8.82 — ⚙ 설정(옵션) · 🎉 고득점(80~85%↑) 폭죽·팡파레 · 🎨 스튜디오 꾸미기 · 🫧 발성·공명 · 아이폰 감성 음각·양각 아이콘 -->
+<link rel="stylesheet" href="css/v882.css?v=882a">
+<script src="js/v882.js?v=882a"></script>
 </body>
 </html>
 
