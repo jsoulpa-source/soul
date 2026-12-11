@@ -30280,6 +30280,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '</div><button class="qz-alt" id="qzNoMic" type="button">마이크 없이 ‘어느 동굴?’ 문제로</button></div>';
   }
 
+  /* ---------------- 세션 라우터 (v8.85) ---------------- */
+  var _v885BuildAxis = buildAxisSession;
+  buildAxisSession = function (axis, lv) {
+    if (axis === 'voice') return v885VoiceSession(lv);
+    if (axis === 'chord') return v885ChordSession(lv);
+    if (axis === 'rhythm') return v885RhythmSession(lv);
+    return _v885BuildAxis(axis, lv);
+  };
+
   /* ---------------- ③ 화음 · 성질/색깔만 ---------------- */
   /* 정현호 님: “C 메이저 vs D 메이저처럼 키만 다른 절대음감 문제는 빼고,
      메이저 · 마이너 · 세븐스 · 메이저7 · 서스4처럼 색깔 구분만.” */
