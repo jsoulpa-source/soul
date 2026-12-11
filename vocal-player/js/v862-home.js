@@ -43,7 +43,8 @@
     b.style.bottom = '7px';
     b.innerHTML = ICO + '<span>내 곡</span>';
     var s = saved();
-    if (!s) { b.disabled = true; b.title = '작곡 체험에서 완성곡을 먼저 저장해 주세요'; }
+    /* v8.82 — 빈 상태에서도 누를 수 있게 (누르면 「내 곡」 안내를 띄운다) */
+    if (!s) { b.classList.add('empty'); b.title = '아직 저장한 곡이 없어요 — 누르면 안내를 볼 수 있어요'; }
     stage.appendChild(b);
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
@@ -121,12 +122,13 @@
     setInterval(function () {
       var b = $('#v862BgmBtn');
       if (!b) return;
-      b.disabled = !saved();
-      if (b.disabled && ON) stop();
+      var has = !!saved();
+      b.classList.toggle('empty', !has);
+      if (!has && ON) stop();
     }, 2500);
   }
   window.YH862HOME = {
-    refresh: function () { var b = $('#v862BgmBtn'); if (b) b.disabled = !saved(); },
+    refresh: function () { var b = $('#v862BgmBtn'); if (b) b.classList.toggle('empty', !saved()); },
     on: function () { return ON; },
     start: play, stop: stop, toggle: toggle
   };
