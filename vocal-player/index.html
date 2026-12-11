@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.79-2026-12-11-tap-sync-daily7-rap-loop-vibrato">
+<meta name="build" content="v8.80-2026-12-11-lumi-rap-graffiti-map-pins">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="내 프로필 · 레슨 기록판">👤 <b>프로필</b></button>
-      <span class="buildtag" id="buildTag">v8.79</span>
+      <span class="buildtag" id="buildTag">v8.80</span>
     </div>
   </header>
 
@@ -28321,7 +28321,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     quokkaf: { mp4: 'img/motion/quokkaf-loop.mp4', webm: 'img/motion/quokkaf-loop.webm' },
     snowquokka: { mp4: 'img/motion/snowquokka-loop.mp4', webm: 'img/motion/snowquokka-loop.webm' },
     /* v8.61 — 이비 · 스페셜 그룹 (그룹은 네 명이 한 화면) */
-    ebi: { mp4: 'img/motion/ebi-loop.mp4', webm: 'img/motion/ebi-loop.webm' },
+    ebi: { mp4: 'img/motion/lumi-loop.mp4', webm: 'img/motion/lumi-loop.webm' },
     /* v8.63 — v8.61 이비 춤 캐릭터를 「로아 Roa (댄서)」로 (위·좌우 여백 덧댄 루프) */
     roa2: { mp4: 'img/motion/roa2-loop.mp4', webm: 'img/motion/roa2-loop.webm' },
     girlgroup: { mp4: 'img/motion/girlgroup-loop.mp4', webm: 'img/motion/girlgroup-loop.webm' },
@@ -31743,8 +31743,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   <!-- ===================== v8.0 · 🥁 랩 박자 훈련소 ===================== -->
   <section class="rap rfl" id="rapRoot" hidden aria-label="랩 박자 훈련소">
     <div class="rap-top">
-      <button class="rap-pill" id="rapHomeBtn" type="button">🏠 홈</button>
-      <div class="rap-ttl"><b>🥁 랩 박자 훈련소</b><span id="rapSub">94단계 커리큘럼 · 2연속 통과 · 힙합 세계관</span></div>
+      <button class="rap-pill rap-homebtn" id="rapHomeBtn" type="button" aria-label="홈"><svg class="rap-hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 10.9 12 3.9l8.4 7"/><path d="M5.7 9.6v9.9h12.6V9.6"/><path d="M9.7 19.5v-5.1h4.6v5.1"/></svg><span>홈</span></button>
+      <div class="rap-ttl"><b>랩 박자 훈련소</b><span id="rapSub">94단계 커리큘럼 · 2연속 통과 · 힙합 세계관</span></div>
       <button class="rap-pill" id="rapProfBtn" type="button" data-rfl="profile">👤 프로필</button>
     </div>
 
@@ -31823,10 +31823,21 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
           <span class="go">열기 →</span>
         </button>
 
+        <!-- v8.80 — 😌 잠시 쉬기: 쿼카·나나세 격려 팝업 -->
+        <button class="rap-rest" type="button" data-rfl="rest" id="rflRestBtn">
+          <span class="rr-em" aria-hidden="true">
+            <img src="img/singers/quokka-smile.webp" alt="">
+            <img src="img/singers/nagi-smile.webp" alt="">
+          </span>
+          <span class="rr-tx"><b>잠시 쉬기</b><span>쿼카와 나나세가 토닥토닥 해 줄게요</span></span>
+          <span class="rr-go">쉬기 →</span>
+        </button>
+
       </div>
 
       <div class="rap-view" id="rapTest" hidden></div>
       <div class="rap-view" id="rapWorld" hidden></div>
+      <div class="rap-view" id="rapLegend" hidden></div>
     </div>
 
     <!-- 재생 화면 -->
@@ -31891,6 +31902,24 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     <!-- 레전드 아티스트 팝업 -->
     <div class="rfl-am" id="rflArt" hidden>
       <div class="rfl-am-card" id="rflArtCard" role="dialog" aria-modal="true" aria-label="레전드 아티스트"></div>
+    </div>
+
+    <!-- v8.80 — 😌 잠시 쉬기: 웃는 쿼카 · 나나세가 나와서 토닥토닥 -->
+    <div class="rap-restm" id="rflRest" hidden>
+      <div class="rap-restcard" role="dialog" aria-modal="true" aria-label="잠시 쉬기">
+        <button class="rap-restx" type="button" data-rfl="restclose" aria-label="닫기">✕</button>
+        <span class="rap-restk">☕ BREAK TIME</span>
+        <div class="rap-reststage" aria-hidden="true">
+          <figure class="rr-fig q"><img src="img/singers/quokka-smile.webp" alt=""><figcaption>쿼카</figcaption></figure>
+          <figure class="rr-fig n"><img src="img/singers/nagi-smile.webp" alt=""><figcaption>나나세</figcaption></figure>
+        </div>
+        <p class="rap-restsay">괜찮아, 수고했어 토닥토닥</p>
+        <p class="rap-restsub">박자는 몸이 기억해요. 손목을 천천히 돌리고, 어깨를 한 번 크게 올렸다 내려요.<br>물 한 모금 마시고 다시 와도 좋아요.</p>
+        <div class="rap-restbtns">
+          <button class="rap-btn primary wide" type="button" data-rfl="restback">조금만 더 해볼게</button>
+          <button class="rap-btn wide" type="button" data-rfl="resthome">오늘은 여기까지</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -33095,6 +33124,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   function recOf(id) { return DB.st[id] || null; }
   function cleared(id) { var r = DB.st[id]; return !!(r && r.stars > 0); }
+  /* v8.80 — 훈련소에 들어올 때의 기본 레벨.
+     · 처음 온 학생 = Lv1
+     · 진도가 있는 학생 = 지금 하고 있는 가장 높은 해금 레벨 (그 레벨을 다 끝냈으면 다음 레벨) */
+  function entryLevel() {
+    var tot = { 1: 0, 2: 0, 3: 0 }, done = { 1: 0, 2: 0, 3: 0 }, best = 0;
+    P.forEach(function (p) {
+      if (!(p.lv in tot)) return;
+      tot[p.lv]++;
+      if (cleared(p.id)) { done[p.lv]++; if (p.lv > best) best = p.lv; }
+    });
+    var base = (DB.place && DB.place.lv) ? DB.place.lv : 0;
+    var lv = Math.max(best, base, 1);
+    var g = 0;
+    while (lv < 3 && g++ < 4 && tot[lv] > 0 && done[lv] >= tot[lv]) lv++;
+    return clamp(lv, 1, 3);
+  }
   function xpOf() {
     var c = 0, t = 0;
     Object.keys(DB.st).forEach(function (k) {
@@ -34143,6 +34188,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     $('#rapHome').hidden = name !== 'home';
     $('#rapTest').hidden = name !== 'test';
     $('#rapWorld').hidden = name !== 'world';
+    var lg = $('#rapLegend'); if (lg) lg.hidden = name !== 'legend';
     var body = $('#rapBody');
     if (body) body.scrollTop = 0;
     paintSub();
@@ -34157,7 +34203,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var s = $('#rapSub');
     if (!s) return;
     if (S.view === 'test') s.textContent = '사전 레벨 판정 테스트 · 1분 30초';
-    else if (S.view === 'world') s.textContent = '힙합 세계관 · 레전드 아티스트';
+    else if (S.view === 'world') s.textContent = '힙합 세계관 · 4대 요소 · 시대 흐름 · 개념';
+    else if (S.view === 'legend') s.textContent = '레전드 아티스트 · 꼭 들어야 하는 이름들';
     else s.textContent = '94단계 커리큘럼 · 2연속 통과 · 힙합 세계관';
   }
   function openRap() {
@@ -34173,6 +34220,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     $('#rflRes').hidden = true;
     $('#rflSync').hidden = true;
     $('#rflArt').hidden = true;
+    /* v8.80 — 처음엔 Lv1 · 진도가 있으면 진행 중인 가장 높은 레벨부터 */
+    S.filter = entryLevel();
+    DB.filter = S.filter; save();
     renderHome();
     showView('home');
   }
@@ -34244,79 +34294,82 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     { t: '레이백', d: '박보다 <b>아주 조금 늦게</b> 앉히는 것(+25ms). 늦는 게 아니라 여유 있게 뒤에 앉는 결이에요.', tag: '이 앱: 하프타임 레이백' }
   ];
 
+  function wAcc(id, em, title, sub, body, open) {
+    return '<div class="rfl-acc wacc' + (open ? ' open' : '') + '" id="wacc-' + id + '">' +
+      '<button class="rfl-acc-h" type="button" data-rfl="wacc" data-acc="' + id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      '<span class="em" aria-hidden="true">' + em + '</span>' +
+      '<span class="tx"><b>' + title + '</b><span>' + sub + '</span></span>' +
+      '<span class="cv" aria-hidden="true">▼</span></button>' +
+      '<div class="rfl-acc-b">' + body + '</div></div>';
+  }
   function renderWorld() {
     var host = $('#rapWorld');
     if (!host) return;
     var deep = window.__RAP_DEEP || {};
-    var html =
-      '<div class="rap-thd"><b>🌍 힙합 세계관</b><span>1970s → 지금</span></div>' +
-      '<div class="rap-tcard" style="margin-top:9px; padding:11px 12px">' +
-      '<p style="margin:0; font-size:10.5px; font-weight:700; color:#6b6088; line-height:1.62; word-break:keep-all">' +
-      '힙합은 1970년대 뉴욕 브롱크스의 <b>블록 파티</b>에서 시작했어요. DJ가 드럼만 이어 붙이고 MC가 그 위에 말을 얹었고, ' +
-      '그 말이 <b>랩</b>이 됐어요. 오늘 배우는 박자는 그 파티의 1박에서 그대로 이어져 내려온 거예요.</p></div>' +
-
-      '<div class="rap-wsec"><b>🔑 <em>4대 요소</em> + 하나</b>' +
-      '<div class="rfl-4">' + ELEMS.map(function (e) {
-        return '<div class="rfl-4c"><em>' + e.em + '</em><b>' + e.t + '</b><span>' + e.d + '</span></div>';
-      }).join('') + '</div></div>' +
-
-      '<div class="rap-wsec"><b>🕰️ <em>시대</em> 흐름</b>' +
-      '<div class="rap-tl">' + TIMELINE.map(function (x, ix) {
-        var dp = deep[ix];
-        return '<div class="rap-tlrow"><span class="era">' + esc(x.era) + '</span>' +
-          '<span class="rail"><i class="dot"></i></span>' +
-          '<div class="rap-tlbody"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span>' +
-          (dp && dp.length ? '<div class="deep"><button class="deep-btn" type="button" data-deep-toggle aria-expanded="false">📖 자세히 <i>▾</i></button>' +
-            '<div class="deep-body" hidden>' + dp.map(function (d) {
-              return '<div class="deep-sec"><b>' + d[0] + '</b><p>' + d[1] + '</p></div>';
-            }).join('') + '</div></div>' : '') +
-          '</div></div>';
-      }).join('') + '</div></div>' +
-
-      '<div class="rap-wsec"><b>⚖️ 붐뱁 vs 트랩</b>' +
-      '<div class="rfl-two">' +
+    var elems = '<div class="rfl-4">' + ELEMS.map(function (e) {
+      return '<div class="rfl-4c"><em>' + e.em + '</em><b>' + e.t + '</b><span>' + e.d + '</span></div>';
+    }).join('') + '</div>';
+    var era = '<div class="rap-tl">' + TIMELINE.map(function (x, ix) {
+      var dp = deep[ix];
+      return '<div class="rap-tlrow"><span class="era">' + esc(x.era) + '</span>' +
+        '<span class="rail"><i class="dot"></i></span>' +
+        '<div class="rap-tlbody"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span>' +
+        (dp && dp.length ? '<div class="deep"><button class="deep-btn" type="button" data-deep-toggle aria-expanded="false">📖 자세히 <i>▾</i></button>' +
+          '<div class="deep-body" hidden>' + dp.map(function (d) {
+            return '<div class="deep-sec"><b>' + d[0] + '</b><p>' + d[1] + '</p></div>';
+          }).join('') + '</div></div>' : '') +
+        '</div></div>';
+    }).join('') + '</div>';
+    var two = '<div class="rfl-two">' +
       '<div class="col"><b>붐뱁 (Boom Bap)</b><span>90s 동부. 킥·스네어가 또렷하고 여백이 있어요. 라임을 촘촘히 쌓기 좋아요.</span></div>' +
       '<div class="col"><b>트랩 (Trap)</b><span>2010s 남부. 808 저음과 하이햇 롤, 3연음 플로우. 같은 4박이 훨씬 촘촘하게 들려요.</span></div>' +
-      '</div></div>' +
-
-      '<div class="rap-wsec"><b>🧠 <em>개념</em> 네 가지</b>' +
-      '<div class="rap-lines">' + CONCEPTS.map(function (c) {
-        return '<div class="rap-line"><b>' + c.t + '</b><span>' + c.tag + '</span><p>' + c.d + '</p></div>';
-      }).join('') + '</div></div>' +
-
-      '<div class="rap-wsec"><b>🕸️ <em>관계도</em> 래퍼 계보</b>' +
-      '<div class="rap-lines">' + LINES.map(function (L) {
-        var body;
-        if (L.vs) {
-          body = '<div class="rap-vs"><span class="col"><b>' + esc(L.left.k) + '</b><span>' + esc(L.left.v) + '</span></span>' +
-            '<span class="mid">↔</span>' +
-            '<span class="col"><b>' + esc(L.right.k) + '</b><span>' + esc(L.right.v) + '</span></span></div>';
-        } else {
-          body = '<div class="rap-chain">' + L.chain.map(function (nm, i) {
-            return (i ? '<span class="rap-ar">→</span>' : '') + '<span class="rap-nd' + (L.kr ? ' kr' : '') + '">' + esc(nm) + '</span>';
-          }).join('') + '</div>';
-        }
-        return '<div class="rap-line"><b><em>' + L.em + '</em>' + esc(L.t) + '</b><span>' + esc(L.sub) + '</span>' + body +
-          '<p>' + esc(L.note) + '</p></div>';
-      }).join('') + '</div></div>' +
-
-      legendsHtml() +
-
-      '<div class="rap-note" style="margin-top:10px">이름과 사진만 소개해요 — 실제 곡 가사는 담지 않았어요.<br>' +
-      '사진: Wikimedia Commons (CC · 퍼블릭 도메인) · 자세한 사진 정보는 각 팝업 아래에 있어요.</div>' +
+      '</div>';
+    var concepts = '<div class="rap-lines">' + CONCEPTS.map(function (c) {
+      return '<div class="rap-line"><b>' + c.t + '</b><span>' + c.tag + '</span><p>' + c.d + '</p></div>';
+    }).join('') + '</div>';
+    var lines = '<div class="rap-lines">' + LINES.map(function (L) {
+      var body;
+      if (L.vs) {
+        body = '<div class="rap-vs"><span class="col"><b>' + esc(L.left.k) + '</b><span>' + esc(L.left.v) + '</span></span>' +
+          '<span class="mid">↔</span>' +
+          '<span class="col"><b>' + esc(L.right.k) + '</b><span>' + esc(L.right.v) + '</span></span></div>';
+      } else {
+        body = '<div class="rap-chain">' + L.chain.map(function (nm, i) {
+          return (i ? '<span class="rap-ar">→</span>' : '') + '<span class="rap-nd' + (L.kr ? ' kr' : '') + '">' + esc(nm) + '</span>';
+        }).join('') + '</div>';
+      }
+      return '<div class="rap-line"><b><em>' + L.em + '</em>' + esc(L.t) + '</b><span>' + esc(L.sub) + '</span>' + body +
+        '<p>' + esc(L.note) + '</p></div>';
+    }).join('') + '</div>';
+    var html =
+      '<div class="rap-thd"><b>🌍 힙합 세계관</b><span>1970s → 지금</span></div>' +
+      '<div class="rap-tcard rap-wintro" style="margin-top:9px; padding:11px 12px">' +
+      '<p>힙합은 1970년대 뉴욕 브롱크스의 <b>블록 파티</b>에서 시작했어요. DJ가 드럼만 이어 붙이고 MC가 그 위에 말을 얹었고, ' +
+      '그 말이 <b>랩</b>이 됐어요. 오늘 배우는 박자는 그 파티의 1박에서 그대로 이어져 내려온 거예요.</p></div>' +
+      '<p class="rap-wfold-note">접힌 항목을 눌러 펼쳐 보세요 — 하나씩 열어도 좋아요.</p>' +
+      wAcc('elems', '🔑', '4대 요소 + 하나', 'MCing · DJing · 그래피티 · 브레이크댄스 · 지식', elems, true) +
+      wAcc('era', '🕰️', '시대 흐름', '브롱크스 1973 → 골든에라 → 트랩 → 한국', era, false) +
+      wAcc('beat', '⚖️', '붐뱁 vs 트랩', '같은 4박, 다른 여백', two, false) +
+      wAcc('concept', '🧠', '개념 네 가지', '플로우 · 라임 · 그루브 · 레이백', concepts, false) +
+      wAcc('line', '🕸️', '관계도 · 래퍼 계보', '누가 누구에게서 이어졌나', lines, false) +
+      '<button class="rap-world rap-wlegend" type="button" data-rfl="legends">' +
+      '<span class="em" aria-hidden="true">🎤</span>' +
+      '<div><b>레전드 아티스트</b><span>별도 페이지 — 꼭 들어야 하는 ' + ARTISTS.length + '명 · 사진·플로우 해설</span></div>' +
+      '<span class="go">열기 →</span></button>' +
+      '<div class="rap-note">이름과 사진만 소개해요 — 실제 곡 가사는 담지 않았어요.<br>' +
+      '사진: Wikimedia Commons (CC · 퍼블릭 도메인)</div>' +
       '<div class="rap-nextrow"><button class="rap-btn wide" type="button" data-rfl="worldback">← 랩 박자 훈련소로</button></div>';
     host.innerHTML = html;
   }
 
-  function legendsHtml() {
-    var open = S.legendOpen;
-    return '<div class="rfl-acc' + (open ? ' open' : '') + '" id="rflLegend">' +
-      '<button class="rfl-acc-h" type="button" data-rfl="legendtoggle" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-      '<span class="em" aria-hidden="true">🎤</span>' +
-      '<span class="tx"><b>레전드 아티스트</b>' +
-      '<span>꼭 들어야 하는 ' + ARTISTS.length + '명 — 누르면 사진·플로우 해설</span></span>' +
-      '<span class="cv">▼</span></button>' +
-      '<div class="rfl-acc-b"><div class="rfl-agrid">' +
+  /* v8.80 — 🎤 레전드 아티스트: 세계관에서 떼어 낸 별도 페이지 (같은 힙합 그래피티 배경) */
+  function renderLegends() {
+    var host = $('#rapLegend');
+    if (!host) return;
+    var html =
+      '<div class="rap-thd rl-thd"><b>🎤 레전드 아티스트</b><span>꼭 들어야 하는 ' + ARTISTS.length + '명</span></div>' +
+      '<p class="rap-wintro2">힙합의 문법을 만든 사람들 — 사진을 누르면 대표곡·플로우·왜 들어야 하는지가 열려요.</p>' +
+      '<div class="rfl-agrid rl-grid">' +
       ARTISTS.map(function (a) {
         return '<button class="rfl-acard' + (a.kr ? ' kr' : '') + '" type="button" data-rfl="artist" data-id="' + a.id + '">' +
           '<span class="ph' + (a.img ? '' : ' noimg') + '">' +
@@ -34326,7 +34379,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
           '<span class="iv">' + esc(a.ini) + '</span></span>' +
           '<span class="tx"><b>' + esc(a.name) + '</b><span>' + esc(a.ko) + '</span></span></button>';
       }).join('') +
-      '</div></div></div>';
+      '</div>' +
+      '<div class="rap-note">이름과 사진만 소개해요 — 실제 곡 가사는 담지 않았어요.<br>' +
+      '사진: Wikimedia Commons (CC · 퍼블릭 도메인) · 자세한 사진 정보는 각 팝업 아래에 있어요.</div>' +
+      '<div class="rap-nextrow"><button class="rap-btn wide" type="button" data-rfl="legendback">← 힙합 세계관으로</button>' +
+      '<button class="rap-btn wide" type="button" data-rfl="rapback">← 랩 박자 훈련소로</button></div>';
+    host.innerHTML = html;
   }
 
   function openArtist(id) {
@@ -34725,21 +34783,29 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         return;
       case 'world': renderWorld(); showView('world'); return;
       case 'worldback': renderHome(); showView('home'); return;
-      case 'legends':
-        S.legendOpen = true;
-        renderWorld(); showView('world');
-        setTimeout(function () {
-          var lg = $('#rflLegend');
-          if (lg) lg.scrollIntoView({ block: 'center' });
-        }, 60);
-        return;
-      case 'legendtoggle':
-        S.legendOpen = !S.legendOpen;
-        var acc = $('#rflLegend');
-        if (acc) {
-          acc.classList.toggle('open', S.legendOpen);
-          el.setAttribute('aria-expanded', S.legendOpen ? 'true' : 'false');
+      case 'legends': renderLegends(); showView('legend'); return;
+      case 'legendback': renderWorld(); showView('world'); return;
+      case 'rapback': renderHome(); showView('home'); return;
+      case 'wacc': {
+        var box = el.closest('.rfl-acc');
+        if (box) {
+          var on = !box.classList.contains('open');
+          box.classList.toggle('open', on);
+          el.setAttribute('aria-expanded', on ? 'true' : 'false');
         }
+        return;
+      }
+      case 'rest':
+        $('#rflRest').hidden = false;
+        return;
+      case 'restclose':
+      case 'restback':
+        $('#rflRest').hidden = true;
+        return;
+      case 'resthome':
+        $('#rflRest').hidden = true;
+        renderHome();
+        showView('home');
         return;
       case 'artist': openArtist(el.getAttribute('data-id')); return;
       case 'artclose': $('#rflArt').hidden = true; return;
@@ -35578,8 +35644,11 @@ document.addEventListener('click', function (e) {
     /* v8.54 — 여자 쿼카(미키·미니처럼 커플 듀엣) · 눈사람 탈 쿼카 */
     { id: 'quokkaf', name: '쿼카 리아 Quokka Lia', tag: '여자 쿼카 · 커플 듀엣',  img: 'img/singers/quokkaf.webp' },
     { id: 'snowquokka', name: '눈쿼카 Snowy', tag: '눈사람 탈 · 겨울 노래',  img: 'img/singers/snowquokka.webp' },
-    /* v8.61 — 보라·실버 아이돌 「이비」 (v8.63 — 이비는 정현호 님 원본 그림으로 교체) */
-    { id: 'ebi', name: '이비 EVIE', tag: '보라·실버 아이돌', img: 'img/singers/ebi.webp' },
+    /* v8.61 — 보라·실버 아이돌 「이비」 (v8.63 — 이비는 정현호 님 원본 그림으로 교체)
+       v8.80 — 치어리더 「루미 Lumi」로 개편 (id 는 저장 호환을 위해 ebi 그대로) */
+    /* 그림 파일은 저장 ID(ebi) 이름 그대로 둔다 — 표정·루프·보이스가 모두 id 로 이어져 있다.
+       (같은 그림을 img/singers/lumi*.webp 로도 함께 넣어 두었다) */
+    { id: 'ebi', name: '루미 Lumi', tag: '치어리더 아이돌', img: 'img/singers/ebi.webp' },
     /* v8.63 — v8.61 이비의 춤 캐릭터는 「로아 Roa (댄서)」로 독립 (정현호 님 요청) */
     { id: 'roa2', name: '아리 Ari', tag: '폭발적 에너지 · 메인 댄서 보컬', img: 'img/singers/roa2.webp' }
     /* v8.63 — 스페셜 그룹은 다시 「전용 무대」다(캐릭터 목록에서 뺀다). */
@@ -35725,11 +35794,11 @@ document.addEventListener('click', function (e) {
               pos: '메인 보컬 · 겨울 캐럴 · 눈사람 탈 퍼포먼스',
               line: '눈사람 모자 속에서 노래가 나오면, 무대에 눈이 내리는 것 같아요.',
               mbti: 'ISFJ', st: [80, 70, 64, 78, 76] },
-    /* v8.61 — 이비 · 스페셜 그룹 */
+    /* v8.61 — 이비 · 스페셜 그룹 (v8.80 — 치어리더 「루미 Lumi」) */
     ebi:    { flag: '🇰🇷', nat: '대한민국', age: '21세', from: '서울',
-              pos: '메인 보컬 · 일렉트로 아이돌 팝 · 보라·실버 퍼포먼스',
-              line: '보랏빛 조명이 켜지면, 실버 부츠 끝부터 박자를 맞춰요.',
-              mbti: 'ENFP', st: [86, 88, 74, 72, 94] },
+              pos: '치어리더 출신 메인 보컬 · 밝은 응원 보컬 · 흰색·연보라 유니폼',
+              line: '무대 아래에서 손을 흔들면, 관객석의 박자가 먼저 하나로 맞아요.',
+              mbti: 'ENFP', st: [88, 84, 72, 70, 96] },
     roa2:   { flag: '🇰🇷', nat: '대한민국', age: '22세', from: '연남동',
               pos: '메인 댄서 출신 보컬 · 폭발적인 에너지 · 파워 댄스',
               line: '춤으로 먼저 무대를 뜨겁게 만든 뒤, 첫 소절로 객석의 숨을 멈추게 해요.',
@@ -39074,6 +39143,8 @@ document.addEventListener('click', function (e) {
     for (var i = 0; i < HOME_IDS.length; i++) {
       var b = document.getElementById(HOME_IDS[i]);
       if (!b || b.getAttribute('data-sf') === '1') continue;
+      /* v8.80 — 랩 훈련소 홈 버튼은 새 집 아이콘(.rap-hi)을 이미 갖고 있다 */
+      if (b.querySelector && b.querySelector('.rap-hi')) { b.setAttribute('data-sf', '1'); continue; }
       b.setAttribute('data-sf', '1');
       var html = b.innerHTML.replace(/🏠\s*/g, '').replace(/^\s*←\s*/, '');
       b.innerHTML = HOUSE + html;
@@ -41209,8 +41280,8 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
     quokkaf: 'img/motion/quokkaf-loop.webm', snowquokka: 'img/motion/snowquokka-loop.webm',
     /* v8.63 — 로아 Roa (댄서) 홈 무대 */
     roa2: 'img/motion/roa2-loop.webm',
-    /* v8.61 */
-    ebi: 'img/motion/ebi-loop.webm',
+    /* v8.61 · v8.80 — 치어리더 루미 Lumi */
+    ebi: 'img/motion/lumi-loop.webm?v=880',
     girlgroup: 'img/motion/girlgroup-loop.webm', boygroup: 'img/motion/boygroup-loop.webm'
   };
   function alphaOK() {
@@ -42478,6 +42549,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.78 — 🎬 듀엣 미리보기 잔상 제거 · 🔁 듀엣 버튼은 0/2부터 · 🔊 걸그룹 무대 소리(따로 뽑은 비트) · 🎤 일반 캐릭터 선택 시 스페셜 무대 해제 · ✂️ 쿼카 리아·눈쿼카·아리 잘림 복구 · ⏹ 화음 및 기교 정지 + 화면 이동 시 즉시 정지 -->
 <link rel="stylesheet" href="css/v878.css?v=878a">
 <script src="js/v878.js?v=878a"></script>
+<!-- v8.80 — 🎢 비브라토 점선 링·✕ 한 번에 닫기 · 치어리더 루미 Lumi · 걸그룹 썸네일 · 🥁 힙합 그래피티 배경·홈 아이콘·잠시 쉬기·세계관 아코디언·레전드 별도 페이지 · 📚 만화 인물 팝업·지도 핀 -->
+<link rel="stylesheet" href="css/v880.css?v=880a">
+<script src="js/v880.js?v=880a"></script>
 </body>
 </html>
 

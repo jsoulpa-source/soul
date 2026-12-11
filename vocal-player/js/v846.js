@@ -561,7 +561,8 @@
       var pl = e.place, open = !!S.done[e.id];
       return '<g class="mc-pin' + (open ? ' on' : '') + (e.id === ep.id ? ' cur' : '') + '" data-mcmapgo="' + e.id + '" ' +
         'data-no="' + (e.no || 1) + '" data-cur="' + (e.id === ep.id ? '1' : '0') + '" ' +
-        'data-st="' + esc(pl.st) + '" data-fx="' + (pl.cx || 0.5) + '" data-fy="' + (pl.cy || 0.5) + '">' +
+        'data-st="' + esc(pl.st) + '" data-fx="' + (pl.cx || 0.5) + '" data-fy="' + (pl.cy || 0.5) + '"' +
+        (pl.lat != null && pl.lon != null ? ' data-lat="' + pl.lat + '" data-lon="' + pl.lon + '"' : '') + '>' +
         '<g class="mc-pin-ring"><circle r="8" fill="none" stroke="#ffd979" stroke-width="1.6"></circle>' +
           '<circle r="8" fill="none" stroke="#ffd979" stroke-width="1.6"></circle>' +
           '<circle r="8" fill="none" stroke="#ffd979" stroke-width="1.6"></circle></g>' +
@@ -588,7 +589,46 @@
         '<em>지금 화 · ' + esc(ep.label_ko || '') + '</em></div>' : '') +
       '<p class="mc-note">핀이 흐린 화는 아직 안 읽은 화예요 — 읽고 완료하면 금빛으로 바뀝니다.</p>';
   }
-  /* 핀 자리 — 주 경로의 실제 경계 상자 안 비율(fx·fy)로 놓는다 */
+  /* v8.80 — 주(州)의 실제 위·경도 경계 (GeoJSON 50개 주 + DC·PR)
+     핀은 화의 장소 위·경도(lat·lon)를 그 주의 경계 상자 안 비율로 바꿔 꽂는다.
+     예전에는 손으로 적은 fx·fy 라서 1화가 캐나다, 2화가 대서양에 떠 있었다. */
+  var ST_LL = {
+    AL: [-88.47, 30.25, -84.89, 35.00], AR: [-94.62, 33.00, -89.73, 36.50],
+    AZ: [-114.82, 31.33, -109.04, 37.01], CA: [-124.41, 32.54, -114.14, 42.01],
+    CO: [-109.06, 36.99, -102.04, 41.00], CT: [-73.73, 40.99, -71.80, 42.05],
+    DC: [-77.12, 38.79, -76.91, 38.99], DE: [-75.79, 38.45, -75.05, 39.83],
+    FL: [-87.63, 25.12, -80.03, 31.00], GA: [-85.61, 30.36, -80.89, 35.00],
+    IA: [-96.63, 40.38, -90.14, 43.50], ID: [-117.24, 42.00, -111.05, 49.00],
+    IL: [-91.51, 36.98, -87.50, 42.51], IN: [-88.06, 37.79, -84.80, 41.76],
+    KS: [-102.05, 36.99, -94.61, 40.00], KY: [-89.42, 36.50, -81.97, 39.10],
+    LA: [-94.04, 29.01, -89.00, 33.02], MA: [-73.51, 41.50, -69.94, 42.89],
+    MD: [-79.49, 37.91, -75.05, 39.72], ME: [-71.08, 43.06, -66.98, 47.46],
+    MI: [-90.42, 41.69, -82.41, 48.17], MN: [-97.23, 43.50, -89.62, 49.38],
+    MO: [-95.77, 36.00, -89.13, 40.62], MS: [-91.64, 30.18, -88.10, 35.00],
+    MT: [-116.05, 44.39, -104.04, 49.00], NC: [-84.32, 33.85, -75.72, 36.59],
+    ND: [-104.05, 45.93, -96.56, 49.00], NE: [-104.05, 40.00, -95.31, 43.00],
+    NH: [-72.54, 42.70, -70.70, 45.30], NJ: [-75.56, 38.99, -73.90, 41.36],
+    NM: [-109.05, 31.33, -103.00, 37.00], NV: [-120.00, 35.00, -114.04, 42.00],
+    NY: [-79.76, 40.54, -72.10, 45.02], OH: [-84.82, 38.42, -80.52, 41.98],
+    OK: [-103.00, 33.64, -94.43, 37.00], OR: [-124.55, 41.99, -116.46, 46.26],
+    PA: [-80.52, 39.72, -74.70, 42.27], RI: [-71.86, 41.32, -71.12, 42.02],
+    SC: [-83.34, 32.03, -78.54, 35.20], SD: [-104.06, 42.49, -96.43, 45.94],
+    TN: [-90.31, 34.98, -81.68, 36.68], TX: [-106.64, 25.89, -93.53, 36.50],
+    UT: [-114.05, 37.00, -109.04, 42.00], VA: [-83.67, 36.54, -75.24, 39.46],
+    VT: [-73.44, 42.73, -71.49, 45.01], WA: [-124.71, 45.55, -116.92, 49.00],
+    WI: [-92.89, 42.49, -87.03, 46.96], WV: [-82.62, 37.20, -77.72, 40.64],
+    WY: [-111.05, 41.00, -104.05, 45.00]
+  };
+  /* 위·경도 → 그 주의 경계 상자 안 비율(0~1). 상자가 없으면 null */
+  function llFrac(st, lat, lon) {
+    var B = ST_LL[st];
+    if (!B || !isFinite(lat) || !isFinite(lon)) return null;
+    var fx = (lon - B[0]) / (B[2] - B[0]);
+    var fy = (B[3] - lat) / (B[3] - B[1]);
+    if (!isFinite(fx) || !isFinite(fy)) return null;
+    return [Math.max(0, Math.min(1, fx)), Math.max(0, Math.min(1, fy))];
+  }
+  /* 핀 자리 — 주 경로의 실제 경계 상자 안에, 화의 위·경도대로 놓는다 */
   function placePins(root) {
     var svg = root.querySelector('.mc-mapsvg');
     if (!svg) return;
@@ -600,15 +640,16 @@
       var b = null;
       try { b = path.getBBox(); } catch (e) { b = null; }
       if (!b) return;
-      var fx = parseFloat(g.getAttribute('data-fx')) || 0.5;
-      var fy = parseFloat(g.getAttribute('data-fy')) || 0.5;
+      var fr = llFrac(st, parseFloat(g.getAttribute('data-lat')), parseFloat(g.getAttribute('data-lon')));
+      var fx = fr ? fr[0] : (parseFloat(g.getAttribute('data-fx')) || 0.5);
+      var fy = fr ? fr[1] : (parseFloat(g.getAttribute('data-fy')) || 0.5);
       var x = b.x + b.width * fx, y = b.y + b.height * fy;
-      /* v8.76 — 같은 지점에 화가 겹치지 않게: 이미 놓인 핀과 가까우면 살짝 비켜 놓는다 */
+      /* 같은 동네에 화가 겹치면 — 지도에서 몇 km 안쪽으로만 살짝 비켜 놓는다 */
       var guard = 0;
-      while (guard++ < 26 && taken.some(function (q) { return Math.abs(q[0] - x) < 26 && Math.abs(q[1] - y) < 22; })) {
+      while (guard++ < 18 && taken.some(function (q) { return Math.abs(q[0] - x) < 5 && Math.abs(q[1] - y) < 4; })) {
         var ang = 2.399 * guard;                      /* 황금각 — 규칙적으로 퍼진다 */
-        x += Math.cos(ang) * 20;
-        y += Math.sin(ang) * 14;
+        x += Math.cos(ang) * 4;
+        y += Math.sin(ang) * 3;
       }
       taken.push([x, y]);
       g.__pos = [x, y];
@@ -684,13 +725,13 @@
       var grp = [it];
       items.forEach(function (o) {
         if (o.done) return;
-        if (Math.abs(o.x - it.x) < 26 && Math.abs(o.y - it.y) < 22) { grp.push(o); o.done = 1; }
+        if (Math.abs(o.x - it.x) < 7 && Math.abs(o.y - it.y) < 6) { grp.push(o); o.done = 1; }
       });
       if (grp.length < 2) return;
       var cx = 0, cy = 0;
       grp.forEach(function (g) { cx += g.x; cy += g.y; });
       cx /= grp.length; cy /= grp.length;
-      var R = 14 + grp.length * 5;
+      var R = 4 + grp.length * 1.3;
       grp.forEach(function (g, i) {
         var a = -Math.PI / 2 + (i * 2 * Math.PI / grp.length);
         var nx = cx + Math.cos(a) * R, ny = cy + Math.sin(a) * R * 0.82;
