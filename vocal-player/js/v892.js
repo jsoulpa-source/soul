@@ -44,7 +44,7 @@
     'roa', 'seoyeon', 'quokka', 'miko', 'mask', 'guitar', 'nagi', 'nova', 'crt', 'gumiho',
     'dokkaebi', 'ebi', 'roa2', 'quokkaf', 'snowquokka'];
 
-  var ST = { el: null, opts: null, on: false, pair: [], tShow: 0, vids: [] };
+  var ST = { el: null, opts: null, on: false, pair: [], tShow: 0, vids: [], tune: null };
 
   /* ======================================================================
      내 캐릭터 — 지금 무대(홈·데일리)에 서 있는 그 사람
@@ -87,6 +87,26 @@
     if (c.state === 'suspended') { try { c.resume(); } catch (e) { /* noop */ } }
     return c;
   }
+  /* v8.95 — 정현호 님 확정 음원(`audio/two_voices_chord.mp3`, 2번 스트링 패드)을 먼저 재생한다.
+     그 파일을 못 트는 경우(자동재생 차단·오프라인)에만 예전 합성 스웰이 자연스럽게 이어진다. */
+  function playTune() {
+    try {
+      if (!ST.tune) {
+        ST.tune = new Audio('audio/two_voices_chord.mp3');
+        ST.tune.preload = 'auto';
+        ST.tune.volume = 0.92;
+      }
+      ST.tune.pause();
+      ST.tune.currentTime = 0;
+      var p = ST.tune.play();
+      if (p && p.catch) p.catch(function () { duetSting(); });
+      return true;
+    } catch (e) { duetSting(); return false; }
+  }
+  function stopTune() {
+    try { if (ST.tune) { ST.tune.pause(); ST.tune.currentTime = 0; } } catch (e) { /* noop */ }
+  }
+
   function duetSting() {
     var c = ctxOf();
     if (!c) return;
@@ -137,8 +157,12 @@
     else if (s >= 80) head = '화음을 잘 잡았어요 — 낮은 음부터 하나씩 들으면 더 좋아요';
     else if (s >= 60) head = '화음의 결이 보여요 — 아래 음(루트)부터 천천히';
     else head = '한 번에 다 듣기보다 낮은 음부터 하나씩 — 금방 들려요';
-    if (+first >= 5) head += ' · 첫 시도 올클리어';
-    else if (+solved >= 5 && +first === 0) head += ' · 다시 들으면서 고르면 더 올라가요';
+    /* v8.95 — 「첫 시도 올클리어」는 이번 판에서 정말 한 문제도 안 틀렸을 때만.
+       (전에는 5문제만 되면 무조건 붙어서, 틀린 판에도 100%·올클리어가 떴다) */
+    var n = Math.round(+solved || 0), f = Math.round(+first || 0);
+    if (n >= 5 && f >= n) head += ' · 첫 시도 올클리어';
+    else if (n >= 5 && f === 0) head += ' · 다시 들으면서 고르면 더 올라가요';
+    else if (n >= 5) head += ' · ' + (f > 0 ? n - f + '문제는 다시' : '다시 들으면서 고르면 더 올라가요');
     return head;
   }
 
@@ -158,9 +182,22 @@
   }
 
   /* ---------- 캐릭터 실루엣만 잘라 쓰기 ----------
-     루프 영상은 좌우에 검은 여백이 많아 그대로 두면 캐릭터가 작고
-     화면 밖으로 잘린다. 첫 프레임에서 밝은 부분(캐릭터)의 경계를 재서
-     그 부분만 슬롯에 꽉 차게 앉힌다. */
+     루프 영상은 좌우에 여백이 많아 그대로 두면 캐릭터가 작고
+     화면 밖으로 잘린다. 캐릭터(알파)의 경계를 재서 그 부분만 슬롯에 앉힌다.
+     v8.95 — 첫 프레임만 재면 팔을 든 프레임에서 손끝·머리끝이 잘려서,
+     루프 전체(0·12.5·25…87.5%)의 실루엣을 합친 표(SAFE)를 먼저 쓴다.
+     값은 [x0, x1, y0, y1] (영상 프레임 기준 0~1) · 좌우 6%·위 5%·아래 1.5% 안전 여백 포함. */
+  var SAFE = {
+    ace: [0.207, 0.828, 0, 1], crt: [0.152, 0.847, 0, 1], dokkaebi: [0, 1, 0.169, 1],
+    ebi: [0.129, 0.856, 0.078, 0.998], eden: [0.241, 0.763, 0, 0.999], fred: [0.271, 0.734, 0, 1],
+    guitar: [0.058, 0.94, 0.007, 1], gumiho: [0.053, 0.943, 0, 1], julian: [0.226, 0.804, 0, 1],
+    leo: [0.293, 0.771, 0, 1], lumi: [0.129, 0.856, 0.078, 0.998], marcus: [0.25, 0.76, 0, 1],
+    mask: [0.18, 0.835, 0, 1], miko: [0.047, 0.953, 0.006, 1], nagi: [0.222, 0.793, 0.023, 0.991],
+    noah: [0.221, 0.789, 0, 1], nova: [0.155, 0.84, 0, 1], quokka: [0.115, 0.918, 0.075, 1],
+    quokkaf: [0.078, 0.918, 0.075, 0.999], ren: [0.25, 0.767, 0, 1], roa: [0.19, 0.748, 0, 1],
+    roa2: [0.234, 0.764, 0.084, 1], seal: [0.044, 0.933, 0.206, 1], seoyeon: [0.207, 0.812, 0, 1],
+    sera: [0.161, 0.843, 0, 0.997], snowquokka: [0.11, 0.89, 0.075, 0.998], soul: [0.279, 0.785, 0, 1]
+  };
   var CROP = {};
   function measure(v) {
     try {
@@ -181,10 +218,11 @@
         }
       }
       if (x1 < 0 || x1 - x0 < 4) return null;
-      return {
-        x0: Math.max(0, (x0 - 1.5) / cw), x1: Math.min(1, (x1 + 2.5) / cw),
-        y0: Math.max(0, (y0 - 1.5) / ch), y1: Math.min(1, (y1 + 2.5) / ch)
-      };
+      /* v8.95 — 같은 [x0, x1, y0, y1] 배열 꼴로 (안전 여백 조금 넉넉히) */
+      return [
+        Math.max(0, (x0 - 3) / cw), Math.min(1, (x1 + 4) / cw),
+        Math.max(0, (y0 - 3) / ch), Math.min(1, (y1 + 4) / ch)
+      ];
     } catch (e) { return null; }
   }
   function fitSlot(slot) {
@@ -192,30 +230,30 @@
     if (!v || !v.videoWidth) return;
     if (!slot.getClientRects().length || !slot.clientHeight) return;   /* 아직 화면에 없으면 건너뛴다 */
     var id = slot.getAttribute('data-id');
-    var c = CROP[id] || measure(v);
+    var c = SAFE[id] || CROP[id] || measure(v);
     if (!c) return;
     CROP[id] = c;
-    var W = slot.clientWidth, H = slot.clientHeight;
-    var bw = Math.max(0.18, c.x1 - c.x0), bh = Math.max(0.18, c.y1 - c.y0);
+    var H = slot.clientHeight;
+    var bw = Math.max(0.18, c[1] - c[0]), bh = Math.max(0.18, c[3] - c[2]);
     var vw = v.videoWidth, vh = v.videoHeight;
-    /* 무대 폭의 45% 를 한 사람 몫으로 — 둘이 한 화면에 다 들어오게 */
+    /* 무대 폭의 50% 를 한 사람 몫으로 — 둘이 한 화면에 다 들어오고 겹치지 않게 */
     var stageW = (slot.parentNode && slot.parentNode.clientWidth) || 390;
-    var maxW = stageW * 0.49;
+    var maxW = stageW * 0.5;
     var s = H / (bh * vh);                 /* 영상 1px → 화면 px */
     var sw = bw * vw * s;
     if (sw > maxW) { s *= maxW / sw; sw = maxW; }
-    v.style.width = (vw * s).toFixed(1) + 'px';
-    v.style.height = (vh * s).toFixed(1) + 'px';
-    v.style.left = (-c.x0 * vw * s).toFixed(1) + 'px';
-    v.style.bottom = (-(1 - c.y1) * vh * s).toFixed(1) + 'px';
+    v.style.width = (vw * s).toFixed(2) + 'px';
+    v.style.height = (vh * s).toFixed(2) + 'px';
+    v.style.left = (-c[0] * vw * s).toFixed(2) + 'px';
+    v.style.bottom = (-(1 - c[3]) * vh * s).toFixed(2) + 'px';
     v.style.transform = 'none';
-    slot.style.width = sw.toFixed(1) + 'px';
+    slot.style.width = sw.toFixed(2) + 'px';
     slot.style.setProperty('--charw', Math.round(sw) + 'px');
     slot.classList.add('fitted');
     var pool = ST.el && ST.el.querySelector('.v892-pool.' + (slot.classList.contains('v892-r') ? 'r' : 'l'));
     if (pool) {
-      pool.style.width = Math.min(430, sw * 1.75).toFixed(1) + 'px';
-      pool.style.height = Math.min(420, H * 0.9).toFixed(1) + 'px';
+      pool.style.width = Math.min(430, Math.max(sw * 1.35, 150)).toFixed(1) + 'px';
+      pool.style.height = Math.min(420, H * 0.98).toFixed(1) + 'px';
     }
   }
   function fitAll() {
@@ -258,8 +296,8 @@
       if (!b) return;
       e.preventDefault();
       var act = b.getAttribute('data-v892');
-      if (act === 'close') { hide(); return; }
       var o = ST.opts || {}, fns = o.on || {};
+      if (act === 'close') { hide(); if (fns.close) try { fns.close(); } catch (er) { /* noop */ } return; }
       if (act === 'again') { hide(); if (fns.again) try { fns.again(); } catch (er) { /* noop */ } return; }
       if (act === 'home') { hide(); if (fns.home) try { fns.home(); } catch (er) { /* noop */ } return; }
       if (act === 'next') { hide(); if (fns.next) try { fns.next(); } catch (er) { /* noop */ } return; }
@@ -354,13 +392,14 @@
     paintPair(pair);       /* 화면에 올린 뒤에 영상을 앉힌다 (숨은 상태에서 크기를 재지 않게) */
     playVideos();
     setTimeout(fitAll, 90);
-    try { duetSting(); } catch (e) { /* noop */ }
+    try { playTune(); } catch (e) { /* noop */ }
     try { if (navigator.vibrate) navigator.vibrate([16, 30, 18, 34, 24]); } catch (e) { /* noop */ }
     return true;
   }
 
   function hide() {
     if (!ST.el || !ST.on) return false;
+    stopTune();
     pauseVideos();
     ST.el.classList.remove('in');
     ST.el.classList.remove('on');

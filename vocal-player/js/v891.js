@@ -149,8 +149,8 @@
       if (!b) return;
       e.preventDefault();
       var act = b.getAttribute('data-v891');
-      if (act === 'close') { hide(); return; }
       var o = ST.opts || {}, fns = o.on || {};
+      if (act === 'close') { hide(); if (fns.close) try { fns.close(); } catch (er) { /* noop */ } return; }
       if (act === 'again') { hide(); if (fns.again) try { fns.again(); } catch (er) { /* noop */ } return; }
       if (act === 'next') { hide(); if (fns.next) try { fns.next(); } catch (er) { /* noop */ } return; }
       if (act === 'home') { hide(); if (fns.home) try { fns.home(); } catch (er) { /* noop */ } return; }
