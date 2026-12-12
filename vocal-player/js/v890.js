@@ -441,10 +441,31 @@
       rg.appendChild(E('stop', { offset: '100%', 'stop-color': '#000000', 'stop-opacity': '.18' }));
       defs.appendChild(rg);
     });
+    /* 스프레이 러프 — 끝을 흩날리게 (feTurbulence + feDisplacementMap) */
+    var sp = E('filter', { id: GPFX + 'spray', x: '-22%', y: '-22%', width: '144%', height: '144%',
+      'color-interpolation-filters': 'sRGB' });
+    sp.appendChild(E('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.9 1.15', numOctaves: '2',
+      seed: '7', result: 'noise' }));
+    sp.appendChild(E('feDisplacementMap', { in: 'SourceGraphic', in2: 'noise', scale: '1.55',
+      xChannelSelector: 'R', yChannelSelector: 'G', result: 'rough' }));
+    sp.appendChild(E('feGaussianBlur', { in: 'rough', stdDeviation: '0.16', result: 'soft' }));
+    sp.appendChild(E('feMerge')).appendChild(E('feMergeNode', { in: 'soft' }));
+    defs.appendChild(sp);
+    /* 더 거친 판 — 쉼표·깃발처럼 테두리가 넓은 것 */
+    var sp2 = E('filter', { id: GPFX + 'spray2', x: '-24%', y: '-24%', width: '148%', height: '148%',
+      'color-interpolation-filters': 'sRGB' });
+    sp2.appendChild(E('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.7 0.9', numOctaves: '2',
+      seed: '19', result: 'noise2' }));
+    sp2.appendChild(E('feDisplacementMap', { in: 'SourceGraphic', in2: 'noise2', scale: '1.5',
+      xChannelSelector: 'R', yChannelSelector: 'G', result: 'rough2' }));
+    sp2.appendChild(E('feGaussianBlur', { in: 'rough2', stdDeviation: '0.2' }));
+    defs.appendChild(sp2);
     svg.appendChild(defs);
     DEFS = defs;
     return defs;
   }
+  function sprayF() { return 'url(#' + GPFX + 'spray)'; }
+  function sprayF2() { return 'url(#' + GPFX + 'spray2)'; }
   function gradOf(i) { return 'url(#' + GPFX + 'p' + (i % PAINT.length) + ')'; }
   function shadeOf(i) { return 'url(#' + GPFX + 's' + (i % PAINT.length) + ')'; }
   function colorOf(i) { return PAINT[i % PAINT.length].stops[1]; }
@@ -482,70 +503,130 @@
     parent.appendChild(g);
   }
 
-  /* 음표 머리 — 굵은 검정 아웃라인 + 다색 스프레이 채움 + 내부 질감 + 주변 페인트 방울 */
+  /* 스프레이 미스트 — 도형 둘레에 흩날리는 아주 작은 물방울 점들 */
+  function mist(parent, x, cy, seed, ci, spread, n, ry) {
+    var st = PAINT[ci % PAINT.length].stops;
+    var k = ry == null ? 0.72 : ry;
+    for (var i = 0; i < n; i++) {
+      var a = rnd(seed + i * 3.37) * Math.PI * 2;
+      var d = spread * (0.34 + rnd(seed + i * 5.71) * 0.95);
+      parent.appendChild(E('circle', {
+        cx: (x + Math.cos(a) * d).toFixed(2),
+        cy: (cy + Math.sin(a) * d * k).toFixed(2),
+        r: (0.26 + rnd(seed + i * 9.13) * 0.68).toFixed(2),
+        fill: i % 4 === 3 ? '#ffffff' : st[i % 4],
+        opacity: (0.16 + rnd(seed + i * 2.91) * 0.34).toFixed(2)
+      }));
+    }
+  }
+  /* 손으로 뿌린 듯한 머리 모양 — 타원을 14점으로 흔들어 닫은 패스 (+Catmull-Rom) */
+  function blobPath(x, cy, rx, ry, seed) {
+    var N = 14, pts = [], i, a, r;
+    for (i = 0; i < N; i++) {
+      a = (i / N) * Math.PI * 2;
+      r = 1 + (rnd(seed + i * 1.731) - 0.5) * 0.15;
+      pts.push([x + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]);
+    }
+    function f(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+    var d = 'M' + f(pts[0][0]) + ' ' + f(pts[0][1]);
+    for (i = 0; i < N; i++) {
+      var p0 = pts[(i - 1 + N) % N], p1 = pts[i], p2 = pts[(i + 1) % N], p3 = pts[(i + 2) % N];
+      d += ' C' + f(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + f(p1[1] + (p2[1] - p0[1]) / 6) +
+           ' ' + f(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + f(p2[1] - (p3[1] - p1[1]) / 6) +
+           ' ' + f(p2[0]) + ' ' + f(p2[1]);
+    }
+    return d + ' Z';
+  }
+
+  /* 음표 머리 — 스프레이로 뿌린 붓터치 (끝이 러프) + 다색 채움 + 내부 질감 + 주변 미스트 */
   function head(layer, x, cy, ci, seed, rx, ry, rot) {
     rx = rx || 9.5; ry = ry || 7.0;
+    var d = blobPath(0, 0, rx, ry, seed);
+    var tf = 'rotate(' + (rot == null ? -18 : rot) + ')';
     var id = 'hc' + (++UID);
     if (DEFS) {
       var cp = E('clipPath', { id: id });
-      cp.appendChild(E('ellipse', { cx: x, cy: cy, rx: rx, ry: ry }));
+      cp.appendChild(E('path', { d: d, transform: 'translate(' + x + ' ' + cy + ')' }));
       DEFS.appendChild(cp);
     }
-    /* 주변 페인트 방울 */
+    /* 주변 페인트 방울 + 미스트 */
     var splat = E('g');
     for (var i = 0; i < 4; i++) {
-      var a = rnd(seed + i * 2.3) * Math.PI * 2, d = 11 + rnd(seed + i * 5.1) * 8;
+      var a = rnd(seed + i * 2.3) * Math.PI * 2, dd = 11 + rnd(seed + i * 5.1) * 8;
       splat.appendChild(E('circle', {
-        cx: x + Math.cos(a) * d, cy: cy + Math.sin(a) * d * 0.8,
+        cx: x + Math.cos(a) * dd, cy: cy + Math.sin(a) * dd * 0.8,
         r: (0.7 + rnd(seed + i * 9.3) * 1.3).toFixed(2),
         fill: PAINT[ci % PAINT.length].stops[(i % 4)],
         opacity: '.5'
       }));
     }
+    mist(splat, x, cy, seed + 11, ci, Math.max(rx, ry) * 2.35, 9);
     layer.appendChild(splat);
-    var h = E('ellipse', {
-      cx: x, cy: cy, rx: rx, ry: ry,
-      fill: gradOf(ci), stroke: '#0c0810', 'stroke-width': 3.1,
-      transform: 'rotate(' + (rot == null ? -18 : rot) + ' ' + x + ' ' + cy + ')'
+    /* 러프한 테두리 — 스프레이 필터를 건 붓터치 패스 */
+    var h = E('path', {
+      d: d, fill: gradOf(ci), stroke: '#0c0810', 'stroke-width': 3.1,
+      'stroke-linejoin': 'round', 'paint-order': 'stroke',
+      transform: 'translate(' + x + ' ' + cy + ') ' + tf, filter: sprayF()
     });
     layer.appendChild(h);
-    var tex = E('g', { 'clip-path': 'url(#' + id + ')', transform: 'rotate(' + (rot == null ? -18 : rot) + ' ' + x + ' ' + cy + ')' });
+    var tex = E('g', { 'clip-path': 'url(#' + id + ')', transform: tf });
     h.parentNode.insertBefore(tex, h.nextSibling);
     texture(tex, ci, seed, x - rx, cy - ry, rx * 2, ry * 2);
     /* 안쪽 얇은 먹선 — 인쇄된 스티커 느낌 */
-    layer.appendChild(E('ellipse', {
-      cx: x, cy: cy, rx: rx * 0.80, ry: ry * 0.74, fill: 'none',
-      stroke: '#0c0810', 'stroke-width': 0.7, opacity: '.22',
-      transform: 'rotate(' + (rot == null ? -18 : rot) + ' ' + x + ' ' + cy + ')'
+    layer.appendChild(E('path', {
+      d: d, fill: 'none',
+      stroke: '#0c0810', 'stroke-width': 0.7, opacity: '.20',
+      transform: 'translate(' + x + ' ' + cy + ') scale(.80 .74) ' + tf
     }));
     return h;
   }
   function stem(x, cy, h, layer) {
-    layer.appendChild(E('line', {
-      x1: x, y1: cy - 2, x2: x, y2: cy - (h || V.stem),
-      stroke: '#0c0810', 'stroke-width': 4.8, 'stroke-linecap': 'round'
+    var top = cy - (h || V.stem);
+    var jx = (rnd(x * 0.37 + 3.1) - 0.5) * 1.5;      /* 살짝 손으로 그은 듯 */
+    var mid = (cy + top) / 2;
+    layer.appendChild(E('path', {
+      d: 'M' + x.toFixed(2) + ' ' + (cy - 2).toFixed(2) + ' Q' + (x + jx * 0.6).toFixed(2) + ' ' + mid.toFixed(2) +
+         ' ' + (x + jx).toFixed(2) + ' ' + top.toFixed(2),
+      stroke: '#0c0810', 'stroke-width': 4.7, 'stroke-linecap': 'round', fill: 'none',
+      filter: sprayF()
     }));
-    layer.appendChild(E('line', {
-      x1: x - 0.9, y1: cy - 4, x2: x - 0.9, y2: cy - (h || V.stem) + 3,
-      stroke: '#ffffff', 'stroke-width': 1.1, 'stroke-linecap': 'round', opacity: '.30'
+    layer.appendChild(E('path', {
+      d: 'M' + (x - 0.9).toFixed(2) + ' ' + (cy - 4).toFixed(2) + ' L' + (x - 0.9 + jx).toFixed(2) + ' ' + (top + 3).toFixed(2),
+      stroke: '#ffffff', 'stroke-width': 1.1, 'stroke-linecap': 'round', fill: 'none', opacity: '.28'
     }));
+    /* 기둥 끝에 맺힌 물방울 */
+    for (var i = 0; i < 3; i++) {
+      layer.appendChild(E('circle', {
+        cx: (x + jx + (rnd(x + i * 1.7) - 0.5) * 3.4).toFixed(2),
+        cy: (top - 1.2 - i * 1.7).toFixed(2),
+        r: (0.4 + rnd(x * 2 + i) * 0.5).toFixed(2),
+        fill: '#0c0810', opacity: '.45'
+      }));
+    }
   }
   /* 기둥 꼬리(플래그) — 항상 오른쪽으로 내려오는 정방향 */
   function flag(layer, x, top, count, ci, seed) {
     for (var i = 0; i < count; i++) {
       var y = top + i * 9.5;
+      var wob = (rnd(seed + i * 4.1) - 0.5) * 1.8;
       var d = 'M' + x + ' ' + y +
-        ' c10 4.5 13.5 13 7.5 24' +
+        ' c' + (9.4 + wob) + ' 4.5 ' + (13 + wob) + ' 13 ' + (7 + wob) + ' 24' +
         ' c2.5 -11 -3 -16.5 -7.5 -18.5 z';
       layer.appendChild(E('path', {
         d: d, fill: gradOf(ci), stroke: '#0c0810', 'stroke-width': 2.6,
-        'stroke-linejoin': 'round', 'paint-order': 'stroke'
+        'stroke-linejoin': 'round', 'paint-order': 'stroke', filter: sprayF2(), 'data-fl': '1'
       }));
       layer.appendChild(E('path', {
         d: 'M' + (x + 1.4) + ' ' + (y + 2.4) + ' c6 3.4 8 8.4 5 15',
-        fill: 'none', stroke: '#ffffff', 'stroke-width': 1.2, 'stroke-linecap': 'round', opacity: '.45'
+        fill: 'none', stroke: '#ffffff', 'stroke-width': 1.2, 'stroke-linecap': 'round', opacity: '.42'
+      }));
+      /* 깃발 끝에서 한 방울 */
+      layer.appendChild(E('circle', {
+        cx: (x + 8.6 + wob).toFixed(2), cy: (y + 26.5).toFixed(2),
+        r: (0.55 + rnd(seed + i * 6.3) * 0.5).toFixed(2), fill: gradOf(ci), opacity: '.75'
       }));
     }
+    mist(layer, x + 6, top + 12, seed + 5, ci, 7, Math.max(2, count * 3));
   }
 
   /* 쉼표 글리프 — 정방향 고정 + 스프레이 채움 */
@@ -566,6 +647,8 @@
       d: gl.d, fill: gradOf(ci), stroke: '#0c0810', 'stroke-width': 62,
       'stroke-linejoin': 'round', 'paint-order': 'stroke'
     }));
+    /* 스프레이 러프 — 쉼표 테두리도 손으로 뿌린 결 */
+    inner.setAttribute('filter', sprayF2());
     g.appendChild(inner);
     /* 내부 질감 (경로 좌표계 안에서) */
     var tex = E('g', { 'clip-path': 'url(#' + id + ')' });
@@ -590,6 +673,7 @@
         r: (0.7 + rnd(seed + j * 5.9) * 1.1).toFixed(2), fill: st[j % 4], opacity: '.45'
       }));
     }
+    mist(g, x, V.cy, seed + 31, ci, 13, 4);
     layer.appendChild(g);
     return g;
   }
@@ -692,7 +776,7 @@
       grp.forEach(function (k) {
         var g2 = G.view.notes[k] && G.view.notes[k].el;
         if (!g2) return;
-        Array.prototype.forEach.call(g2.querySelectorAll('path'), function (p) { p.remove(); });
+        Array.prototype.forEach.call(g2.querySelectorAll('path[data-fl]'), function (p) { p.remove(); });
       });
     });
 
