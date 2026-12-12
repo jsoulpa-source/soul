@@ -915,11 +915,17 @@
           '<i>⌖</i> 눈금선 <b id="g90GridTx">' + (CFG.grid ? 'ON' : 'OFF') + '</b></button>' +
         '<span class="g90-phase" id="g90Phase">준비</span>' +
       '</div>' +
+      /* v8.93 — ⏭ 시범 스킵: 듣기 재생 중 바로 따라 치기로 넘어간다 */
+      '<button class="g90-skip" type="button" data-g90="skip" id="g90Skip" hidden>' +
+        '<b>⏭</b> 시범 스킵 <span>바로 따라 치기</span></button>' +
       '<div class="g90-paper" id="g90Paper">' +
         '<span class="g90-pin" id="g90Pin">YEONHO STUDIO · RHYTHM PAPER</span>' +
         '<span class="g90-barof" id="g90BarOf"></span>' +
         '<svg id="g90Score" xmlns="http://www.w3.org/2000/svg"></svg>' +
       '</div>' +
+      /* v8.93 — 👀 다음 마디 미리보기 (지금 마디를 치는 동안 다음에 올 패턴을 위에 보여 준다) */
+      '<div class="g90-prev" id="g90Prev" hidden><span class="lb" id="g90PrevLb">다음 마디</span>' +
+        '<span class="nt" id="g90PrevNotes"></span></div>' +
       '<div class="g90-stage" id="g90Stage">' +
         '<div class="g90-streak" id="g90Streak" hidden></div>' +
         '<div class="g90-go" id="g90Go" hidden aria-live="assertive"><b>👆 GO!</b><span>지금 따라 치세요!</span></div>' +
@@ -1053,6 +1059,7 @@
     G.goWarn = false;
     G.goNow = false;
     hideGo();
+    showSkip(false);
     buildOnsets();
     G.judgeWin = null;
     relight();
@@ -1283,6 +1290,9 @@
       finish();
       return;
     }
+    /* v8.93 — 듣기 중엔 ⏭ 시범 스킵, 칠 때는 👀 다음 마디 미리보기 */
+    showSkip(G.phase === 'count' || G.phase === 'listen');
+    paintPreview();
     G.raf = requestAnimationFrame(frame);
   }
 
@@ -1299,6 +1309,114 @@
     host.innerHTML = '';
     host.hidden = G.bars <= 1;
     for (var i = 0; i < G.bars; i++) host.appendChild(document.createElement('i'));
+  }
+
+  /* ======================================================================
+     v8.93 — ⏭ 시범 스킵 · 👀 다음 마디 미리보기 (정현호 님 요청)
+       · 듣기(👂) 재생 중에 기다리지 않고 바로 따라 치기로 넘어간다
+       · 지금 마디를 치는 동안 다음에 올 마디(또는 다음 리듬)의 음표를 위줄에 보여 준다
+     ====================================================================== */
+  function showSkip(on) {
+    var b = $('#g90Skip');
+    if (!b) return;
+    if (on) {
+      /* 매 프레임 다시 부르므로, 숨김→보임으로 바뀔 때만 등장 애니메이션을 튼다 */
+      if (b.hidden) {
+        b.hidden = false;
+        b.classList.remove('on');
+        void b.offsetWidth;
+        b.classList.add('on');
+      }
+    } else if (!b.hidden) {
+      b.classList.remove('on');
+      b.hidden = true;
+    }
+  }
+
+  function skipDemo() {
+    if (!G.open || !A.ctx) return false;
+    if (G.phase !== 'count' && G.phase !== 'listen') return false;
+    var t = A.ctx.currentTime;
+    /* 첫 박부터 바로 칠 수 있게 짧은 예비(0.55초)만 두고 시작 */
+    G.tapStart = t + 0.55;
+    G.endTime = G.tapStart + G.bars * 4 * G.spb;
+    G.nextGuide = 1e9;              /* 남은 듣기 가이드는 예약하지 않는다 */
+    G.dropDone = true;
+    G.goWarn = true;
+    G.goNow = true;
+    G.dispBar = 0;
+    buildOnsets();
+    G.gridBar = -1; G.gridLast = -1; G.gridFracs = [];
+    drawFor(0);
+    barsUI();
+    relight();
+    showSkip(false);
+    hideGo();
+    setPhase('tap', '👆 따라 치기', '');
+    capText('LP판을 터치해서 바늘을 찍어 보세요!', '음표 아래에 내 타이밍이 바로 찍혀요');
+    goBanner('go');
+    paintPreview();
+    try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) { /* noop */ }
+    return true;
+  }
+
+  function nextBeatNotes() {
+    if (!G.show) return null;
+    var slots = slotsOf(G.show);
+    if (!slots.length) return null;
+    var bar = Math.max(0, G.dispBar | 0);
+    if (bar + 1 < slots.length) {
+      var sl = slots[bar + 1];
+      return {
+        label: '다음 ' + (bar + 2) + '/' + slots.length + '마디',
+        items: (sl.pat && sl.pat.byBar && sl.pat.byBar[sl.idx]) || []
+      };
+    }
+    if (G.mode === 'train' && G.show.kind === 'pattern') {
+      var nx = nextPattern();
+      if (nx && nx.byBar && nx.byBar[0]) {
+        return { label: '다음 리듬 · ' + (nx.ko || ''), items: nx.byBar[0] };
+      }
+    }
+    return null;
+  }
+
+  function miniRowHtml(items) {
+    var W = 240, H = 26, pad = 9, mid = H / 2 + 2;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
+    s += '<line class="pv-rail" x1="' + pad + '" y1="' + mid + '" x2="' + (W - pad) + '" y2="' + mid + '"/>';
+    for (var b = 0; b <= 4; b++) {
+      var x = pad + (b / 4) * (W - pad * 2);
+      s += '<line class="pv-tick' + (b % 2 ? ' half' : '') + '" x1="' + x.toFixed(1) + '" y1="' +
+        (mid - (b % 2 ? 4 : 6)) + '" x2="' + x.toFixed(1) + '" y2="' + (mid + (b % 2 ? 4 : 6)) + '"/>';
+    }
+    (items || []).forEach(function (it) {
+      var x = pad + ((it.pInBar || 0) / 4) * (W - pad * 2);
+      var acc = (it.note && it.note.acc) || 0.7;
+      var r = 2.6 + acc * 2.2;
+      s += '<circle class="pv-dot' + (acc >= 0.8 ? ' acc' : '') + '" cx="' + x.toFixed(1) + '" cy="' + mid +
+        '" r="' + r.toFixed(1) + '"/>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function paintPreview() {
+    var host = $('#g90Prev');
+    if (!host) return;
+    var live = !!G.open && (G.phase === 'count' || G.phase === 'listen' || G.phase === 'tap');
+    if (!live) { host.hidden = true; return; }
+    var nx = nextBeatNotes();
+    if (!nx || !nx.items || !nx.items.length) { host.hidden = true; return; }
+    var lb = $('#g90PrevLb');
+    if (lb && lb.textContent !== nx.label) lb.textContent = nx.label;
+    var nt = $('#g90PrevNotes');
+    var html = miniRowHtml(nx.items);
+    if (nt && nt.dataset.k !== nx.label + ':' + nx.items.length + ':' + nx.items.map(function (i) { return i.pInBar; }).join(',')) {
+      nt.dataset.k = nx.label + ':' + nx.items.length + ':' + nx.items.map(function (i) { return i.pInBar; }).join(',');
+      nt.innerHTML = html;
+    }
+    host.hidden = false;
   }
   function capText(big, sub) {
     var el = $('#g90Cap');
@@ -1462,6 +1580,8 @@
     verdictSound(r.pass);
     setTimeout(function () { stopAll(); }, 300);
     setPhase('result', '결과', 'result');
+    showSkip(false);
+    var pv = $('#g90Prev'); if (pv) pv.hidden = true;
     showResult(r);
     /* v8.91 — 훈련소 세트 통과(2연속 성공 → 다음 단계) 는 에이스 «Nailed the pocket!» 풀 화면 엔딩으로 */
     if (G.mode === 'train' && r.advance && window.YH891 && YH891.aceEnding) {
@@ -1661,6 +1781,8 @@
     stopAll();
     var el = $('#g90Play');
     if (el) el.hidden = true;
+    showSkip(false);
+    var pvc = $('#g90Prev'); if (pvc) pvc.hidden = true;
     if (!silent) {
       var res = $('#g90Res');
       if (res) { res.hidden = true; res.innerHTML = ''; }
@@ -1760,6 +1882,7 @@
           saveCfg(); paintHead(); applyBeat(); toggleGenres(false);
           return;
         }
+        if (a === 'skip') { e.preventDefault(); skipDemo(); return; }
         if (a === 'again') { e.preventDefault(); startAttempt(true); return; }
         if (a === 'go') {
           e.preventDefault();
@@ -1836,6 +1959,8 @@
   }
 
   window.YH890 = {
+    skip: skipDemo,
+    preview: function () { return { hidden: $('#g90Prev') ? $('#g90Prev').hidden : null, label: ($('#g90PrevLb') || {}).textContent || '', skipShown: $('#g90Skip') ? !$('#g90Skip').hidden : null }; },
     open: function (id, opts) {
       var show = showFromPat(findPat(id), opts && opts.bpm);
       if (!show) return false;

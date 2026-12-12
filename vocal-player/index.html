@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.92-2026-12-12-drop-the-beat-duet">
+<meta name="build" content="v8.93-2026-12-13-rap-deep-green-shop-thumb-skip-preview">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v8.92</span>
+      <span class="buildtag" id="buildTag">v8.93</span>
     </div>
   </header>
 
@@ -8704,7 +8704,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.92 · 🎤 Drop the beat! 인트로 · 🎶 화음 듀엣 엔딩 · 💿 랩 훈련소 그래피티 LP</div>
+    <div class="hm-foot">v8.93 · 🥁 훈련소 딥 그린·딥 레드 · ⏭ 시범 스킵 · 👀 다음 마디 미리보기 · 🎨 그래피티 썸네일</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -10343,8 +10343,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   const fmtSec1 = s => (Math.max(0, s).toFixed(1));
 
   let toastTimer = 0;
+  /* v8.93 — 플레이어 하단 배너: 곡·가사 "불러왔어요" 안내는 띄우지 않는다 (정현호 님 요청) */
+  const TOAST_MUTE = /불러왔어요\s*$/;
   function toast(msg) {
     const t = $('#toast');
+    if (!t) return;
+    if (TOAST_MUTE.test(String(msg || ''))) return;
     t.textContent = msg;
     t.classList.add('on');
     clearTimeout(toastTimer);
@@ -10611,8 +10615,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (this.st) this.st.tempo = v;
     },
     setKey(v) {
+      const wasPlain = (this.key === 0);
       this.key = v;
       if (this.st) this.st.pitchSemitones = v;
+      /* v8.93 — 원키 ↔ 다른 키로 건너갈 때 파이프라인을 지금 위치에서 다시 맞춘다
+         (SoundTouch 가 미리 읽어 둔 부분 때문에 소리가 건너뛰던 문제) */
+      if (wasPlain !== (v === 0)) { try { this.resetPipe(this.pos); } catch (e) { /* noop */ } }
     },
 
     seek(t) {
@@ -10675,6 +10683,33 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     stop() { this.playing = false; this.pN = 0; },
 
     _pull(n) {
+      /* v8.93 — 원키(0키)·원속도(1.0)에서는 SoundTouch 를 건너뛰고 원음만 그대로 흘려보낸다.
+         휴대폰에서 피치 파이프라인이 실시간을 따라가지 못해 소리가 끊기던 문제의 근본 수정. */
+      if (this.key === 0 && Math.abs(this.speed - 1) < 1e-6 && this.filter && this.filter.sourceSound && this.buffer) {
+        try { window.__yh893bp = (window.__yh893bp || 0) + 1; } catch (e) { /* noop */ }
+        const src = this.filter.sourceSound;
+        const buf = this.buffer;
+        const pos = this.filter.sourcePosition;
+        const room = Math.max(0, Math.min(n, buf.length - pos));
+        if (room > 0) {
+          const L = buf.getChannelData(0);
+          const R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L;
+          if (this.pN + room > this.pL.length) {
+            const need = this.pN + room;
+            const nL = new Float32Array(Math.max(need, this.pL.length * 2));
+            nL.set(this.pL.subarray(0, this.pN));
+            const nR = new Float32Array(nL.length);
+            nR.set(this.pR.subarray(0, this.pN));
+            this.pL = nL; this.pR = nR;
+          }
+          this.pL.set(L.subarray(pos, pos + room), this.pN);
+          this.pR.set(R.subarray(pos, pos + room), this.pN);
+          this.pN += room;
+          this.filter.sourcePosition = pos + room;
+        }
+        if (room < n || pos + room >= buf.length) this.srcEnded = (pos + room) >= buf.length - 64;
+        return;
+      }
       let guard = 0;
       while (this.pN < n && guard++ < 60) {
         const got = this.filter.extract(this.tmp, BUFSIZE);
@@ -12421,8 +12456,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       const s = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
       if (typeof s.speed === 'number') setSpeed(s.speed, true);
       else setSpeed(1, true);
-      if (typeof s.key === 'number') setKey(s.key, true);
-      else setKey(0, true);
+      /* v8.93 — 플레이어는 늘 원키(0)로 시작한다 (지난번 키가 남아 첫 소리가 올라가 있던 문제) */
+      setKey(0, true);
       if (typeof s.offset === 'number') setOffset(s.offset, true);
       else setOffset(0, true);
       if (typeof s.beatOn === 'boolean') setBeatOn(s.beatOn, true);
@@ -13131,7 +13166,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       state.audioFile = null;
       state.audioMime = rec.mime || '';
       setSpeed(typeof rec.speed === 'number' ? rec.speed : 1, true);
-      setKey(typeof rec.pitch === 'number' ? rec.pitch : 0, true);
+      setKey(0, true);   /* v8.93 — 저장한 곡을 열어도 원키(0) */
       setOffset(typeof rec.syncOffset === 'number' ? rec.syncOffset : 0, true);
       setVocalMode(rec.vocalMode === 'half' || rec.vocalMode === 'min' ? rec.vocalMode : 'full', true);
       state.ab = {
@@ -13171,7 +13206,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       saveState = 'saved';
       updateLrcBar();
       setPage(1);
-      toast('📚 ' + (rec.title || '저장한 곡') + ' 불러왔어요');
+      /* v8.93 — 플레이어를 켤 때 하단 진파랑 토스트 배너는 띄우지 않는다 (정현호 님 요청) */
     } catch (e) {
       toast('저장한 곡을 여는 데 실패했어요');
     } finally {
@@ -33377,68 +33412,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     <div class="rap-top">
       <button class="rap-pill rap-homebtn" id="rapHomeBtn" type="button" aria-label="홈"><svg class="rap-hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 10.9 12 3.9l8.4 7"/><path d="M5.7 9.6v9.9h12.6V9.6"/><path d="M9.7 19.5v-5.1h4.6v5.1"/></svg><span>홈</span></button>
       <div class="rap-ttl"><b>랩 박자 훈련소</b><span id="rapSub">94단계 커리큘럼 · 2연속 통과 · 힙합 세계관</span></div>
-      <button class="rap-pill" id="rapProfBtn" type="button" data-rfl="profile">👤 프로필</button>
+      <button class="rap-pill rap-gearbtn" id="rapGearBtn" type="button" data-rfl="gear" aria-label="연습 설정" title="연습 설정"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.2 13.4a1.5 1.5 0 0 0 .3 1.65l.05.05a1.8 1.8 0 1 1-2.55 2.55l-.05-.05a1.5 1.5 0 0 0-1.65-.3 1.5 1.5 0 0 0-.9 1.37v.14a1.8 1.8 0 1 1-3.6 0v-.07a1.5 1.5 0 0 0-.98-1.37 1.5 1.5 0 0 0-1.65.3l-.05.05a1.8 1.8 0 1 1-2.55-2.55l.05-.05a1.5 1.5 0 0 0 .3-1.65 1.5 1.5 0 0 0-1.37-.9H4.2a1.8 1.8 0 1 1 0-3.6h.07a1.5 1.5 0 0 0 1.37-.98 1.5 1.5 0 0 0-.3-1.65l-.05-.05A1.8 1.8 0 1 1 7.84 4.3l.05.05a1.5 1.5 0 0 0 1.65.3h.07a1.5 1.5 0 0 0 .9-1.37V3.2a1.8 1.8 0 1 1 3.6 0v.07a1.5 1.5 0 0 0 .9 1.37 1.5 1.5 0 0 0 1.65-.3l.05-.05a1.8 1.8 0 1 1 2.55 2.55l-.05.05a1.5 1.5 0 0 0-.3 1.65v.07a1.5 1.5 0 0 0 1.37.9h.14a1.8 1.8 0 1 1 0 3.6h-.07a1.5 1.5 0 0 0-1.37.9z"/></svg></button>
     </div>
 
     <div class="rap-body" id="rapBody">
       <div class="rap-view" id="rapHome">
         <div class="rap-lv" id="rflLvCard"></div>
 
-        <div class="rap-sec"><b>🎚️ 연습 속도</b><span id="rflBpmLbl">90 BPM</span></div>
-        <div class="rfl-bpm">
-          <button class="stp" type="button" data-rfl="bpmdown" aria-label="느리게">−</button>
-          <div class="val"><b id="rflBpmVal">90</b><small>BPM</small></div>
-          <button class="stp" type="button" data-rfl="bpmup" aria-label="빠르게">+</button>
-          <input type="range" id="rflBpmRange" min="60" max="150" step="1" value="90" aria-label="속도">
-        </div>
-        
-
-        <button class="rfl-setbtn" type="button" data-rfl="settoggle" id="rflSetBtn" aria-expanded="false">
-          ⚙️ 연습 설정 <i>▾</i></button>
-        <div class="rfl-set" id="rflSet" hidden>
-          <div class="rfl-srow"><span class="lb">비트</span>
-            <div class="rfl-seg" id="rflBeatSeg">
-              <button type="button" data-rfl="beat" data-v="boombap">붐뱁</button>
-              <button type="button" data-rfl="beat" data-v="trap">트랩</button>
-              <button type="button" data-rfl="beat" data-v="lofi">로파이</button>
-              <button type="button" data-rfl="beat" data-v="none">끔</button>
-            </div>
-          </div>
-          <div class="rfl-srow"><span class="lb">가이드</span>
-            <div class="rfl-seg" id="rflGuideSeg">
-              <button type="button" data-rfl="guide" data-v="hiphop">힙합</button>
-              <button type="button" data-rfl="guide" data-v="wood">우드</button>
-              <button type="button" data-rfl="guide" data-v="rim">림샷</button>
-              <button type="button" data-rfl="guide" data-v="pluck">플럭</button>
-            </div>
-          </div>
-          <div class="rfl-srow"><span class="lb">화면</span>
-            <div class="rfl-seg" id="rflScrollSeg">
-              <button type="button" data-rfl="scroll" data-v="fall">낙하</button>
-              <button type="button" data-rfl="scroll" data-v="flow">진행</button>
-            </div>
-          </div>
-          <div class="rfl-srow"><span class="lb">볼륨</span>
-            <input type="range" id="rflBeatVol" min="0" max="100" step="1" value="65" aria-label="비트 볼륨"
-              style="flex:1; min-width:0; accent-color:#7c3aed">
-          </div>
-          <div class="rfl-srow"><span class="lb">메트로놈</span>
-            <button class="rfl-toggle" type="button" id="rflClickBtn" data-rfl="click" aria-label="메트로놈"></button>
-          </div>
-          <div class="rfl-srow"><span class="lb">기기 보정</span>
-            <button class="rap-btn small" type="button" data-rfl="sync" style="flex:1">🎯 싱크 맞추기 <span id="rflSyncLbl"></span></button>
-          </div>
-        </div>
-
-        <div class="rap-sec"><b>🥁 연습</b>
-          <span id="rflProg">0 / 94 완료</span>
-          <button class="rfl-fold" id="rflFoldBtn" type="button" aria-pressed="false" title="완료한 리듬 접어 두기">완료 접기</button>
+        <div class="rfl-tools" id="rflTools">
           <div class="rfl-chips" id="rflChips">
             <button type="button" data-rfl="filter" data-v="1" class="on">Lv1</button>
             <button type="button" data-rfl="filter" data-v="2">Lv2</button>
             <button type="button" data-rfl="filter" data-v="3">Lv3</button>
             <button type="button" data-rfl="filter" data-v="0">전체</button>
           </div>
+          <span id="rflProg">0 / 94 완료</span>
+          <button class="rfl-fold" id="rflFoldBtn" type="button" aria-pressed="false" title="완료한 리듬 접어 두기">완료 접기</button>
         </div>
         <div id="rflList"></div>
 
@@ -33534,6 +33523,61 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     <!-- 레전드 아티스트 팝업 -->
     <div class="rfl-am" id="rflArt" hidden>
       <div class="rfl-am-card" id="rflArtCard" role="dialog" aria-modal="true" aria-label="레전드 아티스트"></div>
+    </div>
+
+    <!-- v8.93 — ⚙️ 연습 설정 시트: 홈에 있던 속도·연습 설정을 톱니바퀴 안으로 모았다 -->
+    <div class="rfl-gear" id="rflGear" hidden>
+      <div class="rfl-gear-card" role="dialog" aria-modal="true" aria-label="연습 설정">
+        <div class="rfl-gear-h">
+          <div class="tx"><b>⚙️ 연습 설정</b><span>속도 · 비트 · 가이드 · 볼륨 · 보정</span></div>
+          <button class="rap-pill" type="button" data-rfl="gearclose" aria-label="닫기">✕</button>
+        </div>
+        <div class="rfl-gear-b">
+          <div class="rfl-gear-bpm">
+            <div class="hd"><span class="lb">연습 속도</span><span class="now" id="rflBpmLbl">90 BPM</span></div>
+            <div class="rfl-bpm">
+              <button class="stp" type="button" data-rfl="bpmdown" aria-label="느리게">−</button>
+              <div class="val"><b id="rflBpmVal">90</b><small>BPM</small></div>
+              <button class="stp" type="button" data-rfl="bpmup" aria-label="빠르게">+</button>
+            </div>
+            <input type="range" id="rflBpmRange" min="60" max="150" step="1" value="90" aria-label="속도">
+          </div>
+          <div class="rfl-set" id="rflSet">
+            <div class="rfl-srow"><span class="lb">비트</span>
+              <div class="rfl-seg" id="rflBeatSeg">
+                <button type="button" data-rfl="beat" data-v="boombap">붐뱁</button>
+                <button type="button" data-rfl="beat" data-v="trap">트랩</button>
+                <button type="button" data-rfl="beat" data-v="lofi">로파이</button>
+                <button type="button" data-rfl="beat" data-v="none">끔</button>
+              </div>
+            </div>
+            <div class="rfl-srow"><span class="lb">가이드</span>
+              <div class="rfl-seg" id="rflGuideSeg">
+                <button type="button" data-rfl="guide" data-v="hiphop">힙합</button>
+                <button type="button" data-rfl="guide" data-v="wood">우드</button>
+                <button type="button" data-rfl="guide" data-v="rim">림샷</button>
+                <button type="button" data-rfl="guide" data-v="pluck">플럭</button>
+              </div>
+            </div>
+            <div class="rfl-srow"><span class="lb">화면</span>
+              <div class="rfl-seg" id="rflScrollSeg">
+                <button type="button" data-rfl="scroll" data-v="fall">낙하</button>
+                <button type="button" data-rfl="scroll" data-v="flow">진행</button>
+              </div>
+            </div>
+            <div class="rfl-srow"><span class="lb">볼륨</span>
+              <input type="range" id="rflBeatVol" min="0" max="100" step="1" value="65" aria-label="비트 볼륨">
+            </div>
+            <div class="rfl-srow"><span class="lb">메트로놈</span>
+              <button class="rfl-toggle" type="button" id="rflClickBtn" data-rfl="click" aria-label="메트로놈"></button>
+            </div>
+            <div class="rfl-srow"><span class="lb">기기 보정</span>
+              <button class="rap-btn small" type="button" data-rfl="sync">🎯 싱크 맞추기 <span id="rflSyncLbl"></span></button>
+            </div>
+          </div>
+          <button class="rfl-gear-prof" type="button" data-rfl="profile">👤 내 프로필 · 캐릭터 바꾸기</button>
+        </div>
+      </div>
     </div>
 
     <!-- v8.80 — 😌 잠시 쉬기: 웃는 쿼카 · 나나세가 나와서 토닥토닥 -->
@@ -44291,13 +44335,15 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v889.js?v=889a"></script>
 <!-- v8.90 — 💿 랩 박자 훈련소 «그래피티 LP» (신문지 악보 · 회전 LP·바늘 · 음표 밑 마커 · 2연속 성공 · 비트 ON/OFF · 스크래치 타격음) -->
 <link rel="stylesheet" href="css/v890.css?v=890c">
-<script src="js/v890.js?v=892a"></script>
+<script src="js/v890.js?v=893a"></script>
 <!-- v8.91 — 🎤 리듬 완료 에이스 «Nailed the pocket!» 풀 화면 엔딩(「오늘도 끝!」음성·폭죽은 리듬에서 제외) · 🥁 LP 회전 눈금선 ON/OFF · 📚 데일리 상단 중복 줄 제거·무대 확대 · 🎥 카메라 「가까이·무대 전체」만 · 🎛️ 자유 연습실 「랩 박자→박자」 -->
 <link rel="stylesheet" href="css/v891.css?v=891a">
 <script src="js/v891.js?v=891a"></script>
 <!-- v8.92 — 🥁 랩 박자 훈련소·데일리 리듬 시작 인트로 «Drop the beat!»(민정 님 1번 스크래치 녹음) · 🎶 데일리 화음 완료 듀엣 «Two voices, one chord.» 풀 화면(내 캐릭터 + 랜덤 짝꿍 · 「오늘도 끝!」음성·폭죽은 화음에서 제외) -->
 <link rel="stylesheet" href="css/v892.css?v=892b">
-<script src="js/v892.js?v=892b"></script>
+<script src="js/v892.js?v=892b"></script><!-- v8.93 — 🥁 랩 박자 훈련소 딥 그린·딥 레드 + ⚙️ 설정 시트(속도·연습 설정 이동) · ⏭ 시범 스킵 · 👀 다음 마디 미리보기 · 🎉 성공 «YEAH!» / 실패 «SHAKE IT OFF» 그래픽·효과음 · 🎨 그래피티 무대 썸네일 · 🎤 나나세·아리 키·가까이 · 🎧 플레이어 원키·끊김 수정 · 📚 배너 제거 -->
+<link rel="stylesheet" href="css/v893.css?v=893a">
+<script src="js/v893.js?v=893a"></script>
 </body>
 </html>
 
