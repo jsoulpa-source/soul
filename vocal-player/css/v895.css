@@ -218,3 +218,92 @@ html:not([data-theme="light"]) #harmonyRoot .hx-melspd button{background:var(--h
 #hxP5 .hx-melopts[hidden]{display:none !important}
 html[data-theme="light"] #hxP5 .hx-melopt{color:#6b5a3a; background:rgba(226,191,106,.16); border-color:rgba(180,140,60,.4)}
 html[data-theme="light"] #hxP5 .hx-melopt b{color:#8a6a2a}
+
+/* ---------------------------------------------------------------- ⑨ 홈 듀엣 '가까이' — 자리·키 고정 */
+/* v8.84 의 「가까이 듀엣은 가운데로」(42%/58%) 규칙이 홈 창(폭 358px)에서는 두 사람을 겹치게 했다.
+   홈 창만 30% / 70% 로 벌리고, 영상은 높이 기준 + 실루엣 보정(--kb)으로 앉힌다. */
+#hmStage.duet-on[data-cam="close"] .duet-slot{ left:30% !important; width:46% !important; height:100% !important; bottom:0 !important }
+#hmStage.duet-on[data-cam="close"] .duet-slot.duet-r{ left:70% !important }
+#hmStage.duet-on[data-cam="close"] .duet-slot > img,
+#hmStage.duet-on[data-cam="close"] .duet-slot > video{
+  width:auto !important; height:calc(100% * var(--kb,1)) !important;
+  max-width:none !important; object-fit:contain !important; object-position:50% 100% !important;
+  left:50% !important; transform:translateX(-50%) !important; bottom:0 !important;
+}
+#hmStage.duet-on[data-cam="close"] .pf-lead.duet-on{ height:86% !important; bottom:3% !important }
+
+/* ---------------------------------------------------------------- ⑩ 화음 쌓기 정지 버튼 정리 */
+/* 상단·단계별 「⏹ 정지」 줄은 없애고, 재생 중인 버튼 자체가 ⏹ 정지로 바뀐다 (아래 스크립트) */
+#hxStopTop, .hx-stoprow{display:none !important}
+.hx-btn.v895-playing, .v864-big.v895-playing{
+  color:#2a1d05 !important; background:linear-gradient(140deg,#f7dda0,#e2bf6a 62%,#cfa64f) !important;
+  border-color:#e2bf6a !important}
+
+/* ---------------------------------------------------------------- ⑪ 5 비브라토 — 한 카드로 */
+/* [음] → [속도] → [횟수] → [시범/따라하기] 를 한 장의 카드 안 순서로 */
+#hxP6 .v864-step{
+  border:0 !important; background:transparent !important; box-shadow:none !important;
+  padding:4px 0 2px !important; margin:0 !important;
+}
+#hxP6 .v864-step + .v864-step{border-top:1px dashed rgba(226,191,106,.22) !important}
+#hxP6 #v864VibMount{
+  background:linear-gradient(160deg,#241b0d,#1b1308) !important;
+  border:1px solid rgba(226,191,106,.30) !important; border-radius:16px !important;
+  padding:9px 10px 10px !important;
+}
+
+/* ---------------------------------------------------------------- ⑫ 그래피티 테마 — 스모키 다크 */
+/* 불투명 베이지·흰 카드가 벽화를 덮던 것 → 어두운 반투명 카드로 뒤 벽화가 은은히 비친다 */
+html[data-grf="1"] .app .card,
+html[data-grf="1"] .app .qd,
+html[data-grf="1"] .hm-quad .qd,
+html[data-grf="1"] #dailyRoot .v9n-card,
+html[data-grf="1"] #dailyRoot .v9n-mid,
+html[data-grf="1"] #dailyRoot .yh35-read,
+html[data-grf="1"] #dailyRoot .dlv9-week,
+html[data-grf="1"] #dailyRoot .dlv9-card,
+html[data-grf="1"] .mc-entry,
+html[data-grf="1"] aside.remote .rblock,
+html[data-grf="1"] aside.remote .rm-tog{
+  background:rgba(16,12,20,.62) !important;
+  background-image:none !important;
+  border-color:rgba(240,201,106,.24) !important;
+  color:#f4ecdd !important;
+  -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
+  box-shadow:0 14px 30px -26px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+/* 카드 안 글씨도 크림/화이트로 */
+html[data-grf="1"] .app .qd b,
+html[data-grf="1"] .app .qd .qd-i,
+html[data-grf="1"] #dailyRoot .v9n-card b,
+html[data-grf="1"] #dailyRoot .v9n-card span,
+html[data-grf="1"] #dailyRoot .yh35-read b,
+html[data-grf="1"] #dailyRoot .yh35-read span,
+html[data-grf="1"] #dailyRoot .yh35-rc-tx b{color:#f7f1e6 !important}
+html[data-grf="1"] .app .qd .qd-s,
+html[data-grf="1"] #dailyRoot .yh35-read em{color:#e2cfa6 !important}
+/* 연재 만화 카드 — 밝은 카드 위 연한 글씨 → 어두운 카드 위 선명한 크림·골드 */
+html[data-grf="1"] .mc-entry,
+html[data-grf="1"] .mc-entry .mc-e-t,
+html[data-grf="1"] .mc-entry b{color:#f7ecd2 !important}
+html[data-grf="1"] .mc-entry .mc-e-t b,
+html[data-grf="1"] .mc-entry .mc-e-em{color:#f0c96a !important}
+/* 플레이어 상단 버튼 — 흰 배경 위 흰 글씨 → 스모키 버튼 + 밝은 글씨 */
+html[data-grf="1"] .app .top.slim{background:rgba(14,10,18,.74) !important; border-bottom:1px solid rgba(240,201,106,.18) !important}
+html[data-grf="1"] .app .top.slim .minitog,
+html[data-grf="1"] .app .top.slim button,
+html[data-grf="1"] .app .top.slim .setbtn{
+  color:#f8f1e2 !important; background:rgba(255,255,255,.10) !important;
+  border:1px solid rgba(240,201,106,.26) !important}
+html[data-grf="1"] .app .top.slim svg{fill:#f8f1e2 !important; color:#f8f1e2 !important}
+/* 플레이어 곡 제목 — 어두운 보라 → 화이트/크림 */
+html[data-grf="1"] #trackTitle,
+html[data-grf="1"] .trackinfo #trackTitle,
+html[data-grf="1"] #stageCard .trackinfo #trackTitle{color:#fff8ea !important; -webkit-text-fill-color:#fff8ea !important}
+html[data-grf="1"] #trackSub{color:#e6d8bb !important}
+html[data-grf="1"] aside.remote .rlab,
+html[data-grf="1"] aside.remote .rlab b{color:#f0e2c4 !important}
+html[data-grf="1"] aside.remote .rstack button{color:#f2e8d2 !important; background:rgba(255,255,255,.08) !important;
+  border-color:rgba(240,201,106,.22) !important}
+html[data-grf="1"] aside.remote .rstack button.on{color:#2a1d05 !important;
+  background:linear-gradient(140deg,#f7dda0,#e2bf6a 62%,#cfa64f) !important}
