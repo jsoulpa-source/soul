@@ -190,6 +190,7 @@
   function fitSlot(slot) {
     var v = slot.querySelector('video');
     if (!v || !v.videoWidth) return;
+    if (!slot.getClientRects().length || !slot.clientHeight) return;   /* 아직 화면에 없으면 건너뛴다 */
     var id = slot.getAttribute('data-id');
     var c = CROP[id] || measure(v);
     if (!c) return;
@@ -344,14 +345,13 @@
       }).join('');
     }
 
-    paintPair(pair);
-
     d.hidden = false;
     d.classList.remove('on', 'in');
     void d.offsetWidth;
     d.classList.add('on', 'in');
     ST.on = true;
     ST.tShow = Date.now();
+    paintPair(pair);       /* 화면에 올린 뒤에 영상을 앉힌다 (숨은 상태에서 크기를 재지 않게) */
     playVideos();
     setTimeout(fitAll, 90);
     try { duetSting(); } catch (e) { /* noop */ }
