@@ -27,9 +27,9 @@
 - 슬롯을 무대 폭 50%로 넓히고(27% / 73%), 영상·그림에 `object-fit:contain` + 좌우 6%·위 5%·아래 1.5% 안전 여백.
 - 가장자리 페이드 마스크도 2.5% → 1.2%로 줄여 실루엣 경계를 건드리지 않는다.
 
-## ④ 🎵 「Two voices, one chord.」 음원 — 정현호 님 확정 2번 스트링 패드
+## ④ 🎵 「Two voices, one chord.」 음원 — 민정 님 확정 1번 로즈 피아노
 
-- `downloads/minjeong-twovoices-2-strings.mp3` → `audio/two_voices_chord.mp3`(45KB)로 넣고,
+- `downloads/minjeong-twovoices-1-rhodes.mp3` → `audio/two_voices_chord.mp3`(45KB)로 넣고,
   듀엣 완료 화면이 뜰 때 이 음원을 재생한다(자동재생 차단·오프라인일 때만 예전 신스 스웰).
 - 엔딩을 닫거나 다른 화면으로 가면 음원도 멈춘다.
 
