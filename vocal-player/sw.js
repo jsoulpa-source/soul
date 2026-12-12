@@ -9,7 +9,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.92-2026-12-12-drop-the-beat-duet';
+const CACHE = 'yh-studio-v8.92.1-2026-12-12-drop-the-beat-duet';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -435,8 +435,8 @@ const V891 = [
 
 /* v8.92 · 「Drop the beat!」 인트로 + 화음 완료 듀엣 엔딩 */
 const V892 = [
-  'css/v892.css?v=892a',
-  'js/v892.js?v=892a',
+  'css/v892.css?v=892b',
+  'js/v892.js?v=892b',
   'js/v890.js?v=892a',
   'audio/rap_drop_beat.mp3',
   'img/stages/mnet.webp',
