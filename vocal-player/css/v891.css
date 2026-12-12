@@ -1,0 +1,475 @@
+/* =========================================================================
+   연호 스튜디오 v8.91 — 김민정 님 확정 5건
+     ① 리듬 파트 완료 = 에이스 「Nailed the pocket!» 풀 화면 엔딩
+        (데일리 리듬 5문제 완주 · 랩 훈련소 세트 통과 — 「오늘도 끝!」음성·폭죽은 리듬에서 뺀다)
+     ② 데일리 레슨 — 📖 오늘 옆 중복 요약 줄 제거 · 위쪽을 조여 무대를 크게
+     ③ LP 회전 눈금선 ON/OFF (초록·금색 빛 방사선이 바늘 끝을 지나간다)
+     ④ 무대 카메라 — 가까이 · 무대 전체 두 가지만 (드론샷·완전 가까이는 당분간 숨김)
+     ⑤ 자유 연습실 상단 라벨 「랩 박자」→「박자」 (index.html)
+   ========================================================================= */
+
+/* ---------------------------------------------------------------- ② 상단 중복 줄 제거 */
+/* 📖 오늘 옆의 「🔥 n일 연속 · 오늘 n점 · Lx」는 아래 카드(연속일·오각형·오늘 점수·난이도)와
+   같은 내용이라 두 번 보였다. 줄을 지우고 그만큼 무대에 높이를 넘긴다. */
+.dlv9-sumline{display:none !important}
+.dlv9-tabs{padding:0 12px 5px}
+.dlv9-tab{padding:7px 4px}
+
+@media (max-width:559px) and (orientation:portrait){
+  /* 위에서부터: 📖 오늘 → (연속일·오각형·점수·난이도 + 월~일) → 무대 */
+  .dlv9-tabs{padding:0 10px 3px; justify-content:flex-start}
+  /* 📖 오늘 — 44px 정사각 버튼을 조금 낮춰 그만큼 무대에 넘긴다 */
+  .dlv9-tabs .dlv9-tab-go{min-height:34px !important; height:34px !important; width:50px !important; padding:2px 0 !important}
+  .dlv9-tab-go em{font-size:10px !important; margin-top:-2px !important}
+  .v9n-day{height:29px !important}
+  #dlv9Narrow{gap:4px}
+  .v9n-top{gap:2px; padding:3px 8px 4px}
+  .v9n-stat{gap:5px; padding:0 1px 3px}
+  .v9n-streak{min-width:46px; padding-right:6px}
+  .v9n-streak b{font-size:18px}
+  .v9n-streak span{font-size:6.6px}
+  .v9n-penta{width:36px; height:36px}
+  .v9n-kv b{font-size:14px}
+  .v9n-kv span{font-size:6.6px}
+  .v9n-day{height:29px; gap:0}
+  .v9n-day b{font-size:7px}
+  .v9n-day em{font-size:9.5px}
+  .v9n-mid{gap:5px}
+  /* 무대가 커진 만큼 캐릭터 위로 조명이 시원하게 보이도록 — 캐릭터 비율은 그대로 */
+  .v9n-face{height:63%; bottom:52px}
+  .v9n-main .exprcut{height:63%; bottom:52px}
+  .v9n-main .loopvid{height:68%; bottom:52px}
+  .v9n-main::after{bottom:68px}
+  .v9n-zoom{bottom:72px}
+  .v9n-title{top:8px; left:10px}
+  .v9n-title b{font-size:18px}
+  .v9n-ring{top:7px; right:9px}
+  .v9n-start{min-height:46px; margin:0 9px 8px; font-size:14px}
+  #yh35Read{margin-top:4px}
+}
+@media (min-width:560px){
+  /* 넓은 화면 — 요약 줄이 빠진 만큼 무대(가운데 칸)가 그대로 늘어난다 */
+  .dlv9-stage{min-height:0}
+}
+
+/* =========================================================================
+   ① 리듬 파트 완료 — 에이스 «Nailed the pocket!» 풀 화면 엔딩
+   ========================================================================= */
+.v891-ace{
+  position:fixed; inset:0; z-index:10050; display:none;
+  overflow:hidden; color:#fff; -webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(120% 62% at 50% 6%, rgba(250,204,21,.16), rgba(250,204,21,0) 62%),
+    radial-gradient(90% 60% at 50% 108%, rgba(124,58,237,.34), rgba(124,58,237,0) 66%),
+    linear-gradient(180deg, rgba(6,4,11,.52) 0%, rgba(6,4,11,.80) 48%, rgba(3,2,6,.96) 100%),
+    url(../img/graffiti/rap-wall.webp) 50% 40% / cover no-repeat,
+    #06040b;
+}
+.v891-ace.on{display:block; animation:v891fade .26s ease-out both}
+.v891-ace.in .v891-in{animation:v891rise .58s cubic-bezier(.18,.9,.28,1) both}
+@keyframes v891fade{from{opacity:0} to{opacity:1}}
+@keyframes v891rise{from{opacity:0; transform:translateY(22px) scale(.97)} to{opacity:1; transform:none}}
+
+/* 벽 위 스프레이 안개 + 금빛 한 줄기 */
+.v891-ace::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(52% 30% at 18% 16%, rgba(34,211,238,.12), rgba(34,211,238,0) 70%),
+    radial-gradient(46% 28% at 86% 22%, rgba(236,72,153,.12), rgba(236,72,153,0) 70%),
+    radial-gradient(60% 40% at 50% 96%, rgba(250,204,21,.10), rgba(250,204,21,0) 72%);
+}
+/* 뒤에서 도는 금빛 후광 */
+.v891-halo{
+  position:absolute; left:50%; top:20%; width:min(86vw,420px); height:min(86vw,420px);
+  transform:translate(-50%,-50%); border-radius:50%; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(253,230,138,.20), rgba(253,230,138,.05) 52%, rgba(253,230,138,0) 74%);
+  animation:v891halo 5.6s ease-in-out infinite;
+}
+@keyframes v891halo{0%,100%{opacity:.62; transform:translate(-50%,-50%) scale(.97)} 50%{opacity:1; transform:translate(-50%,-50%) scale(1.05)}}
+
+.v891-in{
+  position:relative; z-index:2; height:100%;
+  max-width:520px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+}
+
+/* 닫기 (엔딩을 내리고 결과지를 보려면) */
+.v891-x{
+  position:absolute; right:14px; top:calc(12px + env(safe-area-inset-top)); z-index:4;
+  width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,.24);
+  background:rgba(14,9,22,.62); color:#e9e2f7; font-size:16px; font-weight:900; line-height:1;
+  display:grid; place-items:center; cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.v891-x:active{transform:scale(.94)}
+
+.v891-kicker{
+  display:inline-flex; align-items:center; gap:6px; flex:none;
+  padding:5px 12px; border-radius:999px;
+  font-size:9.5px; font-weight:900; letter-spacing:.16em; text-transform:uppercase;
+  color:#fde68a; background:rgba(12,8,20,.62); border:1px solid rgba(250,204,21,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+.v891-kicker i{font-style:normal; color:#22d3ee}
+
+/* 에이스 — 실제 루프 영상(움직임) 위에 정지 그림을 깔아 둔다 */
+.v891-hero{
+  position:relative; flex:1 1 auto; min-height:0; width:100%;
+  display:flex; align-items:flex-end; justify-content:center; margin-top:2px;
+}
+.v891-hero img.v891-still,
+.v891-hero video.v891-mov{
+  position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  height:min(43vh, 370px); width:auto; max-width:none; object-fit:contain; object-position:bottom;
+  -webkit-user-select:none; user-select:none; -webkit-user-drag:none;
+}
+.v891-hero img.v891-still{
+  filter:drop-shadow(0 22px 34px rgba(0,0,0,.75)) drop-shadow(0 0 26px rgba(253,230,138,.24));
+}
+/* 영상은 보라 조명 배경을 안고 있다 — 가장자리를 지워 무대 조명처럼 무대 벽에 얹는다 */
+.v891-hero video.v891-mov{
+  -webkit-mask-image:radial-gradient(ellipse 62% 74% at 50% 42%, #000 54%, rgba(0,0,0,.55) 72%, rgba(0,0,0,0) 88%);
+  mask-image:radial-gradient(ellipse 62% 74% at 50% 42%, #000 54%, rgba(0,0,0,.55) 72%, rgba(0,0,0,0) 88%);
+  filter:drop-shadow(0 22px 34px rgba(0,0,0,.7));
+}
+.v891-hero.hasmov img.v891-still{opacity:0}
+.v891-hero::after{
+  content:''; position:absolute; left:50%; bottom:-3px; width:62%; height:12px;
+  transform:translateX(-50%); border-radius:50%; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(253,230,138,.42), rgba(253,230,138,0) 76%);
+}
+.v891-name{
+  position:absolute; right:2px; bottom:8px; z-index:3;
+  font-size:9px; font-weight:900; letter-spacing:.2em; color:rgba(253,230,138,.9);
+}
+
+/* 멘트 */
+.v891-say{
+  flex:none; margin:6px 0 0; text-align:center; line-height:.98;
+  font-family:"Arial Black", "Helvetica Neue", Impact, system-ui, sans-serif;
+  font-style:italic; font-weight:900; letter-spacing:-.02em;
+  font-size:clamp(30px, 9.6vw, 44px);
+  background:linear-gradient(180deg,#fff8dc 0%,#fbe08a 38%,#e8b53f 72%,#b7791f 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  -webkit-text-stroke:1.2px rgba(24,12,0,.55);
+  filter:drop-shadow(0 4px 12px rgba(0,0,0,.75)) drop-shadow(0 0 18px rgba(250,204,21,.28));
+  transform:skewX(-4deg);
+}
+.v891-sub{
+  flex:none; margin:7px 0 0; text-align:center;
+  font-size:11.5px; font-weight:800; letter-spacing:-.01em; color:#e6dcf7;
+}
+.v891-sub b{color:#fde68a}
+
+/* 총점 · 정확도 */
+.v891-stats{
+  flex:none; display:flex; gap:8px; margin-top:11px; width:100%; justify-content:center;
+}
+.v891-stat{
+  min-width:96px; padding:8px 14px 9px; border-radius:16px; text-align:center;
+  background:linear-gradient(160deg, rgba(28,20,46,.88), rgba(14,10,24,.9));
+  border:1px solid rgba(253,230,138,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 16px 30px -22px rgba(0,0,0,.95);
+}
+.v891-stat span{display:block; font-size:8.5px; font-weight:900; letter-spacing:.1em; color:#b9a9e2}
+.v891-stat b{
+  display:block; margin-top:1px; font-size:26px; font-weight:900; line-height:1; letter-spacing:-.04em;
+  color:#fbe9b8; font-variant-numeric:tabular-nums;
+}
+.v891-stat b small{font-size:10px; font-weight:900; color:#cbb8f5; margin-left:1px}
+
+.v891-diag{
+  flex:none; display:flex; align-items:center; gap:6px; margin:10px 0 0; text-align:center;
+  font-size:10.5px; font-weight:800; color:#d7cbf2; line-height:1.35;
+}
+.v891-diag::before{
+  content:''; flex:none; width:7px; height:7px; border-radius:50%;
+  background:#4ade80; box-shadow:0 0 10px 2px rgba(74,222,128,.55);
+}
+
+/* 다시 하기 · 홈으로 */
+.v891-acts{
+  flex:none; display:flex; gap:8px; width:100%; margin-top:13px;
+}
+.v891-acts button{
+  flex:1; min-height:48px; border-radius:15px; cursor:pointer; font-family:inherit;
+  font-size:13.5px; font-weight:900; letter-spacing:-.02em; border:1px solid rgba(255,255,255,.22);
+  color:#efe9fb; background:rgba(22,16,36,.78);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+}
+.v891-acts button.go{
+  color:#2a1d05; border:0;
+  background:linear-gradient(150deg,#fbe9b8,#e2bf6a 68%,#cfa64f);
+  box-shadow:0 16px 28px -18px rgba(201,164,78,.95), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.v891-acts button:active{transform:scale(.985)}
+.v891-acts button.next{
+  color:#08130c; border:0;
+  background:linear-gradient(150deg,#86efac,#34d399 62%,#10b981);
+  box-shadow:0 16px 28px -18px rgba(16,185,129,.9), inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+@media (max-height:700px){
+  .v891-say{font-size:clamp(26px, 8.4vw, 36px)}
+  .v891-hero img.v891-still, .v891-hero video.v891-mov{height:min(40vh, 320px)}
+  .v891-stats{margin-top:8px}
+  .v891-acts{margin-top:10px}
+  .v891-acts button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .v891-ace.on, .v891-ace.in .v891-in, .v891-halo{animation:none !important}
+}
+
+/* =========================================================================
+   ③ LP 회전 눈금선 — 머리 줄 「눈금선 ON/OFF」
+   ========================================================================= */
+.g90-gridbtn{
+  display:inline-flex; align-items:center; gap:5px; height:27px; padding:0 10px; border-radius:999px;
+  font-family:inherit; font-size:10px; font-weight:900; letter-spacing:-.02em; cursor:pointer;
+  color:#bbf7d0; background:rgba(9,26,18,.72); border:1.5px solid rgba(74,222,128,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+.g90-gridbtn i{font-style:normal; font-size:11px; line-height:1}
+.g90-gridbtn b{font-weight:900; color:#fde68a}
+.g90-gridbtn.off{color:#c8c2d8; background:rgba(18,14,26,.7); border-color:rgba(255,255,255,.24)}
+.g90-gridbtn.off b{color:#9ca3af}
+
+/* 눈금선 판 — LP 위에서 같이 돈다 */
+.g90-grid{
+  position:absolute; inset:4px; border-radius:50%; pointer-events:none; z-index:2;
+  opacity:0; transition:opacity .18s ease;
+}
+.g90-lp.grid-on .g90-grid{opacity:1}
+.g90-grid svg{display:block; width:100%; height:100%; overflow:visible}
+.g90-grid .g90-gtick{stroke-linecap:round; filter:drop-shadow(0 0 3px rgba(74,222,128,.85))}
+.g90-grid .g90-gtick.beat{stroke:#fde68a; filter:drop-shadow(0 0 4px rgba(250,204,21,.95))}
+.g90-grid .g90-gtick.accent{stroke:#86efac}
+.g90-grid .g90-gtick.off{stroke:#34d399}
+.g90-grid .g90-gdot{fill:#fde68a; filter:drop-shadow(0 0 4px rgba(250,204,21,.9))}
+/* 바늘 끝 자리 — 눈금선이 여기를 지나면 그 순간이 음표 타이밍 */
+.g90-gate{
+  position:absolute; inset:4px; border-radius:50%; pointer-events:none; z-index:3;
+  opacity:0; transition:opacity .18s ease;
+}
+.g90-lp.grid-on .g90-gate{opacity:1}
+.g90-gate svg{display:block; width:100%; height:100%; overflow:visible}
+.g90-gate .g90-gate-arc{fill:none; stroke:rgba(253,230,138,.85); stroke-width:1.6; stroke-linecap:round;
+  filter:drop-shadow(0 0 4px rgba(250,204,21,.8))}
+.g90-gate .g90-gate-pin{fill:#fef3c7; filter:drop-shadow(0 0 5px rgba(250,204,21,.95))}
+.g90-gate .g90-gate-lbl{font-size:6px; font-weight:900; fill:#fde68a; letter-spacing:.08em}
+/* 눈금선이 바늘 끝을 지나는 순간 — 바늘 자리가 반짝 */
+.g90-gate.hit .g90-gate-arc{stroke:#fffdf2; stroke-width:2.6; filter:drop-shadow(0 0 7px rgba(250,204,21,1))}
+/* 둘째 줄 — 눈금선 토글은 오른쪽 끝으로 */
+.g90-row2 .g90-gridbtn{margin-left:auto}
+
+/* =========================================================================
+   ⑥ 결과 카드 힙합 리디자인 — 김민정 님 "결과지가 넘 힙하지 않아"
+      베이지 영수증 → 다크 스트릿 · 그래피티 포스터
+      (위쪽 LP·벽화와 한 세트: 차콜 판 + 브러시드 골드 테두리 + 네온 포인트)
+   ========================================================================= */
+#g90Res{
+  background:
+    radial-gradient(120% 70% at 50% 102%, rgba(124,58,237,.24), rgba(124,58,237,0) 62%),
+    linear-gradient(180deg, rgba(4,3,8,.30) 0%, rgba(4,3,8,.70) 40%, rgba(3,2,6,.94) 100%);
+}
+.g90-res-card{
+  position:relative; overflow:hidden;
+  width:100%; max-width:470px; border-radius:20px; color:#f6efe2;
+  background:
+    radial-gradient(120% 60% at 50% -14%, rgba(250,204,21,.16), rgba(250,204,21,0) 62%),
+    radial-gradient(90% 60% at 108% 104%, rgba(124,58,237,.30), rgba(124,58,237,0) 66%),
+    linear-gradient(162deg, rgba(26,20,38,.96), rgba(14,10,22,.97) 58%, rgba(10,7,16,.98));
+  border:1.5px solid rgba(214,178,90,.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 0 0 1px rgba(0,0,0,.55),
+    0 0 0 3px rgba(10,7,16,.85),
+    7px 9px 0 -2px rgba(0,0,0,.55),
+    0 30px 60px -26px rgba(0,0,0,1),
+    0 0 46px -16px rgba(168,85,247,.55);
+  animation:g90up .24s ease-out;
+}
+/* 위 가장자리 네온 한 줄 */
+.g90-res-card::before{
+  content:''; position:absolute; left:0; right:0; top:0; height:3px; z-index:2;
+  background:linear-gradient(90deg,#f59e0b,#fde68a 28%,#a855f7 66%,#22d3ee);
+  opacity:.92;
+}
+/* 스프레이 질감 한 겹 */
+.g90-res-card::after{
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:1; opacity:.10;
+  background:
+    repeating-linear-gradient(38deg, rgba(255,255,255,.22) 0 1px, transparent 1px 8px),
+    radial-gradient(circle at 16% 10%, rgba(168,85,247,.55) 0 20%, transparent 58%),
+    radial-gradient(circle at 86% 90%, rgba(250,204,21,.5) 0 16%, transparent 56%);
+}
+.g90-res-card > *{position:relative; z-index:3}
+
+/* 머리 줄 */
+.g90-res-hd{
+  display:flex; align-items:center; gap:8px; padding:11px 13px 9px;
+  border-bottom:1px solid rgba(214,178,90,.28);
+}
+.g90-res-hd b{
+  font-size:11.5px; font-weight:900; letter-spacing:-.02em; color:#fbe9b8;
+  text-shadow:0 1px 8px rgba(0,0,0,.7);
+}
+/* PASS / RETRY — 힙합 스텐실 스탬프 */
+.g90-verdict{
+  margin-left:auto; padding:4px 11px; border-radius:5px;
+  font-size:9.5px; font-weight:900; letter-spacing:.16em; text-transform:uppercase;
+  transform:rotate(-5deg) skewX(-7deg);
+  background:rgba(6,4,10,.5);
+  border:2px solid currentColor;
+  box-shadow:inset 0 0 12px rgba(0,0,0,.5);
+}
+.g90-verdict.pass{
+  color:#5ef0a8; border-color:rgba(94,240,168,.9);
+  background:rgba(7,22,16,.62);
+  text-shadow:0 0 10px rgba(94,240,168,.75);
+  box-shadow:inset 0 0 14px rgba(94,240,168,.22), 0 0 14px -4px rgba(94,240,168,.7);
+}
+.g90-verdict.fail{
+  color:#ff86ad; border-color:rgba(255,134,173,.9);
+  background:rgba(30,7,16,.62);
+  text-shadow:0 0 10px rgba(255,134,173,.75);
+  box-shadow:inset 0 0 14px rgba(255,134,173,.2), 0 0 14px -4px rgba(255,134,173,.65);
+}
+
+/* 100% — 굵은 골드 그래피티 숫자 */
+.g90-res-body{padding:12px 13px 7px; text-align:center}
+.g90-acc{
+  font-family:"Arial Black", Impact, "Helvetica Neue", system-ui, sans-serif;
+  font-size:58px; line-height:.92; font-weight:900; letter-spacing:-.06em; font-style:italic;
+  background:linear-gradient(180deg,#fff9e2 0%,#fbe08a 32%,#e8b53f 66%,#a8701a 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  -webkit-text-stroke:1.3px rgba(8,5,2,.62);
+  filter:drop-shadow(0 0 18px rgba(250,204,21,.42)) drop-shadow(0 4px 0 rgba(0,0,0,.55));
+  transform:skewX(-5deg);
+}
+.g90-acc small{
+  font-size:18px; font-weight:900; margin-left:1px; -webkit-text-stroke:0;
+  background:none; -webkit-text-fill-color:#f3d488; color:#f3d488;
+  text-shadow:0 0 12px rgba(250,204,21,.55);
+}
+/* 한 줄 진단 — 어두운 판 + 금빛 왼쪽 선 */
+.g90-diag{
+  margin-top:9px; padding:9px 11px; border-radius:11px; text-align:left;
+  font-size:11px; font-weight:900; line-height:1.45; letter-spacing:-.02em;
+  color:#f0dcae; background:rgba(255,255,255,.05);
+  border:1px solid rgba(214,178,90,.3); border-left:3px solid #e8b53f;
+  word-break:keep-all;
+}
+.g90-diag em{font-style:normal; color:#c9b6ff}
+
+/* 정확 · 살짝 · 빠름 · 느림 */
+.g90-counts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:9px}
+.g90-cnt{
+  padding:6px 2px 7px; border-radius:11px;
+  background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+.g90-cnt b{display:block; font-size:15px; font-weight:900; line-height:1; color:#fff}
+.g90-cnt span{display:block; margin-top:3px; font-size:8px; font-weight:900; letter-spacing:.02em; color:#b3a7cf}
+.g90-cnt.perfect b{color:#5ef0a8; text-shadow:0 0 10px rgba(94,240,168,.6)}
+.g90-cnt.good b{color:#5cc8ff; text-shadow:0 0 10px rgba(92,200,255,.6)}
+.g90-cnt.fast b{color:#fdae6b; text-shadow:0 0 10px rgba(253,174,107,.6)}
+.g90-cnt.slow b{color:#c0aaff; text-shadow:0 0 10px rgba(192,170,255,.6)}
+.g90-cnt.miss b{color:#ff8fb0}
+
+/* 2연속 / 다음 안내 */
+.g90-next{
+  margin-top:9px; padding:9px 11px; border-radius:11px;
+  font-size:10.5px; font-weight:900; line-height:1.4; letter-spacing:-.02em;
+  color:#e9dcff; background:rgba(168,85,247,.16);
+  border:1px dashed rgba(196,181,253,.55);
+}
+.g90-next b{color:#fbe9b8}
+.g90-next.hot{color:#ffd9b8; background:rgba(249,115,22,.18); border-color:rgba(253,186,116,.6)}
+.g90-next.done{color:#c9ffe4; background:rgba(16,185,129,.18); border-color:rgba(110,231,183,.6)}
+
+/* 같은 리듬 다시 · 다음 리듬 → · 훈련소로 */
+.g90-acts{display:grid; grid-template-columns:1fr 1fr; gap:7px; padding:12px 13px calc(13px + env(safe-area-inset-bottom))}
+.g90-acts button{
+  height:47px; border-radius:14px; font-family:inherit; font-size:12.5px; font-weight:900;
+  letter-spacing:-.02em; cursor:pointer;
+}
+.g90-acts .again{
+  color:#f6e7c4; background:rgba(255,255,255,.07);
+  border:1.5px solid rgba(214,178,90,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+}
+.g90-acts .go{
+  color:#2a1d05; border:0;
+  background:linear-gradient(120deg,#fff3cf,#fbe08a 40%,#e2bf6a 72%,#cfa64f);
+  box-shadow:0 16px 28px -18px rgba(201,164,78,1), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.g90-acts .go.wide{grid-column:1 / -1}
+/* 「다음 리듬 →」은 보라 네온 (누르고 싶은 쪽) */
+.g90-acts .go.primary, .g90-acts button.primary{
+  color:#0d0616; border:0;
+  background:linear-gradient(120deg,#d8b4fe,#a855f7 52%,#7c3aed);
+  box-shadow:0 16px 30px -16px rgba(168,85,247,1), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.g90-acts button:active{transform:scale(.985)}
+
+/* 데일리에서 들어온 연습 안내 */
+.rfl-embed-tip{color:#d9c9ff !important}
+
+/* =========================================================================
+   ⑨ 👆 따라 치기 시작 배너 — 김민정 님 "내가 언제 시작하는지를 모르겠고"
+      듣기 끝 1초: 어두운 판 + 금색 「곧 시작」
+      전환 순간: 금색으로 반전된 큰 「👆 GO! 지금 따라 치세요!」
+   ========================================================================= */
+.g90-go{
+  position:absolute; left:50%; top:7%; transform:translate(-50%,-4px) scale(.92);
+  z-index:9; pointer-events:none; display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:9px 20px 10px; border-radius:16px; opacity:0;
+  border:2px solid rgba(255,255,255,.86);
+  background:rgba(10,7,18,.86); color:#fde68a;
+  box-shadow:0 0 0 4px rgba(8,5,14,.55), 0 20px 40px -18px rgba(0,0,0,1);
+  transition:opacity .12s ease;
+}
+.g90-go[hidden]{display:none !important}
+.g90-go b{font-size:20px; font-weight:900; letter-spacing:-.03em; line-height:1.05; white-space:nowrap}
+.g90-go span{font-size:11px; font-weight:900; letter-spacing:-.01em; opacity:.92; white-space:nowrap}
+.g90-go.on{opacity:1; animation:g90goPop .44s cubic-bezier(.16,1.5,.38,1) both}
+/* 전환 순간 — 색 반전 (금색 판 + 검은 글씨) */
+.g90-go.go{
+  color:#20160a; border-color:rgba(255,255,255,.95);
+  background:linear-gradient(145deg,#fff6d6,#fde68a 42%,#f5c34a 74%,#e0a832);
+  box-shadow:0 0 0 4px rgba(8,5,14,.6), 0 0 34px -6px rgba(250,204,21,.9), 0 22px 40px -18px rgba(0,0,0,1);
+}
+.g90-go.go b{font-size:24px}
+@keyframes g90goPop{
+  0%{transform:translate(-50%,-4px) scale(.86); opacity:0}
+  55%{transform:translate(-50%,0) scale(1.06); opacity:1}
+  100%{transform:translate(-50%,0) scale(1); opacity:1}
+}
+
+/* =========================================================================
+   ⑦ 폴드 홈 무대 우측 하단 — 「🔊 소리」와 「🎨 스튜디오 꾸미기」 겹침 제거
+      (v8.72 는 소리 버튼을 프로필 버튼 왼쪽에 fixed offset 으로 두어,
+       v8.88 에서 프로필 버튼 글자가 「스튜디오 꾸미기」로 길어지며 겹쳤다)
+      → 소리 버튼을 프로필 버튼 '위'로 올려 절대 겹치지 않게 한다
+   ========================================================================= */
+.home .hm-stagewin.pf-sp .pf-sp-snd{
+  right:7px; left:auto; top:auto; bottom:calc(7px + 30px + 5px);
+  min-height:26px; padding:0 10px; gap:4px; font-size:9.5px;
+  max-width:calc(100% - 14px); white-space:nowrap;
+  background:rgba(10,5,22,.62); border-color:rgba(255,255,255,.24); color:#f4eeff;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  box-shadow:0 6px 16px -10px rgba(0,0,0,.9);
+}
+.home .hm-stagewin.pf-sp .pf-sp-snd span{font-size:11px}
+.home .hm-stagewin.pf-sp .pf-sp-snd b{font-size:9.5px; font-weight:900; letter-spacing:-.02em}
+.home .hm-stagewin.pf-sp .pf-sp-snd.on{
+  color:#2a1d05; border-color:#e7c477;
+  background:linear-gradient(150deg,#fbe9b8,#e2bf6a 70%,#cfa64f);
+}
+
+/* =========================================================================
+   ⑫ LP 터치 — 브라우저의 '더블탭 확대·스크롤' 지연 없이 즉시 판정
+   ========================================================================= */
+.g90-lp, .g90-stage{touch-action:manipulation; -ms-touch-action:manipulation}
+.g90-lp{touch-action:none}
+.g90-lp, .g90-lp *{-webkit-tap-highlight-color:transparent}

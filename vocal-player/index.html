@@ -8704,7 +8704,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.90 · 💿 랩 훈련소 그래피티 LP · 신문지 악보 · 2연속 통과</div>
+    <div class="hm-foot">v8.91 · 💿 랩 훈련소 그래피티 LP · 🎤 에이스 엔딩 · 🥁 LP 눈금선 · 신문지 악보</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -8752,7 +8752,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
   <path d="M35.2 12.4c1.5 1.3 2.3 3.1 2.3 5" stroke="#D9BE84" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
   <path d="M38.4 9.2c2.5 2.3 3.9 5.2 3.9 8.3" stroke="#E4CE9A" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
 </svg></span>
-      <span class="stx"><b>랩 박자</b><span>사전 레벨 테스트 · 리듬 22개 · 힙합 세계관</span></span>
+      <span class="stx"><b>박자</b><span>사전 레벨 테스트 · 리듬 22개 · 힙합 세계관</span></span>
       <span class="sgo">입장 →</span>
     </button>
 
@@ -29378,9 +29378,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.45 — 좋은 점수를 받지 못해도 5문제를 끝까지 풀었으면 완료 도장 */
     if (Q.solved >= 5) { rec.full = rec.full || {}; rec.full[Q.axis] = 1; }
     writeLog(Q.axis, Math.max(prev, avg));      /* v8.23 — 그날 최고 점수 · 시도 횟수 */
-    /* v8.82 — 🎉 고득점 축하 (80~85% 이상 · 설정에서 기준·ON/OFF) */
+    /* v8.82 — 🎉 고득점 축하 (80~85% 이상 · 설정에서 기준·ON/OFF)
+       v8.91 — 리듬 파트는 폭죽 대신 에이스 «Nailed the pocket!» 엔딩이 맡는다 */
     try {
-      if (window.YH882) window.YH882.celebrate({ score: avg, tag: '데일리 레슨', label: AXLONG[Q.axis] || Q.axis,
+      if (window.YH882 && Q.axis !== 'rhythm') window.YH882.celebrate({ score: avg, tag: '데일리 레슨', label: AXLONG[Q.axis] || Q.axis,
         sub: Q.solved + '문제 · 첫 시도 정답 ' + Q.first + '개', key: 'daily-' + Q.axis + '-' + todayKey() });
     } catch (e) { /* noop */ }
     /* v8.47 — ★추가(이미 끝낸 축) 5문제 완주 = 보너스 +4 (하루 한 축 5회까지, 기록에서 계산) */
@@ -29420,8 +29421,30 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         (extraCapHit ? '<br>오늘 이 축 추가 연습 보너스는 여기까지 — 내일 또 쌓여요.' : '') + '</span>' +
       '</div>';
     $('#dlV9Body').innerHTML = html;
-    sfx(best >= 60 ? 'clear' : 'ok');
+    /* v8.91 — 리듬 파트 완료는 「오늘도 끝!」음성·폭죽 대신 에이스 «Nailed the pocket!» 풀 화면 엔딩 */
+    var v891Ace = (Q.axis === 'rhythm' && Q.solved >= 5 && window.YH891 && YH891.aceEnding);
+    if (!v891Ace) sfx(best >= 60 ? 'clear' : 'ok');
     $('#dlV9SumGo').addEventListener('click', function () { closePlay(); afterAxis(newlyDone); });
+    if (v891Ace) {
+      var v891tot = 0;
+      AXES.forEach(function (a) { v891tot += axisScore(a.id); });
+      try {
+        YH891.aceEnding({
+          kicker: '🥁 DAILY RHYTHM · CLEAR',
+          say: 'Nailed the pocket!',
+          sub: '오늘 리듬 파트 완료 · ' + Q.solved + '문제 중 <b>' + Q.first + '문제</b> 좋은 점수',
+          stats: [{ k: '총점', v: v891tot, u: '점' }, { k: '정확도', v: best, u: '%' }],
+          score: best,
+          timing: Q.rapTiming || null,
+          diag: YH891.diagFrom(best, Q.rapTiming || null),
+          buttons: [{ id: 'again', label: '↺ 다시 하기' }, { id: 'home', label: '데일리로', cls: 'go' }],
+          on: {
+            again: function () { try { window.__DLV9.start('rhythm'); } catch (e2) { closePlay(); paintHome(); } },
+            home: function () { var b = $('#dlV9SumGo'); if (b) b.click(); else { closePlay(); paintHome(); } }
+          }
+        });
+      } catch (e) { /* noop */ }
+    }
     save();
     paintHome();
   }
@@ -29954,6 +29977,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var q = V858.rapQ; V858.rapQ = null;
     if (!q) return;
     var acc = Math.round((r && r.accR) || 0);
+    /* v8.91 — 박자 성향 한 줄 진단용 (에이스 엔딩) */
+    if (r && r.hits) Q.rapTiming = { avg: r.avg, mad: r.mad, hits: r.hits };
     /* 훈련소 화면을 닫고 데일리 무대로 */
     try { if (window.VP && VP.rap && VP.rap.stop) VP.rap.stop(); } catch (e) { /* noop */ }
     var rr = $('#rapRoot'); if (rr) rr.hidden = true;
@@ -30003,7 +30028,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   finishAxis = function () {
     var solved = Q.solved;
     _v858FinishAxis.apply(null, arguments);
-    if (solved >= 5) chimeClear();
+    /* v8.91 — 리듬 파트는 완료 차임 대신 에이스 엔딩 소리 한 번 (소리가 겹치지 않게) */
+    if (solved >= 5 && Q.axis !== 'rhythm') chimeClear();
   };
 
   /* ---- ④ 결과 카드(닮았어요)가 맨 위에 오게 ---- */
@@ -38444,12 +38470,18 @@ document.addEventListener('click', function (e) {
   var CAM_KEY = 'yhCamViewV82';
   var CAM_VIEWS = [['close', '가까이'], ['full', '무대 전체'], ['drone', '드론샷']];
   var CAM_VIEWS_INDOOR = [['close2', '완전 가까이'], ['close', '가까이'], ['full', '무대 전체']];
+  /* v8.91 — 김민정 님: "당분간은 드론 샷은 좀 닫아두자. 그냥 가까이랑 무대 전체만 쓰자"
+     → 무대 위 카메라 선택은 「가까이 · 무대 전체」 두 가지만 (드론샷·완전 가까이는 잠시 숨김) */
+  var CAM_HIDE = { drone: 1, close2: 1 };
   function indoorStage(sd) { return !!(sd && sd.id === 'yeonnam'); }
-  function camViewsFor(sd) { return indoorStage(sd) ? CAM_VIEWS_INDOOR : CAM_VIEWS; }
+  function camViewsFor(sd) {
+    return (indoorStage(sd) ? CAM_VIEWS_INDOOR : CAM_VIEWS).filter(function (v) { return !CAM_HIDE[v[0]]; });
+  }
   function camView() {
     var v = 'full';
     try { v = localStorage.getItem(CAM_KEY) || 'full'; } catch (e) { /* noop */ }
-    return (v === 'close' || v === 'close2' || v === 'drone') ? v : 'full';
+    if (CAM_HIDE[v]) v = 'full';
+    return v === 'close' ? 'close' : 'full';
   }
   /* 실내 무대에서 드론샷이 남아 있으면 무대 전체로 (드론샷은 야외 전용) */
   function camFor(sd) {
@@ -44236,7 +44268,10 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v889.js?v=889a"></script>
 <!-- v8.90 — 💿 랩 박자 훈련소 «그래피티 LP» (신문지 악보 · 회전 LP·바늘 · 음표 밑 마커 · 2연속 성공 · 비트 ON/OFF · 스크래치 타격음) -->
 <link rel="stylesheet" href="css/v890.css?v=890c">
-<script src="js/v890.js?v=890c"></script>
+<script src="js/v890.js?v=891a"></script>
+<!-- v8.91 — 🎤 리듬 완료 에이스 «Nailed the pocket!» 풀 화면 엔딩(「오늘도 끝!」음성·폭죽은 리듬에서 제외) · 🥁 LP 회전 눈금선 ON/OFF · 📚 데일리 상단 중복 줄 제거·무대 확대 · 🎥 카메라 「가까이·무대 전체」만 · 🎛️ 자유 연습실 「랩 박자→박자」 -->
+<link rel="stylesheet" href="css/v891.css?v=891a">
+<script src="js/v891.js?v=891a"></script>
 </body>
 </html>
 
