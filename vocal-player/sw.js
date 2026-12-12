@@ -12,7 +12,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.95b-2026-12-13-c-chord-inv-switch-duet-fit-rhodes';
+const CACHE = 'yh-studio-v8.95b-2026-12-13-c-chord-inv-switch-duet-fit-rhodes-comic-ep06';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -198,7 +198,14 @@ const V835 = [
   'img/comic/ep05/p03.webp',
   'img/comic/cards/kurtis.webp',
   'img/comic/cards/fordmoore.webp',
-  'img/comic/cards/larrysmith.webp'
+  'img/comic/cards/larrysmith.webp',
+  /* 12-13 데이터 — 📚 6화 첫 세 컷 + 새 인물 카드 (듀크 부티·지그스 체이스·스킵 맥도널드) */
+  'img/comic/ep06/p01.webp',
+  'img/comic/ep06/p02.webp',
+  'img/comic/ep06/p03.webp',
+  'img/comic/cards/duke.webp',
+  'img/comic/cards/jiggs.webp',
+  'img/comic/cards/skip.webp'
 ];
 
 /* v8.1 · 🎸 밴드 멤버 5명 (320×400 webp · 합계 약 110KB) */
