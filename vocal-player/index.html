@@ -28854,6 +28854,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (isChordQ) {
       var host0 = $('#dlV9Body');
       if (host0) host0.scrollTop = 0;
+      /* 답지에 여백을 주려고 문제 카드는 살짝 조인다 (다음 문제에서는 새로 그려지므로 사라진다) */
+      var qzA = $('#dlV9Body .qz');
+      if (qzA) qzA.classList.add('q894-answering');
     } else card.scrollIntoView({ behavior: 'smooth', block: 'end' });
     /* v8.94 — 빠진 음 찾기 답지: 열리면 4단계(아르페지오→들린 화음→빠진 음→전체 화음) 자동 재생 */
     if (isChordQ && q.type === 'missing' && window.__YH894 && window.__YH894.seq) {
