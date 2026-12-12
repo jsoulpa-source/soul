@@ -27691,6 +27691,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
      ========================================================================= */
   function afterAnswer(q, ok) {
     if (!q || !q.axis) return;
+    /* v8.95 — 이번 판 정확도: 첫 시도에 맞힌 문제 / 전체 시도 (오답도 분모에 들어간다) */
+    if (ok) { if (!q.tries) Q.firstOk = (Q.firstOk || 0) + 1; }
+    else { Q.wrongN = (Q.wrongN || 0) + 1; }
     addDoneQ(1);
     addXp(q.axis, ok ? Math.max(20, Math.round(+q.score || 0)) : 10);   /* v8.39 — 파트별 경험치 */
     revMark(q, ok);
@@ -29094,6 +29097,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     V9N.sel = id;   /* v8.39 — 고른 파트를 기억해 홈 난이도 배지에 그 레벨을 보여 준다 */
     paintLvBadge();
     Q.on = true; Q.axis = id; Q.solved = 0; Q.scores = []; Q.first = 0; Q.busy = false; Q.cover = false; Q.hints = 0;
+    Q.firstOk = 0; Q.wrongN = 0;   /* v8.95 — 이번 판 첫 시도 정답 수 · 틀린 횟수 (정확도 계산) */
     Q.pts0 = (window.YHShop && YHShop.earned) ? YHShop.earned() : 0;   /* v8.45 — 이 축을 시작할 때의 포인트 */
     Q.hist = []; paintPrevBtn();
     Q.extra = axisDone(id);   /* v8.34 — 이미 끝낸 축은 ‘추가 연습’으로 들어간다 */
@@ -29634,8 +29638,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var best = Math.max(prev, avg);
     /* v8.95 — 정확도·진단은 「오늘 최고 점수(best)」가 아니라 방금 끝낸 이번 판의 실제 값.
        acc = 이번 판 점수 평균(오답 0점 포함) → 틀린 문제가 있으면 100%가 나오지 않는다. */
-    var acc = Q.scores.length ? Math.round(Q.scores.reduce(function (a, b) { return a + b; }, 0) / Q.scores.length) : 0;
-    var allFirst = (Q.solved >= 5 && Q.first >= Q.solved);   /* 5문제를 한 번도 안 틀리고 끝낸 판만 */
+    var attempts = Q.solved + (Q.wrongN || 0);
+    var acc = attempts ? Math.round((Q.firstOk || 0) / attempts * 100) : 0;
+    var allFirst = (attempts >= 5 && (Q.firstOk || 0) >= attempts);   /* 5문제를 한 번도 안 틀리고 끝낸 판만 */
     var newlyDone = false;
     if (dayDone(todayKey()) && !rec.done) {
       rec.done = true; S.lastDone = todayKey(); S.streak = calcStreak(); newlyDone = true; save();
@@ -29713,9 +29718,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
           sub: '오늘 화음 파트 완료 · ' + Q.solved + '문제 중 <b>' + Q.first + '문제</b> 좋은 점수',
           stats: [{ k: '총점', v: v892tot, u: '점' }, { k: '정확도', v: acc, u: '%' }],
           score: acc,
-          first: Q.first,
-          solved: Q.solved,
-          diag: YH892.diagFor(acc, Q.first, Q.solved),
+          first: Q.firstOk || 0,
+          solved: attempts,
+          diag: YH892.diagFor(acc, Q.firstOk || 0, attempts),
           buttons: [{ id: 'again', label: '↺ 다시 하기' }, { id: 'home', label: '데일리로', cls: 'go' }],
           on: {
             again: function () { try { window.__DLV9.start('chord'); } catch (e2) { closePlay(); paintHome(); } },
