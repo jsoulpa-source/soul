@@ -1421,7 +1421,7 @@
           YH891.aceEnding({
             kicker: '🥁 RAP RHYTHM · SET CLEAR',
             say: 'Nailed the pocket!',
-            sub: '🏅 ' + esc(G.show ? G.show.title : '리듬') + ' · ' + (G.show ? G.show.bpm : '') + ' BPM — ' +
+            sub: esc(G.show ? G.show.title : '리듬') + ' · ' + (G.show ? G.show.bpm : '') + ' BPM — ' +
               (nx ? '다음 단계가 열렸어요' : '이 세트 완료!'),
             stats: [
               { k: '정확도', v: r.accR, u: '%' },
