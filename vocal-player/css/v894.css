@@ -16,30 +16,30 @@
 
 /* ---------- ① 8가지 화음 한눈에 ---------- */
 .v894-chwrap{margin-top:10px}
-.v894-chhd{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0 1px 7px}
+.v894-chhd{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0 1px 9px}
 .v894-chhd b{font-size:14px; font-weight:900; letter-spacing:-.04em;
   color:var(--d-study-ink, #2a2016)}
 .v894-chhd span{font-size:9.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
   color:var(--d-study-mut, #5f5040)}
 .v894-chgrid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px}
-.v894-ch{position:relative; border-radius:13px; padding:7px 8px 7px 11px;
+.v894-ch{position:relative; border-radius:13px; padding:8px 9px 8px 11px;
   border:1px solid var(--d-study-line, rgba(120,90,60,.22));
   background:#fffdf7;
-  display:flex; flex-direction:column; gap:1px; overflow:hidden}
+  display:flex; flex-direction:column; gap:2px; overflow:hidden}
 /* 왼쪽 골드 실선 — 카드가 붙어 보이지 않게 */
 .v894-ch::before{content:""; position:absolute; left:0; top:8px; bottom:8px; width:2.5px; border-radius:2px;
   background:linear-gradient(180deg, #c9a44e, rgba(201,164,78,.18))}
 .v894-ch-n{display:flex; align-items:baseline; gap:4px; line-height:1.1}
-.v894-ch-n b{font-size:13.5px; font-weight:900; letter-spacing:-.04em;
+.v894-ch-n b{font-size:14px; font-weight:900; letter-spacing:-.04em;
   color:var(--d-study-emph, #8a5a12)}
-.v894-ch-n i{font-style:normal; font-size:10px; font-weight:900; letter-spacing:-.02em;
+.v894-ch-n i{font-style:normal; font-size:10.5px; font-weight:900; letter-spacing:-.02em;
   color:var(--d-study-mut, #5f5040)}
-.v894-ch-f{font-size:10.5px; font-weight:900; letter-spacing:-.03em; line-height:1.28;
+.v894-ch-f{font-size:11px; font-weight:900; letter-spacing:-.03em; line-height:1.3;
   color:var(--d-study-ink, #2a2016)}
-.v894-ch-m{font-size:9.5px; font-weight:800; letter-spacing:-.02em; line-height:1.34; word-break:keep-all;
+.v894-ch-m{font-size:9.5px; font-weight:800; letter-spacing:-.02em; line-height:1.36; word-break:keep-all;
   color:var(--d-study-mut, #5f5040)}
-.v894-ch-i{font-size:8.5px; font-weight:800; letter-spacing:.01em; font-variant-numeric:tabular-nums;
-  color:color-mix(in srgb, var(--d-study-mut, #5f5040) 78%, transparent)}
+.v894-ch-i{font-size:9px; font-weight:800; letter-spacing:.01em; font-variant-numeric:tabular-nums;
+  color:rgba(95,80,64,.72)}
 
 /* ---------- ② 터치패드 자리 ---------- */
 .v894-chpad-slot:empty{display:none}
@@ -70,25 +70,32 @@
    · 화음 정리 박스 · 암기법 비교 카드 · 오답 노트 버튼은 빼고
    · 남은 요소의 여백만 줄인다
    ========================================================================== */
-.qfb.q894-slim{margin-top:9px; padding:9px 11px 10px; border-radius:14px}
-.qfb.q894-slim .qfb-h{gap:6px; row-gap:3px}
-.qfb.q894-slim .qfb-h b{font-size:14px}
-.qfb.q894-slim .qfb-h span{font-size:11.5px}
-.qfb.q894-slim .qfb-revbadge{padding:3px 7px; border-radius:8px; font-size:10.5px}
-.qfb.q894-slim .qfb-face{width:26px !important; height:26px !important}
-.qfb.q894-slim p{margin-top:5px; font-size:12px; line-height:1.4}
-.qfb.q894-slim .qcrop{margin-top:7px; padding:7px 9px 8px; border-radius:12px}
-.qfb.q894-slim .qcrop-h{font-size:10.5px; line-height:1.32}
-.qfb.q894-slim .qcrop-row{margin-top:5px; gap:5px}
-.qfb.q894-slim .cropt{min-height:36px; padding:3px 7px; border-radius:10px; gap:5px}
-.qfb.q894-slim .cropt b{font-size:12px}
-.qfb.q894-slim .cropt em{font-size:8.5px}
-.qfb.q894-slim .qfb-acts{margin-top:7px; gap:6px}
-.qfb.q894-slim .qfb-acts button{min-height:42px; border-radius:12px; font-size:11.5px}
-.qfb.q894-slim .qfb-acts button.qfb-next{font-size:12.5px}
-.qfb.q894-slim .qfb-sub{margin-top:6px; gap:5px}
-.qfb.q894-slim .qfb-sub button{min-height:32px; border-radius:10px; font-size:11px}
-.qfb.q894-slim .qfb-sub .v885-padbtn{min-height:32px; padding:0 9px; font-size:10.5px}
+/* 답지가 뜬 화음 문제 카드 — 답지 쪽에 여백을 주려고 살짝 조인다 */
+.qz.q894-answering{padding:10px 12px 12px}
+.qz.q894-answering .qz-listen{margin-top:9px}
+.qz.q894-answering .qz-note{display:none}
+.qz.q894-answering .qz-opts{margin-top:11px}
+
+/* 답지 본문 */
+.qfb.q894-slim{margin-top:10px; padding:11px 12px 12px; border-radius:15px}
+.qfb.q894-slim .qfb-h{gap:7px; row-gap:4px}
+.qfb.q894-slim .qfb-h b{font-size:14.5px}
+.qfb.q894-slim .qfb-h span{font-size:12px}
+.qfb.q894-slim .qfb-revbadge{padding:4px 8px; border-radius:9px; font-size:11px}
+.qfb.q894-slim .qfb-face{width:28px !important; height:28px !important}
+.qfb.q894-slim p{margin-top:7px; font-size:12.5px; line-height:1.52}
+.qfb.q894-slim .qcrop{margin-top:9px; padding:9px 10px 10px; border-radius:13px}
+.qfb.q894-slim .qcrop-h{font-size:10.5px; line-height:1.36}
+.qfb.q894-slim .qcrop-row{margin-top:7px; gap:6px}
+.qfb.q894-slim .cropt{min-height:40px; padding:4px 8px; border-radius:11px; gap:6px}
+.qfb.q894-slim .cropt b{font-size:12.5px}
+.qfb.q894-slim .cropt em{font-size:9px}
+.qfb.q894-slim .qfb-acts{margin-top:9px; gap:7px}
+.qfb.q894-slim .qfb-acts button{min-height:46px; border-radius:13px; font-size:12px}
+.qfb.q894-slim .qfb-acts button.qfb-next{font-size:13px}
+.qfb.q894-slim .qfb-sub{margin-top:8px; gap:6px}
+.qfb.q894-slim .qfb-sub button{min-height:36px; border-radius:11px; font-size:11.5px}
+.qfb.q894-slim .qfb-sub .v885-padbtn{min-height:36px; padding:0 10px; font-size:11px}
 /* 화음 답지에서는 늘 페이퍼 톤 글자(테마와 무관) */
 .qfb.q894-slim .qcrop-h{color:var(--d-study-emph, #8a5a12)}
 .qfb.q894-slim .cropt b{color:var(--d-study-ink, #2a2016)}
@@ -99,18 +106,18 @@
      ① 들린 음 아르페지오 → ② 들린 화음 → ③ 빠진 음 → ④ 전체 화음
      노드는 소리에 맞춰 차례로 켜진다 (.lit / .litmiss / .litall)
    ========================================================================== */
-.q894-mseq{margin-top:7px; padding:7px 9px 8px; border-radius:12px;
+.q894-mseq{margin-top:9px; padding:9px 10px 10px; border-radius:13px;
   background:#fffaf0; border:1px solid rgba(201,164,78,.45)}
-.q894-mseq-h{display:block; font-size:10.5px; font-weight:900; letter-spacing:-.01em; line-height:1.3;
+.q894-mseq-h{display:block; font-size:11px; font-weight:900; letter-spacing:-.01em; line-height:1.35;
   color:var(--d-study-emph, #8a5a12)}
-.q894-nodes{display:flex; gap:5px; margin-top:6px}
-.q894-node{flex:1 1 0; min-width:0; min-height:40px; padding:3px; border-radius:10px;
+.q894-nodes{display:flex; gap:6px; margin-top:8px}
+.q894-node{flex:1 1 0; min-width:0; min-height:46px; padding:5px 3px; border-radius:11px;
   border:1.5px solid rgba(201,164,78,.45); background:#fffdf7; color:inherit;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
   font-family:inherit; cursor:pointer;
   transition:background .18s, border-color .18s, box-shadow .18s, transform .18s}
-.q894-node b{font-size:11.5px; font-weight:900; letter-spacing:-.03em; white-space:nowrap; color:#3a2c10}
-.q894-node i{font-style:normal; font-size:8.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; color:#9a8a66}
+.q894-node b{font-size:12px; font-weight:900; letter-spacing:-.03em; white-space:nowrap; color:#3a2c10}
+.q894-node i{font-style:normal; font-size:9px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; color:#9a8a66}
 .q894-node.miss{border-color:#d99090; background:#fff7f7}
 .q894-node.miss b{color:#a84545}
 .q894-node.miss i{color:#b06060}
@@ -120,16 +127,16 @@
   box-shadow:0 0 0 2px rgba(217,119,119,.32); transform:translateY(-2px)}
 .q894-node.litall{background:linear-gradient(150deg,#fbe9b8,#e8c877); border-color:#b98f3a;
   box-shadow:0 0 0 2px rgba(201,164,78,.34)}
-.q894-mrow{display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; margin-top:6px}
-.q894-mrow .cropt{justify-content:center; padding:0 4px}
-.q894-mrow .cropt b{font-size:11px}
+.q894-mrow{display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-top:8px}
+.q894-mrow .cropt{justify-content:center; padding:0 5px; min-height:42px}
+.q894-mrow .cropt b{font-size:11.5px}
 .q894-mrow .cropt i{font-size:10px}
-.q894-seq{min-height:36px; border-radius:10px; border:1.5px solid #c9a44e;
+.q894-seq{min-height:42px; border-radius:11px; border:1.5px solid #c9a44e;
   background:linear-gradient(150deg,#fbe9b8,#e2bf6a); font-family:inherit; cursor:pointer;
   font-size:11px; font-weight:900; color:#2a1d05;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0}
-.q894-seq span{line-height:1.1}
-.q894-seq em{font-style:normal; font-size:8px; font-weight:800; color:#6a4d10; line-height:1.1}
+.q894-seq span{line-height:1.15; font-size:11.5px}
+.q894-seq em{font-style:normal; font-size:8.5px; font-weight:800; color:#6a4d10; line-height:1.15}
 
 /* 넓은 화면 — 8개를 4열로 */
 @media (min-width:560px){
