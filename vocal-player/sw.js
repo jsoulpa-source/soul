@@ -1,4 +1,4 @@
-/* 연호 스튜디오 — 서비스워커 (v8.91 · 🎤 리듬 완료 에이스 «Nailed the pocket!» 풀 화면 엔딩 · 🥁 LP 회전 눈금선 ON/OFF · 📚 데일리 상단 중복 제거·무대 확대 · 🎥 카메라 「가까이·무대 전체」만 · 🎛️ 자유 연습실 「랩 박자→박자」 · 🥁 결과지 다크 그래피티 · 🔊 시범 연주 잠금 해제 · 👆 GO! 배너 · 16분음표 BPM 78)
+/* 연호 스튜디오 — 서비스워커 (v8.92 · 🎤 랩 박자 훈련소·데일리 리듬 시작 «Drop the beat!» 인트로(민정 님 녹음) · 🎶 데일리 화음 완료 듀엣 «Two voices, one chord.» 풀 화면 엔딩 · v8.91 리듬 완료 에이스 «Nailed the pocket!» · 🥁 LP 회전 눈금선 · 신문지 악보)
    (v8.90.4 · 4인조 보이그룹 칼군무 무대 · 피치 노트 핀치 줌·옥타브 이동)
    (v8.90 · 💿 랩 박자 훈련소 «그래피티 LP» · 신문지 악보 · 회전 LP·톤암 바늘 · 음표 밑 타임라인 마커 · 2연속 성공 · 비트 ON/OFF 4장르 · 바이닐 스크래치 타격음 · 내 박자 한 줄 진단)
    (v8.87까지: 🎙️ 데일리 발성 5문제 = 실제 가수 샘플 클립 랜덤 5개 · 📒 오답 노트 제목 대비 · 숨은 넉넉히/공명 자리 문구 정리)
@@ -9,7 +9,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.91-2026-12-12-ace-ending-lp-grid';
+const CACHE = 'yh-studio-v8.92-2026-12-12-drop-the-beat-duet';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -433,6 +433,19 @@ const V891 = [
   'img/graffiti/rap-wall.webp'
 ];
 
+/* v8.92 · 「Drop the beat!」 인트로 + 화음 완료 듀엣 엔딩 */
+const V892 = [
+  'css/v892.css?v=892a',
+  'js/v892.js?v=892a',
+  'js/v890.js?v=892a',
+  'audio/rap_drop_beat.mp3',
+  'img/stages/mnet.webp',
+  'img/motion/eden-loop.webm',
+  'img/motion/eden-loop.mp4',
+  'img/motion/nagi-loop.webm',
+  'img/motion/nagi-loop.mp4'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -479,7 +492,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }

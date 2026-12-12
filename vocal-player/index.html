@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.90-2026-12-12-rap-lp-graffiti">
+<meta name="build" content="v8.92-2026-12-12-drop-the-beat-duet">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v8.90</span>
+      <span class="buildtag" id="buildTag">v8.92</span>
     </div>
   </header>
 
@@ -8704,7 +8704,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.91 · 💿 랩 훈련소 그래피티 LP · 🎤 에이스 엔딩 · 🥁 LP 눈금선 · 신문지 악보</div>
+    <div class="hm-foot">v8.92 · 🎤 Drop the beat! 인트로 · 🎶 화음 듀엣 엔딩 · 💿 랩 훈련소 그래피티 LP</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -29381,7 +29381,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.82 — 🎉 고득점 축하 (80~85% 이상 · 설정에서 기준·ON/OFF)
        v8.91 — 리듬 파트는 폭죽 대신 에이스 «Nailed the pocket!» 엔딩이 맡는다 */
     try {
-      if (window.YH882 && Q.axis !== 'rhythm') window.YH882.celebrate({ score: avg, tag: '데일리 레슨', label: AXLONG[Q.axis] || Q.axis,
+      if (window.YH882 && Q.axis !== 'rhythm' && Q.axis !== 'chord') window.YH882.celebrate({ score: avg, tag: '데일리 레슨', label: AXLONG[Q.axis] || Q.axis,
         sub: Q.solved + '문제 · 첫 시도 정답 ' + Q.first + '개', key: 'daily-' + Q.axis + '-' + todayKey() });
     } catch (e) { /* noop */ }
     /* v8.47 — ★추가(이미 끝낸 축) 5문제 완주 = 보너스 +4 (하루 한 축 5회까지, 기록에서 계산) */
@@ -29423,7 +29423,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     $('#dlV9Body').innerHTML = html;
     /* v8.91 — 리듬 파트 완료는 「오늘도 끝!」음성·폭죽 대신 에이스 «Nailed the pocket!» 풀 화면 엔딩 */
     var v891Ace = (Q.axis === 'rhythm' && Q.solved >= 5 && window.YH891 && YH891.aceEnding);
-    if (!v891Ace) sfx(best >= 60 ? 'clear' : 'ok');
+    /* v8.92 — 화음 파트 완료도 「오늘도 끝!」음성·폭죽 대신 듀엣 «Two voices, one chord.» 풀 화면 */
+    var v892Duet = (Q.axis === 'chord' && Q.solved >= 5 && window.YH892 && YH892.duetEnding);
+    if (!v891Ace && !v892Duet) sfx(best >= 60 ? 'clear' : 'ok');
     $('#dlV9SumGo').addEventListener('click', function () { closePlay(); afterAxis(newlyDone); });
     if (v891Ace) {
       var v891tot = 0;
@@ -29440,6 +29442,27 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
           buttons: [{ id: 'again', label: '↺ 다시 하기' }, { id: 'home', label: '데일리로', cls: 'go' }],
           on: {
             again: function () { try { window.__DLV9.start('rhythm'); } catch (e2) { closePlay(); paintHome(); } },
+            home: function () { var b = $('#dlV9SumGo'); if (b) b.click(); else { closePlay(); paintHome(); } }
+          }
+        });
+      } catch (e) { /* noop */ }
+    }
+    if (v892Duet) {
+      var v892tot = 0;
+      AXES.forEach(function (a) { v892tot += axisScore(a.id); });
+      try {
+        YH892.duetEnding({
+          kicker: '🎶 DAILY HARMONY · CLEAR',
+          say: 'Two voices, one chord.',
+          sub: '오늘 화음 파트 완료 · ' + Q.solved + '문제 중 <b>' + Q.first + '문제</b> 좋은 점수',
+          stats: [{ k: '총점', v: v892tot, u: '점' }, { k: '정확도', v: best, u: '%' }],
+          score: best,
+          first: Q.first,
+          solved: Q.solved,
+          diag: YH892.diagFor(best, Q.first, Q.solved),
+          buttons: [{ id: 'again', label: '↺ 다시 하기' }, { id: 'home', label: '데일리로', cls: 'go' }],
+          on: {
+            again: function () { try { window.__DLV9.start('chord'); } catch (e2) { closePlay(); paintHome(); } },
             home: function () { var b = $('#dlV9SumGo'); if (b) b.click(); else { closePlay(); paintHome(); } }
           }
         });
@@ -44268,10 +44291,13 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v889.js?v=889a"></script>
 <!-- v8.90 — 💿 랩 박자 훈련소 «그래피티 LP» (신문지 악보 · 회전 LP·바늘 · 음표 밑 마커 · 2연속 성공 · 비트 ON/OFF · 스크래치 타격음) -->
 <link rel="stylesheet" href="css/v890.css?v=890c">
-<script src="js/v890.js?v=891a"></script>
+<script src="js/v890.js?v=892a"></script>
 <!-- v8.91 — 🎤 리듬 완료 에이스 «Nailed the pocket!» 풀 화면 엔딩(「오늘도 끝!」음성·폭죽은 리듬에서 제외) · 🥁 LP 회전 눈금선 ON/OFF · 📚 데일리 상단 중복 줄 제거·무대 확대 · 🎥 카메라 「가까이·무대 전체」만 · 🎛️ 자유 연습실 「랩 박자→박자」 -->
 <link rel="stylesheet" href="css/v891.css?v=891a">
 <script src="js/v891.js?v=891a"></script>
+<!-- v8.92 — 🥁 랩 박자 훈련소·데일리 리듬 시작 인트로 «Drop the beat!»(민정 님 1번 스크래치 녹음) · 🎶 데일리 화음 완료 듀엣 «Two voices, one chord.» 풀 화면(내 캐릭터 + 랜덤 짝꿍 · 「오늘도 끝!」음성·폭죽은 화음에서 제외) -->
+<link rel="stylesheet" href="css/v892.css?v=892a">
+<script src="js/v892.js?v=892a"></script>
 </body>
 </html>
 

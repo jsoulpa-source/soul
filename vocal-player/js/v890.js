@@ -329,6 +329,57 @@
   }
   function warmCnt() { for (var i = 1; i <= 4; i++) { var a = cntAudio(i); try { if (a) a.load(); } catch (e) { /* noop */ } } }
 
+  /* ---- v8.92 — 시작 인트로 「Drop the beat!」
+     민정 님이 직접 골라 녹음한 1번 베이비 스크래치(audio/rap_drop_beat.mp3)를
+     준비 카운트(1·2·3·Come on!) 대신 먼저 틀고 바로 👂 듣기로 넘긴다. */
+  var DROP = { buf: null, dur: 0, el: null, req: 0, at: -9 };
+  function dropWarm() {
+    if (!DROP.req) {
+      DROP.req = 1;
+      try {
+        DROP.el = new Audio('audio/rap_drop_beat.mp3');
+        DROP.el.preload = 'auto';
+        DROP.el.load();
+        DROP.el.addEventListener('loadedmetadata', function () {
+          var d = DROP.el && DROP.el.duration;
+          if (d && isFinite(d) && d > 0.3) DROP.dur = d;
+        });
+      } catch (e) { /* noop */ }
+      /* AudioContext 로 한 번 풀어 두면 시작 시각에 정확히 맞춰 튼다 */
+      try {
+        var c = A.ctx || ensureAudio();
+        if (c && c.decodeAudioData && window.fetch) {
+          fetch('audio/rap_drop_beat.mp3').then(function (r) { return r.arrayBuffer(); }).then(function (b) {
+            return c.decodeAudioData(b);
+          }).then(function (buf) {
+            if (buf && buf.duration) { DROP.buf = buf; DROP.dur = buf.duration; }
+          }).catch(function () { /* noop */ });
+        }
+      } catch (e) { /* noop */ }
+    }
+  }
+  function dropDur() { return DROP.dur > 0.3 ? DROP.dur : 1.997; }
+  function playDrop(at) {
+    var now = A.ctx ? A.ctx.currentTime : 0;
+    if (now - DROP.at < 0.6) return;      /* 같은 인트로가 두 번 겹치지 않게 */
+    DROP.at = now;
+    if (A.ctx && A.master && DROP.buf) {
+      try {
+        var t = Math.max(A.ctx.currentTime + 0.01, at || 0);
+        var s = A.ctx.createBufferSource(); s.buffer = DROP.buf;
+        var g = A.ctx.createGain(); g.gain.value = 1;
+        s.connect(g); g.connect(A.master);
+        s.start(t);
+        return;
+      } catch (e) { /* 아래 <audio> 로 */ }
+    }
+    try {
+      if (!DROP.el) { DROP.el = new Audio('audio/rap_drop_beat.mp3'); DROP.el.preload = 'auto'; }
+      DROP.el.pause(); DROP.el.currentTime = 0; DROP.el.volume = 1;
+      var p = DROP.el.play(); if (p && p.catch) p.catch(function () { /* noop */ });
+    } catch (e) { /* noop */ }
+  }
+
   /* ---- 판정 소리 ---- */
   function verdictSound(pass) {
     if (!A.ctx) return;
@@ -959,7 +1010,7 @@
   function startAttempt(keepTrial) {
     if (!G.show) return;
     ensureAudio();
-    warmCnt();
+    dropWarm();
     /* v8.91 — 안드로이드에서 AudioContext 가 잠겨 있으면(suspended) 시범 연주가 통째로 무음이 된다.
        잠금이 풀릴 때까지 최대 1.2초 기다렸다가 시작한다 (터치에서 반드시 resume). */
     if (A.ctx && A.ctx.state !== 'running') {
@@ -986,9 +1037,12 @@
     G.spb = 60 / (G.show.bpm || 90);
     var ctx = A.ctx;
     var now = ctx ? ctx.currentTime : 0;
-    G.t0 = now + 0.42;
+    G.t0 = now + 0.26;
     G.countStart = G.t0;
-    G.listenStart = G.countStart + 4 * G.spb;
+    /* v8.92 — 1·2·3·Come on! 카운트 음성 대신 「Drop the beat!」 인트로 → 바로 👂 듣기 */
+    dropWarm();
+    G.dropDone = false;
+    G.listenStart = G.countStart + dropDur() + 0.10;
     G.tapStart = G.listenStart + G.bars * 4 * G.spb;
     G.endTime = G.tapStart + G.bars * 4 * G.spb;
     G.bar = 0;
@@ -1173,14 +1227,10 @@
         G.nextBar++;
       }
     } else { G.nextBar = 0; }
-    /* 준비 카운트 음성 (1~4만) */
-    guard = 0;
-    while (guard++ < 8) {
-      if (G.nextCount >= 4) break;
-      var tc = G.countStart + G.nextCount * G.spb;
-      if (tc > horizon) break;
-      if (tc > now - 0.12) { try { playCnt(G.nextCount + 1); } catch (e) { /* noop */ } }
-      G.nextCount++;
+    /* v8.92 — 준비 카운트 음성(1~4) 대신 「Drop the beat!」 인트로 한 번 */
+    if (!G.dropDone && now >= G.countStart - 0.12) {
+      G.dropDone = true;
+      try { playDrop(G.countStart); } catch (e) { /* noop */ }
     }
     /* 듣기 가이드 */
     guard = 0;
@@ -1199,11 +1249,10 @@
     var t = A.ctx.currentTime;
     var slots = slotsOf(G.show);
     if (t < G.listenStart) {
-      var cp = (t - G.countStart) / G.spb;
       gridPhaseSet('count');
       gridCount(t);
-      setPhase('count', '준비', 'count');
-      capText('준비 — 1 · 2 · 3 · 4', '이번에 칠 리듬을 미리 봐 두세요');
+      setPhase('count', '🎤 Drop the beat!', 'count');
+      capText('Drop the beat!', '이번에 칠 리듬을 미리 봐 두세요');
       hideCursor();
       G.dispBar = 0;
     } else if (t < G.tapStart) {
@@ -1881,9 +1930,9 @@
     try {
       ['1', '2'].forEach(function (n) { var im = new Image(); im.src = 'img/graffiti/lp-disc-' + n + '.webp'; });
     } catch (e) { /* noop */ }
-    /* 랩 훈련소를 열 때 미리 카운트 음성을 받아 둔다 */
+    /* 랩 훈련소를 열 때 미리 「Drop the beat!」 인트로를 받아 둔다 (v8.92) */
     document.addEventListener('pointerdown', function warm() {
-      warmCnt();
+      dropWarm();
       document.removeEventListener('pointerdown', warm, true);
     }, true);
     var mo = function () {
