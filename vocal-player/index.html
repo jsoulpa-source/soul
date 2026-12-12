@@ -29635,7 +29635,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.95 — 정확도·진단은 「오늘 최고 점수(best)」가 아니라 방금 끝낸 이번 판의 실제 값.
        acc = 이번 판 점수 평균(오답 0점 포함) → 틀린 문제가 있으면 100%가 나오지 않는다. */
     var acc = Q.scores.length ? Math.round(Q.scores.reduce(function (a, b) { return a + b; }, 0) / Q.scores.length) : 0;
-    var allFirst = (Q.solved > 0 && Q.first >= Q.solved);
+    var allFirst = (Q.solved >= 5 && Q.first >= Q.solved);   /* 5문제를 한 번도 안 틀리고 끝낸 판만 */
     var newlyDone = false;
     if (dayDone(todayKey()) && !rec.done) {
       rec.done = true; S.lastDone = todayKey(); S.streak = calcStreak(); newlyDone = true; save();
