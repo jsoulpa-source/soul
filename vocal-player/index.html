@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.87-2026-12-12-daily-voice-real-singer-clips">
+<meta name="build" content="v8.88-2026-12-12-home-topbar-chord-pad-rap-mpc-reading">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v8.87</span>
+      <span class="buildtag" id="buildTag">v8.88</span>
     </div>
   </header>
 
@@ -8523,6 +8523,15 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
         <span class="a11y">연호 스튜디오</span>
         <span class="hm-title" aria-hidden="true">연호 스튜디오</span>
       </h1>
+      <!-- v8.88 — 무대 위 알약(카메라·완료 배지·풀 밴드)을 무대 밖 위쪽 한 줄로 뺐다 -->
+      <div class="hm-topbar" id="hmTopBar">
+        <div class="hm-tb-cam" id="hmCamTog" role="group" aria-label="무대 카메라 시점"></div>
+        <div class="hm-tb-right">
+          <button class="hm-stagecap" id="hmStageCap" type="button" aria-label="풀 밴드 무대 보기">
+            <span id="hmStageCapTx">🏟️ 무대</span><em>풀 밴드</em>
+          </button>
+        </div>
+      </div>
       <!-- 🎬 무대 창 — 캐릭터 한 명이 아니라 무대·밴드·함께 부르는 멤버가 한 화면에 (v8.3) -->
       <div class="hm-stagewin pf-stage pf-band st-photo" id="hmStage" data-cam="full" role="group" aria-label="무대 위 멤버">
         <div class="pf-stagewin-in">
@@ -8536,10 +8545,6 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
               <div class="pf-lead" id="hmLead"><img class="hm-mascot" id="hmMascot" alt="연호 스튜디오 캐릭터" draggable="false"></div>
             </div>
           </div>
-          <div class="pf-camtog" id="hmCamTog" role="group" aria-label="무대 카메라 시점"></div>
-          <button class="hm-stagecap" id="hmStageCap" type="button" aria-label="풀 밴드 무대 보기">
-            <span id="hmStageCapTx">🏟️ 무대</span><em>풀 밴드</em>
-          </button>
           <!-- v8.16 — 무대 우측 하단 작은 프로필 버튼 (더블탭을 모르는 사람을 위해) -->
           <button class="hm-prof" id="hmProfBtn" type="button" aria-label="스튜디오 꾸미기 열기" title="스튜디오 꾸미기 — 무대 · 캐릭터 · 테마">
             <span aria-hidden="true">🎨</span> 스튜디오 꾸미기
@@ -8699,7 +8704,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.87 · 🎙️ 데일리 발성 가수 샘플 5문제 · 📒 오답 노트</div>
+    <div class="hm-foot">v8.88 · 🎛️ 무대 조명·홈 위 줄 · 🎹 화음 터치패드 · 📖 읽을거리 누적 · 🥁 랩 그래피티</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -8906,8 +8911,12 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
   <div id="dlV9">
     <div class="dlv9-tabs" role="tablist" aria-label="데일리 레슨 보기">
       <button class="dlv9-tab dlv9-tab-go" id="dlV9StartOpen" type="button" title="오늘의 학습 시작 팝업 열기" ariaLabel="오늘의 학습 시작 팝업 열기">📖<em>오늘</em></button>
-      <button class="dlv9-tab on" id="dlV9TabToday" type="button" role="tab" aria-selected="true">✨ 오늘의 데일리</button>
-      <!-- v8.48 — 「6강 코스」 탭 삭제: 자유 연습실에서 바로 갈 수 있어 데일리 상단에서 뺐다. #dlV6 코스 화면·기능은 그대로 둔다. -->
+      <!-- v8.88 — 흰 박스 「✦ 오늘의 데일리」 바를 없애고 그 자리에 한 줄 요약 -->
+      <div class="dlv9-sumline" id="dlv9SumLine" aria-label="오늘의 요약">
+        <span id="dlv9SumStreak">🔥 <b>0</b>일 연속</span><i>·</i>
+        <span id="dlv9SumScore">오늘 <b>0</b>점</span><i>·</i>
+        <span id="dlv9SumLv"><b>L1</b></span>
+      </div>
     </div>
 
     <div id="dlV9Home">
@@ -12418,6 +12427,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       else setOffset(0, true);
       if (typeof s.beatOn === 'boolean') setBeatOn(s.beatOn, true);
       if (typeof s.sfx === 'boolean') setSfxOn(s.sfx, true); else setSfxOn(true, true);
+      /* v8.88 ⑦ — 통합 효과음 스위치가 꺼져 있으면 그쪽이 우선 */
+      try { if (localStorage.getItem('yhSfxOff') === '1') setSfxOn(false, true); } catch (e) { /* noop */ }
       if (typeof s.vib === 'boolean') setVibOn(s.vib, true); else setVibOn(false, true);
       setVocalMode(s.vocal === 'half' || s.vocal === 'min' ? s.vocal : 'full', true);
       focusPref = (s.focus === true || s.focus === false) ? s.focus : null;
@@ -13533,6 +13544,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   function setSfxOn(on, silent) {
     state.sfxOn = !!on;
+    /* v8.88 ⑦ — 여기 하나로 모든 UI 효과음(YH_SFX · 종이/연필 · 확정음)을 끈다 */
+    try { localStorage.setItem('yhSfxOff', state.sfxOn ? '0' : '1'); } catch (e) { /* noop */ }
+    try { if (window.YH_SFX && window.YH_SFX.set) window.YH_SFX.set(state.sfxOn); } catch (e) { /* noop */ }
     const b = $('#sfxBtn');
     if (b) {
       b.classList.toggle('off', !state.sfxOn);
@@ -24060,7 +24074,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (face) { setFaceSrc(face, sc >= 60 ? 'smile' : '', charId()); applyMotion(face, charId()); }
 
     $$('#v9nTabs .v9n-tab').forEach(function (b) {
-      var id2 = b.dataset.axis, s2 = axisScore(id2);
+      var id2 = b.dataset.axis;
+      if (!id2) return;   /* v8.88 ⑬ — 6번째 오답 노트 탭은 이 함수가 건드리지 않는다 */
+      var s2 = axisScore(id2);
       var done2 = s2 >= 60, half2 = !done2 && s2 > 0;
       var prog2 = (!done2 && window.__DLV9 && window.__DLV9.inAxisNow === id2) ? Q.solved : 0;
       b.classList.toggle('on', id2 === ax.id);
@@ -27412,6 +27428,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* v8.34 — 답이 나온 뒤 다른 코드 보기를 직접 눌러 비교 듣기 */
   function playChordOpt(q, i) {
     var o = q.options && q.options[i]; if (!o) return;
+    /* v8.88 ⑨ — 「빠진 음 찾기」 보기를 다시 누르면 그 음 하나만 재생 */
+    if (q.type === 'missing') {
+      var mid = (o.midi != null) ? o.midi : ((q.chord && q.chord[i] != null) ? q.chord[i] : null);
+      if (mid != null) { actx(); tone(mid, 1.2, null, 1); toast('🎹 ' + nameOf(mid) + ' 하나만 들려드려요'); }
+      return;
+    }
     var ct = o.ctype || q.ctype || '';
     if (!CH[ct]) return;
     var rt = (o.root != null) ? o.root : (q.root != null ? q.root : 60);
@@ -27880,6 +27902,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         if (b.hasAttribute('data-cropt')) { playChordOpt(q, +b.getAttribute('data-cropt')); return; }
         var k = b.getAttribute('data-crmiss');
         actx();
+        /* v8.88 ⑨ — 아르페지오(1번) → 전체 화음(동시 연주) 순서 */
+        if (window.YH888 && YH888.missPair) { YH888.missPair(k === 'all' ? (q.chord || []) : (q.heard || [])); return; }
         chordPlay(k === 'all' ? (q.chord || []) : (q.heard || []), 1.6, 1, 80, false);
       });
     });
@@ -28755,6 +28779,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         if (b.hasAttribute('data-cropt')) { playChordOpt(q, +b.getAttribute('data-cropt')); return; }
         var k = b.getAttribute('data-crmiss');
         actx();
+        /* v8.88 ⑨ — 아르페지오(1번) → 전체 화음(동시 연주) 순서 */
+        if (window.YH888 && YH888.missPair) { YH888.missPair(k === 'all' ? (q.chord || []) : (q.heard || [])); return; }
         chordPlay(k === 'all' ? (q.chord || []) : (q.heard || []), 1.6, 1, 80, false);
       });
     });
@@ -33958,16 +33984,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       rests.forEach(function (r) {
         var x = xOf(r.b) + (r.kind === 'q' ? 6 : 4);
         if (r.kind === 'q') {
-          /* v8.83 — 4분 쉼표: 가운데 줄을 기준으로 부드러운 갈고리 모양 */
-          var q = 'M' + (x + 0.4) + ',24.2 C' + (x + 4.8) + ',26.4 ' + (x + 5.4) + ',29.2 ' + (x + 2.6) + ',31.4';
-          q += ' C' + (x + 6) + ',32.8 ' + (x + 6.4) + ',35.8 ' + (x + 3.2) + ',38.2';
-          q += ' C' + (x + 5.8) + ',39.6 ' + (x + 5.8) + ',41.4 ' + (x + 3.6) + ',42.6';
+          /* v8.88 ⑲ — 4분 쉼표(𝄽): 위에서 아래로 내려가는 지그재그. 거꾸로 뒤집히지 않게 정방향. */
+          var q = 'M' + (x + 0.2) + ',24.4 L' + (x + 4.6) + ',24.4 L' + (x + 1.7) + ',29.3';
+          q += ' L' + (x + 5.2) + ',31.0 L' + (x + 2.0) + ',36.0 L' + (x + 5.4) + ',37.8 L' + (x + 2.4) + ',42.4';
           svg.appendChild(el('path', { d: q, class: 'rest' }));
         } else {
-          /* v8.83 — 8분 쉼표: 위 가로획 + 비스듬한 기둥 + 점 (표준 ‘7’ 꼴) */
-          svg.appendChild(el('path', { d: 'M' + x + ',22.6 H' + (x + 5.6), class: 'rest' }));
-          svg.appendChild(el('path', { d: 'M' + (x + 5.6) + ',22.6 L' + (x + 1.6) + ',33.2', class: 'rest' }));
-          svg.appendChild(el('circle', { cx: x + 5.1, cy: 31.8, r: 1.7, class: 'rest-fill' }));
+          /* v8.88 ⑲ — 8분 쉼표(𝄾): 왼쪽 위 동그란 머리 + 위 가로획 + 왼쪽 아래로 내려오는 기둥.
+             표준 ‘7’ 꼴 그대로 — 위아래·좌우로 뒤집지 않는다. */
+          svg.appendChild(el('circle', { cx: x + 1.0, cy: 23.4, r: 1.9, class: 'rest-fill' }));
+          svg.appendChild(el('path', { d: 'M' + (x + 1.2) + ',22.7 H' + (x + 5.9), class: 'rest' }));
+          svg.appendChild(el('path', { d: 'M' + (x + 5.8) + ',22.9 L' + (x + 1.3) + ',33.4', class: 'rest' }));
         }
       });
 
@@ -33995,16 +34021,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
              · 붙임줄(beam)은 두 기둥 사이를 정확히 잇고, 16분은 둘째 줄을 더한다. */
           var g = el('g', { class: 'nt g-' + (o.grades ? (o.grades[item.i] || 'none') : 'none') });
           var sx = x + 4.7;
-          var tip = MID + STEM;          /* v8.83 — 가운데 줄 음표는 기둥이 아래로 */
+          /* v8.88 ⑲ — 음표 기둥·꼬리 정방향(위). 머리 오른쪽에서 위로 올라가고
+             깃발은 꼭대기에서 오른쪽 위로 휘어진다. */
+          var tip = MID - STEM;
           g.appendChild(el('ellipse', {
             cx: x, cy: MID, rx: 4.7, ry: 3.4, transform: 'rotate(-21 ' + x + ' ' + MID + ')',
             class: 'nh' + (nt.acc >= 0.9 ? ' acc' : '')
           }));
-          g.appendChild(el('line', { x1: sx, y1: MID + 0.8, x2: sx, y2: tip, class: 'stem' }));
+          g.appendChild(el('line', { x1: sx, y1: MID - 0.8, x2: sx, y2: tip, class: 'stem' }));
           if (kind === 'qd' || kind === 'hd') g.appendChild(el('circle', { cx: x + 9.4, cy: MID, r: 1.6, class: 'dot' }));
           if (!beamed && (kind === 'e8' || kind === 's16' || kind === 's32')) {
-            g.appendChild(el('path', { d: flagPath(sx, tip, 1), class: 'flag' }));
-            if (kind === 's16' || kind === 's32') g.appendChild(el('path', { d: flagPath(sx, tip - 4.8, 1), class: 'flag' }));
+            g.appendChild(el('path', { d: flagPath(sx, tip, -1), class: 'flag' }));
+            if (kind === 's16' || kind === 's32') g.appendChild(el('path', { d: flagPath(sx, tip + 4.8, -1), class: 'flag' }));
           }
           svg.appendChild(g);
           noteEls[item.i] = { g: g, head: null };
@@ -34015,11 +34043,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
           var xa = xOf(first.pInBar) + 4.7, xb = xOf(last.pInBar) + 4.7;
           for (var k = 0; k < beams; k++) {
             svg.appendChild(el('rect', {
-              x: xa, y: MID + STEM - 1.6 + k * 4.6, width: Math.max(2, xb - xa), height: 3, rx: 1.5, class: 'beam'
+              x: xa, y: MID - STEM - 1.5 + k * 4.6, width: Math.max(2, xb - xa), height: 3, rx: 1.5, class: 'beam'
             }));
           }
           if (triple) {
-            var t3 = el('text', { x: (xa + xb) / 2, y: MID - STEM - 3, class: 'tri' });
+            var t3 = el('text', { x: (xa + xb) / 2, y: MID - STEM - 5, class: 'tri' });
             t3.textContent = '3';
             svg.appendChild(t3);
           }
@@ -38052,56 +38080,33 @@ document.addEventListener('click', function (e) {
 
   /* 카드 안에서 1.3초 춤 → 포즈에서 상세 카드 (목소리는 클릭한 그 순간에 이미 울린다) */
   function charSelectFx(cell, cid) {
-    if (FX_BUSY || !cell) return;
+    if (!cell) return;
     var id = charOf(cid).id;
-    var reduced = false;
-    try { reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { reduced = false; }
-    /* v8.68 — 춤과 동시에, 누르는 즉시 재생 */
+    /* v8.88 ④ — 1.3초 춤 대기를 없애고, 작은 카드가 3D로 뒤집히며 앞으로 튀어나와
+       곧바로 상세 카드로 열린다 (뒤가 비치는 깜빡임도 없다). */
     playVoiceNow(id);
-    if (reduced) { openCharPick(id); return; }
+    if (FX_BUSY) { openCharPick(id); return; }
     FX_BUSY = true;
     clearTimeout(FX_TIMER);
     var grid = cell.parentNode;
-    var ci = cell.querySelector('.ci');
-    var vid = null, went = false, opened = false;
     cell.classList.add('cs-on');
-    if (grid && grid.classList.contains('chr-grid')) grid.classList.add('cs-lock');
-    function cleanup() {
-      if (vid && vid.parentNode) vid.parentNode.removeChild(vid);
-      cell.classList.remove('cs-on', 'cs-pose', 'cs-still', 'has-vid');
+    if (grid && grid.classList.contains('chr-grid')) {
+      grid.classList.add('cs-lock');
+      var body = cell.closest('#yhModalBody');
+      if (body) body.classList.add('cs-flip');
+    }
+    /* 카드가 3D로 뒤집히는 동안(0.24초) 뒤에 있다가, 앞으로 튀어나오며 상세 카드가 열린다 */
+    var descend = false;
+    try { descend = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { descend = false; }
+    if (descend) openCharPick(id);
+    else setTimeout(function () { openCharPick(id); }, 240);
+    FX_TIMER = setTimeout(function () {
+      cell.classList.remove('cs-on');
       if (grid) grid.classList.remove('cs-lock');
+      var body2 = cell.closest('#yhModalBody');
+      if (body2) body2.classList.remove('cs-flip');
       FX_BUSY = false;
-    }
-    function pose() {
-      if (opened) return; opened = true;
-      cell.classList.add('cs-pose');
-      if (vid) { try { vid.pause(); } catch (e) { /* noop */ } }
-      openCharPick(id);
-      FX_TIMER = setTimeout(cleanup, 260);
-    }
-    function startDance() {
-      if (went) return; went = true;
-      cell.classList.remove('cs-still');
-      cell.classList.add('has-vid');
-      FX_TIMER = setTimeout(pose, 1320);
-    }
-    function fallback() {
-      if (went) return; went = true;
-      cell.classList.add('cs-still');
-      FX_TIMER = setTimeout(pose, 1120);
-    }
-    try {
-      vid = warmMotion(id);
-      if (vid && ci) {
-        vid.className = 'cs-vid';
-        cell.classList.add('cs-still');
-        ci.appendChild(vid);
-        vid.addEventListener('playing', startDance, { once: true });
-        var pr = vid.play();
-        if (pr && pr.catch) pr.catch(fallback);
-      } else { fallback(); }
-    } catch (e) { fallback(); }
-    setTimeout(function () { if (!went) fallback(); }, 1000);
+    }, 720);
   }
 
   /* v8.65 — 상세 카드: 왼쪽 설명 · 오른쪽 5각 스탯 (출신지 '→ 연남동' 대신 고향·나이·MBTI 한 줄) */
@@ -38127,7 +38132,11 @@ document.addEventListener('click', function (e) {
     document.body.appendChild(el);
     animCrsRadar(el);
     requestAnimationFrame(function () { el.classList.add('on'); });
-    var close = function () { el.classList.remove('on'); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 170); };
+    var close = function () {
+      /* v8.88 ④ — 닫힐 때 배경이 비치는 깜빡임 제거: 마스크는 그대로 두고 카드만 접힌다 */
+      el.classList.add('v888-out');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+    };
     el.addEventListener('click', function (e) { if (e.target === el) close(); });
     el.querySelector('.cpick-x').addEventListener('click', close);
     el.querySelector('.cpick-cancel').addEventListener('click', close);
@@ -38175,8 +38184,8 @@ document.addEventListener('click', function (e) {
     var el = document.getElementById('yhDuetPick');
     dprStopVoice();
     if (!el) return;
-    el.classList.remove('on');
-    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 170);
+    el.classList.add('v888-out');
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
   }
   /* 1번째 → 2번째 순서로 한 명씩 (끝나면 다음 · 실패해도 다음) */
   function dprPlaySeq(ids, el) {
@@ -38479,6 +38488,8 @@ document.addEventListener('click', function (e) {
     if (!el) return $('#pfStage');
     if (el.classList && (el.classList.contains('pf-stage') || el.classList.contains('hm-stagewin'))) return el;
     if (el.closest) {
+      /* v8.88 — 카메라 알약을 무대 밖 위 줄(.hm-topbar)로 옮겼다 → 홈 무대가 대상 */
+      if (el.closest('.hm-topbar')) return $('#hmStage');
       var h = el.closest('.pf-stage') || el.closest('.hm-stagewin');
       if (h) return h;
     }
@@ -38490,10 +38501,15 @@ document.addEventListener('click', function (e) {
     if (v !== 'close' && v !== 'close2' && v !== 'full' && v !== 'drone') v = 'full';
     if (v === 'drone' && indoorStage(findIn(STAGE_LIST, st.getAttribute('data-stg')))) v = 'full';
     st.setAttribute('data-cam', v);
-    $$('.pf-cam-btn', st).forEach(function (b) {
-      var on = b.getAttribute('data-cam') === v;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    /* v8.88 — 무대 밖 위 줄의 카메라 단추까지 함께 표시 */
+    var scope = (st.id === 'hmStage') ? [$('#hmCamTog'), st] : [st];
+    scope.forEach(function (sc) {
+      if (!sc) return;
+      $$('.pf-cam-btn', sc).forEach(function (b) {
+        var on = b.getAttribute('data-cam') === v;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
     });
     try { localStorage.setItem(CAM_KEY, v); } catch (e) { /* noop */ }
   }
@@ -41174,6 +41190,15 @@ document.addEventListener('click', function (e) {
     play: play,
     stopAll: stopAll,
     on: function () { return !A.off; },
+    /* v8.88 ⑦ — 설정(옵션)의 「버튼 효과음」과 한 몸으로 움직인다 */
+    set: function (on) {
+      A.off = !on;
+      try { localStorage.setItem('yhSfxOff', A.off ? '1' : '0'); } catch (e) { /* noop */ }
+      var b = document.getElementById('gSndBtn');
+      if (b) { b.textContent = A.off ? '🔇' : '🔊'; b.setAttribute('aria-pressed', A.off ? 'false' : 'true'); }
+      if (!A.off) play('tap');
+      return !A.off;
+    },
     toggle: function () {
       A.off = !A.off;
       try { localStorage.setItem('yhSfxOff', A.off ? '1' : '0'); } catch (e) { /* noop */ }
@@ -41209,7 +41234,13 @@ document.addEventListener('click', function (e) {
   document.addEventListener('DOMContentLoaded', function () {
     window.YH_SFX.sync();
     var b = document.getElementById('gSndBtn');
-    if (b) b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); window.YH_SFX.toggle(); });
+    if (b) b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      /* v8.88 ⑦ — 플레이어 스피커도 같은 통합 스위치를 누른다 (두 스위치가 어긋나지 않게) */
+      var sb = document.getElementById('sfxBtn');
+      if (sb) { sb.click(); return; }
+      window.YH_SFX.toggle();
+    });
   });
 })();
 </script>
@@ -44209,10 +44240,13 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <link rel="stylesheet" href="css/v885.css?v=885a">
 <script src="js/v885.js?v=885a"></script>
 <!-- v8.86 — 🎛️ 데일리 무대 조명 5쌍(10등)·오답 노트 풋라이트 · 🎵 5축 피날레(장르 BPM·4마디 화음) · 🏆 홈 완료 보상 -->
-<link rel="stylesheet" href="css/v886.css?v=886a">
-<script src="js/v886.js?v=886a"></script>
+<link rel="stylesheet" href="css/v886.css?v=888a">
+<script src="js/v886.js?v=888a"></script>
 <!-- v8.87 — 🎙️ 데일리 발성 5문제 = 실제 가수 샘플 클립 랜덤 5개(합성 4동굴 소리 제거) · 어제 틀린 문제에서 가수 클립만 · 📒 오답 노트 제목 대비 · 숨은 넉넉히/공명 자리 문구 정리 -->
 <link rel="stylesheet" href="css/v887.css?v=887a">
+<!-- v8.88 — 정현호 님 19건: 🎛️ 무대 조명 이미지·「오늘도 끝」음성·듀엣 완전 가까이·캐릭터 3D 플립·화음 터치패드·읽을거리 누적 정산·랩 훈련소 그래피티/MPC 패드/크림 악보 -->
+<link rel="stylesheet" href="css/v888.css?v=888a">
+<script src="js/v888.js?v=888a"></script>
 </body>
 </html>
 

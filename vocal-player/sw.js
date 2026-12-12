@@ -1,4 +1,5 @@
-/* 연호 스튜디오 — 서비스워커 (v8.87 · 🎙️ 데일리 발성 5문제 = 실제 가수 샘플 클립 랜덤 5개 · 📒 오답 노트 제목 대비 · 숨은 넉넉히/공명 자리 문구 정리)
+/* 연호 스튜디오 — 서비스워커 (v8.88 · 🎛️ 무대 조명 이미지 · 「오늘도 끝」음성 · 듀엣 완전 가까이 · 캐릭터 3D 플립 · 화음 터치패드 · 읽을거리 누적 정산 · 랩 훈련소 그래피티/MPC/크림 악보)
+   (v8.87까지: 🎙️ 데일리 발성 5문제 = 실제 가수 샘플 클립 랜덤 5개 · 📒 오답 노트 제목 대비 · 숨은 넉넉히/공명 자리 문구 정리)
    (v8.86까지: 🎛️ 데일리 무대 조명 5쌍(10등)·오답 노트 풋라이트 · 🎵 5축 피날레(장르 BPM·4마디 화음) · 🏆 홈 완료 보상)
    (v8.85까지: 🎤 4동굴 순수/믹스 소리만 · 🎹 화음 성질만 · 🥁 리듬 7문제(5~7 랩 훈련소 인라인) · 📒 오답 노트 · 3D 큐브 결과지 · 피치 노트 30초·핀치 줌)
    (v8.83까지: 🎨 그래피티 모드·골목길 무대 · 🦭 하프물범 · 🥁 크림 아이보리 악보 · 🏅 100% 축하 · 한 곡 반복 아이콘 · 녹음실 ON/OFF)
@@ -6,7 +7,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.87-2026-12-12-daily-voice-real-singer-clips';
+const CACHE = 'yh-studio-v8.88-2026-12-12-home-topbar-chord-pad-rap-mpc-reading';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -399,6 +400,26 @@ const V887 = [
   'css/v887.css?v=887a'
 ];
 
+/* v8.88 · 정현호 님 19건 — 무대 조명 이미지 · 「오늘도 끝」 mp3 · 화음 터치패드 · 랩 훈련소 그래피티/MPC/카운트 음성 */
+const V888 = [
+  'css/v888.css?v=888a',
+  'js/v888.js?v=888a',
+  'css/v886.css?v=888a',
+  'js/v886.js?v=888a',
+  'img/stage/lights-on.webp',
+  'img/stage/lights-off.webp',
+  'img/graffiti/rap-wall.webp',
+  'img/graffiti/legend-wall.webp',
+  'img/graffiti/world-wall.webp',
+  'img/graffiti/rap-icon-turntable.webp',
+  'img/graffiti/rap-lv-badge.webp',
+  'audio/alldone.mp3',
+  'audio/cnt_1.mp3',
+  'audio/cnt_2.mp3',
+  'audio/cnt_3.mp3',
+  'audio/cnt_4.mp3'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -445,7 +466,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }
