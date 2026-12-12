@@ -279,12 +279,14 @@
       if (!buf) return null;
       var t = at == null ? c.currentTime + 0.08 : at;
       var step = dt(), n = S.reps;
+      /* v8.95 — 정현호 님: 원음을 한 번에, 고른 횟수 길이만큼만 깔끔하게 페이드아웃.
+         4번 = 1박(4×16분) · 8번 = 2박 · 16번 = 4박 — 80 BPM 0.75/1.50/3.00초, 60 BPM 1.00/2.00/4.00초.
+         (예전엔 16분마다 토막내 n번 이어 붙여 '기계 목소리'처럼 들렸다) */
+      var total = n * step;
       S.sets = [];
-      for (var i = 0; i < n; i++) {
-        var src = pulse(buf, t + i * step, step * 0.94, 0.85);
-        if (src) S.sets.push({ node: src, gain: null });
-      }
-      return { t0: t, end: t + n * step, step: step, n: n };
+      var src = pulse(buf, t, total, 0.92);
+      if (src) S.sets.push({ node: src, gain: null });
+      return { t0: t, end: t + n * step, step: step, n: n, total: total };
     });
   }
   function demoOnly() {
