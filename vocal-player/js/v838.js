@@ -142,9 +142,18 @@
     try { v.load(); } catch (e) { /* noop */ }
     var p = v.play(); if (p && p.catch) p.catch(function () { /* noop */ });
   }
+  /* v8.95 — 캐릭터마다 루프 영상 안의 실루엣 높이가 달라서(발밑·머리 위 여백)
+     같은 슬롯 높이에 앉혀도 키가 달라 보였다. 실루엣 높이 비율로 한 번 더 맞춘다.
+     (값 = 영상 프레임에서 캐릭터가 차지하는 세로 비율 · 루프 8프레임 합집합) */
+  var SILY = { ace: .991, crt: .979, dokkaebi: .776, ebi: .855, lumi: .855, eden: .971, fred: .984,
+    guitar: .942, gumiho: .979, julian: .988, leo: .985, marcus: .992, mask: .999, miko: .941, nagi: .903,
+    noah: .985, nova: .980, quokka: .860, quokkaf: .859, ren: .996, roa: .945, roa2: .861, seal: .729,
+    seoyeon: .948, sera: .942, snowquokka: .858, soul: .983 };
   function buildSlot(id, right) {
     var d = document.createElement('div');
     d.className = 'duet-slot' + (right ? ' duet-r' : '');
+    /* 홈 무대 '가까이'에서 키를 맞추는 배율 (CSS 가 --kb 를 쓴다) */
+    d.style.setProperty('--kb', (0.86 / (SILY[id] || 0.95)).toFixed(3));
     d.setAttribute('data-id', id);
     d.setAttribute('data-name', nameOf(id));
     var img = document.createElement('img');
