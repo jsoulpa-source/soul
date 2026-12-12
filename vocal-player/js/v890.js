@@ -32,13 +32,15 @@
      ====================================================================== */
   var PKEY = 'yhG90';
   var CFG = (function () {
-    var d = { genre: 'none', lp: 'a', disc: '1', beatVol: 55 };
+    /* v8.91 — grid: LP 회전 눈금선 (김민정 님 아이디어 · 켜고 끌 수 있다) */
+    var d = { genre: 'none', lp: 'a', disc: '1', beatVol: 55, grid: true };
     var v = ls(PKEY, null);
     if (v && typeof v === 'object') {
       if (['none', 'boombap', 'trap', 'funk', 'lofi'].indexOf(v.genre) >= 0) d.genre = v.genre;
       if (['a', 'b', 'c', 'd', 'e'].indexOf(v.lp) >= 0) d.lp = v.lp;
       if (+v.beatVol >= 0 && +v.beatVol <= 100) d.beatVol = +v.beatVol;
       if (v.disc === '1' || v.disc === '2') d.disc = v.disc;
+      if (v.grid === false) d.grid = false;
     }
     return d;
   })();
@@ -59,8 +61,17 @@
     acc: 0, res: null, attempt: 0, done: null, raf: 0, timer: 0,
     t0: 0, countStart: 0, listenStart: 0, tapStart: 0, endTime: 0,
     judge: null, judgeT: 0, extra: 0, live: null, autoT: null,
-    dailyQ: null, dailyDone: null
+    dailyQ: null, dailyDone: null,
+    gridBar: -1, gridPhase: '', gridLast: 0
   };
+
+  /* v8.91 — LP 회전 눈금선
+     · 이번 마디 음표 타이밍 자리에 방사형 눈금선(금색=강박 · 초록=보통)을 그린다.
+     · LP가 한 마디에 한 바퀴 시계 방향으로 도는 만큼, 눈금선이 바늘 끝(톤암 스타일러스)
+       아래를 딱 지나는 순간이 그 음표를 칠 타이밍이다.
+     · 회전각은 소리 시계(AudioContext)로 계산해 비트와 어긋나지 않는다. */
+  var NEEDLE_DEG = 3.5;      /* 톤암 바늘 끝이 놓인 방향 (디스크 중심에서 오른쪽, 살짝 아래) */
+  var GATE_R = 25;           /* 바늘 끝 반지름 (viewBox 200 기준 = 디스크 반지름의 약 25%) */
 
   /* ======================================================================
      1. 소리 — WebAudio 한 시계에 묶는다
@@ -252,12 +263,31 @@
 
   /* ---- 듣기 가이드 (음표 자리마다 또렷한 '톡') ---- */
   function guide(t, acc) {
-    osc('sine', acc ? 1240 : 940, t, acc ? 0.1 : 0.075, acc ? 0.5 : 0.34, A.guide, acc ? 620 : 760);
-    osc('triangle', acc ? 3100 : 2350, t, acc ? 0.05 : 0.04, 0.1, A.guide);
-    noiseHit(t, acc ? 0.032 : 0.022, 'bandpass', 2700, 1.3, 0.08, A.guide);
+    osc('sine', acc ? 1240 : 940, t, acc ? 0.1 : 0.075, acc ? 0.62 : 0.44, A.guide, acc ? 620 : 760);
+    osc('triangle', acc ? 3100 : 2350, t, acc ? 0.05 : 0.04, 0.12, A.guide);
+    noiseHit(t, acc ? 0.032 : 0.022, 'bandpass', 2700, 1.3, 0.1, A.guide);
   }
 
-  /* ---- 때릴 때마다 50~70ms 찰진 바이닐 스크래치 ---- */
+  /* ---- v8.91 — 안드로이드 AudioContext 잠금 풀기 (첫 터치 즉시 resume) ---- */
+  function unlockAudio() {
+    var c = ensureAudio();
+    if (!c) return false;
+    try {
+      if (c.state === 'suspended') {
+        var p = c.resume();
+        if (p && p.catch) p.catch(function () { /* noop */ });
+      }
+    } catch (e) { /* noop */ }
+    /* 무음 1샘플 재생 — 잠금을 실제로 여는 신호 */
+    try {
+      var b = c.createBuffer(1, 1, c.sampleRate);
+      var s = c.createBufferSource();
+      s.buffer = b; s.connect(c.destination); s.start(0);
+    } catch (e) { /* noop */ }
+    return c.state === 'running';
+  }
+
+  /* ---- (v8.91 부터 호출하지 않음 — 터치 뿅뿅 소리 삭제. 되살릴 때는 judgeTap 에서 부른다) ---- */
   function scratch(v) {
     if (!A.ctx) return;
     var t = A.ctx.currentTime + 0.001, k = v || 1;
@@ -830,6 +860,8 @@
       '</div>' +
       '<div class="g90-row2">' +
         '<span class="g90-meta" id="g90Meta">4/4 <s>·</s> 1마디</span>' +
+        '<button class="g90-gridbtn" type="button" data-g90="grid" id="g90GridBtn" aria-pressed="' + (CFG.grid ? 'true' : 'false') + '">' +
+          '<i>⌖</i> 눈금선 <b id="g90GridTx">' + (CFG.grid ? 'ON' : 'OFF') + '</b></button>' +
         '<span class="g90-phase" id="g90Phase">준비</span>' +
       '</div>' +
       '<div class="g90-paper" id="g90Paper">' +
@@ -839,9 +871,14 @@
       '</div>' +
       '<div class="g90-stage" id="g90Stage">' +
         '<div class="g90-streak" id="g90Streak" hidden></div>' +
+        '<div class="g90-go" id="g90Go" hidden aria-live="assertive"><b>👆 GO!</b><span>지금 따라 치세요!</span></div>' +
         '<div class="g90-lp" id="g90LP" data-lp="' + CFG.lp + '" role="button" tabindex="0" aria-label="LP판 터치">' +
           '<div class="g90-vinyl"><div class="g90-spin" id="g90Spin">' +
             '<img class="g90-discimg" id="g90DiscImg" src="img/graffiti/lp-disc-' + CFG.disc + '.webp" alt="그래피티 LP판" draggable="false"></div></div>' +
+          '<div class="g90-grid" id="g90Grid" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">' +
+            '<g id="g90GridG"></g></svg></div>' +
+          '<div class="g90-gate" id="g90Gate" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">' +
+            '<g id="g90GateG"></g></svg></div>' +
           '<img class="g90-armimg" id="g90Arm" src="img/graffiti/tonearm.webp" alt="" draggable="false" aria-hidden="true">' +
           '<span class="g90-wave" id="g90Wave"></span>' +
           '<span class="g90-judge" id="g90Judge"></span>' +
@@ -923,6 +960,21 @@
     if (!G.show) return;
     ensureAudio();
     warmCnt();
+    /* v8.91 — 안드로이드에서 AudioContext 가 잠겨 있으면(suspended) 시범 연주가 통째로 무음이 된다.
+       잠금이 풀릴 때까지 최대 1.2초 기다렸다가 시작한다 (터치에서 반드시 resume). */
+    if (A.ctx && A.ctx.state !== 'running') {
+      unlockAudio();
+      G.wakeN = (G.wakeN || 0) + 1;
+      var phW = $('#g90Phase');
+      if (phW) phW.textContent = '소리 켜는 중…';
+      if (G.wakeN <= 14) {
+        clearTimeout(G.wakeT);
+        G.wakeT = setTimeout(function () { if (G.open) startAttempt(keepTrial); }, 85);
+        return;
+      }
+    }
+    G.wakeN = 0;
+    clearTimeout(G.wakeT);
     if (!keepTrial) { G.trial = { failed: false, streak: 0 }; }
     G.marks = [];
     G.extra = 0;
@@ -944,7 +996,11 @@
     G.nextBar = 0;
     G.nextCount = 0;
     G.nextGuide = 0;
+    G.goWarn = false;
+    G.goNow = false;
+    hideGo();
     buildOnsets();
+    G.judgeWin = null;
     relight();
     drawFor(0);
     barsUI();
@@ -956,6 +1012,7 @@
     if (A.beat) A.beat.gain.value = CFG.genre === 'none' ? 0 : (CFG.beatVol / 100) * 0.9;
     $('#g90LP').classList.remove('paused');
     spinSpeed();
+    gridApply();
     clearInterval(G.timer);
     G.timer = setInterval(dispatch, 25);
     dispatch();
@@ -968,6 +1025,137 @@
     if (!lp) return;
     /* 한 마디(4박)에 한 바퀴 — BPM에 딱 맞춰 도는 느낌 */
     lp.style.setProperty('--rev', (G.spb * 4).toFixed(3) + 's');
+  }
+
+  /* ======================================================================
+     v8.91 — LP 회전 눈금선 (김민정 님 아이디어 · ON/OFF)
+     ====================================================================== */
+  function gridPolar(r, deg) {
+    var a = deg * Math.PI / 180;
+    return [100 + r * Math.cos(a), 100 + r * Math.sin(a)];
+  }
+  function gridApply() {
+    var lp = $('#g90LP');
+    if (lp) lp.classList.toggle('grid-on', !!CFG.grid);
+    var b = $('#g90GridBtn');
+    if (b) { b.classList.toggle('off', !CFG.grid); b.setAttribute('aria-pressed', CFG.grid ? 'true' : 'false'); }
+    var t = $('#g90GridTx');
+    if (t) t.textContent = CFG.grid ? 'ON' : 'OFF';
+    G.gridBar = -1;
+    G.gridLast = -1;
+    G.gridFracs = [];
+    gridGate();
+  }
+  /* 바늘 끝 자리 — 눈금선이 여기를 지나는 순간이 그 음표의 타이밍 */
+  function gridGate() {
+    var g = $('#g90GateG');
+    if (!g) return;
+    var a1 = NEEDLE_DEG - 9, a2 = NEEDLE_DEG + 9;
+    var p1 = gridPolar(GATE_R, a1), p2 = gridPolar(GATE_R, a2);
+    var tip = gridPolar(GATE_R, NEEDLE_DEG);
+    var o1 = gridPolar(93.5, NEEDLE_DEG), o2 = gridPolar(99, NEEDLE_DEG);
+    g.innerHTML =
+      '<path class="g90-gate-arc" d="M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) +
+        ' A' + GATE_R + ' ' + GATE_R + ' 0 0 1 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + '"/>' +
+      '<circle class="g90-gate-pin" cx="' + tip[0].toFixed(1) + '" cy="' + tip[1].toFixed(1) + '" r="2"/>' +
+      '<line class="g90-gate-arc" x1="' + o1[0].toFixed(1) + '" y1="' + o1[1].toFixed(1) +
+        '" x2="' + o2[0].toFixed(1) + '" y2="' + o2[1].toFixed(1) + '" stroke-width="1.2" opacity=".7"/>';
+  }
+  /* 이번 마디 음표 자리에 눈금선을 그린다 (ref = 이 마디가 시작하는 소리 시각) */
+  function gridBuild(bi, ref) {
+    var g = $('#g90GridG');
+    if (!g) return;
+    var barDur = G.spb * 4;
+    var html = '';
+    var fracs = [];
+    G.onsets.forEach(function (o) {
+      if (o.bar !== bi) return;
+      var f = (o.t - ref) / barDur;
+      if (!isFinite(f)) return;
+      fracs.push(f);
+      var ang = NEEDLE_DEG - 360 * f;
+      var a = gridPolar(18, ang), b = gridPolar(94, ang);
+      var cls = 'g90-gtick' + (o.p === 0 ? ' beat' : (o.acc >= 0.9 ? ' accent' : ' off'));
+      var w = o.p === 0 ? 2.6 : 1.8;
+      html += '<line class="' + cls + '" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) +
+        '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke-width="' + w + '"/>';
+    });
+    g.innerHTML = html;
+    G.gridBar = bi;
+    G.gridFracs = fracs;
+    G.gridLast = -1;
+  }
+  function gridSpin(deg) {
+    var g = $('#g90Grid');
+    if (g) g.style.transform = 'rotate(' + deg.toFixed(2) + 'deg)';
+  }
+  /* 눈금선이 바늘 끝을 지나는 순간 바늘 자리를 반짝 */
+  function gridFlash(frac) {
+    var gate = $('#g90Gate');
+    if (!gate) return;
+    var pf = G.gridLast, nf = frac;
+    G.gridLast = nf;
+    if (pf < 0) return;
+    var wrapped = nf < pf;
+    var hit = false;
+    (G.gridFracs || []).forEach(function (f) {
+      if (wrapped ? (f > pf || f <= nf) : (f > pf && f <= nf)) hit = true;
+    });
+    if (!hit) return;
+    gate.classList.remove('hit');
+    void gate.offsetWidth;
+    gate.classList.add('hit');
+    clearTimeout(G.gridHitT);
+    G.gridHitT = setTimeout(function () { gate.classList.remove('hit'); }, 150);
+  }
+  function gridTick(t, bi, base) {
+    if (!CFG.grid) return;
+    var barDur = G.spb * 4;
+    var ref = base + bi * barDur;
+    if (bi !== G.gridBar) gridBuild(bi, ref);
+    var frac = (t - ref) / barDur;
+    gridSpin(360 * (frac - Math.floor(frac)));
+    gridFlash(frac);
+  }
+  function gridCount(t) {
+    if (!CFG.grid) return;
+    if (G.gridBar !== 0) gridBuild(0, G.listenStart);
+    var barDur = G.spb * 4;
+    var frac = (t - G.countStart) / barDur;
+    gridSpin(360 * (frac - Math.floor(frac)));
+    G.gridLast = frac;
+  }
+  function gridPhaseSet(ph) {
+    if (G.gridPhase === ph) return;
+    G.gridPhase = ph;
+    G.gridBar = -1;
+    G.gridLast = -1;
+  }
+
+  /* ======================================================================
+     v8.91 — 👆 따라 치기 시작 배너 (김민정 님: "내가 언제 시작하는지를 모르겠고")
+       · 듣기 마지막 1초: 어두운 판에 금색 글씨로 「곧 시작」
+       · 전환 순간: 금색으로 색이 반전된 큰 「👆 GO! 지금 따라 치세요」
+     ====================================================================== */
+  function goBanner(kind) {
+    var b = $('#g90Go');
+    if (!b) return;
+    b.hidden = false;
+    b.className = 'g90-go ' + kind;
+    b.innerHTML = kind === 'go'
+      ? '<b>👆 GO!</b><span>지금 따라 치세요!</span>'
+      : '<b>곧 시작</b><span>첫 박을 준비하세요</span>';
+    void b.offsetWidth;
+    b.classList.add('on');
+    clearTimeout(G.goT);
+    if (kind === 'go') G.goT = setTimeout(hideGo, 1050);
+  }
+  function hideGo() {
+    var b = $('#g90Go');
+    if (!b) return;
+    b.classList.remove('on');
+    clearTimeout(G.goT);
+    G.goT = setTimeout(function () { var x = $('#g90Go'); if (x && !x.classList.contains('on')) x.hidden = true; }, 220);
   }
 
   function dispatch() {
@@ -1012,6 +1200,8 @@
     var slots = slotsOf(G.show);
     if (t < G.listenStart) {
       var cp = (t - G.countStart) / G.spb;
+      gridPhaseSet('count');
+      gridCount(t);
       setPhase('count', '준비', 'count');
       capText('준비 — 1 · 2 · 3 · 4', '이번에 칠 리듬을 미리 봐 두세요');
       hideCursor();
@@ -1022,6 +1212,9 @@
       capText('잘 들어 보세요', '음표가 울릴 때마다 통통 튀어요');
       var bi = Math.min(G.bars - 1, Math.floor(lp2 / 4));
       if (bi !== G.dispBar) { G.dispBar = bi; drawFor(bi); }
+      gridPhaseSet('listen');
+      gridTick(t, bi, G.listenStart);
+      if (!G.goWarn && (G.tapStart - t) <= 1.05) { G.goWarn = true; goBanner('warn'); }
       var inBar = lp2 - bi * 4;
       setCursor(inBar);
       bounce(inBar);
@@ -1032,6 +1225,9 @@
       capText('LP판을 터치해서 바늘을 찍어 보세요!', '음표 아래에 내 타이밍이 바로 찍혀요');
       var b2 = Math.min(G.bars - 1, Math.floor(tp / 4));
       if (b2 !== G.dispBar) { G.dispBar = b2; drawFor(b2); }
+      gridPhaseSet('tap');
+      gridTick(t, b2, G.tapStart);
+      if (!G.goNow) { G.goNow = true; goBanner('go'); }
       setCursor(tp - b2 * 4);
       markBars(b2);
     } else {
@@ -1077,15 +1273,31 @@
   }
 
   /* ---------------- 타격 ---------------- */
+  /* v8.91 — 판정 창: 가장 촘촘한 음표 간격의 48%까지만 (기본 175ms 상한)
+     16분음표(78 BPM · 192ms)면 ±92ms — 옆 음표로 새지 않고 순서대로 맞는다 */
+  function judgeWin() {
+    if (G.judgeWin != null) return G.judgeWin;
+    var list = G.onsets.slice().sort(function (a, b) { return a.t - b.t; });
+    var minGap = 1e9;
+    for (var i = 1; i < list.length; i++) {
+      var g = (list[i].t - list[i - 1].t) * 1000;
+      if (g > 12 && g < minGap) minGap = g;
+    }
+    G.judgeWin = minGap < 1e8 ? Math.max(70, Math.min(175, minGap * 0.48)) : 175;
+    return G.judgeWin;
+  }
   function judgeTap(t) {
     var best = null, bd = 1e9;
+    var win = judgeWin();
     for (var i = 0; i < G.onsets.length; i++) {
       var o = G.onsets[i];
       if (o.grade) continue;
       var d = (t - o.t) * 1000;
-      if (Math.abs(d) <= 175 && Math.abs(d) < Math.abs(bd)) { bd = d; best = o; }
+      if (Math.abs(d) <= win && Math.abs(d) < Math.abs(bd)) { bd = d; best = o; }
     }
-    scratch(1);
+    /* v8.91 — 김민정 님: "턴테이블 때릴 때마다 나는 뿅뿅 소리 없애줘"
+       → 타격 순간의 합성 스크래치음(scratch)은 재생하지 않는다.
+       (시범 연주 guide() · 메트로놈/비트 beatBar() · 준비 카운트 음성은 그대로) */
     if (!best) { G.extra++; showJudge('extra', 0); return; }
     var ad = Math.abs(bd);
     var grade = ad <= 35 ? 'perfect' : ad <= 70 ? 'good' : (bd < 0 ? 'fast' : 'slow');
@@ -1202,6 +1414,33 @@
     setTimeout(function () { stopAll(); }, 300);
     setPhase('result', '결과', 'result');
     showResult(r);
+    /* v8.91 — 훈련소 세트 통과(2연속 성공 → 다음 단계) 는 에이스 «Nailed the pocket!» 풀 화면 엔딩으로 */
+    if (G.mode === 'train' && r.advance && window.YH891 && YH891.aceEnding) {
+      (function (nx) {
+        try {
+          YH891.aceEnding({
+            kicker: '🥁 RAP RHYTHM · SET CLEAR',
+            say: 'Nailed the pocket!',
+            sub: '🏅 ' + esc(G.show ? G.show.title : '리듬') + ' · ' + (G.show ? G.show.bpm : '') + ' BPM — ' +
+              (nx ? '다음 단계가 열렸어요' : '이 세트 완료!'),
+            stats: [
+              { k: '정확도', v: r.accR, u: '%' },
+              { k: 'PERFECT', v: r.counts.perfect, u: '개' }
+            ],
+            diag: YH891.diagFrom(r.accR, { avg: r.avg, mad: r.mad, hits: r.hits }),
+            buttons: (nx ? [{ id: 'next', label: '▶ 다음 리듬', cls: 'next' }] : []).concat([
+              { id: 'again', label: '↺ 다시 하기' },
+              { id: 'home', label: '훈련소로', cls: nx ? '' : 'go' }
+            ]),
+            on: {
+              again: function () { startAttempt(true); },
+              next: function () { goNext(); },
+              home: function () { back(); }
+            }
+          });
+        } catch (e) { /* noop */ }
+      })(nextPattern());
+    }
     if (G.mode === 'daily' && advance) {
       /* 데일리는 통과 즉시 결과를 보여 주고 데일리로 돌아간다 */
       clearTimeout(G.autoT);
@@ -1279,12 +1518,25 @@
     for (var j = 0; j < (d.patterns || []).length; j++) if (d.patterns[j].id === id) return d.patterns[j];
     return null;
   }
+  /* v8.91 — 16분음표가 들어 있으면 손이 따라가기 좋게 기본 BPM을 76~80으로 낮춘다
+     (92 BPM 16분 = 163ms 간격 → 모바일에서 '막 갈기게' 되던 문제) */
+  function hasSixteenth(slots) {
+    for (var i = 0; i < slots.length; i++) {
+      var sl = slots[i];
+      var items = (sl.pat && sl.pat.byBar && sl.pat.byBar[sl.idx]) || [];
+      for (var k = 1; k < items.length; k++) {
+        if ((items[k].pInBar - items[k - 1].pInBar) <= 0.26) return true;
+      }
+    }
+    return false;
+  }
   function showFromPat(p, bpmOverride) {
     if (!p) return null;
     var slots = [];
     if (p.slots) { slots = p.slots.slice(); }
     else { for (var b = 0; b < (p.bars || 1); b++) slots.push({ pat: p, idx: b }); }
     var bpm = bpmOverride || p.bpm || rapBpm();
+    if (hasSixteenth(slots)) bpm = Math.min(bpm, 78);
     return {
       id: p.id, kind: p.slots ? 'test' : 'pattern', title: p.ko || p.id,
       lv: p.lv || 1, bpm: clamp(Math.round(bpm), 50, 160), slots: slots,
@@ -1323,6 +1575,10 @@
     if (b) b.textContent = CFG.genre === 'none' ? '비트 OFF' : '비트 ON';
     var bb = $('#g90BeatBtn');
     if (bb) bb.classList.toggle('off', CFG.genre === 'none');
+    var gb = $('#g90GridBtn');
+    if (gb) { gb.classList.toggle('off', !CFG.grid); gb.setAttribute('aria-pressed', CFG.grid ? 'true' : 'false'); }
+    var gt = $('#g90GridTx');
+    if (gt) gt.textContent = CFG.grid ? 'ON' : 'OFF';
     Array.prototype.forEach.call(document.querySelectorAll('#g90Genres [data-g]'), function (el) {
       el.classList.toggle('on', el.getAttribute('data-g') === CFG.genre);
     });
@@ -1342,6 +1598,7 @@
     if (back) back.textContent = G.mode === 'daily' ? '← 데일리' : '← 훈련소';
     paintHead();
     ensureAudio();
+    unlockAudio();
     pickDisc();
     startAttempt(false);
   }
@@ -1401,6 +1658,9 @@
      7. 입력
      ====================================================================== */
   function tapNow(ev) {
+    /* v8.91 — 손가락이 닿은 '그 순간'의 오디오 시계를 먼저 찍는다 (터치 지연 보정) */
+    var tStamp = A.ctx ? A.ctx.currentTime : 0;
+    try { if (A.ctx && A.ctx.state !== 'running') unlockAudio(); } catch (e) { /* noop */ }
     if (!G.open || G.phase !== 'tap') {
       /* 듣기 중에 눌러도 바늘만 살짝 */
       if (G.open && G.phase === 'listen') { needleStrike(); showJudge('extra', 0); }
@@ -1408,7 +1668,7 @@
     }
     var ctx = A.ctx;
     if (!ctx) return;
-    var t = ctx.currentTime;
+    var t = tStamp || ctx.currentTime;
     /* 블루투스 지연 — 화면이 늦게 보이는 만큼 조금 당겨 준다 */
     var lat = (typeof ctx.outputLatency === 'number' && ctx.outputLatency > 0) ? Math.min(0.09, ctx.outputLatency) : 0;
     if (t < G.tapStart - 0.08 || t > G.endTime + 0.05) return;
@@ -1420,6 +1680,10 @@
   function wire() {
     var root = $('#g90Play');
     if (!root) return;
+    /* v8.91 — 훈련소가 열려 있는 동안 첫 터치·키에서 AudioContext 잠금을 푼다 */
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (k) {
+      document.addEventListener(k, function () { if (G.open) { try { unlockAudio(); } catch (e) { /* noop */ } } }, { passive: true, capture: true });
+    });
     root.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
@@ -1434,6 +1698,13 @@
           saveCfg(); paintHead(); applyBeat(); return;
         }
         if (a === 'genres') { e.preventDefault(); toggleGenres(); return; }
+        if (a === 'grid') {
+          e.preventDefault();
+          CFG.grid = !CFG.grid;
+          saveCfg();
+          gridApply();
+          return;
+        }
         if (a === 'pick') {
           e.preventDefault();
           CFG.genre = act.getAttribute('data-g');
@@ -1554,7 +1825,10 @@
         bpm: G.show ? G.show.bpm : 0, id: G.show ? G.show.id : '',
         onsets: G.onsets.length, acc: G.res ? G.res.accR : null,
         trial: { failed: G.trial.failed, streak: G.trial.streak },
-        genre: CFG.genre, lp: CFG.lp, disc: CFG.disc, marks: G.marks.map(function (m) { return m.length; })
+        genre: CFG.genre, lp: CFG.lp, disc: CFG.disc, marks: G.marks.map(function (m) { return m.length; }),
+        grid: !!CFG.grid, gridBar: G.gridBar, gridTicks: (G.gridFracs || []).length,
+        audio: A.ctx ? A.ctx.state : 'none', judgeWin: (G.judgeWin == null ? null : Math.round(G.judgeWin)),
+        gridDeg: (function () { var g = $('#g90Grid'); if (!g) return 0; var m = /rotate\(([-0-9.]+)deg\)/.exec(g.style.transform || ''); return m ? +m[1] : 0; })()
       };
     },
     setLP: function (id) {
