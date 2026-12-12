@@ -338,22 +338,23 @@
     { n: 'gold',    stops: ['#fff6bf', '#ffd24a', '#f472b6', '#8b5cf6'] },
     { n: 'purple',  stops: ['#e9d5ff', '#b07cf7', '#22d3ee', '#ffd24a'] }
   ];
-  var DEFS = null, UID = 0;
+  var DEFS = null, UID = 0, GPFX = 'g0_';
   function rnd(seed) {
     var x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
     return x - Math.floor(x);
   }
   function svgDefs(svg) {
     var defs = E('defs');
+    GPFX = 'g' + (++UID) + '_';
     PAINT.forEach(function (p, i) {
-      var lg = E('linearGradient', { id: 'g90p' + i, x1: '6%', y1: '4%', x2: '94%', y2: '96%' });
+      var lg = E('linearGradient', { id: GPFX + 'p' + i, x1: '6%', y1: '4%', x2: '94%', y2: '96%' });
       lg.appendChild(E('stop', { offset: '0%', 'stop-color': p.stops[0] }));
       lg.appendChild(E('stop', { offset: '34%', 'stop-color': p.stops[1] }));
       lg.appendChild(E('stop', { offset: '68%', 'stop-color': p.stops[2] }));
       lg.appendChild(E('stop', { offset: '100%', 'stop-color': p.stops[3] }));
       defs.appendChild(lg);
       /* 스프레이 질감 — 살짝 비스듬히 겹치는 반투명 얼룩 */
-      var rg = E('radialGradient', { id: 'g90s' + i, cx: '32%', cy: '26%', r: '72%' });
+      var rg = E('radialGradient', { id: GPFX + 's' + i, cx: '32%', cy: '26%', r: '72%' });
       rg.appendChild(E('stop', { offset: '0%', 'stop-color': '#ffffff', 'stop-opacity': '.55' }));
       rg.appendChild(E('stop', { offset: '46%', 'stop-color': '#ffffff', 'stop-opacity': '.10' }));
       rg.appendChild(E('stop', { offset: '100%', 'stop-color': '#000000', 'stop-opacity': '.18' }));
@@ -363,8 +364,8 @@
     DEFS = defs;
     return defs;
   }
-  function gradOf(i) { return 'url(#g90p' + (i % PAINT.length) + ')'; }
-  function shadeOf(i) { return 'url(#g90s' + (i % PAINT.length) + ')'; }
+  function gradOf(i) { return 'url(#' + GPFX + 'p' + (i % PAINT.length) + ')'; }
+  function shadeOf(i) { return 'url(#' + GPFX + 's' + (i % PAINT.length) + ')'; }
   function colorOf(i) { return PAINT[i % PAINT.length].stops[1]; }
 
   function xAt(beat) { return V.xL + (beat / 4) * (V.xR - V.xL); }
@@ -1527,7 +1528,7 @@
       if (!p) return '';
       var show = showFromPat(p);
       if (!show) return '';
-      var keep = G.view;
+      var keep = G.view, keepDefs = DEFS, keepPfx = GPFX;
       var svg = document.createElementNS(NS, 'svg');
       try {
         renderScore(svg, show.slots, Math.min(barIdx || 0, show.slots.length - 1), { noMarks: true });
@@ -1535,7 +1536,7 @@
         box.appendChild(svg);
         return box.innerHTML;
       } catch (e) { return ''; }
-      finally { G.view = keep; }
+      finally { G.view = keep; DEFS = keepDefs; GPFX = keepPfx; }
     },
     openShow: open,
     openDaily: function (q, done) {
