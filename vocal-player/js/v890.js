@@ -403,7 +403,7 @@
 
   /* 음표 머리 — 굵은 검정 아웃라인 + 다색 스프레이 채움 + 내부 질감 + 주변 페인트 방울 */
   function head(layer, x, cy, ci, seed, rx, ry, rot) {
-    rx = rx || 8.8; ry = ry || 6.4;
+    rx = rx || 9.5; ry = ry || 7.0;
     var id = 'hc' + (++UID);
     if (DEFS) {
       var cp = E('clipPath', { id: id });
@@ -424,7 +424,7 @@
     layer.appendChild(splat);
     var h = E('ellipse', {
       cx: x, cy: cy, rx: rx, ry: ry,
-      fill: gradOf(ci), stroke: '#0c0810', 'stroke-width': 3.4,
+      fill: gradOf(ci), stroke: '#0c0810', 'stroke-width': 3.1,
       transform: 'rotate(' + (rot == null ? -18 : rot) + ' ' + x + ' ' + cy + ')'
     });
     layer.appendChild(h);
@@ -433,8 +433,8 @@
     texture(tex, ci, seed, x - rx, cy - ry, rx * 2, ry * 2);
     /* 안쪽 얇은 먹선 — 인쇄된 스티커 느낌 */
     layer.appendChild(E('ellipse', {
-      cx: x, cy: cy, rx: rx * 0.74, ry: ry * 0.66, fill: 'none',
-      stroke: '#0c0810', 'stroke-width': 0.9, opacity: '.28',
+      cx: x, cy: cy, rx: rx * 0.80, ry: ry * 0.74, fill: 'none',
+      stroke: '#0c0810', 'stroke-width': 0.7, opacity: '.22',
       transform: 'rotate(' + (rot == null ? -18 : rot) + ' ' + x + ' ' + cy + ')'
     }));
     return h;
@@ -562,7 +562,7 @@
       g.appendChild(E('circle', { cx: x, cy: V.cy, r: 12.5, class: 'hl', fill: gradOf(ci), opacity: '0' }));
       var isSixteenth = v <= 0.25;
       var isEighth = v > 0.25 && v <= 0.5;
-      head(g, x, V.cy, ci, k + 1, isSixteenth ? 8.2 : 8.8, isSixteenth ? 6.0 : 6.4);
+      head(g, x, V.cy, ci, k + 1, isSixteenth ? 8.8 : 9.5, isSixteenth ? 6.4 : 7.0);
       var sx = x + 6.8;
       stem(sx, V.cy, V.stem, g);
       if (isSixteenth) flag(g, sx, V.cy - V.stem, 2, ci, k);
