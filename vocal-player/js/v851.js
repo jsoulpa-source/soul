@@ -11,6 +11,9 @@
           재생 커서가 그 자리로 이동하고 그 음의 건반이 눌린 듯 빛난다. ▶ 전체 듣기로 10초를 통째로.
    · 건반을 누르는 동안에는 피치 노트가 즉시 멈춘다(건반 소리가 마이크로 찍히지 않게).
           손을 뗀 뒤 「▶ 다시 시작」을 눌러야 이어서 기록된다.
+   · v8.90.4 — 두 손가락 핀치로 1.2~30초 줌, 한 손가락 상하 드래그로 음높이 창을
+          0옥 도(24)~6옥 도+(108) 전체에서 옮긴다(녹음 중에도). 짧은 한 손가락 탭만 재생,
+          두 손가락·더블탭은 재생되지 않는다. 더블탭/dblclick 은 30초 · 2옥 라~4옥 미로 초기화.
    ========================================================================== */
 (function () {
   'use strict';
@@ -49,6 +52,7 @@
     take: null,        /* 끝난 테이크 : { pcm, sr, dur, frames, segs, peak } */
     cursor: 0,         /* 다시보기 재생 커서(초) */
     range: { lo: 52, hi: 76 },
+    rangeHold: 0,      /* v8.90.4 — 손으로 옮긴 음높이 창은 이 시각까지 자동 맞춤을 하지 않는다 */
     lastMid: 0,
     lastFrameT: -9,
     base: 48,          /* 건반 왼쪽 첫 흰건반 midi */
@@ -674,6 +678,9 @@
   function updateRange() {
     var frames = curFrames();
     if (!frames.length) { S.range = { lo: 52, hi: 76 }; return; }
+    /* v8.90.4 — 녹음 중에도 손으로 위아래 옮긴 창을 잠시 그대로 둔다
+       (0~1옥 · 4~5옥을 미리 보는 동안 찍히는 음에 창이 끌려가지 않게) */
+    if (S.rangeHold && Date.now() < S.rangeHold) return;
     var lo = 200, hi = 0;
     for (var i = 0; i < frames.length; i++) {
       if (frames[i].midi < lo) lo = frames[i].midi;
@@ -1171,61 +1178,173 @@
     paintZoom(VISZ.span);
     draw();
   }
+  /* v8.90.4 — 손으로 옮긴 음높이 창은 이만큼(ms) 자동 맞춤을 하지 않는다 */
+  var RANGE_HOLD = 5000;
+  /* v8.90.4 — 탭과 드래그를 가르는 이동 거리(px) · 탭으로 보는 최대 누름 시간(ms) */
+  var TAP_PX = 8, TAP_MS = 620;
+
+  /* 창 폭(반음)은 그대로 두고 상하로만 옮긴다 — LO(24 · 0옥 도) ~ HI(108 · 6옥 도) 전체 */
+  function snapPan(o, x, y) {
+    o.x0 = x; o.y0 = y;
+    o.lo0 = S.range.lo; o.hi0 = S.range.hi;
+    o.rw = clamp(S.range.hi - S.range.lo, 8, HI - LO);
+    o.rowH = Math.max(1, ((H || 170) - 24) / (o.rw + 1));
+    o.start0 = VISZ.start; o.span0 = VISZ.span;
+  }
+  function applyPan(o, x, y) {
+    var dy = y - o.y0, dx = x - o.x0;
+    /* 상하 = 음높이(옥타브) 이동 — 끌어내리면 위(높은 음)가 따라 내려온다 */
+    if (Math.abs(dy) > 0.5) {
+      var lo = clamp(Math.round(o.lo0 + dy / o.rowH), LO, HI - o.rw);
+      S.range = { lo: lo, hi: lo + o.rw };
+    }
+    /* 좌우 = 시간 구간 이동 (줌인 상태에서만) */
+    var dur = curDur();
+    if (dur > 0 && VISZ.span < dur - 0.05) {
+      var pw = Math.max(1, (W || 320) - GUT - 4);
+      VISZ.start = clamp(o.start0 - dx / pw * o.span0, 0, Math.max(0, dur - o.span0));
+    }
+    S.rangeHold = Date.now() + RANGE_HOLD;
+    draw();
+  }
+  /* 더블탭 · dblclick — 30초 전체 + 음높이 기본 창(2옥 라~4옥 미)으로 */
+  function resetView() {
+    VISZ.pinch = false;
+    VISZ.span = MAXSEC;
+    VISZ.start = 0;
+    S.range = { lo: 52, hi: 76 };
+    S.rangeHold = Date.now() + RANGE_HOLD;
+    paintZoom(VISZ.span);
+    draw();
+  }
+
   function wireZoom(cv) {
-    var pt = {};            /* 지금 닿아 있는 손가락 */
-    var st = { d0: 0, span0: 30, x0: 0, start0: 0, panning: false };
+    /* v8.90.4 — 모바일 크롬이 두 손가락 핀치를 페이지 확대로 가져가지 못하게 */
+    try { cv.style.touchAction = 'none'; } catch (e0) { /* noop */ }
+    var st = {          /* 손가락 제스처 */
+      mode: '',         /* '' | 'tap' | 'drag' | 'hold' | 'pinch' */
+      n: 0, pts: {},
+      x0: 0, y0: 0, t0: 0, moved: 0,
+      d0: 0, span0: 30, start0: 0,
+      lo0: 52, hi0: 76, rw: 24, rowH: 6,
+      tapT: 0, tapX: 0, tapY: 0
+    };
+    var md = {          /* 마우스 */
+      down: false, moved: 0, t0: 0,
+      x0: 0, y0: 0, lo0: 52, hi0: 76, rw: 24, rowH: 6, start0: 0, span0: 30
+    };
+    function read(list) {
+      st.pts = {};
+      for (var i = 0; i < list.length && i < 4; i++) {
+        st.pts[i] = { x: list[i].clientX, y: list[i].clientY };
+      }
+      st.n = Math.min(4, list.length);
+    }
     function dist() {
-      var ids = Object.keys(pt);
-      if (ids.length < 2) return 0;
-      var a = pt[ids[0]], b = pt[ids[1]];
+      var a = st.pts[0], b = st.pts[1];
+      if (!a || !b) return 0;
       return Math.hypot(a.x - b.x, a.y - b.y);
     }
-    function midX() {
-      var ids = Object.keys(pt);
-      if (ids.length < 2) return 0;
-      var a = pt[ids[0]], b = pt[ids[1]];
-      return (a.x + b.x) / 2;
+    function beginPinch() {
+      st.d0 = Math.max(6, dist());
+      st.span0 = VISZ.span;
+      st.start0 = VISZ.start;
+      VISZ.pinch = true;
     }
-    cv.addEventListener('pointerdown', function (e) {
-      pt[e.pointerId] = { x: e.clientX, y: e.clientY };
-      st.panning = false;
-      if (Object.keys(pt).length === 2) {
-        VISZ.pinch = true;
-        st.d0 = dist(); st.span0 = VISZ.span; st.start0 = VISZ.start;
-      } else if (Object.keys(pt).length === 1 && VISZ.span < MAXSEC - 0.2 && S.st !== 'rec') {
-        st.x0 = e.clientX; st.start0 = VISZ.start; st.panning = true;
+    function doPinch() {
+      var d = dist();
+      if (st.d0 < 6 || d < 6) return;
+      var k = st.d0 / d;                       /* 벌리면 k<1 → 줌인(구간 축소) */
+      var sp = clamp(st.span0 * k, 1.2, MAXSEC);
+      var live = (S.st === 'rec' || S.st === 'paused');
+      var dur = curDur();
+      VISZ.span = sp;
+      if (!live) VISZ.start = clamp(st.start0 + (st.span0 - sp) / 2, 0, Math.max(0, (dur || 0) - sp));
+      paintZoom(sp); draw();
+    }
+    function fireTap(x, y, held) {
+      if (!(held <= TAP_MS)) return;
+      var now = Date.now();
+      if (st.tapT && now - st.tapT < 340 && Math.hypot(x - st.tapX, y - st.tapY) < 46) {
+        st.tapT = 0;                           /* 더블탭 → 기본 범위로 */
+        resetView();
+        return;
       }
+      st.tapT = now; st.tapX = x; st.tapY = y;
+      try { onCanvasTap({ clientX: x, clientY: y }); } catch (e2) { /* noop */ }
+    }
+    /* ---- 손가락 : 네이티브 touch (핀치를 브라우저에 뺏기지 않게) ---- */
+    function onStart(e) {
+      read(e.touches);
+      if (st.n >= 2) {
+        if (st.mode !== 'pinch') { st.mode = 'pinch'; beginPinch(); }
+        if (e.cancelable) e.preventDefault();
+        return;
+      }
+      if (st.mode === 'pinch' || st.mode === 'hold') return;   /* 남은 손가락은 새 제스처가 아니다 */
+      var t = e.touches[0];
+      if (!t) return;
+      st.mode = 'tap'; st.moved = 0; st.t0 = Date.now();
+      st.x0 = t.clientX; st.y0 = t.clientY;
+      snapPan(st, t.clientX, t.clientY);
+    }
+    function onMove(e) {
+      if (!st.mode) return;
+      read(e.touches);
+      if (st.n >= 2) {
+        if (st.mode !== 'pinch') { st.mode = 'pinch'; beginPinch(); }   /* 두 손가락이 되면 탭은 취소 */
+        doPinch();
+        if (e.cancelable) e.preventDefault();
+        return;
+      }
+      if (st.mode !== 'tap' && st.mode !== 'drag') return;
+      var t = e.touches[0];
+      if (!t) return;
+      if (st.mode === 'tap') {
+        st.moved = Math.max(st.moved, Math.hypot(t.clientX - st.x0, t.clientY - st.y0));
+        if (st.moved <= TAP_PX) return;        /* 아직은 탭 후보 */
+        st.mode = 'drag';
+      }
+      applyPan(st, t.clientX, t.clientY);
+      if (e.cancelable) e.preventDefault();
+    }
+    function onEnd(e) {
+      var was = st.mode;
+      read(e.touches);
+      if (st.n === 0) {
+        st.mode = ''; VISZ.pinch = false;
+        if (was === 'tap') fireTap(st.x0, st.y0, Date.now() - st.t0);
+        return;
+      }
+      if (was === 'pinch' && st.n >= 2) { beginPinch(); return; }   /* 남은 두 손가락으로 이어서 */
+      st.mode = 'hold'; VISZ.pinch = false;      /* 한 손가락만 남음 — 이어서 쓰지 않는다 */
+    }
+    cv.addEventListener('touchstart', onStart, { passive: false });
+    cv.addEventListener('touchmove', onMove, { passive: false });
+    cv.addEventListener('touchend', onEnd, { passive: false });
+    cv.addEventListener('touchcancel', function () {
+      st.mode = ''; st.pts = {}; st.n = 0; VISZ.pinch = false;
+    }, { passive: false });
+
+    /* ---- 마우스(데스크톱) : 같은 규칙을 pointer 로 ---- */
+    cv.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      md.down = true; md.moved = 0; md.t0 = Date.now();
+      snapPan(md, e.clientX, e.clientY);
+      try { cv.setPointerCapture(e.pointerId); } catch (e3) { /* noop */ }
     });
     cv.addEventListener('pointermove', function (e) {
-      if (!pt[e.pointerId]) return;
-      pt[e.pointerId] = { x: e.clientX, y: e.clientY };
-      var n = Object.keys(pt).length;
-      if (n >= 2) {
-        var d = dist();
-        if (st.d0 > 4) {
-          var k = st.d0 / Math.max(4, d);
-          var sp = clamp(st.span0 * k, 1.2, MAXSEC);
-          var live = (S.st === 'rec' || S.st === 'paused');
-          VISZ.span = sp;
-          if (!live) VISZ.start = clamp(st.start0 + (st.span0 - sp) / 2, 0, Math.max(0, curDur() - sp));
-          paintZoom(sp); draw();
-        }
-        if (e.cancelable) e.preventDefault();
-      } else if (st.panning) {
-        var w = Math.max(1, W - GUT - 4);
-        var dt = (e.clientX - st.x0) / w * VISZ.span;
-        VISZ.start = clamp(st.start0 - dt, 0, Math.max(0, curDur() - VISZ.span));
-        draw();
-      }
+      if (!md.down || e.pointerType !== 'mouse') return;
+      md.moved = Math.max(md.moved, Math.hypot(e.clientX - md.x0, e.clientY - md.y0));
+      if (md.moved > 3) applyPan(md, e.clientX, e.clientY);
     });
-    function up(e) {
-      delete pt[e.pointerId];
-      if (Object.keys(pt).length < 2) VISZ.pinch = false;
-      if (!Object.keys(pt).length) st.panning = false;
+    function mouseUp(e) {
+      if (!md.down || e.pointerType !== 'mouse') return;
+      md.down = false;
+      if (md.moved <= TAP_PX) fireTap(md.x0, md.y0, Date.now() - md.t0);
     }
-    cv.addEventListener('pointerup', up);
-    cv.addEventListener('pointercancel', up);
-    cv.addEventListener('pointerleave', up);
+    cv.addEventListener('pointerup', mouseUp);
+    cv.addEventListener('pointercancel', mouseUp);
     /* 휠 · 트랙패드 핀치 (ctrl+wheel) */
     cv.addEventListener('wheel', function (e) {
       if (!e.ctrlKey && Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
@@ -1233,8 +1352,11 @@
       var k = e.ctrlKey ? Math.exp(e.deltaY / 180) : (e.deltaY > 0 ? 1.15 : 0.87);
       setSpan(VISZ.span * k);
     }, { passive: false });
-    /* 두 번 톡 → 30초 전체로 */
-    cv.addEventListener('dblclick', function () { setSpan(MAXSEC); });
+    /* 두 번 톡 → 30초 전체 · 기본 음높이 창으로 */
+    cv.addEventListener('dblclick', function (e) {
+      if (e.cancelable) e.preventDefault();
+      resetView();
+    });
   }
 
   function wire() {
@@ -1249,12 +1371,10 @@
 
     var cv = $('#ptCv');
     if (cv) {
-      cv.addEventListener('pointerdown', function (e) {
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
-        if (VISZ.pinch) return;
-        onCanvasTap(e);
-      });
-      /* v8.85 — 두 손가락 핀치 줌(3~30초) · 한 손가락 드래그로 구간 이동 · 휠 줌 */
+      /* v8.90.4 — 탭 재생은 wireZoom 이 '짧은 한 손가락 탭'일 때만 부른다
+         (두 손가락 핀치·드래그 중에는 절대 터지지 않게) */
+      cv.style.touchAction = 'none';
+      /* 두 손가락 핀치 줌(1.2~30초) · 한 손가락 상하 옥타브 이동 · 좌우 구간 이동 · 휠 줌 · 더블탭 초기화 */
       wireZoom(cv);
     }
 
@@ -1400,7 +1520,15 @@
         peak: S.take ? S.take.peak : 0,
         base: S.base, kw: KW, keys: document.querySelectorAll('#ptKeys .pt-k').length,
         visibleWhites: SCROLL ? Math.round(SCROLL.clientWidth / KW * 10) / 10 : 0,
-        range: [S.range.lo, S.range.hi]
+        range: [S.range.lo, S.range.hi],
+        /* v8.90.4 — 핀치 줌·옥타브 이동 검증용 */
+        visz: [Math.round(VISZ.span * 100) / 100, Math.round(VISZ.start * 100) / 100],
+        pinch: !!VISZ.pinch,
+        rangeHold: S.rangeHold > Date.now(),
+        touchAction: (function () {
+          var c = document.getElementById('ptCv');
+          return c ? (getComputedStyle(c).touchAction || '') : '';
+        })()
       };
     }
   };
