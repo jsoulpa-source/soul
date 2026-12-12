@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   if (window.__YH888) return;
-  window.__YH888 = 1;
+  window.__YH888 = { ready: 1 };   /* v8.94 — 검수용으로 pad 함수를 붙여 둔다 */
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -48,7 +48,8 @@
     if (!AC) return false;
     var c = window.__yh888ctx || (window.__yh888ctx = new AC());
     if (c.state === 'suspended') { try { c.resume(); } catch (e) { /* noop */ } }
-    var t0 = c.currentTime + 0.05, gap = 0.11;
+    /* v8.94 — 한 음씩 또박또박 (gap 0.43초 · 음 길이 0.6초), 아르페지오가 끝나고 0.55초 쉰 뒤 전체 화음 */
+    var t0 = c.currentTime + 0.05, gap = 0.43, nd = 0.62, rest = 0.55;
     var one = function (m, at, d, vol) {
       var o = c.createOscillator(), g = c.createGain();
       o.type = 'triangle'; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
@@ -58,8 +59,9 @@
       o.connect(g); g.connect(c.destination);
       try { o.start(at); o.stop(at + d + 0.06); } catch (e) { /* noop */ }
     };
-    list.forEach(function (m, i) { one(m, t0 + i * gap, 0.65, 0.17); });
-    var chordAt = t0 + list.length * gap + 0.22;
+    list.forEach(function (m, i) { one(m, t0 + i * gap, nd, 0.17); });
+    /* 마지막 음이 끝난 뒤 rest 만큼 쉬고 나서 전체 화음 */
+    var chordAt = t0 + (list.length - 1) * gap + nd + rest;
     list.forEach(function (m) { one(m, chordAt, 1.15, 0.13); });
     return true;
   }
@@ -111,70 +113,85 @@
 
   /* ==================================================================
      ⑧ 화음 이론 한 장 — 화음 종류 터치패드 (눌러서 바로 듣기)
+     v8.94 — 한자어(장7화음·속7화음…) 대신 영어 정식 표기 + 근음 기호
+             (Major·Minor·Maj7·m7·7th·Sus4·Dim·Aug) — 정현호 님 요청
      ================================================================== */
   var CHPAD = [
-    { q: 'maj',  n: '장3화음', s: '밝음' },
-    { q: 'min',  n: '단3화음', s: '어두움' },
-    { q: 'maj7', n: '장7화음', s: '세련' },
-    { q: 'min7', n: '단7화음', s: '부드러움' },
-    { q: 'dom7', n: '속7화음', s: '긴장' },
-    { q: 'sus4', n: '서스4', s: '걸림' },
-    { q: 'dim',  n: '감3화음', s: '불안' },
-    { q: 'aug',  n: '증3화음', s: '부풀음' }
+    { q: 'maj',  n: 'Major', s: '밝음',    sym: '' },
+    { q: 'min',  n: 'Minor', s: '어두움',  sym: 'm' },
+    { q: 'maj7', n: 'Maj7',  s: '세련',    sym: 'maj7' },
+    { q: 'min7', n: 'm7',    s: '부드러움', sym: 'm7' },
+    { q: 'dom7', n: '7th',   s: '긴장',    sym: '7' },
+    { q: 'sus4', n: 'Sus4',  s: '걸림',    sym: 'sus4' },
+    { q: 'dim',  n: 'Dim',   s: '불안',    sym: 'dim' },
+    { q: 'aug',  n: 'Aug',   s: '부풀음',  sym: 'aug' }
   ];
+  /* v8.94 — 화음 구성음(근음 기준 반음). chordNotes·chordPlay 는 index.html 모듈 스코프라
+     여기서 보이지 않아, 8개 화음을 이 표로 직접 만든다. */
+  var PAD_IV = {
+    maj: [0, 4, 7], min: [0, 3, 7], maj7: [0, 4, 7, 11], min7: [0, 3, 7, 10],
+    dom7: [0, 4, 7, 10], sus4: [0, 5, 7], dim: [0, 3, 6], aug: [0, 4, 8]
+  };
+  var PAD_ROOT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
   var PAD_BUSY = 0;
-  function padPlay(q, root, btn, card) {
-    /* 앱의 이론 카드 버튼이 있으면 그 소리를 그대로 쓴다 (maj·min·dom7) */
+  function padNotes(root, q) {
+    var iv = PAD_IV[q] || PAD_IV.maj;
+    return iv.map(function (n) { return root + n; });
+  }
+  /* 마지막 수단 — 앱 재생기를 못 쓸 때만 (지금은 index.html 의 __yhChordPlay 를 쓴다) */
+  function padOsc(notes) {
     try {
-      if (card) {
-        var eb = card.querySelector('.th-eg button[data-eg="' + q + '"]');
-        if (eb) { eb.click(); if (btn) { $$('.v888-chpad-g button').forEach(function (x) { x.classList.remove('on'); }); btn.classList.add('on'); } return; }
-      }
-    } catch (e) { /* noop */ }
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      var c = window.__yh888ctx || (window.__yh888ctx = new AC());
+      if (c.state === 'suspended') c.resume();
+      var t0 = c.currentTime + 0.02;
+      notes.forEach(function (m, i) {
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = 'triangle';
+        o.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
+        var t = t0 + i * 0.012;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.16, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.35);
+        o.connect(g); g.connect(c.destination);
+        o.start(t); o.stop(t + 1.4);
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+  /* v8.94 — 대리 클릭(.th-eg 버튼) 없이 8개 모두 같은 길로 소리 낸다 */
+  function padPlay(q, root, btn) {
     var now = Date.now();
-    if (now - PAD_BUSY < 90) return;
+    if (now - PAD_BUSY < 90) return false;
     PAD_BUSY = now;
-    var notes = null;
-    try { notes = chordNotes(root, q); } catch (e) { notes = null; }
-    if (!notes) return;
+    root = (root == null || isNaN(+root)) ? 60 : Math.round(+root);
+    var notes = padNotes(root, q);
+    var how = '';
     try {
-      /* 앱의 화음 재생기(있으면) — 없으면 아주 단순한 오실레이터 */
-      if (window.VP && VP.harmony && VP.harmony.playChord) { VP.harmony.playChord(notes, 1.4); }
-      else if (typeof window.chordPlay === 'function') { window.chordPlay(notes, 1.4, 1, 70, false); }
-      else {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        var c = window.__yh888ctx || (window.__yh888ctx = new AC());
-        if (c.state === 'suspended') c.resume();
-        var t0 = c.currentTime + 0.02;
-        notes.forEach(function (m, i) {
-          var o = c.createOscillator(), g = c.createGain();
-          o.type = 'triangle';
-          o.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
-          var t = t0 + i * 0.012;
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.exponentialRampToValueAtTime(0.16, t + 0.03);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + 1.35);
-          o.connect(g); g.connect(c.destination);
-          o.start(t); o.stop(t + 1.4);
-        });
-      }
-    } catch (e) { /* noop */ }
+      if (typeof window.__yhChordPlay === 'function') { window.__yhChordPlay(notes, 1.8, 1); how = 'app'; }
+      else if (window.VP && VP.harmony && typeof VP.harmony.playChord === 'function') { VP.harmony.playChord(notes, 1.6); how = 'vp'; }
+    } catch (e) { how = ''; }
+    if (!how) how = padOsc(notes) ? 'osc' : 'none';
+    window.__YH_CHORDPAD_LAST = { q: q, root: root, notes: notes.slice(), how: how, at: now };
     if (btn) {
       $$('.v888-chpad-g button').forEach(function (x) { x.classList.remove('on'); });
       btn.classList.add('on');
     }
+    return how !== 'none';
   }
   function chpadHtml(rootMidi) {
     var root = (rootMidi != null && !isNaN(+rootMidi)) ? Math.round(+rootMidi) : 60;
+    var rn = PAD_ROOT[((root % 12) + 12) % 12];
     return '<div class="v888-chpad" data-root="' + root + '">' +
       '<div class="v888-chpad-hd"><b>🎹 화음 종류 터치패드</b><span>눌러서 바로 들어 보세요</span></div>' +
       '<div class="v888-chpad-g">' +
       CHPAD.map(function (c, i) {
-        return '<button type="button" data-chq="' + c.q + '" data-i="' + i + '"><b>' + c.n + '</b><em>' + c.s + '</em></button>';
+        return '<button type="button" data-chq="' + c.q + '" data-i="' + i + '">' +
+          '<b>' + c.n + '</b><em>' + rn + (c.sym || '') + ' · ' + c.s + '</em></button>';
       }).join('') +
       '</div>' +
-      '<div class="v888-chpad-ft">같은 근음(' + (['C','C#','D','E♭','E','F','F#','G','A♭','A','B♭','B'][((root % 12) + 12) % 12]) + ') 위에서 화음 종류만 바꿔 들어요</div>' +
+      '<div class="v888-chpad-ft">같은 근음(' + rn + ') 위에서 화음 종류만 바꿔 들어요</div>' +
       '</div>';
   }
   function mountChpad(rootSel) {
@@ -204,8 +221,12 @@
       var span = document.createElement('div');
       span.innerHTML = chpadHtml(root);
       var pad = span.firstChild;
+      /* v8.94 — 이론 카드가 직접 만든 자리(.v894-chpad-slot)가 있으면 그리로.
+         (퀴즈 버튼 바로 위) 예전 카드는 그림(.th-fig)을 대신한다. */
+      var slot = card.querySelector('.v894-chpad-slot');
       var oldFig = card.querySelector('.th-fig');
-      if (oldFig) oldFig.parentNode.replaceChild(pad, oldFig);
+      if (slot) { slot.innerHTML = ''; slot.appendChild(pad); }
+      else if (oldFig) oldFig.parentNode.replaceChild(pad, oldFig);
       else card.insertBefore(pad, (h2 ? h2.nextSibling : card.firstChild));
       /* 옛 구성음·역할 설명 줄은 패드로 대신 */
       $$('p.th-p', card).forEach(function (p) {
@@ -214,7 +235,8 @@
       pad.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('[data-chq]');
         if (!b) return;
-        padPlay(b.getAttribute('data-chq'), +pad.getAttribute('data-root') || 60, b, card);
+        /* v8.94 — 버튼(b)까지 넘겨 .on 표시를 켜고, 소리는 padPlay 가 8개 모두 같은 길로 낸다 */
+        padPlay(b.getAttribute('data-chq'), +pad.getAttribute('data-root') || 60, b);
       });
     }
   }
@@ -629,4 +651,9 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+  /* v8.94 — 검수용 손잡이 (터치패드가 8개 모두 같은 길로 소리 내는지 확인) */
+  window.__YH888.padHtml = chpadHtml;
+  window.__YH888.mountPad = mountChpad;
+  window.__YH888.playPad = padPlay;
+  window.__YH888.padNotes = padNotes;
 })();

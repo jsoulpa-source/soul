@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.93-2026-12-13-rap-deep-green-shop-thumb-skip-preview">
+<meta name="build" content="v8.94-2026-12-13-chord-theory-chapter1-english-pad-fix">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v8.93</span>
+      <span class="buildtag" id="buildTag">v8.94</span>
     </div>
   </header>
 
@@ -8704,7 +8704,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.93 · 🥁 훈련소 딥 그린·딥 레드 · ⏭ 시범 스킵 · 👀 다음 마디 미리보기 · 🎨 그래피티 썸네일</div>
+    <div class="hm-foot">v8.94 · 🎶 화음 이론 1장 — 위(8화음 외우기) → 아래(터치패드) → 퀴즈 · 영어 표기</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -14247,7 +14247,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     '#homeBtn, #studioBack, #dlHomeBtn, #rtHomeBtn, #rtLHome, #hxHomeBtn, #pdHomeBtn, #rapHomeBtn, #profClose, ' +
     /* v8.58 — 자유 연습실 이동은 '뾱(기타 플럭)' 없이 종이 넘김 소리 하나만 (정현호 님 QA: 둘 다 나던 것) */
     '.stu-row, #modeStudio, #modePitch, .modePitch, #dlV9TheoryGo, .qfb-go, .qz-opt, .th-eg button, ' +
-    '.yh35-read, .yh35-go, .yh35-x, #hxTabs .hx-tab, [data-hxprev], [data-next]';
+    '.yh35-read, .yh35-go, .yh35-x, #hxTabs .hx-tab, [data-hxprev], [data-next], ' +
+    /* v8.94 — 🎹 화음 터치패드 · 화음 퀴즈/이론의 소리 버튼은 '뾱' 없이 화음 소리만 (정현호 님 요청)
+       다시 듣기(.qz-play·.qfb-listen) · 보기 하나씩 다시 듣기(.cropt/cqrop) · 들린/전체 화음도 같은 길 */
+    '.v888-chpad-g button, .v894-chpad-slot button, .v885-pad-k, ' +
+    '.qz-play, .qfb-listen, .cropt, .qcrop button, .qcrop-row button, ' +
+    '.q894-node, .q894-seq, .q894-mrow button';
   function isDrumTrigger(t) {
     return !!(t && t.closest && t.closest(NO_POP_SEL));
   }
@@ -25200,6 +25205,25 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       list.forEach(function (m) { tone(m, dur || 1.7, t0, g); });
     }
   }
+  /* v8.94 — 화음 터치패드(js/v888.js)는 모듈 스코프라 chordPlay·chordNotes 가 안 보인다.
+     터치패드·이론 카드가 '앱의 화음 재생기'를 그대로 쓸 수 있게 문을 하나 낸다. */
+  window.__yhChordPlay = function (midis, dur, gain) {
+    try {
+      if (!midis || !midis.length) return false;
+      if (!actx()) return false;
+      chordPlay(midis, dur || 1.8, gain == null ? 1 : gain, 0, false);
+      return true;
+    } catch (e) { return false; }
+  };
+  /* v8.94 — 한 음만 (빠진 음 찾기 4단계 시퀀스·구성음 노드) */
+  window.__yhTone = function (midi, dur, gain) {
+    try {
+      if (midi == null) return false;
+      if (!actx()) return false;
+      tone(midi, dur || 0.9, null, gain == null ? 1 : gain);
+      return true;
+    } catch (e) { return false; }
+  };
 
   /* ---------------- 드럼 신스 (쿵 · 짝 · 치 · 충 · 착 · 쾅) ---------------- */
   function drumHit(kind, at, vel) {
@@ -26638,6 +26662,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   function theoryFor(id) {
+    /* v8.94 — 🎶 화음 이론 1장은 전용 카드 (위: 8화음 외우기 → 아래: 터치패드 → 퀴즈) */
+    if (window.__YH894_THEORY) {
+      var h894 = window.__YH894_THEORY(id);
+      if (h894) return h894;
+    }
     if (id === 'world') {
       var c = worldCard();
       return '<div class="th-card">' +
@@ -28744,10 +28773,25 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       }
       if (!any) return '';
     } else if (q.type === 'missing') {
-      btns = '<button class="cropt" type="button" data-crmiss="heard"><i>▶</i><b>들린 화음</b><em>' +
-        (q.heard || []).map(nameOf).join(' · ') + '</em></button>' +
-        '<button class="cropt" type="button" data-crmiss="all"><i>▶</i><b>전체 화음</b><em>' +
-        (q.chord || []).map(nameOf).join(' · ') + '</em></button>';
+      /* v8.94 — 빠진 음 답지: 구성음 블록(노드) + 4단계 통합 재생 + 들린/전체 수동 비교 */
+      var chordA = q.chord || [];
+      var toneOf = q.toneOf || [];
+      var nodes = chordA.map(function (m, i2) {
+        var isMiss = (i2 === q.drop);
+        var role = toneLab(q.ctype, toneOf[i2] != null ? toneOf[i2] : i2);
+        return '<button class="q894-node' + (isMiss ? ' miss' : '') + '" type="button"' +
+          ' data-midi="' + m + '"' + (isMiss ? ' data-miss="1"' : ' data-heard="1"') + '>' +
+          '<b>' + nameOf(m) + '</b><i>' + (isMiss ? '빠진 음' : role) + '</i></button>';
+      }).join('');
+      return '<div class="q894-mseq">' +
+        '<div class="q894-mseq-h">🎧 들린 화음과 전체 화음을 비교해 보세요</div>' +
+        '<div class="q894-nodes">' + nodes + '</div>' +
+        '<div class="q894-mrow">' +
+          '<button class="cropt" type="button" data-crmiss="heard"><i>▶</i><b>들린 화음</b></button>' +
+          '<button class="cropt" type="button" data-crmiss="all"><i>▶</i><b>전체 화음</b></button>' +
+          '<button class="q894-seq" type="button"><span>🎧 한 번에</span><em>4단계</em></button>' +
+        '</div>' +
+        '</div>';
     } else return '';
     return '<div class="qcrop"><span class="qcrop-h">🎵 보기 하나씩 다시 듣기 — 정답과 내 답을 번갈아 눌러 비교해 보세요</span>' +
       '<div class="qcrop-row">' + btns + '</div></div>';
@@ -28766,8 +28810,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var hb = $('#qzHint');
     if (hb) hb.innerHTML = ok ? '좋아요 — 다음으로!' : (retry ? '이 문제는 뒤에서 한 번 더 나와요.' : '괜찮아요 — 다음으로.');
     var body_ = $('#dlV9Body .qz') || $('#dlV9Body');
+    var isChordQ = !!(q && q.axis === 'chord');   /* v8.94 — 화음 답지는 슬림하게 (정현호 님 요청) */
     var card = document.createElement('div');
-    card.className = 'qfb ' + (ok ? 'ok' : 'no');
+    card.className = 'qfb ' + (ok ? 'ok' : 'no') + (isChordQ ? ' q894-slim' : '');
     card.innerHTML = '<div class="qfb-h">' +
       (ok ? faceTag('smile', (q && q.sid) || '', 'qfb-face', '') : '') +
       '<b>' + (ok ? '✓ ' : '✗ ') + title + '</b><span>' +
@@ -28775,14 +28820,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '</span>' +
       '<span class="qfb-revbadge">🗓 ' + revForecast(q, ok) + '</span></div>' +
       '<p>' + body + '</p>' + chordReplayHtml(q);
-    /* 크림 페이퍼 정리 카드 */
+    /* 크림 페이퍼 정리 카드 — v8.94 화음은 위 문장이 이미 같은 말이라 뺀다 */
     var paper = document.createElement('div');
     paper.className = 'qfb-paper';
     paper.innerHTML = paperHtml(q);
-    if (paper.innerHTML) card.appendChild(paper);
-    /* L1~L2 암기법 + 비교 청취 */
+    if (paper.innerHTML && !isChordQ) card.appendChild(paper);
+    /* L1~L2 암기법 + 비교 청취 — v8.94 화음은 「이론 한 장」·「보기 하나씩 다시 듣기」로 충분 */
     var cmp = null;
-    if (cmpApplies(q)) {
+    if (cmpApplies(q) && !isChordQ) {
       cmp = document.createElement('div');
       cmp.className = 'qcmp';
       cmp.innerHTML = cmpHtml(q);
@@ -28799,12 +28844,21 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     card.appendChild(acts);
     var sub = document.createElement('div');
     sub.className = 'qfb-sub';
-    sub.innerHTML = '<button class="qfb-note" type="button">📓 오답 노트에 담기</button>' +
+    /* v8.94 — 화음은 오답이 자동 저장되므로 「오답 노트에 담기」를 두지 않는다 */
+    sub.innerHTML = (isChordQ ? '' : '<button class="qfb-note" type="button">📓 오답 노트에 담기</button>') +
       (isWorld ? '' : '<button class="qfb-fav' + (favQ(q) ? ' on' : '') + '" type="button">' + (favQ(q) ? '⭐ 즐겨찾기됨' : '⭐ 즐겨찾기') + '</button>') +
       '<button class="qfb-again" type="button">🔁 바로 다시</button>';
     card.appendChild(sub);
     body_.appendChild(card);
-    card.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    /* v8.94 — 화음 답지는 화면을 아래로 끌어내리지 않고 위를 유지 (답지가 한 화면에) */
+    if (isChordQ) {
+      var host0 = $('#dlV9Body');
+      if (host0) host0.scrollTop = 0;
+    } else card.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    /* v8.94 — 빠진 음 찾기 답지: 열리면 4단계(아르페지오→들린 화음→빠진 음→전체 화음) 자동 재생 */
+    if (isChordQ && q.type === 'missing' && window.__YH894 && window.__YH894.seq) {
+      setTimeout(function () { try { window.__YH894.seq(card); } catch (e) { /* noop */ } }, 420);
+    }
     /* v8.76 — 화음 보기 4개 다시 듣기 */
     $$('.cropt', card).forEach(function (b) {
       b.addEventListener('click', function (e) {
@@ -31289,15 +31343,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (card) v885WireCard(card, q || Q.cur);
     } catch (e) { /* noop */ }
   };
-  /* 화음 답지 우측 상단 🎹 다른 화음 들어보기 */
+  /* 화음 답지 우측 상단 🎹 다른 화음 들어보기 — v8.94 슬림 답지에서는 아랫줄로 내려 한 줄을 아킨다 */
   function v885AddChordPad(card, q) {
     if (!card) return;
-    var hd = card.querySelector('.qfb-h');
+    var slim = card.classList.contains('q894-slim');
+    var hd = slim ? (card.querySelector('.qfb-sub') || card.querySelector('.qfb-h')) : card.querySelector('.qfb-h');
     if (!hd || hd.querySelector('.v885-padbtn')) return;
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'v885-padbtn';
-    b.innerHTML = '🎹 다른 화음 들어보기';
+    b.innerHTML = slim ? '🎹 다른 화음' : '🎹 다른 화음 들어보기';
     b.addEventListener('click', function (e) { e.stopPropagation(); v885PadOpen(q); });
     hd.appendChild(b);
   }
@@ -44344,6 +44399,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v892.js?v=892b"></script><!-- v8.93 — 🥁 랩 박자 훈련소 딥 그린·딥 레드 + ⚙️ 설정 시트(속도·연습 설정 이동) · ⏭ 시범 스킵 · 👀 다음 마디 미리보기 · 🎉 성공 «YEAH!» / 실패 «SHAKE IT OFF» 그래픽·효과음 · 🎨 그래피티 무대 썸네일 · 🎤 나나세·아리 키·가까이 · 🎧 플레이어 원키·끊김 수정 · 📚 배너 제거 -->
 <link rel="stylesheet" href="css/v893.css?v=893a">
 <script src="js/v893.js?v=893a"></script>
+<!-- v8.94 — 🎶 화음 이론 1장 위→아래 개편(8화음 외우기 → 터치패드 → 퀴즈) · 한자어 → 영어 표기 · 중복 버튼 3개 제거 · 터치패드 5개 무음 버그 수정 · 터치패드 '뾱' 제거 -->
+<link rel="stylesheet" href="css/v894.css?v=894a">
+<script src="js/v894.js?v=894a"></script>
 </body>
 </html>
 
