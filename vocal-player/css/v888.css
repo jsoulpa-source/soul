@@ -1,0 +1,432 @@
+/* =========================================================================
+   연호 스튜디오 v8.88 — 정현호 님 19건 개편
+     ② 「오늘도 끝!」 음성(js) · ③ 듀엣 완전 가까이 줌 · ④ 캐릭터 3D 플립 · ⑤ 힙합 인물 카드
+     ⑥ 게시판 위 줄 · ⑦ 버튼 효과음 통합 · ⑧⑨ 화음 터치패드/다시 듣기
+     ⑩⑪ 홈 무대 위 줄 · ⑫⑬⑭⑮⑯ 데일리 정리 · ⑰⑱ 읽을거리 · ⑲ 랩 박자 훈련소
+   ========================================================================= */
+
+/* ------------------------------------------------------------------ ⑪ 홈 무대 위 줄 */
+.hm-topbar{position:relative; z-index:6; display:flex; align-items:center; justify-content:space-between;
+  gap:6px; width:100%; max-width:none; margin:2px 0 6px; padding:0 1px;
+  min-height:26px; flex-wrap:nowrap}
+.hm-topbar .hm-tb-cam{position:static; display:flex; gap:2px; padding:2px;
+  border-radius:999px; background:rgba(12,6,26,.46); border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px);
+  box-shadow:0 10px 22px -16px rgba(0,0,0,.95); flex:0 1 auto; min-width:0}
+.hm-topbar .pf-cam-btn{padding:5px 7px; font-size:8.5px; letter-spacing:-.05em; line-height:1.1}
+.hm-topbar .hm-tb-right{display:flex; align-items:center; gap:5px; margin-left:auto; min-width:0}
+.hm-topbar .hm-stagecap{position:static; top:auto; right:auto; flex:0 0 auto; width:auto; min-width:54px; max-width:none;
+  padding:4px 12px; font-size:9px; line-height:1.15; white-space:nowrap; overflow:visible; text-overflow:clip;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px}
+.hm-topbar .hm-stagecap em{font-size:9px; display:inline-block; min-width:max-content; white-space:nowrap; overflow:visible}
+.hm-topbar .v886-hbadge{font-size:8.5px}
+html[data-theme="light"] .hm-topbar .hm-tb-cam{background:rgba(255,255,255,.72); border-color:#e6dcf7}
+@media (max-width:420px){
+  .hm-topbar{max-width:none; margin:0 0 5px; padding:0 12px}
+  .hm-topbar .pf-cam-btn{padding:5px 6px; font-size:8px}
+  .hm-topbar .hm-stagecap{padding:4px 10px; font-size:9px; min-width:52px}
+  .hm-topbar .hm-stagecap em{font-size:9px; letter-spacing:-.05em}
+  .hm-topbar .hm-stagecap span{display:none}
+}
+
+/* ------------------------------------------------------------------ ③ 듀엣 '완전 가까이' 줌 보정 */
+/* 솔로는 v8.40 그대로. 듀엣일 때만 카메라를 당겨 두 사람 가슴~머리가 화면을 채운다.
+   (좌우로 잘리지 않게 두 사람은 v8.40 자리 39% / 61% 그대로 둔다) */
+html body .pf-stage.pf-band.duet-stage[data-cam="close2"]{
+  --cam-s:1.72 !important;
+  --cam-x:0% !important;
+  --cam-y:15% !important;
+  --bg-s:1.5 !important;
+}
+html body .pf-stage.pf-band.duet-stage.duet-wide[data-cam="close2"]{
+  --cam-s:1.52 !important;
+  --cam-y:11% !important;
+}
+@media (max-width:560px){
+  html body .pf-stage.pf-band.duet-stage[data-cam="close2"]{ --cam-s:1.78 !important; --cam-y:16% !important }
+}
+
+/* ------------------------------------------------------------------ ④ 캐릭터 3D 플립 */
+/* 작은 카드가 뒤집히며 앞으로 튀어나와 상세 카드로 열린다. 뒤가 비치는 깜빡임 없음. */
+.chr-grid{perspective:900px}
+.chr-cell{transform-style:preserve-3d; will-change:transform; transition:transform .32s cubic-bezier(.2,.9,.25,1), box-shadow .32s ease}
+.chr-cell.cs-on{transform:translateZ(26px) rotateY(-168deg) scale(1.06);
+  box-shadow:0 26px 46px -26px rgba(124,58,237,.85); z-index:3}
+.chr-cell.cs-on .ck{opacity:0 !important}
+.chr-cell.cs-lock{opacity:.42; filter:saturate(.7)}
+#yhModalBody.cs-flip .chr-cell.cs-on{opacity:1; filter:none}
+/* 상세 카드 — 카드가 뒤집혀 앞으로 나오는 듯한 등장 */
+.cpick-mask{background:rgba(8,5,22,.72)}
+.cpick-mask.on .cpick-card{animation:v888CardIn .42s cubic-bezier(.2,.9,.22,1) both}
+@keyframes v888CardIn{
+  from{opacity:0; transform:perspective(900px) rotateY(-26deg) translateY(14px) scale(.88)}
+  60%{opacity:1}
+  to{opacity:1; transform:perspective(900px) rotateY(0deg) translateY(0) scale(1)}
+}
+/* 닫힐 때 — 배경이 비치지 않게 카드가 접히며 사라진다 */
+.cpick-mask.v888-out{opacity:1 !important; transition:none !important}
+.cpick-mask.v888-out .cpick-card{animation:v888CardOut .26s cubic-bezier(.4,0,.8,1) both}
+@keyframes v888CardOut{
+  from{opacity:1; transform:none}
+  to{opacity:0; transform:perspective(900px) rotateY(14deg) scale(.92)}
+}
+
+/* ------------------------------------------------------------------ ⑤ 힙합 인물 카드 UI */
+.cpick-card{position:relative; overflow:hidden; border-radius:22px}
+.cpick-hd{padding-right:44px}
+/* ✕ — 카드 안쪽 라운딩(padding)에 맞춰 안으로 */
+.cpick-x{position:absolute; top:11px; right:11px; width:28px; height:28px; z-index:4;
+  display:grid; place-items:center; border-radius:50%; font-size:13px; line-height:1;
+  color:#6b5a8a; background:#fff; border:1px solid #e6d9f9;
+  box-shadow:0 6px 14px -10px rgba(60,30,110,.8)}
+html[data-theme="vip"] .cpick-x,html[data-theme="dark"] .cpick-x{background:#1b1430; color:#cbb8ee; border-color:#3a2d5c}
+.cpick-x:active{transform:scale(.94)}
+/* 카드 최하단 연한 회색 가로 줄 제거 */
+.cpick-card::after,.cpick-card::before{content:none !important; display:none !important}
+.cpick-card > hr,.cpick-card .cpick-line{display:none !important}
+.cpick-btns{margin-top:10px}
+.cpick-tx,.cpick-btns{border-top:0 !important}
+.cpick-card:after{box-shadow:none !important}
+
+/* ------------------------------------------------------------------ ⑥ 게시판 위 줄 */
+.bd-root .bd-back{position:relative; z-index:2}
+body.yh-board-open #yhHomeSet,
+body.yh-board-open #themeTog,
+body.yh-board-open .yh-homeset{display:none !important}
+#boardRoot{position:relative}
+#boardRoot .bd-top{position:relative; z-index:2}
+@media (max-width:420px){ #boardRoot .bd-top{gap:6px} #boardRoot .bd-back{padding:6px 9px} }
+
+/* ------------------------------------------------------------------ ⑧⑨ 화음 터치패드 */
+.v888-chpad{margin:10px 0 2px; border-radius:16px; padding:9px 9px 8px;
+  background:linear-gradient(160deg,rgba(124,58,237,.10),rgba(124,58,237,.04));
+  border:1px solid rgba(150,110,240,.30)}
+.v888-chpad-hd{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px}
+.v888-chpad-hd b{font-size:12.5px; font-weight:900; color:#4c2d8f; letter-spacing:-.02em}
+.v888-chpad-hd span{font-size:10.5px; font-weight:800; color:#8a7bab}
+html[data-theme="vip"] .v888-chpad,html[data-theme="dark"] .v888-chpad{background:linear-gradient(160deg,rgba(155,110,255,.14),rgba(90,60,180,.06)); border-color:rgba(150,110,240,.36)}
+html[data-theme="vip"] .v888-chpad-hd b,html[data-theme="dark"] .v888-chpad-hd b{color:#e8dcff}
+.v888-chpad-g{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+.v888-chpad-g button{position:relative; min-height:46px; border-radius:12px; cursor:pointer; font-family:inherit;
+  border:1px solid rgba(150,110,240,.34); background:#fff; color:#3b2a63;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  box-shadow:0 8px 16px -14px rgba(80,40,160,.7); transition:transform .1s, box-shadow .2s}
+.v888-chpad-g button:active{transform:scale(.96)}
+.v888-chpad-g button b{font-size:12.5px; font-weight:900; letter-spacing:-.03em; line-height:1.1}
+.v888-chpad-g button em{font-style:normal; font-size:9px; font-weight:800; color:#8a7bab; line-height:1.1}
+.v888-chpad-g button.on{border-color:#8b5cf6; background:linear-gradient(150deg,#f3e9ff,#e3d2ff);
+  box-shadow:0 0 0 2px rgba(139,92,246,.22), 0 10px 20px -14px rgba(124,58,237,.9)}
+html[data-theme="vip"] .v888-chpad-g button,html[data-theme="dark"] .v888-chpad-g button{background:#1a1330; color:#e8dcff; border-color:#3a2d5c}
+html[data-theme="vip"] .v888-chpad-g button em,html[data-theme="dark"] .v888-chpad-g button em{color:#a99ccb}
+html[data-theme="vip"] .v888-chpad-g button.on,html[data-theme="dark"] .v888-chpad-g button.on{background:linear-gradient(150deg,#2a1c4a,#3a2566); border-color:#8b5cf6}
+.v888-chpad-ft{margin-top:6px; font-size:10px; font-weight:800; color:#8a7bab; text-align:center}
+
+/* 보기 다시 듣기 — 이제 단일 음/ 아르페지오 → 전체 화음 */
+.qcrop .v888-miss-on{font-size:9.5px; font-weight:900; color:#7c3aed}
+/* 옛 상단 구성음·역할 블록은 터치패드로 대신한다 */
+.v888-chp-old{display:none !important}
+
+/* ------------------------------------------------------------------ ⑫⑬⑭⑮⑯ 데일리 정리 */
+/* ⑯ 흰 박스 대신 한 줄 요약 */
+.dlv9-sumline{display:flex; align-items:center; gap:6px; flex:1; min-width:0; min-height:44px;
+  padding:0 4px; font-size:12px; font-weight:900; color:#cbb8ee; letter-spacing:-.02em; white-space:nowrap; overflow:hidden}
+.dlv9-sumline b{color:#f7e3b0; font-variant-numeric:tabular-nums}
+.dlv9-sumline i{font-style:normal; color:rgba(203,184,238,.5)}
+html[data-theme="light"] .dlv9-sumline{color:#6b5a8a}
+html[data-theme="light"] .dlv9-sumline b{color:#8a5a12}
+
+/* ⑭ 무대 안 텍스트를 밖으로 */
+.dlv9-tip.v888-tip-out{position:relative; left:auto; right:auto; bottom:auto; margin:6px 0 0;
+  padding:6px 10px; font-size:12px; line-height:1.45; z-index:1; border-radius:12px}
+.dlv9-tip.v888-tip-out b{font-size:12px}
+/* 좁은 화면 — 축 이름·레벨 줄을 무대 밖 위 줄로 */
+.v888-startbar{display:flex; align-items:center; gap:6px; padding:0 1px 1px}
+.v888-startbar .v9n-start{flex:1; margin:0 !important; min-height:46px; border-radius:13px; font-size:14px}
+.v888-ntitle{display:flex; align-items:baseline; gap:7px; min-width:0; padding:0 2px 1px; flex-wrap:wrap}
+.v888-ntitle .v9n-title{position:static !important; left:auto !important; top:auto !important; text-align:left;
+  display:flex; align-items:baseline; gap:7px; min-width:0}
+.v888-ntitle .v9n-title b{display:inline !important; font-size:15.5px !important; line-height:1.2}
+.v888-ntitle .v9n-title span{display:inline !important; font-size:12px !important; margin:0 !important; color:#b7a9de}
+.v888-ntitle .v9n-title em{display:inline !important; font-style:normal; font-size:11.5px; font-weight:800;
+  color:rgba(183,169,222,.85); margin-left:auto; white-space:nowrap}
+html[data-theme="light"] .v888-ntitle .v9n-title span{color:#8a7bab}
+html[data-theme="light"] .v888-ntitle .v9n-title em{color:#9a8bb5}
+
+/* ⑬ 오답 노트 6번째 칸 — 무조건 보이게, 잘리지 않게 */
+.dlv9-axes{gap:4px; justify-content:stretch; height:100%; align-self:stretch}
+.dlv9-axis{flex:1 1 0; min-height:44px}
+.dlv9-axis.v885-note{flex:1 1 0; border-color:rgba(244,214,143,.42); gap:5px;
+  background:linear-gradient(160deg,rgba(244,214,143,.10),rgba(244,214,143,.03))}
+.dlv9-axis.v885-note .axt{padding-right:0}
+.dlv9-axis.v885-note .axt b{font-size:11.5px; white-space:normal; word-break:keep-all; line-height:1.18;
+  display:block; overflow:visible; text-overflow:clip}
+.dlv9-axis.v885-note .axt span{display:none}
+.dlv9-axis.v885-note .axgo{display:none}
+.dlv9-axis.v885-note .v885-donut{width:22px; height:22px; flex:none}
+.dlv9-axis.v885-note .v885-donut em{font-size:8px}
+.dlv9-axis.v885-note .v885-donut em small{display:none}
+/* 좁은 화면 — 5축 탭 아래 6번째 「오답 노트」 탭 */
+.v9n-tab.v888-note{background:linear-gradient(160deg,rgba(244,214,143,.16),rgba(244,214,143,.05));
+  border-color:rgba(244,214,143,.5); color:#f4d68f}
+.v9n-tab.v888-note .v9n-lb{font-size:12px}
+.v9n-tab.v888-note .v9n-cnt{font-size:9.5px; font-weight:900; color:#f7e3b0; display:block; margin-top:1px}
+
+/* ⑮ 작은 글자 상향 — 핵심 15~16px · 보조 12~13px */
+#dailyRoot .v9n-title b{font-size:19.5px}
+#dailyRoot .v9n-title span{font-size:12px}
+#dailyRoot .v9n-title em{font-size:11.5px}
+#dailyRoot .v9n-streak span{font-size:10px}
+#dailyRoot .v9n-kv span{font-size:10px}
+#dailyRoot .v9n-kv b{font-size:17px}
+#dailyRoot .v9n-kv b small{font-size:9.5px}
+#dailyRoot .v9n-day b{font-size:9.5px}
+#dailyRoot .v9n-day em{font-size:11.5px}
+#dailyRoot .v9n-tab .v9n-lb{font-size:13.5px}
+#dailyRoot .v9n-tab .v9n-sc{font-size:10.5px}
+#dailyRoot .v9n-start{font-size:15.5px; min-height:52px}
+#dailyRoot .dlv9-lbl{font-size:9.5px}
+#dailyRoot .dlv9-axis .axt b{font-size:14.5px}
+#dailyRoot .dlv9-axis .axt span{font-size:10.5px}
+#dailyRoot .dlv9-big{font-size:20px}
+#dailyRoot .dlv9-big small{font-size:9.5px}
+#dailyRoot .dlv9-lv em{font-size:9.5px}
+#dailyRoot .dlv9-weekhd b{font-size:12px}
+#dailyRoot .dlv9-weekhd span{font-size:11px}
+#dailyRoot .dlv9-day b{font-size:9.5px}
+#dailyRoot .dlv9-day em{font-size:12px}
+#dailyRoot .yh35-read-hd b{font-size:14.5px}
+#dailyRoot .yh35-read-hd span{font-size:11.5px}
+#dailyRoot .yh35-rc-tx b{font-size:13.5px}
+#dailyRoot .yh35-rc-tx span{font-size:12px}
+#dailyRoot .yh35-rc-tx em{font-size:11px}
+#dailyRoot .yh35-read-ft{font-size:11.5px}
+#dailyRoot .dlv9-tip{font-size:12px}
+#dailyRoot .v9n-goal{font-size:11.5px}
+
+/* ------------------------------------------------------------------ ⑰⑱ 읽을거리 */
+.yhnp-pager .pg-count{font-size:10px}
+.yhnp-pager .pg-count b{font-size:12px}
+.v888-read-toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(10px);
+  z-index:2147483000; padding:9px 14px; border-radius:999px; opacity:0; pointer-events:none;
+  background:rgba(20,12,38,.92); color:#f7e3b0; font-size:12px; font-weight:900; letter-spacing:-.02em;
+  border:1px solid rgba(231,196,124,.45); box-shadow:0 14px 30px -18px rgba(0,0,0,.9);
+  transition:opacity .2s ease, transform .2s ease}
+.v888-read-toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+.yhnp-card[data-read="1"]{opacity:.72}
+
+/* ------------------------------------------------------------------ ⑲ 랩 박자 훈련소 */
+/* 크림 악보 — 어떤 컬러 테마에서도 밝은 크림 아이보리 고정 */
+#rapRoot .rfl-no,
+html[data-theme] #rapRoot .rfl-no,
+html[data-theme="vip"]:not(#vh817) .rfl-no{
+  background:#FFFDF6 !important; border:1px solid #efe4cf !important;
+  box-shadow:0 12px 26px -30px rgba(64,32,130,.9) !important}
+#rapRoot .staff-svg .st-lines line{stroke:#3b2a63 !important; stroke-opacity:.24 !important}
+#rapRoot .staff-svg .nh{fill:#2b2440 !important}
+#rapRoot .staff-svg .stem,#rapRoot .staff-svg .beam{stroke:#2b2440 !important; fill:#2b2440 !important}
+#rapRoot .staff-svg .flag{stroke:#2b2440 !important; fill:none !important}
+
+/* 훈련소 안 에르메스 가죽 격자 끄기 */
+html[data-tex="leather"] body.yh-rap-open::after{opacity:0 !important}
+html[data-tex="leather"] #rapRoot,
+html[data-tex="leather"] #rapRoot .rap-lv,
+html[data-tex="leather"] #rapRoot .rfl-lvhead,
+html[data-tex="leather"] #rapRoot .rap-sec,
+html[data-tex="leather"] #rapRoot .rap-view{background-image:none !important}
+
+/* 훈련소 바탕 — 진짜 그래피티 벽 */
+#rapRoot{background-image:
+  linear-gradient(180deg, rgba(10,7,18,.62) 0%, rgba(12,8,22,.70) 46%, rgba(10,7,18,.82) 100%),
+  url('../img/graffiti/rap-wall.webp') !important;
+  background-position:50% 42% !important; background-size:cover !important; background-repeat:no-repeat !important;
+  background-color:#0b0813 !important}
+#rapRoot .rap-top{background:linear-gradient(180deg, rgba(12,8,22,.86), rgba(12,8,22,.28) 78%, transparent) !important;
+  border-bottom:1px solid rgba(255,255,255,.08) !important}
+#rapRoot .rap-ttl b{color:#fff3d6 !important; text-shadow:0 2px 10px rgba(0,0,0,.65)}
+#rapRoot .rap-ttl span{color:#d8c9f0 !important}
+#rapRoot .rap-view{position:relative}
+#rapRoot .rap-lv,#rapRoot .rap-sec,#rapRoot .rfl-lvhead,#rapRoot .rfl-bpm,
+#rapRoot .rfl-setbtn,#rapRoot .rfl-set,#rapRoot .rfl-no,#rapRoot .rfl-counts,
+#rapRoot .rap-world,#rapRoot .rap-rest,#rapRoot .rfl-folded,#rapRoot .rfl-grp{
+  background:rgba(14,10,24,.78) !important; border-color:rgba(255,255,255,.14) !important;
+  -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px)}
+#rapRoot .rap-lv .lvt b,#rapRoot .rap-sec b,#rapRoot .rfl-lvhead b{color:#f7ecd8 !important}
+#rapRoot .rap-lv .lvt span,#rapRoot .rap-sec span,#rapRoot .rfl-lvhead span,#rapRoot .rfl-lvhead em{color:#c6b8dd !important}
+#rapRoot .rfl-cards .rfl-card,#rapRoot .rfl-pcard,#rapRoot .rfl-tcard{background:rgba(16,11,28,.82) !important}
+#rapRoot .rfl-no{background:#FFFDF6 !important}
+
+/* 세계관 · 레전드 — 바깥 배경만 그래피티, 안쪽 카드는 어두운 반투명 판 */
+#rapWorld{background-image:linear-gradient(180deg, rgba(9,6,16,.42), rgba(9,6,16,.62)),
+  url('../img/graffiti/world-wall.webp') !important; border-radius:18px;
+  background-position:50% 30% !important; background-size:cover !important}
+#rapLegend{background-image:linear-gradient(180deg, rgba(9,6,16,.42), rgba(9,6,16,.64)),
+  url('../img/graffiti/legend-wall.webp') !important; border-radius:18px;
+  background-position:50% 30% !important; background-size:cover !important}
+#rapWorld .rap-thd,#rapLegend .rap-thd{background:linear-gradient(180deg, rgba(10,7,18,.86), rgba(10,7,18,.30)) !important;
+  border-radius:14px 14px 0 0; padding:8px 10px}
+#rapWorld .rap-wintro,#rapWorld .rap-wintro2,#rapWorld .rap-wfold-note,
+#rapLegend .rap-wintro2,#rapLegend .rap-note,#rapLegend .rfl-am-cred{
+  background:rgba(12,8,22,.72) !important; color:#e6dcf5 !important; border-radius:12px; padding:8px 10px;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+#rapWorld .rap-wacc,#rapWorld .rap-wsec,#rapWorld .rap-wbody,#rapWorld .rap-wintro,
+#rapLegend .rfl-acard,#rapLegend .rfl-am-card{background:rgba(14,10,26,.82) !important}
+#rapWorld .rap-wacc > summary,#rapWorld .rap-wacc b{color:#f7ecd8 !important}
+#rapWorld .rap-wacc span,#rapWorld .rap-wintro p,#rapWorld .rap-wintro2,#rapWorld .rap-wbody p{color:#dccff2 !important}
+#rapWorld .rap-wlegend,#rapWorld .rap-nextrow .rap-btn,#rapLegend .rap-nextrow .rap-btn{background:rgba(14,10,26,.86) !important}
+#rapLegend .rfl-acard .tx b{color:#fff3d6 !important}
+#rapLegend .rfl-acard .tx span{color:#cbb8ee !important}
+#rapLegend .rfl-acard{background:rgba(13,9,24,.84) !important; border-color:rgba(255,255,255,.14) !important}
+
+/* 자유 연습실 「랩 박자」 긴 카드 — 턴테이블 아이콘 + 그래피티 배경 */
+.home .stu-row.rap{position:relative; overflow:hidden; isolation:isolate}
+.home .stu-row.rap::before{content:""; position:absolute; inset:0; z-index:-2; border-radius:inherit;
+  background:url('../img/graffiti/rap-wall.webp') 50% 46%/cover no-repeat}
+.home .stu-row.rap::after{content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  background:linear-gradient(100deg, rgba(12,8,22,.90) 0%, rgba(12,8,22,.74) 46%, rgba(12,8,22,.52) 100%)}
+.home .stu-row.rap .si{background:rgba(255,253,246,.94) !important; border-color:rgba(231,196,124,.7) !important;
+  overflow:hidden; padding:0 !important}
+.home .stu-row.rap .si.si-ico svg{display:none !important}
+.home .stu-row.rap .si.si-ico{background-image:url('../img/graffiti/rap-icon-turntable.webp') !important;
+  background-size:118% !important; background-position:50% 50% !important; background-repeat:no-repeat !important}
+.home .stu-row.rap .stx b{color:#fff3d6 !important; text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.home .stu-row.rap .stx span{color:#d8c9f0 !important}
+.home .stu-row.rap .sgo{color:#ffd98a !important}
+.home .stu-row.rap .sbadge{background:rgba(255,244,214,.14) !important; color:#ffe6ae !important;
+  border-color:rgba(255,214,140,.45) !important}
+html[data-theme="light"] .home .stu-row.rap::after{background:linear-gradient(100deg, rgba(14,9,24,.92) 0%, rgba(14,9,24,.78) 50%, rgba(14,9,24,.58) 100%)}
+
+/* LV.1/2/3 배지 — 스트릿 네온·골드 */
+#rapRoot .rfl-lvhead{position:relative; padding-left:10px; min-height:34px; display:flex; align-items:center; gap:6px}
+#rapRoot .rfl-lvhead::before{content:none !important}
+#rapRoot .rfl-lvhead > b{font-size:14px; letter-spacing:-.03em;
+  background:linear-gradient(92deg,#ffd98a,#ffe9c0 40%,#7ef0ff 78%,#ff8ae2);
+  -webkit-background-clip:text; background-clip:text; color:transparent !important;
+  -webkit-text-fill-color:transparent; text-shadow:none; filter:drop-shadow(0 0 6px rgba(255,214,140,.35))}
+#rapRoot #rflLvCard .lvm{position:relative; overflow:hidden;
+  background:url('../img/graffiti/rap-lv-badge.webp') 50% 50%/cover no-repeat !important;
+  color:#fff !important; text-shadow:0 2px 6px rgba(0,0,0,.85), 0 0 10px rgba(255,214,140,.6);
+  border:1px solid rgba(255,214,140,.45)}
+#rapRoot #rflLvCard .lvm::after{content:""; position:absolute; inset:0;
+  background:radial-gradient(60% 60% at 50% 40%, rgba(255,214,140,.10), rgba(10,6,18,.16))}
+#rapRoot #rflLvCard .lvt b{font-size:14px}
+#rapRoot #rflLvCard .lvt b::first-letter{color:#ffd98a}
+
+/* 1·2·3·4 카운트 패드 (#rflP4) — 어두운 MPC 드럼 패드 · 활성 시 네온 */
+html[data-theme] body #rapRoot .rfl-p4{gap:7px; padding:0 12px}
+html[data-theme] body #rapRoot .rfl-p4 i{
+  background:linear-gradient(168deg,#2b2632 0%,#17131c 58%,#0c0a10 100%) !important;
+  border:1px solid rgba(255,255,255,.11) !important; border-radius:13px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -3px 8px rgba(0,0,0,.85), 0 4px 10px -6px rgba(0,0,0,.95) !important;
+  transition:background .09s, transform .09s, box-shadow .12s, border-color .12s}
+html[data-theme] body #rapRoot .rfl-p4 i b{color:rgba(255,255,255,.30) !important; font-size:16px}
+html[data-theme] body #rapRoot .rfl-p4 i s{background:rgba(255,255,255,.10) !important}
+html[data-theme] body #rapRoot .rfl-p4 i.on{transform:scale(1.02) translateY(1px);
+  background:linear-gradient(168deg,#4a3a1c,#2a2110 58%,#151009) !important;
+  border-color:rgba(255,214,140,.95) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 0 14px 2px rgba(255,206,120,.60), 0 0 30px 10px rgba(255,180,70,.26) !important}
+html[data-theme] body #rapRoot .rfl-p4 i.on b{color:#ffe6ae !important}
+html[data-theme] body #rapRoot .rfl-p4 i.on s{background:rgba(255,214,140,.85) !important}
+html[data-theme] body #rapRoot .rfl-p4 i:nth-child(2).on{
+  background:linear-gradient(168deg,#123a44,#0a2229 58%,#061317) !important;
+  border-color:rgba(126,240,255,.95) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 0 14px 2px rgba(126,240,255,.62), 0 0 30px 10px rgba(60,200,255,.26) !important}
+html[data-theme] body #rapRoot .rfl-p4 i:nth-child(2).on b{color:#b9f6ff !important}
+html[data-theme] body #rapRoot .rfl-p4 i:nth-child(3).on{
+  background:linear-gradient(168deg,#3d1233,#260a20 58%,#150610) !important;
+  border-color:rgba(255,138,226,.95) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 0 14px 2px rgba(255,138,226,.62), 0 0 30px 10px rgba(255,80,210,.26) !important}
+html[data-theme] body #rapRoot .rfl-p4 i:nth-child(3).on b{color:#ffc6f3 !important}
+html[data-theme] body #rapRoot .rfl-p4 i:nth-child(4).on{
+  background:linear-gradient(168deg,#1e3a14,#12240b 58%,#0a1506) !important;
+  border-color:rgba(190,255,150,.95) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 0 14px 2px rgba(190,255,150,.58), 0 0 30px 10px rgba(140,255,90,.24) !important}
+html[data-theme] body #rapRoot .rfl-p4 i:nth-child(4).on b{color:#d8ffbc !important}
+/* 듣기(call) 단계 — 같은 어두운 패드, 켜질 때만 시안 */
+html[data-theme] body #rapRoot .rfl-p4.call i{background:linear-gradient(168deg,#2b2632,#17131c 58%,#0c0a10) !important; border-color:rgba(255,255,255,.11) !important}
+html[data-theme] body #rapRoot .rfl-p4.call i.on{background:linear-gradient(168deg,#123a44,#0a2229 58%,#061317) !important;
+  border-color:rgba(126,240,255,.95) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 0 14px 2px rgba(126,240,255,.62), 0 0 30px 10px rgba(60,200,255,.26) !important}
+html[data-theme] body #rapRoot .rfl-p4cap{color:#cdbfe6 !important; text-shadow:0 1px 4px rgba(0,0,0,.6)}
+/* v8.88 ⑲(추가) — 화면 가운데 흰/보라 1·2·3·4 박스와 큰 보라 숫자는 모두 감춘다.
+   카운트는 소리(cnt_1~4)로만 들려준다. */
+html[data-theme] body #rapRoot .rfl-num,
+html[data-theme] body #rapRoot .rfl-cd,
+html[data-theme] body #rapRoot #rflP4,
+html[data-theme] body #rapRoot .rfl-p4,
+html[data-theme] body #rapRoot .rfl-p4cap{display:none !important}
+
+
+/* LV.1/2/3 칩 — 배지 이미지 + 스트릿 네온·골드 */
+#rapRoot .rfl-chips button[data-v="1"],
+#rapRoot .rfl-chips button[data-v="2"],
+#rapRoot .rfl-chips button[data-v="3"]{position:relative; padding-left:24px !important}
+#rapRoot .rfl-chips button[data-v="1"]::before,
+#rapRoot .rfl-chips button[data-v="2"]::before,
+#rapRoot .rfl-chips button[data-v="3"]::before{content:""; position:absolute; left:3px; top:50%;
+  width:18px; height:18px; transform:translateY(-50%); border-radius:6px;
+  background:url('../img/graffiti/rap-lv-badge.webp') 50% 50%/cover no-repeat;
+  box-shadow:0 0 0 1px rgba(255,214,140,.35)}
+#rapRoot .rfl-chips button.on[data-v="1"],
+#rapRoot .rfl-chips button.on[data-v="2"],
+#rapRoot .rfl-chips button.on[data-v="3"]{
+  color:#2a1d05 !important;
+  background:linear-gradient(150deg,#ffe6ae 0%,#ffd98a 42%,#7ef0ff 82%,#ff8ae2 100%) !important;
+  border-color:rgba(255,230,174,.9) !important;
+  box-shadow:0 0 12px 2px rgba(255,214,140,.45), 0 0 22px 6px rgba(126,240,255,.18) !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.35)}
+
+
+/* ⑮ 데일리 레슨 안 작은 글자 상향 — 핵심 15~16px · 보조 12~13px */
+@media (min-width:340px){
+  #dailyRoot .pl-ttl span{font-size:11.5px}
+  #dailyRoot .th-p{font-size:13.5px; line-height:1.66}
+  #dailyRoot .qz-note{font-size:12px; line-height:1.45}
+  #dailyRoot .qz-opt em{font-size:12px}
+  #dailyRoot .qz-opt b{font-size:18px}
+  #dailyRoot .qfb p{font-size:15px}
+  #dailyRoot .qfb-h b{font-size:17px}
+  #dailyRoot .qfb-h span{font-size:12.5px}
+  #dailyRoot .qfb-sub button{font-size:11.5px}
+  #dailyRoot .sum-note{font-size:12px; line-height:1.5}
+  #dailyRoot .sum-chip{font-size:12px}
+  #dailyRoot .qcmp-h,.qcmp p{font-size:12.5px}
+  #dailyRoot .qcrop-h{font-size:12px}
+  #dailyRoot .cropt b{font-size:12.5px}
+  #dailyRoot .cropt em{font-size:10.5px}
+  #dailyRoot .dlv9-thmodal .v9t-body .th-p{font-size:15px}
+  #dailyRoot .th-kick{font-size:11.5px}
+  #dailyRoot .th-h{font-size:22px}
+  #dailyRoot .th-eg button{font-size:13px}
+  #dailyRoot .th-go{font-size:15.5px}
+}
+
+
+/* =========================================================================
+   v8.88 ⑲(추가) — 데일리 리듬 안 「랩 박자 패턴」 문제는 훈련소와 똑같은 화면으로
+     · 위에서 떨어지는 드랍 레인·판정선·1·2·3·4 카운트를 모두 없앤다
+     · 위에는 크림 악보(정방향 음표·쉼표), 아래는 큰 「톡톡」 하나
+   ========================================================================= */
+.qz-rapin .tap-lanes,
+.qz-rapin .tap-links,
+.qz-rapin .tap-line,
+.qz-rapin .tap-cd,
+.qz-rapin .tap-spark,
+.qz-rapin .v885-turn,
+.qz-rapin .v885-hitbar{display:none !important}
+.qz-rapin .tap-stage{min-height:0; height:auto; background:transparent !important;
+  border:0 !important; box-shadow:none !important; margin:0; overflow:visible}
+.qz-rapin .tap-zone{margin-top:4px}
+.qz-rapin .tap-ctl{margin-bottom:6px}
+.qz-rapin .tap-judge{position:relative; inset:auto; margin:0 auto; text-align:center;
+  font-size:22px; font-weight:900; letter-spacing:-.03em; min-height:30px}
+.qz-rapin .v885-perfect{position:relative; inset:auto; margin:0 auto}
+.qz-rapin .v885-paper{background:#FFFDF6 !important; border:1px solid #efe4cf !important}
+.qz-rapin .tap-padsrow.rapin{padding:0}
+.qz-rapin .v885-tokpad{min-height:132px; border-radius:20px;
+  background:linear-gradient(168deg,#2b2632,#17131c 58%,#0c0a10) !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -4px 12px rgba(0,0,0,.8), 0 10px 26px -18px rgba(0,0,0,.95) !important}
+.qz-rapin .v885-tokpad b{color:#ffe6ae !important; font-size:30px !important; letter-spacing:-.02em}
+.qz-rapin .v885-tokpad span{color:rgba(255,255,255,.56) !important; font-size:12px !important}
+.qz-rapin .v885-tokpad.pop{background:linear-gradient(168deg,#4a3a1c,#2a2110 58%,#151009) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 0 16px 3px rgba(255,206,120,.5) !important}
