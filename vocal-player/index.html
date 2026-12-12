@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.89-2026-12-12-rapworld-contrast-graffiti-ari-zoom">
+<meta name="build" content="v8.90-2026-12-12-rap-lp-graffiti">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8231,7 +8231,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v8.89</span>
+      <span class="buildtag" id="buildTag">v8.90</span>
     </div>
   </header>
 
@@ -8704,7 +8704,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 
     <div class="vh-sign" aria-hidden="true"><b>Voice Art · YH Studio</b><span>보이스 아트 연호 스튜디오</span></div>
 
-    <div class="hm-foot">v8.89 · 🌍 힙합 세계관·레전드 글자 · 🎨 그래피티 3색 · 🧍 아리·나나세 키</div>
+    <div class="hm-foot">v8.90 · 💿 랩 훈련소 그래피티 LP · 신문지 악보 · 2연속 통과</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -29936,16 +29936,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '</div>';
   }
   function openRapEmbed(q) {
-    if (!(window.VP && VP.rap && VP.rap.open)) { toast('훈련소를 열 수 없어요'); return; }
+    if (!(window.YH890 && YH890.openDaily)) { toast('훈련소를 열 수 없어요'); return; }
     V858.rapQ = q; Q.busy = true;
     try {
-      window.__YH_RAP_EMBED = { id: q.rapId, done: onRapEmbedDone };
-      VP.rap.open();
-      if (VP.rap.openId) VP.rap.openId(q.rapId);
-      else VP.rap.stage(parseInt(String(q.rapId).replace(/\D/g, ''), 10) || 1);
+      if (window.VP && VP.rap && VP.rap.open) VP.rap.open();
+      var ok = YH890.openDaily(q, onRapEmbedDone);
+      if (!ok) throw new Error('pattern');
     } catch (e) {
       Q.busy = false;
-      window.__YH_RAP_EMBED = null;
+      try { if (window.VP && VP.rap && VP.rap.stop) VP.rap.stop(); } catch (e2) { /* noop */ }
+      var rr = $('#rapRoot'); if (rr) rr.hidden = true;
+      var dr = $('#dailyRoot'); if (dr) dr.hidden = false;
       toast('훈련소를 여는 데 실패했어요');
     }
   }
@@ -30709,52 +30710,29 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function v885RapHtml(q) {
     var pat = q.pat || {};
     var g = pat.genre || {};
+    var no = (String(q.prompt || '').match(/<b>(\d+)번<\/b>/) || [])[1] || '';
+    var bars = pat.bars || 4;
     var svg = '';
-    try {
-      if (window.VP && VP.rap && VP.rap.noteSvg) svg = VP.rap.noteSvg(q.rapId) || '';
-    } catch (e) { svg = ''; }
+    try { if (window.YH890 && YH890.paperSvg) svg = YH890.paperSvg(q.rapId) || ''; } catch (e) { svg = ''; }
+    if (!svg) { try { if (window.VP && VP.rap && VP.rap.noteSvg) svg = VP.rap.noteSvg(q.rapId) || ''; } catch (e) { svg = ''; } }
     var syls = '';
     try {
       var gs = tapGroups(q, 1) || [];
       syls = gs.filter(function (x) { return x.syl; }).map(function (x) { return '<span>' + x.syl + '</span>'; }).join('<i>·</i>');
     } catch (e) { syls = ''; }
-    return '<div class="qz qz-tap qz-rapin">' +
-      qKick('🥁 랩 박자 훈련소', '패턴 ' + v885H((q.prompt.match(/<b>(\d+)번<\/b>/) || [])[1] || '') + ' · ' + (pat.bars || 4) + '마디') +
-      '<div class="v885-genre rap"><b>' + v885H(g.name || q.rapName || '패턴') + '</b><span>' + (pat.bpm || 90) + ' BPM</span>' +
-        '<i>톡톡</i></div>' +
-      '<div class="v885-paper">' + (svg || '<div class="v885-paper-empty">악보를 불러오는 중이에요</div>') + '</div>' +
+    return '<div class="qz qz-tap qz-rapin qz-rapg90">' +
+      qKick('🥁 랩 박자 훈련소', '패턴 ' + v885H(no) + ' · ' + bars + '마디') +
+      '<div class="v885-genre rap"><b>' + v885H(g.name || q.rapName || '패턴') + '</b><span>' + (pat.bpm || 90) + ' BPM</span><i>LP</i></div>' +
+      '<h2 class="qz-q">' + q.prompt + '<small>' + (q.sub || '') + '</small></h2>' +
+      '<div class="g90-paper g90-dcard"><span class="g90-pin">YEONHO STUDIO · RHYTHM PAPER</span>' +
+        (svg || '<div class="v885-paper-empty">악보를 불러오는 중이에요</div>') + '</div>' +
       '<div class="v885-rapinfo"><b>' + v885H(q.rapName || '') + '</b>' +
         (syls ? '<span class="v885-syls"><em>구음</em>' + syls + '</span>' : '') +
-        '<span class="v885-raptip">음표 자리마다 <b>톡톡</b> — 손가락 하나면 돼요</span></div>' +
-      '<div class="qz-listen"><button class="qz-play" id="qzPlay" type="button">🔊 듣기</button>' +
-      '<span class="qz-note" id="qzNote">한 번 듣고, 4박 카운트 뒤 톡톡</span></div>' +
-      '<div class="tap-stage" id="qzStage">' +
-        '<div class="tap-lanes" id="qzLanes">' +
-          '<div class="tap-lane" data-lane="0" style="--lc:#e0a83a">' +
-            '<span class="tap-lname" style="color:#b07a1c">🥁 톡톡</span><div class="tap-col" id="qzCol0"></div></div></div>' +
-        '<div class="tap-links" id="qzLinks" aria-hidden="true"></div>' +
-        '<div class="tap-line" id="qzLine"></div>' +
-        '<div class="tap-spark" id="qzSpark" aria-hidden="true"></div>' +
-        '<div class="tap-cd" id="qzCd"></div>' +
-        '<div class="tap-judge" id="qzJudge"></div>' +
-        '<div class="v885-turn" id="v885Turn" aria-hidden="true"><b>YOUR TURN!</b><span>이제 톡톡</span></div>' +
-        '<div class="v885-perfect" id="v885Perfect" aria-hidden="true">PERFECT!</div>' +
-      '</div>' +
-      '<div class="v885-hitbar" aria-hidden="true"><span>판정</span><i></i><i></i><i></i><em>지금</em></div>' +
-      '<div class="tap-zone" id="qzPads">' +
-        '<div class="tap-ctl">' +
-          '<b class="tap-msg" id="qzTapMsg">이렇게 치면 돼요</b>' +
-          '<button class="tap-btn skip" type="button" id="qzTapSkip">건너뛰기</button>' +
-          '<button class="tap-btn again" type="button" id="qzTapAgain" hidden>예시 다시 보기</button>' +
-          '<button class="tap-btn go" type="button" id="qzTapGo" hidden>이제 똑바로 쳐 보세요</button>' +
-        '</div>' +
-        '<div class="tap-padsrow rapin" id="qzPadRow">' +
-          '<button class="v885-tokpad" type="button" data-lane="0" data-drum="1" id="v885Tok">' +
-            '<b>톡톡</b><span>음표 자리에 엄지로</span><i></i></button>' +
-        '</div>' +
-        '<button class="tap-bigstart" id="qzBigStart" type="button" aria-label="리듬 시작">' +
-          '<b>시작</b><span>누르면 바로 이 버튼이 터치 버튼이 돼요</span></button>' +
-      '</div>' +
+        '<span class="v885-raptip">신문지 악보 그대로 — <b>회전 LP</b>를 톡톡, 음표 아래에 내 타이밍이 찍혀요</span></div>' +
+      '<button class="g90-dgo" type="button" id="g90Go">' +
+        '<em>💿</em><span class="tx"><b>훈련소 화면에서 그대로 풀기</b>' +
+        '<span>같은 리듬 ' + bars + '마디 · 2번 연속 맞히면 통과 · 끝나면 데일리로 돌아와요</span></span>' +
+        '<span aria-hidden="true">→</span></button>' +
       '<div class="v885-skiprow"><button class="v885-skip" type="button" id="v885Skip">스킵</button>' +
         '<span>통과 못 해도 괜찮아요 — 이 패턴은 내일 다시 나와요</span></div>' +
       '</div>';
@@ -30765,6 +30743,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     _v885WireQ2(q);
     if (!q) return;
     if (q.__onePad) {
+      /* v8.90 — 신문지 악보 카드 → 훈련소와 똑같은 그래피티 LP 화면에서 푼다 */
+      var g90b = $('#g90Go');
+      if (g90b && !g90b.__g90) {
+        g90b.__g90 = 1;
+        g90b.addEventListener('click', function (ev) { ev.preventDefault(); openRapEmbed(q); });
+      }
       var tok = $('#v885Tok');
       if (tok) tok.addEventListener('pointerdown', function (ev) { ev.preventDefault(); tapHit(0); });
       var sk = $('#v885Skip');
@@ -44250,6 +44234,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.89 — 🌍 힙합 세계관·🎤 레전드 카드 가독성(어두운 판 + 밝은 글자) · 배경 그래피티 3곳 구분 · 아리 가까이/완전 가까이 줌 · 스튜디오 꾸미기 흰 동그라미 제거 -->
 <link rel="stylesheet" href="css/v889.css?v=889a">
 <script src="js/v889.js?v=889a"></script>
+<!-- v8.90 — 💿 랩 박자 훈련소 «그래피티 LP» (신문지 악보 · 회전 LP·바늘 · 음표 밑 마커 · 2연속 성공 · 비트 ON/OFF · 스크래치 타격음) -->
+<link rel="stylesheet" href="css/v890.css?v=890a">
+<script src="js/v890.js?v=890a"></script>
 </body>
 </html>
 
