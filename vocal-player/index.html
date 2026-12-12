@@ -25896,7 +25896,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       q.sub = inv ? '전위된 화음이에요 — 맨 아래 음이 근음이 아닐 수 있어요' : '음을 하나씩 쌓아 올려 들려줘요';
       /* v8.95 — 음이름 나열 대신 「어떤 음들의 조합인지」(화음 성질·구성 원리)로 설명 */
       q.explain = '이 화음은 <b>' + chordName(root, type_) + '</b> (' + CHNAME[type_] + ') — ' +
-        chordRecipe(type_, root) + '.' + (inv ? ' 맨 아래 음을 한 옥타브 올린 <b>전위</b>예요.' : '');
+        chordRecipe(type_, root) + '.';
     } else if (type === 'code') {
       var names = [chordName(root, type_)];
       var alts = [];
@@ -25933,8 +25933,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       q.ans = all.indexOf(names[0]);
       q.prompt = '이 코드의 이름은?';
       q.sub = lv <= 3 ? '같은 근음(C)의 코드 중 어떤 화음인지 들어 보세요' : '근음까지 맞혀 보세요';
-      q.explain = '정답은 <b>' + chordName(root, type_) + '</b>. ' + chordRecipe(type_, root) +
-        (inv ? ' — 맨 아래 음을 한 옥타브 올린 <b>전위</b>예요.' : '');
+      q.explain = '정답은 <b>' + chordName(root, type_) + '</b>. ' + chordRecipe(type_, root) + '.';
     } else if (type === 'missing') {
       /* v8.28 — L1~L2: 코드 이름을 먼저 알려 주고, 모든 음을 한 옥타브 안 밀착 보이싱.
          L3~L4: 이름 없이, 근음을 맨 아래에 둔 넓은 보이싱(기존). */
@@ -28917,7 +28916,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         '</div></div>';
     }
     return '<div class="qcrop">' +
-      '<span class="qcrop-h">' + (q.inv && sw ? '🎵 위치를 바꿔 <b>기본형 · 전위형</b> 비교'
+      '<span class="qcrop-h">' + (q.inv && sw ? ''
         : '🎵 보기 하나씩 다시 듣기 — 정답과 내 답을 번갈아 눌러 비교해 보세요') + '</span>' +
       sw + '<div class="qcrop-row">' + btns + '</div></div>';
   }
