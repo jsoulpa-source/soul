@@ -307,3 +307,37 @@ html[data-grf="1"] aside.remote .rstack button{color:#f2e8d2 !important; backgro
   border-color:rgba(240,201,106,.22) !important}
 html[data-grf="1"] aside.remote .rstack button.on{color:#2a1d05 !important;
   background:linear-gradient(140deg,#f7dda0,#e2bf6a 62%,#cfa64f) !important}
+
+/* ---------------------------------------------------------------- ⑬ 데일리 무대 — 시작 버튼 밖으로 */
+@media (max-width:559px) and (orientation:portrait){
+  /* `오늘의 OO 시작` 을 무대 박스 밖(바로 아래)으로 꺼내 발끝이 가리지 않게 */
+  #dlv9Narrow .v9n-main{overflow:visible !important; margin-bottom:54px; min-height:clamp(206px, 56vw, 246px)}
+  #dlv9Narrow .v9n-main .v9n-start{
+    position:absolute !important; left:0 !important; right:0 !important;
+    top:calc(100% + 7px) !important; bottom:auto !important; margin:0 2px !important;
+    height:44px !important; min-height:44px !important; z-index:6;
+  }
+  /* 무대 위 여유 — 천장 조명이 머리 위로 올라가고, 발끝은 바닥에 */
+  #dlv9Narrow .v9n-face{height:58% !important; bottom:16px !important}
+  #dlv9Narrow .v9n-main .exprcut{height:58% !important; bottom:16px !important}
+  #dlv9Narrow .v9n-main .loopvid{height:62% !important; bottom:16px !important}
+  #dlv9Narrow .v9n-main::after{bottom:26px !important}
+  #dlv9Narrow .v9n-zoom{bottom:30px !important}
+}
+
+/* ---------------------------------------------------------------- ⑭ 연재 만화 제목 — 모든 테마 고대비 */
+#yh35Read .mc-entry .mc-e-tx b{color:#f7ecd2 !important; -webkit-text-fill-color:#f7ecd2 !important}
+#yh35Read .mc-entry .mc-e-tx span{color:#e2cfa6 !important; -webkit-text-fill-color:#e2cfa6 !important}
+#yh35Read .mc-entry .mc-e-tx em{color:#c9a44e !important}
+html[data-theme="light"] #yh35Read .mc-entry .mc-e-tx b,
+html[data-cm="cognac"] #yh35Read .mc-entry .mc-e-tx b,
+html[data-cm="ivory"] #yh35Read .mc-entry .mc-e-tx b,
+html[data-cm="terracotta"] #yh35Read .mc-entry .mc-e-tx b,
+html[data-tex="paper"] #yh35Read .mc-entry .mc-e-tx b,
+html[data-tex="leather"] #yh35Read .mc-entry .mc-e-tx b{
+  color:#2a1d05 !important; -webkit-text-fill-color:#2a1d05 !important}
+html[data-theme="light"] #yh35Read .mc-entry .mc-e-tx span,
+html[data-cm="cognac"] #yh35Read .mc-entry .mc-e-tx span,
+html[data-cm="ivory"] #yh35Read .mc-entry .mc-e-tx span,
+html[data-cm="terracotta"] #yh35Read .mc-entry .mc-e-tx span{
+  color:#5a4415 !important; -webkit-text-fill-color:#5a4415 !important}
