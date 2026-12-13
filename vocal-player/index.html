@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6.1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" onerror="this.remove()">
 <!-- v8.35 — 📰 월드팝 신문 지면 -->
-<link rel="stylesheet" href="css/worldpop-newspaper.css">
+<link rel="stylesheet" href="css/worldpop-newspaper.css?v=901a">
 <style>
 :root{
   --bg:#f7f5fc; --bg2:#ffffff; --card:#ffffff; --card2:#fbf9ff; --line:#e9e2f8; --line2:#d7c9f2;
@@ -7929,7 +7929,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 </style>
 <script src="audio/singer-clips.js"></script>
 <script src="js/v845-real.js?v=858"></script>
-<script src="js/v846.js?v=900a"></script>
+<script src="js/v846.js?v=901a"></script>
 <script src="js/v850.js?v=850"></script>
 <script src="js/v854.js?v=854"></script>
 <script src="js/v855.js?v=855"></script>
@@ -8232,7 +8232,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v8.99</span>
+      <span class="buildtag" id="buildTag">v9.01</span>
     </div>
   </header>
 
@@ -40023,6 +40023,10 @@ document.addEventListener('click', function (e) {
   function key() {
     /* v8.37 — 📰 월드팝 기사 지면이 떠 있으면 뒤로가기는 그 지면부터 닫는다 */
     if (document.querySelector('.yhnp-backdrop')) return 'news';
+    /* v9.01 — 📚 음악 역사 연재 만화: 인물 카드 → 만화 순으로 한 겹씩.
+       (예전엔 목록에 없어 뒤로가기가 만화를 못 보고 앱 종료/페이지 이탈로 갔다) */
+    if (vis('.mc-flipmask')) return 'comic:card';
+    if (document.querySelector('.mc-mask')) return 'comic';
     /* v8.31 — 어떤 팝업이 떠 있어도 뒤로가기 한 번이면 그 팝업부터 닫힌다 */
     if (vis('#cmMask')) return 'cm';
     if (window.YHModal && YHModal.isOpen && YHModal.isOpen()) return 'modal';
@@ -40064,7 +40068,8 @@ document.addEventListener('click', function (e) {
     return 'home';
   }
   function depth(k) {
-    if (k === 'cm' || k === 'modal' || k === 'news' || k === 'sheet') return 9;
+    if (k === 'cm' || k === 'modal' || k === 'news' || k === 'sheet' || k === 'comic') return 9;
+    if (k === 'comic:card') return 10;
     if (k && k.indexOf('daily:') === 0) return 2;
     if (!k || k === 'home') return 0;
     if (k === 'studio' || k === 'profile' || k === 'daily' || k === 'rhythm' ||
@@ -40122,6 +40127,9 @@ document.addEventListener('click', function (e) {
   function closeCm() { try { if (window.YHCM) YHCM.close(); } catch (e) { /* noop */ } }
   /* v8.37 — 📰 월드팝 기사 지면 · 읽을거리 시트 닫기 */
   function closeNews() { try { if (window.YHNewspaper && YHNewspaper.close) YHNewspaper.close(); } catch (e) { /* noop */ } }
+  /* v9.01 — 📚 음악 역사 연재 만화 닫기 (인물 카드가 떠 있으면 카드부터) */
+  function closeComic() { try { if (window.YHComics && YHComics.close) YHComics.close(); } catch (e) { /* noop */ } }
+  function closeComicCard() { try { if (window.YHComics && YHComics.closeCard) YHComics.closeCard(); } catch (e) { /* noop */ } }
   function closeSheetTop() {
     var list = document.querySelectorAll('.yh35-sheet');
     for (var i = list.length - 1; i >= 0; i--) {
@@ -40148,6 +40156,8 @@ document.addEventListener('click', function (e) {
     if (k === 'cm') { closeCm(); return; }
     if (k === 'modal') { try { if (window.YHModal) YHModal.close(); } catch (e) { /* noop */ } return; }
     if (k === 'news') { closeNews(); return; }
+    if (k === 'comic') { closeComic(); return; }
+    if (k === 'comic:card') { closeComicCard(); return; }
     if (k === 'sheet') { closeSheetTop(); return; }
     if (k === 'hx:focus') { closeHxFocus(); return; }
     /* v8.74 — 📋 연호 게시판 한 겹씩 닫기 */
@@ -40251,7 +40261,8 @@ document.addEventListener('click', function (e) {
     /* v8.37 — 겹쳐 뜬 팝업(기사 지면·컬러 시트·공용 팝업·읽을거리 시트)은 뒤로가기 한 번에 닫는다.
        예전엔 스택만 만지고 팝업을 닫지 않아 기사에서 갤럭시 백키가 먹지 않았다. */
     var cur = key();
-    if (cur === 'news' || cur === 'cm' || cur === 'modal' || cur === 'sheet') {
+    if (cur === 'news' || cur === 'cm' || cur === 'modal' || cur === 'sheet' ||
+        cur === 'comic' || cur === 'comic:card') {
       arm();
       goTo(cur);
       settleHome();
@@ -44760,6 +44771,8 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v898.js?v=898a"></script>
 <!-- v9.00 — 정현호 님(이비 경유) 요청 17건 한 번에: 데일리 무대 줌 상한 · 믹스 멈춤 대비 · 🎧 플레이어 첫 재생 원키/끊김 · 컬러 모드 시트 2열 · 캐릭터 팔·손끝 · 홈 듀엣 춤 · 아리 카드 목 · 소울/연희 누끼 · 만화 카드 완독 ✓ · 발성 결과 슬림 · 데일리 리듬 3·4·5 = LP 훈련소 바로 · 리듬 결과 진행 바 · 시범 4박 카운트 · 킥·스네어 실제 드럼 · 화음 3 코드 세로 · 멜리즈마 설명 정리 · 특허 발성 깜빡임 -->
 <link rel="stylesheet" href="css/v900.css?v=900a">
+<!-- v9.01 — 정현호 님 실기기 제보(12/14): 🎤 아리 선택 카드 «목 위 잘림»(v8.89 키 균형 확대가 미리보기까지 잡던 것) · 📰 신문 지면 제호·제목 잉크색(worldpop-newspaper.css) · 📚 만화=뒤로가기 한 번에 닫기/paint 마다 쌓이던 스와이프(+2·+3컷)/영어 제거 -->
+<link rel="stylesheet" href="css/v901.css?v=901a">
 <script src="js/v900.js?v=900a" defer></script>
 <script>
 /* v8.95 — 화음 쌓기: 재생 중인 버튼이 스스로 ⏹ 정지로 바뀐다 (상단·단계별 정지 버튼은 숨김) */

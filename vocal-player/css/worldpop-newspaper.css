@@ -325,3 +325,42 @@
   position: absolute; width: 1px; height: 1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
+
+/* ==========================================================================
+   v9.01 — 지면 위 글자는 어떤 테마에서도 '잉크색'
+   · 어두운 테마의 전역 제목 색이 이 지면까지 새어 들어와 제호·기사 제목이
+     거의 흰색(그래피티 #fbf6ec)으로 사라졌다 (정현호 님 제보).
+     예) css/v896.css `html[data-grf="1"] h1,html[data-grf="1"] h2{color:#fbf6ec}`
+         index.html 연구실 VIP 패치 `html[data-theme="vip"]:not(#vh817) h1{color:#f6e7bf}`
+   · 크림색 종이(--yhnp-paper) 위에서는 다크 잉크(#1b140d)로 못 박는다.
+     .yhnp-paper .yhnp-name 처럼 클래스를 두 번 걸어(0,2,0) 위 규칙보다 세게 둔다.
+   ========================================================================== */
+.yhnp-paper {
+  color: #1b140d !important;
+}
+.yhnp-paper .yhnp-name,
+.yhnp-paper .yhnp-headline {
+  color: #1b140d !important;
+  -webkit-text-fill-color: #1b140d !important;
+  text-shadow: none !important;
+}
+/* 부제·바이라인·머리글 같은 보조 글자는 한 단계 옅은 잉크 */
+.yhnp-paper .yhnp-tagline,
+.yhnp-paper .yhnp-deck,
+.yhnp-paper .yhnp-byline,
+.yhnp-paper .yhnp-meta-row,
+.yhnp-paper .yhnp-date-small,
+.yhnp-paper .yhnp-credit,
+.yhnp-paper .yhnp-foot,
+.yhnp-paper .yhnp-source-v,
+.yhnp-paper .yhnp-listen h4 {
+  color: #3f3021 !important;
+  -webkit-text-fill-color: #3f3021 !important;
+}
+/* 본문·인용 — 상속이 아니라 직접 지정해 테마의 밝은 본문색도 막는다 */
+.yhnp-paper .yhnp-body,
+.yhnp-paper .yhnp-body p,
+.yhnp-paper .yhnp-quote {
+  color: #1b140d !important;
+  -webkit-text-fill-color: #1b140d !important;
+}
