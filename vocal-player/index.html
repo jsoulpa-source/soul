@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rubik+Spray+Paint&family=Bungee&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v8.99-2026-12-13-chunky-comic-notes-r2">
+<meta name="build" content="v9.00-2026-12-14-jeonghyeonho-17">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <meta name="mobile-web-app-capable" content="yes">
@@ -7929,7 +7929,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 </style>
 <script src="audio/singer-clips.js"></script>
 <script src="js/v845-real.js?v=858"></script>
-<script src="js/v846.js?v=876e"></script>
+<script src="js/v846.js?v=900a"></script>
 <script src="js/v850.js?v=850"></script>
 <script src="js/v854.js?v=854"></script>
 <script src="js/v855.js?v=855"></script>
@@ -10540,7 +10540,27 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     ensureCtx() {
       if (this.ctx) return this.ctx;
       const AC = window.AudioContext || window.webkitAudioContext;
+      /* v9.00 — 정현호 님(이어폰·에어팟 연결 시 첫 재생만 키가 높고 끊김):
+         sampleRate 를 박아 넣으면 기기·블루투스가 실제로 도는 레이트와 어긍나
+         첫 버퍼가 밀리며 피치·끊김으로 들린다 → 기기 네이티브 레이트를 그대로 쓴다.
+         (여기서 sampleRate 를 지정하지 않는 것이 핵심이다) */
       this.ctx = new AC({ latencyHint: 'interactive' });
+      /* 블루투스·이어폰이 늦게 붙어 출력 레이트가 바뀌면 ctx 가 멈추기도 한다 → 바로 깨운다 */
+      try {
+        const self = this;
+        this.ctx.onstatechange = function () {
+          if (!self.ctx) return;
+          if (self.ctx.state === 'suspended' && self.playing) {
+            self.ctx.resume().then(function () { try { self.resetPipe(self.pos); } catch (e) { /* noop */ } }).catch(function () { /* noop */ });
+          }
+        };
+        if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+          navigator.mediaDevices.addEventListener('devicechange', function () {
+            if (!self.ctx || self.ctx.state === 'running') return;
+            self.ctx.resume().catch(function () { /* noop */ });
+          });
+        }
+      } catch (e) { /* noop */ }
       this.gain = this.ctx.createGain();
       this.gain.gain.value = 1;
       /* v7.4 — 안드로이드·에어팟 하드웨어 버튼이 먹도록:
@@ -10595,6 +10615,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       this.monoLike = detectMonoLike(buffer);
       this.setVocalMode(this.vocalMode, this.monoLike, 0);
       this.st = new ST.SoundTouch();
+      /* v9.00 — SoundTouch 는 태어날 때 44.1kHz 를 전제로 창 길이를 잡는다.
+         48kHz 기기(에어팟 등)에서 그대로 돌리면 스트레치 창이 어긍나 첫 재생이
+         높은 키·끊김으로 들린다 → 실제 ctx 레이트로 다시 잡아 준다. */
+      try {
+        if (this.st.stretch && this.st.stretch.setParameters) {
+          this.st.stretch.setParameters(this.ctx.sampleRate, 0, 0, 8);
+        }
+      } catch (e) { /* noop */ }
       this.source = new ST.WebAudioBufferSource(buffer);
       this.filter = new ST.SimpleFilter(this.source, this.st);
       this.applyTempoPitch();
@@ -10675,11 +10703,24 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
     play() {
       this.ensureCtx();
-      if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
-      if (this.gain) this.gain.gain.value = 1;    // v5.3 — hardStop 으로 닫아 둔 소리를 되살린다
-      /* v8.34 — 첫 재생에 키·속도가 안 먹던 문제: 시작 순간 한 번 더 맞춘다 */
-      try { this.applyTempoPitch(); } catch (e) { /* noop */ }
-      this.playing = true;
+      /* v9.00 — 블루투스(에어팟) 연결 직후 첫 재생: ctx 가 잠들어 있는 채로 파이프라인을 돌리면
+         첫 블록이 엉켜 키가 높고 끊긴다. 「resume() 가 끝난 뒤」에 소스를 시작한다. */
+      var self = this;
+      var start = function () {
+        if (self.gain) self.gain.gain.value = 1;    // v5.3 — hardStop 으로 닫아 둔 소리를 되살린다
+        try { self.applyTempoPitch(); } catch (e) { /* noop */ }
+        /* v9.00 — 딜레이 라인의 첫 잔여물(prevSample·slopeCount)을 지우고 시작 */
+        try { self.resetPipe(self.pos); } catch (e) { /* noop */ }
+        self.warm = 2;                               // 첫 두 블록은 파이프라인 채우기용(소리 내보내지 않음)
+        self.playing = true;
+      };
+      if (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted') {
+        this.playing = false;
+        var p = this.ctx.resume();
+        if (p && p.then) p.then(start).catch(start); else start();
+        return;
+      }
+      start();
     },
     pause() { this.playing = false; },
     stop() { this.playing = false; this.pN = 0; },
@@ -10741,7 +10782,26 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       const outR = e.outputBuffer.getChannelData(1);
       const n = outL.length;
       if (!this.playing || !this.filter) { outL.fill(0); outR.fill(0); return; }
-      this._pull(n);
+      /* v9.00 — 첫 재생 워밍업: 파이프라인이 빈 상태에서 첫 블록을 그대로 내보내면
+         딜레이 라인의 잔여물이 섞여 '키가 높고 끊기는' 소리가 난다.
+         두 블록은 버리고(무음), 그 뒤부터 정상 블록을 내보낸다. */
+      if (this.warm > 0) {
+        /* 원키·원속도(바이패스)면 건너뛸 것이 없다 — 바로 재생 */
+        if (this.key === 0 && Math.abs(this.speed - 1) < 1e-6) {
+          this.warm = 0;
+        } else {
+          this.warm--;
+          this.pN = 0;
+          try { this._pull(n); } catch (err) { /* noop */ }
+          this.pN = 0;
+          outL.fill(0); outR.fill(0);
+          return;
+        }
+      }
+      /* v9.00 — 언더런 방지: 한 블록을 딱 맞춰 뽑는 대신 3블록 앞을 미리 채워 둔다.
+         블루투스처럼 출력 버퍼가 늘어나는 기기에서 중간중간 '뚝' 끊기는 소리를 흡수한다. */
+      const target = n * 3;
+      this._pull(Math.max(n, target - this.pN));
       const take = Math.min(n, this.pN);
       if (take > 0) {
         outL.set(this.pL.subarray(0, take));
@@ -16864,8 +16924,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       <!-- v8.95 — 상행/하행 버튼 2개는 아예 삭제 (정현호 님 정정). 「차례로 쌓기 · 동시에 울리기」 둘만 남긴다.
            쌓는 방향은 기본값(상행) 그대로 — 아래 두 버튼이 그 방향으로 울린다. -->
       <div class="hx-row r2">
-        <button class="hx-btn" id="hxP3Arp" type="button">▶ 차례로 쌓기</button>
-        <button class="hx-btn primary" id="hxP3All" type="button">▶ 동시에 울리기</button>
+        <button class="hx-btn" id="hxP3Arp" type="button">🎵 아르페지오 듣기</button>
+        <button class="hx-btn primary" id="hxP3All" type="button">▶ 한 번만 듣기</button>
+      </div>
+      <!-- v9.00 — 정현호 님: 하단 빈 공간 대신 「전위 연주 코드 듣기」를 더한다 (3가지로 듣기) -->
+      <div class="hx-row r1">
+        <button class="hx-btn" id="hxP3Inv" type="button">🔄 전위 연주 코드 듣기</button>
       </div>
       <!-- v8.95 — 「지금 코드: C Major (1·3·5)」 중복 상태 바 삭제 (꾹 누른 안내만 잠깐 뜬다) -->
       <div class="hx-fb hx-fb-quiet" id="hxP3Fb"></div>
@@ -18180,6 +18244,26 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     mids.forEach(m => ep(m, t, 1.5, 0.95));
     pad(mids, t, 1.5, 0.85);
     setFb('#hxP3Fb', nm(H.root) + ' ' + CHORDS[H.chord].label + ' 동시에 — <b>' + mids.map(nm).join(' · ') + '</b>');
+  }
+  /* v9.00 — 전위 연주 코드 듣기: 근음을 한 옥타브 올려 1전위로 울리고, 원래 자리와 번갈아 들려 준다 */
+  function p3Inv() {
+    const mids = chordMidis(H.root, H.chord, H.voices);
+    if (!mids.length) { setFb('#hxP3Fb', '구성음을 하나 이상 켜 주세요', 'warn'); return; }
+    const c = ctxOn(); if (!c) return;
+    clearSeq();
+    const inv = mids.slice(1).concat([mids[0] + 12]).sort((a, b) => a - b);   /* 1전위 */
+    const t0 = c.currentTime + 0.06;
+    const seq = [{ m: mids, t: t0, tx: '기본' }, { m: inv, t: t0 + 1.5, tx: '1전위' }];
+    seqBadges('#hxSeq3', seq.map(x => ({ txt: x.tx + ' 위치' })));
+    seq.forEach((x, i) => {
+      SEQ_T.push(setTimeout(() => { flashSeq($('#hxSeq3'), i); }, Math.max(0, (x.t - c.currentTime) * 1000)));
+      x.m.forEach(m => ep(m, x.t, 1.3, 0.92));
+      pad(x.m, x.t, 1.3, 0.8);
+    });
+    SEQ_T.push(setTimeout(() => flashSeq($('#hxSeq3'), -1), 3200));
+    setFb('#hxP3Fb', nm(H.root) + ' ' + CHORDS[H.chord].label +
+      ' 전위 연주 — 기본 <b>' + mids.map(nm).join(' · ') + '</b> → 1전위 <b>' + inv.map(nm).join(' · ') + '</b>');
+    try { if (window.YH_SFX) window.YH_SFX.play('tap'); } catch (e) { /* noop */ }
   }
 
   /* ---------------- 5단계 · ✨ 멜리즈마 ---------------- */
@@ -19685,6 +19769,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }));
     on('#hxP3Arp', 'click', () => p3Arp());
     on('#hxP3All', 'click', p3All);
+    on('#hxP3Inv', 'click', p3Inv);
 
     /* 다음 단계 */
     $$('[data-next]').forEach(b => b.addEventListener('click', () => setStep(+b.dataset.next)));
@@ -28140,6 +28225,41 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<p class="pg-why"><b>왜 이 장르?</b> ' + patBlurb(q) + '</p>' +
       '</div>';
   }
+  /* v9.00 — 정현호 님: 「다시 듣기 할 때 킥·스네어·하이햇 그림 위를 박자에 맞춰 좌→우로 바가 지나가면
+     정확히 눈에 보여서 좋겠다」 — 그리드 위를 지나가는 진행 바 */
+  var PAT_SCAN = { raf: 0 };
+  function patScanRun(c, t0, dur) {
+    if (PAT_SCAN.raf) cancelAnimationFrame(PAT_SCAN.raf);
+    var hosts = Array.prototype.slice.call(document.querySelectorAll('#dlV9Body .pg, .qfb .pg'));
+    var bars = [];
+    hosts.forEach(function (pg) {
+      var grid = pg.querySelector('.pg-grid');
+      if (!grid) return;
+      var s = pg.querySelector('.pg-scan');
+      if (!s) { s = document.createElement('i'); s.className = 'pg-scan'; pg.appendChild(s); }
+      var pr = pg.getBoundingClientRect(), gr = grid.getBoundingClientRect();
+      if (gr.width < 10) return;
+      bars.push({ el: s, left: gr.left - pr.left, width: gr.width, top: gr.top - pr.top, height: gr.height });
+    });
+    if (!bars.length) return;
+    bars.forEach(function (b) {
+      b.el.style.top = b.top + 'px';
+      b.el.style.height = b.height + 'px';
+      b.el.classList.add('on');
+    });
+    var tick = function () {
+      var p = (c.currentTime - t0) / dur;
+      if (p < 0) p = 0;
+      if (p >= 1) {
+        bars.forEach(function (b) { b.el.classList.remove('on'); });
+        PAT_SCAN.raf = 0;
+        return;
+      }
+      bars.forEach(function (b) { b.el.style.left = (b.left + b.width * p).toFixed(1) + 'px'; });
+      PAT_SCAN.raf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
   function patSolo(q, who) {
     var c = actx(); if (!c || !q || !q.pat) return;
     var step = 60 / q.pat.bpm / 4, t0 = c.currentTime + 0.08;
@@ -28151,6 +28271,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         arr.forEach(function (s) { drumHit(id, barT + s * step, id === 'hat' ? 0.7 : 0.95); });
       });
     }
+    /* 두 마디(32칸)를 지나가는 진행 바 */
+    try { patScanRun(c, t0, step * 32); } catch (e) { /* noop */ }
   }
 
   function usesListenScore(q) {
@@ -28936,8 +29058,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (hb) hb.innerHTML = ok ? '좋아요 — 다음으로!' : (retry ? '이 문제는 뒤에서 한 번 더 나와요.' : '괜찮아요 — 다음으로.');
     var body_ = $('#dlV9Body .qz') || $('#dlV9Body');
     var isChordQ = !!(q && q.axis === 'chord');   /* v8.94 — 화음 답지는 슬림하게 (정현호 님 요청) */
+    /* v9.00 — 발성 결과도 슬림하게: 위 「✓ 닮았어요! +85점」을 크게, 비교 버튼 4개는 뺀다 */
+    var isVoiceRes = !!(q && q.axis === 'voice' && /^(singer|real|note)$/.test(q.type || ''));
     var card = document.createElement('div');
-    card.className = 'qfb ' + (ok ? 'ok' : 'no') + (isChordQ ? ' q894-slim' : '');
+    card.className = 'qfb ' + (ok ? 'ok' : 'no') + (isVoiceRes ? ' q900-vslim' : '') + (isChordQ ? ' q894-slim' : '');
     card.innerHTML = '<div class="qfb-h">' +
       (ok ? faceTag('smile', (q && q.sid) || '', 'qfb-face', '') : '') +
       '<b>' + (ok ? '✓ ' : '✗ ') + title + '</b><span>' +
@@ -28952,7 +29076,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (paper.innerHTML && !isChordQ) card.appendChild(paper);
     /* L1~L2 암기법 + 비교 청취 — v8.94 화음은 「이론 한 장」·「보기 하나씩 다시 듣기」로 충분 */
     var cmp = null;
-    if (cmpApplies(q) && !isChordQ) {
+    if (cmpApplies(q) && !isChordQ && !isVoiceRes) {
       cmp = document.createElement('div');
       cmp.className = 'qcmp';
       cmp.innerHTML = cmpHtml(q);
@@ -28963,8 +29087,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     acts.className = 'qfb-acts';
     /* v8.55 — 세계관 퀴즈는 소리가 없는 문제라 '다시 듣기'·'즐겨찾기'가 필요 없다 */
     var isWorld = !!(q && (q.axis === 'world' || q.type === 'wquiz' || q.type === 'world'));
+    /* v9.00 — 리듬 답지에는 이미 카드 안에 「🔊 패턴 전체 다시 듣기」가 있다.
+       같은 기능 버튼을 둘 두지 않고, 카드 안 하나만 남긴다 (정현호 님). */
+    var hasPatListen = !!(q && q.axis === 'rhythm' && q.pat);
     acts.innerHTML = '<button class="qfb-theory" type="button">📖 이론 한 장</button>' +
-      (isWorld ? '' : '<button class="qfb-listen" type="button">🔊 다시 듣기</button>') +
+      ((isWorld || hasPatListen) ? '' : '<button class="qfb-listen" type="button">🔊 다시 듣기</button>') +
       '<button class="qfb-go qfb-next" type="button">' + (ok && !Q.queue.length ? '결과 보기 →' : '다음 문제 →') + '</button>';
     card.appendChild(acts);
     var sub = document.createElement('div');
@@ -29499,8 +29626,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var rs = judgeSingerAcc(q, med, db, ratios);
       var mixTx = ratios ? ratios.map(function (x) { return Math.round(x); }).join(' : ') : '—';
       var tgt = (q.sh || (q.stage && q.stage.sh) || [25, 25, 25, 25]).map(function (v) { return Math.round(v); }).join(' : ');
+      /* v9.00 — 정현호 님: 「가수 비중 … vs 내 소리 …」 줄은 위 표와 같은 말이라 뺀다 */
       answerAcc(q, rs.acc, rs.acc >= 60 ? '닮았어요!' : '조금 더',
-        '가수 비중 <b>' + tgt + '</b> vs 내 소리 <b>' + mixTx + '</b><br>' +
         '공명 닮은 정도 <b>' + rs.mix + '</b> · 성량 <b>' + dbText(rs.db) + '</b> (' + rs.dbs + ') — 종합 <b>' + rs.acc + '</b>.' +
         /* v8.30 — 4동굴 유사도 % + 처방 (목표 = 그 가수·그 단계의 비중) */
         vrcHtml(q, ratios, db, rs.acc), rs.acc < 50 && q.tries < 1);
@@ -30089,10 +30216,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.34 — 데일리 캐릭터 줌(버튼·핀치) + 이미지 페이드인 */
     (function () {
       var ZK = 'yhDailyZoom';
+      /* v9.00 — 정현호 님: 「＋를 계속 누르면 요일 바·상단 버튼을 가릴 만큼 커진다」
+         → 상한을 낮춰 무대(발끝~머리끝) 안에만 머물게 한다. 0.92×H 가 기준이라 1.08 이면
+         실루엣 높이가 무대 높이와 거의 같아진다(더 키우면 머리·발이 잘린다). */
+      var ZMAX = 1.08, ZMIN = 0.8;
       var z = 1;
-      try { z = Math.min(1.6, Math.max(0.8, +localStorage.getItem(ZK) || 1)); } catch (e) { z = 1; }
+      try { z = Math.min(ZMAX, Math.max(ZMIN, +localStorage.getItem(ZK) || 1)); } catch (e) { z = 1; }
       var apply = function (v) {
-        z = Math.min(1.6, Math.max(0.8, Math.round(v * 100) / 100));
+        z = Math.min(ZMAX, Math.max(ZMIN, Math.round(v * 100) / 100));
         var host = $('#dailyRoot'); if (host) host.style.setProperty('--dlz', z);
         try { localStorage.setItem(ZK, String(z)); } catch (e) { /* noop */ }
       };
@@ -30924,9 +31055,19 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* 패드 터치 = 진짜 드럼 소리 (뿅뿅 UI 탭음 대신) */
   var _v885TapHit = tapHit;
   tapHit = function (laneIdx) {
+    /* v9.00 — 정현호 님: 「킥·스네어 패드를 눌렀을 때 각자 제 소리가 나야 한다. 뿅뿅 말고」
+       · 예시(데모)·카운트 중에 눌러도 그 자리에서 소리가 난다(연주 느낌)
+       · 소리는 앱의 드럼 엔진(VP.rhythm.tapHit)으로 — 킥은 킥, 스네어는 스네어 */
+    var lane0 = null;
+    try { lane0 = tapLanes(TAP.q)[laneIdx] || null; } catch (e) { lane0 = null; }
+    if (lane0) {
+      try {
+        if (window.VP && VP.rhythm && VP.rhythm.tapHit) VP.rhythm.tapHit(lane0, 1.25);
+        else { actx(); drumHit(lane0, null, 1.0); }
+      } catch (e) { /* noop */ }
+    }
     if (!TAP.live || TAP.demo) return;
-    var lane = tapLanes(TAP.q)[laneIdx] || 'kick';
-    try { actx(); drumHit(lane, null, 0.95); } catch (e) { /* noop */ }
+    var lane = lane0 || 'kick';
     _v885TapHit(laneIdx);
     var jd = $('#qzJudge');
     if (jd && /PERFECT/.test(jd.textContent || '')) {
@@ -37225,7 +37366,19 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     let f = $('#labFrame');
     if (!f){ f = document.createElement('iframe'); f.id = 'labFrame'; f.title = 'VIP 비밀 발성 연구실'; f.setAttribute('allow', 'microphone; autoplay'); w.appendChild(f); f.src = 'about:blank'; f.textContent = ''; }
     if (f.isConnected === false) w.appendChild(f);
+    /* v9.00 — 정현호 님: 홈에서 「특허 발성」을 누르면 다른 화면이 잠깐 보였다.
+       iframe 은 2.5MB 짜리 연구실 화면을 그리는 동안 흰 관이 먼저 나온다.
+       → 관 바탕을 연구실 색으로 깔고, 다 그려진(load) 뒤에 살짝 페이드인한다. */
+    f.style.background = '#0b0916';
+    f.style.opacity = '0';
+    f.style.transition = 'opacity .18s ease';
+    var reveal = function () { f.style.opacity = '1'; };
+    try { f.removeEventListener('load', f.__v900reveal); } catch (e) { /* noop */ }
+    f.__v900reveal = reveal;
+    f.addEventListener('load', reveal, { once: true });
     f.srcdoc = html;
+    clearTimeout(window.__labRevealT);
+    window.__labRevealT = setTimeout(reveal, 1100);   /* 혹시 load 가 안 와도 1.1초 뒤엔 보여 준다 */
     w.classList.add('on');
     document.body.style.overflow = 'hidden';
     /* v8.17 — 뒤로가기 한 번이면 연구실이 닫힌다 */
@@ -40499,9 +40652,11 @@ document.addEventListener('click', function (e) {
     var n = activeStep();
     var st = STEP[n] || STEP[1];
     /* v8.43 — 비브라토는 화음 개념 카드(COMMON)를 붙이지 않는다 */
+    /* v9.00 — 정현호 님: 멜리즈마 설명에도 화음 이야기(화음은… · 화음 한눈에…)를 붙일 이유가 없다 */
+    var skipCommon = (n === 5 || n === 6);
     window.YHModal.open({
       title: n === 6 ? '📖 자세히 — 비브라토(일명 바이브레이션) 연습법' : '📖 자세히 — ' + st.name,
-      body: st.body + (n === 6 ? '' : COMMON),
+      body: st.body + (skipCommon ? '' : COMMON),
       ok: '✅ OK',
       cls: 'bounce'
     });
@@ -41878,7 +42033,6 @@ body:not(.cm-on-home) .g-theme{display:none !important}
       '<button class="cm-x" id="cmX" type="button" aria-label="닫기">✕</button></div>' +
       '<p class="cm-sub">마음에 드는 색을 한 번 누르면 바로 바뀌어요</p>' +
       '<div class="cm-grid" id="cmGrid">' + dots + '</div>' +
-      '<div class="cm-now"><b id="cmNowNm">미드나잇 퍼플</b><span id="cmNowDs"></span></div>' +
       '</div>';
     document.body.appendChild(el);
 
@@ -43405,8 +43559,8 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 
 <!-- ===================== v8.35 · 읽을거리 · 신문 · 심화 리듬 (동작) ===================== -->
 <script src="js/worldpop-newspaper.js"></script>
-<script src="js/v836.js?v=866a"></script>
-<script src="js/v838.js?v=878a"></script>
+<script src="js/v836.js?v=900a"></script>
+<script src="js/v838.js?v=900a"></script>
 <script src="js/v844.js"></script>
 <script>
 /* =====================================================================
@@ -44585,7 +44739,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v889.js?v=889a"></script>
 <!-- v8.90 — 💿 랩 박자 훈련소 «그래피티 LP» (신문지 악보 · 회전 LP·바늘 · 음표 밑 마커 · 2연속 성공 · 비트 ON/OFF · 스크래치 타격음) -->
 <link rel="stylesheet" href="css/v890.css?v=890c">
-<script src="js/v890.js?v=899a"></script><!-- v8.99 — 🎶 94개 리듬 악보 «두툼 손그림 코믹» 음표·쉼표 (민정 님 승인 v2 시안 · notes.py 파라메트릭 생성기 이식) -->
+<script src="js/v890.js?v=900a"></script><!-- v8.99 — 🎶 94개 리듬 악보 «두툼 손그림 코믹» 음표·쉼표 (민정 님 승인 v2 시안 · notes.py 파라메트릭 생성기 이식) -->
 <!-- v8.91 — 🎤 리듬 완료 에이스 «Nailed the pocket!» 풀 화면 엔딩(「오늘도 끝!」음성·폭죽은 리듬에서 제외) · 🥁 LP 회전 눈금선 ON/OFF · 📚 데일리 상단 중복 줄 제거·무대 확대 · 🎥 카메라 「가까이·무대 전체」만 · 🎛️ 자유 연습실 「랩 박자→박자」 -->
 <link rel="stylesheet" href="css/v891.css?v=895a">
 <script src="js/v891.js?v=895a"></script>
@@ -44604,6 +44758,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.98 — 🎤 캐릭터 키 통일·잘림 0 (아리·나나세·쿼카 리아·눈쿼카·소울·루미 / 홈·프로필·데일리 · 무대 전체·가까이) · 🎨 그래피티 모드 가독성·타이틀 -->
 <link rel="stylesheet" href="css/v898.css?v=898a">
 <script src="js/v898.js?v=898a"></script>
+<!-- v9.00 — 정현호 님(이비 경유) 요청 17건 한 번에: 데일리 무대 줌 상한 · 믹스 멈춤 대비 · 🎧 플레이어 첫 재생 원키/끊김 · 컬러 모드 시트 2열 · 캐릭터 팔·손끝 · 홈 듀엣 춤 · 아리 카드 목 · 소울/연희 누끼 · 만화 카드 완독 ✓ · 발성 결과 슬림 · 데일리 리듬 3·4·5 = LP 훈련소 바로 · 리듬 결과 진행 바 · 시범 4박 카운트 · 킥·스네어 실제 드럼 · 화음 3 코드 세로 · 멜리즈마 설명 정리 · 특허 발성 깜빡임 -->
+<link rel="stylesheet" href="css/v900.css?v=900a">
+<script src="js/v900.js?v=900a" defer></script>
 <script>
 /* v8.95 — 화음 쌓기: 재생 중인 버튼이 스스로 ⏹ 정지로 바뀐다 (상단·단계별 정지 버튼은 숨김) */
 (function () {

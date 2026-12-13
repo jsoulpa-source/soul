@@ -1266,7 +1266,11 @@
     /* v8.92 — 1·2·3·Come on! 카운트 음성 대신 「Drop the beat!」 인트로 → 바로 👂 듣기 */
     dropWarm();
     G.dropDone = false;
-    G.listenStart = G.countStart + dropDur() + 0.10;
+    /* v9.00 — 정현호 님: 시범을 보여 주기 전에 「딱·딱·딱·딱」(4박) 카운트가 먼저 나야
+       우리 턴이 언제 오는지 안다. 드롭 인트로 → 4박 카운트 → 시범 → 내 턴. */
+    G.clickStart = G.countStart + dropDur() + 0.06;
+    G.clicksDone = false;
+    G.listenStart = G.clickStart + 4 * G.spb + 0.06;
     G.tapStart = G.listenStart + G.bars * 4 * G.spb;
     G.endTime = G.tapStart + G.bars * 4 * G.spb;
     G.bar = 0;
@@ -1437,6 +1441,16 @@
     G.goT = setTimeout(function () { var x = $('#g90Go'); if (x && !x.classList.contains('on')) x.hidden = true; }, 220);
   }
 
+  /* ---- v9.00 — 시범 전 4박 카운트 «딱» (나무 막대소리) ---- */
+  function countClick(t, accent) {
+    if (!A.ctx) return;
+    var out = A.beat || A.master || A.ctx.destination;
+    try {
+      osc('square', accent ? 1760 : 1230, t, 0.045, accent ? 0.5 : 0.36, out, accent ? 900 : 700);
+      noiseHit(t, 0.018, 'highpass', 3200, 1.1, 0.10, out);
+    } catch (e) { /* noop */ }
+  }
+
   function dispatch() {
     if (!G.open || !A.ctx) return;
     var now = A.ctx.currentTime;
@@ -1457,6 +1471,11 @@
       G.dropDone = true;
       try { playDrop(G.countStart); } catch (e) { /* noop */ }
     }
+    /* v9.00 — 시범 전 4박 카운트 (딱·딱·딱·딱) */
+    if (!G.clicksDone && G.clickStart && now >= G.clickStart - 0.16) {
+      G.clicksDone = true;
+      for (var ci = 0; ci < 4; ci++) countClick(G.clickStart + ci * G.spb, ci === 0);
+    }
     /* 듣기 가이드 */
     guard = 0;
     while (guard++ < 64) {
@@ -1476,8 +1495,15 @@
     if (t < G.listenStart) {
       gridPhaseSet('count');
       gridCount(t);
-      setPhase('count', '🎤 Drop the beat!', 'count');
-      capText('Drop the beat!', '이번에 칠 리듬을 미리 봐 두세요');
+      /* v9.00 — 드롭 인트로 → 4박 카운트(4·3·2·1) 표시 */
+      if (G.clickStart && t >= G.clickStart - 0.02) {
+        var beatN = Math.max(1, Math.min(4, Math.floor((t - G.clickStart) / G.spb) + 1));
+        setPhase('count', '🎧 4박 카운트 ' + new Array(4).fill('○').map(function (_, i) { return i < beatN ? '●' : '○'; }).join(''), 'count');
+        capText('딱 · 딱 · 딱 · 딱', '네 박자 카운트 뒤에 시범이 시작돼요');
+      } else {
+        setPhase('count', '🎤 Drop the beat!', 'count');
+        capText('Drop the beat!', '이번에 칠 리듬을 미리 봐 두세요');
+      }
       hideCursor();
       G.dispBar = 0;
     } else if (t < G.tapStart) {
