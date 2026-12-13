@@ -14,9 +14,10 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------------------------------------------- 모션 영상 목록 */
+  /* v9.02 — roa2 · quokkaf · snowquokka 는 새 누끼 그림으로 교체되어 루프 영상을 쓰지 않는다
+     (목록에서 빼면 그림 + CSS 모션으로 남는다) */
   var HAS_BOTH = ['ace', 'boygroup', 'crt', 'dokkaebi', 'ebi', 'eden', 'girlgroup', 'guitar', 'gumiho',
-    'marcus', 'mask', 'miko', 'nagi', 'nova', 'quokka', 'quokkaf', 'ren', 'roa', 'roa2', 'seoyeon',
-    'snowquokka', 'sera'];
+    'marcus', 'mask', 'miko', 'nagi', 'nova', 'quokka', 'ren', 'roa', 'seoyeon', 'sera'];
   var HAS_WEBM_ONLY = ['fred', 'julian', 'leo', 'noah', 'soul'];
   function idOf(img) {
     var src = (img && (img.getAttribute('src') || img.getAttribute('data-src') || '')) || '';

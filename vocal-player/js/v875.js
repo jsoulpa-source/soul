@@ -40,7 +40,7 @@
   }
 
   /* 바뀐 그림만 새 주소로 (v8.75 — 아리 누끼 6장) */
-  var IMG_V = { mask: '871', roa2: '875' };
+  var IMG_V = { mask: '871', roa2: '902', snowquokka: '902', quokkaf: '902' };
   function faceImg(id) {
     return 'img/singers/' + id + '-smile.webp' + (IMG_V[id] ? '?v=' + IMG_V[id] : '?v=870');
   }

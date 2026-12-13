@@ -29,7 +29,7 @@
     DONE_AT = now;
     try {
       if (!DONE_AUD) {
-        DONE_AUD = new Audio('audio/alldone.mp3');
+        DONE_AUD = new Audio('audio/alldone.mp3?v=902');   /* v9.02 — 뒤쪽 잡음 제거본 */
         DONE_AUD.preload = 'auto';
         DONE_AUD.volume = 1;
       }
