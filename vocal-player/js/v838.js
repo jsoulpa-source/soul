@@ -112,7 +112,9 @@
   function makeVideo(id, slot) {
     if (!LOOP[id] || failed[id] || reduced()) return;
     if (!visible(slot.parentNode)) return;
-    if (document.documentElement.getAttribute('data-theme') === 'light') return;
+    /* v9.00 — 아이보리·코냑 같은 밝은 테마에서도 듀엣은 «춰야» 한다.
+       전에는 라이트 테마면 영상을 아예 안 붙여서, 키만 커진 정지 그림 두 개가 서 있었다
+       (정현호 님: "아리·루미가춤을 안 추고 정지해 있어"). 알파 영상은 테마와 상관 없다. */
     var v = document.createElement('video');
     v.className = 'pf-loopvid alpha';
     v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;

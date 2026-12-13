@@ -104,9 +104,31 @@
       '<span class="mc-e-tx"><b>음악 역사 연재 만화</b>' +
       '<span>' + esc(shortTitle(ep)) + '</span>' +
       '<em>' + esc(se.title_ko || '시리즈 1') + ' · ' + (ep.no || 1) + '/' + (se.plan_total || 16) + '화</em></span>' +
+      /* v9.00 — 정현호 님: 그 화를 다 읽고 「완료」를 누르면 카드 아래쪽에 ✓ 완독 표시 */
+      '<i class="mc-e-done" aria-label="완독">✓ 완독</i>' +
       '<span class="mc-e-go">읽기 ›</span>';
+    markDone(b, ep);
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(latestIdx()); });
     return b;
+  }
+  /* 그 화를 다 읽었거나 「완료」를 눌렀으면 카드에 완독 표시 */
+  function isEpDone(ep) {
+    if (!ep) return false;
+    try {
+      ensurePaidField();
+      return (+S.paid[ep.id] || 0) > 0 || !!(S.done && S.done[ep.id]);
+    } catch (e) { return false; }
+  }
+  function markDone(btn, ep) {
+    if (!btn) return;
+    btn.classList.toggle('is-done', isEpDone(ep));
+  }
+  function paintDone() {
+    var ep = eps()[latestIdx()];
+    ['mcEntryRead', 'mcEntryHome'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) markDone(b, ep);
+    });
   }
   function mkBand() {
     var ep = eps()[latestIdx()]; if (!ep) return null;
@@ -341,7 +363,7 @@
     S.seen[ep.id] = S.seen[ep.id] || [];
     if (S.seen[ep.id].indexOf(i) < 0) { S.seen[ep.id].push(i); saveS(); }
     var allSeen = (S.seen[ep.id].length >= ps.length);
-    if (allSeen && !S.done[ep.id]) { S.done[ep.id] = true; saveS(); }
+    if (allSeen && !S.done[ep.id]) { S.done[ep.id] = true; saveS(); try { paintDone(); } catch (err) { /* noop */ } }
     var dots = ps.map(function (_, n) { return '<i class="' + (n === i ? 'on' : '') + '"></i>'; }).join('');
     return '' +
       '<div class="mc-panel">' +
@@ -566,6 +588,7 @@
         paint();
         var box = MASK && MASK.querySelector('.mc-done.on .mc-done-tx');
         if (box && n > 0) box.classList.add('pop');
+        try { paintDone(); } catch (err) { /* noop */ }
         /* v8.50 — 캐릭터 동그라미 대신 YH STUDIO 폭죽 점수 획득 연출 */
         if (n > 0 && window.YHAward && window.YHAward.play) {
           window.YHAward.play({

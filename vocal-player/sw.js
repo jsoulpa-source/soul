@@ -1,4 +1,10 @@
-/* 연호 스튜디오 — 서비스워커 (v8.99 · 🎶 94개 리듬 악보 «두툼 손그림 코믹» 음표·쉼표로 전면 교체(민정 님 승인 v2 시안) — 굵은 기둥·꼬리·빔 일체형 실루엣 + 묵직한 블랙 외곽선 + 왼쪽 아래 3D 입체 그림자 + 두꺼운 테두리 링 머리 + 크림 하이라이트 + 8° 그루브)
+/* 연호 스튜디오 — 서비스워커 (v9.00 · 2026-12-14 — 정현호 님(이비 경유) 요청 17건 반영)
+   ① 데일리 무대 + 줌 상한 · ② 믹스 「⏹ 멈췄어요」 다크 대비 · ③ 🎧 블루투스 첫 재생 원키·끊김 수정
+   · ④ 컬러 모드 시트 2열(그래피티 나란히) · ⑤ 캐릭터 팔·손끝 · ⑥ 홈 듀엣 춤(밝은 테마 포함)
+   · ⑦ 아리 카드 목 잘림 · ⑧ 소울 누끼 흰 점 · ⑨ 연희 누끼 · ⑩ 만화 카드 고대비 + ✓ 완독
+   · ⑪ 발성 결과 슬림 · ⑫ 데일리 리듬 3·4·5 = LP 훈련소 바로 · ⑬ 리듬 결과 진행 바
+   · ⑭ 시범 전 4박 카운트 · ⑮ 킥·스네어 실제 드럼 · ⑯ 화음 3 코드 세로·멜리즈마 설명 정리
+   · ⑰ 특허 발성 첫 화면 깜빡임 제거
    (v8.98 · 🎤 26명 캐릭터 키·눈높이 정규화(실측 표) · 머리/팔 잘림 0 · 홈 「가까이」= 무대 전체 카메라 줌 · 🎨 그래피티 모드 독립 테마 + 표면 질감 3종 가독성 · 리듬 상단 메트로놈 배지 제거 · 화음 쌓기 탭 세로 정중앙)
    (v8.97 · 🖊️ 94개 리듬 악보를 민정 님 1번 레퍼런스 «스트릿 코믹 잉크» 음표·쉼표로 — 굵은 블랙 외곽선 + 3D 두께 + 비비드 2톤(골드·시안·마젠타·코랄) + 크림 하이라이트 + 모션 틱)
    (v8.96 · 🎨 그래피티 모드 풀 리스킨(홈·플레이어·데일리·캐릭터·프로필·연습실) · 🖌️ 94개 리듬 악보 스프레이 음표·쉼표)
@@ -16,7 +22,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v8.99-2026-12-13-chunky-comic-notes-r2';
+const CACHE = 'yh-studio-v9.00-2026-12-14-jeonghyeonho-17';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -494,6 +500,22 @@ const V895 = [
   'audio/two_voices_chord.mp3'
 ];
 
+/* v9.00 — 새 화면/스크립트 */
+const V900 = [
+  'css/v900.css?v=900a',
+  'js/v900.js?v=900a',
+  'js/v838.js?v=900a',
+  'js/v836.js?v=900a',
+  'js/v846.js?v=900a',
+  'js/v890.js?v=900a',
+  'img/singers/soul.webp', 'img/singers/soul@2x.webp',
+  'img/singers/soul-smile.webp', 'img/singers/soul-smile@2x.webp',
+  'img/singers/soul-wink.webp', 'img/singers/soul-wink@2x.webp',
+  'img/singers/seoyeon.webp', 'img/singers/seoyeon@2x.webp',
+  'img/singers/seoyeon-smile.webp', 'img/singers/seoyeon-smile@2x.webp',
+  'img/singers/seoyeon-wink.webp', 'img/singers/seoyeon-wink@2x.webp'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -540,7 +562,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }

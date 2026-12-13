@@ -97,7 +97,7 @@
     var id = curId();
     motionVars(img, id);
     if (reduced() || !alphaOK()) return;
-    if (document.documentElement.getAttribute('data-theme') === 'light') return;
+    /* v9.00 — 밝은 테마에서도 내 프로필 캐릭터가 춰야 한다 (듀엣과 같은 이유) */
     var src = LOOP[id];
     var v = host.querySelector('.pf-loopvid');
     if (!src) { if (v) { v.remove(); host.classList.remove('has-loop'); } return; }
