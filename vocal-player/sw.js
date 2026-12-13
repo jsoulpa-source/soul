@@ -1,4 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v9.00 · 2026-12-14 — 정현호 님(이비 경유) 요청 17건 반영)
+/* 연호 스튜디오 — 서비스워커 (v9.01 · 2026-12-14 — 정현호 님 실기기 제보 2건 + 만화 요청 3건)
+   ⓐ 🎤 캐릭터 선택 상세(아리) 목 위 잘림 — v8.89 키 균형 확대가 미리보기까지 잡던 것 (css/v901.css)
+   ⓑ 📰 신문 지면 제호·기사 제목 잉크색 — 그래피티 테마의 전역 h1·h2 색이 새어 들어옴
+   ⓒ 📚 만화 뷰어 — 갤럭시 뒤로가기 한 번에 만화만 닫기 · 스와이프 1회 = 1컷 · 영어 제거
    ① 데일리 무대 + 줌 상한 · ② 믹스 「⏹ 멈췄어요」 다크 대비 · ③ 🎧 블루투스 첫 재생 원키·끊김 수정
    · ④ 컬러 모드 시트 2열(그래피티 나란히) · ⑤ 캐릭터 팔·손끝 · ⑥ 홈 듀엣 춤(밝은 테마 포함)
    · ⑦ 아리 카드 목 잘림 · ⑧ 소울 누끼 흰 점 · ⑨ 연희 누끼 · ⑩ 만화 카드 고대비 + ✓ 완독
@@ -22,7 +25,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.00-2026-12-14-chart14';
+const CACHE = 'yh-studio-v9.01-2026-12-14-news-ink-comic-back';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -523,6 +526,13 @@ const V900 = [
   'img/singers/seoyeon-wink.webp', 'img/singers/seoyeon-wink@2x.webp'
 ];
 
+/* v9.01 — 아리 카드 목·신문 잉크 · 만화 뒤로가기/스와이프/한국어만 */
+const V901 = [
+  'css/v901.css?v=901a',
+  'css/worldpop-newspaper.css?v=901a',
+  'js/v846.js?v=901a'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -569,7 +579,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }

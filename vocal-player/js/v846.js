@@ -2,6 +2,12 @@
    v8.46 · 📚 음악 역사 연재 만화
    · data/music-comics.json 하나로 화면·도감·관계도·추천곡·카드가 모두 만들어진다
    · 새 화는 JSON episodes 에 한 칸 추가하면 자동으로 최신 화가 된다 (앱 본체 수정 없음)
+   --------------------------------------------------------------------------
+   v9.01 (2026-12-14 · 정현호 님 실시간 요청 3건)
+   · 📱 갤럭시 뒤로가기 한 번에 만화만 닫고 홈으로 → YHComics.isOpen/close/closeCard 공개
+   · 👆 좌우 스와이프는 한 번에 «한 컷»만 (paint() 마다 리스너가 쌓여 +2·+3 컷씩
+         건너뛰던 문제 — 리스너는 뷰어를 열 때 한 번만 붙인다)
+   · 🇰🇷 만화 화면 영어 걷어내기 — 컷 아래 영문 번역(p.en)·카드 팝업 영문 이름 제거
    ========================================================================== */
 (function () {
   'use strict';
@@ -213,6 +219,16 @@
     MASK = null;
     inject();
   }
+  /* v9.01 — 📱 갤럭시 뒤로가기(YHNav)가 만화를 한 겹으로 알아볼 수 있게 상태·닫기를 연다 */
+  function isOpen() { return !!MASK; }
+  function closeCardPop() {
+    var f = document.querySelector('.mc-flipmask');
+    if (!f) return false;
+    var x = f.querySelector('.mc-flip-x');
+    if (x) { try { x.click(); } catch (e) { /* noop */ } }
+    else if (f.parentNode) f.parentNode.removeChild(f);
+    return true;
+  }
 
   /* v8.49 — 탭 아이콘도 모두 단색 SVG (만화·인물 도감·관계도·추천곡·카드) */
   /* ---------------------------------------------------------------- v8.50
@@ -373,7 +389,7 @@
         '<button type="button" data-mcp="next" aria-label="다음 컷"></button></div>' +
       '</div>' +
       '<div class="mc-say"><p>' + esc(p.ko) + '</p>' +
-        (p.en ? '<p class="mc-en">' + esc(p.en) + '</p>' : '') +
+        /* v9.01 — 만화 화면은 한국어만 (정현호 님: "만화책에서 영어 빼기") */
         '<p class="mc-hint">화면을 <b>좌우로 밀면</b> 다음·이전 컷 — 왼쪽을 누르면 이전, 오른쪽을 누르면 다음이에요.</p></div>' +
       '<div class="mc-move">' +
         '<button type="button" data-mcp="prev"' + (i === 0 ? ' disabled' : '') + '>← 이전 컷</button>' +
@@ -543,26 +559,34 @@
       });
       return;
     }
-    /* v8.83 — 만화 좌우 스와이프 (왼쪽으로 밀면 다음 컷, 오른쪽으로 밀면 이전 컷) */
-    if (ST.tab === 'read' && (ep.panels || []).length > 1) {
+    /* v8.83 — 만화 좌우 스와이프 (왼쪽으로 밀면 다음 컷, 오른쪽으로 밀면 이전 컷)
+       v9.01 — 한 번 밀면 «딱 한 컷»만.
+       예전엔 paint() 가 돌 때마다 같은 #mcBody 에 리스너를 또 붙여서,
+       세 번째 컷부터는 한 번 밀어도 +2, +3 컷씩 슥슥 날아갔다 (정현호 님 제보).
+       → 리스너는 뷰어를 열 때 한 번만 붙이고(body._mcSwipe), 컷 수·탭은 그때그때 읽는다. */
+    if (!body._mcSwipe) {
+      body._mcSwipe = 1;
       var bx = 0, by = 0, bl = '', bt = 0;
       body.addEventListener('touchstart', function (e) {
-        if (e.touches.length !== 1) return;
+        if (ST.tab !== 'read' || e.touches.length !== 1) return;
         var tg = e.target;
         if (tg && tg.closest && tg.closest('button,a,input,textarea')) return;
         bx = e.touches[0].clientX; by = e.touches[0].clientY; bl = ''; bt = Date.now();
       }, { passive: true });
       body.addEventListener('touchmove', function (e) {
-        if (e.touches.length !== 1) return;
+        if (ST.tab !== 'read' || e.touches.length !== 1) return;
         var dx = e.touches[0].clientX - bx, dy = e.touches[0].clientY - by;
         if (!bl && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) bl = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
       }, { passive: true });
       body.addEventListener('touchend', function (e) {
-        if (bl !== 'x') return;
+        if (ST.tab !== 'read' || bl !== 'x') return;
         var t = e.changedTouches && e.changedTouches[0]; if (!t) return;
         var dx = t.clientX - bx;
         if (Math.abs(dx) < 44 || Date.now() - bt > 1400) return;
-        var n = (ep.panels || []).length;
+        var list = eps(), cur = list[ST.ep]; if (!cur) return;
+        var n = (cur.panels || []).length;
+        if (n < 2) return;
+        /* 한 제스처 = 한 컷 (±1) — 이벤트가 겹쳐 들어와도 더는 넘기지 않는다 */
         var k = (ST.panel || 0) + (dx < 0 ? 1 : -1);
         k = Math.max(0, Math.min(n - 1, k));
         if (k === ST.panel) return;
@@ -888,7 +912,7 @@
             '<span class="mc-flip-rar">' + esc(c.rarity || '') + '</span>' +
             '<div class="mc-flip-b">' +
               '<h4>' + esc(x.name_ko || c.name_ko) + '</h4>' +
-              (x.name_en ? '<span class="en">' + esc(x.name_en) + '</span>' : '') +
+              /* v9.01 — 카드 팝업도 한국어만 */
               (x.role_ko ? '<span class="role">' + esc(x.role_ko) + '</span>' : '') +
               '<p>' + esc(x.bio_ko || c.sub_ko || '') + '</p>' +
               ((x.tags && x.tags.length) ? '<div class="mc-flip-tags">' + x.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
@@ -927,5 +951,8 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
-  window.YHComics = { open: function () { if (D) open(latestIdx()); else boot(); }, data: function () { return D; } };
+  window.YHComics = { open: function () { if (D) open(latestIdx()); else boot(); },
+    data: function () { return D; },
+    /* v9.01 — YHNav(뒤로가기)용: 만화가 떠 있는지 / 만화만 닫기 / 인물 카드만 닫기 */
+    isOpen: isOpen, close: close, closeCard: closeCardPop };
 })();
