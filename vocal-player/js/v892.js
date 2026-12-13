@@ -34,15 +34,16 @@
     nagi: 'img/motion/nagi-loop.webm', nova: 'img/motion/nova-loop.webm',
     crt: 'img/motion/crt-loop.webm', gumiho: 'img/motion/gumiho-loop.webm',
     dokkaebi: 'img/motion/dokkaebi-loop.webm',
-    ebi: 'img/motion/lumi-loop.webm?v=880', roa2: 'img/motion/roa2-loop.webm',
-    quokkaf: 'img/motion/quokkaf-loop.webm', snowquokka: 'img/motion/snowquokka-loop.webm'
+    ebi: 'img/motion/lumi-loop.webm?v=880'
+    /* v9.02 — 아리(roa2)·쿼카 리아(quokkaf)·눈쿼카(snowquokka)는 새 누끼 그림으로 교체되어
+       옛 루프 영상을 쓰지 않는다 — 엔딩 무대에서도 새 그림이 그대로 서 있게(contain) 둔다. */
   };
   /* mp4 대체본이 아직 없는 5명 (알파 webm 만) */
   var WEBM_ONLY = { fred: 1, julian: 1, leo: 1, noah: 1, soul: 1 };
   /* 랜덤 짝꿍 후보 순서 — 매번 같은 순서로 뽑히지 않게 섞어 쓴다 */
   var IDS = ['eden', 'sera', 'noah', 'julian', 'leo', 'soul', 'fred', 'marcus', 'ace', 'ren',
     'roa', 'seoyeon', 'quokka', 'miko', 'mask', 'guitar', 'nagi', 'nova', 'crt', 'gumiho',
-    'dokkaebi', 'ebi', 'roa2', 'quokkaf', 'snowquokka'];
+    'dokkaebi', 'ebi', 'roa2', 'quokkaf', 'snowquokka', 'cyan'];
 
   var ST = { el: null, opts: null, on: false, pair: [], tShow: 0, vids: [], tune: null };
 

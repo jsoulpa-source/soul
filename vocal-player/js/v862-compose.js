@@ -91,7 +91,8 @@
     if (!list.length) return null;
     return list[clamp(S.melIdx, 0, list.length - 1)];
   }
-  /* 편집(음높이·길이)이 반영된 멜로디 */
+  /* 편집(음높이·길이·시작 위치)이 반영된 멜로디
+     v9.02 — 악보 에디터에서 음표를 좌우로 끌면 시작 위치(e.t · 박)도 바뀐다. */
   function melody() {
     var m = baseMelody();
     if (!m) return null;
@@ -100,7 +101,11 @@
       name: m.name,
       notes: m.notes.map(function (n, k) {
         var e = ed[k] || {};
-        return [n[0] + (+e.p || 0), n[1], Math.max(0.35, n[2] * (+e.l || 1)), k];
+        var len = Math.max(0.35, n[2] * (+e.l || 1));
+        var pos = n[1] + (+e.t || 0);
+        if (pos < 0) pos = 0;                          /* 곡은 0박에서 시작 */
+        if (pos + len > 16) pos = Math.max(0, 16 - len); /* 4마디(16박) 밖으로 나가지 않게 */
+        return [n[0] + (+e.p || 0), pos, len, k];
       })
     };
   }
@@ -772,6 +777,10 @@
         '<button class="v862-btn pink" type="button" id="v862MelMine">🎙️ 내 부르기 (녹음)</button>' +
         '<button class="v862-btn" type="button" id="v862MelStop">⏹ 멈추기</button>' +
       '</div>' +
+      /* v9.02 — 악보 팝업 에디터 열기 */
+      '<div class="v862-row" style="margin-top:6px">' +
+        '<button class="v862-btn gold" type="button" id="v902ScoreOpen">🎼 악보로 고치기 — 음정·위치·길이</button>' +
+      '</div>' +
       '<div class="v862-lab">가이드 멜로디 에디팅 <em style="font-style:normal;font-weight:800;color:var(--dim)">— 음을 누르고 높이·길이</em></div>' +
       '<div class="v862-notes" id="v862MelNotes"></div>' +
       '<div class="v862-hbadge" id="v862HarmBadge" aria-live="polite"></div>' +
@@ -917,7 +926,7 @@
     if (t) {
       var named = baseMelody();
       t.innerHTML = (named ? '<b>' + esc(named.name) + '</b> · ' + m.notes.length + '음' : '') +
-        ' — 음을 눌러 높이·길이를 고쳐요. 가이드 <b>멜로디</b>를 들려줍니다.';
+        ' — 추천 멜로디의 <b>▶ 듣기</b>를 누르면 <b>격자 악보</b>가 열려요. 가이드 <b>멜로디</b>도 들려줍니다.';
     }
     paintHarmBadge(m);
     paintLyrics();
@@ -1075,6 +1084,336 @@
     saveUI(); paintMelody();
     toasts('↺ 원래 멜로디로 되돌렸어요');
   }
+
+  /* ==================================================================
+     v9.02 — 🎼 악보 팝업 에디터 (피아노롤 · 격자)
+     ------------------------------------------------------------------
+     정현호 님 요청 (2026-12-14): 프로듀싱 3단계(멜로디)에서 추천 멜로디 레퍼런스를
+     고르면 «리듬 찍기»처럼 큰 격자 악보 팝업이 열리고, 음표를 직접 고쳐서
+     미리 듣고 확정할 수 있게.
+       · 위아래로 끌면 음정(반음) · 좌우로 끌면 시작 위치(0.5박) · 오른 손잡이로 길이(0.25박)
+       · ▶ 미리 듣기 — 고친 그대로 바로 소리(렌더 기다림 없음)
+       · ✅ 확정 — 저장하고 팝업을 닫는다 (편집값은 S.edits 에 바로바로 저장된다)
+     ================================================================== */
+  var SC = { el: null, rows: 0, hi: 0, lo: 0, raf: 0, nodes: [], on: false, drag: null };
+  var ROWH = 26;
+  function scq(s) { return SC.el ? SC.el.querySelector(s) : null; }
+
+  function setNotePos(k, t) {
+    var ed = S.edits[S.melIdx] || (S.edits[S.melIdx] = {});
+    var e = ed[k] || (ed[k] = {});
+    var v = clamp(Math.round(t * 4) / 4, -16, 16);
+    if (e.t === v) return false;
+    e.t = v;
+    saveUI();
+    return true;
+  }
+
+  /* 음역 — 음이 한가운데 오게. 넓으면 여백을 줄여 16줄 안에 담는다 */
+  function scoreRange(m) {
+    var lo = 127, hi = 0;
+    m.notes.forEach(function (n) { if (n[0] < lo) lo = n[0]; if (n[0] > hi) hi = n[0]; });
+    var pad = 3;
+    if (hi - lo + 1 + pad * 2 > 14) pad = 1;   /* 음역이 넓으면 위아래 여백을 줄인다 */
+    lo -= pad; hi += pad;
+    if (hi - lo < 9) { var c = Math.round((hi + lo) / 2); lo = c - 4; hi = c + 4; }
+    if (hi - lo > 15) { lo = hi - 15; }         /* 16줄까지만 */
+    return { lo: lo, hi: hi };
+  }
+  function lyricFor(k, total) {
+    var arr = lyrics();
+    if (!arr || !arr.length) return '';
+    var idx = Math.min(arr.length - 1, Math.floor(k * arr.length / Math.max(1, total)));
+    return arr[idx] || '';
+  }
+
+  function paintScore() {
+    var m = melody();
+    if (!SC.el || !m) return;
+    var R = scoreRange(m);
+    SC.hi = R.hi; SC.lo = R.lo;
+    var rows = R.hi - R.lo + 1;
+    SC.rows = rows;
+    var grid = scq('#v902ScGrid');
+    var keys = scq('#v902ScKeys');
+    var inner = scq('#v902ScInner');
+    if (!grid || !keys || !inner) return;
+    grid.style.height = (rows * ROWH) + 'px';
+    keys.style.height = (rows * ROWH) + 'px';
+    inner.style.height = (rows * ROWH) + 'px';
+    /* 피아노 건반 이름 (도 자리에만) */
+    var kh = '';
+    for (var p = R.hi; p >= R.lo; p--) {
+      var isC = pc(p) === 0;
+      var dark = [1, 3, 6, 8, 10].indexOf(pc(p)) >= 0;
+      kh += '<div class="v902-sc-key' + (isC ? ' c' : '') + (dark ? ' dk' : '') + '">' +
+        (isC ? '<b>' + nm(p) + '</b>' : '') + '</div>';
+    }
+    keys.innerHTML = kh;
+    /* 격자 — 세로 16칸(박) · 가로 한 칸 = 반음 */
+    var g = '';
+    for (var r = 0; r < rows; r++) {
+      var pp = R.hi - r;
+      var dark2 = [1, 3, 6, 8, 10].indexOf(pc(pp)) >= 0;
+      g += '<i class="v902-sc-r' + (dark2 ? ' dk' : '') + (pc(pp) === 0 ? ' c' : '') + '" style="top:' + (r * ROWH) + 'px"></i>';
+    }
+    grid.innerHTML = g + '<span class="v902-sc-playhead" id="v902ScPh" hidden></span>';
+    var total = m.notes.length;
+    var nh = '';
+    m.notes.forEach(function (n, k) {
+      var top = (R.hi - n[0]) * ROWH + 2;
+      var left = (n[1] / 16) * 100;
+      var wid = Math.max(3.2, (n[2] / 16) * 100);
+      var ch = lyricFor(k, total);
+      var tiny = wid < 8;   /* 짧은 음(≈0.8박 이하)은 이름을 넣으면 넘친다 — 손잡이만 크게 */
+      nh += '<button class="v902-sc-note' + (S.selNote === k ? ' on' : '') + (tiny ? ' tiny' : '') + '" type="button" data-note="' + k + '"' +
+        ' aria-label="' + esc(nm(n[0]) + ' · ' + (Math.round(n[1] * 100) / 100) + '박 · ' + (Math.round(n[2] * 100) / 100) + '박 길이') + '"' +
+        ' style="top:' + top + 'px; left:' + left.toFixed(3) + '%; width:' + wid.toFixed(3) + '%">' +
+        (tiny ? '' : '<span>' + esc(nm(n[0])) + '</span>' + (ch ? '<em>' + esc(ch) + '</em>' : '')) +
+        '<i class="v902-sc-hd" aria-hidden="true"></i></button>';
+    });
+    grid.insertAdjacentHTML('beforeend', nh);
+    /* 마디 이름 + 코드 */
+    var pr = prog();
+    var bh = '';
+    for (var b = 0; b < 4; b++) {
+      var c2 = pr[b % Math.max(1, pr.length)] || {};
+      bh += '<span><b>' + (b + 1) + '마디</b><em>' + esc(cname(c2)) + '</em></span>';
+    }
+    var bars = scq('#v902ScBars');
+    if (bars) bars.innerHTML = bh;
+    var nm2 = scq('#v902ScName');
+    if (nm2) nm2.textContent = m.name + ' · ' + total + '음';
+    paintScoreSel();
+  }
+
+  function paintScoreSel() {
+    var box = scq('#v902ScSel');
+    if (!box) return;
+    var m = melody();
+    if (!m) return;
+    var k = clamp(S.selNote || 0, 0, m.notes.length - 1);
+    var n = m.notes[k];
+    var hb = hbOf(n[0], n[1]);
+    box.className = 'v902-sc-sel ' + hb.k;
+    box.innerHTML = '<b>' + (k + 1) + '번째 음 · ' + esc(nm(n[0])) + ' (' + esc(KO[pc(n[0])]) + ')</b>' +
+      '<span>' + (Math.round(n[1] * 4) / 4) + '박 · 길이 ' + (Math.round(n[2] * 100) / 100) + '박 · ' + esc(hb.chord) + '</span>' +
+      '<em>' + esc(hb.badge) + '</em>';
+  }
+
+  function openScore() {
+    var m = melody();
+    if (!m) { toasts('멜로디를 먼저 골라 주세요'); return; }
+    var el = scoreEl();
+    el.hidden = false;
+    el.classList.add('on');
+    document.documentElement.classList.add('v902-lock');
+    paintScore();
+    /* 지금 고른 음이 화면 가운데 오게 */
+    var n = m.notes[clamp(S.selNote || 0, 0, m.notes.length - 1)];
+    var wrap = scq('#v902ScWrap');
+    if (wrap) {
+      var y = (SC.hi - n[0]) * ROWH;
+      wrap.scrollTop = Math.max(0, y - wrap.clientHeight / 2 + ROWH);
+    }
+  }
+  function closeScore() {
+    stopScorePlay();
+    if (!SC.el) return;
+    SC.el.classList.remove('on');
+    SC.el.hidden = true;
+    document.documentElement.classList.remove('v902-lock');
+    paintMelody();
+  }
+
+  /* 미리 듣기 — 고친 멜로디를 바로 합성해 들려준다 (렌더 기다림 없음) */
+  function stopScorePlay() {
+    if (SC.raf) { cancelAnimationFrame(SC.raf); SC.raf = 0; }
+    (SC.nodes || []).forEach(function (o) { try { o.stop(); } catch (e) { /* noop */ } });
+    SC.nodes = [];
+    SC.on = false;
+    var ph = scq('#v902ScPh');
+    if (ph) ph.hidden = true;
+    var b = scq('[data-sc="play"]');
+    if (b) { b.classList.remove('is-playing'); b.textContent = '▶ 미리 듣기'; }
+  }
+  function previewScore() {
+    var m = melody();
+    var c = ctx();
+    if (!m || !c) return;
+    stopScorePlay();
+    var beat = 60 / BPM;
+    var t0 = c.currentTime + 0.14;
+    m.notes.forEach(function (n) {
+      var at = t0 + n[1] * beat;
+      var dur = Math.max(0.22, n[2] * beat);
+      var f = freqOf(n[0]);
+      var o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      o2.type = 'sine'; o2.frequency.value = f * 2.002;
+      g2.gain.value = 0.16;
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.28, at + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur * 0.94);
+      o.connect(g); o2.connect(g2); g2.connect(g);
+      g.connect(c.destination);
+      o.start(at); o2.start(at);
+      o.stop(at + dur + 0.02); o2.stop(at + dur + 0.02);
+      SC.nodes.push(o); SC.nodes.push(o2);
+    });
+    SC.on = true;
+    var b = scq('[data-sc="play"]');
+    if (b) { b.classList.add('is-playing'); b.textContent = '⏹ 멈춤'; }
+    var ph = scq('#v902ScPh');
+    var started = performance.now() + 140;
+    var totalMs = 16 * beat * 1000;
+    if (ph) ph.hidden = false;
+    function tick() {
+      var el2 = performance.now() - started;
+      if (el2 < 0) { SC.raf = requestAnimationFrame(tick); return; }
+      if (el2 > totalMs) { stopScorePlay(); return; }
+      var pct = (el2 / totalMs) * 100;
+      if (ph) ph.style.left = pct.toFixed(2) + '%';
+      SC.raf = requestAnimationFrame(tick);
+    }
+    SC.raf = requestAnimationFrame(tick);
+  }
+
+  /* 격자 위에서 음표를 끌어 고치기 */
+  function bindScoreDrag() {
+    var grid = scq('#v902ScGrid');
+    if (!grid || grid.__v902) return;
+    grid.__v902 = 1;
+    function noteOf(t) { return t && t.closest ? t.closest('[data-note]') : null; }
+    function geom() {
+      var r = grid.getBoundingClientRect();
+      return { x: r.left, y: r.top, w: r.width };
+    }
+    grid.addEventListener('pointerdown', function (e) {
+      var nd = noteOf(e.target);
+      if (!nd) return;
+      var k = +nd.getAttribute('data-note');
+      S.selNote = k;
+      var m = melody();
+      var n = m && m.notes[k];
+      if (!n) return;
+      var base = baseMelody();
+      var bl = (base && base.notes[k]) ? base.notes[k][2] : 1;
+      var r = nd.getBoundingClientRect();
+      var mode = (e.clientX > r.right - Math.min(18, r.width * 0.34)) ? 'len' : 'move';
+      var ed = S.edits[S.melIdx] || {};
+      var e0 = ed[k] || {};
+      SC.drag = { k: k, mode: mode, x0: e.clientX, y0: e.clientY, p0: +e0.p || 0, t0: +e0.t || 0,
+        l0: +e0.l || 1, bl: bl, moved: 0, g: geom() };
+      paintScore();
+      try { grid.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+      if (e.cancelable) e.preventDefault();
+    });
+    grid.addEventListener('pointermove', function (e) {
+      var d = SC.drag;
+      if (!d) return;
+      if (e.cancelable) e.preventDefault();
+      var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+      if (!d.moved && Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+      if (!d.moved) { d.moved = 1; beepNote(melody().notes[d.k][0]); }
+      if (d.mode === 'len') {
+        var beats = (dx / d.g.w) * 16;
+        var target = d.bl * d.l0 + beats;
+        target = clamp(Math.round(target * 4) / 4, 0.25, 8);
+        if (!setNoteLen(d.k, target / d.bl)) return;
+      } else {
+        var dp = Math.round((d.y0 - e.clientY) / ROWH);
+        var dt = Math.round(((dx / d.g.w) * 16) * 2) / 2;
+        var ch1 = setNotePitch(d.k, d.p0 + dp);
+        var ch2 = setNotePos(d.k, d.t0 + dt);
+        if (!ch1 && !ch2) return;
+      }
+      paintScore();
+      scq('[data-note="' + d.k + '"]').classList.add('on');
+      var m2 = melody();
+      if (m2 && m2.notes[d.k]) beepNote(m2.notes[d.k][0]);
+    });
+    function end(e) {
+      var d = SC.drag;
+      SC.drag = null;
+      if (!d) return;
+      if (!d.moved) { /* 탭 = 고르기만 */ }
+    }
+    grid.addEventListener('pointerup', end);
+    grid.addEventListener('pointercancel', end);
+  }
+
+  function scoreEl() {
+    if (SC.el) return SC.el;
+    var d = document.createElement('div');
+    d.id = 'v902Score';
+    d.className = 'v902-sc';
+    d.hidden = true;
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    d.setAttribute('aria-label', '멜로디 악보 에디터');
+    d.innerHTML =
+      '<div class="v902-sc-card">' +
+        '<div class="v902-sc-hd"><span class="v902-sc-em">🎼</span>' +
+          '<b id="v902ScName">멜로디</b>' +
+          '<button class="v902-sc-x" type="button" data-sc="close" aria-label="닫기">✕</button></div>' +
+        '<p class="v902-sc-tip">음표를 <b>위아래로</b> 끌면 음정 · <b>좌우로</b> 끌면 위치 · <b>오른쪽 손잡이</b>로 길이가 바뀌어요.</p>' +
+        '<div class="v902-sc-wrap" id="v902ScWrap">' +
+          '<div class="v902-sc-inner" id="v902ScInner">' +
+            '<div class="v902-sc-keys" id="v902ScKeys"></div>' +
+            '<div class="v902-sc-grid" id="v902ScGrid"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v902-sc-bars" id="v902ScBars"></div>' +
+        '<div class="v902-sc-sel" id="v902ScSel"></div>' +
+        '<div class="v902-sc-row">' +
+          '<button class="v902-sc-btn" type="button" data-sc="minus">♭ 반음 ↓</button>' +
+          '<button class="v902-sc-btn" type="button" data-sc="plus">♯ 반음 ↑</button>' +
+          '<button class="v902-sc-btn" type="button" data-sc="short">길이 −</button>' +
+          '<button class="v902-sc-btn" type="button" data-sc="long">길이 +</button>' +
+        '</div>' +
+        '<div class="v902-sc-row main">' +
+          '<button class="v902-sc-btn v902-sc-btn-dim" type="button" data-sc="reset">↺ 원래대로</button>' +
+          '<button class="v902-sc-btn v902-sc-btn-play" type="button" data-sc="play">▶ 미리 듣기</button>' +
+          '<button class="v902-sc-btn v902-sc-btn-ok" type="button" data-sc="ok">✅ 확정</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(d);
+    SC.el = d;
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-sc]') : null;
+      if (!b) return;
+      var act = b.getAttribute('data-sc');
+      if (act === 'close') { closeScore(); return; }
+      if (act === 'ok') {
+        stopScorePlay();
+        saveUI();
+        paintMelody();
+        closeScore();
+        toasts('✅ 멜로디를 저장했어요 — 이제 가이드로 들어 보세요');
+        return;
+      }
+      if (act === 'play') { if (SC.on) stopScorePlay(); else previewScore(); return; }
+      if (act === 'reset') {
+        resetMelody();
+        stopScorePlay();
+        paintScore();
+        toasts('↺ 원래 멜로디로 되돌렸어요');
+        return;
+      }
+      if (act === 'minus') { shiftNote(-1); paintScore(); return; }
+      if (act === 'plus') { shiftNote(1); paintScore(); return; }
+      if (act === 'short') { scaleNote(0.8); paintScore(); return; }
+      if (act === 'long') { scaleNote(1.25); paintScore(); return; }
+    });
+    bindScoreDrag();
+    /* Esc 로도 닫기 */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && SC.el && !SC.el.hidden) { closeScore(); }
+    });
+    return d;
+  }
+
   function paintHarm() {
     var card = $('#v862HarmCard');
     if (!card) return;
@@ -1177,7 +1516,9 @@
         /* 목록의 ▶ 듣기도 '지금 믹스 그대로' 들려준다 (예전 엔진은 끈다) */
         e.preventDefault(); e.stopPropagation();
         if (idx !== S.melIdx) { S.melIdx = idx; S.selNote = 0; saveUI(); paintMelody(); }
-        playSong({ song: snapshot(), guide: true, tx: '🎤 가이드 보컬 — ' + ((baseMelody() || {}).name || '') });
+        /* v9.02 — 레퍼런스를 고르면 큰 격자 악보 팝업이 열린다 (리듬 찍기처럼) */
+        if (window.YH862C && YH862C.openScore) { YH862C.openScore(); return; }
+        openScore();
         return;
       }
     }, true);
@@ -1200,6 +1541,7 @@
         else toasts('이 화면에서 녹음을 켤 수 없어요');
         return;
       }
+      if (t.closest('#v902ScoreOpen')) { openScore(); return; }
       if (t.closest('#v862MelStop') || t.closest('#v862MixStop')) { stopPlay(); rainHide(); setTx('⏹ 멈췄어요'); stopLegacy(); return; }
       var idx = t.closest('[data-v862noteidx]');
       if (idx) { S.selNote = +idx.getAttribute('data-v862noteidx'); paintMelody(); return; }
@@ -1300,6 +1642,11 @@
       saveUI(); paintMelody();
     },
     melody: melody,
+    /* v9.02 — 악보 팝업 에디터 */
+    openScore: openScore,
+    closeScore: closeScore,
+    previewScore: previewScore,
+    score: { open: openScore, close: closeScore, play: previewScore, stop: stopScorePlay },
     /* v8.68 — 가사 레인 · 음표 에디팅 · 화성 배지 */
     rain: { start: rainStart, show: rainShow, hide: rainHide, stop: rainStop },
     lyricsText: lyricText,

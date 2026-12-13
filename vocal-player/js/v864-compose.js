@@ -216,7 +216,9 @@
     bar.className = 'pd-row';
     bar.style.cssText = 'display:flex;gap:6px;margin-top:6px';
     bar.id = 'v864MelBar';
+    /* v9.02 — 🎼 악보 팝업 에디터 (추천 멜로디의 음표를 격자에서 직접 고친다) */
     bar.innerHTML =
+      '<button class="pd-btn" type="button" id="v902ScoreOpenTop">🎼 악보로 고치기</button>' +
       '<button class="pd-btn" type="button" id="v864MelEdit">✏️ 세부 수정</button>' +
       '<button class="pd-btn pink" type="button" id="v864SingOpen">🎙️ 내가 직접 부르기</button>';
     if (nav) p4.insertBefore(bar, nav); else p4.appendChild(bar);
@@ -571,6 +573,10 @@
       }
 
       /* 4. 멜로디 */
+      if (t.closest('#v902ScoreOpenTop')) {
+        if (window.YH862C && YH862C.openScore) YH862C.openScore();
+        return;
+      }
       if (t.closest('#v864MelEdit')) {
         var card = $('#v862MelCard');
         if (card) {

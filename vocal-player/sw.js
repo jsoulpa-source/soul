@@ -1,4 +1,9 @@
-/* 연호 스튜디오 — 서비스워커 (v9.01 · 2026-12-14 — 정현호 님 실기기 제보 2건 + 만화 요청 3건)
+/* 연호 스튜디오 — 서비스워커 (v9.02 · 2026-12-14 — 캐릭터 3종 새 누끼 · 새 캐릭터 시안(Cyan) · 🎼 악보 팝업 에디터)
+   ⓐ 🎤 눈쿼카·쿼카 리아·아리 새 누끼(잘림 0) + 옛 루프 영상 대신 그림 + CSS 모션
+   ⓑ 🆕 시안(Cyan) — 새 캐릭터(그림·보이스·MOT 실루엣 표) · 하프물범 첫 보이스 · 루미/오늘도 끝 잡음 제거
+   ⓒ 🎼 프로듀싱 3단계 멜로디 — 격자 악보 팝업 에디터(음정·위치·길이·미리 듣기·확정)
+   ⓓ 🔐 비밀 발성 연구실 v8.55 번들
+   (v9.01 — 정현호 님 실기기 제보 2건 + 만화 요청 3건)
    ⓐ 🎤 캐릭터 선택 상세(아리) 목 위 잘림 — v8.89 키 균형 확대가 미리보기까지 잡던 것 (css/v901.css)
    ⓑ 📰 신문 지면 제호·기사 제목 잉크색 — 그래피티 테마의 전역 h1·h2 색이 새어 들어옴
    ⓒ 📚 만화 뷰어 — 갤럭시 뒤로가기 한 번에 만화만 닫기 · 스와이프 1회 = 1컷 · 영어 제거
@@ -25,7 +30,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.01-2026-12-14-news-ink-comic-back';
+const CACHE = 'yh-studio-v9.02-2026-12-14-char3-score-edit';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -110,26 +115,30 @@ const SINGERS = [
   'img/singers/dokkaebi-smile.webp',
   'img/singers/dokkaebi-wink.webp',
   /* v8.54 — 여자 쿼카(커플 듀엣) · 눈사람 탈 쿼카 */
-  'img/singers/quokkaf.webp',
-  'img/singers/quokkaf-smile.webp',
-  'img/singers/quokkaf-wink.webp',
-  'img/singers/snowquokka.webp',
-  'img/singers/snowquokka-smile.webp',
-  'img/singers/snowquokka-wink.webp',
+  'img/singers/quokkaf.webp?v=902',
+  'img/singers/quokkaf-smile.webp?v=902',
+  'img/singers/quokkaf-wink.webp?v=902',
+  'img/singers/snowquokka.webp?v=902',
+  'img/singers/snowquokka-smile.webp?v=902',
+  'img/singers/snowquokka-wink.webp?v=902',
   /* v8.61 — 이비 · 스페셜 걸그룹/보이그룹 (캐릭터) */
   'img/singers/ebi.webp',
   'img/singers/ebi-smile.webp',
   'img/singers/ebi-wink.webp',
   /* v8.63 — 로아 Roa (댄서) : v8.61 이비 춤 캐릭터를 독립 등록 */
-  'img/singers/roa2.webp?v=875',
-  'img/singers/roa2-smile.webp?v=875',
-  'img/singers/roa2-wink.webp?v=875',
+  'img/singers/roa2.webp?v=902',
+  'img/singers/roa2-smile.webp?v=902',
+  'img/singers/roa2-wink.webp?v=902',
   'img/singers/girlgroup.webp',
   'img/singers/girlgroup-smile.webp',
   'img/singers/girlgroup-wink.webp',
   'img/singers/boygroup.webp',
   'img/singers/boygroup-smile.webp',
-  'img/singers/boygroup-wink.webp'
+  'img/singers/boygroup-wink.webp',
+  /* v9.02 — 새 캐릭터 시안 (Cyan) */
+  'img/singers/cyan.webp',
+  'img/singers/cyan-smile.webp',
+  'img/singers/cyan-wink.webp'
 ];
 
 /* v8.52 · 🎬 새 루프 영상 5종 (나기·노바·씨알티·구미호·꼬마 도깨비 콤비) — 알파 WebM 만 미리
@@ -141,11 +150,8 @@ const V852 = [
   'img/motion/gumiho-loop.webm',
   'img/motion/dokkaebi-loop.webm',
   /* v8.54 — 새 쿼카 2종 루프 */
-  'img/motion/quokkaf-loop.webm',
-  'img/motion/snowquokka-loop.webm',
   /* v8.61 — 이비 · 그룹 루프 */
   'img/motion/ebi-loop.webm',
-  'img/motion/roa2-loop.webm',
   'img/motion/girlgroup-loop.webm',
   'img/motion/boygroup-loop.webm'
 ];
@@ -284,7 +290,7 @@ const V865 = [
   'audio/voice/ace.mp3?v=870',
   'audio/voice/crt.mp3?v=870',
   'audio/voice/dokkaebi.mp3?v=870',
-  'audio/voice/ebi.mp3?v=870',
+  'audio/voice/ebi.mp3?v=902',
   'audio/voice/eden.mp3?v=870',
   'audio/voice/fred.mp3?v=875',
   'audio/voice/guitar.mp3?v=875',
@@ -306,6 +312,11 @@ const V865 = [
   'audio/voice/sera.mp3?v=870',
   'audio/voice/snowquokka.mp3?v=870',
   'audio/voice/soul.mp3?v=872',
+  /* v9.02 — 시안 새 보이스 · 하프물범 첫 보이스 */
+  'audio/voice/cyan.mp3?v=902',
+  'audio/voice/seal.mp3?v=902',
+  /* v9.02 — 🎼 멜로디 악보 팝업 에디터 */
+  'css/v902.css?v=902a',
   /* v8.76 — 🔇 소리 정지 스위치 · 🥁 리듬 2장르 · 🎵 화음 보기 4개 · 🃏 카드 뒤집기 · 🗺️ 지도 핑 */
   'css/v876.css?v=876c',
   'js/v876.js?v=876b',
@@ -380,15 +391,13 @@ const V884 = [
   'img/singers/quokka-smile.webp',
   'img/singers/quokka-smile@2x.webp',
   'img/singers/quokka-wink.webp',
-  'img/singers/quokkaf.webp',
-  'img/singers/quokkaf@2x.webp',
-  'img/singers/snowquokka.webp',
-  'img/singers/snowquokka@2x.webp',
+  'img/singers/quokkaf.webp?v=902',
+  'img/singers/quokkaf@2x.webp?v=902',
+  'img/singers/snowquokka.webp?v=902',
+  'img/singers/snowquokka@2x.webp?v=902',
   'img/singers/seal.webp',
   'img/singers/seal@2x.webp',
   'img/motion/quokka-loop.webm',
-  'img/motion/quokkaf-loop.webm',
-  'img/motion/snowquokka-loop.webm',
   'img/motion/seal-loop.webm',
   'img/singers/miko.webp',
   'img/singers/miko@2x.webp',
@@ -445,7 +454,7 @@ const V888 = [
   'img/graffiti/world-wall.webp',
   'img/graffiti/rap-icon-turntable.webp',
   'img/graffiti/rap-lv-badge.webp',
-  'audio/alldone.mp3',
+  'audio/alldone.mp3?v=902',
   'audio/cnt_1.mp3',
   'audio/cnt_2.mp3',
   'audio/cnt_3.mp3',

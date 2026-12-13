@@ -104,7 +104,7 @@
     return { id: 'eden', nm: '이든', tag: '' };
   }
   /* v8.75 — 바뀐 그림·목소리만 새 주소로 (아리 누끼 6장 · 그랜트/프레드 끝소리 복구) */
-  var IMG_V = { mask: '871', roa2: '875' };
+  var IMG_V = { mask: '871', roa2: '902', snowquokka: '902', quokkaf: '902' };
   var VOICE_Q = { soul: '872', guitar: '875', fred: '875', nagi: '882' };   /* v8.82 — 나나세 새 보이스 */
   var DEMO_DUR = { guitar: 3.4, fred: 2.1 };
   function charImg(id) {
