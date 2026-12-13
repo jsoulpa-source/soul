@@ -403,204 +403,405 @@
   /* ======================================================================
      2. 악보 — 신문지 카드 위 그래피티 음표·쉼표
      ====================================================================== */
-  var V = { W: 360, H: 152, gap: 14, top: 46, cy: 74, laneY: 126, xL: 28, xR: 338, stem: 34 };
-
-  /* SMuFL(Bravura) 쉼표 글리프 — 방향이 뒤집히지 않는 정본 좌표 */
-  var REST = {
-    4: { w: 271, d: 'M78 -38C94 -58 108 -77 121 -98C123 -102 127 -110 127 -112C127 -113 127 -115 126 -116C124 -120 120 -121 115 -121C111 -121 103 -119 99 -118C94 -118 88 -115 83 -115C40 -115 1 -158 1 -211C1 -261 44 -310 117 -366C125 -372 135 -375 143 -375C150 -375 157 -373 158 -369C159 -366 160 -364 160 -362C160 -353 152 -345 144 -338C131 -338 120 -311 118 -302C115 -294 114 -285 114 -276C114 -245 129 -210 161 -204C166 -203 171 -203 177 -203C206 -203 239 -214 255 -220C256 -220 257 -221 258 -221C261 -222 263 -222 265 -222C268 -222 270 -221 270 -218C270 -206 244 -173 233 -161C195 -115 164 -78 164 -22C164 -18 165 -13 165 -9C169 49 205 97 231 138C234 143 235 148 235 153C235 163 231 172 231 172C231 172 83 348 66 365C61 370 54 373 48 373C38 373 28 366 28 352C28 347 29 342 32 336C36 325 93 274 93 202C93 165 78 122 33 75C23 65 19 54 19 46C19 32 29 22 29 22Z' },
-    2: { w: 248, d: 'M134 107C134 144 104 174 67 174C30 174 0 144 0 107C0 86 12 68 27 56C36 50 45 45 55 43C63 41 72 39 81 39C95 39 109 42 120 46C134 50 143 54 156 61C158 62 160 62 161 62C165 62 166 58 166 53C166 50 166 46 165 42C162 27 90 -172 72 -238C72 -250 95 -251 101 -251C112 -251 126 -249 136 -241C139 -239 237 112 237 112C241 130 246 146 247 151C247 161 237 166 235 167C233 167 230 167 224 163C217 157 167 97 134 97Z' },
-    1: { w: 320, d: 'M208 111C208 149 178 179 140 179C103 179 72 149 72 111C72 91 84 72 100 60C108 54 118 49 128 46C135 44 143 43 152 43C166 43 182 46 194 50C208 54 217 58 230 65C233 66 235 67 237 67C240 67 242 65 242 60C242 57 241 52 239 45C237 37 193 -101 184 -120C176 -139 149 -151 135 -151C136 -147 136 -144 136 -141C136 -103 105 -73 68 -73C30 -73 0 -103 0 -141C0 -161 12 -180 28 -192C36 -198 45 -203 55 -206C63 -208 71 -209 80 -209C94 -209 110 -206 122 -202C136 -198 142 -195 155 -188C157 -188 159 -190 159 -193C159 -194 158 -195 158 -196L63 -479C63 -480 62 -481 62 -482C62 -490 71 -500 93 -500C122 -500 127 -488 131 -477L247 -96C273 -11 292 56 292 56C292 56 317 144 319 157C319 159 320 160 320 161C320 167 312 171 310 172C305 172 302 170 299 168C292 162 242 102 208 101Z' }
-  };
+  var V = { W: 360, H: 152, gap: 14, top: 46, cy: 74, laneY: 126, xL: 28, xR: 338, stem: 38 };
 
   /* ======================================================================
-     v8.97 — 민정 님 1번 레퍼런스(143-bbc4d9…) 스트릿 코믹 그래피티 음표·쉼표
-     굵은 블랙 코믹 잉크 외곽선 + 3D 입체 두께 + 비비드 2톤 팝 채움
-     + 내부 크림 하이라이트 선 + 음표 둘레 모션 틱 3~4개
+     v8.99 — 민정 님 승인 시안(comic-note-v2-preview) «두툼 손그림 코믹»
+     ----------------------------------------------------------------------
+     notes.py 파라메트릭 생성기를 그대로 이식했다 (1 staff space = 10 로컬 단위).
+     · 모든 획을 검정으로 (2 × OUT) 부풀려 깔고, 그 위에 같은 획을 색으로 채운다
+       → 흩어진 조각이 하나로 이어진 스티커 실루엣 + 굵은 블랙 외곽선이 된다
+     · 왼쪽 아래로 비껴 나온 3D 입체 그림자(오프셋 잉크)
+     · 두꺼운 테두리 링 머리 · 크림 하이라이트 · 오른쪽 8° 그루브
+     · 모션 획(음표 둘레 짧은 잉크 선) — 촘촘한 마디는 박 앞머리에만
      ====================================================================== */
-  var INK = '#0d0a10', CREAM = '#FFFBF0';
-  /* 비비드 그래피티 팔레트 — 골드 · 시안 · 마젠타 · 코랄 (음표마다 돌아간다) */
-  var PAINT = [
-    { n: 'gold',    a: '#FFE98A', b: '#FFC01E', c: '#D97A00' },
-    { n: 'cyan',    a: '#A8FCFF', b: '#12CFE0', c: '#07758C' },
-    { n: 'magenta', a: '#FFB3D8', b: '#FF3D8E', c: '#A80057' },
-    { n: 'coral',   a: '#FFC9A6', b: '#FF6B3D', c: '#B72F08' }
-  ];
+  var INK = '#100c14', CREAM = '#FFF7E2';
+  /* 승인 시안 색 — 골드 · 코랄 · 시안 · 마젠타가 음표·쉼표마다 돌아간다 */
+  var PAINT = ['#E9A61C', '#EE5A32', '#17AFBF', '#DD3C7A'];
   var DEFS = null, UID = 0, GPFX = 'g0_';
-  var STEM_BEAM = 46;          /* 빔에 묶인 음표는 기둥을 길게 뽑아 빔 두 줄이 오선 위에 오게 */
-  function rnd(seed) {
-    var x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
-    return x - Math.floor(x);
-  }
+  var CK = {
+    HRX: 6.55, HRY: 4.6, RIM: 2.15,      /* 링 머리 (바깥 반지름 · 테두리 두께) */
+    STEMW: 3.45, STEMX: 3.85, SP: 14,    /* 기둥 굵기 · 머리에 얹히는 자리 */
+    TILT: 8,                             /* 오른쪽으로 기운 그루브 각도 */
+    OUT: 1.12, SHX: -1.3, SHY: 1.7,      /* 굵은 외곽선 반두께 · 입체 그림자 오프셋 */
+    BEAM8: 4.6, BEAM16: 3.5, BEAMGAP: 6.9
+  };
+  var STEM_BEAM = 44, STEM_BEAM16 = 48;  /* 빔에 묶인 음표 기둥 길이 */
+
   function svgDefs(svg) {
     var defs = E('defs');
     GPFX = 'g' + (++UID) + '_';
-    PAINT.forEach(function (p, i) {
-      /* 2톤 팝 채움 — 왼쪽 위 밝은 톤 → 오른쪽 아래 진한 톤 */
-      var lg = E('linearGradient', { id: GPFX + 'p' + i, x1: '16%', y1: '2%', x2: '86%', y2: '100%' });
-      lg.appendChild(E('stop', { offset: '0%', 'stop-color': p.a }));
-      lg.appendChild(E('stop', { offset: '44%', 'stop-color': p.b }));
-      lg.appendChild(E('stop', { offset: '100%', 'stop-color': p.c }));
-      defs.appendChild(lg);
-    });
     svg.appendChild(defs);
     DEFS = defs;
     return defs;
   }
-  function fillOf(i) { return 'url(#' + GPFX + 'p' + (i % PAINT.length) + ')'; }
-
+  function paintOf(i) { return PAINT[((i % PAINT.length) + PAINT.length) % PAINT.length]; }
   function xAt(beat) { return V.xL + (beat / 4) * (V.xR - V.xL); }
 
-  /* 모션 틱 — 음표가 튀어나온 듯한 짧고 굵은 잉크 획 */
-  function ticks(layer, x, cy, ci, seed, n) {
-    var base = [
-      [-126, 13.4, 4.4],   /* 왼쪽 위 */
-      [166, 14.0, 3.6],    /* 왼쪽 아래 */
-      [-34, 14.6, 4.6],    /* 오른쪽 위 */
-      [58, 14.8, 3.4]      /* 오른쪽 아래 */
-    ];
-    for (var i = 0; i < n && i < base.length; i++) {
-      var s = base[i];
-      var a = (s[0] + (rnd(seed + i * 2.7) - 0.5) * 18) * Math.PI / 180;
-      var r0 = s[1] + rnd(seed + i * 4.1) * 2.0;
-      var r1 = r0 + s[2] * (0.82 + rnd(seed + i * 6.3) * 0.4);
-      layer.appendChild(E('line', {
-        x1: (x + Math.cos(a) * r0).toFixed(2), y1: (cy + Math.sin(a) * r0 * 0.88).toFixed(2),
-        x2: (x + Math.cos(a) * r1).toFixed(2), y2: (cy + Math.sin(a) * r1 * 0.88).toFixed(2),
-        stroke: INK, 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: '.85'
-      }));
+  /* ---------------------------------------------------------------- 로컬 기하 */
+  function f2(v) { return Math.round(v * 100) / 100; }
+  function nrm(t) {
+    var L = Math.sqrt(t[0] * t[0] + t[1] * t[1]) || 1;
+    return [t[0] / L, t[1] / L];
+  }
+  function crOpen(pts) {
+    var n = pts.length;
+    if (n < 2) return '';
+    var d = ['M ' + f2(pts[0][0]) + ' ' + f2(pts[0][1])];
+    for (var i = 0; i < n - 1; i++) {
+      var p0 = i > 0 ? pts[i - 1] : pts[0];
+      var p1 = pts[i], p2 = pts[i + 1];
+      var p3 = (i + 2 < n) ? pts[i + 2] : pts[n - 1];
+      var c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      var c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d.push('C ' + f2(c1[0]) + ' ' + f2(c1[1]) + ' ' + f2(c2[0]) + ' ' + f2(c2[1]) + ' ' + f2(p2[0]) + ' ' + f2(p2[1]));
     }
+    return d.join(' ');
   }
-
-  /* 음표 머리 — 뒤로 비껴 나온 잉크 두께(3D) + 굵은 코믹 외곽선 + 비비드 2톤 + 크림 하이라이트 */
-  function head(layer, x, cy, ci, seed, rx, ry, rot) {
-    rx = rx || 9.9; ry = ry || 7.3;
-    var deg = (rot == null ? -20 : rot);
-    var tf = 'rotate(' + deg + ' ' + x + ' ' + cy + ')';
-    var sw = Math.max(2.2, Math.min(3.3, rx * 0.32));       /* 머리 크기에 맞춘 잉크 테두리 */
-    var ex = Math.max(1.4, rx * 0.17), ey = Math.max(1.6, ry * 0.20);
-    /* 1) 3D 두께 — 오른쪽 아래로 비껴 나온 검정 덩어리 */
-    layer.appendChild(E('ellipse', {
-      cx: x + ex, cy: cy + ey, rx: rx, ry: ry, fill: INK,
-      transform: 'rotate(' + deg + ' ' + (x + ex) + ' ' + (cy + ey) + ')'
-    }));
-    /* 2) 앞면 — 굵은 블랙 잉크 테두리 + 비비드 2톤 */
-    layer.appendChild(E('ellipse', {
-      cx: x, cy: cy, rx: rx, ry: ry, fill: fillOf(ci),
-      stroke: INK, 'stroke-width': sw, transform: tf
-    }));
-    /* 3) 내부 크림 하이라이트 — 왼쪽 위를 감싸는 선 */
-    layer.appendChild(E('path', {
-      d: 'M' + (x - rx * 0.62).toFixed(2) + ' ' + (cy + ry * 0.12).toFixed(2) +
-         ' Q' + (x - rx * 0.46).toFixed(2) + ' ' + (cy - ry * 0.58).toFixed(2) +
-         ' ' + (x + rx * 0.14).toFixed(2) + ' ' + (cy - ry * 0.76).toFixed(2),
-      fill: 'none', stroke: CREAM, 'stroke-width': 1.4, 'stroke-linecap': 'round',
-      opacity: '.95', transform: tf
-    }));
-    /* 4) 작은 반짝임 */
-    layer.appendChild(E('circle', {
-      cx: (x - rx * 0.34).toFixed(2), cy: (cy - ry * 0.36).toFixed(2), r: 1.05,
-      fill: CREAM, opacity: '.92', transform: tf
-    }));
-  }
-  /* 기둥 — 굵은 잉크 기둥 + 안쪽 크림 선(속이 빈 코믹 펜 느낌) */
-  function stem(x, cy, h, layer) {
-    var top = cy - (h || V.stem);
-    layer.appendChild(E('line', {
-      x1: x, y1: cy + 0.4, x2: x, y2: top + 0.8,
-      stroke: INK, 'stroke-width': 3.7, 'stroke-linecap': 'round'
-    }));
-    layer.appendChild(E('line', {
-      x1: x - 0.85, y1: cy - 4.0, x2: x - 0.85, y2: top + 4.6,
-      stroke: CREAM, 'stroke-width': 0.8, 'stroke-linecap': 'round', opacity: '.55'
-    }));
-  }
-  /* 기둥 꼬리(플래그) — 항상 오른쪽으로 내려오는 정방향, 굵은 코믹 덩어리 */
-  function flag(layer, x, top, count, ci, seed) {
-    for (var i = 0; i < count; i++) {
-      var y = top + i * 8.8;
-      layer.appendChild(E('path', {
-        d: 'M' + x.toFixed(2) + ' ' + (y + 0.4).toFixed(2) +
-           ' C' + (x + 3.4).toFixed(2) + ' ' + (y - 3.4).toFixed(2) +
-           ' ' + (x + 11.4).toFixed(2) + ' ' + (y - 1.2).toFixed(2) +
-           ' ' + (x + 13.4).toFixed(2) + ' ' + (y + 6.4).toFixed(2) +
-           ' C' + (x + 13.8).toFixed(2) + ' ' + (y + 10.2).toFixed(2) +
-           ' ' + (x + 11.6).toFixed(2) + ' ' + (y + 13.2).toFixed(2) +
-           ' ' + (x + 8.6).toFixed(2) + ' ' + (y + 14.6).toFixed(2) +
-           ' C' + (x + 10.0).toFixed(2) + ' ' + (y + 11.2).toFixed(2) +
-           ' ' + (x + 9.6).toFixed(2) + ' ' + (y + 9.0).toFixed(2) +
-           ' ' + (x + 8.0).toFixed(2) + ' ' + (y + 7.8).toFixed(2) +
-           ' C' + (x + 9.2).toFixed(2) + ' ' + (y + 12.4).toFixed(2) +
-           ' ' + (x + 6.6).toFixed(2) + ' ' + (y + 16.8).toFixed(2) +
-           ' ' + (x + 2.8).toFixed(2) + ' ' + (y + 19.0).toFixed(2) +
-           ' C' + (x + 4.8).toFixed(2) + ' ' + (y + 13.0).toFixed(2) +
-           ' ' + (x + 2.4).toFixed(2) + ' ' + (y + 8.4).toFixed(2) +
-           ' ' + x.toFixed(2) + ' ' + (y + 5.6).toFixed(2) + ' Z',
-        class: 'g90-fl', fill: fillOf(ci), stroke: INK, 'stroke-width': 2.9,
-        'stroke-linejoin': 'round', 'paint-order': 'stroke'
-      }));
-      /* 꼬리 안쪽 크림 하이라이트 */
-      layer.appendChild(E('path', {
-        d: 'M' + (x + 2.4).toFixed(2) + ' ' + (y + 4.4).toFixed(2) +
-           ' C' + (x + 7.4).toFixed(2) + ' ' + (y + 6.4).toFixed(2) +
-           ' ' + (x + 8.8).toFixed(2) + ' ' + (y + 11.4).toFixed(2) +
-           ' ' + (x + 6.2).toFixed(2) + ' ' + (y + 15.6).toFixed(2),
-        class: 'g90-fl', fill: 'none', stroke: CREAM, 'stroke-width': 1.5,
-        'stroke-linecap': 'round', opacity: '.82'
-      }));
+  function crClosed(pts) {
+    var n = pts.length;
+    if (n < 3) return '';
+    var d = ['M ' + f2(pts[0][0]) + ' ' + f2(pts[0][1])];
+    for (var i = 0; i < n; i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i];
+      var p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      var c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      var c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d.push('C ' + f2(c1[0]) + ' ' + f2(c1[1]) + ' ' + f2(c2[0]) + ' ' + f2(c2[1]) + ' ' + f2(p2[0]) + ' ' + f2(p2[1]));
     }
+    d.push('Z');
+    return d.join(' ');
   }
-  /* 빔 한 줄 — 비비드 막대 + 굵은 잉크 테두리 (음표 머리와 같은 결) */
-  function beamBar(layer, x1, x2, y, h, ci) {
-    var w = Math.max(4, x2 - x1);
-    /* 비비드 빔 + 굵은 잉크 테두리 (음표 머리와 같은 결) */
-    layer.appendChild(E('rect', {
-      x: x1.toFixed(2), y: y.toFixed(2), width: w.toFixed(2), height: h.toFixed(2), rx: 1.6,
-      fill: fillOf(ci), stroke: INK, 'stroke-width': 3.0, 'paint-order': 'stroke'
-    }));
-    /* 빔 안쪽 크림 하이라이트 */
-    layer.appendChild(E('line', {
-      x1: (x1 + 2.4).toFixed(2), y1: (y + h * 0.34).toFixed(2),
-      x2: (x2 - 2.4).toFixed(2), y2: (y + h * 0.34).toFixed(2),
-      stroke: CREAM, 'stroke-width': 1.1, 'stroke-linecap': 'round', opacity: '.65'
-    }));
-  }
-
-  /* 쉼표 글리프 — SMuFL(Bravura) 정방향 고정 + 코믹 잉크 테두리 + 비비드 채움 + 3D 두께 */
-  function restGlyph(layer, x, value, ci, seed, room) {
-    var gl = REST[value === 4 ? 4 : (value === 1 ? 1 : 2)];
-    var k = V.gap / 250;
-    if (room) k = Math.min(k, (room * 0.92) / gl.w);
-    var id = 'rc' + (++UID);
-    if (DEFS) {
-      var cp = E('clipPath', { id: id });
-      cp.appendChild(E('path', { d: gl.d }));
-      DEFS.appendChild(cp);
-    }
-    var g = E('g', {
-      transform: 'translate(' + (x - gl.w * k / 2).toFixed(2) + ' ' + V.cy.toFixed(2) + ') scale(' + k.toFixed(5) + ' ' + (-k).toFixed(5) + ')'
+  /* 붓으로 그은 듯한 덩어리 막대 — 양 끝을 비스듬히 자른다 */
+  function slab(p0, p1, w, sk0, sk1, bulge) {
+    sk0 = sk0 == null ? -0.5 : sk0; sk1 = sk1 == null ? 1.0 : sk1; bulge = bulge == null ? 0.7 : bulge;
+    var d = nrm([p1[0] - p0[0], p1[1] - p0[1]]);
+    var n = [-d[1], d[0]];
+    var mx = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 + bulge];
+    var pts = [], self = this;
+    [[p0, sk0], [mx, 0], [p1, sk1]].forEach(function (it) {
+      var p = it[0], sk = it[1], ww = sk === 0 ? w : w * 0.97;
+      pts.push([p[0] + n[0] * ww / 2 + d[0] * sk, p[1] + n[1] * ww / 2 + d[1] * sk]);
     });
-    /* 1) 3D 두께 — 오른쪽 아래로 비껴 나온 잉크 실루엣 */
-    g.appendChild(E('path', {
-      d: gl.d, fill: INK, stroke: INK, 'stroke-width': 58, 'stroke-linejoin': 'round',
-      transform: 'translate(' + (2.1 / k).toFixed(1) + ' ' + (-2.6 / k).toFixed(1) + ')'
-    }));
-    /* 2) 앞면 — 굵은 잉크 테두리 + 비비드 2톤 */
-    g.appendChild(E('path', {
-      d: gl.d, fill: fillOf(ci), stroke: INK, 'stroke-width': 58,
-      'stroke-linejoin': 'round', 'paint-order': 'stroke'
-    }));
-    /* 3) 안쪽 크림 하이라이트 — 속이 비치는 코믹 광택 */
-    var tex = E('g', { 'clip-path': 'url(#' + id + ')' });
-    tex.appendChild(E('ellipse', {
-      cx: gl.w * 0.40, cy: 46, rx: gl.w * 0.20, ry: 62,
-      fill: CREAM, opacity: '.55', transform: 'rotate(-18 ' + (gl.w * 0.40) + ' 46)'
-    }));
-    tex.appendChild(E('ellipse', {
-      cx: gl.w * 0.34, cy: -172, rx: gl.w * 0.13, ry: 44,
-      fill: CREAM, opacity: '.42', transform: 'rotate(-16 ' + (gl.w * 0.34) + ' -172)'
-    }));
-    g.appendChild(tex);
-    layer.appendChild(g);
+    [[p1, sk1], [mx, 0], [p0, sk0]].forEach(function (it) {
+      var p = it[0], sk = it[1], ww = sk === 0 ? w : w * 0.97;
+      pts.push([p[0] - n[0] * ww / 2 + d[0] * sk, p[1] - n[1] * ww / 2 + d[1] * sk]);
+    });
+    return pts;
+  }
+  /* 폴리라인 + 굵기 → 닫힌 덩어리 */
+  function tape(pts, widths, cap) {
+    cap = cap || 7;
+    var n = pts.length, left = [], right = [], tang = [], i;
+    for (i = 0; i < n; i++) {
+      var p = pts[i], t;
+      if (i === 0) t = [pts[1][0] - p[0], pts[1][1] - p[1]];
+      else if (i === n - 1) t = [p[0] - pts[n - 2][0], p[1] - pts[n - 2][1]];
+      else t = [pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]];
+      t = nrm(t); tang.push(t);
+      var nx = -t[1], ny = t[0], w = widths[i] / 2;
+      left.push([p[0] + nx * w, p[1] + ny * w]);
+      right.push([p[0] - nx * w, p[1] - ny * w]);
+    }
+    var loop = left.slice();
+    var t1 = tang[n - 1], base1 = Math.atan2(t1[1], t1[0]), r1 = widths[n - 1] / 2;
+    for (var k = 1; k < cap; k++) {
+      var a1 = base1 + Math.PI / 2 - Math.PI * k / cap;
+      loop.push([pts[n - 1][0] + Math.cos(a1) * r1, pts[n - 1][1] + Math.sin(a1) * r1]);
+    }
+    loop = loop.concat(right.slice().reverse());
+    var t0 = tang[0], base0 = Math.atan2(t0[1], t0[0]), r0 = widths[0] / 2;
+    for (var k2 = 1; k2 < cap; k2++) {
+      var a0 = base0 - Math.PI / 2 - Math.PI * k2 / cap;
+      loop.push([pts[0][0] + Math.cos(a0) * r0, pts[0][1] + Math.sin(a0) * r0]);
+    }
+    return loop;
+  }
+  function blob(cx, cy, r, squash, rot, wob, n) {
+    squash = squash || 1; rot = rot || 0; wob = wob == null ? 0.06 : wob; n = n || 10;
+    var pts = [], ca = Math.cos(rot), sa = Math.sin(rot);
+    for (var i = 0; i < n; i++) {
+      var a = 2 * Math.PI * i / n;
+      var rr = r * squash * (1 + wob * Math.sin(3 * a + 0.7));
+      var x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+      pts.push([cx + x * ca - y * sa, cy + x * sa + y * ca]);
+    }
+    return pts;
+  }
+  function ringLoops(rx, ry, rim, ang, wob, n) {
+    var a = (ang == null ? -26 : ang) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    function ell(rx2, ry2) {
+      var out = [];
+      for (var i = 0; i < n; i++) {
+        var t = 2 * Math.PI * i / n;
+        var w = 1 + wob * Math.sin(2 * t + 0.4) + 0.45 * wob * Math.sin(3 * t + 1.1);
+        var x = Math.cos(t) * rx2 * w, y = Math.sin(t) * ry2 * w;
+        out.push([x * ca - y * sa, x * sa + y * ca]);
+      }
+      return out;
+    }
+    return [ell(rx, ry), ell(rx - rim, ry - rim * 1.02)];
+  }
+  function offsetLine(pts, d) {
+    var out = [];
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i], t;
+      if (i === 0) t = nrm([pts[1][0] - p[0], pts[1][1] - p[1]]);
+      else if (i === pts.length - 1) t = nrm([p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]]);
+      else t = nrm([pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]]);
+      out.push([p[0] - t[1] * d, p[1] + t[0] * d]);
+    }
+    return out;
+  }
+
+  /* ---------------------------------------------------------------- 변환 */
+  function mkT(x, cy, s) {
+    var a = CK.TILT * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    return function (p) { return [x + s * (p[0] * ca - p[1] * sa), cy + s * (p[0] * sa + p[1] * ca)]; };
+  }
+  function mapPts(T, pts) {
+    var o = [];
+    for (var i = 0; i < pts.length; i++) o.push(T(pts[i]));
+    return o;
+  }
+
+  /* ---------------------------------------------------------------- 한 덩어리 */
+  function newUnit() { return { ink: [], shine: [], x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 }; }
+  function track(u, pts) {
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      if (p[0] < u.x0) u.x0 = p[0];
+      if (p[0] > u.x1) u.x1 = p[0];
+      if (p[1] < u.y0) u.y0 = p[1];
+      if (p[1] > u.y1) u.y1 = p[1];
+    }
+  }
+  function addLoop(u, pts, rule, cls) {
+    if (!pts || pts.length < 3) return;
+    u.ink.push({ d: crClosed(pts), rule: rule || 'nonzero', cls: cls || '' });
+    track(u, pts);
+  }
+  function addMulti(u, loops, cls) {
+    var d = [], i;
+    for (i = 0; i < loops.length; i++) d.push(crClosed(loops[i]));
+    u.ink.push({ d: d.join(' '), rule: 'evenodd', cls: cls || '' });
+    for (i = 0; i < loops.length; i++) track(u, loops[i]);
+  }
+  function addShine(u, pts, w) {
+    if (!pts || pts.length < 2) return;
+    u.shine.push({ d: crOpen(pts), w: w });
+  }
+
+  /* 링 머리 — 두꺼운 테두리 + 안쪽 크림 하이라이트 */
+  function ckHead(u, T) {
+    var loops = ringLoops(CK.HRX, CK.HRY, CK.RIM, -26, 0.022, 22);
+    addMulti(u, [mapPts(T, loops[0]), mapPts(T, loops[1])], 'hd');
+    var a0 = 148 * Math.PI / 180, a1 = 262 * Math.PI / 180;
+    var ang = -26 * Math.PI / 180, ca = Math.cos(ang), sa = Math.sin(ang);
+    var arc = [];
+    for (var k = 0; k < 6; k++) {
+      var t = a0 + (a1 - a0) * k / 5;
+      var x = Math.cos(t) * (CK.HRX - CK.RIM * 0.62), y = Math.sin(t) * (CK.HRY - CK.RIM * 0.62);
+      arc.push([x * ca - y * sa, x * sa + y * ca]);
+    }
+    addShine(u, mapPts(T, arc), 0.62);
+  }
+
+  /* 기둥 — 굵은 덩어리 + 안쪽 크림 선 */
+  function ckStem(u, T, top, bend) {
+    bend = bend == null ? 0.55 : bend;
+    var x0 = CK.STEMX, dy = top + 0.6;
+    var pts = [
+      [x0, -0.6],
+      [x0 + bend * 0.45, -0.6 + dy * 0.34],
+      [x0 + 0.5 - bend * 0.35, -0.6 + dy * 0.70],
+      [x0 + 0.5, top]
+    ];
+    var ws = [CK.STEMW * 1.12, CK.STEMW, CK.STEMW * 0.99, CK.STEMW * 0.95];
+    addLoop(u, mapPts(T, tape(pts, ws, 7)));
+    addShine(u, mapPts(T, offsetLine([pts[0], pts[1], pts[2]], 1.15)), 0.5);
+  }
+
+  /* 꼬리(플래그) — 항상 오른쪽으로 내려오는 정방향 덩어리 */
+  function ckFlags(u, T, top, n, step) {
+    step = step || 4.6;
+    for (var i = 0; i < n; i++) {
+      var y = top + i * step;
+      var pts = [[3.85 + 0.45, y], [3.85 + 4.05, y + 1.1], [3.85 + 6.95, y + 4.3],
+                 [3.85 + 7.45, y + 8.6], [3.85 + 6.65, y + 11.8]];
+      addLoop(u, mapPts(T, tape(pts, [2.4, 2.6, 2.4, 1.7, 0.9], 5)));
+    }
+  }
+
+  /* 점 — 머리 오른쪽에 또렷한 한 점 */
+  function ckDot(u, T) {
+    addLoop(u, mapPts(T, blob(13.4, -0.8, 2.2, 0.94, 0.3, 0.07, 10)));
+    var arc = [[11.9, -2.0], [13.1, -2.8], [14.4, -2.1]];
+    addShine(u, mapPts(T, arc), 0.45);
+  }
+
+  /* 한 음표(빔 없이) — 머리 + 기둥 (+ 꼬리 / 점) */
+  function ckNote(u, x, cy, s, opts) {
+    opts = opts || {};
+    var T = mkT(x, cy, s);
+    var top = opts.top == null ? -(V.stem / s) : opts.top;
+    ckHead(u, T);
+    ckStem(u, T, top, opts.bend);
+    if (opts.flags) ckFlags(u, T, top - 0.5, opts.flags);
+    if (opts.dot) ckDot(u, T);
+  }
+
+  /* 빔에 묶인 음표들 — 머리·기둥·빔을 한 덩어리로 (기둥이 빔 속으로 들어간다)
+     둘째 빔은 16분이 이어진 구간에만: 8분이 섞인 자리에 그리면 8분이 16분처럼 보인다 */
+  function ckBeamGroup(u, xs, cy, s, marks, stemLenPx) {
+    var i, x;
+    var has16 = false;
+    for (i = 0; i < marks.length; i++) if (marks[i]) has16 = true;
+    var topPx = cy - stemLenPx;
+    var localTop = ((cy - topPx) / s + 0.6) / 0.99 - 0.6;
+    var tops = [];
+    for (i = 0; i < xs.length; i++) {
+      x = xs[i];
+      var T = mkT(x, cy, s);
+      ckHead(u, T);
+      ckStem(u, T, -localTop, 0.3);
+      tops.push(T([CK.STEMX + 0.5, -localTop]));
+    }
+    var bw = (has16 ? CK.BEAM16 : CK.BEAM8) * s;
+    var pad = 0.7 * s;
+    var bx0 = tops[0][0] - pad, bx1 = tops[tops.length - 1][0] + pad;
+    var by = tops[0][1];
+    /* 첫째 빔 — 그룹 전체 */
+    addLoop(u, slab([bx0, by], [bx1, by], bw, -0.7 * s, 1.1 * s, 0.5 * s), null, 'bm');
+    /* 둘째 빔 — 이어진 16분 구간마다 (혼자면 짧은 스터브) */
+    if (has16) {
+      var by2 = by + CK.BEAMGAP * s, w2 = CK.BEAM16 * s;
+      i = 0;
+      while (i < xs.length) {
+        if (!marks[i]) { i++; continue; }
+        var j = i;
+        while (j + 1 < xs.length && marks[j + 1]) j++;
+        var ax = tops[i][0], bx = tops[j][0];
+        if (j > i) addLoop(u, slab([ax - pad, by2], [bx + pad, by2], w2, -0.6 * s, 0.9 * s, 0.3 * s), null, 'bm');
+        else if (i + 1 < xs.length) addLoop(u, slab([ax - pad, by2], [ax + 7.2 * s, by2], w2, -0.6 * s, 1.0 * s, 0.25 * s), null, 'bm');
+        else addLoop(u, slab([ax - 7.2 * s, by2], [ax + pad, by2], w2, -0.6 * s, 1.0 * s, 0.25 * s), null, 'bm');
+        i = j + 1;
+      }
+    }
+    addShine(u, [[bx0 + 2.2 * s, by - bw * 0.22], [(bx0 + bx1) / 2, by - bw * 0.16], [bx1 - 2.2 * s, by - bw * 0.1]], 0.5);
+  }
+
+  /* ---------------------------------------------------------------- 쉼표 */
+  function segPts(p0, p1, w0, w1, bend) {
+    var mx = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 + (bend || 0)];
+    return tape([p0, mx, p1], [w0, (w0 + w1) / 2, w1], 7);
+  }
+  var RESTG = null;
+  function restGeo() {
+    if (RESTG) return RESTG;
+    var q = { ink: [], shine: [] };
+    var P = [[2.9, -15.6], [-1.3, -9.2], [3.3, -4.5], [-1.7, 1.2], [2.9, 6.0]];
+    var W = [0.65, 3.15, 3.3, 3.2, 3.05];
+    for (var i = 0; i < 4; i++) q.ink.push(segPts(P[i], P[i + 1], W[i], W[i + 1], 0.25));
+    q.ink.push(tape([[2.9, 6.0], [2.2, 9.0], [-0.2, 10.9], [-2.4, 10.6]], [3.05, 2.6, 1.7, 0.55], 7));
+    q.shine.push({ pts: [[-0.4, -8.6], [1.2, -5.0], [-0.5, -0.4], [0.9, 3.9]], w: 0.45 });
+
+    var e = { ink: [], shine: [] };
+    e.ink.push(blob(-2.9, -9.0, 2.35, 0.96, 0.25, 0.08, 10));
+    e.ink.push(tape([[-1.0, -9.8], [2.4, -9.4], [3.9, -7.2], [3.0, -4.4], [0.7, -1.6]],
+                    [2.5, 2.9, 2.7, 2.2, 0.6], 5));
+    e.shine.push({ pts: [[0.6, -10.6], [3.0, -10.1], [4.1, -8.6]], w: 0.4 });
+
+    var x = { ink: [], shine: [] };
+    x.ink.push(blob(-3.3, -14.6, 2.15, 0.96, 0.25, 0.08, 10));
+    x.ink.push(blob(-1.5, -9.2, 1.95, 0.96, 0.25, 0.08, 10));
+    x.ink.push(tape([[-1.0, -15.2], [2.4, -14.6], [3.8, -12.0], [2.4, -9.6]], [2.2, 2.6, 2.4, 1.6], 5));
+    x.ink.push(tape([[2.7, -9.7], [2.5, -4.2], [1.4, 1.8], [0.7, 7.0]], [2.1, 2.0, 1.45, 0.45], 5));
+    x.shine.push({ pts: [[0.6, -16.0], [3.0, -15.4], [4.1, -13.7]], w: 0.4 });
+
+    RESTG = { 4: measure(q), 2: measure(e), 1: measure(x) };
+    return RESTG;
+  }
+  /* 쉼표를 세로 가운데(cy)에 놓고, 폭·높이를 함께 기록 */
+  function measure(g) {
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    g.ink.forEach(function (pts) {
+      pts.forEach(function (p) {
+        if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0];
+        if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1];
+      });
+    });
+    var cy0 = (y0 + y1) / 2;
+    g.ink = g.ink.map(function (pts) { return pts.map(function (p) { return [p[0], p[1] - cy0]; }); });
+    g.shine = g.shine.map(function (s) {
+      return { pts: s.pts.map(function (p) { return [p[0], p[1] - cy0]; }), w: s.w };
+    });
+    g.w = x1 - x0;
+    g.h = y1 - y0;
+    return g;
+  }
+  function ckRest(u, x, cy, s, value) {
+    var g = restGeo()[value] || restGeo()[2];
+    var T = mkT(x, cy, s);
+    g.ink.forEach(function (pts) { addLoop(u, mapPts(T, pts), null, 'rs'); });
+    g.shine.forEach(function (sh) { addShine(u, mapPts(T, sh.pts), sh.w); });
+  }
+
+  /* ---------------------------------------------------------------- 모션 획 */
+  function ckAccents(parent, u, s) {
+    var g = E('g', { fill: 'none', stroke: INK, 'stroke-linecap': 'round', opacity: '.82' });
+    var w = Math.max(1.0, 0.62 * s), x0 = u.x0, y0 = u.y0, x1 = u.x1, y1 = u.y1;
+    function P(d) { g.appendChild(E('path', { d: d, 'stroke-width': w })); }
+    P('M' + f2(x0 - 1.2 * s) + ' ' + f2(y0 + 6.6 * s) +
+      ' C' + f2(x0 - 3.2 * s) + ' ' + f2(y0 + 3.2 * s) + ' ' + f2(x0 - 2.3 * s) + ' ' + f2(y0 - 0.5 * s) +
+      ' ' + f2(x0 - 0.2 * s) + ' ' + f2(y0 - 0.9 * s));
+    P('M' + f2(x1 + 0.2 * s) + ' ' + f2(y0 + 0.8 * s) + ' L' + f2(x1 + 1.3 * s) + ' ' + f2(y0 - 1.2 * s));
+    P('M' + f2(x1 + 2.3 * s) + ' ' + f2(y0 + 2.6 * s) + ' L' + f2(x1 + 3.8 * s) + ' ' + f2(y0 + 1.2 * s));
+    P('M' + f2(x0 - 0.4 * s) + ' ' + f2(y1 + 2.2 * s) + ' L' + f2(x0 + 2.0 * s) + ' ' + f2(y1 + 2.8 * s));
+    P('M' + f2(x1 + 1.0 * s) + ' ' + f2(y1 - 2.0 * s) +
+      ' C' + f2(x1 + 0.2 * s) + ' ' + f2(y1 + 0.2 * s) + ' ' + f2(x1 + 1.2 * s) + ' ' + f2(y1 + 1.6 * s) +
+      ' ' + f2(x1 + 2.7 * s) + ' ' + f2(y1 + 1.9 * s));
+    parent.appendChild(g);
+  }
+
+  /* ---------------------------------------------------------------- 칠하기 */
+  /* 검정 부풀림(그림자 → 실루엣) → 색 채움 → 크림 하이라이트 → 모션 획 */
+  function paintUnit(u, color, s, opts) {
+    opts = opts || {};
+    var g = E('g', { class: 'g90-nt' });
+    var sw = 2 * CK.OUT * s, i, p;
+    function layer(fill, stroke, extra) {
+      var lg = E('g', extra || {});
+      for (var j = 0; j < u.ink.length; j++) {
+        p = u.ink[j];
+        var pa = E('path', {
+          d: p.d, fill: fill, stroke: stroke, 'stroke-width': sw,
+          'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'fill-rule': p.rule
+        });
+        if (p.cls && extra && extra.class === 'ink') pa.setAttribute('class', p.cls);
+        lg.appendChild(pa);
+      }
+      return lg;
+    }
+    g.appendChild(layer(INK, INK, { class: 'sh', transform: 'translate(' + f2(CK.SHX * s) + ' ' + f2(CK.SHY * s) + ')' }));
+    if (opts.hl !== false) {
+      var hx = opts.hlx == null ? (u.x0 + u.x1) / 2 : opts.hlx;
+      var hy = opts.hly == null ? (u.y0 + u.y1) / 2 : opts.hly;
+      g.appendChild(E('circle', {
+        cx: f2(hx), cy: f2(hy), r: f2(15 * s),
+        class: 'hl', fill: color, opacity: '0'
+      }));
+    }
+    g.appendChild(layer(INK, INK, { class: 'ink' }));
+    g.appendChild(layer(color, 'none', { class: 'paint' }));
+    if (u.shine.length) {
+      var sf = E('g', { fill: 'none', stroke: CREAM, 'stroke-linecap': 'round', opacity: '.8' });
+      for (i = 0; i < u.shine.length; i++) {
+        sf.appendChild(E('path', { d: u.shine[i].d, 'stroke-width': Math.max(0.55, u.shine[i].w * s) }));
+      }
+      g.appendChild(sf);
+    }
+    return g;
   }
 
   function renderScore(svg, slots, barIdx, opts) {
@@ -630,8 +831,6 @@
     var items = ((slots[barIdx] && slots[barIdx].pat && slots[barIdx].pat.byBar[slots[barIdx].idx]) || []).slice();
     items.sort(function (a, c) { return a.pInBar - c.pInBar; });
     G.view = { svg: svg, barIdx: barIdx, notes: [], heads: [], xAt: xAt, laneY: V.laneY };
-    var colorOf = function (idx) { return (idx % PAINT.length); };
-
     /* 음표 값 계산 */
     var vals = [];
     items.forEach(function (it) {
@@ -656,75 +855,48 @@
       }
     });
     if (cur.length) beamGroups.push(cur);
-    var beamed = {};
-    beamGroups.forEach(function (grp) {
-      if (grp.length < 2) return;
-      var h16 = grp.some(function (k) { return vals[k] <= 0.25; });
-      grp.forEach(function (k) { beamed[k] = h16 ? STEM_BEAM : 40; });
-    });
 
     var dense = items.length > 6;
-    /* 한 마디 안 머리 크기는 하나로 — 가장 좁은 간격에 맞춰 이웃과 붙지 않게 */
-    var minGap = 38;
+    /* 한 마디 안 머리·잉크 크기는 하나로 — 가장 좁은 간격에 맞춰 이웃과 붙지 않게 */
+    var minGap = 64;
     for (var mg = 1; mg < items.length; mg++) {
       minGap = Math.min(minGap, xAt(items[mg].pInBar) - xAt(items[mg - 1].pInBar));
     }
-    var barRx = Math.max(7.2, Math.min(10.6, (minGap - 4.6) / 2));
-    items.forEach(function (it, k) {
-      var x = xAt(it.pInBar);
-      var v = vals[k];
-      var ci = colorOf(k);
-      var g = E('g', { class: 'g90-nt', 'data-i': k });
-      /* 하이라이트 링 (듣기에서 통통 튈 때) */
-      g.appendChild(E('circle', { cx: x, cy: V.cy, r: 13.4, class: 'hl', fill: fillOf(ci), opacity: '0' }));
-      var isSixteenth = v <= 0.25;
-      var isEighth = v > 0.25 && v <= 0.5;
-      var onBeat = Math.abs(it.pInBar - Math.round(it.pInBar)) < 1e-6;
-      /* 모션 틱 — 촘촘한 마디에서는 박 앞머리 음표에만 */
-      if (!dense || onBeat) ticks(g, x, V.cy, ci, k + 1, dense ? 2 : 3);
-      var hrx = barRx;
-      head(g, x, V.cy, ci, k + 1, hrx, hrx * 0.72);
-      var sx = x + 6.9;
-      stem(sx, V.cy, beamed[k] || V.stem, g);
-      if (!beamed[k]) {
-        if (isSixteenth) flag(g, sx, V.cy - V.stem, 2, ci, k);
-        else if (isEighth) flag(g, sx, V.cy - V.stem, 1, ci, k);
-      }
-      /* 점음표 — 머리 바로 오른쪽에 또렷한 한 점 */
-      if (v === 0.75 || v === 1.5 || v === 3) {
-        var dx = x + hrx + 6.3;
-        g.appendChild(E('circle', { cx: dx + 1.1, cy: V.cy + 0.4, r: 3.2, fill: INK }));
-        g.appendChild(E('circle', {
-          cx: dx, cy: V.cy - 1.2, r: 3.2, fill: fillOf(ci + 1), stroke: INK, 'stroke-width': 1.9
-        }));
-        g.appendChild(E('circle', {
-          cx: dx - 0.9, cy: V.cy - 2.3, r: 0.8, fill: CREAM, opacity: '.9'
-        }));
-      }
-      layer.appendChild(g);
-      G.view.notes.push({ i: k, el: g, x: x, p: it.pInBar, beat: it.pInBar });
-    });
+    var sN = clamp((minGap - 2.6) / 16.9, 0.78, 1.28);
+    var drawn = {};
 
-    /* 빔 — 8분은 한 줄, 16분은 두 줄 (오선 위에 오도록 기둥을 길게 뽑았다) */
+    /* 빔에 묶인 음표 — 머리·기둥·빔을 한 덩어리로 그린다 (이음매 없이 이어지도록) */
     beamGroups.forEach(function (grp) {
       if (grp.length < 2) return;
-      var firstIt = items[grp[0]], lastIt = items[grp[grp.length - 1]];
-      var x1 = xAt(firstIt.pInBar) + 6.9, x2 = xAt(lastIt.pInBar) + 6.9;
-      var bx1 = x1 + 1.0, bx2 = x2 - 1.0;
-      var stemLen = beamed[grp[0]] || STEM_BEAM;
-      var y0 = V.cy - stemLen - 3.6;
-      beamBar(layer, bx1, bx2, y0, 6.0, grp[0]);
-      /* 둘째 빔은 16분 자리에만 — 이어진 16분은 한 줄로, 혼자면 짧은 스터브 */
-      for (var q = 0; q < grp.length; q++) {
-        if (vals[grp[q]] > 0.25) continue;
-        var runEnd = q;
-        while (runEnd + 1 < grp.length && vals[grp[runEnd + 1]] <= 0.25) runEnd++;
-        var xa = xAt(items[grp[q]].pInBar) + 6.9, xb = xAt(items[grp[runEnd]].pInBar) + 6.9;
-        if (runEnd > q) beamBar(layer, xa + 1.0, xb - 1.0, y0 + 11.6, 6.0, grp[0] + 1);
-        else if (q + 1 < grp.length) beamBar(layer, xa + 1.0, xa + 8.2, y0 + 11.6, 6.0, grp[0] + 1);
-        else beamBar(layer, xa - 8.2, xa - 1.0, y0 + 11.6, 6.0, grp[0] + 1);
-        q = runEnd;
+      var xs = [], marks = [], has16 = false, i;
+      for (i = 0; i < grp.length; i++) {
+        xs.push(xAt(items[grp[i]].pInBar));
+        marks.push(vals[grp[i]] <= 0.25);
+        if (marks[i]) has16 = true;
       }
+      var u = newUnit();
+      ckBeamGroup(u, xs, V.cy, sN, marks, has16 ? STEM_BEAM16 : STEM_BEAM);
+      var el = paintUnit(u, paintOf(grp[0] + 2), sN, { hlx: xs[0], hly: V.cy });
+      var p0 = items[grp[0]].pInBar;
+      if (!dense || Math.abs(p0 - Math.round(p0)) < 1e-6) ckAccents(el, u, sN);
+      layer.appendChild(el);
+      for (i = 0; i < grp.length; i++) drawn[grp[i]] = 1;
+      G.view.notes.push({ i: grp[0], el: el, x: xs[0], p: p0, beat: p0 });
+    });
+
+    /* 홑음표 — 머리 + 기둥 (+ 꼬리 / 점) */
+    items.forEach(function (it, k) {
+      if (drawn[k]) return;
+      var x = xAt(it.pInBar), v = vals[k];
+      var fl = v <= 0.25 ? 2 : (v <= 0.5 ? 1 : 0);
+      var u = newUnit();
+      ckNote(u, x, V.cy, sN, { flags: fl, dot: (v === 0.75 || v === 1.5 || v === 3) });
+      var el = paintUnit(u, paintOf(k), sN, { hlx: x, hly: V.cy });
+      el.setAttribute('data-i', k);
+      var onBeat = Math.abs(it.pInBar - Math.round(it.pInBar)) < 1e-6;
+      if (!dense || onBeat) ckAccents(el, u, sN);
+      layer.appendChild(el);
+      G.view.notes.push({ i: k, el: el, x: x, p: it.pInBar, beat: it.pInBar });
     });
 
     /* 빈자리 쉼표 (음표 사이 · 마지막 뒤) */
@@ -732,10 +904,10 @@
     items.forEach(function (it, k) {
       var v = vals[k];
       var start = it.pInBar, end = Math.min(4, it.pInBar + v);
-      if (start - cursorBeat >= 0.25) restsFill(layer, cursorBeat, start, colorOf(k + 2));
+      if (start - cursorBeat >= 0.25) restsFill(layer, cursorBeat, start, paintOf(k + 1), sN);
       cursorBeat = Math.max(cursorBeat, end);
     });
-    if (4 - cursorBeat >= 0.25) restsFill(layer, cursorBeat, 4, colorOf(0));
+    if (4 - cursorBeat >= 0.25) restsFill(layer, cursorBeat, 4, paintOf(3), sN);
 
     /* 마커 레인 */
     var laneG = E('g', { id: 'g90Lane' });
@@ -769,16 +941,23 @@
     return 0.25;
   }
 
-  /* from~to 박 사이 빈자리를 쉼표로 채운다 */
-  function restsFill(layer, from, to, ci) {
+  /* from~to 박 사이 빈자리를 쉼표로 채운다 — 자리 폭에 맞춰 줄여 그린다 */
+  function restsFill(layer, from, to, color, s) {
     var left = Math.round((to - from) * 100) / 100;
     var at = from;
     var guard = 0;
+    s = s || 1.28;
     while (left >= 0.24 && guard++ < 10) {
       var v = left >= 0.95 ? 1 : (left >= 0.45 ? 0.5 : 0.25);
       var cx = xAt(at + v / 2);
       var room = (v / 4) * (V.xR - V.xL);
-      restGlyph(layer, cx, v === 1 ? 4 : (v === 0.5 ? 2 : 1), ci, Math.round(at * 10) + 1, room);
+      var kind = v === 1 ? 4 : (v === 0.5 ? 2 : 1);
+      var geo = restGeo()[kind];
+      /* 음표와 같은 덩어리감이 나도록 쉼표는 조금 크게 (자리 폭을 넘지 않는 선에서) */
+      var k = Math.max(0.7, Math.min(s * 1.18, (room * 0.92) / (geo.w || 12)));
+      var u = newUnit();
+      ckRest(u, cx, V.cy, k, kind);
+      layer.appendChild(paintUnit(u, color, k, { hl: false }));
       at += v; left = Math.round((left - v) * 100) / 100;
     }
   }
@@ -2012,7 +2191,7 @@
         var box = document.createElement('div');
         box.appendChild(svg);
         return box.innerHTML;
-      } catch (e) { return ''; }
+      } catch (e) { if (window.console) console.error('YH890.paperSvg', e); return ''; }
       finally { G.view = keep; DEFS = keepDefs; GPFX = keepPfx; }
     },
     openShow: open,
