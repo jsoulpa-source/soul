@@ -1,0 +1,292 @@
+/* ==========================================================================
+   연호 스튜디오 v8.98 — 🎤 캐릭터 키 통일 · 잘림 0 (모든 무대 공통)
+   --------------------------------------------------------------------------
+   민정 님 지적: 「나나세·아리·쿼카 리아·눈쿼카·소울 키가 화면마다 다르고,
+   아리 팔·머리가 위/옆으로 잘린다」 · 「뒤에 둘을 세우면 한쪽은 거인, 한쪽은 아기」
+
+   원인: 루프 영상·정지 그림마다 캔버스 안 실루엣의 높이·위아래 여백이 달라
+   같은 슬롯 높이에 앉혀도 보이는 키가 제각각이었다. (나나세 영상은 위 여백이 7%)
+
+   해결: 26명 전원의 '실제 렌더 실루엣'을 프레임 전수로 재서(2026-12-13)
+   · 실루엣이 차지하는 비율 s · 위 여백 T · 아래 여백 B · 좌우 여백 cl/cr 을 표로 두고
+   · 무대에서 보이는 몸 높이를 모드별 기준(무대 전체 0.74H · 가까이 1.24H …)에
+     정확히 맞춘 뒤,
+   · 실루엣의 발끝을 바닥선에, 가슴 중심을 슬롯 한가운데에 앉힌다.
+   → 어떤 두 사람을 세워도 키와 눈높이가 같고, 머리·팔이 무대 밖으로 나가지 않는다.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (window.YH898) return;
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* [ 실루엣 높이 비율, 위 여백, 아래 여백, 왼 여백, 오른 여백 ] — 모두 요소 상자 기준
+     i = 정지 그림, v = 루프 영상 (2026-12-13 렌더 픽셀 실측) */
+  var M = {
+    ace:      { i: [0.988,0.009,0.004,0.256,0.256], v: [0.995,0.005,0.000,0.256,0.225] },
+    boygroup: { i: [0.771,0.223,0.006,0.037,0.037], v: [1.000,0.000,0.000,0.000,0.000] },
+    crt:      { i: [0.988,0.010,0.003,0.208,0.208], v: [0.985,0.005,0.010,0.200,0.200] },
+    dokkaebi: { i: [0.802,0.194,0.004,0.034,0.036], v: [0.780,0.215,0.005,0.037,0.037] },
+    ebi:      { i: [0.860,0.125,0.015,0.347,0.347], v: [0.862,0.124,0.014,0.175,0.181] },
+    eden:     { i: [0.989,0.009,0.003,0.306,0.306], v: [0.975,0.010,0.015,0.294,0.294] },
+    fred:     { i: [0.988,0.009,0.004,0.330,0.328], v: [0.990,0.005,0.005,0.325,0.325] },
+    girlgroup: { i: [0.880,0.114,0.006,0.037,0.037], v: [1.000,0.000,0.000,0.000,0.000] },
+    guitar:   { i: [0.986,0.010,0.004,0.103,0.103], v: [0.945,0.055,0.000,0.119,0.119] },
+    gumiho:   { i: [0.988,0.010,0.003,0.108,0.108], v: [0.985,0.010,0.005,0.113,0.113] },
+    julian:   { i: [0.988,0.009,0.004,0.283,0.283], v: [0.990,0.005,0.005,0.287,0.250] },
+    leo:      { i: [0.989,0.009,0.003,0.211,0.211], v: [0.985,0.010,0.005,0.350,0.281] },
+    marcus:   { i: [0.988,0.009,0.004,0.316,0.316], v: [0.995,0.005,0.000,0.306,0.294] },
+    mask:     { i: [0.986,0.010,0.004,0.281,0.280], v: [1.000,0.000,0.000,0.237,0.212] },
+    miko:     { i: [0.988,0.010,0.003,0.013,0.011], v: [0.945,0.055,0.000,0.106,0.106] },
+    nagi:     { i: [0.988,0.009,0.004,0.259,0.259], v: [0.905,0.082,0.013,0.113,0.263] },
+    noah:     { i: [0.988,0.010,0.003,0.286,0.286], v: [0.990,0.005,0.005,0.275,0.269] },
+    nova:     { i: [0.988,0.010,0.003,0.227,0.227], v: [0.985,0.010,0.005,0.212,0.212] },
+    quokka:   { i: [0.860,0.125,0.015,0.167,0.167], v: [0.860,0.125,0.015,0.175,0.138] },
+    quokkaf:  { i: [0.860,0.125,0.015,0.116,0.117], v: [0.860,0.125,0.015,0.138,0.138] },
+    ren:      { i: [0.986,0.011,0.003,0.311,0.311], v: [0.995,0.005,0.000,0.306,0.287] },
+    roa:      { i: [0.986,0.010,0.004,0.233,0.233], v: [0.950,0.040,0.010,0.250,0.237] },
+    roa2:     { i: [0.994,0.000,0.006,0.317,0.317], v: [0.865,0.131,0.004,0.294,0.294] },
+    seal:     { i: [0.825,0.160,0.015,0.100,0.100], v: [0.735,0.250,0.015,0.081,0.113] },
+    seoyeon:  { i: [0.985,0.011,0.004,0.261,0.261], v: [0.945,0.040,0.015,0.269,0.244] },
+    sera:     { i: [0.986,0.010,0.004,0.211,0.211], v: [0.950,0.040,0.010,0.219,0.212] },
+    snowquokka: { i: [0.860,0.125,0.015,0.167,0.169], v: [0.860,0.125,0.015,0.169,0.169] },
+    soul:     { i: [0.986,0.010,0.004,0.341,0.347], v: [0.985,0.010,0.005,0.338,0.275] },
+  };
+  var FALLBACK = { i: [0.985, 0.010, 0.005, 0.240, 0.240], v: [0.975, 0.015, 0.010, 0.240, 0.240] };
+  /* 파일 이름만 다른 같은 그림 (루미 = 이비 파일, md5 동일) */
+  var ALIAS = { lumi: 'ebi' };
+  function rowOf(id) {
+    var k = ALIAS[id] || id;
+    return M[k] || (id === 'lumi' ? M.ebi : null);
+  }
+
+  /* 모드별 '보이는 몸 높이' / 무대 높이 · 발끝을 무대 아래로 내리는 정도(+면 화면 밖) */
+  function ratio(cam, duet) {
+    if (cam === 'drone') return duet ? .50 : .56;
+    if (cam === 'close2') return duet ? 1.44 : 1.54;
+    if (cam === 'close') return duet ? 1.16 : 1.26;
+    return duet ? .68 : .74;
+  }
+  /* 데일리 레슨 무대는 카메라가 아니라 «− ＋» 확대(--dlz)를 쓴다. 그 배율은 살린다. */
+  function dailyZoom() {
+    try {
+      var r = document.getElementById('dailyRoot');
+      if (!r) return 1;
+      var v = parseFloat(getComputedStyle(r).getPropertyValue('--dlz'));
+      return isFinite(v) && v > .2 && v < 3 ? v : 1;
+    } catch (e) { return 1; }
+  }
+  function feetDrop(cam) {
+    if (cam === 'drone') return .02;
+    if (cam === 'close2') return .45;
+    if (cam === 'close') return .32;
+    return -.008;
+  }
+
+  function mediaInfo(el) {
+    var s = el.currentSrc || el.getAttribute('src') || '';
+    var m = /(?:singers|motion|buddies)\/([a-z0-9]+)(?:@2x)?(?:-loop)?\.(?:webp|webm|mp4)/.exec(s);
+    if (!m) return null;
+    return { id: m[1], k: el.tagName === 'VIDEO' ? 'v' : 'i' };
+  }
+
+  function camScale(el) {
+    var node = el, i;
+    for (i = 0; i < 6 && node; i++) {
+      if (node.classList && node.classList.contains('pf-cam')) {
+        try {
+          var mm = /matrix\(([-\d.]+),/.exec(getComputedStyle(node).transform || '');
+          if (mm) { var s = parseFloat(mm[1]); if (s > 0.1) return s; }
+        } catch (e) { /* noop */ }
+        return 1;
+      }
+      node = node.parentElement;
+    }
+    return 1;
+  }
+
+  function curScale(el) {
+    var v = parseFloat(getComputedStyle(el).scale);
+    return isFinite(v) && v > 0 ? v : 1;
+  }
+  function curTranslate(el) {
+    var t = getComputedStyle(el).translate || 'none';
+    if (t === 'none') return [0, 0];
+    var p = t.split(/\s+/);
+    var x = parseFloat(p[0]) || 0;
+    var y = parseFloat(p[1]) || 0;
+    return [x, y];
+  }
+
+  /* 실루엣 상자 — 요소 상자 + 표의 여백으로 계산 */
+  function silBox(r, f) {
+    var s = f[0], T = f[1], B = f[2], cl = f[3], cr = f[4];
+    return {
+      h: r.height * s,
+      top: r.y + r.height * T,
+      bottom: r.y + r.height * (1 - B),
+      w: r.width * (1 - cl - cr),
+      cx: r.x + r.width * (cl + (1 - cl - cr) / 2)
+    };
+  }
+
+  function place(el, D, bottomY, cx, stage) {
+    if (!el || (el.tagName !== 'IMG' && el.tagName !== 'VIDEO')) return;
+    var info = mediaInfo(el);
+    if (!info) return;
+    var f = (rowOf(info.id) || FALLBACK)[info.k] || FALLBACK[info.k];
+    var camS = camScale(el) || 1;
+
+    el.style.setProperty('transform-origin', '50% 100%', 'important');
+    var r = el.getBoundingClientRect();
+    if (r.height < 6) return;
+
+    /* ① 몸 높이 맞추기 */
+    var body = r.height * f[0];
+    if (body < 3) return;
+    var k0 = curScale(el);
+    var k = k0 * (D / body);
+    if (!isFinite(k) || k <= 0 || k > 14) return;
+    k = Math.round(k * 1000) / 1000;
+    if (Math.abs(k - k0) > 0.0015) {
+      el.style.setProperty('scale', String(k), 'important');
+      r = el.getBoundingClientRect();
+    }
+
+    /* ② 가로 — 슬롯 한가운데, 단 무대 밖으로 나가지 않게 */
+    var box = silBox(r, f);
+    var half = box.w / 2;
+    var left = stage.x + 3, right = stage.x + stage.width - 3;
+    if (cx - half < left) cx = left + half;
+    if (cx + half > right) cx = right - half;
+    if (cx - half > right) cx = (left + right) / 2;
+
+    /* ③ 세로 — 발끝을 바닥선에, 가로 — 실루엣 중심을 슬롯 중심에 */
+    var dx = (cx - box.cx) / camS;
+    var dy = (bottomY - box.bottom) / camS;
+    if (Math.abs(dx) < .3 && Math.abs(dy) < .3) return;
+    var t = curTranslate(el);
+    var nx = t[0] + dx, ny = t[1] + dy;
+    if (Math.abs(nx) > 4000 || Math.abs(ny) > 4000) { nx = dx; ny = dy; }
+    el.style.setProperty('translate', (Math.round(nx * 10) / 10) + 'px ' + (Math.round(ny * 10) / 10) + 'px', 'important');
+  }
+
+  var HOSTS = ['hmLead', 'pfAv', 'dlV9Char'];
+
+  function applyHost(host) {
+    if (!host || !host.isConnected) return;
+    var st = host.closest('.pf-stage') || host.parentElement;
+    if (!st) return;
+    var S = st.getBoundingClientRect();
+    if (S.height < 60) return;
+    var cam = st.getAttribute('data-cam') || 'full';
+    var duet = host.classList.contains('duet-on');
+    var band = !!(st.classList && st.classList.contains('pf-band'));
+    var D, bottomY;
+    if (band) {
+      D = ratio(cam, duet) * S.height;
+      bottomY = S.y + S.height * (1 + feetDrop(cam));
+    } else {
+      /* 데일리 레슨 무대 — 앱의 − ＋ 확대(--dlz)를 그대로 곱한다 */
+      D = (duet ? .88 : .92) * S.height * dailyZoom();
+      bottomY = S.y + S.height - 2;   /* 발끝이 무대 아래 테두리에 닿지 않게 2px */
+    }
+
+    if (duet) {
+      $$('.duet-slot', host).forEach(function (slot) {
+        var sl = slot.getBoundingClientRect();
+        if (sl.width < 8) return;
+        var cx = sl.x + sl.width / 2;
+        $$('img, video', slot).forEach(function (el) { place(el, D, bottomY, cx, S); });
+      });
+    } else {
+      var cx = S.x + S.width / 2;
+      Array.prototype.slice.call(host.children).forEach(function (el) {
+        if (el.tagName === 'IMG' || el.tagName === 'VIDEO') place(el, D, bottomY, cx, S);
+      });
+    }
+  }
+
+  function apply() {
+    if (document.hidden) return;
+    var hosts = HOSTS.map(function (id) { return document.getElementById(id); })
+      .concat($$('#dlv9Narrow .v9n-main'));
+    hosts.forEach(function (h) { if (h) applyHost(h); });
+    /* 듀엣 엔딩·캐릭터 고르기 미리보기는 모양이 달라 손대지 않는다 */
+  }
+
+  /* 카메라가 바뀌는 동안에는 계산을 잠시 멈춘다 (전환 중에 다시 맞추면 확대가 상쇄된다) */
+  var camAt = new WeakMap();
+  function watchCamera() {
+    $$('.pf-stage').forEach(function (st) {
+      if (st.__yh898cam !== undefined) return;
+      st.__yh898cam = st.getAttribute('data-cam');
+      if (window.MutationObserver) {
+        new MutationObserver(function () {
+          if (st.getAttribute('data-cam') === st.__yh898cam) return;
+          st.__yh898cam = st.getAttribute('data-cam');
+          camAt.set(st, Date.now());
+        }).observe(st, { attributes: true, attributeFilter: ['data-cam'] });
+      }
+    });
+  }
+  function transitioning() {
+    var now = Date.now(), busy = false;
+    $$('.pf-stage').forEach(function (st) { if (now - (camAt.get(st) || 0) < 640) busy = true; });
+    return busy;
+  }
+
+  /* 첫 진입: 카메라 전환·재배치가 한 번에 끝나게 (가운데 겹침 → 스르륵 밀림 방지) */
+  var firstUntil = 0;
+  function noFirstAnim() {
+    var sts = $$('.pf-stage');
+    firstUntil = Date.now() + 900;
+    sts.forEach(function (st) { st.classList.add('pf-noanim'); });
+    setTimeout(function () {
+      sts.forEach(function (st) { st.classList.remove('pf-noanim'); });
+    }, 900);
+  }
+  function firstBusy() { return Date.now() < firstUntil - 640; }
+
+  /* 리듬 연습 상단 — 배지가 제목에서 떨어져 나와 홈 버튼 위에 뜨던 문제 (민정 님 159·161)
+     제목(.rt-ttl b) 안의 배지는 그대로 두고, 헤더에 홀로 붙은 .sf-em 만 치운다.
+     (버튼 안의 .yh-em 은 「플레이어」 같은 글자라 절대 건드리지 않는다) */
+  function cleanBadges() {
+    $$('#rhythmRoot .rt-top > .sf-em').forEach(function (b) { b.remove(); });
+  }
+
+  var rt = 0;
+  function later() {
+    if (rt) return;
+    rt = requestAnimationFrame(function () {
+      rt = 0;
+      try { cleanBadges(); if (!transitioning()) apply(); } catch (e) { /* noop */ }
+    });
+  }
+
+  function boot() {
+    noFirstAnim();
+    watchCamera();
+    cleanBadges();
+    apply();
+    setTimeout(apply, 90);
+    setTimeout(function () { cleanBadges(); apply(); }, 420);
+    setInterval(function () {
+      if (transitioning() || firstBusy()) return;
+      apply();
+    }, 420);
+    setInterval(cleanBadges, 900);
+    window.addEventListener('resize', later);
+    window.addEventListener('orientationchange', function () { setTimeout(later, 350); });
+    window.addEventListener('yh:char', function () { setTimeout(later, 120); });
+    document.addEventListener('click', function () { setTimeout(later, 140); }, true);
+    if (window.MutationObserver) {
+      try { new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* noop */ }
+    }
+  }
+
+  window.YH898 = { apply: apply, m: M, ratio: ratio };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

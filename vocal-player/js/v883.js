@@ -88,6 +88,8 @@
     r.style.setProperty('--hx-acc', '#f0c96a');
     r.style.setProperty('--hx-accT', '#2a1d05');
     paintGrfLabel();
+    /* v8.98 — 컬러 모드 시트·우측 상단 버튼도 그래피티로 (아이보리 마킹 금지) */
+    try { if (window.YHCM && window.YHCM.paint) window.YHCM.paint(); } catch (e) { /* noop */ }
   }
   /* 시트 아래 이름표도 그래피티로 */
   function paintGrfLabel() {
@@ -125,8 +127,12 @@
           if (!t || !t.closest) return;
           if (t.closest('.cm-grf')) {
             e.preventDefault(); e.stopPropagation();
-            var on = !document.documentElement.hasAttribute('data-grf');
-            grfSave(on); grfApply(on);
+            /* v8.98 — 이미 그래피티 모드면 다시 눌러도 아이보리로 바뀌지 않고 그대로 둔다 */
+            if (document.documentElement.hasAttribute('data-grf')) {
+              try { if (window.YHCM && window.YHCM.close) window.YHCM.close(); } catch (err) { /* noop */ }
+              return;
+            }
+            grfSave(true); grfApply(true);
             try { if (window.YHCM && window.YHCM.close) window.YHCM.close(); } catch (err) { /* noop */ }
             return;
           }
