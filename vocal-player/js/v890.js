@@ -731,10 +731,11 @@
         if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1];
       });
     });
-    var cy0 = (y0 + y1) / 2;
-    g.ink = g.ink.map(function (pts) { return pts.map(function (p) { return [p[0], p[1] - cy0]; }); });
+    /* 가로·세로 모두 가운데를 원점으로 — 쉼표가 제자리(박 한가운데)에 앉는다 */
+    var cx0 = (x0 + x1) / 2, cy0 = (y0 + y1) / 2;
+    g.ink = g.ink.map(function (pts) { return pts.map(function (p) { return [p[0] - cx0, p[1] - cy0]; }); });
     g.shine = g.shine.map(function (s) {
-      return { pts: s.pts.map(function (p) { return [p[0], p[1] - cy0]; }), w: s.w };
+      return { pts: s.pts.map(function (p) { return [p[0] - cx0, p[1] - cy0]; }), w: s.w };
     });
     g.w = x1 - x0;
     g.h = y1 - y0;
@@ -743,7 +744,7 @@
   function ckRest(u, x, cy, s, value) {
     var g = restGeo()[value] || restGeo()[2];
     var T = mkT(x, cy, s);
-    g.ink.forEach(function (pts) { addLoop(u, mapPts(T, pts), null, 'rs'); });
+    g.ink.forEach(function (pts) { addLoop(u, mapPts(T, pts)); });
     g.shine.forEach(function (sh) { addShine(u, mapPts(T, sh.pts), sh.w); });
   }
 
@@ -768,7 +769,7 @@
   /* 검정 부풀림(그림자 → 실루엣) → 색 채움 → 크림 하이라이트 → 모션 획 */
   function paintUnit(u, color, s, opts) {
     opts = opts || {};
-    var g = E('g', { class: 'g90-nt' });
+    var g = E('g', { class: 'g90-nt' + (opts.cls ? ' ' + opts.cls : '') });
     var sw = 2 * CK.OUT * s, i, p;
     function layer(fill, stroke, extra) {
       var lg = E('g', extra || {});
@@ -904,10 +905,10 @@
     items.forEach(function (it, k) {
       var v = vals[k];
       var start = it.pInBar, end = Math.min(4, it.pInBar + v);
-      if (start - cursorBeat >= 0.25) restsFill(layer, cursorBeat, start, paintOf(k + 1), sN);
+      if (start - cursorBeat >= 0.25) restsFill(layer, cursorBeat, start, paintOf(k + 1), sN, true);
       cursorBeat = Math.max(cursorBeat, end);
     });
-    if (4 - cursorBeat >= 0.25) restsFill(layer, cursorBeat, 4, paintOf(3), sN);
+    if (4 - cursorBeat >= 0.25) restsFill(layer, cursorBeat, 4, paintOf(3), sN, false);
 
     /* 마커 레인 */
     var laneG = E('g', { id: 'g90Lane' });
@@ -941,23 +942,29 @@
     return 0.25;
   }
 
-  /* from~to 박 사이 빈자리를 쉼표로 채운다 — 자리 폭에 맞춰 줄여 그린다 */
-  function restsFill(layer, from, to, color, s) {
+  /* from~to 박 사이 빈자리를 쉼표로 채운다
+     — 마지막 쉼표는 남은 자리 전체에 앉히고, 뒤에 음표가 오면 그 머리 폭만큼 비워 둔다
+       (16분 쉼표가 다음 음표 머리와 붙어 보이던 문제) */
+  function restsFill(layer, from, to, color, s, tail) {
     var left = Math.round((to - from) * 100) / 100;
     var at = from;
     var guard = 0;
     s = s || 1.28;
     while (left >= 0.24 && guard++ < 10) {
       var v = left >= 0.95 ? 1 : (left >= 0.45 ? 0.5 : 0.25);
-      var cx = xAt(at + v / 2);
-      var room = (v / 4) * (V.xR - V.xL);
+      var last = (left - v) < 0.24;
+      var xa = xAt(at) + 1.2;
+      var xb = (last ? xAt(to) : xAt(at + v)) - (last && tail ? 8.8 : 1.2);
+      var room = Math.max(8, xb - xa);
       var kind = v === 1 ? 4 : (v === 0.5 ? 2 : 1);
       var geo = restGeo()[kind];
-      /* 음표와 같은 덩어리감이 나도록 쉼표는 조금 크게 (자리 폭을 넘지 않는 선에서) */
-      var k = Math.max(0.7, Math.min(s * 1.18, (room * 0.92) / (geo.w || 12)));
+      /* 음표와 같은 덩어리감이 나도록 조금 크게 — 굵은 외곽선까지 넣어 자리 폭을 넘지 않게 */
+      var fit = room / ((geo.w || 12) + 2 * CK.OUT);
+      var boost = kind === 4 ? 1.4 : (kind === 1 ? 1.24 : 1.18);
+      var k = Math.max(0.7, Math.min(s * boost, fit));
       var u = newUnit();
-      ckRest(u, cx, V.cy, k, kind);
-      layer.appendChild(paintUnit(u, color, k, { hl: false }));
+      ckRest(u, (xa + xb) / 2, V.cy, k, kind);
+      layer.appendChild(paintUnit(u, color, k, { hl: false, cls: 'rs' }));
       at += v; left = Math.round((left - v) * 100) / 100;
     }
   }
