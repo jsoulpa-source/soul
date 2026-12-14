@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Montserrat:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Pacifico&family=Playfair+Display:wght@500;700;900&family=Song+Myung&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rubik+Spray+Paint&family=Bungee&display=swap" rel="stylesheet">
+<!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
 <meta name="build" content="v9.02-2026-12-14-char3-score-edit">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
@@ -2549,7 +2551,8 @@ html[data-theme="light"] .dlv9-play{background:
 .pl-ttl span{display:block; font-size:9.5px; font-weight:800; color:var(--v9-mut); margin-top:1px}
 .pl-char{flex:none; width:38px; height:38px; border-radius:50%; overflow:hidden; border:1.5px solid rgba(244,214,143,.55);
   background:rgba(244,214,143,.1)}
-.pl-char img{width:100%; height:100%; object-fit:cover; object-position:50% 3%; transform:scale(2.7); transform-origin:50% 8%}
+/* v9.10 — 우측 상단 동그라미: 몸 그림을 «얼굴 자리»만큼만 확대해 채운다 (JS가 배경 위치·배율을 넣는다) */
+.pl-char img{display:none !important}
 .pl-char.ok{animation:v9jump .6s}
 .pl-char.no{animation:v9shake .45s; border-color:rgba(255,143,143,.8)}
 .pl-dots{flex:none; display:flex; justify-content:center; gap:6px; padding:0 12px 6px}
@@ -3481,9 +3484,9 @@ html[data-theme="light"] .v9s-lvnext{color:#8a7bab}
   font-weight:900; color:#5a4415; background:#fff2cf; border:1px solid #e0bd63}
 /* ===== v8.28 · 패턴 그림(킥·스네어·하이햇) + 줄별 다시 듣기 ===== */
 .pg-wrap{margin-top:11px; border-top:1px dashed rgba(138,90,18,.28); padding-top:10px}
-.pg .pg-hd{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:7px}
-.pg .pg-hd b{font-size:14px; font-weight:900; color:#2a2016}
-.pg .pg-hd span{font-size:13px; font-weight:800; color:#6b5c46}
+.pg .pg-hd{display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-bottom:7px; flex-wrap:nowrap}
+.pg .pg-hd b{font-size:14px; font-weight:900; color:#2a2016; flex:none; white-space:nowrap}
+.pg .pg-hd span{font-size:11.5px; font-weight:800; color:#6b5c46; text-align:right; line-height:1.25}
 .pg-row{display:flex; align-items:center; gap:8px; margin-top:6px}
 .pg-nm{flex:none; width:58px; font-size:13px; font-weight:900; letter-spacing:-.02em}
 .pg-grid{flex:1; display:grid; grid-template-columns:repeat(8, minmax(14px, 1fr)); gap:3px 3px}
@@ -3496,6 +3499,10 @@ html[data-theme="light"] .v9s-lvnext{color:#8a7bab}
 .pg-kick{width:13px; height:13px; border-radius:50%; background:#2f7de1; border:2px solid #1b4f94}
 .pg-snare{width:13px; height:13px; border-radius:2px; background:#e8a11c; border:2px solid #a86b06}
 .pg-hat{width:4px; height:13px; border-radius:2px; background:#2f9e6f; border:1px solid #1c6b4b}
+/* v9.10 — 16분음표는 칸 안에 작은 점을 하나 더 (그림과 소리가 같은 자리를 가리키게) */
+.pg-c u.pg-16{position:absolute; right:3px; bottom:2px; width:5px; height:5px; border-radius:50%;
+  background:#2f9e6f; opacity:.9; text-decoration:none}
+.pg-c.on16{background:rgba(244,214,143,.42)}
 .pg-solo{flex:none; width:44px; height:44px; min-width:44px; border-radius:12px; cursor:pointer;
   font-family:inherit; font-size:14px; font-weight:900; color:#5a4415; background:#fff7df;
   border:1px solid #e0bd63}
@@ -5788,10 +5795,21 @@ body.dl-bar-on .hx-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .pf-cast{position:absolute; inset:0; z-index:1}
 .pf-lead img{display:block; height:100%; width:auto; object-fit:contain; object-position:50% 100%;
   -webkit-user-drag:none; user-select:none; filter:drop-shadow(0 12px 18px rgba(16,6,36,.45))}
+/* v9.10 — 발밑 그림자: 실루엣 중심·발끝에 정확히 놓는 요소 (v898 이 위치를 계산해 넣는다) */
+.pf-shade{position:absolute; z-index:-1; transform:translate(-50%,-50%); border-radius:50%;
+  pointer-events:none; display:block;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(4,1,12,.78), rgba(4,1,12,.30) 56%, rgba(4,1,12,0) 78%)}
+
 /* 발밑 그림자 — 떠 보이지 않게 바닥에 붙인다 */
+/* v9.10 — 그림자를 «발끝»에 붙인다: 그림을 움직인 값(--sh-x/--sh-dy)과 실루엣 너비(--sh-w)를 v898 이 넣어 준다 */
 .pf-fig::after,.pf-lead::after{content:''; position:absolute; left:50%; bottom:-1.5%; width:76%; height:6.5%;
   transform:translateX(-50%); border-radius:50%; pointer-events:none; z-index:-1;
   background:radial-gradient(50% 50% at 50% 50%, rgba(4,1,12,.78), rgba(4,1,12,.28) 58%, rgba(4,1,12,0) 78%)}
+.pf-lead[data-sh]::after,.duet-slot[data-sh]::after{left:calc(50% + var(--sh-x, 0px)); bottom:calc(-1.5% + var(--sh-dy, 0px));
+  width:var(--sh-w, 76%); height:5.4%; transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 50%, rgba(4,1,12,.72), rgba(4,1,12,.26) 55%, rgba(4,1,12,0) 76%);
+  filter:blur(.4px)}
+/* 듀엣 칸 발밑 그림자는 css/v838.css 가 이미 그린다 — 거기에 «발끝 따라가기» 변수를 물렸다 */
 .pf-stage.pf-band .pf-coin{position:absolute; right:7px; left:auto; top:7px; width:max-content;
   transform:none; z-index:6; font-size:10px; padding:4px 9px}
 .pf-hf2{padding:0 3px 1px}
@@ -8232,7 +8250,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v9.09</span>
+      <span class="buildtag" id="buildTag">v9.10</span>
     </div>
   </header>
 
@@ -23645,6 +23663,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function axisDone(id, date) {
     return axisScore(id, date) >= 60 || axisFull(id, date);
   }
+  /* v9.10 — 5문제를 끝까지 풀었으면 그 자리에서 「오늘 완료」 도장 */
+  function v910FullMark() {
+    if (!Q || !Q.axis || Q.__noteMode) return;
+    if ((Q.solved || 0) < 5) return;
+    var rec = todayRec(true);
+    if (!rec) return;
+    if (!rec.full) rec.full = {};
+    if (!rec.full[Q.axis]) { rec.full[Q.axis] = 1; save(); }
+  }
   /* v8.47 — 이미 끝낸 축을 ★추가로 한 번 더 완주할 때마다 보너스 포인트(1회 완주 = +4).
      기록: S.extra['2026-12-08'] = { voice: 2, ... } · 하루 한 축 5회까지 */
   var EXTRA_PTS = 4, EXTRA_CAP = 5;
@@ -26011,7 +26038,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         chordRecipe(type_, root) + '.';
     } else if (type === 'code') {
       var names = [chordName(root, type_)];
-      var alts = [];
+      var alts = [];                     /* v9.10 — 보기마다 «자기 화음 종류·근음»을 들고 다닌다 */
       /* v8.28 — 절대음감 요구 제거.
          L1~L2: 보기 네 개가 모두 '같은 근음' — 화음 종류만 변별(근음 글자 안내 없음).
          L3~L4: 근음까지 맞히되 보기 근음을 '가까운 것끼리'(반음·온음 이웃)로 좁힌다. */
@@ -26023,7 +26050,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         order2.concat(CH_LEARNED).forEach(function (t) {
           if (alts.length >= 3 || !CH[t]) return;
           var nm1 = chordName(root, t);
-          if (names.indexOf(nm1) < 0 && alts.indexOf(nm1) < 0) alts.push(nm1);
+          if (names.indexOf(nm1) < 0 && !alts.some(function (a) { return a.nm === nm1; })) {
+            alts.push({ nm: nm1, ct: t, rt: root });
+          }
         });
         q.sameRoot = true;
       } else {
@@ -26031,18 +26060,19 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         for (var i = 0; i < near.length && alts.length < 3; i++) {
           if (near[i] < 55 || near[i] > 76) continue;
           var nm2 = chordName(near[i], type_);
-          if (names.indexOf(nm2) < 0 && alts.indexOf(nm2) < 0) alts.push(nm2);
+          if (names.indexOf(nm2) < 0 && !alts.some(function (a) { return a.nm === nm2; })) {
+            alts.push({ nm: nm2, ct: type_, rt: near[i] });
+          }
         }
       }
-      var all = shuffled([names[0]].concat(alts), rnd);
-      q.options = all.map(function (n) {
-        var rr = root;
-        if (lv > 2) {
-          for (var z = -2; z <= 2; z++) { if (z && chordName(root + z, type_) === n) { rr = root + z; break; } }
-        }
-        return { label: n, sub: '', ctype: type_, root: rr };
+      var all0 = [{ nm: names[0], ct: type_, rt: root }].concat(alts);
+      var all = shuffled(all0, rnd);
+      q.options = all.map(function (o) {
+        /* v9.10 — 「보기 하나씩 다시 듣기」가 모두 같은 이름(F6)으로 나오던 원인:
+           예전엔 보기 전부에 문제의 화음 종류·근음을 붙여서, 이름도 소리도 전부 정답과 같았다. */
+        return { label: o.nm, sub: '', ctype: o.ct, root: o.rt };
       });
-      q.ans = all.indexOf(names[0]);
+      q.ans = all.map(function (o) { return o.nm; }).indexOf(names[0]);
       q.prompt = '이 코드의 이름은?';
       q.sub = lv <= 3 ? '같은 근음(C)의 코드 중 어떤 화음인지 들어 보세요' : '근음까지 맞혀 보세요';
       q.explain = '정답은 <b>' + chordName(root, type_) + '</b>. ' + chordRecipe(type_, root) + '.';
@@ -26110,13 +26140,33 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var b = Object.keys(set).map(Number).sort(function (x, y) { return x - y; });
     return b.length ? b.join('·') + '박' : '없음';
   }
+  /* v9.10 — 하이햇 설명도 «실제로 깔린 자리»에서 (예전엔 하우스의 엇박 8분을 「2·4박」이라고 적었다) */
+  function v910HatWords(h) {
+    h = (h || []).filter(function (v) { return v >= 0 && v < 16; });
+    if (!h.length) return '없음';
+    var odd = h.some(function (v) { return Math.abs(v - Math.round(v)) > 0.01 || Math.round(v) % 2 === 1; });
+    var perBeat = h.filter(function (v) { return Math.round(v) % 4 === 0; }).length;
+    if (h.length >= 12 || odd) return '16분음표(또는 엇박 16분)';
+    if (h.length >= 8) return '8분음표마다';
+    if (perBeat === 0) return '8분 엇박(박과 박 사이)';
+    if (h.length <= 4) return '4분음표(박마다)';
+    return '8분음표마다';
+  }
 
   function buildRhythmQ(type, lv, rnd, force) {
     /* v8.29 — force.pat 이 있으면 그 패턴 그대로 (오답 노트 되살리기) */
     var pat;
     if (force && force.pat && force.pat.genreId) {
-      pat = { genre: genreById(force.pat.genreId), bpm: Math.round(+force.pat.bpm || 90),
-        k: (force.pat.k || []).slice(), s: (force.pat.s || []).slice(), h: (force.pat.h || []).slice() };
+      /* v9.10 — 복습으로 되살릴 때 «장르 이름»을 잘못 풀었다.
+         RHY_PACKS 의 id(house·boom·rock·funk·trap)를 GENRES 표에서 찾아 실패하면
+         첫 항목(팝·발라드)이 돌아와, «팝·발라드 88 BPM · 킥 1·3박 · 스네어 3박»처럼
+         이름과 실제 리듬이 어깃나 보였다(정현호 님 11번). 이제는 RHY_PACKS 에서 먼저 찾는다. */
+      var gR = null;
+      RHY_PACKS.forEach(function (p) { if (p.id === force.pat.genreId) gR = p; });
+      if (!gR) { GENRES.forEach(function (p) { if (p.id === force.pat.genreId) gR = p; }); }
+      pat = { genre: gR || RHY_PACKS[0], bpm: Math.round(+force.pat.bpm || 90),
+        k: (force.pat.k || []).slice(), s: (force.pat.s || []).slice(), h: (force.pat.h || []).slice(),
+        bars: Math.round(+force.pat.bars || (lv >= 3 ? 4 : 3)) };
     } else if (force && force.genreId) {
       /* v8.76 — 오늘의 장르 듣기: 그 장르 그루브를 그대로 */
       var g0 = rhyPackById(force.genreId);
@@ -26138,9 +26188,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       q.prompt = '이 리듬은 어떤 장르일까요?';
       q.sub = '킥 · 스네어 · 하이햇 <b>풀비트</b>로 ' + pat.bars + '마디 — 패턴 전체 듣기와 같은 소리';
       q.explain = '정답은 <b>' + pat.genre.name + '</b>. ' + pat.bpm + ' BPM — 킥 ' + rhyBeatWords(pat.k) +
-        ' · 스네어 ' + rhyBeatWords(pat.s) + ', 하이햇은 ' +
-        (pat.h && pat.h.length >= 14 ? '16분음표' : (pat.h && pat.h.length >= 8 ? '8분음표' : '2·4박')) +
-        '로 깔려요.';
+        ' · 스네어 ' + rhyBeatWords(pat.s) + ', 하이햇은 ' + v910HatWords(pat.h) + '로 깔려요.';
     } else {
       q.prompt = '방금 그 리듬, 킥·스네어로 그대로 찍어 보세요';
       q.sub = pat.genre.name + ' · 카운트 4박 → 같은 리듬 ' + pat.bars + '마디 — 킥·스네어 자리만 손으로 찍어요';
@@ -27802,6 +27850,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
      ========================================================================= */
   function afterAnswer(q, ok) {
     if (!q || !q.axis) return;
+    try { v910FullMark(); } catch (e) { /* noop */ }
     /* v8.95 — 이번 판 정확도: 첫 시도에 맞힌 문제 / 전체 시도 (오답도 분모에 들어간다) */
     if (ok) { if (!q.tries) Q.firstOk = (Q.firstOk || 0) + 1; }
     else { Q.wrongN = (Q.wrongN || 0) + 1; }
@@ -28220,7 +28269,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       arr.forEach(function (s) { set[Math.floor(s / 4) + 1] = 1; });
       return Object.keys(set).map(Number).sort().join('·');
     }
-    var hb = q.pat.h.length >= 12 ? '16분' : (q.pat.h.length >= 6 ? '8분' : '4분');
+    /* v9.10 — 하이햇 설명을 실제 자리에서 (하우스 엇박 8분을 «4분»이라 적던 것) */
+    var hb = v910HatWords(q.pat.h);
     return (g.name || '패턴') + ' — 킥 ' + beatsOf(q.pat.k) + '박, 스네어 ' + beatsOf(q.pat.s) + '박, 하이햇 ' + hb;
   }
   function patFigure(q) {
@@ -28229,23 +28279,27 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var cells = 16;                                  /* 2마디 × 8분 칸 8개 */
     var rows = PAT_ROWS.map(function (r) {
       var arr = r.id === 'kick' ? pat.k : (r.id === 'snare' ? pat.s : pat.h);
-      var on = {};
+      var on = {}, on16 = {};
       for (var b = 0; b < 2; b++) {
         arr.forEach(function (st) {
-          if (st < 16) on[b * 8 + Math.floor(st / 2)] = 1;
+          if (st < 16) {
+            on[b * 8 + Math.floor(st / 2)] = 1;
+            /* v9.10 — 16분음표(반 칸)도 그림에 보이게: 칸 안에 작은 점을 하나 더 */
+            if (Math.abs(st - Math.round(st)) > 0.01 || Math.round(st) % 2 === 1) on16[b * 8 + Math.floor(st / 2)] = 1;
+          }
         });
       }
       var grid = '';
       for (var i = 0; i < cells; i++) {
-        grid += '<i class="pg-c' + (on[i] ? ' on' : '') + (i === 8 ? ' bar' : '') + '">' +
-          '<em class="pg-' + r.id + '"></em></i>';
+        grid += '<i class="pg-c' + (on[i] ? ' on' : '') + (on16[i] ? ' on16' : '') + (i === 8 ? ' bar' : '') + '">' +
+          '<em class="pg-' + r.id + '"></em>' + (on16[i] ? '<u class="pg-16"></u>' : '') + '</i>';
       }
       return '<div class="pg-row"><span class="pg-nm" style="color:' + r.col + '">' + r.em + ' ' + r.nm + '</span>' +
         '<div class="pg-grid">' + grid + '</div>' +
         '<button class="pg-solo" type="button" data-solo="' + r.id + '" aria-label="' + r.nm + '만 듣기">▶</button></div>';
     }).join('');
     return '<div class="pg" data-pat="1">' +
-      '<div class="pg-hd"><b>이 패턴이에요</b><span>두 마디 · 한 줄이 한 마디(8칸)</span></div>' +
+      '<div class="pg-hd"><b>이 패턴이에요</b><span>두 마디 · 작은 점 = 16분</span></div>' +
       rows +
       '<div class="pg-ft"><button class="pg-all" type="button" data-solo="all">🔊 패턴 전체 다시 듣기</button></div>' +
       '<p class="pg-why"><b>왜 이 장르?</b> ' + patBlurb(q) + '</p>' +
@@ -28576,6 +28630,34 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var id = sid || charId();
     return 'img/singers/' + id + (kind ? '-' + kind : '') + '.webp' +
       (FACEVER[id] ? '?v=' + FACEVER[id] : '');
+  }
+  /* v9.10 — 우측 상단 동그라미 아바타: 몸 그림에서 «얼굴 자리»만 잘라 보여 준다.
+     [얼굴 중심 x, 얼굴 중심 y, 얼굴 한 변] — 640×800 원본 픽셀(2026-12-15 실측).
+     예전엔 scale(2.7)·object-position 3% 로 대충 확대해 캐릭터마다 치마·다리가 보였다. */
+  var AV_ANCHOR = { ace: [324, 66, 134], boygroup: [250, 218, 82], crt: [300, 92, 162], cyan: [324, 67, 134],
+    dokkaebi: [133, 330, 190], ebi: [334, 152, 117], eden: [315, 66, 134], fred: [313, 66, 134],
+    girlgroup: [250, 152, 88], guitar: [270, 67, 134], gumiho: [296, 118, 172], julian: [306, 66, 134],
+    leo: [346, 66, 134], lumi: [334, 152, 117], marcus: [304, 66, 134], mask: [314, 67, 134],
+    miko: [302, 104, 140], nagi: [304, 67, 134], noah: [304, 67, 134], nova: [322, 67, 134],
+    quokka: [315, 262, 200], quokkaf: [328, 262, 195], ren: [316, 69, 134], roa: [262, 67, 134],
+    roa2: [322, 152, 108], seal: [286, 300, 300], seoyeon: [332, 68, 134], sera: [312, 67, 134],
+    snowquokka: [272, 240, 220], soul: [316, 67, 134] };
+  function avPaint(box, sid) {
+    if (!box) return;
+    var id = sid || charId();
+    var a = AV_ANCHOR[id];
+    if (!a) { id = 'mask'; a = AV_ANCHOR.mask; }
+    var cx = a[0], cy = a[1], side = a[2];
+    var sizePct = (640 / side * 100).toFixed(1);
+    var posX = ((cx - side / 2) / (640 - side) * 100).toFixed(2);
+    var posY = ((cy - side / 2) / (800 - side) * 100).toFixed(2);
+    /* !important — 데일리 무대 테마가 .pl-char 배경을 !important 로 덮어써서, 인라인도 중요도로 올린다 */
+    box.style.setProperty('background-image', 'url("img/singers/' + id + '.webp")', 'important');
+    box.style.setProperty('background-size', sizePct + '% auto', 'important');
+    box.style.setProperty('background-position', posX + '% ' + posY + '%', 'important');
+    box.style.setProperty('background-repeat', 'no-repeat', 'important');
+    box.style.setProperty('background-color', 'rgba(244,214,143,.10)', 'important');
+    box.setAttribute('data-av', id);
   }
   /* v8.30 — @2x 자산(1280×1600): 배율 높은 화면·확대에서 또렷하게.
      원본이 없는 파일(예: -wink)은 1x 만 쓰고 브라우저가 알아서 고른다. */
@@ -29087,6 +29169,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   function fb(ok, pts, title, body, q, retry) {
+    /* v9.10 — 정현호 님: 「좋은 점수를 못 받아도 5문제를 다 풀면 완료」
+       답을 낼 때마다 세어 보고, 5문제째가 되는 순간 그 축을 오늘 완료로 찍는다.
+       (예전엔 결과지까지 가야만 찍혀서, 도중에 나가면 39%로 남았다) */
+    try { v910FullMark(); } catch (e) { /* noop */ }
     /* v8.30 — 격려 팝업: 최근 3문제 흐름 기록 + 하루 12문제째 쉬는 팝업 */
     ENC.last3.push(!!ok);
     if (ENC.last3.length > 5) ENC.last3.shift();
@@ -29103,7 +29189,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v9.00 — 발성 결과도 슬림하게: 위 「✓ 닮았어요! +85점」을 크게, 비교 버튼 4개는 뺀다 */
     var isVoiceRes = !!(q && q.axis === 'voice' && /^(singer|real|note)$/.test(q.type || ''));
     var card = document.createElement('div');
-    card.className = 'qfb ' + (ok ? 'ok' : 'no') + (isVoiceRes ? ' q900-vslim' : '') + (isChordQ ? ' q894-slim' : '');
+    card.className = 'qfb ' + (ok ? 'ok' : 'no') + (isVoiceRes ? ' q900-vslim q910-fit' : '') + (isChordQ ? ' q894-slim' : '');
     card.innerHTML = '<div class="qfb-h">' +
       (ok ? faceTag('smile', (q && q.sid) || '', 'qfb-face', '') : '') +
       '<b>' + (ok ? '✓ ' : '✗ ') + title + '</b><span>' +
@@ -29144,6 +29230,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       '<button class="qfb-again" type="button">🔁 바로 다시</button>';
     card.appendChild(sub);
     body_.appendChild(card);
+    /* v9.10 — 발성 결과지는 폴드 기준 스크롤 없이 한 화면 (정현호 님 2번) */
+    if (isVoiceRes) {
+      var vr0 = card.querySelector('.vrc3d');
+      if (vr0) vr0.classList.add('v910-fit');
+      var qzV = $('#dlV9Body .qz');
+      if (qzV) qzV.classList.add('q910-answering');
+      var hostV = $('#dlV9Body');
+      if (hostV) hostV.scrollTop = 0;
+    }
     /* v8.94 — 화음 답지는 화면을 아래로 끌어내리지 않고 위를 유지 (답지가 한 화면에) */
     if (isChordQ) {
       var host0 = $('#dlV9Body');
@@ -29297,7 +29392,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     window.__DLV9.inAxisNow = id;
     actx();
     var pch = $('#dlV9PlChar');
-    if (pch) { var pimg = pch.querySelector('img'); if (pimg) { pimg.src = faceFile('', charId()); pimg.removeAttribute('data-motion'); } }
+    if (pch) {
+      var pimg = pch.querySelector('img');
+      if (pimg) { pimg.removeAttribute('srcset'); pimg.removeAttribute('data-motion'); }
+      avPaint(pch, charId());
+    }
     $('#dlV9PlTtl').textContent = a.em + ' ' + a.name;
     $('#dlV9PlSub').textContent = 'Lv.' + axisLv(id) + ' · ' + lvName(id, axisLv(id));
     openPlay(); setDots();
@@ -31095,6 +31194,55 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return ['PERFECT!', '#f4d68f'];
   };
   /* 패드 터치 = 진짜 드럼 소리 (뿅뿅 UI 탭음 대신) */
+  /* v9.10 — 패드용 «짧고 단단한 킥». 스윕 꼬리(뾱~)와 노이즈를 빼서 폰 스피커에서도 "쿵"만 남긴다. */
+  function v910PadKick(vel) {
+    var c = actx(); if (!c) return;
+    var t = c.currentTime + 0.004, v = Math.max(0.2, Math.min(2, +(vel || 1)));
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(120, t);
+    o.frequency.exponentialRampToValueAtTime(54, t + 0.045);   /* 짧게 떨어지고 바로 끝 */
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.9 * v, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);     /* 꼬리 0.33s → 0.13s */
+    o.connect(g); g.connect(c.destination);
+    try { o.start(t); o.stop(t + 0.15); } catch (e) { /* noop */ }
+    /* 어택만 아주 살짝 (노이즈 없이 나무 판 느낌) */
+    var n = c.createOscillator(), ng = c.createGain();
+    n.type = 'triangle';
+    n.frequency.setValueAtTime(320, t);
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(0.18 * v, t + 0.003);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    n.connect(ng); ng.connect(c.destination);
+    try { n.start(t); n.stop(t + 0.06); } catch (e) { /* noop */ }
+  }
+  /* v9.10 — 정현호 님: 「첫 박 들어가기 전에 메트로놈 카운트가 들려야 한다」
+     시범/본 연주 모두, 첫 마디 4박 앞에 «딱·딱·딱·딱» (첫 박 강조). */
+  function v910CountIn(t0, beat, vel) {
+    var c = actx(); if (!c || !t0) return;
+    var v = vel == null ? 1 : vel;
+    for (var i = 0; i < 4; i++) {
+      var t = t0 - (4 - i) * beat;
+      if (t < c.currentTime - 0.02) continue;
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = 'square';
+      o.frequency.setValueAtTime(i === 0 ? 1760 : 1180, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime((i === 0 ? 0.30 : 0.20) * v, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+      o.connect(g); g.connect(c.destination);
+      try { o.start(t); o.stop(t + 0.06); } catch (e) { /* noop */ }
+    }
+  }
+  var _v910TapRun = tapRun;
+  tapRun = function (q, demo) {
+    _v910TapRun(q, demo);
+    try {
+      if (TAP.t0 && TAP.step) v910CountIn(TAP.t0, TAP.step * 4, demo ? 0.7 : 1);
+      TAP.__genreOn = 0;
+    } catch (e) { /* noop */ }
+  };
   var _v885TapHit = tapHit;
   tapHit = function (laneIdx) {
     /* v9.00 — 정현호 님: 「킥·스네어 패드를 눌렀을 때 각자 제 소리가 나야 한다. 뿅뿅 말고」
@@ -31104,10 +31252,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     try { lane0 = tapLanes(TAP.q)[laneIdx] || null; } catch (e) { lane0 = null; }
     if (lane0) {
       try {
-        if (window.VP && VP.rhythm && VP.rhythm.tapHit) VP.rhythm.tapHit(lane0, 1.25);
+        /* v9.10 — 정현호 님: 「킥 버튼에만 아직 뾱뾱 소리가 남아 있다. 없애 줘」
+           예전엔 앱 드럼 엔진의 킥(155→46Hz 스윕 + 0.33초 꼬리 + 노이즈)을 1.25배로 울렸다.
+           폰 스피커에서는 그 스윕 꼬리가 «뾱» 하고 튀어 들린다 → 패드용은 짧고 단단한 킥으로. */
+        if (lane0 === 'kick') v910PadKick(1.0);
+        else if (window.VP && VP.rhythm && VP.rhythm.tapHit) VP.rhythm.tapHit(lane0, 1.2);
         else { actx(); drumHit(lane0, null, 1.0); }
       } catch (e) { /* noop */ }
     }
+    /* 첫 타점부터는 YOUR TURN! 대신 그 곡의 장르를 크게 */
+    if (TAP.live && !TAP.demo && !TAP.__genreOn) { TAP.__genreOn = 1; try { v910TurnGenre(true); } catch (e) { /* noop */ } }
     if (!TAP.live || TAP.demo) return;
     var lane = lane0 || 'kick';
     _v885TapHit(laneIdx);
@@ -31122,17 +31276,49 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   };
   /* YOUR TURN! · 구석 안내문 · 하이햇 펄스 */
   var _v885TapCtl = tapCtl;
+  /* v9.10 — 정현호 님: 「YOUR TURN! 은 처음에만 잠깐, 음악이 시작하면 그 자리에 이 곡의 장르를 크게」 */
+  function v910TurnGenre(on) {
+    var yt = $('#v885Turn');
+    if (!yt) return;
+    var g = (TAP.q && TAP.q.pat && TAP.q.pat.genre) || {};
+    var nm = g.name || '리듬';
+    var bpm = (TAP.q && TAP.q.pat && TAP.q.pat.bpm) || '';
+    if (!on) {
+      yt.classList.remove('on', 'genre');
+      yt.setAttribute('aria-hidden', 'true');
+      return;
+    }
+    yt.innerHTML = '<b>' + v885H(nm) + '</b>' + (bpm ? '<span>' + bpm + ' BPM</span>' : '');
+    yt.classList.add('genre');
+    yt.classList.remove('on');
+    void yt.offsetWidth;
+    yt.classList.add('on');
+    yt.setAttribute('aria-hidden', 'false');
+  }
   tapCtl = function (mode) {
     _v885TapCtl(mode);
     var msg = $('#qzTapMsg');
     if (msg && mode === 'play') msg.textContent = '지금은 내 차례예요';
     var yt = $('#v885Turn');
-    if (yt && mode !== 'play') { yt.classList.remove('on'); }
+    if (yt && mode !== 'play') { yt.classList.remove('on', 'genre'); }
+    clearTimeout(V885A.turn2);
     if (mode === 'play') {
+      if (yt) {
+        yt.innerHTML = '<b>YOUR TURN!</b><span>이제 합주해요</span>';
+        yt.classList.remove('genre');
+      }
       var c = actx();
       var ms = c ? Math.max(0, (TAP.t0 - c.currentTime) * 1000) : 0;
       clearTimeout(V885A.turn);
-      V885A.turn = setTimeout(function () { if (yt && TAP.live) { yt.classList.remove('on'); void yt.offsetWidth; yt.classList.add('on'); } }, ms);
+      /* v9.10 — 카운트 4박 동안 «YOUR TURN!» → 첫 박이 울리는 순간 장르로 바뀐다 */
+      V885A.turn = setTimeout(function () {
+        if (!yt || !TAP.live) return;
+        yt.classList.remove('on'); void yt.offsetWidth; yt.classList.add('on');
+      }, 60);
+      V885A.turn2 = setTimeout(function () {
+        if (!TAP.live) return;
+        v910TurnGenre(true);
+      }, ms + 120);
     }
     /* 하이햇 펄스 시작 */
     clearInterval(V885A.pulse);
@@ -31179,6 +31365,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         '<div class="tap-lanes" id="qzLanes">' + laneHtml + '</div>' +
         '<div class="tap-links" id="qzLinks" aria-hidden="true"></div>' +
         '<div class="tap-line" id="qzLine"></div>' +
+        '<div class="tap-hitlab" id="qzHitLab" aria-hidden="true"><b>◀ 기준선 ▶</b><span>네모가 이 선을 지날 때 쳐요</span></div>' +
         '<div class="v885-pulse" id="v885Pulse" aria-hidden="true">' +
           new Array(8).fill('<i></i>').join('') + '</div>' +
         '<div class="tap-spark" id="qzSpark" aria-hidden="true"></div>' +
@@ -31319,9 +31506,31 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var h = '<div class="pp-k">리듬 정리</div><div class="pp-name">' + v885H(nm) + '</div>';
     rows.forEach(function (r) { h += '<div class="pp-row"><i>' + r[0] + '</i><span>' + r[1] + '</span></div>'; });
     if (q.pat) h += '<div class="pp-pat">' + patFigure(q) + '</div>';
+    /* v9.10 — 정현호 님: 「화음처럼, 답지 카드 안에서 다른 장르 리듬도 바로 비교해 들어 보기」 */
+    h += '<div class="v910-rycmp">' +
+      '<div class="v910-rycmp-h"><b>🎧 다른 장르 리듬도 들어 보기</b><span>방금 것과 귀비교</span></div>' +
+      '<div class="v910-rycmp-row">' + RHY_PACKS.map(function (p) {
+        return '<button type="button" data-rycmp="' + p.id + '"' + (p.id === (g.id || '') ? ' class="on"' : '') + '>' +
+          '<b>' + v885H(p.name) + '</b><span>' + p.bpm + ' BPM</span></button>';
+      }).join('') + '</div>' +
+      '<span class="v910-rycmp-ft">누르면 그 리듬이 <b>두 마디</b> 울려요 — 정답과 다른 결을 바로 견줘 보세요</span>' +
+      '</div>';
     return h;
   };
   /* 🎧 다른 리듬 들어보기 — 터치패드 */
+  /* v9.10 — 답지 카드 안 「다른 장르 리듬」 — 한 번 누르면 그 리듬 두 마디 */
+  document.addEventListener('click', function (e) {
+    var b = (e.target && e.target.closest) ? e.target.closest('[data-rycmp]') : null;
+    if (!b) return;
+    e.preventDefault();
+    var id = b.getAttribute('data-rycmp');
+    var p = rhyPackById(id);
+    if (!p) return;
+    var row = b.parentNode;
+    if (row) Array.prototype.forEach.call(row.querySelectorAll('[data-rycmp]'), function (x) { x.classList.toggle('on', x === b); });
+    actx();
+    playRhythmOnce({ genre: p, bpm: p.bpm, k: p.k.slice(), s: p.s.slice(), h: p.h.slice(), bars: 2 }, true, false);
+  });
   function v885RhyOpen(q) {
     var box = $('#v885Rhy');
     if (!box) {
@@ -43330,6 +43539,32 @@ html[data-cm] #page2 .transport button{background:var(--cm-chip,rgba(255,255,255
 #dlV9Body.tapmode .tap-pad2 b{font-size:17px}
 #dlV9Body.tapmode .tap-ctl{margin-bottom:7px}
 #dlV9Body.tapmode .tap-msg{font-size:14px}
+/* ===== v9.10 — 「어느 선에 맞춰 치는지」가 한눈에 보이는 기준선 (정현호 님) ===== */
+#dlV9Body.tapmode .tap-line{bottom:36px !important; height:8px !important; border-radius:4px !important;
+  background:linear-gradient(90deg, rgba(255,236,180,.06), rgba(255,255,255,.95) 14%, #fff 50%, rgba(255,255,255,.95) 86%, rgba(255,236,180,.06)) !important;
+  box-shadow:0 0 24px rgba(255,255,255,.75), 0 0 6px rgba(255,255,255,.95) !important;
+  animation:v910Line 1.9s ease-in-out infinite}
+@keyframes v910Line{0%,100%{opacity:.82} 50%{opacity:1}}
+.tap-hitlab{position:absolute; left:0; right:0; bottom:36px; height:0; z-index:4; pointer-events:none;
+  display:flex; align-items:center; justify-content:space-between; padding:0 8px}
+.tap-hitlab b{position:relative; top:-20px; font-size:9.5px; font-weight:900; letter-spacing:.06em;
+  color:#151029; background:linear-gradient(180deg,#fff6d8,#f4d68f); padding:3px 8px; border-radius:999px;
+  box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.tap-hitlab span{position:relative; top:-20px; font-size:9.5px; font-weight:900; color:#fff; letter-spacing:-.02em;
+  background:rgba(12,6,26,.62); border:1px solid rgba(255,255,255,.28); padding:3px 8px; border-radius:999px}
+/* v9.10 — YOUR TURN! 다음에 그 자리에 «이 곡의 장르»가 크게 */
+.v885-turn.genre{inset:auto; left:50%; top:46%; transform:translate(-50%,-50%);
+  padding:10px 16px; border-radius:18px; gap:3px; width:max-content; max-width:86%;
+  background:linear-gradient(160deg, rgba(26,16,48,.92), rgba(12,7,26,.94));
+  border:1px solid rgba(255,225,150,.5); box-shadow:0 16px 34px -18px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.12);
+  animation:v910GenreIn .34s cubic-bezier(.2,1.3,.4,1) forwards}
+.v885-turn.genre b{font-size:clamp(20px, 7vw, 30px); font-weight:900; letter-spacing:-.02em; color:#ffeeb8;
+  transform:none; opacity:1; animation:none;
+  text-shadow:0 0 18px rgba(255,196,80,.5), 0 3px 10px rgba(0,0,0,.8)}
+.v885-turn.genre span{font-size:10.5px; font-weight:900; color:#efe2ff; letter-spacing:.06em;
+  background:rgba(255,225,150,.14); border:1px solid rgba(255,225,150,.32); border-radius:999px;
+  padding:2px 9px; opacity:1; animation:none}
+@keyframes v910GenreIn{0%{opacity:0; transform:translate(-50%,-50%) scale(.88)} 100%{opacity:1; transform:translate(-50%,-50%) scale(1)}}
 @media (max-height:700px){
   #dlV9Body.tapmode .tap-stage{min-height:38vh !important}
   #dlV9Body.tapmode .tap-pad2{min-height:92px}
@@ -44780,7 +45015,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 
 </script>
 <link rel="stylesheet" href="css/v836.css">
-<link rel="stylesheet" href="css/v838.css?v=873">
+<link rel="stylesheet" href="css/v838.css?v=910">
 <link rel="stylesheet" href="css/v840.css">
 <link rel="stylesheet" href="css/v844.css?v=868b">
 <link rel="stylesheet" href="css/v845.css">
@@ -45313,7 +45548,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v883.js?v=883a"></script>
 <link rel="stylesheet" href="css/v884.css?v=884a">
 <!-- v8.85 — 🎤 4동굴 순수/믹스 소리만 · 🎹 화음 성질만 · 🥁 리듬 7문제(5~7 랩 훈련소) · 📒 오답 노트 · 3D 큐브 결과지 -->
-<link rel="stylesheet" href="css/v885.css?v=885a">
+<link rel="stylesheet" href="css/v885.css?v=910">
 <script src="js/v885.js?v=885a"></script>
 <!-- v8.86 — 🎛️ 데일리 무대 조명 5쌍(10등)·오답 노트 풋라이트 · 🎵 5축 피날레(장르 BPM·4마디 화음) · 🏆 홈 완료 보상 -->
 <link rel="stylesheet" href="css/v886.css?v=888a">
@@ -45333,8 +45568,8 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <link rel="stylesheet" href="css/v891.css?v=895a">
 <script src="js/v891.js?v=907"></script>
 <!-- v8.92 — 🥁 랩 박자 훈련소·데일리 리듬 시작 인트로 «Drop the beat!»(민정 님 1번 스크래치 녹음) · 🎶 데일리 화음 완료 듀엣 «Two voices, one chord.» 풀 화면(내 캐릭터 + 랜덤 짝꿍 · 「오늘도 끝!」음성·폭죽은 화음에서 제외) -->
-<link rel="stylesheet" href="css/v892.css?v=895b">
-<script src="js/v892.js?v=909"></script><!-- v8.93 — 🥁 랩 박자 훈련소 딥 그린·딥 레드 + ⚙️ 설정 시트(속도·연습 설정 이동) · ⏭ 시범 스킵 · 👀 다음 마디 미리보기 · 🎉 성공 «YEAH!» / 실패 «SHAKE IT OFF» 그래픽·효과음 · 🎨 그래피티 무대 썸네일 · 🎤 나나세·아리 키·가까이 · 🎧 플레이어 원키·끊김 수정 · 📚 배너 제거 -->
+<link rel="stylesheet" href="css/v892.css?v=910">
+<script src="js/v892.js?v=910"></script><!-- v8.93 — 🥁 랩 박자 훈련소 딥 그린·딥 레드 + ⚙️ 설정 시트(속도·연습 설정 이동) · ⏭ 시범 스킵 · 👀 다음 마디 미리보기 · 🎉 성공 «YEAH!» / 실패 «SHAKE IT OFF» 그래픽·효과음 · 🎨 그래피티 무대 썸네일 · 🎤 나나세·아리 키·가까이 · 🎧 플레이어 원키·끊김 수정 · 📚 배너 제거 -->
 <link rel="stylesheet" href="css/v893.css?v=893a">
 <script src="js/v893.js?v=893a"></script>
 <!-- v8.94 — 🎶 화음 이론 1장 위→아래 개편(8화음 외우기 → 터치패드 → 퀴즈) · 한자어 → 영어 표기 · 중복 버튼 3개 제거 · 터치패드 5개 무음 버그 수정 · 터치패드 '뾱' 제거 -->
@@ -45346,7 +45581,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v896.js?v=896a"></script>
 <!-- v8.98 — 🎤 캐릭터 키 통일·잘림 0 (아리·나나세·쿼카 리아·눈쿼카·소울·루미 / 홈·프로필·데일리 · 무대 전체·가까이) · 🎨 그래피티 모드 가독성·타이틀 -->
 <link rel="stylesheet" href="css/v898.css?v=898a">
-<script src="js/v898.js?v=909"></script>
+<script src="js/v898.js?v=910"></script>
 <!-- v9.00 — 정현호 님(이비 경유) 요청 17건 한 번에: 데일리 무대 줌 상한 · 믹스 멈춤 대비 · 🎧 플레이어 첫 재생 원키/끊김 · 컬러 모드 시트 2열 · 캐릭터 팔·손끝 · 홈 듀엣 춤 · 아리 카드 목 · 소울/연희 누끼 · 만화 카드 완독 ✓ · 발성 결과 슬림 · 데일리 리듬 3·4·5 = LP 훈련소 바로 · 리듬 결과 진행 바 · 시범 4박 카운트 · 킥·스네어 실제 드럼 · 화음 3 코드 세로 · 멜리즈마 설명 정리 · 특허 발성 깜빡임 -->
 <link rel="stylesheet" href="css/v900.css?v=900a">
 <!-- v9.01 — 정현호 님 실기기 제보(12/14): 🎤 아리 선택 카드 «목 위 잘림»(v8.89 키 균형 확대가 미리보기까지 잡던 것) · 📰 신문 지면 제호·제목 잉크색(worldpop-newspaper.css) · 📚 만화=뒤로가기 한 번에 닫기/paint 마다 쌓이던 스와이프(+2·+3컷)/영어 제거 -->
