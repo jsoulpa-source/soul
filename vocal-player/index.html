@@ -8232,7 +8232,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v9.03</span>
+      <span class="buildtag" id="buildTag">v9.04</span>
     </div>
   </header>
 
@@ -28559,7 +28559,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.61 — 쿼카 2종이 데일리에서 이든으로 보이던 문제 + 이비 · 그룹 */
     quokkaf: 1, snowquokka: 1, ebi: 1, girlgroup: 1, boygroup: 1,
     /* v8.63 — v8.61 이비의 춤 캐릭터를 「로아 Roa (댄서)」로 독립 등록 */
-    roa2: 1 };
+    /* v9.04 — 시안(cyan) 누락 수정: 목록에만 있고 CHAR_IDS 에 없어 데일리 무대에서
+       고른 캐릭터가 「연남동 호랭이」로 바뀌던 문제 */
+    roa2: 1, cyan: 1 };
   function charId() {
     /* v8.33 — 데일리도 '지금 고른 캐릭터'를 그대로 쓴다 (프로필에서 바꾼 캐릭터 포함) */
     if (S && S.char) return CHAR_IDS[S.char] ? S.char : 'mask';
@@ -28569,7 +28571,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   /* v8.71 — 「연남동 호랭이」 그림을 갈아 끼웠다. 예전 그림이 캐시에서 나오지 않게
      바뀐 캐릭터만 버전 쿼리를 붙인다 (sw 미리 받기 목록과 같은 값). */
-  var FACEVER = { mask: '871', roa2: '902', snowquokka: '902', quokkaf: '902' };   /* v8.75 — 아리 누끼 6장 교체 */
+  var FACEVER = { mask: '871', roa2: '902', snowquokka: '902', quokkaf: '902', cyan: '902' };   /* v8.75 — 아리 누끼 6장 교체 */
   function faceFile(kind, sid) {
     var id = sid || charId();
     return 'img/singers/' + id + (kind ? '-' + kind : '') + '.webp' +
@@ -28628,6 +28630,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.61 — 이비 · 그룹(영상이 꺼질 때의 CSS 폴백) */
     ebi:     { k: 'bob',     amp: 7,  dur: 0.86, sway: 7,  rot: 1.8 },
     roa2:    { k: 'sway',    amp: 5,  dur: 1.10, sway: 8,  rot: 2.2 },  /* v8.63 댄서 출신 파워 스웨이 */
+    /* v9.04 — 시안(영상이 꺼질 때의 CSS 폴백): 통통 튀는 J-Pop 아이돌 바운스 */
+    cyan:    { k: 'bounce',  amp: 5,  dur: 1.20, sway: 7,  rot: 1.8 },
     girlgroup: { k: 'bounce', amp: 7, dur: 0.92, sway: 5, rot: 1.4 },
     boygroup:  { k: 'twist',  amp: 5, dur: 0.78, sway: 6, rot: 2.4 }
   };
@@ -28700,11 +28704,19 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
        나기는 복구된 그림으로 변형 없는 강체 호흡·스웨이 루프를 새로 제작 */
     /* v8.54 — 새 쿼카 2종 (정지 그림으로 코드 제작: 발끝 축 스웨이·뒤뚝)
        v9.02 — 쿼카 리아·눈쿼카는 새 누끼 그림으로 교체. 옛 루프 영상은 잘린 옛 그림이라
-       무대에서 쓰지 않는다 → 그림 + CSS 모션(v838 MOT)으로 움직인다. */
+       무대에서 쓰지 않는다 → 그림 + CSS 모션(v838 MOT)으로 움직인다.
+       v9.04 — 새 그림으로 4명(아리·시안·눈쿼카·쿼카 리아) 춤 모션 영상을 새로 만들어 연결.
+       사방 여백을 넉넉히 둔 입력 그림으로 생성 → 프레임 전수 검수(잘림 0) · 864×1080 ·
+       알파 WebM(투명) + Safari 판 MP4(무대 판) · 앞→뒤 핑퐁으로 이음매 없는 7.9초 루프 */
+    roa2:       { mp4: 'img/motion/roa2-loop.mp4',       webm: 'img/motion/roa2-loop.webm' },
+    cyan:       { mp4: 'img/motion/cyan-loop.mp4',       webm: 'img/motion/cyan-loop.webm' },
+    snowquokka: { mp4: 'img/motion/snowquokka-loop.mp4', webm: 'img/motion/snowquokka-loop.webm' },
+    quokkaf:    { mp4: 'img/motion/quokkaf-loop.mp4',    webm: 'img/motion/quokkaf-loop.webm' },
     /* v8.61 — 이비 · 스페셜 그룹 (그룹은 네 명이 한 화면) */
     ebi: { mp4: 'img/motion/lumi-loop.mp4', webm: 'img/motion/lumi-loop.webm' },
     /* v8.63 — v8.61 이비 춤 캐릭터를 「로아 Roa (댄서)」로 (위·좌우 여백 덧댄 루프)
-       v9.02 — 아리(roa2)는 새 누끼 그림(팔 든 댄서 포즈)으로 교체 → 루프 영상 없이 CSS 모션 */
+       v9.02 — 아리(roa2)는 새 누끼 그림(팔 든 댄서 포즈)으로 교체 → 루프 영상 없이 CSS 모션
+       v9.04 — 아리도 새 그림으로 춤 모션 영상을 만들어 연결(위 LOOP_VIDEO 의 roa2) */
     /* v8.83 — 🦭 하프물범: 알파 WebM 하나만 (사파리는 CSS 율동 + 정지 그림으로) */
     seal: { webm: 'img/motion/seal-loop.webm' },
     girlgroup: { mp4: 'img/motion/girlgroup-loop.mp4', webm: 'img/motion/girlgroup-loop.webm' },
@@ -38667,7 +38679,9 @@ document.addEventListener('click', function (e) {
   var DPR_WIDE = { dokkaebi: 1, quokka: 1, quokkaf: 1, snowquokka: 1, guitar: 1, crt: 1, ebi: 1 };
   var DPR_NOP4 = /^(fred|julian|leo|noah|soul)$/;
   /* v9.02 — 새 누끼 그림으로 바꾼 3명은 옛 루프 영상을 쓰지 않는다 (잘린 옛 그림이 새 그림 위에 뜨는 것 방지) */
-  var DPR_NOMOV = { roa2: 1, quokkaf: 1, snowquokka: 1 };
+  /* v9.04 — 아리·쿼카 리아·눈쿼카도 새 모션 영상이 생겨 차단 해제(전원 영상 재생).
+     아리(-wink 가 다른 포즈)의 표정 컷 잔상 방지 EXPR_SKIP 은 그대로 둔다. */
+  var DPR_NOMOV = {};
 
   function dprStopVoice() {
     DPR_SEQ++;
@@ -38733,7 +38747,7 @@ document.addEventListener('click', function (e) {
   function dprCardHtml(cid, side, order) {
     var c = charOf(cid) || { name: cid, tag: '' };
     var st = (typeof STORY !== 'undefined' && STORY[cid]) ? STORY[cid] : null;
-    var src = 'img/singers/' + cid + '-smile@2x.webp' + ({ mask: '871', roa2: '902', snowquokka: '902', quokkaf: '902' }[cid] ? '?v=' + ({ mask: '871', roa2: '902', snowquokka: '902', quokkaf: '902' }[cid]) : '?v=870');
+    var src = 'img/singers/' + cid + '-smile@2x.webp' + ({ mask: '871', roa2: '902', snowquokka: '902', quokkaf: '902', cyan: '902' }[cid] ? '?v=' + ({ mask: '871', roa2: '902', snowquokka: '902', quokkaf: '902', cyan: '902' }[cid]) : '?v=870');
     var wide = DPR_WIDE[cid] ? ' dpr-wide' : '';
     var mp4 = DPR_NOP4.test(cid) ? '' : '<source src="img/motion/' + cid + '-loop.mp4" type="video/mp4">';
     return '<article class="dpr-pick dpr-' + side + '" data-id="' + cid + '">' +
@@ -44828,6 +44842,10 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v9.03 — 📂 자유 연습실 「내 파일 6면체 분석기」: 폰 녹음(mp3·m4a·wav)을 이 기기 안에서 열어 연구실 엔진(4동굴·성량·기본음)으로 분석 · 6면체 2개 · 닮은 샘플 TOP1 비교표 -->
 <link rel="stylesheet" href="css/v903.css?v=903b">
 <script src="js/v903.js?v=903a" defer></script>
+<!-- v9.04 — 🎶 데일리 음정 5번 = 멜리즈마(쉬움→어려움 하루 1패턴 · 천천히/중간/빠르게) -->
+<script src="js/v904.js?v=904a" defer></script>
+<!-- v9.04 — 💃 아리·시안·눈쿼카·쿼카 리아 춤 모션 영상 루프(잘림 0 · 알파 WebM) · 🎶 데일리 음정 5번 = 멜리즈마(쉬움→어려움 하루 1패턴 · 천천히/중간/빠르게 3단계) -->
+<link rel="stylesheet" href="css/v904.css?v=904a">
 <script src="js/v900.js?v=900a" defer></script>
 <script>
 /* v8.95 — 화음 쌓기: 재생 중인 버튼이 스스로 ⏹ 정지로 바뀐다 (상단·단계별 정지 버튼은 숨김) */
