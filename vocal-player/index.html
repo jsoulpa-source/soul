@@ -32745,8 +32745,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         var d = SPD[k], on = (q.spd || savedSpd()) === k, lock = (k === 'fast' && !fastOpen());
         return '<button type="button" class="mel904-chip' + (on ? ' on' : '') + (lock ? ' lock' : '') +
           '" data-melspd904="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-          '<em>' + d.em + '</em><b>' + d.name + '</b><small>' + d.x + '</small>' +
-          (lock ? '<i class="mel904-lock">🔒</i>' : '') + '</button>';
+          '<em>' + (lock ? '🔒' : d.em) + '</em><b>' + d.name + '</b><small>' + d.x + '</small>' + '</button>';
       }).join('') + '</div>';
   }
   function spdNote() {
