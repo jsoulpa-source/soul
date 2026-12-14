@@ -29,11 +29,11 @@
     fred: 'img/motion/fred-loop.webm', marcus: 'img/motion/marcus-loop.webm',
     ace: 'img/motion/ace-loop.webm?v=907', ren: 'img/motion/ren-loop.webm',
     roa: 'img/motion/roa-loop.webm?v=907', seoyeon: 'img/motion/seoyeon-loop.webm?v=907',
-    quokka: 'img/motion/quokka-loop.webm?v=907', miko: 'img/motion/miko-loop.webm',
-    mask: 'img/motion/mask-loop.webm', guitar: 'img/motion/guitar-loop.webm',
-    nagi: 'img/motion/nagi-loop.webm?v=907', nova: 'img/motion/nova-loop.webm',
-    crt: 'img/motion/crt-loop.webm', gumiho: 'img/motion/gumiho-loop.webm',
-    dokkaebi: 'img/motion/dokkaebi-loop.webm',
+    quokka: 'img/motion/quokka-loop.webm?v=907', miko: 'img/motion/miko-loop.webm?v=908',
+    mask: 'img/motion/mask-loop.webm?v=908', guitar: 'img/motion/guitar-loop.webm?v=908',
+    nagi: 'img/motion/nagi-loop.webm?v=907', nova: 'img/motion/nova-loop.webm?v=908',
+    crt: 'img/motion/crt-loop.webm?v=908', gumiho: 'img/motion/gumiho-loop.webm?v=908',
+    dokkaebi: 'img/motion/dokkaebi-loop.webm?v=908',
     ebi: 'img/motion/lumi-loop.webm?v=907'
     /* v9.02 — 아리(roa2)·쿼카 리아(quokkaf)·눈쿼카(snowquokka)는 새 누끼 그림으로 교체되어
        옛 루프 영상을 쓰지 않는다 — 엔딩 무대에서도 새 그림이 그대로 서 있게(contain) 둔다. */

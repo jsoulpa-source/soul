@@ -19,11 +19,11 @@
     /* v8.50 — 나기: 성인 비율 재작화로 루프 영상 없이 CSS 모션
        v8.52 — 성인 체형 재작화 + 새 루프 영상(듀엣에서도 둘 다 각자 영상으로 움직인다)
        v8.44 — 실제 AI 영상 루프 4종 */
-    quokka: 'img/motion/quokka-loop.webm?v=907', miko: 'img/motion/miko-loop.webm',
-    mask: 'img/motion/mask-loop.webm', guitar: 'img/motion/guitar-loop.webm',
-    nagi: 'img/motion/nagi-loop.webm?v=907', nova: 'img/motion/nova-loop.webm',
-    crt: 'img/motion/crt-loop.webm', gumiho: 'img/motion/gumiho-loop.webm',
-    dokkaebi: 'img/motion/dokkaebi-loop.webm',
+    quokka: 'img/motion/quokka-loop.webm?v=907', miko: 'img/motion/miko-loop.webm?v=908',
+    mask: 'img/motion/mask-loop.webm?v=908', guitar: 'img/motion/guitar-loop.webm?v=908',
+    nagi: 'img/motion/nagi-loop.webm?v=907', nova: 'img/motion/nova-loop.webm?v=908',
+    crt: 'img/motion/crt-loop.webm?v=908', gumiho: 'img/motion/gumiho-loop.webm?v=908',
+    dokkaebi: 'img/motion/dokkaebi-loop.webm?v=908',
     /* v8.73 — CHAR 25명 전원 반영 (이비·아리·쿼카 리아·눈쿼카가 빠져 있었다) */
     ebi: 'img/motion/lumi-loop.webm?v=907',
     /* v9.02 — 아리·쿼카 리아·눈쿼카는 새 누끼 그림으로 교체(옛 루프 영상 폐기)
