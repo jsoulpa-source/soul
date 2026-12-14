@@ -211,9 +211,9 @@
        그림자만 칸 바닥에 남아 «공중부양»처럼 보였다.
        → 실루엣 중심(x)·발끝(y)을 그대로 재서 무대 위에 그림자 요소를 놓는다. */
     try {
-      /* 그림자는 «캐릭터를 감싸는 칸»(slot/pf-lead) 안에 둔다 —
-         무대 바닥(.pf-cam)보다 위 레이어에서 그려져 사진에 가려지지 않는다. */
-      var stageEl = el.parentElement || (el.closest ? el.closest('.pf-stage') : null);
+      /* 그림자는 캐릭터 레이어(.pf-cast)에 따로 둔다 — 인물(z-index 5) 바로 아래(4)라
+         사진·바닥보다 위에서 그려지고, 인물 뒤에 깔린다. */
+      var stageEl = (el.closest && (el.closest('.pf-cast') || el.closest('.pf-stage'))) || el.parentElement;
       var cs = window.getComputedStyle ? getComputedStyle(el) : null;
       var visi = !cs || (cs.display !== 'none' && +cs.opacity > 0.15 && cs.visibility !== 'hidden');
       if (!visi) { var old0 = SHADE.get(el); if (old0 && old0.parentNode) old0.parentNode.removeChild(old0); SHADE.set(el, null); return; }
