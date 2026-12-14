@@ -211,8 +211,9 @@
        그림자만 칸 바닥에 남아 «공중부양»처럼 보였다.
        → 실루엣 중심(x)·발끝(y)을 그대로 재서 무대 위에 그림자 요소를 놓는다. */
     try {
-      var stageEl = el.closest ? el.closest('.pf-stage') : null;
-      if (!stageEl) stageEl = el.parentElement;
+      /* 그림자는 «캐릭터를 감싸는 칸»(slot/pf-lead) 안에 둔다 —
+         무대 바닥(.pf-cam)보다 위 레이어에서 그려져 사진에 가려지지 않는다. */
+      var stageEl = el.parentElement || (el.closest ? el.closest('.pf-stage') : null);
       var cs = window.getComputedStyle ? getComputedStyle(el) : null;
       var visi = !cs || (cs.display !== 'none' && +cs.opacity > 0.15 && cs.visibility !== 'hidden');
       if (!visi) { var old0 = SHADE.get(el); if (old0 && old0.parentNode) old0.parentNode.removeChild(old0); SHADE.set(el, null); return; }
@@ -252,10 +253,7 @@
     var st = host.closest('.pf-stage') || host.parentElement;
     if (!st) return;
     /* v9.10 — 이 무대의 발밑 그림자는 매번 다시 그린다 (칸이 바뀌면 옛 그림자가 남지 않게) */
-    for (var si = st.children.length - 1; si >= 0; si--) {
-      var sc = st.children[si];
-      if (sc.className && String(sc.className).indexOf('pf-shade') >= 0) st.removeChild(sc);
-    }
+    Array.prototype.forEach.call(st.querySelectorAll('.pf-shade'), function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
     var S = st.getBoundingClientRect();
     if (S.height < 60) return;
     var cam = st.getAttribute('data-cam') || 'full';
