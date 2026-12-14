@@ -22,7 +22,10 @@
     guitar: 'img/motion/guitar-loop.webm',
     nagi: 'img/motion/nagi-loop.webm', nova: 'img/motion/nova-loop.webm',
     crt: 'img/motion/crt-loop.webm', gumiho: 'img/motion/gumiho-loop.webm',
-    dokkaebi: 'img/motion/dokkaebi-loop.webm'
+    dokkaebi: 'img/motion/dokkaebi-loop.webm',
+    /* v9.04 — 새 누끼 4명의 춤 모션 영상(내 프로필 무대도 함께 움직인다) */
+    roa2: 'img/motion/roa2-loop.webm?v=904', cyan: 'img/motion/cyan-loop.webm?v=904',
+    snowquokka: 'img/motion/snowquokka-loop.webm?v=904', quokkaf: 'img/motion/quokkaf-loop.webm?v=904'
   };
   /* 캐릭터별 모션 — 영상이 없는 캐릭터도 생동감 있게 */
   var MOT = {
