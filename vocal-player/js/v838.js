@@ -28,8 +28,8 @@
     ebi: 'img/motion/lumi-loop.webm?v=880',
     /* v9.02 — 아리·쿼카 리아·눈쿼카는 새 누끼 그림으로 교체(옛 루프 영상 폐기)
        v9.04 — 새 그림으로 4명(아리·시안·눈쿼카·쿼카 리아) 춤 모션 영상을 새로 만들어 듀엣에도 연결 */
-    roa2: 'img/motion/roa2-loop.webm?v=905', cyan: 'img/motion/cyan-loop.webm?v=905',
-    snowquokka: 'img/motion/snowquokka-loop.webm?v=905', quokkaf: 'img/motion/quokkaf-loop.webm?v=905'
+    roa2: 'img/motion/roa2-loop.webm?v=906', cyan: 'img/motion/cyan-loop.webm?v=906',
+    snowquokka: 'img/motion/snowquokka-loop.webm?v=906', quokkaf: 'img/motion/quokkaf-loop.webm?v=906'
   };
   /* v8.73 — mp4 대체본이 아직 없는 5명 (알파 webm 만) */
   var WEBM_ONLY = { fred: 1, julian: 1, leo: 1, noah: 1, soul: 1 };
