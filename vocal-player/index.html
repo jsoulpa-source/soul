@@ -23666,7 +23666,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* v9.10 — 5문제를 끝까지 풀었으면 그 자리에서 「오늘 완료」 도장 */
   function v910FullMark() {
     if (!Q || !Q.axis || Q.__noteMode) return;
-    if ((Q.solved || 0) < 5) return;
+    var nQ = Math.max(Q.answered || 0, Q.solved || 0);
+    if (nQ < 5) return;
     var rec = todayRec(true);
     if (!rec) return;
     if (!rec.full) rec.full = {};
@@ -26681,13 +26682,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     window.__DLV9.inAxisNow = (Q.axis && Q.solved > 0 && Q.solved < 5 && axisScore(Q.axis) < 60) ? Q.axis : '';
     $('#dlV9Play').hidden = true;
   }
+  function v910DoneN() { return Math.max((Q && Q.answered) || 0, (Q && Q.solved) || 0); }
   function setDots() {
     var host = $('#dlV9Dots'); if (!host) return;
     var tot = (Q.axis === 'rhythm') ? Math.max(7, (Q.queue ? Q.queue.length : 0) + Q.solved + (Q.cur ? 0 : 1)) : 5;
     if (tot < 5) tot = 5;
     var html = '';
+    var dn = (typeof v910DoneN === 'function') ? v910DoneN() : Q.solved;
     for (var i = 0; i < tot; i++) {
-      var cls = i < Q.solved ? 'done' : (i === Q.solved ? 'now' : '');
+      var cls = i < dn ? 'done' : (i === dn ? 'now' : '');
       html += '<i class="' + cls + '"></i>';
     }
     host.innerHTML = html;
@@ -27278,7 +27281,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     q.__takeAcc = [];
     /* v8.58 — 틀린 문제 복습까지 붙으면 총 문제 수가 6~10으로 늘어난다 */
     var _tot = Math.max(5, Q.solved + (Q.queue ? Q.queue.length : 0) + 1);
-    $('#dlV9PlSub').textContent = '퀴즈 ' + Math.min(Q.solved + 1, _tot) + '/' + _tot + ' · ' + (SUBLABEL[q.type] || '');
+    $('#dlV9PlSub').textContent = '퀴즈 ' + Math.min(v910DoneN() + 1, _tot) + '/' + _tot + ' · ' + (SUBLABEL[q.type] || '');
     if (q.type === 'sing' && Q.noMic) { q = convertToName(q); Q.cur = q; }
     if ((q.type === 'note' || q.type === 'singer' || q.type === 'real' || q.type === 'vibrato') && Q.noMic) { q = convertVoiceNoMic(q); Q.cur = q; }
     var body = $('#dlV9Body');
@@ -27925,7 +27928,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       fb(true, pts, '정답!', q.explain, q);
     } else {
       Q.lastOk = false;
-      q.tries++; q.score = 0; sfx('no'); setChar('no');
+      q.tries++; q.score = 0; Q.answered = (Q.answered || 0) + 1; sfx('no'); setChar('no');
       afterAnswer(q, false);
       fb(false, 0, '아쉬워요', q.explain + '<br>이 문제는 뒤에서 한 번 더 나와요.', q, true);
     }
@@ -28039,6 +28042,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     Q.scores.push(acc);
     if (acc >= 80) Q.first++;
     Q.solved++;
+    Q.answered = (Q.answered || 0) + 1;
     if (acc < 60) q.tries++;
     afterAnswer(q, acc >= 60);
     sfx(acc >= 60 ? 'ok' : 'no');
@@ -29360,7 +29364,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!a || !a.ready) { toast('이 축은 준비 중이에요'); return; }
     V9N.sel = id;   /* v8.39 — 고른 파트를 기억해 홈 난이도 배지에 그 레벨을 보여 준다 */
     paintLvBadge();
-    Q.on = true; Q.axis = id; Q.solved = 0; Q.scores = []; Q.first = 0; Q.busy = false; Q.cover = false; Q.hints = 0;
+    Q.on = true; Q.axis = id; Q.solved = 0; Q.answered = 0; Q.scores = []; Q.first = 0; Q.busy = false; Q.cover = false; Q.hints = 0;
     Q.firstOk = 0; Q.wrongN = 0;   /* v8.95 — 이번 판 첫 시도 정답 수 · 틀린 횟수 (정확도 계산) */
     Q.pts0 = (window.YHShop && YHShop.earned) ? YHShop.earned() : 0;   /* v8.45 — 이 축을 시작할 때의 포인트 */
     Q.hist = []; paintPrevBtn();
@@ -29885,7 +29889,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     rec.axis[Q.axis] = Math.max(prev, avg);      /* v8.45 — 복구: 축 점수 기록 */
     rec.first[Q.axis] = Q.first;
     /* v8.45 — 좋은 점수를 받지 못해도 5문제를 끝까지 풀었으면 완료 도장 */
-    if (Q.solved >= 5) { rec.full = rec.full || {}; rec.full[Q.axis] = 1; }
+    if (Math.max(Q.answered || 0, Q.solved || 0) >= 5) { rec.full = rec.full || {}; rec.full[Q.axis] = 1; }
     writeLog(Q.axis, Math.max(prev, avg));      /* v8.23 — 그날 최고 점수 · 시도 횟수 */
     /* v8.82 — 🎉 고득점 축하 (80~85% 이상 · 설정에서 기준·ON/OFF)
        v8.91 — 리듬 파트는 폭죽 대신 에이스 «Nailed the pocket!» 엔딩이 맡는다 */
@@ -30542,7 +30546,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var dr = $('#dailyRoot'); if (dr) dr.hidden = false;
     openPlay();
     Q.busy = false;
-    q.score = acc; Q.scores.push(acc); Q.solved++;
+    q.score = acc; Q.scores.push(acc); Q.solved++; Q.answered = (Q.answered || 0) + 1;
     if (acc >= 80) {
       Q.first++;
       if (window.VP && VP.rap && VP.rap.markDone) {
