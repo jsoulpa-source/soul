@@ -10,11 +10,11 @@
   var DKEY = 'yhDuetV838';
   var OKEY = 'yhDuetOnV838';
   var LOOP = {
-    eden: 'img/motion/eden-loop.webm', sera: 'img/motion/sera-loop.webm?v=907',
-    noah: 'img/motion/noah-loop.webm', julian: 'img/motion/julian-loop.webm',
-    leo: 'img/motion/leo-loop.webm', soul: 'img/motion/soul-loop.webm',
-    fred: 'img/motion/fred-loop.webm', marcus: 'img/motion/marcus-loop.webm',
-    ace: 'img/motion/ace-loop.webm?v=907', ren: 'img/motion/ren-loop.webm',
+    eden: 'img/motion/eden-loop.webm?v=909', sera: 'img/motion/sera-loop.webm?v=907',
+    noah: 'img/motion/noah-loop.webm?v=909', julian: 'img/motion/julian-loop.webm?v=909',
+    leo: 'img/motion/leo-loop.webm?v=909', soul: 'img/motion/soul-loop.webm?v=909',
+    fred: 'img/motion/fred-loop.webm?v=909', marcus: 'img/motion/marcus-loop.webm?v=909',
+    ace: 'img/motion/ace-loop.webm?v=907', ren: 'img/motion/ren-loop.webm?v=909',
     roa: 'img/motion/roa-loop.webm?v=907', seoyeon: 'img/motion/seoyeon-loop.webm?v=907',
     /* v8.50 — 나기: 성인 비율 재작화로 루프 영상 없이 CSS 모션
        v8.52 — 성인 체형 재작화 + 새 루프 영상(듀엣에서도 둘 다 각자 영상으로 움직인다)

@@ -5,14 +5,14 @@
 (function () {
   'use strict';
   var LOOP = {
-    eden: 'img/motion/eden-loop.webm', sera: 'img/motion/sera-loop.webm?v=907',
-    noah: 'img/motion/noah-loop.webm', julian: 'img/motion/julian-loop.webm',
-    leo: 'img/motion/leo-loop.webm', soul: 'img/motion/soul-loop.webm',
-    fred: 'img/motion/fred-loop.webm', marcus: 'img/motion/marcus-loop.webm',
+    eden: 'img/motion/eden-loop.webm?v=909', sera: 'img/motion/sera-loop.webm?v=907',
+    noah: 'img/motion/noah-loop.webm?v=909', julian: 'img/motion/julian-loop.webm?v=909',
+    leo: 'img/motion/leo-loop.webm?v=909', soul: 'img/motion/soul-loop.webm?v=909',
+    fred: 'img/motion/fred-loop.webm?v=909', marcus: 'img/motion/marcus-loop.webm?v=909',
     ace: 'img/motion/ace-loop.webm?v=907',
     /* v8.36 — 렌 루프 영상 · v8.38 — 로아·연희 추가
        나기는 v8.36 얼굴 영상이 남아 있어 영상을 쓰지 않고 CSS 모션(밥)으로 움직인다 */
-    ren: 'img/motion/ren-loop.webm',
+    ren: 'img/motion/ren-loop.webm?v=909',
     roa: 'img/motion/roa-loop.webm?v=907', seoyeon: 'img/motion/seoyeon-loop.webm?v=907',
     /* v8.44 — 쿼카 · 미코 · 마크 · 그랜트 (실제 AI 영상 루프)
        v8.50 — 나기는 성인 비율로 다시 그려 루프 영상을 내리고 CSS 모션으로
