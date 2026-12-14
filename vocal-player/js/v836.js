@@ -18,11 +18,11 @@
        v8.50 — 나기는 성인 비율로 다시 그려 루프 영상을 내리고 CSS 모션으로
        v8.52 — 성인 체형 재작화 + 새 루프 영상. 노바·씨알티·구미호·꼬마 도깨비 콤비도 영상 루프 */
     quokka: 'img/motion/quokka-loop.webm?v=907',
-    miko: 'img/motion/miko-loop.webm', mask: 'img/motion/mask-loop.webm',
-    guitar: 'img/motion/guitar-loop.webm',
-    nagi: 'img/motion/nagi-loop.webm?v=907', nova: 'img/motion/nova-loop.webm',
-    crt: 'img/motion/crt-loop.webm', gumiho: 'img/motion/gumiho-loop.webm',
-    dokkaebi: 'img/motion/dokkaebi-loop.webm',
+    miko: 'img/motion/miko-loop.webm?v=908', mask: 'img/motion/mask-loop.webm?v=908',
+    guitar: 'img/motion/guitar-loop.webm?v=908',
+    nagi: 'img/motion/nagi-loop.webm?v=907', nova: 'img/motion/nova-loop.webm?v=908',
+    crt: 'img/motion/crt-loop.webm?v=908', gumiho: 'img/motion/gumiho-loop.webm?v=908',
+    dokkaebi: 'img/motion/dokkaebi-loop.webm?v=908',
     /* v9.04 — 새 누끼 4명의 춤 모션 영상(내 프로필 무대도 함께 움직인다) */
     roa2: 'img/motion/roa2-loop.webm?v=906', cyan: 'img/motion/cyan-loop.webm?v=906',
     snowquokka: 'img/motion/snowquokka-loop.webm?v=906', quokkaf: 'img/motion/quokkaf-loop.webm?v=906'
