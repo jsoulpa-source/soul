@@ -5,22 +5,22 @@
 (function () {
   'use strict';
   var LOOP = {
-    eden: 'img/motion/eden-loop.webm', sera: 'img/motion/sera-loop.webm',
+    eden: 'img/motion/eden-loop.webm', sera: 'img/motion/sera-loop.webm?v=907',
     noah: 'img/motion/noah-loop.webm', julian: 'img/motion/julian-loop.webm',
     leo: 'img/motion/leo-loop.webm', soul: 'img/motion/soul-loop.webm',
     fred: 'img/motion/fred-loop.webm', marcus: 'img/motion/marcus-loop.webm',
-    ace: 'img/motion/ace-loop.webm',
+    ace: 'img/motion/ace-loop.webm?v=907',
     /* v8.36 — 렌 루프 영상 · v8.38 — 로아·연희 추가
        나기는 v8.36 얼굴 영상이 남아 있어 영상을 쓰지 않고 CSS 모션(밥)으로 움직인다 */
     ren: 'img/motion/ren-loop.webm',
-    roa: 'img/motion/roa-loop.webm', seoyeon: 'img/motion/seoyeon-loop.webm',
+    roa: 'img/motion/roa-loop.webm?v=907', seoyeon: 'img/motion/seoyeon-loop.webm?v=907',
     /* v8.44 — 쿼카 · 미코 · 마크 · 그랜트 (실제 AI 영상 루프)
        v8.50 — 나기는 성인 비율로 다시 그려 루프 영상을 내리고 CSS 모션으로
        v8.52 — 성인 체형 재작화 + 새 루프 영상. 노바·씨알티·구미호·꼬마 도깨비 콤비도 영상 루프 */
-    quokka: 'img/motion/quokka-loop.webm',
+    quokka: 'img/motion/quokka-loop.webm?v=907',
     miko: 'img/motion/miko-loop.webm', mask: 'img/motion/mask-loop.webm',
     guitar: 'img/motion/guitar-loop.webm',
-    nagi: 'img/motion/nagi-loop.webm', nova: 'img/motion/nova-loop.webm',
+    nagi: 'img/motion/nagi-loop.webm?v=907', nova: 'img/motion/nova-loop.webm',
     crt: 'img/motion/crt-loop.webm', gumiho: 'img/motion/gumiho-loop.webm',
     dokkaebi: 'img/motion/dokkaebi-loop.webm',
     /* v9.04 — 새 누끼 4명의 춤 모션 영상(내 프로필 무대도 함께 움직인다) */

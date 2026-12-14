@@ -120,8 +120,8 @@
         '<div class="v891-hero" id="v891Hero">' +
           '<img class="v891-still" src="img/singers/ace.webp" alt="에이스" decoding="async">' +
           '<video class="v891-mov" id="v891Mov" muted loop playsinline preload="none" aria-hidden="true">' +
-            '<source src="img/motion/ace-loop.webm" type="video/webm">' +
-            '<source src="img/motion/ace-loop.mp4" type="video/mp4">' +
+            '<source src="img/motion/ace-loop.webm?v=907" type="video/webm">' +
+            '<source src="img/motion/ace-loop.mp4?v=907" type="video/mp4">' +
           '</video>' +
           '<span class="v891-name">ACE</span>' +
         '</div>' +
