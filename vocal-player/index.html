@@ -8232,7 +8232,7 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v9.02</span>
+      <span class="buildtag" id="buildTag">v9.03</span>
     </div>
   </header>
 
@@ -8867,6 +8867,32 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
   <rect x="30.4" y="31.6" width="4" height="3" rx="1.5" fill="url(#i4g)"/>
 </svg></span>
       <span class="stx"><b>프로듀싱</b><span>작곡 체험 5단계 · 자켓 앨범</span></span>
+      <span class="sgo">열기 →</span>
+    </button>
+
+    <!-- v9.03 — 📂 내 파일 6면체 분석기 (폰 녹음 mp3·m4a·wav 을 이 기기 안에서 분석 → 4동굴·기본음·닮은 샘플 비교) -->
+    <button class="stu-row stu-filecube" id="modeFileCube" type="button" aria-label="내 파일 6면체 분석기 열기">
+      <span class="si si-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="i9a" x1="9" y1="13" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBF6FF"/><stop offset=".55" stop-color="#EADFF9"/><stop offset="1" stop-color="#D6C6F2"/>
+    </linearGradient>
+    <linearGradient id="i9b" x1="18" y1="18" x2="31" y2="33" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8EBC9"/><stop offset="1" stop-color="#C9A45C"/>
+    </linearGradient>
+    <linearGradient id="i9c" x1="31" y1="19" x2="39" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CBB6F2"/><stop offset="1" stop-color="#9C7FD8"/>
+    </linearGradient>
+  </defs>
+  <path d="M8.4 15.6c0-1.5 1.2-2.7 2.7-2.7h6.1l3 3.4h14.6c1.5 0 2.7 1.2 2.7 2.7v13.5c0 1.5-1.2 2.7-2.7 2.7H11.1c-1.5 0-2.7-1.2-2.7-2.7V15.6z" fill="url(#i9a)" stroke="#D3C0F0" stroke-width="1.3"/>
+  <path d="M8.6 20.4h30.6" stroke="#D9C8F4" stroke-width="1.2" opacity=".85"/>
+  <path d="M23.9 23.4l5.4 2.7-5.4 2.7-5.4-2.7 5.4-2.7z" fill="url(#i9b)" stroke="#C9A45C" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M18.5 26.1v4.6l5.4 2.7v-4.6l-5.4-2.7z" fill="#E7CE9C" stroke="#C9A45C" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M29.3 26.1v4.6l-5.4 2.7v-4.6l5.4-2.7z" fill="url(#i9c)" stroke="#9C7FD8" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M35.6 9.2c1.6.9 2.6 2.4 2.9 4.1" stroke="#D9BE84" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+  <path d="M38.9 6.4c2.4 1.5 3.9 3.9 4.3 6.6" stroke="#E4CE9A" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+</svg></span>
+      <span class="stx"><b>📂 내 파일 6면체 분석기</b><span>내 녹음 · 4동굴 · 기본음 · 닮은 샘플</span></span>
       <span class="sgo">열기 →</span>
     </button>
 
@@ -40057,6 +40083,8 @@ document.addEventListener('click', function (e) {
       return 'board';
     }
     if (vis('#profRoot')) return 'profile';
+    /* v9.03 — 📂 내 파일 6면체 분석기: 뒤로가기 한 번에 자유 연습실로 */
+    if (vis('#fileCubeRoot')) return 'filecube';
     if (vis('#rapRoot')) {
       var st = rapState() || {};
       var v = st.view || 'home';
@@ -40094,6 +40122,7 @@ document.addEventListener('click', function (e) {
         k === 'harmony' || k === 'produce' || k === 'player' || k === 'board') return 1;
     if (k.indexOf('board:') === 0) return 2;
     if (k === 'lab' || k === 'rap' || k === 'pitch') return 2;
+    if (k === 'filecube') return 2;
     if (k === 'hx:focus') return 2;
     if (k.indexOf('rap:') === 0) return 3;
     return 1;
@@ -40162,6 +40191,8 @@ document.addEventListener('click', function (e) {
   /* 리듬·화음·프로듀싱·데일리처럼 화면을 덮는 연습장을 닫는다 */
   function hideRoots() {
     try { if (window.VP && VP.rhythm && VP.rhythm.stop) VP.rhythm.stop(); } catch (e) { /* noop */ }
+    /* v9.03 — 📂 내 파일 6면체 분석기도 화면을 덮는 연습장이라 함께 닫는다 */
+    if (vis('#fileCubeRoot')) clickSel('#fcBack');
     ['#rhythmRoot', '#harmonyRoot', '#produceRoot', '#dailyRoot'].forEach(function (sel) {
       var el = $(sel); if (el) el.hidden = true;
     });
@@ -40227,6 +40258,8 @@ document.addEventListener('click', function (e) {
     if (k === 'harmony') { closeHxFocus(); closeProduce(); clickSel('#modeHarmony'); return; }
     if (k === 'produce') { clickSel('#modeProduce'); return; }
     if (k === 'pitch') { clickSel('#ptBack'); return; }
+    /* v9.03 — 📂 내 파일 6면체 분석기 닫기 (재생 중인 원음·샘플까지 정리) */
+    if (k === 'filecube') { clickSel('#fcBack'); return; }
     clickSel('#homeBtn');
   }
 
@@ -44792,6 +44825,9 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <link rel="stylesheet" href="css/v901.css?v=901a">
 <!-- v9.02 — 🎼 멜로디 악보 팝업 에디터 (프로듀싱 3단계) · 새 누끼 3종(눈쿼카·쿼카 리아·아리) · 새 캐릭터 시안(Cyan) -->
 <link rel="stylesheet" href="css/v902.css?v=902a">
+<!-- v9.03 — 📂 자유 연습실 「내 파일 6면체 분석기」: 폰 녹음(mp3·m4a·wav)을 이 기기 안에서 열어 연구실 엔진(4동굴·성량·기본음)으로 분석 · 6면체 2개 · 닮은 샘플 TOP1 비교표 -->
+<link rel="stylesheet" href="css/v903.css?v=903a">
+<script src="js/v903.js?v=903a" defer></script>
 <script src="js/v900.js?v=900a" defer></script>
 <script>
 /* v8.95 — 화음 쌓기: 재생 중인 버튼이 스스로 ⏹ 정지로 바뀐다 (상단·단계별 정지 버튼은 숨김) */

@@ -1,8 +1,8 @@
-/* 연호 스튜디오 — 서비스워커 (v9.02 · 2026-12-14 — 캐릭터 3종 새 누끼 · 새 캐릭터 시안(Cyan) · 🎼 악보 팝업 에디터)
-   ⓐ 🎤 눈쿼카·쿼카 리아·아리 새 누끼(잘림 0) + 옛 루프 영상 대신 그림 + CSS 모션
-   ⓑ 🆕 시안(Cyan) — 새 캐릭터(그림·보이스·MOT 실루엣 표) · 하프물범 첫 보이스 · 루미/오늘도 끝 잡음 제거
-   ⓒ 🎼 프로듀싱 3단계 멜로디 — 격자 악보 팝업 에디터(음정·위치·길이·미리 듣기·확정)
-   ⓓ 🔐 비밀 발성 연구실 v8.55 번들
+/* 연호 스튜디오 — 서비스워커 (v9.03 · 2026-12-14 — 📂 자유 연습실 「내 파일 6면체 분석기」)
+   ⓐ 📂 폰 녹음(mp3·m4a·wav)을 <input type=file> 로 받아 이 기기 안에서만 디코딩
+   ⓑ 🧊 연구실과 같은 엔진(voicedSpanOf → detectPitchStable · voicedFrameStats)로 4동굴 % · 기본음 · 성량
+   ⓒ 🎧 앱 안 목소리 샘플 22종 중 4동굴·음역이 가장 가까운 하나와 6면체 2개 · 유사도 % · cent 비교표
+   (v9.02 · 캐릭터 3종 새 누끼 · 새 캐릭터 시안(Cyan) · 🎼 악보 팝업 에디터)
    (v9.01 — 정현호 님 실기기 제보 2건 + 만화 요청 3건)
    ⓐ 🎤 캐릭터 선택 상세(아리) 목 위 잘림 — v8.89 키 균형 확대가 미리보기까지 잡던 것 (css/v901.css)
    ⓑ 📰 신문 지면 제호·기사 제목 잉크색 — 그래피티 테마의 전역 h1·h2 색이 새어 들어옴
@@ -30,7 +30,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.02-2026-12-14-char3-score-edit';
+const CACHE = 'yh-studio-v9.03-2026-12-14-file-cube';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -542,6 +542,12 @@ const V901 = [
   'js/v846.js?v=901a'
 ];
 
+/* v9.03 — 📂 자유 연습실 「내 파일 6면체 분석기」 */
+const V903 = [
+  'css/v903.css?v=903a',
+  'js/v903.js?v=903a'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -588,7 +594,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901, V903).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }
