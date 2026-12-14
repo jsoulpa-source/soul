@@ -165,6 +165,7 @@
     };
   }
 
+  var SHADE = (typeof WeakMap === 'function') ? new WeakMap() : { get: function () { return null; }, set: function () {} };
   function place(el, D, bottomY, cx, stage) {
     if (!el || (el.tagName !== 'IMG' && el.tagName !== 'VIDEO')) return;
     var info = mediaInfo(el);
@@ -199,11 +200,49 @@
     /* ③ 세로 — 발끝을 바닥선에, 가로 — 실루엣 중심을 슬롯 중심에 */
     var dx = (cx - box.cx) / camS;
     var dy = (bottomY - box.bottom) / camS;
-    if (Math.abs(dx) < .3 && Math.abs(dy) < .3) return;
-    var t = curTranslate(el);
-    var nx = t[0] + dx, ny = t[1] + dy;
-    if (Math.abs(nx) > 4000 || Math.abs(ny) > 4000) { nx = dx; ny = dy; }
-    el.style.setProperty('translate', (Math.round(nx * 10) / 10) + 'px ' + (Math.round(ny * 10) / 10) + 'px', 'important');
+    if (Math.abs(dx) >= .3 || Math.abs(dy) >= .3) {
+      var t = curTranslate(el);
+      var nx = t[0] + dx, ny = t[1] + dy;
+      if (Math.abs(nx) > 4000 || Math.abs(ny) > 4000) { nx = dx; ny = dy; }
+      el.style.setProperty('translate', (Math.round(nx * 10) / 10) + 'px ' + (Math.round(ny * 10) / 10) + 'px', 'important');
+    }
+    /* v9.10 — 정현호 님: 「캐릭터가 바닥 그림자 위로 떠 보인다」
+       발밑 그림자(::after)는 감싸는 칸에 붙어 있어서, 그림을 옮긴 만큼
+       그림자만 칸 바닥에 남아 «공중부양»처럼 보였다.
+       → 실루엣 중심(x)·발끝(y)을 그대로 재서 무대 위에 그림자 요소를 놓는다. */
+    try {
+      var stageEl = el.closest ? el.closest('.pf-stage') : null;
+      if (!stageEl) stageEl = el.parentElement;
+      var cs = window.getComputedStyle ? getComputedStyle(el) : null;
+      var visi = !cs || (cs.display !== 'none' && +cs.opacity > 0.15 && cs.visibility !== 'hidden');
+      if (!visi) { var old0 = SHADE.get(el); if (old0 && old0.parentNode) old0.parentNode.removeChild(old0); SHADE.set(el, null); return; }
+      if (stageEl) {
+        /* translate 를 적용한 «뒤»의 상자로 다시 잰다 (예전 상자로 재면 그림자가 위로 뜬다) */
+        var box2 = silBox(el.getBoundingClientRect(), f);
+        var pr = stageEl.getBoundingClientRect();
+        var sh = SHADE.get(el);
+        if (!sh || !sh.isConnected || sh.parentElement !== stageEl) {
+          sh = document.createElement('i');
+          sh.className = 'pf-shade';
+          sh.setAttribute('aria-hidden', 'true');
+          stageEl.appendChild(sh);
+          SHADE.set(el, sh);
+        }
+        sh.style.width = Math.max(22, Math.round(box2.w * 0.98)) + 'px';
+        sh.style.height = Math.max(6, Math.round(box2.w * 0.17)) + 'px';
+        sh.style.left = (Math.round((box2.cx - pr.left) * 10) / 10) + 'px';
+        sh.style.top = (Math.round((box2.bottom - pr.top) * 10) / 10) + 'px';
+        /* 한 번 더 보정 — 담는 칸이 어디에 앉아 있든 실제 화면에서 실루엣 중심·발끝에 오게 */
+        var shr = sh.getBoundingClientRect();
+        var ex = box2.cx - (shr.left + shr.width / 2);
+        var ey = box2.bottom - shr.bottom;
+        if (Math.abs(ex) > 1.5 || Math.abs(ey) > 1.5) {
+          var l0 = parseFloat(sh.style.left) || 0, t0 = parseFloat(sh.style.top) || 0;
+          sh.style.left = (Math.round((l0 + ex) * 10) / 10) + 'px';
+          sh.style.top = (Math.round((t0 + ey) * 10) / 10) + 'px';
+        }
+      }
+    } catch (e) { /* noop */ }
   }
 
   var HOSTS = ['hmLead', 'pfAv', 'dlV9Char'];
@@ -212,6 +251,11 @@
     if (!host || !host.isConnected) return;
     var st = host.closest('.pf-stage') || host.parentElement;
     if (!st) return;
+    /* v9.10 — 이 무대의 발밑 그림자는 매번 다시 그린다 (칸이 바뀌면 옛 그림자가 남지 않게) */
+    for (var si = st.children.length - 1; si >= 0; si--) {
+      var sc = st.children[si];
+      if (sc.className && String(sc.className).indexOf('pf-shade') >= 0) st.removeChild(sc);
+    }
     var S = st.getBoundingClientRect();
     if (S.height < 60) return;
     var cam = st.getAttribute('data-cam') || 'full';

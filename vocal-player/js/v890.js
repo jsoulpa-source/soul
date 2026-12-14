@@ -262,10 +262,29 @@
   }
 
   /* ---- 듣기 가이드 (음표 자리마다 또렷한 '톡') ---- */
+  /* v9.10 — 정현호 님: 「시범 연주가 그래픽으로만 되고 있다. 소리로도 먼저 연주해 줘」
+     → 듣기 구간에는 음표 자리마다 «따» 소리(짧은 톰 + 클랩)를 진짜로 울리고,
+       강박에는 킥을 살짝 깔아 그루브가 들리게 한다. (비트 OFF 여도 들리도록 A.guide 로) */
+  function demoClap(t, acc) {
+    if (!A.ctx) return;
+    var v = acc >= 0.8 ? 1 : 0.72;
+    osc('triangle', acc >= 0.8 ? 430 : 340, t, 0.055, 0.42 * v, A.guide, 175);
+    noiseHit(t, 0.05, 'bandpass', 2500, 1.15, 0.22 * v, A.guide);
+    if (acc >= 0.85) {
+      var o = A.ctx.createOscillator(), g = A.ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(132, t);
+      o.frequency.exponentialRampToValueAtTime(52, t + 0.07);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.55, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      o.connect(g); g.connect(A.guide);
+      o.start(t); o.stop(t + 0.18);
+    }
+  }
   function guide(t, acc) {
-    osc('sine', acc ? 1240 : 940, t, acc ? 0.1 : 0.075, acc ? 0.62 : 0.44, A.guide, acc ? 620 : 760);
-    osc('triangle', acc ? 3100 : 2350, t, acc ? 0.05 : 0.04, 0.12, A.guide);
-    noiseHit(t, acc ? 0.032 : 0.022, 'bandpass', 2700, 1.3, 0.1, A.guide);
+    demoClap(t, acc ? 1 : 0.6);
+    osc('sine', acc ? 1760 : 1320, t, 0.02, 0.10, A.guide);
   }
 
   /* ---- v8.91 — 안드로이드 AudioContext 잠금 풀기 (첫 터치 즉시 resume) ---- */

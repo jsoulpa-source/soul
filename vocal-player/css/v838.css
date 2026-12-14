@@ -64,8 +64,10 @@ html[data-theme="vip"] #yhModalBody.duet-mode .chr-cell.duet-sel{background:#1b1
 .duet-slot > video.on{opacity:1}
 .duet-slot > video + img{opacity:1; transition:opacity .2s linear}
 .duet-slot.has-vid > img{opacity:0}
-/* 발밑 그림자 — 정지 레이어 하나로 (움직이는 이미지에 filter 를 걸지 않는다) */
-.duet-slot::after{content:''; position:absolute; left:50%; bottom:-1%; width:60%; height:5%;
+/* 발밑 그림자 — 정지 레이어 하나로 (움직이는 이미지에 filter 를 걸지 않는다)
+   v9.10 — 그림자를 발끝에 붙인다 (v898 이 넣어 주는 --sh-x/--sh-dy/--sh-w) */
+.duet-slot::after{content:''; position:absolute; left:calc(50% + var(--sh-x, 0px)); bottom:calc(-1% + var(--sh-dy, 0px));
+  width:var(--sh-w, 60%); height:5%;
   transform:translate(-50%,0) translateZ(0); border-radius:50%; z-index:-1; pointer-events:none;
   background:radial-gradient(50% 50% at 50% 50%, rgba(4,1,12,.7), rgba(4,1,12,.22) 58%, rgba(4,1,12,0) 78%)}
 

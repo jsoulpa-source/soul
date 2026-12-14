@@ -33,8 +33,8 @@
   box-shadow:none; transition:transform .09s ease, background .09s ease}
 .v885-pulse i.on{background:#49e0a8; transform:scale(1.65); box-shadow:0 0 8px rgba(73,224,168,.75)}
 
-.v885-turn{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:2px; pointer-events:none; opacity:0; z-index:8}
+.v885-turn{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  padding-top:12%; gap:2px; pointer-events:none; opacity:0; z-index:8}
 .v885-turn b{font-size:34px; font-weight:900; letter-spacing:-.02em; color:#fff;
   text-shadow:0 3px 0 #7c3aed, 0 8px 22px rgba(60,20,140,.45); transform:scale(.6)}
 .v885-turn span{font-size:11px; font-weight:900; color:#fff; background:rgba(124,58,237,.86);
@@ -152,6 +152,22 @@
 .v885-padbtn.rhy{color:#9a6a12; border-color:#ecdcb4; background:linear-gradient(135deg,#fffaf0,#f7f0ff)}
 .qfb-h{display:flex; align-items:center; flex-wrap:wrap; gap:5px}
 
+/* v9.10 — 리듬 답지 카드 안 「다른 장르 리듬도 들어 보기」 */
+.v910-rycmp{margin-top:10px; padding:9px 10px 10px; border-radius:14px;
+  background:linear-gradient(180deg,#fffdf6,#f7f0ff); border:1px solid #e6dcb4}
+.v910-rycmp-h{display:flex; align-items:baseline; gap:6px}
+.v910-rycmp-h b{font-size:12px; font-weight:900; color:#4a3a1a; letter-spacing:-.02em}
+.v910-rycmp-h span{margin-left:auto; font-size:9.5px; font-weight:900; color:#8f7d5c}
+.v910-rycmp-row{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
+.v910-rycmp-row button{flex:1 1 30%; min-height:44px; padding:5px 4px; border-radius:11px; cursor:pointer;
+  border:1px solid #e0cfa4; background:#fffaf0; font-family:inherit; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:1px}
+.v910-rycmp-row button b{font-size:10.5px; font-weight:900; color:#4a3410; letter-spacing:-.03em; line-height:1.15}
+.v910-rycmp-row button span{font-size:8.5px; font-weight:800; color:#8f7d5c}
+.v910-rycmp-row button.on{background:linear-gradient(150deg,#fbe9b8,#e2bf6a); border-color:#c79f3e}
+.v910-rycmp-ft{display:block; margin-top:7px; font-size:9.5px; font-weight:800; color:#8f7d5c; line-height:1.35}
+.v910-rycmp-ft b{color:#7c5bc4}
+
 /* ---------------- 발성 결과지 — 3D 큐브 2개 ---------------- */
 .vrc3d{display:flex; flex-direction:column; gap:8px; margin-top:8px}
 .vrc3d-hd{display:flex; align-items:center; gap:7px}
@@ -187,6 +203,54 @@ canvas.v885-cube{width:100%; height:132px; display:block; border-radius:12px;
 .v885-th .v885-lex b{font-size:9.5px; font-weight:900; color:#a08f6c; flex:none}
 .v885-th .v885-lex span{font-size:13px; font-weight:900; color:#4a3a2a; letter-spacing:-.02em}
 .v885-th .v885-lex.small span{font-size:11px}
+
+/* -------- v9.10 — 발성 결과지를 폴드(673×748) 한 화면에 압축 -------- */
+#dlV9Body .qz.q910-answering .qz-listen,
+#dlV9Body .qz.q910-answering .qz-tips,
+#dlV9Body .qz.q910-answering .qz-guide,
+#dlV9Body .qz.q910-answering .qz-ch,
+#dlV9Body .qz.q910-answering .qz-meter,
+#dlV9Body .qz.q910-answering .qz-hint,
+#dlV9Body .qz.q910-answering .qz-pitch,
+#dlV9Body .qz.q910-answering .qz-alt{display:none !important}
+#dlV9Body .qz.q910-answering{padding-bottom:4px !important}
+#dlV9Body .qz.q910-answering .qz-q{font-size:14px !important; margin:2px 0 3px !important; line-height:1.28 !important}
+#dlV9Body .qz.q910-answering .qz-q small{font-size:11px !important}
+#dlV9Body .qz.q910-answering .sg-mini{display:none !important}
+#dlV9Body .qz.q910-answering .qz-mic{margin-top:0 !important; gap:0 !important; padding:0 !important; min-height:0 !important}
+#dlV9Body .qz.q910-answering .qz-sing{width:auto !important; height:38px !important; min-height:38px !important;
+  border-radius:999px !important; flex-direction:row !important; gap:6px !important; padding:0 14px !important;
+  background:linear-gradient(150deg,#fbf0cd,#e9c978) !important;
+  box-shadow:0 6px 14px -8px rgba(201,164,78,.9) !important; margin:0 auto !important}
+#dlV9Body .qz.q910-answering .qz-sing .qs-mic{font-size:15px !important; margin:0 !important}
+#dlV9Body .qz.q910-answering .qz-sing b{font-size:12px !important; margin:0 !important}
+#dlV9Body .qz.q910-answering .qz-sing small{font-size:9px !important}
+#dlV9Body .qz.q910-answering .qz-kick{font-size:10px !important}
+.vrc3d.v910-fit{gap:5px; margin-top:3px}
+.vrc3d.v910-fit .vrc3d-hd b{font-size:12px}
+.vrc3d.v910-fit .vrc3d-hd span{font-size:9.5px}
+.vrc3d.v910-fit canvas.v885-cube{height:76px !important}
+.vrc3d.v910-fit .vrc3d-card{padding:6px 6px 4px; gap:3px; border-radius:12px}
+.vrc3d.v910-fit .vrc3d-t b{font-size:10px}
+.vrc3d.v910-fit .vrc3d-t span{font-size:8px}
+.vrc3d.v910-fit .vrc3d-btns button{min-height:28px; padding:2px 1px; font-size:8.5px; border-radius:7px}
+.vrc3d.v910-fit .vrc3d-btns button i{font-size:7px}
+.vrc3d.v910-fit .vrc3d-db{font-size:8.5px}
+.vrc3d.v910-fit .vrc3d-tip{display:none}
+.qfb.q910-fit{padding:7px 9px 7px !important}
+.qfb.q910-fit .qfb-h{gap:4px; margin:0 0 2px}
+.qfb.q910-fit .qfb-h b{font-size:14px}
+.qfb.q910-fit > p{margin:2px 0 0; font-size:11px; line-height:1.4}
+.qfb.q910-fit .qfb-paper{margin-top:5px; padding:6px 8px}
+.qfb.q910-fit .qfb-paper .pp-k{font-size:9px}
+.qfb.q910-fit .qfb-paper .pp-name{font-size:14px; margin:0 0 3px}
+.qfb.q910-fit .qfb-paper .pp-row{margin-top:1px}
+.qfb.q910-fit .qfb-paper .pp-row i{font-size:9px}
+.qfb.q910-fit .qfb-paper .pp-row span{font-size:10.5px}
+.qfb.q910-fit .qfb-acts{margin-top:6px; gap:5px}
+.qfb.q910-fit .qfb-acts button{min-height:36px; font-size:11.5px}
+.qfb.q910-fit .qfb-sub{margin-top:4px; gap:4px}
+.qfb.q910-fit .qfb-sub button{min-height:32px; font-size:10px}
 
 /* ---------------- 📒 오답 노트 ---------------- */
 .dlv9-axis.v885-note{grid-column:1 / -1; justify-content:flex-start; gap:8px}
