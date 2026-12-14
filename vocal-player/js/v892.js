@@ -182,84 +182,152 @@
       '</div>';
   }
 
-  /* ---------- 캐릭터 실루엣만 잘라 쓰기 ----------
-     루프 영상은 좌우에 여백이 많아 그대로 두면 캐릭터가 작고
-     화면 밖으로 잘린다. 캐릭터(알파)의 경계를 재서 그 부분만 슬롯에 앉힌다.
-     v8.95 — 첫 프레임만 재면 팔을 든 프레임에서 손끝·머리끝이 잘려서,
-     루프 전체(0·12.5·25…87.5%)의 실루엣을 합친 표(SAFE)를 먼저 쓴다.
-     값은 [x0, x1, y0, y1] (영상 프레임 기준 0~1) · 좌우 6%·위 5%·아래 1.5% 안전 여백 포함. */
-  var SAFE = {
-    ace: [0.207, 0.828, 0, 1], crt: [0.152, 0.847, 0, 1], dokkaebi: [0, 1, 0.169, 1],
-    ebi: [0.129, 0.856, 0.078, 0.998], eden: [0.241, 0.763, 0, 0.999], fred: [0.271, 0.734, 0, 1],
-    guitar: [0.058, 0.94, 0.007, 1], gumiho: [0.053, 0.943, 0, 1], julian: [0.226, 0.804, 0, 1],
-    leo: [0.293, 0.771, 0, 1], lumi: [0.129, 0.856, 0.078, 0.998], marcus: [0.25, 0.76, 0, 1],
-    mask: [0.18, 0.835, 0, 1], miko: [0.047, 0.953, 0.006, 1], nagi: [0.222, 0.793, 0.023, 0.991],
-    noah: [0.221, 0.789, 0, 1], nova: [0.155, 0.84, 0, 1], quokka: [0.115, 0.918, 0.075, 1],
-    quokkaf: [0.078, 0.918, 0.075, 0.999], ren: [0.25, 0.767, 0, 1], roa: [0.19, 0.748, 0, 1],
-    roa2: [0.234, 0.764, 0.084, 1], seal: [0.044, 0.933, 0.206, 1], seoyeon: [0.207, 0.812, 0, 1],
-    sera: [0.161, 0.843, 0, 0.997], snowquokka: [0.11, 0.89, 0.075, 0.998], soul: [0.279, 0.785, 0, 1]
-  };
+  /* ---------- 두 사람을 «같은 몸 높이·같은 발끝»으로 앉히기 (v9.11) ----------
+     전(v8.95)에는 SAFE(루프 전체 실루엣 상자)에 맞춰 슬롯을 채웠다. 그래서
+       · 상자에 든 안전 여백·팔을 든 프레임 때문에 사람마다 «보이는 키»가 달라지고
+       · 폭이 무대의 50% 를 넘으면 그 사람만 더 줄어들어(세라 0.92 · 루미 0.86)
+       · 정지 그림만 있는 캐릭터(아리·시안 등)는 아예 작게 앉았다.
+     이제 js/v898.js 의 28명 실측 실루엣 표(홈·데일리와 같은 표)로
+     «몸 높이 D»와 «발끝 = 슬롯 바닥»을 모든 캐릭터에 똑같이 적용한다.
+     넓은 체형(하프물범·도깨비)만 무대 폭 한도에 맞춰 조금 낮춘다 — 옆 사람을 덮지 않게. */
   var CROP = {};
-  function measure(v) {
+  var BODY_K = 0.90;        /* 슬롯 높이 대비 «보이는 몸 높이» — 머리가 무대 위로 나가지 않게 */
+  var LIFT = 3;             /* 발끝을 슬롯 바닥에서 3px 띄운다 (아래 가장자리 페이드에 발이 먹지 않게) */
+  function rowOf(id, kind) {
     try {
-      var cw = 120, ch = 150;
+      var r = window.YH898 && YH898.row(id);
+      if (r && r[kind]) return r[kind];
+    } catch (e) { /* noop */ }
+    return null;
+  }
+  /* 표에 없는 새 캐릭터만: 지금 프레임의 알파 경계를 재서 같은 꼴로 */
+  function measure(el) {
+    try {
+      var vw = el.videoWidth || el.naturalWidth, vh = el.videoHeight || el.naturalHeight;
+      if (!vw || !vh) return null;
+      var cw = 120, ch = Math.round(cw * vh / vw);
       var cv = document.createElement('canvas');
       cv.width = cw; cv.height = ch;
       var cx = cv.getContext('2d', { willReadFrequently: true });
-      cx.drawImage(v, 0, 0, cw, ch);
+      cx.clearRect(0, 0, cw, ch);
+      cx.drawImage(el, 0, 0, cw, ch);
       var d = cx.getImageData(0, 0, cw, ch).data;
       var x0 = cw, x1 = -1, y0 = ch, y1 = -1;
       for (var y = 0; y < ch; y++) {
         for (var x = 0; x < cw; x++) {
-          var i = (y * cw + x) * 4;
-          if (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2] > 34) {
+          if (d[(y * cw + x) * 4 + 3] > 60) {
             if (x < x0) x0 = x; if (x > x1) x1 = x;
             if (y < y0) y0 = y; if (y > y1) y1 = y;
           }
         }
       }
       if (x1 < 0 || x1 - x0 < 4) return null;
-      /* v8.95 — 같은 [x0, x1, y0, y1] 배열 꼴로 (안전 여백 조금 넉넉히) */
-      return [
-        Math.max(0, (x0 - 3) / cw), Math.min(1, (x1 + 4) / cw),
-        Math.max(0, (y0 - 3) / ch), Math.min(1, (y1 + 4) / ch)
-      ];
+      return [(y1 - y0 + 1) / ch, y0 / ch, 1 - (y1 + 1) / ch, x0 / cw, 1 - (x1 + 1) / cw];
     } catch (e) { return null; }
   }
-  function fitSlot(slot) {
-    var v = slot.querySelector('video');
-    if (!v || !v.videoWidth) return;
-    if (!slot.getClientRects().length || !slot.clientHeight) return;   /* 아직 화면에 없으면 건너뛴다 */
-    var id = slot.getAttribute('data-id');
-    var c = SAFE[id] || CROP[id] || measure(v);
-    if (!c) return;
-    CROP[id] = c;
-    var H = slot.clientHeight;
-    var bw = Math.max(0.18, c[1] - c[0]), bh = Math.max(0.18, c[3] - c[2]);
-    var vw = v.videoWidth, vh = v.videoHeight;
-    /* 무대 폭의 50% 를 한 사람 몫으로 — 둘이 한 화면에 다 들어오고 겹치지 않게 */
-    var stageW = (slot.parentNode && slot.parentNode.clientWidth) || 390;
-    var maxW = stageW * 0.5;
-    var s = H / (bh * vh);                 /* 영상 1px → 화면 px */
-    var sw = bw * vw * s;
-    if (sw > maxW) { s *= maxW / sw; sw = maxW; }
-    v.style.width = (vw * s).toFixed(2) + 'px';
-    v.style.height = (vh * s).toFixed(2) + 'px';
-    v.style.left = (-c[0] * vw * s).toFixed(2) + 'px';
-    v.style.bottom = (-(1 - c[3]) * vh * s).toFixed(2) + 'px';
-    v.style.transform = 'none';
-    slot.style.width = sw.toFixed(2) + 'px';
-    slot.style.setProperty('--charw', Math.round(sw) + 'px');
-    slot.classList.add('fitted');
-    var pool = ST.el && ST.el.querySelector('.v892-pool.' + (slot.classList.contains('v892-r') ? 'r' : 'l'));
-    if (pool) {
-      pool.style.width = Math.min(430, Math.max(sw * 1.35, 150)).toFixed(1) + 'px';
-      pool.style.height = Math.min(420, H * 0.98).toFixed(1) + 'px';
-    }
+  /* 한 사람의 «상자»만 계산한다 (위치는 두 사람을 나란히 놓은 뒤에) */
+  function geom(el, f, D) {
+    var vw = el.videoWidth || el.naturalWidth;
+    var vh = el.videoHeight || el.naturalHeight;
+    if (!vw || !vh) return null;
+    var s = f[0], B = f[2], cl = f[3], cr = f[4], br = f[5] || 1;
+    if (!(s > 0.2)) return null;
+    var E = D / (s * br);                 /* 요소(프레임) 높이 */
+    var Ew = E * vw / vh;
+    var silW = Ew * (1 - cl - cr);        /* 지금 자세(중앙값)의 보이는 폭 */
+    var center = Ew * (cl + (1 - cl - cr) / 2);
+    /* 팔을 뻗는 순간(f[6]·f[7])까지 잘리지 않게 반폭을 넓힌다 */
+    var half = Math.max(silW / 2 + (f[6] || 0) * Ew, silW / 2 + (f[7] || 0) * Ew);
+    return { E: E, Ew: Ew, silW: silW, center: center, half: half, B: B, s: s };
   }
+  function seat(el, g, half) {
+    var st = el.style;
+    st.setProperty('position', 'absolute', 'important');
+    st.setProperty('top', 'auto', 'important');
+    st.setProperty('right', 'auto', 'important');
+    st.setProperty('max-width', 'none', 'important');
+    st.setProperty('width', g.Ew.toFixed(2) + 'px', 'important');
+    st.setProperty('height', g.E.toFixed(2) + 'px', 'important');
+    st.setProperty('left', (half - g.center).toFixed(2) + 'px', 'important');
+    /* 발끝(실루엣 아래)을 슬롯 바닥에 — 프레임 아래 여백 B 만큼 요소를 아래로 내린다.
+       슬롯 아래 3px 은 .fitted 마스크가 부드럽게 지우므로 그만큼 띄워 둔다. */
+    st.setProperty('bottom', (LIFT - g.B * g.E).toFixed(2) + 'px', 'important');
+    st.setProperty('transform', 'none', 'important');
+    st.setProperty('transform-origin', '50% 100%', 'important');
+    st.setProperty('scale', '1', 'important');   /* v8.84 의 캐릭터별 배율(1.15·1.20)을 끊는다 */
+  }
+  /* 두 사람을 «같은 몸 높이 · 같은 발끝»으로, 무대 가운데에 나란히 */
   function fitAll() {
     if (!ST.el) return;
-    Array.prototype.forEach.call(ST.el.querySelectorAll('.v892-slot'), fitSlot);
+    var host = ST.el.querySelector('#v892Pair');
+    if (!host) return;
+    var slots = Array.prototype.slice.call(host.querySelectorAll('.v892-slot'));
+    if (!slots.length) return;
+    if (!host.getClientRects().length) return;          /* 아직 화면에 없으면 건너뛴다 */
+    var stageW = host.clientWidth || 390;
+    var H = slots[0].clientHeight;
+    if (!H || !stageW) return;
+    var D = H * BODY_K;
+    var items = [];
+    slots.forEach(function (slot) {
+      var id = slot.getAttribute('data-id');
+      var rows = [];
+      Array.prototype.forEach.call(slot.querySelectorAll('video, .v892-still'), function (el) {
+        var kind = el.tagName === 'VIDEO' ? 'v' : 'i';
+        var f = rowOf(id, kind) || CROP[id] || measure(el);
+        if (!f) return;
+        CROP[id] = f;
+        rows.push({ el: el, f: f });
+      });
+      if (rows.length) items.push({ slot: slot, right: slot.classList.contains('v892-r'), rows: rows });
+    });
+    if (!items.length) return;
+    /* ① 폭 — «몸 1px 당 보이는 폭»으로 두 사람 몫을 재고, 무대에 안 들어가면 둘을 똑같이 줄인다 */
+    var perD = items.map(function (it) {
+      /* 폭은 «실제로 서는» 쪽(영상이 있으면 영상, 없으면 그림)으로 잰다 */
+      var main = null;
+      it.rows.forEach(function (o) { if (!main && o.el.tagName === 'VIDEO') main = o; });
+      if (!main) main = it.rows[0];
+      var g = main && geom(main.el, main.f, 1);
+      return g ? g.silW : 0;
+    });
+    var gap = Math.max(8, stageW * 0.025);
+    var avail = stageW - 8 - gap * (items.length - 1);
+    var sum = perD.reduce(function (a, b) { return a + b; }, 0);
+    if (sum > 0 && sum * D > avail) D = avail / sum;
+    /* 하프물범·도깨비처럼 «폭이 넓은 체형»은 무대 폭의 55% 를 넘지 않게 —
+       같은 키로 두면 옆 사람을 덮고 무대를 다 차지해 거인처럼 보인다.
+       그 캐릭터만 폭에 맞춰 조금 낮추고(사람은 그대로), 사람끼리는 키가 똑같다. */
+    var maxW = stageW * 0.55;
+    var dItem = items.map(function (it, i) { return perD[i] > 0 ? Math.min(D, maxW / perD[i]) : D; });
+    if (!(D > 10)) return;
+    /* ② 자리 — 보이는 폭으로 나란히, 두 사람 전체를 무대 가운데로 */
+    var widths = perD.map(function (w, i) { return w * dItem[i]; });
+    var total = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (items.length - 1);
+    var x = (stageW - total) / 2;
+    var pad = Math.max(2, Math.round(D * 0.012));
+    items.forEach(function (it, i) {
+      var cx = x + widths[i] / 2;
+      var half = pad, gs = [];
+      it.rows.forEach(function (o) {
+        var g = geom(o.el, o.f, dItem[i]);
+        if (!g) return;
+        gs.push({ el: o.el, g: g });
+        if (g.half + pad > half) half = g.half + pad;
+      });
+      gs.forEach(function (o) { seat(o.el, o.g, half); });
+      it.slot.style.left = cx.toFixed(2) + 'px';
+      it.slot.style.width = (half * 2).toFixed(2) + 'px';
+      it.slot.style.setProperty('--charw', Math.round(widths[i]) + 'px');
+      it.slot.classList.add('fitted');
+      var pool = ST.el.querySelector('.v892-pool.' + (it.right ? 'r' : 'l'));
+      if (pool) {
+        pool.style.left = (cx / stageW * 100).toFixed(2) + '%';
+        pool.style.width = Math.min(430, Math.max(widths[i] * 1.35, 150)).toFixed(1) + 'px';
+        pool.style.height = Math.min(420, H * 1.05).toFixed(1) + 'px';
+      }
+      x += widths[i] + gap;
+    });
   }
 
   function build() {
@@ -321,12 +389,18 @@
       var slot = v.closest('.v892-slot');
       v.addEventListener('loadeddata', function () {
         if (slot) slot.classList.add('hasmov');
-        if (slot) fitSlot(slot);
+        fitAll();
       });
       v.addEventListener('error', function () { if (slot) slot.classList.remove('hasmov'); });
       try { v.load(); } catch (e) { /* noop */ }
       /* 이미 받아 둔 영상이면 바로 앉힌다 */
-      if (v.readyState >= 2 && slot) { slot.classList.add('hasmov'); fitSlot(slot); }
+      if (v.readyState >= 2 && slot) { slot.classList.add('hasmov'); fitAll(); }
+    });
+    /* 정지 그림(영상이 없는 하프물범 등)은 그림이 다 온 뒤에 한 번 더 앉힌다 */
+    Array.prototype.forEach.call(host.querySelectorAll('.v892-still'), function (im) {
+      if (im.complete && im.naturalWidth) return;
+      im.addEventListener('load', fitAll);
+      im.addEventListener('error', fitAll);
     });
     setTimeout(fitAll, 60);
   }
