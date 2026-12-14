@@ -34,6 +34,7 @@
 /* 아이보리 · 그래피티(밝은) 모드 */
 html[data-cm="ivory"] #fileCubeRoot,
 html[data-cm="orange"] #fileCubeRoot,
+html[data-cm="terracotta"] #fileCubeRoot,
 html[data-cm="graffiti"] #fileCubeRoot{
   --fc-bg1:#fdfbff;
   --fc-bg2:#f4eeff;
@@ -50,6 +51,26 @@ html[data-cm="graffiti"] #fileCubeRoot{
   background:
     radial-gradient(620px 420px at 50% -8%, rgba(168,85,247,.16), rgba(168,85,247,0) 62%),
     radial-gradient(520px 380px at 106% 8%, rgba(201,154,60,.12), rgba(201,154,60,0) 60%),
+    linear-gradient(180deg, var(--fc-bg1), var(--fc-bg2) 68%);
+}
+
+/* 코냑 · 포레스트(어두운 모드)는 바탕 색만 그 모드로 맞춘다 */
+html[data-cm="cognac"] #fileCubeRoot{
+  --fc-bg1:#3d2819; --fc-bg2:#1f140b; --fc-card:#4a3020; --fc-card2:#402a1b;
+  --fc-line:rgba(232,201,138,.30); --fc-ink:#fbefdc; --fc-mut:#d6bf9f; --fc-dim:#b39877;
+  --fc-gold:#e8c98a; --fc-acc:#c2703c;
+  background:
+    radial-gradient(620px 420px at 50% -8%, rgba(226,150,80,.16), rgba(226,150,80,0) 62%),
+    radial-gradient(520px 380px at 106% 8%, rgba(232,201,138,.10), rgba(232,201,138,0) 60%),
+    linear-gradient(180deg, var(--fc-bg1), var(--fc-bg2) 68%);
+}
+html[data-cm="forest"] #fileCubeRoot{
+  --fc-bg1:#11402a; --fc-bg2:#082315; --fc-card:#17482e; --fc-card2:#123a25;
+  --fc-line:rgba(236,217,162,.30); --fc-ink:#f8f4e4; --fc-mut:#cfdac0; --fc-dim:#a4b598;
+  --fc-gold:#ecd9a2; --fc-acc:#a33242;
+  background:
+    radial-gradient(620px 420px at 50% -8%, rgba(80,200,140,.16), rgba(80,200,140,0) 62%),
+    radial-gradient(520px 380px at 106% 8%, rgba(236,217,162,.10), rgba(236,217,162,0) 60%),
     linear-gradient(180deg, var(--fc-bg1), var(--fc-bg2) 68%);
 }
 
@@ -81,6 +102,7 @@ html[data-cm="graffiti"] #fileCubeRoot{
 }
 html[data-cm="ivory"] .fc-badge,
 html[data-cm="orange"] .fc-badge,
+html[data-cm="terracotta"] .fc-badge,
 html[data-cm="graffiti"] .fc-badge{background:rgba(168,119,26,.10); border-color:rgba(168,119,26,.35)}
 
 /* ---------------- 스크롤 몸통 ---------------- */
@@ -103,12 +125,14 @@ html[data-cm="graffiti"] .fc-badge{background:rgba(168,119,26,.10); border-color
 }
 html[data-cm="ivory"] .fc-note,
 html[data-cm="orange"] .fc-note,
+html[data-cm="terracotta"] .fc-note,
 html[data-cm="graffiti"] .fc-note{
   border-color:rgba(168,119,26,.42);
   background:linear-gradient(150deg, rgba(255,240,205,.85), rgba(246,238,255,.9));
 }
 html[data-cm="ivory"] .fc-note b,
 html[data-cm="orange"] .fc-note b,
+html[data-cm="terracotta"] .fc-note b,
 html[data-cm="graffiti"] .fc-note b{color:#7a4b06}
 
 /* ---------------- 파일 고르기 ---------------- */
@@ -132,6 +156,7 @@ html[data-cm="graffiti"] .fc-note b{color:#7a4b06}
 .fc-fgo{flex:none; font-size:11px; font-weight:900; color:var(--fc-gold); white-space:nowrap}
 html[data-cm="ivory"] .fc-fgo,
 html[data-cm="orange"] .fc-fgo,
+html[data-cm="terracotta"] .fc-fgo,
 html[data-cm="graffiti"] .fc-fgo{color:var(--fc-acc)}
 
 .fc-fline{
@@ -158,6 +183,7 @@ html[data-cm="graffiti"] .fc-fgo{color:var(--fc-acc)}
 }
 html[data-cm="ivory"] .fc-btn.go,
 html[data-cm="orange"] .fc-btn.go,
+html[data-cm="terracotta"] .fc-btn.go,
 html[data-cm="graffiti"] .fc-btn.go{
   background:linear-gradient(150deg,#8b5cf6,#6d28d9); color:#fff;
   border-color:rgba(109,40,217,.6);
@@ -183,6 +209,7 @@ html[data-cm="graffiti"] .fc-btn.go{
 .fc-hint.warn{color:#ffb4b4}
 html[data-cm="ivory"] .fc-hint.warn,
 html[data-cm="orange"] .fc-hint.warn,
+html[data-cm="terracotta"] .fc-hint.warn,
 html[data-cm="graffiti"] .fc-hint.warn{color:#b42318}
 
 /* ---------------- 결과 ---------------- */
@@ -209,6 +236,7 @@ html[data-cm="graffiti"] .fc-hint.warn{color:#b42318}
 }
 html[data-cm="ivory"] .fc-tip em,
 html[data-cm="orange"] .fc-tip em,
+html[data-cm="terracotta"] .fc-tip em,
 html[data-cm="graffiti"] .fc-tip em{color:#fff; background:linear-gradient(150deg,#8b5cf6,#6d28d9)}
 .fc-tip span{flex:1; min-width:0}
 .fc-tip b{color:var(--fc-ink)}
@@ -268,6 +296,7 @@ html[data-cm="graffiti"] .fc-tip em{color:#fff; background:linear-gradient(150de
 .fc-sim-big span{font-size:9.5px; font-weight:900; color:var(--fc-mut); margin-top:2px}
 html[data-cm="ivory"] .fc-sim-big b,
 html[data-cm="orange"] .fc-sim-big b,
+html[data-cm="terracotta"] .fc-sim-big b,
 html[data-cm="graffiti"] .fc-sim-big b{color:var(--fc-acc)}
 .fc-sim-cell{
   flex:1; min-width:0; border-radius:13px; padding:8px 9px; text-align:center;
@@ -299,6 +328,8 @@ html[data-cm="ivory"] .fc-num.me b{color:#1d6fd6}
 html[data-cm="ivory"] .fc-num.sg b{color:#9a6a10}
 html[data-cm="orange"] .fc-num.me b{color:#1d6fd6}
 html[data-cm="orange"] .fc-num.sg b{color:#9a6a10}
+html[data-cm="terracotta"] .fc-num.me b{color:#1d6fd6}
+html[data-cm="terracotta"] .fc-num.sg b{color:#9a6a10}
 html[data-cm="graffiti"] .fc-num.me b{color:#1d6fd6}
 html[data-cm="graffiti"] .fc-num.sg b{color:#9a6a10}
 .fc-d{text-align:center; font-weight:900; font-size:10.5px}
@@ -307,9 +338,11 @@ html[data-cm="graffiti"] .fc-num.sg b{color:#9a6a10}
 .fc-d.down{color:#ffb4b4}
 html[data-cm="ivory"] .fc-d.up,
 html[data-cm="orange"] .fc-d.up,
+html[data-cm="terracotta"] .fc-d.up,
 html[data-cm="graffiti"] .fc-d.up{color:#1d6fd6}
 html[data-cm="ivory"] .fc-d.down,
 html[data-cm="orange"] .fc-d.down,
+html[data-cm="terracotta"] .fc-d.down,
 html[data-cm="graffiti"] .fc-d.down{color:#b42318}
 
 .fc-rx{
