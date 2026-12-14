@@ -1,4 +1,4 @@
-/* 연호 스튜디오 — 서비스워커 (v9.06 · 2026-12-14 — 💃 춤 모션 영상 경계 프린지 제거·화질 개선 (VP9 CRF 18) · 🎶 데일리 멜리즈마)
+/* 연호 스튜디오 — 서비스워커 (v9.07 · 2026-12-14 — 🎬 1080 미만 캐릭터 8명 864×1080 업그레이드(경계·화질 정리) · 🎤 홈 무대 발끝을 바닥 조명 한가운데로)
    ⓐ 💃 새 누끼 4명의 춤 모션 영상(864×1080 · 알파 WebM + MP4 판) — 무대·듀엣·데일리·프로필에서 재생
    ⓑ 🎶 데일리 음정 5문제 중 5번은 늘 멜리즈마 — 쉬움→어려움 순 하루 1패턴 · 천천히/중간/빠르게(성공 3회 해금)
    ⓒ 🎤 캐릭터 목록에만 있던 시안(cyan)을 CHAR_IDS 에 등록(데일리 무대에서 고른 캐릭터 유지)
@@ -33,7 +33,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.06-2026-12-14-dance-clean-x926';
+const CACHE = 'yh-studio-v9.07-2026-12-14-1080-8char-x927';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -147,14 +147,13 @@ const SINGERS = [
 /* v8.52 · 🎬 새 루프 영상 5종 (나기·노바·씨알티·구미호·꼬마 도깨비 콤비) — 알파 WebM 만 미리
    v8.53 — 나기(코드 제작 호흡)·꼬마 도깨비(콤비 좌우 여백) 재제작, 노바·씨알티·구미호는 발끝 착지로 재정렬 */
 const V852 = [
-  'img/motion/nagi-loop.webm',
+  'img/motion/nagi-loop.webm?v=907',
   'img/motion/nova-loop.webm',
   'img/motion/crt-loop.webm',
   'img/motion/gumiho-loop.webm',
   'img/motion/dokkaebi-loop.webm',
   /* v8.54 — 새 쿼카 2종 루프 */
-  /* v8.61 — 이비 · 그룹 루프 */
-  'img/motion/ebi-loop.webm',
+  /* v8.61 — 이비 · 그룹 루프 (v9.07 — ebi-loop 은 lumi-loop 사본이라 목록에서 뺐다) */
   'img/motion/girlgroup-loop.webm',
   'img/motion/boygroup-loop.webm'
 ];
@@ -163,13 +162,13 @@ const V852 = [
 const V835 = [
   'img/motion/marcus-loop.webm',
   'img/motion/marcus-loop.mp4',
-  'img/motion/ace-loop.webm',
-  'img/motion/ace-loop.mp4',
+  'img/motion/ace-loop.webm?v=907',
+  'img/motion/ace-loop.mp4?v=907',
   /* v8.36 — 렌 루프 영상 (나기 영상은 v8.38 에서 내렸다 — v8.35 얼굴과 달라서) */
   'img/motion/ren-loop.webm',
   'img/motion/ren-loop.mp4',
   /* v8.43 — 새 싱어 3종 알파 루프 (webm 만 미리 / mp4 는 필요할 때) */
-  'img/motion/quokka-loop.webm',
+  'img/motion/quokka-loop.webm?v=907',
   'img/motion/miko-loop.webm',
   'img/motion/mask-loop.webm?v=871',
   'img/motion/guitar-loop.webm',
@@ -339,7 +338,7 @@ const V878 = [
   'js/v878.js?v=878a',
   'js/v865.js?v=878a',
   'js/v876.js?v=878a',
-  'js/v838.js?v=878a',
+  'js/v838.js?v=907',
   'audio/bgm/girlgroup-bgm.mp3'
 ];
 
@@ -386,9 +385,9 @@ const V884 = [
   'img/singers/lumi-smile@2x.webp',
   'img/singers/lumi-wink.webp',
   'img/singers/lumi-wink@2x.webp',
-  'img/motion/lumi-loop.webm',
-  /* 같은 영상의 ebi-loop 사본 — 옛 경로(img/motion/ebi-loop)로 여는 화면도 새 루미가 나오게 */
-  'img/motion/ebi-loop.webm',
+  'img/motion/lumi-loop.webm?v=907',
+  /* v9.07 — ebi-loop 은 lumi-loop 와 바이트까지 같은 사본(8.6MB)이라 미리 받지 않는다.
+     옛 경로로 여는 화면은 그때 그때 받아 쓴다. */
   'img/singers/quokka.webp',
   'img/singers/quokka@2x.webp',
   'img/singers/quokka-smile.webp',
@@ -400,7 +399,7 @@ const V884 = [
   'img/singers/snowquokka@2x.webp?v=902',
   'img/singers/seal.webp',
   'img/singers/seal@2x.webp',
-  'img/motion/quokka-loop.webm',
+  'img/motion/quokka-loop.webm?v=907',
   'img/motion/seal-loop.webm',
   'img/singers/miko.webp',
   'img/singers/miko@2x.webp',
@@ -428,8 +427,8 @@ const V880 = [
   'js/v846.js?v=880a',
   'js/v874.js?v=880a',
   'js/v875.js?v=880a',
-  'js/v838.js?v=880a',
-  'img/motion/lumi-loop.webm',
+  'js/v838.js?v=907',
+  'img/motion/lumi-loop.webm?v=907',
   'img/stages/girlgroup.webp'
 ];
 
@@ -467,25 +466,25 @@ const V888 = [
 /* v8.91 · 리듬 완료 에이스 엔딩 + LP 회전 눈금선 */
 const V891 = [
   'css/v891.css?v=891a',
-  'js/v891.js?v=891a',
+  'js/v891.js?v=907',
   'js/v890.js?v=891a',
   'img/singers/ace.webp',
   'img/singers/ace@2x.webp',
-  'img/motion/ace-loop.webm',
+  'img/motion/ace-loop.webm?v=907',
   'img/graffiti/rap-wall.webp'
 ];
 
 /* v8.92 · 「Drop the beat!」 인트로 + 화음 완료 듀엣 엔딩 */
 const V892 = [
   'css/v892.css?v=892b',
-  'js/v892.js?v=892b',
+  'js/v892.js?v=907',
   'js/v890.js?v=892a',
   'audio/rap_drop_beat.mp3',
   'img/stages/mnet.webp',
   'img/motion/eden-loop.webm',
   'img/motion/eden-loop.mp4',
-  'img/motion/nagi-loop.webm',
-  'img/motion/nagi-loop.mp4'
+  'img/motion/nagi-loop.webm?v=907',
+  'img/motion/nagi-loop.mp4?v=907'
 ];
 
 /* v8.93 · 랩 훈련소 딥 그린·딥 레드 + 설정 시트 · 시범 스킵 · 미리보기 · 성공/실패 효과음 */
@@ -507,7 +506,7 @@ const V894 = [
 /* v8.98 · 🎤 캐릭터 키 통일·잘림 0 (전원 실측 표) · 홈 「가까이」 카메라 줌 · 그래피티 독립 테마 */
 const V898 = [
   'css/v898.css?v=898a',
-  'js/v898.js?v=898a'
+  'js/v898.js?v=907'
 ];
 
 /* v8.95 · C코드 통일(Lv1~3) · 전위/기본 전환 · 듀엣 완료 캐릭터 잘림 0건 · 두 목소리 음원 · 데일리 상단 */
@@ -516,9 +515,9 @@ const V895 = [
   'css/v896.css?v=896a',
   'js/v896.js?v=896a',
   'css/v892.css?v=895a',
-  'js/v892.js?v=895a',
-  'js/v891.js?v=891b',
-  'js/v838.js?v=838c',
+  'js/v892.js?v=907',
+  'js/v891.js?v=907',
+  'js/v838.js?v=907',
   'audio/two_voices_chord.mp3'
 ];
 
@@ -526,8 +525,8 @@ const V895 = [
 const V900 = [
   'css/v900.css?v=900a',
   'js/v900.js?v=900a',
-  'js/v838.js?v=900a',
-  'js/v836.js?v=900a',
+  'js/v838.js?v=907',
+  'js/v836.js?v=907',
   'js/v846.js?v=900a',
   'js/v890.js?v=900a',
   'img/singers/soul.webp', 'img/singers/soul@2x.webp',

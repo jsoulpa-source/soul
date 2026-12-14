@@ -10,22 +10,22 @@
   var DKEY = 'yhDuetV838';
   var OKEY = 'yhDuetOnV838';
   var LOOP = {
-    eden: 'img/motion/eden-loop.webm', sera: 'img/motion/sera-loop.webm',
+    eden: 'img/motion/eden-loop.webm', sera: 'img/motion/sera-loop.webm?v=907',
     noah: 'img/motion/noah-loop.webm', julian: 'img/motion/julian-loop.webm',
     leo: 'img/motion/leo-loop.webm', soul: 'img/motion/soul-loop.webm',
     fred: 'img/motion/fred-loop.webm', marcus: 'img/motion/marcus-loop.webm',
-    ace: 'img/motion/ace-loop.webm', ren: 'img/motion/ren-loop.webm',
-    roa: 'img/motion/roa-loop.webm', seoyeon: 'img/motion/seoyeon-loop.webm',
+    ace: 'img/motion/ace-loop.webm?v=907', ren: 'img/motion/ren-loop.webm',
+    roa: 'img/motion/roa-loop.webm?v=907', seoyeon: 'img/motion/seoyeon-loop.webm?v=907',
     /* v8.50 — 나기: 성인 비율 재작화로 루프 영상 없이 CSS 모션
        v8.52 — 성인 체형 재작화 + 새 루프 영상(듀엣에서도 둘 다 각자 영상으로 움직인다)
        v8.44 — 실제 AI 영상 루프 4종 */
-    quokka: 'img/motion/quokka-loop.webm', miko: 'img/motion/miko-loop.webm',
+    quokka: 'img/motion/quokka-loop.webm?v=907', miko: 'img/motion/miko-loop.webm',
     mask: 'img/motion/mask-loop.webm', guitar: 'img/motion/guitar-loop.webm',
-    nagi: 'img/motion/nagi-loop.webm', nova: 'img/motion/nova-loop.webm',
+    nagi: 'img/motion/nagi-loop.webm?v=907', nova: 'img/motion/nova-loop.webm',
     crt: 'img/motion/crt-loop.webm', gumiho: 'img/motion/gumiho-loop.webm',
     dokkaebi: 'img/motion/dokkaebi-loop.webm',
     /* v8.73 — CHAR 25명 전원 반영 (이비·아리·쿼카 리아·눈쿼카가 빠져 있었다) */
-    ebi: 'img/motion/lumi-loop.webm?v=880',
+    ebi: 'img/motion/lumi-loop.webm?v=907',
     /* v9.02 — 아리·쿼카 리아·눈쿼카는 새 누끼 그림으로 교체(옛 루프 영상 폐기)
        v9.04 — 새 그림으로 4명(아리·시안·눈쿼카·쿼카 리아) 춤 모션 영상을 새로 만들어 듀엣에도 연결 */
     roa2: 'img/motion/roa2-loop.webm?v=906', cyan: 'img/motion/cyan-loop.webm?v=906',
