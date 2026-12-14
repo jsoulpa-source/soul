@@ -554,8 +554,7 @@ const V903 = [
 /* v9.04 — 💃 춤 모션 영상(용량이 커서 미리 받지 않고 열 때 받는다) + 🎶 데일리 멜리즈마
    · 영상은 img/motion/{roa2,cyan,snowquokka,quokkaf}-loop.webm|mp4 — warmMotion 이 그때그때 받는다 */
 const V904 = [
-  'css/v904.css?v=904a',
-  'js/v904.js?v=904a'
+  'css/v904.css?v=904a'
 ];
 
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */

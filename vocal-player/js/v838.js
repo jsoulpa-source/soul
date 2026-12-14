@@ -25,10 +25,11 @@
     crt: 'img/motion/crt-loop.webm', gumiho: 'img/motion/gumiho-loop.webm',
     dokkaebi: 'img/motion/dokkaebi-loop.webm',
     /* v8.73 — CHAR 25명 전원 반영 (이비·아리·쿼카 리아·눈쿼카가 빠져 있었다) */
-    ebi: 'img/motion/lumi-loop.webm?v=880'
-    /* v9.02 — 아리(roa2)·쿼카 리아(quokkaf)·눈쿼카(snowquokka)는 새 누끼 그림으로 교체.
-       옛 루프 영상은 잘린 옛 그림으로 만든 것이라 새 그림과 겹치면 어색하다.
-       → 이 3명은 영상 대신 새 그림 + CSS 모션(MOT)으로만 움직인다. */
+    ebi: 'img/motion/lumi-loop.webm?v=880',
+    /* v9.02 — 아리·쿼카 리아·눈쿼카는 새 누끼 그림으로 교체(옛 루프 영상 폐기)
+       v9.04 — 새 그림으로 4명(아리·시안·눈쿼카·쿼카 리아) 춤 모션 영상을 새로 만들어 듀엣에도 연결 */
+    roa2: 'img/motion/roa2-loop.webm?v=904', cyan: 'img/motion/cyan-loop.webm?v=904',
+    snowquokka: 'img/motion/snowquokka-loop.webm?v=904', quokkaf: 'img/motion/quokkaf-loop.webm?v=904'
   };
   /* v8.73 — mp4 대체본이 아직 없는 5명 (알파 webm 만) */
   var WEBM_ONLY = { fred: 1, julian: 1, leo: 1, noah: 1, soul: 1 };
@@ -152,10 +153,11 @@
      같은 슬롯 높이에 앉혀도 키가 달라 보였다. 실루엣 높이 비율로 한 번 더 맞춘다.
      (값 = 영상 프레임에서 캐릭터가 차지하는 세로 비율 · 루프 8프레임 합집합) */
   /* v9.02 — 영상이 없는 3명(roa2·quokkaf·snowquokka)은 새 그림 파일에서 잰 값으로 바꿨다 */
+  /* v9.04 — 아리·시안·눈쿼카·쿼카 리아는 새 모션 영상의 실루엣 합집합(손끝·모자까지) 비율로 다시 쟀다 */
   var SILY = { ace: .991, crt: .979, dokkaebi: .776, ebi: .855, lumi: .855, eden: .971, fred: .984,
     guitar: .942, gumiho: .979, julian: .988, leo: .985, marcus: .992, mask: .999, miko: .941, nagi: .903,
-    noah: .985, nova: .980, quokka: .860, quokkaf: .859, ren: .996, roa: .945, roa2: .993, seal: .729,
-    seoyeon: .948, sera: .942, snowquokka: .859, soul: .983, cyan: .989 };
+    noah: .985, nova: .980, quokka: .860, quokkaf: .944, ren: .996, roa: .945, roa2: .956, seal: .729,
+    seoyeon: .948, sera: .942, snowquokka: .907, soul: .983, cyan: .888 };
   function buildSlot(id, right) {
     var d = document.createElement('div');
     d.className = 'duet-slot' + (right ? ' duet-r' : '');

@@ -33,6 +33,8 @@
 .mel904-chip:active{transform:scale(.98)}
 .mel904-chip em{font-style:normal; font-size:16px; line-height:1}
 .mel904-chip b{font-size:12px; font-weight:700}
+.mel904-chip small{font-size:10px; font-weight:700; color:#a99cc9; letter-spacing:.02em}
+.mel904-chip.on small{color:#6b5a8f}
 .mel904-chip.on{
   border-color:rgba(242,212,136,.75);
   background:linear-gradient(165deg, rgba(242,212,136,.24), rgba(185,140,255,.14));
@@ -62,11 +64,12 @@
 }
 .mel904-pvb:active{transform:scale(.97)}
 .mel904-follow{
-  margin-left:auto; padding:9px 13px; border-radius:13px; cursor:pointer;
+  display:block; width:100%; margin:10px 0 2px; padding:10px 13px; border-radius:13px; cursor:pointer;
   font-family:inherit; font-size:12.5px; font-weight:800; color:#1b1030;
   border:0; background:linear-gradient(160deg,#f7e3a6,#e0b955);
 }
 .mel904-follow:active{transform:scale(.98)}
+.mel904-follow[hidden]{display:none !important}
 
 /* ---------------- 밝은 모드 (아이보리·그래피티) ---------------- */
 html[data-cm="ivory"] .qz-mel904 .mel904-tier > b,
@@ -111,3 +114,71 @@ html[data-cm="graffiti"] .mel904-pv{border-top-color:rgba(70,40,130,.16)}
   .mel904-spdn{font-size:11px; margin-bottom:6px}
   .mel904-pv{margin-top:8px; padding-top:8px}
 }
+
+
+/* ---------------- 해설 카드(.qfb · 크림 종이) 안에 붙을 때 ---------------- */
+.qfb .mel904-pv{
+  margin-top:14px; padding-top:12px; border-top:1px dashed rgba(120,90,60,.28);
+}
+.qfb .mel904-pvt{color:#7a6647}
+.qfb .mel904-pvb{
+  color:#4a3618; border-color:rgba(120,90,60,.3); background:#fffaea;
+}
+.qfb .mel904-pvb:active{background:#fdf1d5}
+.qfb .mel904-follow{margin-top:12px}
+
+/* ==========================================================================
+   v9.04 b — 📚 플레이어 「곡 고르기」 최근 연습한 곡 · 컬러 모드 6종 가독성
+   · 증상: 제목은 고정 보라(#5b21b6), 목록 카드는 흰 카드 + 테마의 밝은 글자(--ink)
+     → 에메랄드·코냑·미드나잇·그래피티에서 제목이 배경에 묻히고 곡 제목이 안 읽힘
+   · 고침: 카드·글자를 테마 토큰(--sg-*)으로. 밝은 모드(테라코타·아이보리)는
+     토큰이 이미 밝은 카드/진한 글자라 그대로 선명하다
+   ========================================================================== */
+html[data-cm] .recent,
+html[data-cm] #recentBlock{
+  background: var(--sg-card2, #241b4b) !important;
+  border-color: var(--sg-line, rgba(255,255,255,.14)) !important;
+}
+html[data-cm] .rhead{ color: var(--sg-ink, #f5efff) !important }
+html[data-cm] .rhead .rcount{ color: var(--sg-mut, #c8bdea) !important }
+html[data-cm] .rchev{ color: var(--sg-mut, #c8bdea) !important }
+html[data-cm] .ritem{
+  background: var(--sg-card, #191338) !important;
+  border-color: var(--sg-line2, rgba(255,255,255,.12)) !important;
+}
+html[data-cm] .ritem:hover{
+  background: var(--sg-card2, #2a2152) !important;
+  border-color: var(--sg-line, rgba(242,212,136,.34)) !important;
+}
+html[data-cm] .ritem .rt b{ color: var(--sg-ink, #f5efff) !important }
+html[data-cm] .ritem .rt span{ color: var(--sg-mut, #c8bdea) !important }
+html[data-cm] .ritem .rnone{ color: var(--sg-dim, #9d90c4) !important }
+html[data-cm] .rencempty{ color: var(--sg-mut, #c8bdea) !important }
+html[data-cm] .rdel{
+  background: var(--sg-soft, rgba(255,255,255,.07)) !important;
+  border-color: var(--sg-line2, rgba(255,255,255,.12)) !important;
+  color: var(--sg-acc2, #ff9ecb) !important;
+}
+html[data-cm] .rdel:hover{ background: var(--sg-card2, #241b4b) !important }
+/* 곡 고르기 화면의 작은 안내문도 테마 글자색으로 */
+html[data-cm] .pastnote{ color: var(--sg-mut, #c8bdea) !important }
+html[data-cm] .pastnote.warn{ color: var(--sg-acc2, #ff9ecb) !important }
+html[data-cm] .pastnote.ok{ color: var(--sg-good, #8ee0ad) !important }
+
+/* 곡 고르기 화면의 작은 글씨·붙여넣기 버튼도 테마 토큰으로 (보라 글씨가 초록/주황 배경에 묻히던 것) */
+html[data-cm] .hint{ color: var(--sg-mut, #c8bdea) !important }
+html[data-cm] .pastebtn{
+  color: var(--sg-ink, #f5efff) !important;
+  background: var(--sg-card2, #241b4b) !important;
+  border-color: var(--sg-line2, rgba(255,255,255,.12)) !important;
+}
+html[data-cm] .pastebtn:hover{
+  background: var(--sg-card, #191338) !important;
+  border-color: var(--sg-line, rgba(242,212,136,.34)) !important;
+}
+html[data-cm] .pastebtn span{ color: var(--sg-mut, #c8bdea) !important }
+/* 위 규칙보다 구체적인 기존 규칙(html[data-theme="cm"] .app .hint · .app #page2 .card .hint)까지 덮는다 */
+html[data-theme="cm"][data-cm] .app .hint,
+html[data-theme="cm"][data-cm] .app #page2 .card .hint,
+html[data-theme="cm"][data-cm] .app #page1 .card .hint,
+html[data-theme="cm"][data-cm] #page1 .hint{ color: var(--sg-mut, #c8bdea) !important }
