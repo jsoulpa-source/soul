@@ -3301,7 +3301,7 @@ html[data-theme="vip"]:not([data-labtheme="ivory"]) .s3m-sum{background:rgba(216
     <!-- v8.62 · 가로 5탭 내비게이션 -->
     <nav class="pj-tabs" id="pjTabs" aria-label="실전 파트 선택">
       <button class="pj-tab on" type="button" data-pane="panePrac">🎯 실전</button>
-      <button class="pj-tab" type="button" data-pane="paneSnd3">🎯 3대 소리 처방</button>
+      <button class="pj-tab" type="button" data-pane="paneSnd3">🎯 네 가지 방법</button>
       <button class="pj-tab" type="button" data-pane="paneFile">📂 내 파일 6면체</button>
       <button class="pj-tab" type="button" data-pane="paneMy">🎤 내 소리</button>
       <button class="pj-tab" type="button" data-pane="paneHabits">🧭 나쁜 습관 진단 및 교정</button>
@@ -3353,11 +3353,11 @@ html[data-theme="vip"]:not([data-labtheme="ivory"]) .s3m-sum{background:rgba(216
       </section>
     </div>
 
-    <!-- ===== [탭 2] 🎯 3대 소리 처방 ===== -->
+    <!-- ===== [탭 2] 🎯 좋은 소리를 내기 위한 네 가지 방법 ===== -->
     <div class="pj-pane" id="paneSnd3">
       <!-- 2×2 그림으로 보기 -->
       <section class="card" id="snd3Pick">
-        <div class="card-hd"><h2>🎯 3대 소리 처방</h2><span class="meta">그림으로 보기 · 2×2</span></div>
+        <div class="card-hd"><h2>🎯 좋은 소리를 내기 위한 네 가지 방법</h2><span class="meta">그림으로 보기 · 2×2</span></div>
         <p class="snd3p-lead">발성의 네 가지 <b>손</b>입니다. 하나를 누르면 <b>3D 그림과 설명</b>이 크게 열립니다. 넷을 잇달아 보려면 <b>연속 보기</b>를 누르세요.</p>
         <div class="snd3p-grid">
           <button class="snd3p-b" type="button" data-snd3p="0"><i>①</i><b>연구개 좌우 모으기</b><s>소리가 <b>선명</b>해집니다 · 전두동 · 휘슬</s></button>
@@ -3374,7 +3374,7 @@ html[data-theme="vip"]:not([data-labtheme="ivory"]) .s3m-sum{background:rgba(216
 
       <!-- 3대 처방 상세 텍스트 카드 -->
       <section class="card" id="snd3Card">
-        <div class="card-hd"><h2>🎯 3대 소리 처방 설명</h2><span class="meta">선명 · 부드러운 · 묵직</span></div>
+        <div class="card-hd"><h2>🎯 좋은 소리를 내기 위한 세 가지 소리 원리</h2><span class="meta">선명 · 부드러운 · 묵직</span></div>
         <div class="snd3-list">
           <article class="snd3-t" data-snd3="clear">
             <div class="snd3-hd"><i>1</i><b>선명한 소리</b><em>전두동 · 휘슬 담당</em></div>
@@ -5482,7 +5482,12 @@ function showView(v, opt){
     if (v === 'legends'){ renderGrpTabs(); renderPresets(); renderFavBox(); renderCompare(); }
     if (v === 'home'){ renderFavBox(); pjBadge(); }
     if (v === 'basics'){ renderBasics(); }
-    if (v === 'practice'){ pjRender(); }
+    if (v === 'practice'){
+      pjRender();
+      if (!isBack){
+        try{ history.pushState({ yhLab: 'pane', pane: 'panePrac' }, ''); }catch(e){}
+      }
+    }
     if (v === 'mix23'){ mx23Render(); } else { mx23Leave(); }
     if (v === 'file26'){ fa26Paint(); }        /* v8.57 — 화면이 보인 뒤에 6면체를 그린다 */
     if (v === 'map'){ renderMap(); }
@@ -12400,15 +12405,38 @@ function pjRender(){
 
   pjBarsInit(); pjArchBuild(); pjBadge(); pjNeedPaint(); pjHabitPaint(); pjTriPaint(); pjArchPaint();
 
-  /* v8.62 — 🎯 실전 가로 5탭 전환 + 좌우 스와이프 */
-  function pjSwitchTab(paneId){
+  /* v8.62 / v8.63 — 🎯 실전 가로 5탭 전환 + 좌우 스와이프 + 히스토리 스택 */
+  function pjSwitchTab(paneId, fromPop){
+    var curBtn = document.querySelector('#pjTabs .pj-tab.on');
+    var curPane = curBtn ? curBtn.getAttribute('data-pane') : 'panePrac';
     $$('#pjTabs .pj-tab').forEach(function(btn){
       var on = btn.getAttribute('data-pane') === paneId;
       btn.classList.toggle('on', on);
       if (on && btn.scrollIntoView) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     });
     $$('#viewPractice .pj-pane').forEach(function(p){ p.classList.toggle('on', p.id === paneId); });
+    if (!fromPop && paneId && paneId !== curPane){
+      try{ history.pushState({ yhLab: 'pane', pane: paneId }, ''); }catch(e){}
+    }
   }
+  window._pjSwitchTab = pjSwitchTab;
+  window.addEventListener('popstate', function(ev){
+    var s3m = document.getElementById('snd3pModal');
+    if (s3m && s3m.classList.contains('on')){
+      if (typeof window._s3mClosePop === 'function') window._s3mClosePop();
+      return;
+    }
+    var st = ev && ev.state;
+    if (ui.view === 'practice'){
+      if (st && st.yhLab === 'pane' && st.pane){
+        pjSwitchTab(st.pane, true);
+      } else {
+        showView('home', { back: true });
+      }
+    } else if (ui.view && ui.view !== 'home'){
+      showView('home', { back: true });
+    }
+  });
   var pjTabsEl = $('#pjTabs');
   if (pjTabsEl){
     pjTabsEl.addEventListener('click', function(ev){
@@ -13691,13 +13719,15 @@ try{
     show();
   }
   function show() {
+    var wasOn = M.classList.contains('on');
     M.classList.add('on');
     M.setAttribute('aria-hidden', 'false');
     document.body.classList.add('s3m-open');
     CARD.scrollTop = 0;
     try { CARD.focus({ preventScroll: true }); } catch (e) {}
+    if (!wasOn) { try { history.pushState({ yhLab: 's3m' }, ''); } catch (e) {} }
   }
-  function close() {
+  function close(fromPop) {
     if (!M.classList.contains('on')) return;
     stopSound();                                   /* 재생 중이던 기준 소리 정지 */
     M.classList.remove('on');
@@ -13706,7 +13736,11 @@ try{
     document.body.classList.remove('s3m-open');
     cur = -1; mode = 'one';
     BODY.innerHTML = '';                           /* 그림을 내려 메모리를 돌려준다 */
+    if (!fromPop) {
+      try { if (history.state && history.state.yhLab === 's3m') history.back(); } catch (e) {}
+    }
   }
+  window._s3mClosePop = function () { close(true); };
 
   Array.prototype.forEach.call(document.querySelectorAll('#snd3Pick .snd3p-b'), function (b) {
     b.addEventListener('click', function () { open(parseInt(b.getAttribute('data-snd3p'), 10)); });
