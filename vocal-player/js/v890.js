@@ -78,6 +78,21 @@
      ====================================================================== */
   var A = { ctx: null, master: null, beat: null, guide: null, tap: null, ui: null, noise: null, nodes: [], on: false };
 
+  /* ======================================================================
+     v9.19 — 정현호 님 ⑤: 「시범 연주 때 음표가 바운싱 될 때마다 소리가 함께」
+       폰(안드로이드)은 소리가 «스피커로 나오기까지» 60~200ms 걸린다.
+       화면은 currentTime(지금 만들고 있는 시각)으로 그려서, 귀로 듣는 소리보다
+       늘 먼저 튀었다. → 화면·판정 모두 «들리는 시각»(currentTime − 출력 지연)을 쓴다.
+     ====================================================================== */
+  function outLat() {
+    var c = A.ctx; if (!c) return 0;
+    var l = 0;
+    try { l = +c.outputLatency || 0; } catch (e) { l = 0; }
+    if (!l) { try { l = +c.baseLatency || 0; } catch (e2) { l = 0; } }
+    return Math.min(0.30, Math.max(0, l));
+  }
+  function nowA() { return A.ctx ? (A.ctx.currentTime - outLat()) : 0; }
+
   function ensureAudio() {
     if (!A.ctx) {
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -205,7 +220,10 @@
 
   /* ---- BGM 한 마디 (붐뱁 / 트랩 / 펑크 / 로파이) ---- */
   function beatBar(t, bar) {
+    /* v9.19 — 정현호 님 ⑥: 예전엔 비트가 «Drop the beat!» 시작점에서 돌아 패턴과 어긋났다.
+       이제 패턴 첫 마디(G.beat0 = 듣기 시작)에 정확히 물린다. 비트 OFF 면 아예 울리지 않는다. */
     if (CFG.genre === 'none' || !A.ctx) return;
+    if (!(CFG.beatVol > 0)) return;
     var bs = G.spb;
     var at = function (b) { return t + b * bs; };
     var pr = PROG[bar % 4];
@@ -1163,6 +1181,9 @@
       /* v8.93 — 👀 다음 마디 미리보기 (지금 마디를 치는 동안 다음에 올 패턴을 위에 보여 준다) */
       '<div class="g90-prev" id="g90Prev" hidden><span class="lb" id="g90PrevLb">다음 마디</span>' +
         '<span class="nt" id="g90PrevNotes"></span></div>' +
+      /* v9.19 — 네 박 카운트를 화면 중앙에 크게 (구석 글씨는 보이지 않았다) */
+      '<div class="g90-countpop" id="g90CountPop" aria-hidden="true"><b>4</b>' +
+        '<span>네 박 카운트 · 딱 · 딱 · 딱 · 딱</span></div>' +
       '<div class="g90-stage" id="g90Stage">' +
         '<div class="g90-streak" id="g90Streak" hidden></div>' +
         '<div class="g90-go" id="g90Go" hidden aria-live="assertive"><b>👆 GO!</b><span>지금 따라 치세요!</span></div>' +
@@ -1269,7 +1290,11 @@
     }
     G.wakeN = 0;
     clearTimeout(G.wakeT);
-    if (!keepTrial) { G.trial = { failed: false, streak: 0 }; }
+    if (!keepTrial) { G.trial = { failed: false, streak: 0, twoBar: false, gaveUp: false }; }
+    /* v9.19 — 정현호 님 ⑥: 한 번 실패한 뒤의 재도전은 «같은 리듬 2마디를 한 번에».
+       (예전엔 1마디를 두 번 연속 성공해야 해서, 잘 친 판을 또 시켜야 했다) */
+    G.show = G.trial.twoBar ? twoBarShow(G.baseShow || G.show) : (G.baseShow || G.show);
+
     G.marks = [];
     G.extra = 0;
     G.judge = null;
@@ -1277,6 +1302,7 @@
     G.attempt++;
     var slots = slotsOf(G.show);
     G.bars = slots.length || 1;
+    try { paintHead(); } catch (e) { /* noop */ }   /* v9.19 — 두 마디로 바뀌면 상단 마디 수도 갱신 */
     G.spb = 60 / (G.show.bpm || 90);
     var ctx = A.ctx;
     var now = ctx ? ctx.currentTime : 0;
@@ -1297,6 +1323,8 @@
     G.nextBar = 0;
     G.nextCount = 0;
     G.nextGuide = 0;
+    /* v9.19 — 배경 비트의 마디 기준 = 듣기(패턴) 첫 박 (카운트·드롭 인트로에는 비트 없음) */
+    G.beat0 = G.listenStart;
     G.goWarn = false;
     G.goNow = false;
     hideGo();
@@ -1311,7 +1339,7 @@
     $('#g90Res').hidden = true;
     $('#g90Res').innerHTML = '';
     $('#g90Judge').className = 'g90-judge';
-    if (A.beat) A.beat.gain.value = CFG.genre === 'none' ? 0 : (CFG.beatVol / 100) * 0.9;
+    applyBeat();      /* v9.19 — 켜고 끄는 즉시 반영 (예전엔 시도 시작 때만 계산) */
     $('#g90LP').classList.remove('paused');
     spinSpeed();
     gridApply();
@@ -1452,6 +1480,25 @@
     clearTimeout(G.goT);
     if (kind === 'go') G.goT = setTimeout(hideGo, 1050);
   }
+  /* v9.19 — 중앙 카운트 팝업: 4 · 3 · 2 · 1 을 한 박씩 크게 (메트로놈 «딱» 과 같은 순간) */
+  function countPop(n) {
+    var el = $('#g90CountPop');
+    if (!el) return;
+    if (!n) {
+      el.classList.remove('on', 'pulse');
+      el.setAttribute('data-n', '');
+      return;
+    }
+    if (el.getAttribute('data-n') === String(n)) return;
+    el.setAttribute('data-n', String(n));
+    var b = el.querySelector('b');
+    if (b) b.textContent = String(n);
+    el.classList.add('on');
+    el.classList.remove('pulse');
+    void el.offsetWidth;
+    el.classList.add('pulse');
+  }
+
   function hideGo() {
     var b = $('#g90Go');
     if (!b) return;
@@ -1479,7 +1526,7 @@
       if (G.nextBar == null) G.nextBar = 0;
       var guard = 0;
       while (guard++ < 24) {
-        var tb = G.countStart + G.nextBar * 4 * G.spb;
+        var tb = G.beat0 + G.nextBar * 4 * G.spb;   /* v9.19 — 비트 마디를 «패턴 첫 박»에 맞춘다 */
         if (tb > horizon) break;
         if (tb > now - 0.05) beatBar(tb, G.nextBar);
         G.nextBar++;
@@ -1509,7 +1556,7 @@
   function frame() {
     if (!G.open || !A.ctx) return;
     if (G.phase === 'result' || G.phase === 'idle') return;
-    var t = A.ctx.currentTime;
+    var t = nowA();                       /* v9.19 — 귀로 들리는 시각으로 그린다 (소리·그림 싱크) */
     var slots = slotsOf(G.show);
     if (t < G.listenStart) {
       gridPhaseSet('count');
@@ -1519,9 +1566,11 @@
         var beatN = Math.max(1, Math.min(4, Math.floor((t - G.clickStart) / G.spb) + 1));
         setPhase('count', '🎧 4박 카운트 ' + new Array(4).fill('○').map(function (_, i) { return i < beatN ? '●' : '○'; }).join(''), 'count');
         capText('딱 · 딱 · 딱 · 딱', '네 박자 카운트 뒤에 시범이 시작돼요');
+        countPop(5 - beatN);          /* v9.19 — 4 · 3 · 2 · 1 을 화면 가운데 크게 */
       } else {
         setPhase('count', '🎤 Drop the beat!', 'count');
         capText('Drop the beat!', '이번에 칠 리듬을 미리 봐 두세요');
+        countPop(0);
       }
       hideCursor();
       G.dispBar = 0;
@@ -1533,6 +1582,7 @@
       if (bi !== G.dispBar) { G.dispBar = bi; drawFor(bi); }
       gridPhaseSet('listen');
       gridTick(t, bi, G.listenStart);
+      countPop(0);                       /* 듣기로 넘어가면 중앙 카운트는 사라진다 */
       if (!G.goWarn && (G.tapStart - t) <= 1.05) { G.goWarn = true; goBanner('warn'); }
       var inBar = lp2 - bi * 4;
       setCursor(inBar);
@@ -1603,6 +1653,8 @@
     /* 첫 박부터 바로 칠 수 있게 짧은 예비(0.55초)만 두고 시작 */
     G.tapStart = t + 0.55;
     G.endTime = G.tapStart + G.bars * 4 * G.spb;
+    G.beat0 = G.tapStart; G.nextBar = 0;   /* v9.19 — 스킵 뒤에도 비트가 내 마디에 물린다 */
+    countPop(0);
     G.nextGuide = 1e9;              /* 남은 듣기 가이드는 예약하지 않는다 */
     G.dropDone = true;
     G.goWarn = true;
@@ -1820,17 +1872,27 @@
     });
     G.res = r;
     hideCursor();
-    /* 2연속 성공 규칙 */
-    var advance;
-    if (!G.trial.failed) {
+    /* v9.19 — 정현호 님 ⑥ 규칙
+         ① 첫 시도에 80%↑ → 통과
+         ② 첫 시도 실패 → 재도전은 «같은 리듬 두 마디를 한 번에» (그 두 마디 전체 80%↑면 통과)
+         ③ 두 마디 재도전도 실패 → 「오늘은 여기까지」 — 오늘 기록은 패스로 남기고
+            (마스터는 아님) 이 리듬은 내일 다시 나온다
+         ④ 이미 두 마디로 난이도가 올라간 판이면 넘어간다 (연속 성공 규칙 없음) */
+    var advance = false, giveUp = false;
+    if (!G.trial.twoBar) {
       if (r.pass) advance = true;
-      else { G.trial.failed = true; G.trial.streak = 0; advance = false; }
+      else { G.trial.failed = true; G.trial.twoBar = true; }   /* 다음 시도는 «두 마디 한 번에» */
+    } else if (r.pass) {
+      advance = true;
     } else {
-      G.trial.streak = r.pass ? Math.min(2, G.trial.streak + 1) : 0;
-      advance = G.trial.streak >= 2;
+      giveUp = true;
+      G.trial.gaveUp = true;
     }
+    G.trial.streak = advance ? 2 : (G.trial.twoBar ? 0 : 0);
     r.advance = advance;
-    r.streak = G.trial.streak;
+    r.giveUp = giveUp;
+    r.twoBar = !!G.trial.twoBar;
+    r.streak = advance ? 2 : 0;
     r.stars = r.accR >= 96 ? 3 : (r.accR >= 88 ? 2 : (r.accR >= 80 ? 1 : 0));
     if (!advance && r.pass) r.stars = 0;   /* 아직 통과 전 — 별은 2연속에 */
     if (advance && !r.stars) r.stars = 1;
@@ -1843,6 +1905,7 @@
     verdictSound(r.pass);
     setTimeout(function () { stopAll(); }, 300);
     setPhase('result', '결과', 'result');
+    countPop(0);
     showSkip(false);
     var pv = $('#g90Prev'); if (pv) pv.hidden = true;
     showResult(r);
@@ -1873,10 +1936,10 @@
         } catch (e) { /* noop */ }
       })(nextPattern());
     }
-    if (G.mode === 'daily' && advance) {
+    if (G.mode === 'daily' && (advance || giveUp)) {
       /* 데일리는 통과 즉시 결과를 보여 주고 데일리로 돌아간다 */
       clearTimeout(G.autoT);
-      G.autoT = setTimeout(function () { var b = $('#g90Res [data-g90="go"]'); if (b) b.click(); }, 2600);
+      G.autoT = setTimeout(function () { var b = $('#g90Res [data-g90="go"]'); if (b) b.click(); }, giveUp ? 3800 : 2600);
     }
   }
 
@@ -1899,15 +1962,19 @@
     var res = $('#g90Res');
     if (!res) return;
     var adv = r.advance;
-    var next = adv ? (G.mode === 'daily' ? '데일리로 돌아가기' : (nextPattern() ? '다음 리듬 →' : '훈련소로')) : '훈련소로';
+    var next = adv ? (G.mode === 'daily' ? '데일리로 돌아가기' : (nextPattern() ? '다음 리듬 →' : '훈련소로'))
+      : (r.giveUp ? (G.mode === 'daily' ? '데일리로 돌아가기' : '훈련소로') : '훈련소로');
     var streakTx = adv
-      ? (G.trial.failed ? '🔥 <b>2/2</b> 연속 성공! 통과 — 다음으로' : '✅ 첫 시도 통과! — 다음으로')
-      : (r.streak >= 1 ? '🔥 <b>1/2</b> 성공! 한 번만 더 맞히면 통과!' : '🔁 재도전 · <b>2번 연속</b> 맞히면 통과 (0/2)');
-    var cls = adv ? 'done' : (r.streak >= 1 ? 'hot' : '');
+      ? (r.twoBar ? '🔥 <b>두 마디</b> 모두 통과! — 다음으로' : '✅ 첫 시도 통과! — 다음으로')
+      : (r.giveUp
+          ? '🌙 오늘은 여기까지 — 오늘 기록은 <b>패스</b>, 이 리듬은 <b>내일 다시</b> 나와요'
+          : '🔁 재도전 · 같은 리듬 <b>두 마디</b>를 한 번에 — 모두 맞히면 통과');
+    var cls = adv ? 'done' : (r.giveUp ? '' : 'hot');
     res.innerHTML =
       '<div class="g90-res-card">' +
         '<div class="g90-res-hd"><b>🥁 ' + esc(G.show ? G.show.title : '리듬') + '</b>' +
-          '<span class="g90-verdict ' + (r.pass ? 'pass' : 'fail') + '">' + (r.pass ? 'PASS 80%↑' : 'RETRY') + '</span></div>' +
+          '<span class="g90-verdict ' + (r.giveUp ? 'giveup' : (r.pass ? 'pass' : 'fail')) + '">' +
+            (r.giveUp ? 'PASS TODAY' : (r.pass ? 'PASS 80%↑' : 'RETRY')) + '</span></div>' +
         '<div class="g90-res-body">' +
           '<div class="g90-acc">' + r.accR + '<small>%</small></div>' +
           '<div class="g90-diag">' + diagLine(r) + '</div>' +
@@ -1920,7 +1987,7 @@
           '<div class="g90-next ' + cls + '">' + streakTx + '</div>' +
         '</div>' +
         '<div class="g90-acts">' +
-          '<button class="again" type="button" data-g90="again">같은 리듬 다시</button>' +
+          (r.giveUp ? '' : '<button class="again" type="button" data-g90="again">같은 리듬 다시</button>') +
           '<button class="go" type="button" data-g90="go">' + next + '</button>' +
         '</div>' +
       '</div>';
@@ -1930,10 +1997,10 @@
   function streakUI() {
     var el = $('#g90Streak');
     if (!el) return;
-    if (!G.trial.failed) { el.hidden = true; return; }
+    if (!G.trial.twoBar) { el.hidden = true; return; }
     el.hidden = false;
-    if (G.trial.streak >= 1) { el.className = 'g90-streak hot'; el.innerHTML = '🔥 <b>1/2</b> 성공! 이번에도 맞히면 통과!'; }
-    else { el.className = 'g90-streak'; el.innerHTML = '🔁 같은 리듬 · <b>2번 연속</b> 맞히면 다음 (0/2)'; }
+    el.className = 'g90-streak hot';
+    el.innerHTML = '🔁 재도전 · 같은 리듬 <b>두 마디</b>를 한 번에 — 모두 맞히면 통과';
   }
 
   /* ======================================================================
@@ -1961,6 +2028,17 @@
       }
     }
     return false;
+  }
+  /* v9.19 — 재도전용 «두 마디» 쇼: 지금 리듬을 두 마디 연속으로 (한 번에 판정) */
+  function twoBarShow(show) {
+    if (!show) return show;
+    var slots = slotsOf(show);
+    if (slots.length >= 2) return show;
+    if (!slots.length) return show;
+    var out = [];
+    for (var i = 0; i < 2; i++) out.push({ pat: slots[0].pat, idx: slots[0].idx });
+    return { id: show.id, kind: show.kind, title: show.title, lv: show.lv, bpm: show.bpm,
+      slots: out, meta: show.meta, twoBar: true };
   }
   function showFromPat(p, bpmOverride) {
     if (!p) return null;
@@ -2022,6 +2100,7 @@
     G.open = true;
     G.mode = opts.mode || 'train';
     G.show = show;
+    G.baseShow = show;                    /* v9.19 — 두 마디 재도전의 원본 */
     G.dailyQ = opts.q || null;
     G.dailyDone = opts.done || null;
     var el = $('#g90Play');
@@ -2104,7 +2183,7 @@
     if (!ctx) return;
     var t = tStamp || ctx.currentTime;
     /* 블루투스 지연 — 화면이 늦게 보이는 만큼 조금 당겨 준다 */
-    var lat = (typeof ctx.outputLatency === 'number' && ctx.outputLatency > 0) ? Math.min(0.09, ctx.outputLatency) : 0;
+    var lat = outLat();                  /* v9.19 — 화면과 같은 «출력 지연» 보정 (예전엔 90ms 로 잘라 둠) */
     if (t < G.tapStart - 0.08 || t > G.endTime + 0.05) return;
     needleStrike();
     judgeTap(t - lat);

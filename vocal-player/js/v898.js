@@ -267,6 +267,10 @@
     if (!st) return;
     /* v9.10 — 이 무대의 발밑 그림자는 매번 다시 그린다 (칸이 바뀌면 옛 그림자가 남지 않게) */
     Array.prototype.forEach.call(st.querySelectorAll('.pf-shade'), function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
+    /* v9.19 — 정현호 님 ⑧: 홈 무대는 캐릭터 그림자를 전부 없앤다 (맞지 않는 조명 그림자) */
+    try {
+      if (st.id === 'hmStage' || (st.closest && st.closest('.home'))) return;
+    } catch (e) { /* noop */ }
     var S = st.getBoundingClientRect();
     if (S.height < 60) return;
     var cam = st.getAttribute('data-cam') || 'full';
