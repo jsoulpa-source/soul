@@ -106,7 +106,7 @@
   var FAIL_SUBS = ['NEXT TAKE · 다시 한 번', 'STAY IN THE POCKET', '박만 잡으면 돼 · 화이팅'];
   var FAIL_MENT = [
     '실패는 테이크 하나 버린 것뿐 — 다음 테이크가 진짜야',
-    '박자 감각은 틀리면서 늘어요. 한 마디만 다시',
+    '박자 감각은 틀리면서 늘어요. 두 마디로 다시',
     '힙합은 리테이크로 완성된다 · KEEP LOCKED IN',
     '셋만 세고 들어가면 돼 · ONE, TWO, THREE, GO'
   ];

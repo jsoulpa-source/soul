@@ -28339,29 +28339,25 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       return el;
     }
     hosts.forEach(function (pg) {
-      var grid = pg.querySelector('.pg-grid');
-      if (!grid) return;
       var pr = pg.getBoundingClientRect();
-      var cells = Array.prototype.slice.call(grid.querySelectorAll('.pg-c'));
-      if (cells.length >= 16) {
-        /* v9.19 — 그림은 «8칸 두 줄» = 위가 1마디, 아래가 2마디.
-           진행 바도 1마디(윗줄) → 2마디(아랫줄) 순서로 지나가야 소리와 맞는다. */
-        [[0, 8, 'a', 0, 0.5], [8, 16, 'b', 0.5, 1]].forEach(function (g) {
+      var grids = Array.prototype.slice.call(pg.querySelectorAll('.pg-grid'));
+      grids.forEach(function (grid, gi) {
+        var cells = Array.prototype.slice.call(grid.querySelectorAll('.pg-c'));
+        if (!cells.length) return;
+        /* v9.19 — 그림은 줄마다 «8칸 두 줄» = 위가 1마디, 아래가 2마디.
+           진행 바도 1마디(윗줄) → 2마디(아랫줄) 순서로, 킥·스네어·하이햇 세 줄이 함께 지나간다. */
+        var segs = cells.length >= 16 ? [[0, 8, 0, 0.5], [8, 16, 0.5, 1]] : [[0, cells.length, 0, 1]];
+        segs.forEach(function (g, si) {
           var list = cells.slice(g[0], g[1]);
           if (!list.length) return;
           var r0 = list[0].getBoundingClientRect(), r1 = list[list.length - 1].getBoundingClientRect();
           var left = Math.min(r0.left, r1.left) - pr.left;
           var right = Math.max(r0.right, r1.right) - pr.left;
           if (right - left < 10) return;
-          bars.push({ el: scanEl(pg, g[2]), left: left, width: right - left,
-            top: r0.top - pr.top - 2, height: r0.height + 4, from: g[3], to: g[4] });
+          bars.push({ el: scanEl(pg, gi + '-' + si), left: left, width: right - left,
+            top: r0.top - pr.top, height: r0.height, from: g[2], to: g[3] });
         });
-        return;
-      }
-      var gr = grid.getBoundingClientRect();
-      if (gr.width < 10) return;
-      bars.push({ el: scanEl(pg, 'a'), left: gr.left - pr.left, width: gr.width,
-        top: gr.top - pr.top, height: gr.height, from: 0, to: 1 });
+      });
     });
     if (!bars.length) return;
     bars.forEach(function (b) { b.el.style.top = b.top + 'px'; b.el.style.height = b.height + 'px'; });
@@ -45713,7 +45709,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v889.js?v=889a"></script>
 <!-- v8.90 — 💿 랩 박자 훈련소 «그래피티 LP» (신문지 악보 · 회전 LP·바늘 · 음표 밑 마커 · 2연속 성공 · 비트 ON/OFF · 스크래치 타격음) -->
 <link rel="stylesheet" href="css/v890.css?v=890c">
-<script src="js/v890.js?v=919a"></script><!-- v8.99 — 🎶 94개 리듬 악보 «두툼 손그림 코믹» 음표·쉼표 (민정 님 승인 v2 시안 · notes.py 파라메트릭 생성기 이식) -->
+<script src="js/v890.js?v=919b"></script><!-- v8.99 — 🎶 94개 리듬 악보 «두툼 손그림 코믹» 음표·쉼표 (민정 님 승인 v2 시안 · notes.py 파라메트릭 생성기 이식) -->
 <!-- v8.91 — 🎤 리듬 완료 에이스 «Nailed the pocket!» 풀 화면 엔딩(「오늘도 끝!」음성·폭죽은 리듬에서 제외) · 🥁 LP 회전 눈금선 ON/OFF · 📚 데일리 상단 중복 줄 제거·무대 확대 · 🎥 카메라 「가까이·무대 전체」만 · 🎛️ 자유 연습실 「랩 박자→박자」 -->
 <link rel="stylesheet" href="css/v891.css?v=895a">
 <script src="js/v891.js?v=907"></script>
@@ -45722,7 +45718,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <link rel="stylesheet" href="css/v892.css?v=911">
 <script src="js/v892.js?v=911"></script><!-- v8.93 — 🥁 랩 박자 훈련소 딥 그린·딥 레드 + ⚙️ 설정 시트(속도·연습 설정 이동) · ⏭ 시범 스킵 · 👀 다음 마디 미리보기 · 🎉 성공 «YEAH!» / 실패 «SHAKE IT OFF» 그래픽·효과음 · 🎨 그래피티 무대 썸네일 · 🎤 나나세·아리 키·가까이 · 🎧 플레이어 원키·끊김 수정 · 📚 배너 제거 -->
 <link rel="stylesheet" href="css/v893.css?v=893a">
-<script src="js/v893.js?v=893a"></script>
+<script src="js/v893.js?v=919b"></script>
 <!-- v8.94 — 🎶 화음 이론 1장 위→아래 개편(8화음 외우기 → 터치패드 → 퀴즈) · 한자어 → 영어 표기 · 중복 버튼 3개 제거 · 터치패드 5개 무음 버그 수정 · 터치패드 '뾱' 제거 -->
 <link rel="stylesheet" href="css/v894.css?v=894a">
 <script src="js/v894.js?v=894a"></script>
@@ -45733,7 +45729,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.98 — 🎤 캐릭터 키 통일·잘림 0 (아리·나나세·쿼카 리아·눈쿼카·소울·루미 / 홈·프로필·데일리 · 무대 전체·가까이) · 🎨 그래피티 모드 가독성·타이틀
      v9.11 — 표를 28명 «루프 영상 실제 재생 16프레임» 중앙값으로 전수 재실측(나나세 0.956→0.896 · 시안 0.989→0.864 · 쿼카 리아 · 눈쿼카) -->
 <link rel="stylesheet" href="css/v898.css?v=898a">
-<script src="js/v898.js?v=919"></script>
+<script src="js/v898.js?v=919b"></script>
 <!-- v9.00 — 정현호 님(이비 경유) 요청 17건 한 번에: 데일리 무대 줌 상한 · 믹스 멈춤 대비 · 🎧 플레이어 첫 재생 원키/끊김 · 컬러 모드 시트 2열 · 캐릭터 팔·손끝 · 홈 듀엣 춤 · 아리 카드 목 · 소울/연희 누끼 · 만화 카드 완독 ✓ · 발성 결과 슬림 · 데일리 리듬 3·4·5 = LP 훈련소 바로 · 리듬 결과 진행 바 · 시범 4박 카운트 · 킥·스네어 실제 드럼 · 화음 3 코드 세로 · 멜리즈마 설명 정리 · 특허 발성 깜빡임 -->
 <link rel="stylesheet" href="css/v900.css?v=900a">
 <!-- v9.01 — 정현호 님 실기기 제보(12/14): 🎤 아리 선택 카드 «목 위 잘림»(v8.89 키 균형 확대가 미리보기까지 잡던 것) · 📰 신문 지면 제호·제목 잉크색(worldpop-newspaper.css) · 📚 만화=뒤로가기 한 번에 닫기/paint 마다 쌓이던 스와이프(+2·+3컷)/영어 제거 -->
