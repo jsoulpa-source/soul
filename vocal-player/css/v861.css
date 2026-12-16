@@ -1,0 +1,286 @@
+/* ==========================================================================
+   v8.61 · 정현호 님 12/10 요청 — 캐릭터·무대·UI·작곡 체험 개편
+   --------------------------------------------------------------------------
+   · 데일리 홈 아이콘의 색을 컬러 모드에 맞춘다 (보라 고정 → 테마 금빛)
+   · 읽을거리·차트인 분석 카드의 컬러 모드별 대비 (어두운 테마에서 글자가 묻히던 것)
+   · 작곡 체험 · 자켓 앨범을 각각 한 화면 전체로 (아래에 겹쳐 나오지 않게)
+   · 스페셜 그룹을 캐릭터로: 배경 레이어를 끄고 친구들 영상만 무대에
+   · 작곡 2단계 대리 코드 기초 + 심화 코드 학습 카드
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- ① 홈 아이콘 */
+#dailyRoot #dlHomeBtn,
+#dailyRoot #rtHomeBtn{color:var(--d-ink,#f4eeff) !important}
+#dailyRoot #dlHomeBtn .yhi,
+#dailyRoot #rtHomeBtn .yhi{color:var(--d-emph,#f2d488) !important}
+#dailyRoot #dlHomeBtn .sf-house,
+#dailyRoot #rtHomeBtn .sf-house{color:var(--d-emph,#f2d488) !important}
+html[data-theme="light"] #dailyRoot #dlHomeBtn .yhi,
+html[data-theme="light"] #dailyRoot #rtHomeBtn .yhi{color:#8a5a12 !important}
+
+/* ---------------------------------------------------------------- ② 읽을거리 카드 대비
+   v8.58 은 모든 테마에서 어두운 갈색 글자(#2c1e06)로 고정해서,
+   어두운 컬러 모드에서는 카드 위에서 글자가 사라졌다. 테마 색으로 되돌린다. */
+#dailyRoot .yh35-rc{
+  background:var(--d-card2,rgba(255,255,255,.06)) !important;
+  border-color:var(--d-line2,rgba(244,214,143,.3)) !important}
+#dailyRoot .yh35-rc .yh35-rc-tx b{color:var(--d-emph,#f4d68f) !important; opacity:1}
+#dailyRoot .yh35-rc .yh35-rc-tx span{color:var(--d-ink,#f4eeff) !important; font-weight:900 !important}
+#dailyRoot .yh35-rc .yh35-rc-tx em{color:var(--d-mut,#b7a9de) !important; opacity:1}
+#dailyRoot .yh35-read-hd b{color:var(--d-ink,#f4eeff) !important}
+#dailyRoot .yh35-read-hd span{color:var(--d-mut,#b7a9de) !important}
+#dailyRoot .yh35-read-ft span{color:var(--d-mut,#b7a9de) !important}
+#dailyRoot .yh35-read-ft span b{color:var(--d-emph,#f4d68f) !important}
+#dailyRoot .yh35-read-ft button{color:var(--d-emph,#f4d68f) !important;
+  background:var(--d-card2,rgba(255,255,255,.06)) !important; border-color:var(--d-line2,rgba(244,214,143,.3)) !important}
+/* 차트인 분석 칸 — 금빛 테두리 + 또렷한 글자 (모든 컬러 모드) */
+#dailyRoot .yh35-read-row.cols3 .yh35-rc.column{
+  background:linear-gradient(150deg,rgba(244,214,143,.20),rgba(244,214,143,.07)) !important;
+  border-color:rgba(226,180,96,.55) !important}
+#dailyRoot .yh35-read-row.cols3 .yh35-rc.column .yh35-rc-tx b{color:var(--d-emph,#f2d488) !important}
+#dailyRoot .yh35-read-row.cols3 .yh35-rc.column .yh35-rc-tx span{color:var(--d-ink,#fff8e6) !important}
+#dailyRoot .yh35-rc .yh35-rc-ck{background:var(--d-emph,#c9a44e); color:var(--d-active-ink,#2a1d05)}
+html[data-theme="light"] #dailyRoot .yh35-rc{background:#fffdf6 !important; border-color:#e6d4ad !important}
+html[data-theme="light"] #dailyRoot .yh35-rc .yh35-rc-tx b{color:#8a5a12 !important}
+html[data-theme="light"] #dailyRoot .yh35-rc .yh35-rc-tx span{color:#2c1e06 !important}
+html[data-theme="light"] #dailyRoot .yh35-rc .yh35-rc-tx em{color:#6b5a3a !important}
+html[data-theme="light"] #dailyRoot .yh35-read-hd b{color:#2c1e06 !important}
+
+/* 홈의 「차트인 분석」 한 줄 바 — 크림 고정이던 것을 컬러 모드에 맞춘다 */
+.wpc-bar{
+  background:linear-gradient(150deg,var(--card,#fffdf4),var(--card2,#fff8e6)) !important;
+  border-color:var(--line2,#d9c8a4) !important}
+.wpc-bar .tx b{color:var(--ink,#4a3a1c) !important}
+.wpc-bar .go{color:var(--theme-gold,#7d2b1e) !important; opacity:.95}
+.wpc-bar .em{filter:none}
+html[data-theme="light"] .wpc-bar{background:#fffdf4 !important; border-color:#d9c8a4 !important}
+html[data-theme="light"] .wpc-bar .tx b{color:#4a3a1c !important}
+html[data-theme="light"] .wpc-bar .go{color:#7d2b1e !important}
+
+/* ---------------------------------------------------------------- ③ 작곡 체험 = 한 화면
+   「작곡」을 누르면 고르는 카드(자켓 앨범 카드)가 아래에 남아 겹쳐 보이던 문제 */
+#produceRoot [hidden]{display:none !important}
+#pdCompose{flex:1 1 auto; min-height:0}
+#pdCoverStudio{flex:0 0 auto}
+#pdCoverStudio > *{flex:none 0 auto}
+#pdCoverStudio .pd-canvas-wrap{flex:none 0 auto; aspect-ratio:1/1; min-height:0}
+#pdChoice{flex:0 0 auto}
+
+/* 2단계 — 대리 코드 기초 설명 */
+.pd-beginner{margin:2px 0 4px; padding:11px 12px; border-radius:15px;
+  background:linear-gradient(160deg,rgba(124,58,237,.10),rgba(124,58,237,.02));
+  border:1px solid rgba(160,132,246,.35)}
+.pd-beginner h4{margin:0 0 6px; font-size:12.5px; font-weight:900; color:#6d28d9; letter-spacing:-.02em}
+.pd-beginner p{margin:0 0 6px; font-size:11.5px; line-height:1.62; color:#4a3d66; font-weight:700}
+.pd-beginner p:last-child{margin-bottom:0}
+.pd-beginner b{color:#5b21b6}
+.pd-beginner .warn{padding:8px 10px; border-radius:11px; background:rgba(255,214,143,.28);
+  border:1px dashed rgba(200,150,60,.55); color:#6b4d12; font-weight:800; font-size:11px}
+html[data-theme="vip"] .pd-beginner{background:rgba(168,85,247,.12); border-color:rgba(168,85,247,.4)}
+html[data-theme="vip"] .pd-beginner h4{color:#e9d5ff}
+html[data-theme="vip"] .pd-beginner p{color:#d9cdf5}
+html[data-theme="vip"] .pd-beginner b{color:#fbe9b8}
+html[data-theme="vip"] .pd-beginner .warn{background:rgba(251,233,184,.14); border-color:rgba(251,233,184,.45); color:#fbe9b8}
+html[data-theme="cm"] .pd-beginner{background:rgba(255,255,255,.06); border-color:var(--line2,#3d3070)}
+html[data-theme="cm"] .pd-beginner h4{color:var(--theme-gold,#f2d488)}
+html[data-theme="cm"] .pd-beginner p{color:var(--ink,#f4eeff)}
+html[data-theme="cm"] .pd-beginner b{color:var(--theme-gold,#f2d488)}
+html[data-theme="cm"] .pd-beginner .warn{background:rgba(255,255,255,.07); border-color:var(--line2,#3d3070); color:var(--ink,#f4eeff)}
+html[data-theme="light"] .pd-beginner{background:#fff8ee; border-color:#e8d3a8}
+html[data-theme="light"] .pd-beginner h4{color:#8a4a12}
+html[data-theme="light"] .pd-beginner p{color:#4a3a20}
+html[data-theme="light"] .pd-beginner b{color:#7a3a06}
+
+/* 심화 코드 학습 카드 */
+.pd-adv{display:grid; gap:7px; margin-top:6px}
+.pd-advcard{padding:10px 11px; border-radius:13px; background:#fffdf6; border:1px solid #eadfcb}
+.pd-advcard b{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:900; color:#4a3410; letter-spacing:-.02em}
+.pd-advcard b em{font-style:normal; font-size:10px; font-weight:900; color:#8a5a12; padding:2px 7px; border-radius:999px; background:#fbf0d6}
+.pd-advcard p{margin:5px 0 0; font-size:11px; line-height:1.6; color:#5a4a2a; font-weight:700}
+.pd-advcard p span{color:#7a3a06; font-weight:900}
+.pd-advcard .try{display:flex; gap:5px; flex-wrap:wrap; margin-top:6px}
+.pd-advcard .try button{font:inherit; font-size:10.5px; font-weight:900; cursor:pointer;
+  padding:6px 9px; border-radius:9px; border:1px solid #e0cfa8; background:#fff8e6; color:#6b4d12}
+html[data-theme="vip"] .pd-advcard{background:rgba(255,255,255,.05); border-color:#3b2f6c}
+html[data-theme="vip"] .pd-advcard b{color:#fbe9b8}
+html[data-theme="vip"] .pd-advcard b em{background:#3a2c6b; color:#f2d488}
+html[data-theme="vip"] .pd-advcard p{color:#d9cdf5}
+html[data-theme="vip"] .pd-advcard p span{color:#fbe9b8}
+html[data-theme="vip"] .pd-advcard .try button{background:#241c48; border-color:#3b2f6c; color:#fbe9b8}
+html[data-theme="cm"] .pd-advcard{background:var(--card2,#1d1640); border-color:var(--line2,#3d3070)}
+html[data-theme="cm"] .pd-advcard b{color:var(--ink,#f4eeff)}
+html[data-theme="cm"] .pd-advcard b em{background:var(--card,#241c48); color:var(--theme-gold,#f2d488)}
+html[data-theme="cm"] .pd-advcard p{color:var(--muted,#b7a9de)}
+html[data-theme="cm"] .pd-advcard p span{color:var(--theme-gold,#f2d488)}
+html[data-theme="cm"] .pd-advcard .try button{background:var(--card,#241c48); border-color:var(--line2,#3d3070); color:var(--ink,#f4eeff)}
+
+/* 5단계 유통 — 홍보 꿀팁 */
+.pd-promo{display:grid; gap:8px}
+.pd-promocard{padding:11px 12px; border-radius:14px; background:#fffdf6; border:1px solid #eadfcb}
+.pd-promocard h5{margin:0 0 4px; font-size:12px; font-weight:900; color:#4a3410}
+.pd-promocard ol,.pd-promocard ul{margin:0; padding-left:16px}
+.pd-promocard li{font-size:11px; line-height:1.62; color:#5a4a2a; font-weight:700; margin-bottom:3px}
+.pd-promocard li b{color:#7a3a06}
+.pd-promocard .when{display:inline-block; margin-left:4px; font-size:9.5px; font-weight:900; color:#8a5a12;
+  background:#fbf0d6; border-radius:999px; padding:1px 6px}
+html[data-theme="vip"] .pd-promocard{background:rgba(255,255,255,.05); border-color:#3b2f6c}
+html[data-theme="vip"] .pd-promocard h5{color:#fbe9b8}
+html[data-theme="vip"] .pd-promocard li{color:#d9cdf5}
+html[data-theme="vip"] .pd-promocard li b{color:#fbe9b8}
+html[data-theme="vip"] .pd-promocard .when{background:#3a2c6b; color:#f2d488}
+html[data-theme="cm"] .pd-promocard{background:var(--card2,#1d1640); border-color:var(--line2,#3d3070)}
+html[data-theme="cm"] .pd-promocard h5{color:var(--theme-gold,#f2d488)}
+html[data-theme="cm"] .pd-promocard li{color:var(--muted,#b7a9de)}
+html[data-theme="cm"] .pd-promocard li b{color:var(--ink,#f4eeff)}
+html[data-theme="cm"] .pd-promocard .when{background:var(--card,#241c48); color:var(--theme-gold,#f2d488)}
+
+/* ---------------------------------------------------------------- ④ 스페셜 그룹 = 캐릭터
+   무대 배경 사진·조명을 끄고 네 명 영상이 곧 무대가 된다 */
+#hmStage.sp-char .pf-bg,#hmStage.sp-char #hmStageLights,
+#pfStage.sp-char .pf-bg,#pfStage.sp-char #pfLights{display:none !important}
+#hmStage.sp-char,#pfStage.sp-char{background:radial-gradient(120% 90% at 50% 8%,#2a1d4d,#120b26 70%) !important}
+#hmStage.sp-char .pf-floor,#pfStage.sp-char .pf-floor{display:none !important}
+#hmStage.sp-char .hm-mascot,#pfStage.sp-char .pf-lead img{object-fit:contain; object-position:50% 100%}
+.chr-cell .chr.grpd{width:100%}
+
+/* ---------------------------------------------------------------- ⑤ 랩 훈련소 아이콘 */
+.rap-world .em{display:grid; place-items:center; width:30px; height:30px; border-radius:10px;
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 2px 6px -3px rgba(0,0,0,.6)}
+.rap-world .em svg{width:17px; height:17px; display:block; color:currentColor}
+html[data-theme="vip"] .rap-world .em{color:#f2d488}
+html[data-theme="light"] .rap-world .em{color:#6d28d9; background:linear-gradient(160deg,#f3e9ff,#e6d8fb)}
+
+/* ---------------------------------------------------------------- ⑥ 홈 무대 CSS 율동
+   .home .hm-mascot 의 둥실 애니메이션(hmFloat, 4.8s)보다 우선해서 캐릭터별 율동을 쓴다 */
+#hmMascot[data-motion]{animation-duration:var(--m-dur,1s) !important;
+  animation-timing-function:ease-in-out !important; animation-iteration-count:infinite !important}
+#hmMascot[data-motion="bounce"]{animation-name:mBounce !important}
+#hmMascot[data-motion="sway"]{animation-name:mSway !important}
+#hmMascot[data-motion="nod"]{animation-name:mNod !important}
+#hmMascot[data-motion="twist"]{animation-name:mTwist !important}
+#hmMascot[data-motion="breathe"]{animation-name:mBreathe !important}
+#hmMascot[data-motion="bob"]{animation-name:mBob !important}
+#hmMascot[data-motion="tilt"]{animation-name:mTilt !important}
+
+/* ★추가 — 하나만 보이고 ⌄ 로 나머지 파트 */
+.v861-more{flex:none; width:26px; height:26px; border-radius:999px; cursor:pointer; font:inherit;
+  font-size:12px; font-weight:900; line-height:1; padding:0; align-self:center;
+  color:var(--d-ink,#f4eeff); background:var(--d-card2,rgba(255,255,255,.08));
+  border:1px solid var(--d-line2,rgba(244,214,143,.35))}
+.v861-menu{position:absolute; z-index:60; left:6px; right:6px; top:calc(100% + 4px);
+  display:grid; gap:4px; padding:6px; border-radius:13px;
+  background:var(--d-card,#1d1640); border:1px solid var(--d-line2,rgba(244,214,143,.35));
+  box-shadow:0 18px 34px -22px rgba(0,0,0,.9)}
+.v861-menu button{font:inherit; font-size:11px; font-weight:900; text-align:left; cursor:pointer;
+  padding:8px 9px; border-radius:9px; color:var(--d-ink,#f4eeff);
+  background:var(--d-card2,rgba(255,255,255,.06)); border:1px solid var(--d-line,rgba(255,255,255,.12))}
+#dlV9Tip{position:relative}
+
+/* v8.61 — 컬러 모드 스킨(v857.css)이 .pd-choice 를 display:flex !important 로 잡고 있어
+   hidden 이 먹지 않았다. 같은 파일보다 더 구체적으로 눌러 준다. */
+html[data-cm] #produceRoot #pdChoice[hidden],
+html[data-cm] #produceRoot #pdCompose[hidden],
+html[data-cm] #produceRoot #pdCoverStudio[hidden],
+html[data-cm] #produceRoot .pd-choice[hidden]{display:none !important}
+
+/* ==========================================================================
+   v8.61 · 🎶 오늘의 가사 — 읽을거리 4칸 + 가사 시트
+   ========================================================================== */
+/* 4칸: 좁은 화면은 2×2, 넓은 화면은 한 줄 4칸 */
+/* v844 가 늦게 cols3 을 덧붙여도 4칸 배치가 이기도록 id 로 잡는다 */
+#yh35ReadRow.cols4{grid-template-columns:1fr 1fr}
+@media (min-width:560px){ #yh35ReadRow.cols4{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.yh35-read-row.cols4 .yh35-rc{padding:7px 6px 8px; gap:4px}
+.yh35-read-row.cols4 .yh35-rc-em{font-size:14px}
+.yh35-read-row.cols4 .yh35-rc-tx b{font-size:8.4px}
+.yh35-read-row.cols4 .yh35-rc-tx span{font-size:9.4px; line-height:1.28;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.yh35-read-row.cols4 .yh35-rc-tx em{display:none}
+/* 차트인 분석의 금빛 칸은 4칸에서도 그대로 */
+#dailyRoot .yh35-read-row.cols4 .yh35-rc.column{
+  background:linear-gradient(150deg,rgba(244,214,143,.20),rgba(244,214,143,.07)) !important;
+  border-color:rgba(226,180,96,.55) !important}
+#dailyRoot .yh35-read-row.cols4 .yh35-rc.column .yh35-rc-tx b{color:var(--d-emph,#f2d488) !important}
+#dailyRoot .yh35-read-row.cols4 .yh35-rc.column .yh35-rc-tx span{color:var(--d-ink,#fff8e6) !important}
+html[data-theme="light"] #dailyRoot .yh35-read-row.cols4 .yh35-rc.column{
+  background:linear-gradient(150deg,#fffdf5,#fdf4de) !important; border-color:#e6d4ad !important}
+html[data-theme="light"] #dailyRoot .yh35-read-row.cols4 .yh35-rc.column .yh35-rc-tx b{color:#8a5a12 !important}
+html[data-theme="light"] #dailyRoot .yh35-read-row.cols4 .yh35-rc.column .yh35-rc-tx span{color:#3a2b12 !important}
+/* 오늘의 가사 칸 — 보랏빛 결 */
+#dailyRoot .yh35-rc.lyrics{
+  background:linear-gradient(150deg,rgba(196,168,255,.20),rgba(196,168,255,.05)) !important;
+  border-color:rgba(196,168,255,.52) !important}
+#dailyRoot .yh35-rc.lyrics .yh35-rc-tx b{color:var(--d-emph,#e9d5ff) !important}
+#dailyRoot .yh35-rc.lyrics .yh35-rc-tx span{color:var(--d-ink,#fff8ff) !important}
+html[data-theme="light"] #dailyRoot .yh35-rc.lyrics{
+  background:linear-gradient(150deg,#fdf8ff,#f3ebff) !important; border-color:#dcc8f5 !important}
+html[data-theme="light"] #dailyRoot .yh35-rc.lyrics .yh35-rc-tx b{color:#6d28d9 !important}
+html[data-theme="light"] #dailyRoot .yh35-rc.lyrics .yh35-rc-tx span{color:#2c1e06 !important}
+
+/* --- 가사 시트 (컬러 모드에 맞춰) --- */
+#yhLyricsSheet .yh35-sheet-card{
+  background:var(--card,#1d1640) !important; color:var(--ink,#f4eeff) !important;
+  border-top:1px solid var(--line2,rgba(244,214,143,.3))}
+#yhLyricsSheet .yh35-sheet-hd{
+  background:var(--card2,#241c48) !important; border-bottom:1px solid var(--line2,rgba(244,214,143,.28)) !important}
+#yhLyricsSheet .yh35-sheet-hd b{color:var(--ink,#f4eeff) !important}
+#yhLyricsSheet .yh35-sheet-hd span{color:var(--muted,#b7a9de) !important}
+#yhLyricsSheet .yh35-x{background:var(--card,#241c48) !important; border-color:var(--line2,#3b2f6c) !important;
+  color:var(--ink,#f4eeff) !important}
+
+.ly-hero{display:flex; flex-direction:column; gap:2px; padding:2px 2px 10px}
+.ly-hero b{font-size:19px; font-weight:900; letter-spacing:-.03em; color:var(--theme-gold,#f2d488)}
+.ly-hero i{font-style:normal; font-size:12.5px; font-weight:900; color:var(--ink,#f4eeff)}
+.ly-hero em{font-style:normal; font-size:10.5px; font-weight:700; color:var(--muted,#b7a9de)}
+
+.ly-quote{position:relative; margin:2px 0 12px; padding:16px 16px 14px 18px; border-radius:16px;
+  background:linear-gradient(160deg,rgba(196,168,255,.16),rgba(196,168,255,.04));
+  border:1px solid rgba(196,168,255,.38)}
+.ly-quote .qmark,.ly-qmark{position:absolute; top:-6px; left:10px; font-size:34px; line-height:1;
+  color:var(--theme-gold,#f2d488); opacity:.55; font-family:Georgia,serif}
+.ly-quote p{margin:0; display:flex; flex-direction:column; gap:3px}
+.ly-quote p.en{font-size:14.5px; font-weight:800; font-style:italic; line-height:1.55;
+  color:var(--ink,#fff8ff); letter-spacing:-.01em}
+.ly-quote p.ko{margin-top:10px; font-size:13px; font-weight:800; line-height:1.6; color:var(--muted,#d9cdf5)}
+.ly-quote p.ko span::before{content:'“'; opacity:0}
+.ly-quote p span{display:block}
+
+.ly-block{margin:0 0 11px}
+.ly-block b{display:block; font-size:11.5px; font-weight:900; color:var(--theme-gold,#f2d488); margin-bottom:4px}
+.ly-block p{margin:0; font-size:12.5px; line-height:1.68; color:var(--ink,#f4eeff); font-weight:600}
+.ly-block.why p{color:var(--theme-gold,#fbe9b8); font-weight:800}
+.ly-block ul{margin:0; padding-left:16px}
+.ly-block li{font-size:12.5px; line-height:1.66; color:var(--ink,#f4eeff); font-weight:600; margin-bottom:4px}
+
+.ly-yt{display:flex; align-items:center; gap:9px; margin-top:4px; padding:12px 13px; border-radius:15px;
+  text-decoration:none; background:linear-gradient(150deg,rgba(255,0,0,.16),rgba(255,0,0,.05));
+  border:1px solid rgba(255,90,90,.42)}
+.ly-yt .ic{flex:none; width:30px; height:30px; border-radius:999px; display:grid; place-items:center;
+  background:#e62117; color:#fff; font-size:12px; font-weight:900}
+.ly-yt .tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+.ly-yt .tx b{font-size:12.5px; font-weight:900; color:var(--ink,#fff)}
+.ly-yt .tx em{font-style:normal; font-size:10px; font-weight:700; color:var(--muted,#ffd9d9);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ly-yt .go{flex:none; font-size:10.5px; font-weight:900; color:var(--theme-gold,#ffd166)}
+.ly-note{margin:10px 0 0; font-size:10px; font-weight:700; line-height:1.5; color:var(--muted,#a99cc6); text-align:center}
+.ly-miss{padding:26px 8px; text-align:center; font-size:12px; color:var(--muted,#b7a9de)}
+
+/* 라이트·아이보리 테마는 밝은 종이 카드로 */
+html[data-theme="light"] #yhLyricsSheet .yh35-sheet-card{background:#fffdf8 !important; color:#2c1e06 !important}
+html[data-theme="light"] #yhLyricsSheet .yh35-sheet-hd{background:#fff !important; border-bottom-color:#eadfcb !important}
+html[data-theme="light"] #yhLyricsSheet .yh35-sheet-hd b{color:#2c1e06 !important}
+html[data-theme="light"] #yhLyricsSheet .yh35-sheet-hd span{color:#6b5a3a !important}
+html[data-theme="light"] .ly-hero b{color:#8a5a12}
+html[data-theme="light"] .ly-hero i{color:#2c1e06}
+html[data-theme="light"] .ly-hero em{color:#6b5a3a}
+html[data-theme="light"] .ly-quote{background:linear-gradient(160deg,#f7f0ff,#fdfaff); border-color:#e0d0f7}
+html[data-theme="light"] .ly-quote p.en{color:#241a3a}
+html[data-theme="light"] .ly-quote p.ko{color:#5a4a7a}
+html[data-theme="light"] .ly-block b{color:#8a5a12}
+html[data-theme="light"] .ly-block p,html[data-theme="light"] .ly-block li{color:#2c1e06}
+html[data-theme="light"] .ly-block.why p{color:#7a3a06}
+html[data-theme="light"] .ly-yt .tx b{color:#2c1e06}
+html[data-theme="light"] .ly-yt .tx em{color:#7d5a5a}
+html[data-theme="light"] .ly-yt .go{color:#b3261e}
+html[data-theme="light"] .ly-note{color:#7a6a52}

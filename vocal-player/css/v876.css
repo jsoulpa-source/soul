@@ -1,0 +1,155 @@
+/* ==========================================================================
+   연호 스튜디오 v8.76 — CSS
+     ① 🎵 화음 결과 화면: 보기 4개 다시 듣기 버튼
+     ② 🥁 리듬 이론 카드: 오늘 5분 코스 안내
+     ③ 🃏 음악 역사 만화: 보유 카드 뒤집기(3D flip) 팝업
+     ④ 🗺️ 지역 탭: 줌인 + 핀 차례 꽂기 + 현재 화 핑
+     ⑤ 🥁 랩 박자 훈련소: 94단계 목록 · 2연속 통과 표시 · 힙합 톤
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- ① 화음 보기 4개 */
+.qcrop{margin-top:10px; padding:10px 10px 11px; border-radius:14px;
+  background:#fffaf0; border:1px solid rgba(201,164,78,.45)}
+html[data-theme="dark"] .qcrop{background:#221a34; border-color:rgba(201,164,78,.4)}
+.qcrop-h{display:block; font-size:11.5px; font-weight:900; letter-spacing:-.01em; color:#8a6a2a}
+html[data-theme="dark"] .qcrop-h{color:#e2c78a}
+.qcrop-row{margin-top:8px; display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.cropt{display:flex; align-items:center; gap:6px; min-height:44px; padding:6px 8px;
+  border-radius:11px; border:1.5px solid rgba(201,164,78,.5); background:#fffdf7;
+  cursor:pointer; font-family:inherit; text-align:left}
+html[data-theme="dark"] .cropt{background:#2b2242; border-color:rgba(201,164,78,.45)}
+.cropt:active{transform:scale(.985)}
+.cropt i{flex:none; font-style:normal; font-size:11px; font-weight:900; color:#a9812a}
+.cropt b{flex:none; font-size:14px; font-weight:900; letter-spacing:-.02em; color:#3a2c10}
+html[data-theme="dark"] .cropt b{color:#f0e6ff}
+.cropt em{flex:1; min-width:0; font-style:normal; font-size:9.5px; font-weight:800;
+  color:#9a8a66; text-align:right; letter-spacing:-.01em}
+html[data-theme="dark"] .cropt em{color:#b7a8cf}
+.cropt.ans{border-color:#3f9d6d; box-shadow:inset 0 0 0 1px rgba(63,157,109,.45)}
+.cropt.ans em{color:#2f7d55}
+html[data-theme="dark"] .cropt.ans em{color:#7ce0ae}
+.cropt.me{border-color:#c96a6a}
+.cropt.me em{color:#a84545}
+html[data-theme="dark"] .cropt.me em{color:#ff9d9d}
+.cropt.on{background:#fbeec8; box-shadow:0 6px 16px -10px rgba(120,80,10,.9)}
+html[data-theme="dark"] .cropt.on{background:#3b3060}
+
+/* ---------------------------------------------------------------- ② 리듬 5분 코스 */
+.th-eg.wq-tip b{color:inherit}
+.qz-q small b{font-weight:900}
+
+/* ---------------------------------------------------------------- ③ 카드 뒤집기 팝업 */
+.mc-flipmask{position:fixed; inset:0; z-index:2147483500; display:flex; align-items:center; justify-content:center;
+  padding:20px; background:rgba(18,12,8,.72); backdrop-filter:blur(3px); animation:mcFade .22s ease-out}
+.mc-flipmask[hidden]{display:none}
+@keyframes mcFade{from{opacity:0}to{opacity:1}}
+.mc-flip{position:relative; width:min(340px,88vw); max-height:86vh; overflow:auto;
+  perspective:1100px; -webkit-overflow-scrolling:touch}
+.mc-flip-in{position:relative; transform-style:preserve-3d; transition:transform .62s cubic-bezier(.2,.8,.25,1)}
+.mc-flip.open .mc-flip-in{transform:rotateY(180deg)}
+.mc-flip-face{backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:18px; overflow:hidden}
+.mc-flip-front{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(160deg,#2a1f14,#15100a); border:2px solid #c9a227;
+  box-shadow:0 24px 50px -20px rgba(0,0,0,.8)}
+.mc-flip-front img{width:100%; height:100%; object-fit:cover; opacity:.5}
+.mc-flip-back{position:relative; transform:rotateY(180deg); background:#fbf5e6; border:2px solid #c9a227;
+  box-shadow:0 24px 50px -20px rgba(0,0,0,.85); padding:12px 13px 14px}
+.mc-flip-ph{width:100%; height:172px; border-radius:12px; overflow:hidden; background:#1b1408}
+.mc-flip-ph img{width:100%; height:100%; object-fit:cover; display:block}
+.mc-flip-rar{position:absolute; top:22px; left:20px; font-size:10px; font-weight:900; letter-spacing:.08em;
+  padding:3px 8px; border-radius:999px; color:#3a2c10; background:linear-gradient(150deg,#ffe9ae,#e0a83c)}
+.mc-flip-b h4{margin:9px 0 0; font-size:17px; font-weight:900; letter-spacing:-.03em; color:#241a10}
+.mc-flip-b .en{display:block; margin-top:2px; font-size:10.5px; font-weight:800; color:#8a7a5e; letter-spacing:.01em}
+.mc-flip-b .role{display:inline-block; margin-top:7px; font-size:11px; font-weight:900; color:#7a5a18;
+  background:#fbeec8; border-radius:8px; padding:3px 8px}
+.mc-flip-b p{margin:8px 0 0; font-size:12.5px; font-weight:700; line-height:1.72; color:#3a2f22; word-break:keep-all}
+.mc-flip-tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:9px}
+.mc-flip-tags span{font-size:10px; font-weight:800; color:#6b5a3a; background:#f2e6c9; border-radius:999px; padding:3px 8px}
+.mc-flip-x{position:absolute; top:-8px; right:-4px; z-index:5; width:34px; height:34px; border-radius:50%;
+  border:0; cursor:pointer; font-size:15px; font-weight:900; color:#3a2c10;
+  background:linear-gradient(150deg,#ffe9ae,#e0a83c); box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.mc-own figure[data-mccard]{cursor:pointer; position:relative}
+.mc-own figure[data-mccard]::after{content:''; position:absolute; inset:0 0 16px 0; border-radius:9px;
+  box-shadow:inset 0 0 0 0 rgba(255,233,174,0); transition:box-shadow .2s}
+.mc-own figure[data-mccard]:active::after{box-shadow:inset 0 0 0 2px rgba(255,233,174,.9)}
+.mc-own figure[data-mccard] img{transition:transform .22s ease}
+.mc-own figure[data-mccard]:active img{transform:translateY(-3px) scale(1.03)}
+
+/* ---------------------------------------------------------------- ④ 지도 줌 · 핑 */
+.mc-map{position:relative; overflow:hidden; border-radius:16px}
+.mc-mapsvg{width:100%; height:auto; display:block}
+.mc-mapsvg .mc-zoom{transition:none}
+.mc-pin{transition:opacity .28s ease}
+.mc-pin.mc-off{opacity:0}
+.mc-pin.mc-pop .mc-pin-h{animation:mcPinDrop .5s cubic-bezier(.2,1.4,.4,1) both}
+.mc-pin.mc-pop .mc-pin-d{animation:mcPinDrop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes mcPinDrop{
+  0%{transform:translateY(-26px) scale(.4); opacity:0}
+  70%{transform:translateY(2px) scale(1.15); opacity:1}
+  100%{transform:translateY(0) scale(1); opacity:1}
+}
+.mc-pin .mc-pin-ring{display:none}
+.mc-pin.mc-ping .mc-pin-ring{display:block}
+.mc-pin.mc-ping .mc-pin-ring circle{transform-box:fill-box; transform-origin:center;
+  animation:mcPing 1.6s ease-out infinite}
+.mc-pin.mc-ping .mc-pin-ring circle:nth-child(2){animation-delay:.5s}
+.mc-pin.mc-ping .mc-pin-ring circle:nth-child(3){animation-delay:1s}
+@keyframes mcPing{
+  0%{transform:scale(.5); opacity:.85}
+  70%{transform:scale(2.6); opacity:0}
+  100%{transform:scale(2.6); opacity:0}
+}
+.mc-pin.mc-ping .mc-pin-d{animation:mcPulse 1.1s ease-in-out infinite}
+@keyframes mcPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.mc-map-hint{position:absolute; left:10px; bottom:8px; font-size:9.5px; font-weight:900;
+  color:#6b5a3a; background:rgba(251,245,230,.88); border-radius:999px; padding:3px 9px}
+@media (prefers-reduced-motion: reduce){
+  .mc-flip-in{transition:none}
+  .mc-pin.mc-ping .mc-pin-ring circle,
+  .mc-pin.mc-ping .mc-pin-d,
+  .mc-pin.mc-pop .mc-pin-h,
+  .mc-pin.mc-pop .mc-pin-d{animation:none}
+}
+
+/* ---------------------------------------------------------------- ⑤ 랩 훈련소 94단계 */
+.rfl-p .rfl-p-st em.streak{display:inline-block; margin-left:4px; font-style:normal; font-size:9px;
+  font-weight:900; color:#7a4b12; background:#ffe2ab; border-radius:6px; padding:1px 5px}
+.rfl-p .rfl-p-b .mk.lock2{color:#8a5a12; background:#ffe9c2}
+.rfl-lvhead em .v876cur{color:#2f7d55}
+.rfl-94note{margin:8px 0 2px; font-size:10.5px; font-weight:800; color:#7a6a4e; line-height:1.6;
+  background:#fdf6e6; border:1px dashed rgba(201,164,78,.5); border-radius:10px; padding:7px 9px}
+.rfl-94note b{color:#5a4420}
+.rfl-res-acts .rfl-lockmsg{display:block; margin:6px 0 2px; font-size:11.5px; font-weight:900;
+  color:#8a5a12; background:#fff3d6; border:1px solid rgba(201,164,78,.55); border-radius:10px;
+  padding:7px 10px; text-align:center; line-height:1.5}
+.rfl-streakbar{display:flex; align-items:center; justify-content:center; gap:7px; margin:2px 0 8px}
+.rfl-streakbar i{width:14px; height:14px; border-radius:50%; border:2px solid #c9a44e; background:transparent}
+.rfl-streakbar i.on{background:linear-gradient(150deg,#ffe9ae,#e0a83c); box-shadow:0 0 10px rgba(224,168,60,.7)}
+.rfl-streakbar span{font-size:10.5px; font-weight:900; color:#7a5a18}
+
+/* 카드가 내 앞으로 당겨지며 뒤집힘 */
+.mc-flip{transform:scale(.84) translateY(22px); opacity:.6;
+  transition:transform .34s cubic-bezier(.2,.9,.3,1), opacity .3s ease}
+.mc-flip.open{transform:none; opacity:1}
+.mc-flip-b p.from{margin-top:8px; font-size:10.5px; font-weight:800; color:#8a7a5e}
+.mc-mapbtns{display:flex; gap:8px; margin-top:8px}
+.mc-mapbtns .mc-btn{flex:1; min-height:40px; font-size:11.5px}
+.mc-pin.mc-future{opacity:.5}
+.mc-pin.mc-future .mc-pin-h{stroke-dasharray:2 2}
+
+/* 랩 박자 훈련소 — 들어가면 박자 설명 한 줄 (곧바로 사라진다) */
+.rfl-intro{position:absolute; left:10px; right:10px; top:8px; z-index:6; padding:9px 11px 10px;
+  border-radius:13px; background:rgba(26,18,40,.82); color:#fff; backdrop-filter:blur(4px);
+  box-shadow:0 12px 26px -16px rgba(0,0,0,.9); pointer-events:auto; transition:opacity .3s ease, transform .3s ease}
+.rfl-intro.out{opacity:0; transform:translateY(-6px)}
+.rfl-intro b{display:block; font-size:13.5px; font-weight:900; letter-spacing:-.02em}
+.rfl-intro span{display:block; margin-top:2px; font-size:11px; font-weight:800; color:#efe4ff; line-height:1.45}
+.rfl-intro em{display:block; margin-top:3px; font-style:normal; font-size:10.5px; font-weight:800; color:#ffd979}
+.rfl-intro i{display:block; margin-top:4px; font-style:normal; font-size:9.5px; font-weight:800; color:#c9b8e6}
+
+/* v8.76 보정 — 지도는 화면 안에 고정 (확대해도 카드가 화면을 넘지 않게) */
+/* 지도 상자는 지도 비율(340:208) 그대로 — 확대해도 늘어나지 않는다 */
+.mc-map{height:min(46vh, 330px); width:min(100%, calc(min(46vh, 330px) * 340 / 208));
+  margin:0 auto; background:#150e22; border:1px solid rgba(255,233,174,.18)}
+.mc-map .mc-mapsvg{width:100%; height:100%; display:block}
+.mc-map-hint{bottom:6px}

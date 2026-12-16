@@ -1,0 +1,757 @@
+/* ==========================================================================
+   연호 스튜디오 v8.93 (2026-12-13) — 정현호 님 요청 8건 중 화면·색
+   --------------------------------------------------------------------------
+   ⑤ 🥁 랩 박자 훈련소 — 브라운/퍼플 → 딥 그린 & 딥 레드 (고급 힙합·스튜디오 톤)
+      · 상단의 「연습 속도 · BPM 바 · 연습 설정 아코디언 · 프로필」은 ⚙️ 시트로 이동
+      · 가운데 섹션 머리 막대(🥁 연습 · Lv 머리 · 커리큘럼 머리)는 얇은 글줄로
+   ⑥ 🌍 90s 동부 vs 서부 — 두 박스 크기 통일 · 어두운 카드 + 고대비 글씨
+   ① 🎤 나나세(nagi)·아리(roa2) — 무대 키를 다른 캐릭터와 맞추고 가까이에서 위로
+   ⑦ 🎉 성공 «NAILED IT! / PURE POCKET!» · 실패 «SHAKE IT OFF» 스탬프
+   ⑧ ⏭ 시범 스킵 · 👀 다음 마디 미리보기 줄
+   --------------------------------------------------------------------------
+   이 파일은 맨 마지막에 불러온다. 기존 규칙을 지우지 않고 덧입힌다.
+   ========================================================================== */
+
+/* ========================================================== 팔레트 토큰 */
+/* 컬러 모드(브라운·바이올렛 등)와 상관없이 훈련소 안은 딥 그린 & 딥 레드로 고정한다.
+   v8.57 이 `html[data-cm]:not(#vh857) #rapRoot .rfl-p{background:var(--sg-card)!important}` 처럼
+   --sg-* 토큰으로 판을 칠해 두었기 때문에, 토큰 자체를 이 안에서만 바꾸는 것이 가장 확실하다. */
+#rapRoot#rapRoot,
+#g90Play#g90Play {
+  --sg-bg1: #07160f;
+  --sg-bg2: #050e0a;
+  --sg-card: #0b1f18;
+  --sg-card2: #081611;
+  --sg-ink: #f5ebd9;
+  --sg-mut: #a9bfb2;
+  --sg-dim: #8fa79a;
+  --sg-line: rgba(221, 133, 124, .28);
+  --sg-line2: rgba(255, 255, 255, .10);
+  --sg-acc: #dd857c;
+  --sg-accink: #2a0d08;
+  --sg-acc2: #86bda2;
+  --sg-acc2ink: #08160f;
+  --sg-good: #8ee0ad;
+  --sg-goodbg: rgba(20, 108, 76, .24);
+  --sg-goodline: rgba(142, 224, 173, .38);
+  --sg-soft: rgba(255, 255, 255, .06);
+}
+
+#rapRoot#rapRoot[data-rg] {
+  --rg-acc: #dd857c;                 /* 딥 레드 계열 강조 */
+  --rg-acc2: #86bda2;                /* 딥 그린 계열 보조 */
+  --rg-ink: #f5ebd9;                 /* 크림 글씨 */
+  --rg-mut: #a9bfb2;
+  --rg-card: #0b1f18;                /* 딥 그린 카드 */
+  --rg-card2: #081611;
+  --rg-bg2: #050e0a;
+  --rg-line: rgba(221, 133, 124, .30);
+  --rg-soft: rgba(255, 255, 255, .06);
+  --rg-red: #6d1219;
+  --rg-red2: #430a0f;
+}
+
+/* 바깥 벽 — 딥 그린 + 딥 레드 스프레이 */
+#rapRoot#rapRoot[data-rg] {
+  background-image:
+    radial-gradient(60% 40% at 50% -8%, rgba(134, 189, 162, .16), rgba(134, 189, 162, 0) 64%),
+    radial-gradient(50% 34% at 104% 12%, rgba(160, 32, 44, .22), rgba(160, 32, 44, 0) 68%),
+    linear-gradient(180deg, rgba(5, 16, 12, .88) 0%, rgba(6, 20, 15, .88) 42%, rgba(4, 12, 9, .94) 100%),
+    url('../img/graffiti/rap-wall.webp') !important;
+  background-position: 50% 42%, 50% 42%, 0 0, 50% 42% !important;
+  background-size: auto, auto, auto, cover !important;
+  background-repeat: no-repeat !important;
+  background-color: #06120e !important;
+}
+#rapRoot#rapRoot[data-rg] .rg-wall::before {
+  background:
+    radial-gradient(26% 18% at 8% 2%, color-mix(in srgb, var(--rg-acc2) 74%, transparent), transparent 70%),
+    radial-gradient(22% 15% at 96% 10%, color-mix(in srgb, #a0202c 72%, transparent), transparent 72%),
+    radial-gradient(38% 22% at 46% 104%, color-mix(in srgb, #a0202c 46%, transparent), transparent 74%),
+    radial-gradient(16% 12% at 68% 46%, color-mix(in srgb, var(--rg-acc2) 40%, transparent), transparent 76%);
+}
+#rapRoot#rapRoot[data-rg] .rg-tag {
+  background: linear-gradient(90deg, transparent 0%, rgba(134, 189, 162, .8) 16%, rgba(150, 26, 38, .9) 58%, transparent 92%);
+}
+
+/* 머리 줄 */
+#rapRoot#rapRoot[data-rg] .rap-top {
+  background: linear-gradient(180deg, rgba(6, 20, 15, .92), rgba(6, 20, 15, .46) 76%, transparent) !important;
+  border-bottom: 1px solid rgba(221, 133, 124, .26) !important;
+}
+#rapRoot#rapRoot .rap-ttl b { color: #f7efdd !important; }
+#rapRoot#rapRoot .rap-ttl span { color: #a9bfb2 !important; }
+#rapRoot#rapRoot[data-rg] .rap-ttl b::after {
+  background: linear-gradient(90deg, transparent, #86bda2 24%, #a0202c 78%, transparent);
+  height: 2px;
+}
+#rapRoot#rapRoot .rap-pill {
+  background: rgba(9, 28, 21, .82) !important;
+  border: 1px solid rgba(221, 133, 124, .34) !important;
+  color: #f2e7d4 !important;
+}
+#rapRoot#rapRoot .rap-gearbtn {
+  width: 40px; height: 34px; padding: 0 !important;
+  font-size: 15px; line-height: 1;
+  background: linear-gradient(160deg, rgba(109, 18, 25, .92), rgba(67, 10, 15, .92)) !important;
+  border-color: rgba(221, 133, 124, .5) !important;
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+/* 카드 판 — 초록 바탕에 붉은 테두리 */
+#rapRoot#rapRoot .rap-lv,
+#rapRoot#rapRoot .rfl-lvhead,
+#rapRoot#rapRoot .rfl-tools,
+#rapRoot#rapRoot .rap-world,
+#rapRoot#rapRoot .rap-rest,
+#rapRoot#rapRoot .rfl-folded,
+#rapRoot#rapRoot .rfl-grp {
+  background: rgba(8, 26, 20, .80) !important;
+  border-color: rgba(221, 133, 124, .24) !important;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+#rapRoot#rapRoot .rap-lv .lvt b { color: #f7efdd !important; }
+#rapRoot#rapRoot .rap-lv .lvt span { color: #a9bfb2 !important; }
+#rapRoot#rapRoot #rflLvCard .lvm {
+  color: #fff8e8 !important;
+  border: 1px solid rgba(134, 189, 162, .45) !important;
+}
+#rapRoot#rapRoot #rflLvCard .lvt b::first-letter { color: #dd857c !important; }
+#rapRoot#rapRoot .rap-lv .lvb.go,
+#rapRoot#rapRoot #rflLvCard .lvb.go {
+  background: linear-gradient(150deg, #9a1c26, #6d1219) !important;
+  border-color: rgba(221, 133, 124, .45) !important;
+  color: #fff3e2 !important;
+}
+#rapRoot#rapRoot .rap-lv .lvb.re,
+#rapRoot#rapRoot #rflLvCard .lvb.re {
+  background: rgba(10, 32, 24, .9) !important;
+  border-color: rgba(134, 189, 162, .38) !important;
+  color: #dfe9e1 !important;
+}
+
+/* 새 도구 줄 (Lv 칩 · 진도 · 완료 접기) — 막대 없이 한 줄 */
+#rapRoot#rapRoot .rfl-tools {
+  display: flex; align-items: center; gap: 8px;
+  margin: 2px 0 6px; padding: 7px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(221, 133, 124, .18) !important;
+  background: rgba(6, 20, 15, .62) !important;
+}
+#rapRoot#rapRoot .rfl-tools #rflProg {
+  margin-left: auto; font-size: 10px; font-weight: 900; letter-spacing: -.02em;
+  color: #9fb4a7 !important; white-space: nowrap;
+}
+#rapRoot#rapRoot .rfl-tools .rfl-fold {
+  flex: none; height: 24px; padding: 0 8px; border-radius: 999px;
+  font-size: 9.5px; font-weight: 900; letter-spacing: -.02em;
+  color: #e7dcc8 !important; background: rgba(109, 18, 25, .55) !important;
+  border: 1px solid rgba(221, 133, 124, .38) !important;
+}
+#rapRoot#rapRoot .rfl-chips { margin: 0 !important; }
+#rapRoot#rapRoot .rfl-chips button {
+  height: 26px; padding: 0 10px; border-radius: 999px;
+  font-size: 10px; font-weight: 900; letter-spacing: -.02em;
+  color: #b9cdc0 !important;
+  background: rgba(8, 26, 20, .9) !important;
+  border: 1px solid rgba(134, 189, 162, .26) !important;
+}
+#rapRoot#rapRoot .rfl-chips button.on {
+  color: #fff6e6 !important;
+  background: linear-gradient(150deg, #9a1c26, #6d1219) !important;
+  border-color: rgba(221, 133, 124, .55) !important;
+  box-shadow: 0 8px 16px -12px rgba(0, 0, 0, .95);
+}
+
+/* 섹션 머리 막대 → 얇은 글줄 (Lv1 · 커리큘럼 묶음) */
+#rapRoot#rapRoot .rfl-lvhead {
+  min-height: 0 !important; padding: 14px 2px 4px !important;
+  background: transparent !important; border: 0 !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+#rapRoot#rapRoot .rfl-lvhead > b {
+  font-size: 13px !important; letter-spacing: -.02em;
+  background: linear-gradient(92deg, #dd857c, #f0d9bb 46%, #86bda2);
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  -webkit-text-fill-color: transparent; text-shadow: none; filter: none;
+}
+#rapRoot#rapRoot .rfl-lvhead > span { color: #9fb4a7 !important; font-size: 10px !important; }
+#rapRoot#rapRoot .rfl-lvhead > em { margin-left: auto; color: #b6c8bd !important; font-size: 10px !important; font-style: normal; }
+
+#rapRoot#rapRoot .rfl-grp {
+  min-height: 0 !important; margin: 10px 0 4px !important;
+  padding: 0 2px 4px !important;
+  background: transparent !important; border: 0 !important;
+  border-bottom: 1px dashed rgba(134, 189, 162, .20) !important;
+  border-radius: 0 !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+#rapRoot#rapRoot .rfl-grp > b {
+  font-size: 11.5px !important; font-weight: 900; color: #e9dcc6 !important;
+  text-shadow: none !important;
+}
+#rapRoot#rapRoot .rfl-grp > span { font-size: 9.5px !important; color: #93a99c !important; }
+#rapRoot#rapRoot .rfl-grp > em { font-size: 9.5px !important; color: #86bda2 !important; font-style: normal; }
+
+/* 리듬 카드 */
+#rapRoot#rapRoot .rfl-p,
+#rapRoot#rapRoot .rfl-pcard,
+#rapRoot#rapRoot .rfl-tcard,
+#rapRoot#rapRoot .rfl-cards .rfl-card {
+  background:
+    linear-gradient(100deg, rgba(109, 18, 25, .30) 0%, rgba(109, 18, 25, 0) 34%),
+    linear-gradient(170deg, rgba(11, 33, 25, .94), rgba(7, 22, 17, .96)) !important;
+  border: 1px solid rgba(134, 189, 162, .18) !important;
+  box-shadow: 0 12px 26px -22px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+}
+#rapRoot#rapRoot .rfl-p-tx b { color: #f6eddc !important; }
+#rapRoot#rapRoot .rfl-p-tx span { color: #97ad9f !important; }
+#rapRoot#rapRoot .rfl-p .tip { color: #b9cdc0 !important; }
+#rapRoot#rapRoot .rfl-p-no { color: #1b1005 !important; }
+#rapRoot#rapRoot .rfl-p.cl { border-color: rgba(134, 189, 162, .38) !important; }
+#rapRoot#rapRoot .rfl-p .mk,
+#rapRoot#rapRoot .rfl-p .mk.go,
+#rapRoot#rapRoot .rfl-p .mk.lock2 {
+  background: rgba(109, 18, 25, .55) !important;
+  border-color: rgba(221, 133, 124, .45) !important;
+  color: #f3d9c9 !important;
+}
+#rapRoot#rapRoot .rfl-p .mk.go { color: #e5f2e8 !important; border-color: rgba(134, 189, 162, .45) !important; }
+#rapRoot#rapRoot .rap-world .go,
+#rapRoot#rapRoot .rfl-folded { color: #dd857c !important; }
+#rapRoot#rapRoot .rap-world b { color: #f7efdd !important; }
+#rapRoot#rapRoot .rap-world span { color: #a9bfb2 !important; }
+#rapRoot#rapRoot .rap-rest .rr-tx b { color: #f7efdd !important; }
+#rapRoot#rapRoot .rap-rest .rr-tx span { color: #a9bfb2 !important; }
+
+/* 악보 카드는 크림 그대로 (가독성) */
+#rapRoot#rapRoot .rfl-no { background: #FFFDF6 !important; border-color: #e9dcc2 !important; }
+
+/* ================================================= ⚙️ 연습 설정 시트 */
+#rapRoot#rapRoot .rfl-gear {
+  position: absolute; inset: 0; z-index: 40;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 14px 12px calc(16px + env(safe-area-inset-bottom));
+  background: rgba(3, 10, 7, .62);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0; transition: opacity .16s ease;
+}
+#rapRoot#rapRoot .rfl-gear[hidden] { display: none !important; }
+#rapRoot#rapRoot .rfl-gear.on { opacity: 1; }
+#rapRoot#rapRoot .rfl-gear-card {
+  width: 100%; max-width: 460px; max-height: 86%;
+  display: flex; flex-direction: column;
+  border-radius: 20px; overflow: hidden;
+  background: linear-gradient(175deg, #0d241c 0%, #081711 66%, #06120e 100%);
+  border: 1px solid rgba(221, 133, 124, .34);
+  box-shadow: 0 26px 60px -26px rgba(0, 0, 0, .98), inset 0 1px 0 rgba(255, 255, 255, .07);
+  transform: translateY(14px); opacity: .5;
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), opacity .18s;
+}
+#rapRoot#rapRoot .rfl-gear.in .rfl-gear-card { transform: none; opacity: 1; }
+#rapRoot#rapRoot .rfl-gear-h {
+  flex: none; display: flex; align-items: center; gap: 8px;
+  padding: 12px 12px 10px;
+  border-bottom: 1px dashed rgba(134, 189, 162, .22);
+  background: linear-gradient(100deg, rgba(109, 18, 25, .34), rgba(109, 18, 25, 0) 62%);
+}
+#rapRoot#rapRoot .rfl-gear-h .tx { min-width: 0; }
+#rapRoot#rapRoot .rfl-gear-h b { display: block; font-size: 14px; font-weight: 900; letter-spacing: -.03em; color: #f7efdd; }
+#rapRoot#rapRoot .rfl-gear-h span { display: block; margin-top: 2px; font-size: 9.5px; font-weight: 800; color: #9fb4a7; }
+#rapRoot#rapRoot .rfl-gear-h .rap-pill { margin-left: auto; width: 32px; height: 30px; padding: 0 !important; }
+#rapRoot#rapRoot .rfl-gear-b {
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 12px 12px 6px;
+}
+#rapRoot#rapRoot .rfl-gear-bpm {
+  padding: 10px 10px 12px; border-radius: 14px;
+  background: rgba(5, 17, 12, .78);
+  border: 1px solid rgba(134, 189, 162, .22);
+}
+#rapRoot#rapRoot .rfl-gear-bpm .hd { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+#rapRoot#rapRoot .rfl-gear-bpm .hd .lb { font-size: 11px; font-weight: 900; color: #cfe0d4; letter-spacing: -.02em; }
+#rapRoot#rapRoot .rfl-gear-bpm .hd .now { margin-left: auto; font-size: 11px; font-weight: 900; color: #dd857c; }
+#rapRoot#rapRoot .rfl-gear .rfl-bpm {
+  display: flex; align-items: center; gap: 8px;
+  background: transparent !important; border: 0 !important; padding: 0 !important;
+}
+#rapRoot#rapRoot .rfl-gear .rfl-bpm .stp {
+  width: 46px; height: 46px; border-radius: 14px; font-size: 20px; font-weight: 900;
+  color: #f7efdd; background: linear-gradient(160deg, rgba(109, 18, 25, .92), rgba(67, 10, 15, .92));
+  border: 1px solid rgba(221, 133, 124, .4);
+}
+#rapRoot#rapRoot .rfl-gear .rfl-bpm .val {
+  flex: 1; text-align: center; line-height: 1;
+}
+#rapRoot#rapRoot .rfl-gear .rfl-bpm .val b { font-size: 30px; font-weight: 900; color: #fff6e6; letter-spacing: -.04em; }
+#rapRoot#rapRoot .rfl-gear .rfl-bpm .val small { display: block; margin-top: 3px; font-size: 9px; font-weight: 900; letter-spacing: .16em; color: #86bda2; }
+#rapRoot#rapRoot .rfl-gear #rflBpmRange { width: 100%; margin-top: 10px; accent-color: #a0202c; }
+#rapRoot#rapRoot .rfl-gear .rfl-set { display: block !important; background: transparent !important; border: 0 !important; padding: 6px 0 0 !important; }
+#rapRoot#rapRoot .rfl-gear .rfl-srow { border-color: rgba(134, 189, 162, .16) !important; }
+#rapRoot#rapRoot .rfl-gear .rfl-srow .lb { color: #cfe0d4 !important; }
+#rapRoot#rapRoot .rfl-gear .rfl-seg button {
+  color: #b9cdc0 !important; background: rgba(8, 26, 20, .92) !important;
+  border-color: rgba(134, 189, 162, .26) !important;
+}
+#rapRoot#rapRoot .rfl-gear .rfl-seg button.on {
+  color: #fff6e6 !important; background: linear-gradient(150deg, #9a1c26, #6d1219) !important;
+  border-color: rgba(221, 133, 124, .5) !important;
+}
+#rapRoot#rapRoot .rfl-gear .rap-btn.small {
+  background: rgba(8, 26, 20, .92) !important; border-color: rgba(134, 189, 162, .28) !important;
+  color: #e7dcc8 !important;
+}
+#rapRoot#rapRoot .rfl-gear #rflBeatVol { accent-color: #a0202c; }
+#rapRoot#rapRoot .rfl-gear-prof {
+  width: 100%; margin: 10px 0 12px; height: 42px; border-radius: 13px;
+  font-family: inherit; font-size: 12px; font-weight: 900; letter-spacing: -.02em;
+  color: #f2e7d4; background: rgba(10, 32, 24, .92);
+  border: 1px solid rgba(134, 189, 162, .3);
+}
+
+/* ================================================ 🥁 훈련소 플레이 화면 */
+#g90Play {
+  background:
+    radial-gradient(120% 70% at 50% -12%, rgba(134, 189, 162, .20), rgba(134, 189, 162, 0) 62%),
+    radial-gradient(70% 44% at 92% 8%, rgba(160, 32, 44, .26), rgba(160, 32, 44, 0) 66%),
+    linear-gradient(180deg, rgba(4, 13, 10, .52) 0%, rgba(5, 17, 12, .80) 46%, rgba(3, 9, 7, .94) 100%),
+    url(../img/graffiti/rap-wall.webp) 50% 38% / cover no-repeat,
+    #05100c !important;
+}
+#g90Play::before {
+  background:
+    radial-gradient(60% 42% at 16% 12%, rgba(134, 189, 162, .14), rgba(134, 189, 162, 0) 70%),
+    radial-gradient(52% 38% at 88% 26%, rgba(160, 32, 44, .16), rgba(160, 32, 44, 0) 70%),
+    radial-gradient(46% 30% at 50% 104%, rgba(109, 18, 25, .18), rgba(109, 18, 25, 0) 70%);
+}
+.g90-back, .g90-beat, .g90-gridbtn {
+  background: rgba(7, 22, 17, .78) !important;
+  border-color: rgba(134, 189, 162, .34) !important;
+  color: #eaf3ea !important;
+}
+.g90-beat { color: #cde6d4 !important; border-color: rgba(134, 189, 162, .5) !important; }
+.g90-mid span { color: #9fc0aa !important; }
+.g90-genres { background: rgba(6, 19, 14, .97) !important; border-color: rgba(221, 133, 124, .3) !important; }
+.g90-genres .hd { color: #dd857c !important; }
+.g90-genres button.on { background: rgba(109, 18, 25, .55) !important; color: #fff5e6 !important; }
+.g90-genres button i { color: #e6c9a0 !important; }
+.g90-meta { color: #cfdcd2 !important; }
+.g90-gridbtn { color: #cde6d4 !important; }
+.g90-phase.listen { color: #e9f6ee !important; background: rgba(6, 40, 28, .86) !important; border-color: rgba(134, 189, 162, .6) !important; }
+.g90-phase.count { color: #f7e9d6 !important; background: rgba(67, 10, 15, .82) !important; border-color: rgba(221, 133, 124, .6) !important; }
+.g90-phase.result { color: #f3eee2 !important; background: rgba(18, 20, 16, .86) !important; border-color: rgba(221, 133, 124, .55) !important; }
+.g90-key i { color: #c3d2c8 !important; }
+.g90-streak { background: rgba(109, 18, 25, .82) !important; border-color: rgba(221, 133, 124, .5) !important; color: #ffeadd !important; }
+.g90-go { background: linear-gradient(150deg, #9a1c26, #6d1219) !important; border-color: rgba(255, 255, 255, .28) !important; }
+.g90-go.on { box-shadow: 0 0 0 3px rgba(221, 133, 124, .3), 0 18px 34px -20px rgba(0, 0, 0, .95) !important; }
+
+/* 결과지 — 크림 종이 + 딥 레드 테두리 */
+.g90-res-card { border-color: #120a06 !important; box-shadow: 5px 6px 0 0 rgba(109, 18, 25, .95), 0 24px 44px -20px rgba(0, 0, 0, .95) !important; }
+.g90-acts .go { background: linear-gradient(120deg, #a0202c, #6d1219) !important; box-shadow: 0 10px 20px -12px rgba(109, 18, 25, .95) !important; }
+.g90-diag em { color: #8d1a24 !important; }
+.g90-next { background: rgba(109, 18, 25, .10) !important; border-color: rgba(109, 18, 25, .45) !important; color: #5d141b !important; }
+.g90-next.hot { background: rgba(160, 32, 44, .14) !important; border-color: rgba(160, 32, 44, .5) !important; color: #7a141c !important; }
+.g90-next.done { background: rgba(20, 108, 76, .13) !important; border-color: rgba(20, 108, 76, .5) !important; color: #10573c !important; }
+
+/* ===================================== ⏭ 시범 스킵 버튼 (듣기 중에만) */
+.g90-skip {
+  flex: none; align-self: center; margin: 6px 0 0;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 14px 0 12px; border-radius: 999px;
+  font-family: inherit; font-size: 11.5px; font-weight: 900; letter-spacing: -.02em;
+  color: #fff6e8;
+  background: linear-gradient(150deg, rgba(160, 32, 44, .96), rgba(109, 18, 25, .96));
+  border: 1px solid rgba(255, 210, 196, .42);
+  box-shadow: 0 12px 22px -16px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .16);
+  transform: translateY(0);
+}
+.g90-skip[hidden] { display: none !important; }
+.g90-skip b { font-size: 13px; }
+.g90-skip span { font-size: 9px; font-weight: 800; color: rgba(255, 240, 230, .78); }
+.g90-skip.on { animation: v893skip .22s ease-out both; }
+.g90-skip:active { transform: scale(.97); }
+@keyframes v893skip {
+  from { opacity: 0; transform: translateY(-4px) }
+  to { opacity: 1; transform: none }
+}
+
+/* ============================= 👀 다음 마디 미리보기 (악보와 LP 사이) */
+.g90-prev {
+  flex: none; display: flex; align-items: center; gap: 8px;
+  margin: 6px 0 0; padding: 5px 10px 5px 8px; border-radius: 12px;
+  background: rgba(6, 19, 14, .82);
+  border: 1px solid rgba(134, 189, 162, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+.g90-prev[hidden] { display: none !important; }
+.g90-prev .lb {
+  flex: none; font-size: 9px; font-weight: 900; letter-spacing: -.01em;
+  color: #cfe4d6; white-space: nowrap;
+  padding: 3px 7px; border-radius: 999px;
+  background: rgba(109, 18, 25, .62); border: 1px solid rgba(221, 133, 124, .32);
+}
+.g90-prev .nt { flex: 1; min-width: 0; display: block; line-height: 0; }
+.g90-prev svg { display: block; width: 100%; height: 26px; }
+.g90-prev .pv-rail { stroke: rgba(163, 199, 175, .45); stroke-width: 1; stroke-dasharray: 3 4; }
+.g90-prev .pv-tick { stroke: rgba(163, 199, 175, .5); stroke-width: 1; }
+.g90-prev .pv-tick.half { stroke: rgba(163, 199, 175, .26); }
+.g90-prev .pv-dot { fill: #e9dcc2; }
+.g90-prev .pv-dot.acc { fill: #dd857c; }
+
+/* ================================ 🎉 성공 / RETRY 스탬프 (결과지 위) */
+.v893-dec { position: relative; padding: 8px 12px 2px; text-align: center; }
+.g90-res-card { position: relative; }
+.v893-stamp {
+  display: inline-block; padding: 6px 12px 5px; border-radius: 10px;
+  transform: rotate(-6deg);
+  border: 2.5px solid currentColor;
+  font-family: Georgia, 'Times New Roman', serif;
+  box-shadow: 0 10px 20px -16px rgba(0, 0, 0, .8);
+  animation: v893stamp .3s cubic-bezier(.2, 1.3, .4, 1) both;
+}
+.v893-stamp b { display: block; font-size: 17px; font-weight: 900; letter-spacing: .01em; line-height: 1.05; }
+.v893-stamp i { display: block; margin-top: 2px; font-style: normal; font-size: 8px; font-weight: 900; letter-spacing: .18em; }
+.v893-stamp.pass { color: #7a1018; background: rgba(255, 246, 232, .72); }
+.v893-stamp.fail { color: #24302a; background: rgba(9, 26, 20, .08); border-style: dashed; }
+.v893-dec.is-fail .v893-stamp { transform: rotate(-4deg); }
+.v893-ment {
+  margin: 7px 0 0; font-size: 10px; font-weight: 900; letter-spacing: -.02em;
+  color: #4b3a20; line-height: 1.45; word-break: keep-all;
+}
+.v893-yeah {
+  display: block; margin: 0 auto 2px; transform: rotate(-5deg);
+  font-family: Georgia, serif; font-size: 26px; font-weight: 900; letter-spacing: .03em;
+  line-height: 1;
+  color: #a0202c; text-shadow: 0 2px 0 rgba(255, 246, 232, .9), 0 8px 18px rgba(160, 32, 44, .28);
+  animation: v893yeah .5s cubic-bezier(.2, 1.4, .4, 1) both;
+  pointer-events: none;
+}
+@keyframes v893stamp {
+  from { opacity: 0; transform: scale(1.5) rotate(-14deg) }
+  to { opacity: 1; transform: scale(1) rotate(-6deg) }
+}
+@keyframes v893yeah {
+  0% { opacity: 0; transform: rotate(-5deg) scale(.55) translateY(6px) }
+  60% { opacity: 1; transform: rotate(-5deg) scale(1.12) translateY(-2px) }
+  100% { opacity: 1; transform: rotate(-5deg) scale(1) translateY(0) }
+}
+
+/* ============================= ⑥ 🌍 90s 동부 vs 서부 — 크기 통일·가독성 */
+#rapRoot#rapRoot #rapWorld#rapWorld .rap-vs {
+  display: flex; align-items: stretch; gap: 8px; margin-top: 9px;
+  flex-wrap: nowrap;
+}
+#rapRoot#rapRoot #rapWorld#rapWorld .rap-vs .col {
+  flex: 1 1 0; min-width: 0; min-height: 74px;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 10px 11px; border-radius: 14px;
+  background: linear-gradient(165deg, #0c2419, #08160f) !important;
+  border: 1px solid rgba(221, 133, 124, .38) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+#rapRoot#rapRoot #rapWorld#rapWorld .rap-vs .col b {
+  display: block; margin-bottom: 5px;
+  font-size: 10.5px; font-weight: 900; letter-spacing: -.01em;
+  color: #f0b7a6 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
+}
+#rapRoot#rapRoot #rapWorld#rapWorld .rap-vs .col span {
+  display: block;
+  font-size: 11px; font-weight: 800; line-height: 1.5;
+  color: #f3ecdb !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
+  word-break: keep-all;
+}
+#rapRoot#rapRoot #rapWorld#rapWorld .rap-vs .mid {
+  flex: none; display: flex; align-items: center;
+  font-size: 13px; font-weight: 900; color: #86bda2 !important;
+}
+
+/* ===================== ① 🎤 나나세(nagi) · 아리(roa2) — 키·가까이 위치 */
+/* 루프 영상은 프레임 안 여백이 캐릭터마다 달라 '보이는 키'가 다르다.
+   실측: 나나세 0.898H(위 여백 7.8%) · 아리 0.860H(위 여백 13.4%) vs 에이스 0.989H.
+   → 영상만 발끝 기준으로 키워 다른 캐릭터와 눈높이를 맞추고, 가까이에서는 조금 더 올린다. */
+video[src*="/nagi-loop"], video[src*="/nagi."], .duet-slot[data-id="nagi"] video,
+img[src*="/nagi-loop"] {
+  scale: calc(var(--dlz, 1) * 1.10);
+  transform-origin: 50% 100%;
+}
+.pf-stage[data-cam="close"] video[src*="/nagi-loop"],
+.pf-stage[data-cam="close2"] video[src*="/nagi-loop"],
+.pf-stage[data-cam="close"] .duet-slot[data-id="nagi"] video,
+.pf-stage[data-cam="close2"] .duet-slot[data-id="nagi"] video,
+#hmStage[data-cam="close"] .pf-loopvid[src*="/nagi-loop"] {
+  translate: 0 -3%;
+}
+video[src*="/roa2-loop"], video[src*="/roa2."], .duet-slot[data-id="roa2"] video {
+  scale: calc(var(--dlz, 1) * 1.18);
+  transform-origin: 50% 100%;
+}
+.pf-stage[data-cam="close"] video[src*="/roa2-loop"],
+.pf-stage[data-cam="close2"] video[src*="/roa2-loop"],
+.pf-stage[data-cam="close"] .duet-slot[data-id="roa2"] video,
+.pf-stage[data-cam="close2"] .duet-slot[data-id="roa2"] video,
+#hmStage[data-cam="close"] .pf-loopvid[src*="/roa2-loop"] {
+  translate: 0 -2%;
+}
+/* 완전 가까이(연남동 실내)는 머리끝이 위 버튼 줄에 닿지 않게 조금만 */
+#rapRoot#rapRoot #rapWorld#rapWorld .pf-stage[data-ch="nagi"][data-cam="close2"],
+#rapRoot#rapRoot #rapWorld#rapWorld .pf-stage[data-ch="roa2"][data-cam="close2"] {
+  --c2-head: -6%;
+}
+
+/* ================= ③ 플레이어 하단 진파랑 토스트 — 문구는 JS에서 막고, 모양도 정리 */
+#toast { background: rgba(23, 18, 38, .95) !important; }
+
+/* ============================ 마무리 하드 오버라이드 (테마 !important 를 이긴다) */
+html[data-cm][data-theme] body #rapRoot#rapRoot .rfl-lvhead > b {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #dd857c !important;
+  -webkit-text-fill-color: #dd857c !important;
+  font-size: 12.5px !important;
+  font-weight: 900;
+  letter-spacing: -.01em;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot .rfl-lvhead > span { color: #dfd6c4 !important; font-size: 11px !important; }
+html[data-cm][data-theme] body #rapRoot#rapRoot .rfl-lvhead > em { color: #86bda2 !important; }
+html[data-cm][data-theme] body #rapRoot#rapRoot #rflChips button {
+  color: #bfd2c6 !important;
+  background: rgba(8, 26, 20, .94) !important;
+  background-image: none !important;
+  border: 1px solid rgba(134, 189, 162, .28) !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot #rflChips button.on {
+  color: #fff6e8 !important;
+  background: linear-gradient(150deg, #a0202c, #6d1219) !important;
+  border-color: rgba(221, 133, 124, .55) !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot #rflFoldBtn {
+  color: #f2dfd3 !important;
+  background: rgba(109, 18, 25, .62) !important;
+  border: 1px solid rgba(221, 133, 124, .4) !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot #rflProg { color: #9fb4a7 !important; }
+html[data-cm][data-theme] body #rapRoot#rapRoot #rflLvCard .lvm {
+  filter: hue-rotate(150deg) saturate(.72) brightness(.92);
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot .rfl-tools {
+  background: rgba(6, 20, 15, .72) !important;
+  border-color: rgba(221, 133, 124, .22) !important;
+}
+/* 벽의 보라 그래피티를 눌러 딥 그린 바탕이 읽히게 */
+html[data-cm][data-theme] body #rapRoot#rapRoot[data-rg] {
+  background-image:
+    radial-gradient(58% 40% at 50% -6%, rgba(134, 189, 162, .22), rgba(134, 189, 162, 0) 62%),
+    radial-gradient(46% 32% at 104% 10%, rgba(160, 32, 44, .26), rgba(160, 32, 44, 0) 66%),
+    linear-gradient(180deg, rgba(5, 17, 12, .95) 0%, rgba(6, 21, 15, .95) 44%, rgba(3, 11, 8, .97) 100%),
+    url('../img/graffiti/rap-wall.webp') !important;
+  background-position: 50% 0, 50% 0, 0 0, 50% 42% !important;
+  background-size: auto, auto, auto, cover !important;
+  background-repeat: no-repeat !important;
+  background-color: #06120e !important;
+}
+
+/* 시트 안 컨트롤 마무리 */
+html[data-cm][data-theme] body #rapRoot#rapRoot .rfl-gear .rfl-seg button.on {
+  color: #fff6e8 !important;
+  background: linear-gradient(150deg, #a0202c, #6d1219) !important;
+  border-color: rgba(221, 133, 124, .55) !important;
+  box-shadow: 0 8px 16px -12px rgba(0, 0, 0, .9);
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot #rflBeatVol {
+  flex: 1 1 auto !important; min-width: 0 !important; width: auto !important;
+  accent-color: #a0202c !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot .rfl-gear .rfl-toggle {
+  width: 46px !important; height: 26px !important; min-height: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(8, 26, 20, .95) !important;
+  border: 1px solid rgba(134, 189, 162, .32) !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot .rfl-gear .rfl-toggle.on {
+  background: linear-gradient(150deg, #a0202c, #6d1219) !important;
+  border-color: rgba(221, 133, 124, .5) !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot .rfl-gear .rfl-srow {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 2px;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot .rfl-gear .rfl-srow .lb {
+  flex: none; width: 58px; font-size: 10.5px; font-weight: 900;
+}
+
+/* 훈련소 상단 「4/4 · 1마디」 알약 — 핑크 그라데이션 → 딥 레드 */
+html[data-cm][data-theme] body #g90Play#g90Play .g90-meta {
+  background: linear-gradient(120deg, #8d1a24, #6d1219 62%, #430a0f) !important;
+  border-color: rgba(221, 133, 124, .45) !important;
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .16) !important;
+  color: #fff4e6 !important;
+}
+html[data-cm][data-theme] body #g90Play#g90Play .g90-gridbtn {
+  background: rgba(7, 22, 17, .8) !important;
+  border-color: rgba(134, 189, 162, .34) !important;
+  color: #d7e7dc !important;
+}
+html[data-cm][data-theme] body #g90Play#g90Play .g90-phase {
+  background: rgba(8, 26, 20, .86) !important;
+  border-color: rgba(134, 189, 162, .4) !important;
+  color: #eaf3ea !important;
+}
+html[data-cm][data-theme] body #g90Play#g90Play .g90-phase.count {
+  background: rgba(109, 18, 25, .86) !important;
+  border-color: rgba(221, 133, 124, .55) !important;
+  color: #fff1e2 !important;
+}
+html[data-cm][data-theme] body #g90Play#g90Play .g90-phase.listen {
+  background: rgba(10, 44, 32, .88) !important;
+  border-color: rgba(134, 189, 162, .55) !important;
+  color: #e6f6ec !important;
+}
+
+/* 결과지 — 다크 그래피티 카드(v8.91)의 보라 네온을 딥 그린·딥 레드로 */
+html[data-cm][data-theme] body #g90Res .g90-res-card {
+  background:
+    radial-gradient(120% 60% at 50% -14%, rgba(134, 189, 162, .14), rgba(134, 189, 162, 0) 62%),
+    radial-gradient(90% 60% at 108% 104%, rgba(160, 32, 44, .30), rgba(160, 32, 44, 0) 66%),
+    linear-gradient(162deg, rgba(11, 31, 24, .97), rgba(7, 20, 15, .98) 58%, rgba(4, 13, 9, .99)) !important;
+  border-color: rgba(221, 133, 124, .62) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    inset 0 0 0 1px rgba(0, 0, 0, .55),
+    0 0 0 3px rgba(4, 13, 9, .85),
+    7px 9px 0 -2px rgba(0, 0, 0, .55),
+    0 30px 60px -26px rgba(0, 0, 0, 1),
+    0 0 46px -16px rgba(109, 18, 25, .55) !important;
+}
+html[data-cm][data-theme] body #g90Res .g90-res-card::before {
+  background: linear-gradient(90deg, #6d1219, #dd857c 30%, #86bda2 68%, #6d1219) !important;
+}
+html[data-cm][data-theme] body #g90Res .g90-res-hd b { color: #f7e7c8 !important; }
+html[data-cm][data-theme] body #g90Res .g90-res-hd { border-bottom-color: rgba(221, 133, 124, .3) !important; }
+html[data-cm][data-theme] body #g90Res .g90-diag {
+  color: #e9dfcd !important; background: rgba(255, 255, 255, .10) !important;
+  border-color: rgba(221, 133, 124, .28) !important;
+}
+html[data-cm][data-theme] body #g90Res .g90-diag em { color: #f0b7a6 !important; }
+html[data-cm][data-theme] body #g90Res .g90-cnt { background: rgba(255, 255, 255, .08) !important; border-color: rgba(255, 255, 255, .12) !important; }
+html[data-cm][data-theme] body #g90Res .g90-cnt span { color: #a9bfb2 !important; }
+html[data-cm][data-theme] body #g90Res .g90-next {
+  color: #f2d9cd !important; background: rgba(109, 18, 25, .30) !important;
+  border-color: rgba(221, 133, 124, .55) !important;
+}
+html[data-cm][data-theme] body #g90Res .g90-acts .again {
+  background: rgba(255, 255, 255, .10) !important; color: #f0e6d4 !important;
+  border-color: rgba(255, 255, 255, .22) !important;
+}
+/* 결과 카드가 화면보다 길어도 위(제목)부터 보이게 */
+#g90Res { align-items: flex-start !important; overflow-y: auto; overflow-x: hidden; }
+#g90Res .g90-res-card { margin-top: auto; }
+
+/* 스탬프 — 어두운 카드 위에서 읽히게 */
+.v893-stamp.pass {
+  color: #ffd9c9;
+  background: rgba(109, 18, 25, .42);
+  border-color: #dd857c;
+  box-shadow: 0 0 22px -8px rgba(221, 133, 124, .8), inset 0 0 12px rgba(109, 18, 25, .5);
+}
+.v893-stamp.fail {
+  color: #f4dccd;
+  background: rgba(6, 16, 12, .45);
+  border-color: rgba(221, 133, 124, .85);
+  border-style: dashed;
+}
+.v893-ment { color: #cfdcd2 !important; }
+.v893-yeah {
+  color: #ffb9a6;
+  text-shadow: 0 2px 0 rgba(67, 10, 15, .95), 0 10px 22px rgba(160, 32, 44, .45);
+}
+
+html[data-cm][data-theme] body #g90Res .g90-acts .go {
+  background: linear-gradient(150deg, #a0202c, #6d1219) !important;
+  color: #fff4e6 !important;
+  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .14) !important;
+}
+html[data-cm][data-theme] body #g90Res .g90-verdict.fail {
+  color: #f4b8a8 !important; border-color: rgba(221, 133, 124, .85) !important;
+  background: rgba(67, 10, 15, .62) !important;
+  text-shadow: 0 0 10px rgba(221, 133, 124, .6) !important;
+}
+html[data-cm][data-theme] body #g90Res .g90-verdict.pass {
+  color: #9fe3bc !important; border-color: rgba(134, 189, 162, .9) !important;
+  background: rgba(7, 32, 22, .62) !important;
+  text-shadow: 0 0 10px rgba(134, 189, 162, .6) !important;
+}
+
+/* 세계관 · 레전드 화면도 같은 딥 그린·딥 레드로 (v8.89 의 보라 판 덮기) */
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rfl-acc,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rfl-4,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rfl-4c,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-line,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rfl-two .col,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-tcard,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-wintro,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-wintro2,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-tlrow .deep,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-wlegend,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-nextrow .rap-btn,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapLegend#rapLegend .rfl-acc,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapLegend#rapLegend .rfl-acard,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapLegend#rapLegend .rap-tcard,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapLegend#rapLegend .rap-wintro2,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapLegend#rapLegend .rap-nextrow .rap-btn {
+  background: rgba(8, 26, 20, .88) !important;
+  background-image: none !important;
+  border-color: rgba(221, 133, 124, .22) !important;
+  color: #f5ebd9 !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-thd,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapLegend#rapLegend .rap-thd {
+  background: linear-gradient(180deg, rgba(6, 20, 15, .94), rgba(6, 20, 15, .66)) !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-chain .rap-nd,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-chain .rap-nd.kr {
+  background: rgba(10, 32, 24, .95) !important;
+  border-color: rgba(134, 189, 162, .38) !important;
+  color: #f2e9d6 !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-ar { color: #86bda2 !important; }
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-tlrow .dot {
+  background: #08160f !important; border-color: rgba(221, 133, 124, .75) !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-tlrow .era {
+  color: #dd857c !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rfl-acc-h .em,
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapLegend#rapLegend .rfl-acc-h .em {
+  background: linear-gradient(160deg, rgba(134, 189, 162, .22), rgba(0, 0, 0, .25)) !important;
+  border-color: rgba(134, 189, 162, .26) !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld .rap-tlrow .deep-btn {
+  background: rgba(9, 28, 21, .95) !important;
+  border-color: rgba(221, 133, 124, .35) !important;
+  color: #e9c9a8 !important;
+}
+
+/* 세계관·레전드 벽 사진도 딥 그린 워시로 */
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapWorld#rapWorld {
+  background-image:
+    radial-gradient(60% 40% at 50% -6%, rgba(134, 189, 162, .18), rgba(134, 189, 162, 0) 62%),
+    linear-gradient(180deg, rgba(6, 20, 15, .88), rgba(4, 13, 9, .92)),
+    url('../img/graffiti/world-wall.webp') !important;
+  background-size: auto, auto, cover !important;
+  background-position: 50% 0, 0 0, 50% 30% !important;
+  background-color: #06120e !important;
+}
+html[data-cm][data-theme] body #rapRoot#rapRoot #rapLegend#rapLegend {
+  background-image:
+    radial-gradient(60% 40% at 50% -6%, rgba(160, 32, 44, .16), rgba(160, 32, 44, 0) 62%),
+    linear-gradient(180deg, rgba(6, 20, 15, .90), rgba(4, 13, 9, .94)),
+    url('../img/graffiti/legend-wall.webp') !important;
+  background-size: auto, auto, cover !important;
+  background-position: 50% 0, 0 0, 50% 30% !important;
+  background-color: #06120e !important;
+}

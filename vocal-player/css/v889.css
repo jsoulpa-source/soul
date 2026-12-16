@@ -1,0 +1,156 @@
+/* ==========================================================================
+   연호 스튜디오 v8.89 (2026-12-12)
+   ① 🌍 힙합 세계관 · 🎤 레전드 아티스트 — 어떤 컬러 모드에서도
+      '어두운 반투명 판 + 밝은 흰색/골드 글자' (맨 아래 「레전드 아티스트」 카드와 같은 결)
+   ② 그래피티 배경 3곳을 서로 확실히 다르게 (색온도·구도·위치) — js/v889.js
+   ③·⑤ 캐릭터 키 균형 — 아리(roa2)·나나세(nagi) 듀엣
+   ④ 스튜디오 꾸미기 상단 — 홈 버튼 옆 흰 동그라미(팔레트 아이콘) 제거
+   --------------------------------------------------------------------------
+   · 이 파일은 맨 마지막에 불러온다. 기존 규칙을 지우지 않고 색·크기만 덧입힌다.
+   · 선택자는 `#rapRoot #rapWorld …` 로 ID 두 개를 쓴다. v8.77·v8.80 이
+     `#rapRoot[data-rg] .rfl-4c` 같은 높은 우선순위(!important)로 밝은 판을 깔아 두어
+     클래스 하나로는 이기지 못하기 때문이다.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- ① 판 */
+#rapRoot #rapWorld .rfl-acc,
+#rapRoot #rapWorld .rfl-4,
+#rapRoot #rapWorld .rfl-4c,
+#rapRoot #rapWorld .rap-line,
+#rapRoot #rapWorld .rfl-two .col,
+#rapRoot #rapWorld .rap-tcard,
+#rapRoot #rapWorld .rap-wintro,
+#rapRoot #rapWorld .rap-wintro2,
+#rapRoot #rapWorld .rap-tlrow .deep,
+#rapRoot #rapWorld .rap-wlegend,
+#rapRoot #rapWorld .rap-nextrow .rap-btn,
+#rapRoot #rapLegend .rfl-acc,
+#rapRoot #rapLegend .rfl-acard,
+#rapRoot #rapLegend .rap-tcard,
+#rapRoot #rapLegend .rap-wintro2,
+#rapRoot #rapLegend .rap-nextrow .rap-btn {
+  background: rgba(16, 12, 26, .86) !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, .15) !important;
+  color: #f7ecd8 !important;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+#rapRoot #rapWorld .rfl-acc-h,
+#rapRoot #rapLegend .rfl-acc-h {
+  background: transparent !important;
+  background-image: none !important;
+}
+#rapRoot #rapWorld .rfl-acc-h .em,
+#rapRoot #rapLegend .rfl-acc-h .em {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(0, 0, 0, .22)) !important;
+  border: 1px solid rgba(255, 255, 255, .14) !important;
+}
+#rapRoot #rapWorld .rap-thd,
+#rapRoot #rapLegend .rap-thd {
+  background: linear-gradient(180deg, rgba(10, 7, 18, .92), rgba(10, 7, 18, .64)) !important;
+}
+#rapRoot #rapWorld .rap-tlrow .deep-btn {
+  background: rgba(22, 16, 34, .92) !important;
+  border-color: rgba(255, 255, 255, .18) !important;
+  color: #f2d488 !important;
+}
+
+/* ------------------------------------------------- ① 제목·부제 = 밝은 글자 */
+#rapRoot #rapWorld .rap-thd b,
+#rapRoot #rapLegend .rap-thd b,
+#rapRoot #rapWorld .rfl-acc-h b,
+#rapRoot #rapWorld .rfl-acc-h .tx > b,
+#rapRoot #rapWorld .rfl-4c b,
+#rapRoot #rapWorld .rap-line b,
+#rapRoot #rapWorld .rap-line b em,
+#rapRoot #rapWorld .rap-tlbody b,
+#rapRoot #rapWorld .rap-tlrow .deep-sec b,
+#rapRoot #rapWorld .rap-tcard b,
+#rapRoot #rapWorld .rap-wintro p b,
+#rapRoot #rapWorld .rfl-two .col b,
+#rapRoot #rapWorld .rap-wlegend b,
+#rapRoot #rapWorld .rap-chain .rap-nd,
+#rapRoot #rapLegend .rfl-acard .tx b,
+#rapRoot #rapLegend .rap-tcard b {
+  color: #fff4dd !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+}
+#rapRoot #rapWorld .rap-thd span,
+#rapRoot #rapLegend .rap-thd span,
+#rapRoot #rapWorld .rfl-acc-h span,
+#rapRoot #rapWorld .rfl-acc-h .tx > span,
+#rapRoot #rapWorld .rfl-4c span,
+#rapRoot #rapWorld .rap-line > span,
+#rapRoot #rapWorld .rap-line p,
+#rapRoot #rapWorld .rap-tlbody > span,
+#rapRoot #rapWorld .rap-tlrow .deep-sec p,
+#rapRoot #rapWorld .rap-tcard p,
+#rapRoot #rapWorld .rap-wintro p,
+#rapRoot #rapWorld .rfl-two .col span,
+#rapRoot #rapWorld .rap-wlegend span,
+#rapRoot #rapWorld .rap-ar,
+#rapRoot #rapWorld .rap-vs .col span,
+#rapRoot #rapLegend .rfl-acard .tx span,
+#rapRoot #rapLegend .rap-wintro2,
+#rapRoot #rapLegend .rap-tcard p {
+  color: #ded2f4 !important;
+}
+#rapRoot #rapWorld .rfl-acc-h .cv,
+#rapRoot #rapWorld .rap-tlrow .era,
+#rapRoot #rapWorld .rap-wlegend .go,
+#rapRoot #rapWorld .rfl-two .col b {
+  color: #f2d488 !important;
+}
+#rapRoot #rapWorld .rap-tlrow .dot {
+  background: #1a1326 !important;
+  border-color: rgba(242, 212, 136, .78) !important;
+}
+#rapRoot #rapWorld .rap-line,
+#rapRoot #rapWorld .rap-tlrow .deep-sec {
+  border-color: rgba(255, 255, 255, .13) !important;
+}
+#rapRoot #rapWorld .rap-wfold-note { color: #c9bce6 !important; }
+#rapRoot #rapWorld .rap-note,
+#rapRoot #rapLegend .rap-note { color: #bcaeda !important; }
+
+/* ---------------------------------------- ② 배경 그래피티 3곳 — 서로 다르게 */
+#rapRoot #rapWorld,
+#rapRoot #rapLegend {
+  background-color: #0b0813 !important;
+  border-radius: 18px;
+}
+#rapRoot #rapWorld { box-shadow: inset 0 0 0 1px rgba(255, 168, 92, .22); }
+#rapRoot #rapLegend { box-shadow: inset 0 0 0 1px rgba(226, 196, 122, .26); }
+
+/* --------------------------------- ③·⑤ 캐릭터 키 균형 (아리 · 나나세) */
+/* v8.84 는 여백이 큰 그림(루미·쿼카·하프물범)만 1.15~1.20 으로 키워
+   사람 캐릭터의 '보이는 키'를 맞췄다. 그런데 아리(roa2)는 그 목록에 없어
+   눈쿼카·루미 옆에서만 작아 보였고(가까이·완전 가까이에서 더 두드러짐),
+   나나세(nagi)는 솔로에서는 그림이 화면을 꽉 채워 크지만 듀엣에서는
+   루프 영상의 위 여백(약 7%) 때문에 루미보다 작아 보였다.
+   → 같은 방식(scale · 아래 기준)으로 두 사람도 1.15 / 듀엣 1.09 로 맞춘다.
+      transform-origin 50% 100% 라 발끝 바닥선은 그대로 유지된다. */
+img[src*="/roa2"], video[src*="/roa2-loop"], video[src*="/roa2."],
+.duet-slot[data-id="roa2"] img, .duet-slot[data-id="roa2"] video {
+  scale: calc(var(--dlz, 1) * 1.15);
+  transform-origin: 50% 100%;
+}
+/* 나나세 — 듀엣에서만 루미와 눈높이를 맞춘다 (솔로는 지금 크기가 맞다) */
+.duet-slot[data-id="nagi"] img, .duet-slot[data-id="nagi"] video {
+  scale: calc(var(--dlz, 1) * 1.09);
+  transform-origin: 50% 100%;
+}
+/* 아리 완전 가까이 — 1.15 로 커진 만큼 머리가 위로 솟지 않게 조금 내린다 */
+#rapRoot #rapWorld .pf-stage[data-ch="roa2"][data-cam="close2"],
+.pf-stage.pf-band[data-ch="roa2"][data-cam="close2"] {
+  --c2: 3.4;
+  --c2-head: -13%;
+  --head-y: 0%;
+}
+
+/* --------------------------------- ④ 스튜디오 꾸미기 — 홈 버튼 옆 흰 동그라미 제거 */
+#profRoot .prof-top .rap-ttl b > .yh-ico,
+#profRoot .prof-top .rap-ttl > b > span.yh-ico {
+  display: none !important;
+}

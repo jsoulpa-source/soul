@@ -1,0 +1,184 @@
+/* ==========================================================================
+   연호 스튜디오 v9.04 · 🎶 데일리 음정 5번 = 멜리즈마 (속도 3단계)
+   · .mel904-spd  : 🐢 천천히 · 🚶 중간 · 🐇 빠르게(잠금/해금)
+   · .mel904-tier : 오늘의 패턴 난이도 + 이름
+   · .mel904-pv   : 답한 뒤 보기 다시 듣기 + 화음 5단계 따라 부르기
+   다크모드 기본 · 아이보리/그래피티(밝은) 모드에서도 읽히게
+   ========================================================================== */
+
+.qz-mel904 .mel904-tier{
+  display:flex; align-items:center; gap:8px; margin:2px 0 10px;
+}
+.qz-mel904 .mel904-tier > span{
+  flex:none; font-size:11px; font-weight:800; letter-spacing:.02em;
+  padding:4px 9px; border-radius:999px;
+  color:#1b1030; background:linear-gradient(160deg,#f7e3a6,#e7c266);
+}
+.qz-mel904 .mel904-tier > b{
+  font-size:13px; font-weight:700; color:#efe7ff; letter-spacing:.01em;
+}
+
+/* ---------------- 속도 3단계 ---------------- */
+.mel904-spd{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 6px;
+}
+.mel904-chip{
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:9px 4px 8px; border-radius:14px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  color:#e7dcff; font-family:inherit; line-height:1.2;
+  transition:border-color .15s, background .15s, transform .12s;
+}
+.mel904-chip:active{transform:scale(.98)}
+.mel904-chip em{font-style:normal; font-size:16px; line-height:1}
+.mel904-chip b{font-size:12px; font-weight:700}
+.mel904-chip small{font-size:10px; font-weight:700; color:#a99cc9; letter-spacing:.02em}
+.mel904-chip.on small{color:#6b5a8f}
+.mel904-chip.on{
+  border-color:rgba(242,212,136,.75);
+  background:linear-gradient(165deg, rgba(242,212,136,.24), rgba(185,140,255,.14));
+  box-shadow:0 0 0 1px rgba(242,212,136,.35) inset;
+}
+.mel904-chip.lock{opacity:.62}
+.mel904-chip .mel904-lock{
+  position:absolute; top:4px; right:6px; font-size:10px; font-style:normal;
+}
+.mel904-spdn{
+  margin:0 0 10px; font-size:11.5px; line-height:1.45; color:#b9abdc; text-align:center;
+}
+.mel904-spdn b{color:#f2d488}
+
+/* ---------------- 답한 뒤 보기 다시 듣기 ---------------- */
+.mel904-pv{
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  margin-top:12px; padding-top:10px; border-top:1px dashed rgba(255,255,255,.14);
+}
+.mel904-pv[hidden]{display:none !important}
+.mel904-pvt{font-size:11.5px; color:#b9abdc; margin-right:2px}
+.mel904-pvb{
+  padding:6px 10px; border-radius:11px; cursor:pointer; font-family:inherit;
+  font-size:12px; font-weight:700; color:#eadfff;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.05);
+}
+.mel904-pvb:active{transform:scale(.97)}
+.mel904-follow{
+  display:block; width:100%; margin:10px 0 2px; padding:10px 13px; border-radius:13px; cursor:pointer;
+  font-family:inherit; font-size:12.5px; font-weight:800; color:#1b1030;
+  border:0; background:linear-gradient(160deg,#f7e3a6,#e0b955);
+}
+.mel904-follow:active{transform:scale(.98)}
+.mel904-follow[hidden]{display:none !important}
+
+/* ---------------- 밝은 모드 (아이보리·그래피티) ---------------- */
+html[data-cm="ivory"] .qz-mel904 .mel904-tier > b,
+html[data-cm="terracotta"] .qz-mel904 .mel904-tier > b,
+html[data-cm="orange"] .qz-mel904 .mel904-tier > b,
+html[data-cm="graffiti"] .qz-mel904 .mel904-tier > b{color:#3b2a63}
+html[data-cm="ivory"] .mel904-chip,
+html[data-cm="terracotta"] .mel904-chip,
+html[data-cm="orange"] .mel904-chip,
+html[data-cm="graffiti"] .mel904-chip{
+  color:#3b2a63; border-color:rgba(70,40,130,.18); background:#fff;
+}
+html[data-cm="ivory"] .mel904-chip.on,
+html[data-cm="terracotta"] .mel904-chip.on,
+html[data-cm="orange"] .mel904-chip.on,
+html[data-cm="graffiti"] .mel904-chip.on{
+  border-color:#d9ae4a; background:linear-gradient(165deg,#fff6dd,#f5e6bd);
+  box-shadow:0 0 0 1px rgba(217,174,74,.45) inset;
+}
+html[data-cm="ivory"] .mel904-spdn,
+html[data-cm="terracotta"] .mel904-spdn,
+html[data-cm="orange"] .mel904-spdn,
+html[data-cm="graffiti"] .mel904-spdn{color:#6b5b8f}
+html[data-cm="ivory"] .mel904-spdn b,
+html[data-cm="graffiti"] .mel904-spdn b{color:#a1762a}
+html[data-cm="ivory"] .mel904-pvt,
+html[data-cm="graffiti"] .mel904-pvt{color:#6b5b8f}
+html[data-cm="ivory"] .mel904-pvb,
+html[data-cm="terracotta"] .mel904-pvb,
+html[data-cm="orange"] .mel904-pvb,
+html[data-cm="graffiti"] .mel904-pvb{
+  color:#3b2a63; border-color:rgba(70,40,130,.2); background:#fff;
+}
+html[data-cm="ivory"] .mel904-pv,
+html[data-cm="graffiti"] .mel904-pv{border-top-color:rgba(70,40,130,.16)}
+
+/* 폴드(673px)·작은 화면: 칩 높이를 줄여 보기 4개가 한 화면에 남게 */
+@media (max-height:760px){
+  .mel904-chip{padding:7px 3px 6px; border-radius:12px}
+  .mel904-chip em{font-size:14px}
+  .mel904-chip b{font-size:11px}
+  .mel904-spdn{font-size:11px; margin-bottom:6px}
+  .mel904-pv{margin-top:8px; padding-top:8px}
+}
+
+
+/* ---------------- 해설 카드(.qfb · 크림 종이) 안에 붙을 때 ---------------- */
+.qfb .mel904-pv{
+  margin-top:14px; padding-top:12px; border-top:1px dashed rgba(120,90,60,.28);
+}
+.qfb .mel904-pvt{color:#7a6647}
+.qfb .mel904-pvb{
+  color:#4a3618; border-color:rgba(120,90,60,.3); background:#fffaea;
+}
+.qfb .mel904-pvb:active{background:#fdf1d5}
+.qfb .mel904-follow{margin-top:12px}
+
+/* ==========================================================================
+   v9.04 b — 📚 플레이어 「곡 고르기」 최근 연습한 곡 · 컬러 모드 6종 가독성
+   · 증상: 제목은 고정 보라(#5b21b6), 목록 카드는 흰 카드 + 테마의 밝은 글자(--ink)
+     → 에메랄드·코냑·미드나잇·그래피티에서 제목이 배경에 묻히고 곡 제목이 안 읽힘
+   · 고침: 카드·글자를 테마 토큰(--sg-*)으로. 밝은 모드(테라코타·아이보리)는
+     토큰이 이미 밝은 카드/진한 글자라 그대로 선명하다
+   ========================================================================== */
+html[data-cm] .recent,
+html[data-cm] #recentBlock{
+  background: var(--sg-card2, #241b4b) !important;
+  border-color: var(--sg-line, rgba(255,255,255,.14)) !important;
+}
+html[data-cm] .rhead{ color: var(--sg-ink, #f5efff) !important }
+html[data-cm] .rhead .rcount{ color: var(--sg-mut, #c8bdea) !important }
+html[data-cm] .rchev{ color: var(--sg-mut, #c8bdea) !important }
+html[data-cm] .ritem{
+  background: var(--sg-card, #191338) !important;
+  border-color: var(--sg-line2, rgba(255,255,255,.12)) !important;
+}
+html[data-cm] .ritem:hover{
+  background: var(--sg-card2, #2a2152) !important;
+  border-color: var(--sg-line, rgba(242,212,136,.34)) !important;
+}
+html[data-cm] .ritem .rt b{ color: var(--sg-ink, #f5efff) !important }
+html[data-cm] .ritem .rt span{ color: var(--sg-mut, #c8bdea) !important }
+html[data-cm] .ritem .rnone{ color: var(--sg-dim, #9d90c4) !important }
+html[data-cm] .rencempty{ color: var(--sg-mut, #c8bdea) !important }
+html[data-cm] .rdel{
+  background: var(--sg-soft, rgba(255,255,255,.07)) !important;
+  border-color: var(--sg-line2, rgba(255,255,255,.12)) !important;
+  color: var(--sg-acc2, #ff9ecb) !important;
+}
+html[data-cm] .rdel:hover{ background: var(--sg-card2, #241b4b) !important }
+/* 곡 고르기 화면의 작은 안내문도 테마 글자색으로 */
+html[data-cm] .pastnote{ color: var(--sg-mut, #c8bdea) !important }
+html[data-cm] .pastnote.warn{ color: var(--sg-acc2, #ff9ecb) !important }
+html[data-cm] .pastnote.ok{ color: var(--sg-good, #8ee0ad) !important }
+
+/* 곡 고르기 화면의 작은 글씨·붙여넣기 버튼도 테마 토큰으로 (보라 글씨가 초록/주황 배경에 묻히던 것) */
+html[data-cm] .hint{ color: var(--sg-mut, #c8bdea) !important }
+html[data-cm] .pastebtn{
+  color: var(--sg-ink, #f5efff) !important;
+  background: var(--sg-card2, #241b4b) !important;
+  border-color: var(--sg-line2, rgba(255,255,255,.12)) !important;
+}
+html[data-cm] .pastebtn:hover{
+  background: var(--sg-card, #191338) !important;
+  border-color: var(--sg-line, rgba(242,212,136,.34)) !important;
+}
+html[data-cm] .pastebtn span{ color: var(--sg-mut, #c8bdea) !important }
+/* 위 규칙보다 구체적인 기존 규칙(html[data-theme="cm"] .app .hint · .app #page2 .card .hint)까지 덮는다 */
+html[data-theme="cm"][data-cm] .app .hint,
+html[data-theme="cm"][data-cm] .app #page2 .card .hint,
+html[data-theme="cm"][data-cm] .app #page1 .card .hint,
+html[data-theme="cm"][data-cm] #page1 .hint{ color: var(--sg-mut, #c8bdea) !important }

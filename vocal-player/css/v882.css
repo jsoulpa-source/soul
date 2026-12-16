@@ -1,0 +1,318 @@
+/* ==========================================================================
+   연호 스튜디오 v8.82
+   --------------------------------------------------------------------------
+   ① 아이폰 감성 단색 '음각(deboss)·양각(emboss)' SVG 아이콘 — 이모지 대체
+   ② 설정(옵션) 시트 — 소리·화면·축하·정보
+   ③ 고득점(80~85%↑) 축하 폭죽·팡파레
+   ④ 홈 「내 곡」 빈 상태 미니 안내 · 「스튜디오 꾸미기」 아이콘
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- ① 아이콘 */
+:root{
+  --yhi-hi: rgba(255,255,255,.92);   /* 양각 하이라이트 */
+  --yhi-lo: rgba(28,16,52,.42);      /* 양각 그림자 */
+  --yhi-ink: currentColor;
+}
+html[data-theme="vip"]{
+  --yhi-hi: rgba(255,255,255,.26);
+  --yhi-lo: rgba(0,0,0,.72);
+}
+
+.yh-ico{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:1.08em; height:1.08em; flex:none; vertical-align:-.16em;
+  color:inherit; line-height:1;
+}
+.yh-ico > svg{width:100%; height:100%; display:block; overflow:visible}
+.yh-ico > svg path,
+.yh-ico > svg circle,
+.yh-ico > svg rect,
+.yh-ico > svg line,
+.yh-ico > svg polyline,
+.yh-ico > svg ellipse{vector-effect:non-scaling-stroke}
+/* 양각 — 빛이 위에서: 아래쪽에 밝은 테, 위쪽에 어두운 테 */
+.yh-ico.e > svg{filter:drop-shadow(0 .75px 0 var(--yhi-hi)) drop-shadow(0 -.75px 0 var(--yhi-lo))}
+/* 음각 — 눌려 들어간 느낌: 위쪽에 밝은 테, 아래쪽에 어두운 테 */
+.yh-ico.d > svg{filter:drop-shadow(0 -.75px 0 var(--yhi-hi)) drop-shadow(0 .75px 0 var(--yhi-lo))}
+.yh-ico.lg{width:1.45em; height:1.45em}
+.yh-ico.btn{width:15px; height:15px}
+.yh-ico + b, .yh-ico + span, b + .yh-ico, span + .yh-ico{margin-left:2px}
+.yh-set-btn > .yh-ico{width:16px; height:16px; vertical-align:0}
+
+/* 몸통이 눌린 버튼 — 아이콘만 있는 톱니바퀴 */
+.topctl .yh-set-btn{
+  width:30px; height:30px; min-height:0; padding:0; border-radius:11px;
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  border:1px solid rgba(150,130,200,.34);
+  background:linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.02));
+  color:inherit;
+  box-shadow:inset 0 1px 0 var(--yhi-hi), inset 0 -1px 0 var(--yhi-lo), 0 6px 14px -12px #000;
+}
+html[data-theme="light"] .topctl .yh-set-btn,
+html[data-theme="paper"] .topctl .yh-set-btn{border-color:rgba(120,96,170,.26); background:linear-gradient(160deg,#fff,#efe8fb)}
+.topctl .yh-set-btn:active{transform:scale(.94)}
+.topctl .yh-set-btn.on{color:#a97bff}
+.prof-set-btn{
+  width:34px; height:34px; min-height:0; padding:0; border-radius:12px; flex:none;
+  display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid rgba(160,140,205,.34); background:rgba(255,255,255,.10); color:inherit;
+  box-shadow:inset 0 1px 0 var(--yhi-hi), inset 0 -1px 0 var(--yhi-lo);
+}
+.prof-set-btn > .yh-ico{width:17px; height:17px}
+
+/* --------------------------------------------------- ② 설정(옵션) 시트 */
+.yh-set-bd{
+  position:fixed; inset:0; z-index:9200; display:flex; align-items:flex-end; justify-content:center;
+  background:rgba(9,4,20,.52); -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
+  padding:0;
+}
+.yh-set-bd[hidden]{display:none !important}
+.yh-set{
+  width:100%; max-width:520px; max-height:88dvh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  border-radius:24px 24px 0 0; padding:6px 15px calc(18px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#fffdf8,#f5f0e6);
+  border-top:1px solid rgba(255,255,255,.7);
+  box-shadow:0 -22px 60px -30px #000;
+  color:#2a1f42; font-family:inherit;
+  animation:yhSetIn .3s cubic-bezier(.2,.85,.2,1) both;
+}
+html[data-theme="vip"] .yh-set{
+  background:linear-gradient(180deg,#1b1533,#130e25);
+  border-top:1px solid rgba(180,150,255,.16); color:#f0e9ff;
+}
+@media (min-width:720px){
+  .yh-set-bd{align-items:center}
+  .yh-set{border-radius:26px; border:1px solid rgba(180,150,255,.16); max-height:84dvh; padding-bottom:16px}
+}
+@keyframes yhSetIn{from{opacity:0; transform:translateY(28px)} to{opacity:1; transform:none}}
+
+.yh-set-grab{width:42px; height:4px; border-radius:99px; margin:6px auto 2px; background:rgba(120,100,160,.34)}
+html[data-theme="vip"] .yh-set-grab{background:rgba(200,180,255,.22)}
+
+.yh-set-hd{display:flex; align-items:center; gap:9px; padding:9px 3px 6px}
+.yh-set-hd .yh-ico{width:19px; height:19px; color:#7c5bd0}
+html[data-theme="vip"] .yh-set-hd .yh-ico{color:#c9a44e}
+.yh-set-hd b{font-size:16px; font-weight:900; letter-spacing:-.03em}
+.yh-set-hd span{font-size:10.5px; font-weight:700; color:#8a7ba6; margin-left:auto; letter-spacing:-.01em}
+html[data-theme="vip"] .yh-set-hd span{color:#a99ccb}
+.yh-set-x{
+  width:30px; height:30px; min-height:0; padding:0; border-radius:50%; border:1px solid rgba(120,100,160,.26);
+  background:rgba(255,255,255,.6); color:#5b4a7d; display:inline-flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:900; font-family:inherit; flex:none;
+}
+html[data-theme="vip"] .yh-set-x{background:rgba(255,255,255,.06); border-color:rgba(180,150,255,.2); color:#d9ceff}
+
+.yh-set-sec{margin-top:12px}
+.yh-set-sec > h3{
+  margin:0 0 4px 4px; font-size:10px; font-weight:900; letter-spacing:.10em;
+  color:#9384ad; text-transform:uppercase;
+}
+html[data-theme="vip"] .yh-set-sec > h3{color:#9c8ec4}
+.yh-set-box{
+  border-radius:16px; overflow:hidden;
+  background:rgba(255,255,255,.72); border:1px solid rgba(120,96,170,.14);
+  box-shadow:0 10px 22px -22px #1c1030, inset 0 1px 0 rgba(255,255,255,.9);
+}
+html[data-theme="vip"] .yh-set-box{
+  background:linear-gradient(180deg,#221a3d,#1b1433); border-color:rgba(180,150,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.yh-row{display:flex; align-items:center; gap:10px; padding:11px 12px; border-bottom:1px solid rgba(120,96,170,.12)}
+.yh-row:last-child{border-bottom:0}
+.yh-row-k{flex:1; min-width:0; text-align:left}
+.yh-row-k b{display:block; font-size:13px; font-weight:900; letter-spacing:-.02em}
+.yh-row-k span{display:block; font-size:10px; font-weight:700; color:#8a7ba6; margin-top:3px; line-height:1.4; word-break:keep-all}
+html[data-theme="vip"] .yh-row-k span{color:#a294c6}
+.yh-row-k em{font-style:normal; font-weight:900; color:#6d28d9}
+html[data-theme="vip"] .yh-row-k em{color:#d3b6ff}
+
+/* iOS 스위치 */
+.yh-sw{
+  width:46px; height:27px; border-radius:99px; flex:none; position:relative; cursor:pointer;
+  border:1px solid rgba(90,70,130,.22); background:rgba(140,130,160,.28);
+  transition:background .18s ease, border-color .18s ease;
+  box-shadow:inset 0 1px 3px rgba(40,20,70,.18);
+}
+.yh-sw > i{
+  position:absolute; top:2px; left:2px; width:21px; height:21px; border-radius:50%;
+  background:linear-gradient(180deg,#fff,#f2eef8);
+  box-shadow:0 1px 3px rgba(30,14,60,.34), inset 0 -1px 0 rgba(0,0,0,.05);
+  transition:left .18s cubic-bezier(.3,1.4,.4,1);
+}
+.yh-sw[aria-pressed="true"]{background:linear-gradient(160deg,#a97bff,#7c3aed); border-color:#8b5cf6}
+.yh-sw[aria-pressed="true"] > i{left:21px}
+.yh-sw[aria-disabled="true"]{opacity:.42}
+
+/* 세그먼트 */
+.yh-seg{display:inline-flex; gap:2px; padding:3px; border-radius:11px; flex:none; background:rgba(120,100,160,.16)}
+.yh-seg > button{
+  min-height:26px; padding:0 9px; border-radius:8px; border:0; cursor:pointer;
+  background:transparent; color:#6b5b8a; font-family:inherit; font-size:10.5px; font-weight:900;
+  letter-spacing:-.02em;
+}
+html[data-theme="vip"] .yh-seg > button{color:#b7a9de}
+.yh-seg > button.on{
+  color:#2a1c05; background:linear-gradient(160deg,#f7e6bd,#dfbc72);
+  box-shadow:0 3px 8px -6px #000, inset 0 1px 0 rgba(255,255,255,.7);
+}
+html[data-theme="vip"] .yh-seg > button.on{background:linear-gradient(160deg,#e2c078,#b98f45); color:#20160a}
+
+.yh-row.act{justify-content:space-between}
+.yh-mini{
+  min-height:30px; padding:0 12px; border-radius:10px; cursor:pointer; flex:none;
+  border:1px solid rgba(120,96,170,.26); background:rgba(255,255,255,.8); color:#5b21b6;
+  font-family:inherit; font-size:11px; font-weight:900; letter-spacing:-.02em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.yh-mini:active{transform:scale(.97)}
+html[data-theme="vip"] .yh-mini{background:rgba(255,255,255,.06); border-color:rgba(180,150,255,.24); color:#dccdff}
+.yh-set-foot{
+  margin:14px 2px 0; font-size:9.5px; font-weight:700; line-height:1.6; color:#9384ad; text-align:center;
+  word-break:keep-all;
+}
+html[data-theme="vip"] .yh-set-foot{color:#8f83b3}
+
+/* --------------------------------------- ④ 홈 「내 곡」 빈 상태 미니 안내 */
+.yh882-empty{
+  position:absolute; left:7px; bottom:42px; z-index:14;
+  width:min(252px, calc(100% - 18px)); padding:11px 12px 12px;
+  border-radius:17px; border:1px solid rgba(255,255,255,.2);
+  background:rgba(13,7,26,.94); color:#f4eeff;
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  box-shadow:0 22px 44px -26px #000, inset 0 1px 0 rgba(255,255,255,.16);
+  animation:yh882In .22s cubic-bezier(.2,.9,.2,1) both;
+  text-align:left; font-family:inherit;
+}
+.yh882-empty::after{
+  content:''; position:absolute; left:20px; bottom:-6px; width:11px; height:11px;
+  background:rgba(13,7,26,.94); border-right:1px solid rgba(255,255,255,.18); border-bottom:1px solid rgba(255,255,255,.18);
+  transform:rotate(45deg); border-radius:0 0 3px 0;
+}
+.yh882-empty b{display:flex; align-items:center; gap:6px; font-size:12px; font-weight:900; letter-spacing:-.02em}
+.yh882-empty b .yh-ico{width:14px; height:14px; color:#f3d68f}
+.yh882-empty p{margin:5px 0 0; font-size:10.5px; font-weight:700; line-height:1.55; color:#c9bde6; word-break:keep-all}
+.yh882-empty p em{font-style:normal; color:#f3d68f; font-weight:900}
+.yh882-empty .go{
+  margin-top:9px; min-height:32px; width:100%; border-radius:11px; cursor:pointer;
+  border:1px solid rgba(243,214,143,.42);
+  background:linear-gradient(160deg, rgba(243,214,143,.22), rgba(201,164,78,.10));
+  color:#fbe9b8; font-family:inherit; font-size:11px; font-weight:900; letter-spacing:-.02em;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+}
+.yh882-empty .go .yh-ico{width:13px; height:13px}
+@keyframes yh882In{from{opacity:0; transform:translateY(7px) scale(.97)} to{opacity:1; transform:none}}
+.v862-bgm.empty{border-style:dashed; opacity:.92}
+.v862-bgm.empty .yh-ico{color:#f3d68f}
+
+/* 스튜디오 꾸미기 pill — 글자가 길어져도 무대 위에서 한 줄 */
+.home .hm-prof{max-width:calc(100% - 14px); white-space:nowrap}
+.home .hm-prof .yh-ico{width:13px; height:13px; color:#f3d68f}
+
+/* --------------------------------------- ③ 고득점 축하 폭죽 · 팡파레 */
+.yh882-cel{
+  position:fixed; inset:0; z-index:9500; pointer-events:none; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.yh882-cel[hidden]{display:none !important}
+.yh882-cel .cf{
+  position:absolute; top:-16px; width:7px; height:12px; border-radius:2px;
+  animation-name:yh882Fall; animation-timing-function:linear; animation-fill-mode:forwards;
+  will-change:transform, opacity;
+}
+@keyframes yh882Fall{
+  0%{transform:translate3d(0,0,0) rotate(0deg); opacity:0}
+  8%{opacity:1}
+  100%{transform:translate3d(var(--dx,0px), 108vh, 0) rotate(var(--rot,540deg)); opacity:1}
+}
+.yh882-cel .fw{
+  position:absolute; width:2px; height:2px; border-radius:50%;
+  animation:yh882Burst 1.05s cubic-bezier(.14,.72,.3,1) forwards;
+}
+.yh882-cel .fw > i{
+  position:absolute; left:0; top:0; width:var(--w,4px); height:2px; border-radius:2px;
+  background:var(--c,#f4d68f); transform:rotate(var(--a,0deg)) translateY(0);
+  box-shadow:0 0 9px 1px var(--c,#f4d68f);
+  animation:yh882Spark 1.1s cubic-bezier(.14,.72,.3,1) forwards;
+}
+/* 터질 때 가운데 번쩍임 */
+.yh882-cel .fw::after{
+  content:''; position:absolute; left:-26px; top:-26px; width:52px; height:52px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,246,220,.95), rgba(255,220,150,.35) 42%, transparent 68%);
+  animation:yh882Flash .5s ease-out forwards;
+}
+@keyframes yh882Flash{0%{transform:scale(.3); opacity:0} 18%{opacity:1} 100%{transform:scale(1.5); opacity:0}}
+@keyframes yh882Burst{0%{opacity:1} 70%{opacity:1} 100%{opacity:1}}
+@keyframes yh882Spark{
+  0%{transform:rotate(var(--a,0deg)) translateY(0) scale(.5); opacity:1}
+  60%{opacity:1}
+  100%{transform:rotate(var(--a,0deg)) translateY(calc(var(--r,70px) * -1)) scale(.25); opacity:0}
+}
+.yh882-card{
+  position:relative; z-index:2; min-width:196px; padding:17px 24px 15px;
+  border-radius:22px; text-align:center; color:#fdf6e3;
+  background:linear-gradient(165deg, rgba(38,23,66,.94), rgba(15,9,32,.96));
+  border:1px solid rgba(244,214,143,.5);
+  box-shadow:0 28px 64px -28px #000, 0 0 0 1px rgba(255,255,255,.05) inset,
+             inset 0 1px 0 rgba(255,255,255,.18);
+  animation:yh882Pop .52s cubic-bezier(.18,1.36,.32,1) both;
+}
+.yh882-card .k{
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  font-size:10px; font-weight:900; letter-spacing:.06em; color:#f3d68f; text-transform:uppercase;
+}
+.yh882-card .k .yh-ico{width:13px; height:13px}
+.yh882-card b{display:block; margin-top:3px; font-size:38px; font-weight:900; line-height:1.02; letter-spacing:-.05em;
+  background:linear-gradient(180deg,#fff6da,#e9c579 62%,#c9a44e);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.yh882-card b small{font-size:13px; -webkit-text-fill-color:#e9c579}
+.yh882-card .n{display:block; margin-top:2px; font-size:11px; font-weight:900; color:#efe6ff; letter-spacing:-.01em}
+.yh882-card .s{display:block; margin-top:5px; font-size:9.5px; font-weight:700; color:#b3a5d1}
+.yh882-card .rays{
+  position:absolute; inset:-34px; z-index:-1; border-radius:50%; pointer-events:none;
+  background:conic-gradient(from 0deg, rgba(244,214,143,.24), transparent 18%, rgba(196,162,255,.20) 34%, transparent 52%,
+    rgba(244,214,143,.18) 68%, transparent 84%, rgba(196,162,255,.16));
+  -webkit-mask-image:radial-gradient(circle, #000 26%, transparent 68%);
+  mask-image:radial-gradient(circle, #000 26%, transparent 68%);
+  animation:yh882Spin 5.4s linear infinite;
+}
+@keyframes yh882Spin{to{transform:rotate(360deg)}}
+@keyframes yh882Pop{
+  0%{opacity:0; transform:scale(.72) translateY(10px)}
+  62%{opacity:1; transform:scale(1.045)}
+  100%{opacity:1; transform:none}
+}
+.yh882-cel.out{animation:yh882Out .5s ease forwards}
+@keyframes yh882Out{to{opacity:0}}
+
+@media (prefers-reduced-motion: reduce){
+  .yh882-cel .cf, .yh882-cel .fw, .yh882-card .rays{animation:none !important; display:none}
+  .yh882-card{animation:none}
+}
+
+/* 홈 위쪽 왼쪽 「설정」 — 오른쪽 컬러 모드(.cm-entry)와 같은 결 */
+.home .yh-homeset{
+  position:absolute; top:-6px; left:0; z-index:6;
+  display:inline-flex; align-items:center; gap:6px; min-height:29px; padding:0 11px 0 9px;
+  border-radius:999px; cursor:pointer; font-family:inherit;
+  font-size:11px; font-weight:900; letter-spacing:-.02em;
+  color:#f2d488; background:rgba(28,21,56,.88); border:1px solid rgba(242,212,136,.42);
+  box-shadow:0 10px 22px -16px #000, inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.home .yh-homeset > .yh-ico{width:15px; height:15px; color:#f2d488}
+.home .yh-homeset:active{transform:scale(.97)}
+html[data-theme="light"] .home .yh-homeset,
+html[data-theme="paper"] .home .yh-homeset{
+  color:#5b21b6; background:rgba(255,255,255,.86); border-color:#e3d6fa;
+  box-shadow:0 8px 18px -14px rgba(60,30,120,.9), inset 0 1px 0 #fff;
+}
+html[data-theme="light"] .home .yh-homeset > .yh-ico,
+html[data-theme="paper"] .home .yh-homeset > .yh-ico{color:#7c3aed}
+@media (max-width:420px){
+  .home .yh-homeset{top:-4px; min-height:27px; padding:0 10px 0 8px; font-size:10px}
+  .home .yh-homeset > .yh-ico{width:14px; height:14px}
+}
+/* 색 점 아이콘은 테두리 없이 채움만 */
+.yh-ico.dot > svg{filter:none !important; stroke:none}
+.yh-ico.dot{width:.86em; height:.86em}

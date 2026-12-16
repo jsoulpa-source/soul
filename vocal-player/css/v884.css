@@ -1,0 +1,58 @@
+/* ==========================================================================
+   연호 스튜디오 v8.84 — 🎀 루미(구 이비) C안 · 캐릭터 여백/키 · 듀엣 '가까이' 중앙
+   (정현호 님 요청 · 2026-12-12)
+   ========================================================================== */
+
+/* ---------- ① 여백 있는 캐릭터의 화면 키 보정 (그림 안 여백은 그대로) ---------- */
+img[src*="/ebi"], img[src*="/lumi"],
+img[src*="/quokka"], img[src*="/snowquokka"],
+video[src*="/lumi-loop"], video[src*="/quokka-loop"],
+video[src*="/quokkaf-loop"], video[src*="/snowquokka-loop"],
+.duet-slot[data-id="ebi"] img, .duet-slot[data-id="ebi"] video,
+.duet-slot[data-id="quokka"] img, .duet-slot[data-id="quokka"] video,
+.duet-slot[data-id="quokkaf"] img, .duet-slot[data-id="quokkaf"] video,
+.duet-slot[data-id="snowquokka"] img, .duet-slot[data-id="snowquokka"] video{
+  scale: calc(var(--dlz, 1) * 1.15);
+  transform-origin: 50% 100%;
+}
+img[src*="/seal"], video[src*="/seal-loop"],
+.duet-slot[data-id="seal"] img, .duet-slot[data-id="seal"] video{
+  scale: calc(var(--dlz, 1) * 1.20);
+  transform-origin: 50% 100%;
+}
+
+/* ---------- ② 듀엣 '가까이' · '완전 가까이' — 두 사람을 가운데로 ---------- */
+.pf-stage.pf-band.duet-stage[data-cam="close"] .duet-slot,
+.pf-stage.pf-band.duet-stage[data-cam="close2"] .duet-slot{
+  left: 42% !important; width: 36% !important;
+}
+.pf-stage.pf-band.duet-stage[data-cam="close"] .duet-slot.duet-r,
+.pf-stage.pf-band.duet-stage[data-cam="close2"] .duet-slot.duet-r{ left: 58% !important }
+
+.pf-stage.pf-band.duet-stage.duet-wide[data-cam="close"] .duet-slot,
+.pf-stage.pf-band.duet-stage.duet-wide[data-cam="close2"] .duet-slot{
+  left: 43% !important; width: 42% !important;
+}
+.pf-stage.pf-band.duet-stage.duet-wide[data-cam="close"] .duet-slot.duet-r,
+.pf-stage.pf-band.duet-stage.duet-wide[data-cam="close2"] .duet-slot.duet-r{ left: 57% !important }
+
+@media (max-width:560px){
+  .pf-stage.pf-band.duet-stage[data-cam="close"] .duet-slot,
+  .pf-stage.pf-band.duet-stage[data-cam="close2"] .duet-slot{
+    left: 42% !important; width: 37% !important; bottom: -2% !important;
+  }
+  .pf-stage.pf-band.duet-stage[data-cam="close"] .duet-slot.duet-r,
+  .pf-stage.pf-band.duet-stage[data-cam="close2"] .duet-slot.duet-r{ left: 58% !important }
+}
+.dlv9-char.duet-on .duet-slot, .v9n-main.duet-on .duet-slot{ left: 34% !important }
+.dlv9-char.duet-on .duet-slot.duet-r, .v9n-main.duet-on .duet-slot.duet-r{ left: 66% !important }
+
+/* ---------- ③ 캐릭터 카드 — 깜빡임 없이 곧바로 ---------- */
+#chrPick.cpick-mask, #yhDuetPick.dpr-mask{
+  opacity: 1 !important;
+  transition: none !important;
+  background: rgba(8, 5, 18, .88) !important;
+}
+#chrPick .cpick-card{ transition: none !important; transform: none !important }
+#chrPick.cpick-mask{ -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px) }
+#yhDuetPick.dpr-mask{ -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px) }

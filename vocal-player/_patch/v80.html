@@ -1,0 +1,161 @@
+  <!-- ===================== v8.0 · 🥁 랩 박자 훈련소 ===================== -->
+  <section class="rap rfl" id="rapRoot" hidden aria-label="랩 박자 훈련소">
+    <div class="rap-top">
+      <button class="rap-pill" id="rapHomeBtn" type="button">🏠 홈</button>
+      <div class="rap-ttl"><b>🥁 랩 박자 훈련소</b><span id="rapSub">사전 레벨 테스트 · 22개 리듬 · 힙합 세계관</span></div>
+      <button class="rap-pill" id="rapProfBtn" type="button" data-rfl="profile">👤 프로필</button>
+    </div>
+
+    <div class="rap-body" id="rapBody">
+      <div class="rap-view" id="rapHome">
+        <div class="rfl-hero">
+          <span class="em" aria-hidden="true">🥁</span>
+          <div><b>정확한 박자 위에서 플로우가 나와요</b>
+            <span>비트 위에서 악보를 보고, 듣고, 따라 치기 — 민정 님의 「랩 박자 훈련소」</span></div>
+        </div>
+
+        <div class="rap-lv" id="rflLvCard"></div>
+
+        <div class="rfl-quick">
+          <button class="rfl-q" type="button" data-rfl="player"><em>🎵</em> 플레이어</button>
+          <button class="rfl-q" type="button" data-rfl="world"><em>🌍</em> 힙합 세계관</button>
+        </div>
+
+        <div class="rap-sec"><b>🎚️ 연습 속도</b><span id="rflBpmLbl">90 BPM</span></div>
+        <div class="rfl-bpm">
+          <button class="stp" type="button" data-rfl="bpmdown" aria-label="느리게">−</button>
+          <div class="val"><b id="rflBpmVal">90</b><small>BPM</small></div>
+          <button class="stp" type="button" data-rfl="bpmup" aria-label="빠르게">+</button>
+          <input type="range" id="rflBpmRange" min="60" max="150" step="1" value="90" aria-label="속도">
+        </div>
+
+        <button class="rfl-setbtn" type="button" data-rfl="settoggle" id="rflSetBtn" aria-expanded="false">
+          ⚙️ 연습 설정 <i>▾</i></button>
+        <div class="rfl-set" id="rflSet" hidden>
+          <div class="rfl-srow"><span class="lb">비트</span>
+            <div class="rfl-seg" id="rflBeatSeg">
+              <button type="button" data-rfl="beat" data-v="boombap">붐뱁</button>
+              <button type="button" data-rfl="beat" data-v="trap">트랩</button>
+              <button type="button" data-rfl="beat" data-v="lofi">로파이</button>
+              <button type="button" data-rfl="beat" data-v="none">끔</button>
+            </div>
+          </div>
+          <div class="rfl-srow"><span class="lb">가이드</span>
+            <div class="rfl-seg" id="rflGuideSeg">
+              <button type="button" data-rfl="guide" data-v="wood">우드</button>
+              <button type="button" data-rfl="guide" data-v="rim">림샷</button>
+              <button type="button" data-rfl="guide" data-v="pluck">플럭</button>
+            </div>
+          </div>
+          <div class="rfl-srow"><span class="lb">화면</span>
+            <div class="rfl-seg" id="rflScrollSeg">
+              <button type="button" data-rfl="scroll" data-v="fall">낙하</button>
+              <button type="button" data-rfl="scroll" data-v="flow">진행</button>
+            </div>
+          </div>
+          <div class="rfl-srow"><span class="lb">볼륨</span>
+            <input type="range" id="rflBeatVol" min="0" max="100" step="1" value="65" aria-label="비트 볼륨"
+              style="flex:1; min-width:0; accent-color:#7c3aed">
+          </div>
+          <div class="rfl-srow"><span class="lb">메트로놈</span>
+            <button class="rfl-toggle" type="button" id="rflClickBtn" data-rfl="click" aria-label="메트로놈"></button>
+          </div>
+          <div class="rfl-srow"><span class="lb">기기 보정</span>
+            <button class="rap-btn small" type="button" data-rfl="sync" style="flex:1">🎯 싱크 맞추기 <span id="rflSyncLbl"></span></button>
+          </div>
+        </div>
+
+        <div class="rap-sec"><b>🥁 연습</b>
+          <span id="rflProg">0 / 27 완료</span>
+          <div class="rfl-chips" id="rflChips">
+            <button type="button" data-rfl="filter" data-v="1" class="on">Lv1</button>
+            <button type="button" data-rfl="filter" data-v="2">Lv2</button>
+            <button type="button" data-rfl="filter" data-v="3">Lv3</button>
+            <button type="button" data-rfl="filter" data-v="0">전체</button>
+          </div>
+        </div>
+        <div id="rflList"></div>
+
+        <button class="rap-world" type="button" data-rfl="world">
+          <span class="em" aria-hidden="true">🌍</span>
+          <div><b>힙합 세계관</b>
+            <span>4대 요소 · 브롱크스 → 골든에라 → 트랩 → 한국 · 플로우·라임·레이백</span></div>
+          <span class="go">보기 →</span>
+        </button>
+        <button class="rap-world" type="button" data-rfl="legends" style="margin-top:6px">
+          <span class="em" aria-hidden="true">🎤</span>
+          <div><b>레전드 아티스트</b>
+            <span>나스 · 투팍 · BIG · 에미넴 · 켄드릭 … 타이거 JK · 빈지노 · 루피</span></div>
+          <span class="go">열기 →</span>
+        </button>
+
+        <p class="rfl-note">🇰🇷 한국어 랩 · 🇺🇸 English 랩 가사는 이 앱을 위해 새로 쓴 것이에요.<br>
+          래퍼 이름은 소개만 하고, 실제 곡 가사는 담지 않아요.</p>
+      </div>
+
+      <div class="rap-view" id="rapTest" hidden></div>
+      <div class="rap-view" id="rapWorld" hidden></div>
+    </div>
+
+    <!-- 재생 화면 -->
+    <div class="rfl-play" id="rflPlay" hidden aria-label="리듬 연습 재생">
+      <div class="rfl-pt">
+        <button class="ic" type="button" data-rfl="quit" aria-label="나가기">←</button>
+        <div class="rfl-pt-tx"><b id="rflPName">패턴</b><span id="rflPMeta">-</span></div>
+        <button class="ic" type="button" data-rfl="restart" aria-label="처음부터">↺</button>
+        <button class="ic" type="button" data-rfl="loop" id="rflLoopBtn" aria-label="반복">⟳</button>
+      </div>
+      <div class="rfl-pb">
+        <button class="stp" type="button" data-rfl="bpmdown" aria-label="느리게">−</button>
+        <div class="val"><b id="rflBpm2">90</b><small>BPM</small></div>
+        <button class="stp" type="button" data-rfl="bpmup" aria-label="빠르게">+</button>
+        <button class="rfl-ly" type="button" data-rfl="lyric" id="rflLyBtn">가사 KO</button>
+        <span class="rfl-phase" id="rflPhase">준비</span>
+      </div>
+      <div class="rfl-bars" id="rflBars"></div>
+      <div class="rfl-sh" id="rflStaffHead"></div>
+      <div class="rfl-no" id="rflNotation"></div>
+      <div class="rfl-lane" id="rflLane">
+        <div class="lnotes" id="rflLaneNotes"></div>
+        <div class="rfl-beats" id="rflBeats"><i></i><i></i><i></i><i></i></div>
+        <div class="rfl-num" id="rflCountNum"></div>
+        <div class="rfl-cd" id="rflCountDown"><span><b id="rflCdNum">3</b><i>따라 치기</i></span></div>
+        <div class="rfl-fx" id="rflFx"></div>
+      </div>
+      <div class="rfl-jline"></div>
+      <div class="rfl-pad" id="rflPad" role="button" tabindex="0" aria-label="박자 탭">
+        <span class="rfl-judge" id="rflJudge"></span>
+        <span>톡톡</span>
+        <span class="padl" id="rflPadLbl">박자에 맞춰 엄지로</span>
+      </div>
+    </div>
+
+    <!-- 결과 화면 -->
+    <div class="rfl-res" id="rflRes" hidden></div>
+
+    <!-- 싱크 맞추기 -->
+    <div class="rfl-sync" id="rflSync" hidden>
+      <div class="rfl-sync-h">
+        <div class="tx"><b>🎯 싱크 맞추기</b>
+          <span>이어폰·블루투스는 소리가 <b>늦게</b> 들려요. 얼마나 늦는지 재서 판정할 때 미리 당겨 줄게요.</span></div>
+        <button class="rap-pill" type="button" data-rfl="syncclose" aria-label="닫기">✕</button>
+      </div>
+      <div class="rfl-sync-big" id="rflSyncBig">준비! <b>1 · 2 · 3 · 4</b> 카운트 뒤 6번 똑똑
+        <small>아래 큰 버튼을 누르면 시작해요</small></div>
+      <div class="rfl-dots" id="rflSyncDots"></div>
+      <div class="rfl-off" id="rflSyncOff">지금 보정 <b>+0ms</b></div>
+      <div class="rfl-tapbig" id="rflSyncPad" role="button" tabindex="0" aria-label="싱크 탭">
+        <span id="rflSyncPadTx">탭</span><em id="rflSyncPadEm">카운트 뒤, 들리는 순간 눌러요</em></div>
+      <div class="row">
+        <button type="button" data-rfl="syncm10">−10ms</button>
+        <button type="button" data-rfl="syncp10">+10ms</button>
+        <button type="button" data-rfl="syncreset">초기화</button>
+      </div>
+      <button class="go" type="button" id="rflSyncGo" data-rfl="syncgo">▶ 카운트 · 6번 똑똑 시작</button>
+    </div>
+
+    <!-- 레전드 아티스트 팝업 -->
+    <div class="rfl-am" id="rflArt" hidden>
+      <div class="rfl-am-card" id="rflArtCard" role="dialog" aria-modal="true" aria-label="레전드 아티스트"></div>
+    </div>
+  </section>

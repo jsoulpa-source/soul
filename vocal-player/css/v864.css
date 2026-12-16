@@ -1,0 +1,297 @@
+/* ==========================================================================
+   v8.64 · CSS
+     ① 질감(가죽·신문지) 오버레이를 배경 최하단으로 → 캐릭터·모달이 그 위
+     ② 무대 캐릭터(로아·쿼카·눈쿼카 …)가 팔을 뻗어도 위·좌우가 잘리지 않게
+     ③ 🎢 비브라토 새 화면(① 음정 ② 속도 ③ 횟수 ④ 시범/따라 부르기) + 거의 풀 화면 팝업
+     ④ 🎼 작곡 체험 3. 리듬 단계 · 4. 멜로디 '내가 직접 부르기' 팝업
+     ⑤ 👤 내 프로필 — 실제 모션 영상
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   ① 질감 오버레이 — 배경 최하단(z-index:0).
+      화면 콘텐츠·무대·모달은 그 위로 올린다. (z-index 가 이미 있는 것은 건드리지 않는다)
+   -------------------------------------------------------------------------- */
+html[data-tex] body::after{ z-index:0 !important; }
+:where(#homeScreen,#profRoot,#dailyRoot,#produceRoot,#harmonyRoot,#rhythmRoot,#rapRoot,
+  #pitchRoot,#ptRoot,#playerRoot,#shopRoot,#comicRoot,#newsRoot,#dlV6,
+  .screen,.view,.rap,.pd,.hx,.pf-body,.prof-body,
+  #cmMask,#labm,#labw,#yhModal,#charModal,#hxFocus,.v864-pop,.v864-modal){
+  position:relative; z-index:1;
+}
+/* 캐릭터가 있는 무대는 질감 위에 확실히 */
+:where(.pf-stage,.hm-stagewin,.dlv9-stage,.chr-cell,.stage-wrap,.hm-stage,.pf-lead,.pf-fig,.pf-cast,
+  .pf-lead img,.pf-lead video,.pf-fig img,.pf-fig video,.hm-mascot,.chr-cell img,.chr-cell video,
+  .v864-motion,.v864-motion video){
+  z-index:2;
+}
+
+/* --------------------------------------------------------------------------
+   ② 무대 캐릭터 — 팔을 뻗어도 위·좌우가 잘리지 않게 (contain + 여유)
+   -------------------------------------------------------------------------- */
+.pf-lead{ left:0; right:0; width:100%; transform:none; height:86%; }
+.pf-lead img, .pf-lead video{
+  position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+  height:100%; width:auto; max-width:100%; max-height:100%;
+  object-fit:contain; object-position:50% 100%;
+}
+.home .hm-stagewin .pf-lead{ height:78%; bottom:3%; left:0; right:0; width:100%; transform:none; }
+.home .hm-stagewin .pf-lead img,
+.home .hm-stagewin .pf-lead video{
+  position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+  height:100%; width:auto; max-width:100%; max-height:100%; object-fit:contain; object-position:50% 100%; }
+.pf-fig img, .pf-fig video{ object-fit:contain; object-position:50% 100%; }
+/* 무대 자체도 위·좌우 여유를 조금 둔다 */
+.pf-stage{ padding-top:2px; }
+
+/* 데일리 화면 무대 캐릭터 */
+.dlv9-stage .pf-lead, .dlv9-stage .pf-cast{ overflow:visible; }
+
+/* --------------------------------------------------------------------------
+   ③ 비브라토 새 화면
+   -------------------------------------------------------------------------- */
+.v864-vib{ display:flex; flex-direction:column; gap:10px; }
+.v864-hero{ padding:13px 14px; border-radius:16px;
+  background:linear-gradient(150deg,#f6efff,#fdf7ff 60%,#fff6ea);
+  border:1px solid #e8dcfa; }
+.v864-hero{ word-break:keep-all }
+.v864-hero > b{ display:block; font-size:14px; font-weight:900; color:#4b3570; letter-spacing:-.02em; }
+.v864-hero > span{ display:block; margin-top:4px; font-size:11.5px; line-height:1.55; color:#7b6c96; font-weight:700; }
+.v864-step{ padding:11px 12px; border-radius:16px; background:#fffdfa; border:1px solid #efe6f8; }
+.v864-sh{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.v864-sh b{ font-size:12.5px; font-weight:900; color:#5a4480; }
+.v864-sh span{ font-size:10.5px; font-weight:800; color:#a094b8; }
+.v864-notes{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.v864-note{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  min-height:46px; border-radius:12px; border:1px solid #e6dbf7; background:#fff;
+  font-family:inherit; cursor:pointer; color:#4e3a72; }
+.v864-note b{ font-size:13px; font-weight:900; letter-spacing:-.01em; }
+.v864-note small{ font-size:9.5px; font-weight:800; color:#a99cc0; }
+.v864-note.on{ border-color:#8b5cf6; background:linear-gradient(160deg,#f3ecff,#efe3ff);
+  box-shadow:0 6px 14px -10px rgba(109,40,217,.7); }
+.v864-note.on small{ color:#6d28d9; }
+.v864-note.off{ opacity:.5; }
+.v864-sub{ margin-top:7px; font-size:10.5px; font-weight:800; color:#9a8cb4; line-height:1.5; }
+.v864-sub b{ color:#6d28d9; }
+.v864-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.v864-chip{ min-height:36px; padding:0 12px; border-radius:11px; border:1px solid #e6dbf7;
+  background:#fff; color:#5a4480; font-family:inherit; font-size:12px; font-weight:900; cursor:pointer; }
+.v864-chip.on{ border-color:#8b5cf6; background:linear-gradient(160deg,#f3ecff,#e9dbff); color:#5b21b6; }
+.v864-chip.big{ min-width:64px; min-height:42px; font-size:14px; }
+.v864-fine{ margin-top:9px; border-top:1px dashed #ebdff8; padding-top:7px; }
+.v864-fine summary{ font-size:10.5px; font-weight:900; color:#8b5cf6; cursor:pointer; }
+.v864-fine-row{ display:flex; align-items:center; gap:8px; margin-top:8px; }
+.v864-fine-row input[type=range]{ flex:1; accent-color:#8b5cf6; }
+.v864-fine-row .num{ font-size:11px; font-weight:900; color:#5a4480; min-width:56px; text-align:right; }
+.v864-fine-nudge{ display:flex; gap:6px; margin-top:7px; }
+.v864-fine-nudge button{ flex:1; min-height:32px; border-radius:9px; border:1px solid #e6dbf7;
+  background:#fff; color:#6d28d9; font-family:inherit; font-size:11.5px; font-weight:900; }
+.v864-go{ display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:stretch; }
+.v864-big{ min-height:52px; border-radius:14px; border:1px solid #e6dbf7; background:#fff;
+  color:#4b3570; font-family:inherit; font-size:14px; font-weight:900; cursor:pointer; }
+.v864-big.demo{ background:linear-gradient(160deg,#fff6e4,#ffeccb); border-color:#f0d9a8; color:#8a5a12; }
+.v864-big.pink{ background:linear-gradient(160deg,#ffeaf5,#ffd9ec); border-color:#f7c2de; color:#a3196b; }
+.v864-tx{ grid-column:1 / -1; font-size:10.5px; font-weight:800; color:#9a8cb4; line-height:1.5; }
+
+/* 거의 풀 화면 팝업 */
+.v864-pop{ position:fixed; inset:0; z-index:2147482000; display:none;
+  background:rgba(28,18,42,.55); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  align-items:center; justify-content:center; padding:2vh 2vw; }
+.v864-pop.on{ display:flex; }
+.v864-pop-in{ position:relative; width:96vw; height:94vh; max-width:520px;
+  border-radius:22px; background:linear-gradient(170deg,#fffdf9,#fbf6ff 55%,#f6f0ff);
+  box-shadow:0 30px 70px -30px rgba(30,10,60,.8); display:flex; flex-direction:column;
+  overflow:hidden; padding:12px 14px 14px; }
+.v864-pop-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.v864-pop-top b{ font-size:12px; font-weight:900; color:#6b4f9c; }
+.v864-x{ width:36px; height:36px; border-radius:50%; border:1px solid #e8dcfa; background:#fff;
+  color:#6b4f9c; font-size:15px; cursor:pointer; }
+.v864-pop-stage{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+.v864-pop-stage{ position:relative; }
+.v864-pop-stage::before{ content:''; position:absolute; left:50%; top:50%; width:min(74vw,300px); height:min(74vw,300px);
+  transform:translate(-50%,-50%); border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, rgba(196,164,247,.24), rgba(196,164,247,0) 68%);
+  border:2px dashed rgba(139,92,246,.18); }
+.v864-pop-big{ position:relative; font-size:clamp(22px,7.4vw,34px); font-weight:900; color:#4b2d7f; text-align:center;
+  letter-spacing:-.02em; line-height:1.25; word-break:keep-all; max-width:88%; }
+.v864-pop-big.pop{ animation:v864Pop .34s cubic-bezier(.2,.9,.3,1); }
+@keyframes v864Pop{ 0%{transform:scale(.82); opacity:.5} 60%{transform:scale(1.06)} 100%{transform:scale(1)} }
+.v864-pop-sub{ font-size:12px; font-weight:800; color:#8d7fae; text-align:center; line-height:1.5; }
+.v864-pop-dots{ display:flex; flex-wrap:wrap; gap:5px; justify-content:center; margin-top:6px; }
+.v864-pop-dots i{ width:14px; height:14px; border-radius:50%; background:#eae0f8; display:block; }
+.v864-pop-dots i.on{ background:#8b5cf6; transform:scale(1.18); }
+.v864-pop-dots i.done{ background:#c9b6f2; }
+.v864-pop-guide{ display:flex; align-items:center; gap:8px; padding:8px 4px 2px; }
+.v864-pop-guide span{ font-size:10.5px; font-weight:900; color:#7b6c96; white-space:nowrap; }
+.v864-pop-guide input[type=range]{ flex:1; accent-color:#db2777; }
+.v864-pop-guide em{ font-size:11px; font-weight:900; color:#a3196b; min-width:38px; text-align:right; }
+.v864-pop-mine{ padding:4px 0 2px; }
+.v864-pop-stop{ width:100%; min-height:42px; border-radius:12px; border:1px solid #f0c9dd;
+  background:#fff5fa; color:#a3196b; font-family:inherit; font-size:13px; font-weight:900; }
+.v864-report{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:2px 2px 8px; }
+.v864-report[hidden]{ display:none; }
+.v864-wow{ text-align:center; padding:6px 0 10px; }
+.v864-wow b{ display:block; font-size:20px; font-weight:900; color:#4b2d7f; }
+.v864-wow span{ display:block; margin-top:3px; font-size:11px; font-weight:800; color:#8d7fae; }
+.v864-score{ display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:10px; }
+.v864-sc{ padding:9px 4px; border-radius:14px; background:#fff; border:1px solid #efe6f8; text-align:center; }
+.v864-sc em{ display:block; font-size:18px; font-weight:900; color:#6d28d9; font-style:normal; }
+.v864-sc span{ display:block; margin-top:2px; font-size:9.5px; font-weight:800; color:#9a8cb4; }
+.v864-rc-h{ display:flex; align-items:center; justify-content:space-between; margin:10px 2px 6px; }
+.v864-rc-h b{ font-size:12px; font-weight:900; color:#5a4480; }
+.v864-rc-h em{ font-size:10px; font-weight:800; color:#a094b8; font-style:normal; }
+.v864-bs{ display:flex; flex-wrap:wrap; gap:5px; }
+.v864-b{ min-width:46px; padding:6px 7px; border-radius:10px; background:#fff; border:1px solid #eee4fa;
+  font-size:10px; font-weight:900; color:#8d7fae; text-align:center; }
+.v864-b b{ display:block; font-size:11px; color:#6b4f9c; }
+.v864-b.ok{ background:#eefaf2; border-color:#bfe9cd; color:#177a45; }
+.v864-b.slow{ background:#fff7e6; border-color:#f3dfae; color:#8a5a12; }
+.v864-b.fast{ background:#eef3ff; border-color:#c9d8f7; color:#2450a8; }
+.v864-b.miss{ background:#fdeef0; border-color:#f3c9d0; color:#a3243a; }
+.v864-facts{ margin-top:8px; }
+.v864-facts p{ font-size:11px; font-weight:800; color:#7b6c96; line-height:1.6; margin:2px 0; }
+.v864-facts b{ color:#4b2d7f; }
+.v864-caves{ display:flex; flex-direction:column; gap:5px; }
+.v864-cave{ display:grid; grid-template-columns:52px 1fr 44px 48px; align-items:center; gap:6px;
+  font-size:10.5px; font-weight:900; color:#6b4f9c; }
+.v864-cave i{ height:8px; border-radius:6px; background:#efe7fa; overflow:hidden; display:block; }
+.v864-cave i b{ display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#c4a4f7,#8b5cf6); }
+.v864-cave em{ font-style:normal; text-align:right; color:#4b2d7f; }
+.v864-cave s{ text-decoration:none; text-align:right; font-size:10px; }
+.v864-cave s.up{ color:#177a45; }
+.v864-cave s.down{ color:#a3243a; }
+.v864-cave-note{ margin-top:6px; font-size:10.5px; font-weight:800; color:#8d7fae; line-height:1.55; }
+.v864-again{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+.v864-spark{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.v864-spark i{ position:absolute; top:-10px; left:var(--x); width:5px; height:5px; border-radius:50%;
+  background:radial-gradient(circle,#ffe9a8,#f6c453 70%); opacity:0;
+  animation:v864Spark 1.6s ease-out var(--t) both; }
+@keyframes v864Spark{
+  0%{ opacity:0; transform:translateY(0) scale(.6) }
+  18%{ opacity:.95 }
+  100%{ opacity:0; transform:translateY(72vh) scale(1.1) }
+}
+
+/* --------------------------------------------------------------------------
+   ④ 작곡 체험 — 3. 리듬 단계 · 멜로디 팝업
+   -------------------------------------------------------------------------- */
+.v864-rhy-cat{ margin-bottom:10px; }
+.v864-rhy-h{ display:flex; align-items:center; gap:6px; margin:10px 2px 6px; }
+.v864-rhy-h b{ font-size:11.5px; font-weight:900; color:#5a4480; }
+.v864-rhy-h span{ font-size:10px; font-weight:800; color:#a094b8; }
+.v864-rhy-grid{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.v864-rhy{ display:flex; flex-direction:column; gap:2px; align-items:flex-start; padding:9px 10px;
+  border-radius:12px; border:1px solid #e6dbf7; background:#fff; text-align:left;
+  font-family:inherit; cursor:pointer; }
+.v864-rhy b{ font-size:12px; font-weight:900; color:#4b3570; }
+.v864-rhy small{ font-size:9.5px; font-weight:800; color:#a094b8; }
+.v864-rhy.on{ border-color:#8b5cf6; background:linear-gradient(160deg,#f3ecff,#efe3ff); }
+.v864-rhy.on b{ color:#5b21b6; }
+.v864-rhy-bar{ display:flex; align-items:center; justify-content:space-between; margin:10px 0 6px; }
+.v864-rhy-bar b{ font-size:11.5px; font-weight:900; color:#5a4480; }
+.v864-rhy-bar .v864-chip{ min-height:32px; font-size:11px; }
+.v864-bar-tabs{ display:flex; gap:6px; margin-bottom:6px; }
+.v864-bar-tabs button{ flex:1; min-height:32px; border-radius:10px; border:1px solid #e6dbf7;
+  background:#fff; font-family:inherit; font-size:11px; font-weight:900; color:#6b4f9c; }
+.v864-bar-tabs button.on{ background:#efe3ff; border-color:#8b5cf6; color:#5b21b6; }
+.v864-pop2{ position:fixed; inset:0; z-index:2147482000; display:none; align-items:center; justify-content:center;
+  background:rgba(28,18,42,.55); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); padding:2vh 2vw; }
+.v864-pop2.on{ display:flex; }
+.v864-pop2-in{ position:relative; width:96vw; height:92vh; max-width:520px; border-radius:22px;
+  background:linear-gradient(170deg,#fffdf9,#fbf6ff 55%,#f6f0ff); padding:13px 14px;
+  display:flex; flex-direction:column; overflow:hidden; box-shadow:0 30px 70px -30px rgba(30,10,60,.8); }
+.v864-pop2-big{ font-size:30px; font-weight:900; color:#4b2d7f; text-align:center; }
+.v864-pop2-big.pop{ animation:v864Pop .34s cubic-bezier(.2,.9,.3,1); }
+
+/* --------------------------------------------------------------------------
+   ⑤ 내 프로필 — 실제 모션 영상
+   -------------------------------------------------------------------------- */
+.v864-motion{ position:relative; display:block; width:100%; height:100%; overflow:hidden; border-radius:18px; }
+.v864-motion video, .v864-motion img{ display:block; width:100%; height:100%; object-fit:contain; }
+
+/* 최신 모션 캐릭터가 무대에서 질감에 덮이지 않게 (영상은 자기 레이어) */
+.pf-lead video, .pf-fig video, .v864-motion video{ isolation:isolate; }
+
+/* --------------------------------------------------------------------------
+   ⑥ 캐릭터 바꾸기(모달) 카드 — 대각선 격자·질감 비침 없이 깨끗하게
+      · 미선택: 은은한 민무늬(#FAF7F2) + 옅은 테두리
+      · 선택  : 연보라 그라데이션 + 굵은 보라 테두리 + 보라 그림자 + ✓ 배지
+   -------------------------------------------------------------------------- */
+.chr-cell, .pf-avs .av-i, .chr-cell .ci, .chr-cell::before, .chr-cell::after{
+  background-image:none !important;
+}
+.chr-cell{
+  background:#faf7f2 !important;
+  border:1px solid #eee6f6 !important;
+  box-shadow:none !important;
+}
+.chr-cell.on{
+  background:
+    radial-gradient(60% 46% at 50% 26%, rgba(255,246,214,.95), rgba(255,246,214,0) 62%),
+    radial-gradient(120% 90% at 50% 108%, rgba(167,139,250,.55), rgba(167,139,250,0) 70%),
+    linear-gradient(168deg,#fbf5ff,#eee1ff 58%,#f7efff) !important;
+  border:2px solid #8b5cf6 !important;
+  box-shadow:0 14px 26px -16px rgba(109,40,217,.6), 0 0 0 3px rgba(167,139,250,.18) !important;
+  animation:v864Spot 3.4s ease-in-out infinite;
+}
+@keyframes v864Spot{
+  0%,100%{ box-shadow:0 14px 26px -16px rgba(109,40,217,.6), 0 0 0 3px rgba(167,139,250,.14) }
+  50%{ box-shadow:0 16px 30px -16px rgba(109,40,217,.72), 0 0 0 5px rgba(242,212,136,.22) }
+}
+@media (prefers-reduced-motion:reduce){ .chr-cell.on{ animation:none } }
+.chr-cell .ci{ position:relative; }
+.chr-cell .ci video.v864-mv{ position:absolute; inset:auto 0 0 0; margin:0 auto; height:100%; width:auto; max-width:100%;
+  object-fit:contain; object-position:50% 100%; pointer-events:none; }
+/* 고른 카드 위에 은은한 빛 무늬 (가벼운 CSS만) */
+.chr-cell.on .ci::after{ content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(60% 50% at 50% 12%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%); }
+.chr-cell.on{ position:relative; }
+.chr-cell.on::after{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.42) 50%, rgba(255,255,255,0) 65%);
+  background-size:220% 100%; animation:v864Shimmer 4.6s ease-in-out infinite; }
+@keyframes v864Shimmer{ 0%{background-position:180% 0} 55%{background-position:-60% 0} 100%{background-position:-60% 0} }
+@media (prefers-reduced-motion:reduce){ .chr-cell.on::after{ display:none } }
+/* 프로필·미리보기 모션 영상 */
+.pf-lead video.v864-mv{ display:block; height:100%; width:auto; max-width:100%; max-height:100%;
+  object-fit:contain; object-position:50% 100%; }
+.pf-av video.v864-mv{ display:block; width:100%; height:100%; object-fit:contain; }
+.cpick-pic video.v864-pickvid{ display:block; width:100%; height:100%; object-fit:contain; object-position:50% 100%; }
+
+/* 기타 심화 연습으로 들어갔을 때 — 상단 '오늘 / 데일리 레슨' 표시 감춤 */
+body[data-yhcourse] #dailyRoot .rt-ttl,
+body[data-yhcourse] #dlV9StartOpen,
+body[data-yhcourse] #dlV9TabToday,
+body[data-yhcourse] #dlV9Start{ display:none !important; }
+.chr-cell .ck{
+  display:flex; align-items:center; justify-content:center;
+  width:18px; height:18px; border-radius:50%;
+  background:linear-gradient(150deg,#a78bfa,#7c3aed) !important;
+  color:#fff; font-size:10px; box-shadow:0 4px 8px -4px rgba(76,29,149,.6);
+}
+.chr-cell.on .ck{ opacity:1 }
+.chr-cell.on b{ color:#5b21b6 }
+.chr-cell .ci{ background:transparent !important }
+.pf-avs .av-i{ background:#faf7f2 !important }
+.pf-avs button{ background:#faf7f2 !important }
+.pf-avs button.on{ background:linear-gradient(160deg,#f6f0ff,#ece0ff) !important; border-color:#8b5cf6 !important }
+html[data-theme="vip"] .chr-cell{ background:#110b1b !important; border-color:#251b33 !important }
+html[data-theme="vip"] .chr-cell.on{ background:linear-gradient(165deg,#1b1030,#241440) !important; border-color:#8b5cf6 !important }
+html[data-theme="vip"] .pf-avs button{ background:#110b1b !important }
+/* 캐릭터 선택 창 자체도 질감이 비치지 않는 불투명 바탕 */
+#yhModalBody, .chr-modal, .chr-grid{ background-color:#fffdfa }
+html[data-theme="vip"] #yhModalBody, html[data-theme="vip"] .chr-modal, html[data-theme="vip"] .chr-grid{ background-color:#0f0a18 }
+
+/* --------------------------------------------------------------------------
+   ⑦ 무대 캐릭터가 팔을 뻗어도 위·좌우가 잘리지 않게 (데일리·홈 공통)
+   -------------------------------------------------------------------------- */
+.dlv9-char img, .dlv9-char .loopvid, .dlv9-char video{
+  max-width:100% !important;
+  object-fit:contain !important;
+  object-position:50% 100% !important;
+}
+.dlv9-char{ overflow:visible; }
+.dlv9-stage{ overflow:hidden; }
+#dlV9Stage .dlv9-char{ max-width:100%; }
+.stg-full .pf-lead img, .stg-full .pf-lead video{ max-width:100% !important; }
+
+/* v8.62 비브라토 카드(미5·솔5·도6 · 속도 4.0/5.5/6.6Hz)는 v8.64 새 화면으로 대체 — 숨긴다 */
+#v862VibCard, #v862VibMini{ display:none !important; }
