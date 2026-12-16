@@ -653,6 +653,159 @@ footer .copy{margin-top:18px;color:#5f5f74;font-size:12.5px}
   html{scroll-behavior:auto}
   .btn:hover{transform:none}
 }
+
+/* ===== REVIEWS · 수강생 후기 (2026-12-16) ===== */
+/* ===== REVIEWS · 수강생 후기 ===== */
+#reviews .rv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px;margin-top:18px}
+#reviews .rv-head-txt{max-width:44em}
+#reviews .rv-more-link{
+  flex:none;display:inline-flex;align-items:center;gap:7px;
+  font-size:14px;font-weight:700;color:var(--gold-2,#f2dcac);
+  border:1px solid var(--line-2,rgba(216,184,119,.30));border-radius:999px;
+  padding:10px 18px;background:rgba(216,184,119,.06);
+  transition:background .16s ease,border-color .16s ease;
+}
+#reviews .rv-more-link:hover{text-decoration:none;background:rgba(216,184,119,.14);border-color:var(--gold,#d8b877)}
+#reviews .rv-more-link .arw{transition:transform .16s ease}
+#reviews .rv-more-link:hover .arw{transform:translateX(3px)}
+
+/* 평점 띠 */
+#reviews .rv-strip{
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;
+  margin-top:26px;padding:16px 22px;
+  border:1px solid var(--line,rgba(216,184,119,.16));
+  border-left:3px solid var(--gold,#d8b877);
+  border-radius:14px;background:rgba(216,184,119,.045);
+}
+#reviews .rv-strip .rv-score{display:flex;align-items:baseline;gap:10px}
+#reviews .rv-strip .rv-score b{font-size:1.45rem;font-weight:800;color:var(--gold-2,#f2dcac);letter-spacing:-.03em;line-height:1}
+#reviews .rv-strip p{font-size:14.5px;color:var(--muted,#a9a7c0);line-height:1.6}
+#reviews .rv-strip p b{color:#e9e6dc;font-weight:700}
+#reviews .rv-strip .rv-sep{width:1px;height:16px;background:rgba(216,184,119,.28)}
+@media (max-width:640px){#reviews .rv-strip .rv-sep{display:none}}
+
+/* 별점 */
+#reviews .rv-stars{color:#f0c96b;letter-spacing:.10em;font-size:.92rem;line-height:1;white-space:nowrap}
+#reviews .rv-rate{font-size:13.5px;font-weight:800;color:var(--gold-2,#f2dcac)}
+
+/* 대표 후기 (전체 폭) */
+#reviews .rv-featured{
+  position:relative;display:grid;grid-template-columns:1.5fr .9fr;
+  gap:clamp(20px,3vw,38px);align-items:center;
+  margin:18px 0 0;padding:clamp(26px,3.4vw,42px);
+  border:1px solid var(--line-2,rgba(216,184,119,.30));border-radius:var(--radius,22px);
+  background:
+    radial-gradient(620px 300px at 100% -10%,rgba(216,184,119,.14),transparent 66%),
+    linear-gradient(165deg,#1a2138,#111729);
+  overflow:hidden;
+}
+#reviews .rv-featured::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(520px 240px at 0% 110%,rgba(150,120,230,.12),transparent 68%);
+}
+#reviews .rv-mark{
+  display:block;font-family:'Times New Roman',Georgia,serif;font-size:64px;line-height:.6;
+  color:var(--gold,#d8b877);opacity:.55;margin-bottom:6px;
+}
+#reviews .rv-quote{margin:0;padding:0}
+#reviews .rv-featured figcaption{margin:0}
+#reviews .rv-featured .rv-quote{position:relative;z-index:1}
+#reviews .rv-featured .rv-quote p{
+  font-size:clamp(1.02rem,1.9vw,1.16rem);line-height:1.88;color:#ece9e0;letter-spacing:-.01em;
+}
+#reviews .rv-featured .rv-quote p + p{margin-top:14px}
+#reviews .rv-pull{
+  font-weight:800;color:var(--gold-2,#f2dcac);
+  padding-left:16px;border-left:3px solid var(--gold,#d8b877);
+}
+#reviews .rv-id{
+  position:relative;z-index:1;
+  border:1px solid var(--line,rgba(216,184,119,.16));border-radius:16px;
+  background:rgba(11,13,26,.42);padding:22px 22px 20px;
+}
+#reviews .rv-id .rv-stars{margin-bottom:10px}
+#reviews .rv-name{font-size:15.5px;font-weight:800;color:#f4f2ec;letter-spacing:-.01em}
+#reviews .rv-name span{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--dim,#7e7d96);letter-spacing:0}
+#reviews .rv-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+#reviews .rv-tags li{
+  font-size:12px;font-weight:700;color:var(--gold-2,#f2dcac);
+  border:1px solid rgba(216,184,119,.26);border-radius:999px;padding:4px 10px;
+  background:rgba(216,184,119,.07);white-space:nowrap;
+}
+#reviews .rv-src{
+  display:inline-flex;align-items:center;gap:6px;margin-top:16px;
+  font-size:13px;font-weight:700;color:var(--gold,#d8b877);
+  border-bottom:1px solid rgba(216,184,119,.35);padding-bottom:2px;
+}
+#reviews .rv-src:hover{text-decoration:none;color:var(--gold-2,#f2dcac);border-color:var(--gold-2,#f2dcac)}
+@media (max-width:860px){
+  #reviews .rv-featured{grid-template-columns:1fr}
+}
+
+/* 후기 카드 그리드 */
+#reviews .rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+@media (max-width:980px){#reviews .rv-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:660px){#reviews .rv-grid{grid-template-columns:1fr}}
+
+#reviews .rv-card{
+  position:relative;display:flex;flex-direction:column;
+  border:1px solid var(--line,rgba(216,184,119,.16));border-radius:var(--radius,22px);
+  background:linear-gradient(165deg,rgba(24,30,53,.92),rgba(16,21,40,.92));
+  padding:24px 22px 20px;overflow:hidden;
+  transition:border-color .18s ease,transform .18s ease;
+}
+#reviews .rv-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(380px 180px at 90% -12%,rgba(216,184,119,.10),transparent 70%);
+}
+#reviews .rv-card:focus-within{border-color:var(--line-2,rgba(216,184,119,.30))}
+#reviews .rv-card:hover{border-color:var(--line-2,rgba(216,184,119,.30))}
+#reviews .rv-card-top{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+#reviews .rv-body{
+  position:relative;z-index:1;flex:1;
+  margin:14px 0 0;padding:0;border:0;
+  font-size:15.4px;line-height:1.82;color:#dcd9d0;letter-spacing:-.005em;
+  word-break:keep-all;
+}
+#reviews .rv-body::before{
+  content:"“";display:block;font-family:'Times New Roman',Georgia,serif;
+  font-size:30px;line-height:.4;color:var(--gold,#d8b877);opacity:.5;margin-bottom:8px;
+}
+#reviews .rv-card .rv-meta{margin-top:18px;padding-top:16px;border-top:1px solid rgba(216,184,119,.14);position:relative;z-index:1}
+#reviews .rv-card .rv-name{font-size:14.4px}
+#reviews .rv-card .rv-tags{margin-top:10px}
+#reviews .rv-card .rv-src{margin-top:12px;font-size:12.5px}
+
+/* 더 보기 카드 */
+#reviews a.rv-morecard{
+  justify-content:center;align-items:flex-start;gap:6px;
+  border-color:var(--line-2,rgba(216,184,119,.30));
+  background:
+    radial-gradient(420px 200px at 90% -10%,rgba(216,184,119,.16),transparent 70%),
+    linear-gradient(165deg,#1b2239,#111729);
+  color:var(--ink,#f4f2ec);
+  box-shadow:0 18px 40px -28px rgba(216,184,119,.7);
+}
+#reviews a.rv-morecard:hover{text-decoration:none;transform:translateY(-2px)}
+#reviews .rv-more-ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+  background:rgba(216,184,119,.10);border:1px solid rgba(216,184,119,.24);margin-bottom:12px;
+}
+#reviews a.rv-morecard b{font-size:1.06rem;font-weight:800;line-height:1.5;letter-spacing:-.02em}
+#reviews a.rv-morecard .rv-more-sub{margin-top:8px;font-size:13.4px;color:var(--muted,#a9a7c0);line-height:1.65}
+#reviews a.rv-morecard .rv-more-go{
+  margin-top:16px;font-size:13.5px;font-weight:800;color:var(--gold-2,#f2dcac);
+  display:inline-flex;align-items:center;gap:6px;
+  border-bottom:1px solid rgba(216,184,119,.4);padding-bottom:2px;
+}
+#reviews a.rv-morecard:hover .rv-more-go{gap:10px}
+
+/* 하단 안내 */
+#reviews .rv-note{margin-top:20px;font-size:12.5px;color:var(--dim,#7e7d96);line-height:1.75;text-align:center}
+@media (prefers-reduced-motion:reduce){
+  #reviews .rv-card,#reviews a.rv-morecard,#reviews .rv-more-link{transition:none}
+  #reviews a.rv-morecard:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -672,6 +825,7 @@ footer .copy{margin-top:18px;color:#5f5f74;font-size:12.5px}
       <a href="#lessons">수강 안내</a>
       <a href="#app">연습 앱</a>
       <a href="#faq">자주 묻는 질문</a>
+      <a href="#reviews">수강생 후기</a>
       <a class="nav-contact" href="#contact">상담·예약</a>
     </nav>
     <a class="nav-contact header-cta-m" href="#contact">상담·예약</a>
@@ -884,6 +1038,146 @@ footer .copy{margin-top:18px;color:#5f5f74;font-size:12.5px}
       </div>
     </div>
   </section>
+
+<!-- REVIEWS · 수강생 후기 -->
+<section class="block" id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <p class="sec-label">Reviews · 수강생 후기</p>
+
+    <div class="rv-head">
+      <div class="rv-head-txt">
+        <h2 class="sec-title" id="reviews-title">먼저 다닌 사람들이 남긴 말</h2>
+        <p class="sec-sub">상담 글보다 오래 남는 건, 수업을 듣고 나온 사람의 문장입니다. 네이버 블로그에 이틀에 한 번씩 올라오는 「오늘의 리뷰」에서 그대로 옮겼습니다.</p>
+      </div>
+      <a class="rv-more-link" href="https://blog.naver.com/shoutleader" target="_blank" rel="noopener">
+        블로그에서 후기 더 보기 <span class="arw" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="rv-strip">
+      <div class="rv-score">
+        <b>5.0</b>
+        <span class="rv-stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</span>
+      </div>
+      <span class="rv-sep" aria-hidden="true"></span>
+      <p><b>숨고 5.0점 만점</b> · 수강생 누적 리뷰 <b>770여 개</b></p>
+      <span class="rv-sep" aria-hidden="true"></span>
+      <p>네이버 블로그 「오늘의 리뷰」 <b>#1 ~ #49</b> 연재 중</p>
+    </div>
+
+    <!-- 대표 후기 -->
+    <figure class="rv-featured">
+      <blockquote class="rv-quote" cite="https://blog.naver.com/shoutleader/224489402635">
+        <span class="rv-mark" aria-hidden="true">“</span>
+        <p>실제로 첫 수업(무료)을 들었을 때, 무료에서는 나올 수 없는 퀄리티를 보장받았습니다. 노래 한 곡을 들어보시고, 어느 정도 실력인지, 취약점과 강점, 고쳐나가야 할 부분까지 둘러보시면서 체크하셨습니다. 거의 한 수업을 들은 기분이라 정말 뜻깊은 시간이었습니다.</p>
+        <p class="rv-pull">그래서 저는 바로 결제 때렸습니다.</p>
+      </blockquote>
+      <figcaption class="rv-id">
+        <span class="rv-stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</span>
+        <p class="rv-name">김**<span>네이버 리뷰 · 5.0 만점</span></p>
+        <a class="rv-src" href="https://blog.naver.com/shoutleader/224489402635" target="_blank" rel="noopener">오늘의 리뷰 #43 · 원문 보기 →</a>
+      </figcaption>
+    </figure>
+
+    <div class="rv-grid">
+      <article class="rv-card">
+        <div class="rv-card-top">
+          <span class="rv-stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</span>
+          <span class="rv-rate">5.0</span>
+        </div>
+        <blockquote class="rv-body" cite="https://blog.naver.com/shoutleader/224512936463">
+          가장 궁금하고 가장 간지러웠던 부분을 정확히 캐치 해주시는게 실력이 정말 좋으신분이다 라는 생각이 바로 들었습니다. 관심 있으시다면 상담 받아보시는걸 강추 합니다!
+        </blockquote>
+        <div class="rv-meta">
+          <p class="rv-name">박**<span>취미 · 30대 · 개인 레슨</span></p>
+          <ul class="rv-tags">
+            <li>경험과 노하우가 많아요</li>
+            <li>포인트를 잘 짚어줘요</li>
+          </ul>
+          <a class="rv-src" href="https://blog.naver.com/shoutleader/224512936463" target="_blank" rel="noopener">오늘의 리뷰 #49 · 원문 보기 →</a>
+        </div>
+      </article>
+
+      <article class="rv-card">
+        <div class="rv-card-top">
+          <span class="rv-stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</span>
+          <span class="rv-rate">5.0</span>
+        </div>
+        <blockquote class="rv-body" cite="https://blog.naver.com/shoutleader/224497319708">
+          성대결절로 목 상태가 많이 안 좋아져서 보컬레슨을 받게 되었어요. 제 목 상태에 맞춰서 무리하지 않고 올바르게 소리 내는 방법을 꼼꼼하게 알려주셔서 좋았습니다. … 성대결절이나 목소리 문제로 고민하시는 분들께 추천드립니다!
+        </blockquote>
+        <div class="rv-meta">
+          <p class="rv-name">박**<span>20대 · 개인 레슨 · 학원</span></p>
+          <ul class="rv-tags">
+            <li>기초부터 가르쳐줘요</li>
+            <li>포인트를 잘 짚어줘요</li>
+          </ul>
+          <a class="rv-src" href="https://blog.naver.com/shoutleader/224497319708" target="_blank" rel="noopener">오늘의 리뷰 #46 · 원문 보기 →</a>
+        </div>
+      </article>
+
+      <article class="rv-card">
+        <div class="rv-card-top">
+          <span class="rv-stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</span>
+          <span class="rv-rate">5.0</span>
+        </div>
+        <blockquote class="rv-body" cite="https://blog.naver.com/shoutleader/224503310424">
+          무엇보다 말로만 설명하시는 게 아니라 선생님께서 직접 같이 노래를 불러주시고 소리도 함께 내주시면서 알려주셔서 훨씬 이해가 잘 됐습니다. 어떻게 불러야 하는지 바로 귀로 들으면서 따라할 수 있어서 배우기 쉬웠고, 정말 잘 가르쳐주신다는 느낌을 받았습니다.
+        </blockquote>
+        <div class="rv-meta">
+          <p class="rv-name">구**<span>숨고 보컬 레슨 리뷰</span></p>
+          <ul class="rv-tags">
+            <li>응대가 친절해요</li>
+            <li>기초부터 가르쳐줘요</li>
+          </ul>
+          <a class="rv-src" href="https://blog.naver.com/shoutleader/224503310424" target="_blank" rel="noopener">오늘의 리뷰 #47 · 원문 보기 →</a>
+        </div>
+      </article>
+
+      <article class="rv-card">
+        <div class="rv-card-top">
+          <span class="rv-stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</span>
+          <span class="rv-rate">5.0</span>
+        </div>
+        <blockquote class="rv-body" cite="https://blog.naver.com/shoutleader/224494966786">
+          고음이 잘 안됐는데 고음을 내기 위한 기초 발성을 후레쉬까지 켜서 직접 목 안을 보여주시며 열정적으로 가르쳐 주셔서 완전 생 일반인인 제가 쉽게 이해할 수 있었습니다. 앞으로 배울 나날들이 기대가 됩니다.
+        </blockquote>
+        <div class="rv-meta">
+          <p class="rv-name">강**<span>취미 · 20대 · 개인 레슨</span></p>
+          <ul class="rv-tags">
+            <li>실력이 향상됐어요</li>
+            <li>포인트를 잘 짚어줘요</li>
+          </ul>
+          <a class="rv-src" href="https://blog.naver.com/shoutleader/224494966786" target="_blank" rel="noopener">오늘의 리뷰 #45 · 원문 보기 →</a>
+        </div>
+      </article>
+
+      <article class="rv-card">
+        <div class="rv-card-top">
+          <span class="rv-stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</span>
+          <span class="rv-rate">5.0</span>
+        </div>
+        <blockquote class="rv-body" cite="https://blog.naver.com/shoutleader/224505471966">
+          평소 노래방만 가면 목부터 아파서 제 발성에 무슨 문제가 있는지 궁금했는데, 첫 수업부터 제가 잘 못된 방식으로 소리를 내고 있다는 걸 알게 됐습니다. … 적어도 목을 혹사시키면서 노래하고 있었다는 건 확실히 알았습니다.
+        </blockquote>
+        <div class="rv-meta">
+          <p class="rv-name">숨고 수강생<span>이름 비공개 리뷰</span></p>
+          <a class="rv-src" href="https://blog.naver.com/shoutleader/224505471966" target="_blank" rel="noopener">오늘의 리뷰 #48 · 원문 보기 →</a>
+        </div>
+      </article>
+
+      <a class="rv-card rv-morecard" href="https://blog.naver.com/shoutleader" target="_blank" rel="noopener">
+        <span class="rv-more-ico" aria-hidden="true">💬</span>
+        <b>770여 개의 후기,<br>블로그에서 이어서 읽기</b>
+        <span class="rv-more-sub">수강생이 직접 남긴 리뷰 캡처를 「오늘의 리뷰」로 이틀에 한 번 올립니다.</span>
+        <span class="rv-more-go">네이버 블로그로 이동 <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+
+    <p class="rv-note">※ 후기는 수강생이 남긴 원문을 일부만(…) 그대로 옮겼습니다. 이름은 리뷰에 표시된 공개 표기(박**·김** 등)를 그대로 두었습니다.</p>
+  </div>
+</section>
+<!-- /REVIEWS -->
 
   <!-- LOCATION / CONTACT -->
   <section class="block" id="contact" aria-labelledby="contact-title">
