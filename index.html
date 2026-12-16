@@ -904,12 +904,15 @@ details.summary>p{padding:0 22px 20px}
   .header-tel .tel-ico{font-size:11px}
   .nav-contact{font-size:12.4px;padding:7px 11px}
   .tabbar{position:relative}
-  .tabbar::after{
-    content:"";position:absolute;right:0;top:0;bottom:0;width:24px;pointer-events:none;
-    background:linear-gradient(90deg,rgba(11,13,26,0),rgba(11,13,26,.96));
+  .tabbar-in{padding:7px 12px;gap:6px}
+  .tab{font-size:13px;padding:8px 9px}
+  .tab .tab-prefix{display:none}
+  @media (max-width:375px){
+    .tabbar::after{
+      content:"";position:absolute;right:0;top:0;bottom:0;width:20px;pointer-events:none;
+      background:linear-gradient(90deg,rgba(11,13,26,0),rgba(11,13,26,.96));
+    }
   }
-  .tabbar-in{padding:7px 14px;gap:6px}
-  .tab{font-size:13px;padding:8px 13px}
   .wrap{padding:0 16px}
 
   section#home.panel{padding:16px 0 12px}
@@ -1061,7 +1064,7 @@ details.summary>p{padding:0 22px 20px}
       <a class="tab" id="tab-strengths" href="#strengths" role="tab" aria-selected="false" aria-controls="strengths" tabindex="-1">강점</a>
       <a class="tab" id="tab-lessons" href="#lessons" role="tab" aria-selected="false" aria-controls="lessons" tabindex="-1">수강 안내</a>
       <a class="tab" id="tab-app" href="#app" role="tab" aria-selected="false" aria-controls="app" tabindex="-1">연습 앱</a>
-      <a class="tab" id="tab-reviews" href="#reviews" role="tab" aria-selected="false" aria-controls="reviews" tabindex="-1">수강생 후기</a>
+      <a class="tab" id="tab-reviews" href="#reviews" role="tab" aria-selected="false" aria-controls="reviews" tabindex="-1"><span class="tab-prefix">수강생 </span>후기</a>
       <a class="tab" id="tab-contact" href="#contact" role="tab" aria-selected="false" aria-controls="contact" tabindex="-1">상담·FAQ</a>
     </div>
   </div>
