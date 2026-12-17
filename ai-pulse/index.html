@@ -9,6 +9,7 @@
 <title>대 AI 시대에 당신 가게는 안녕하십니까? · 연호 스튜디오 AI 픽업 &amp; 팩트 진단</title>
 <meta name="description" content="AI가 우리 가게를 추천 후보에 올리려면 무엇이 필요한가 — 연호 스튜디오 실측 진단 리포트.">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -238,6 +239,97 @@ h2 .sym{color:var(--gold);font-size:15px}
 .foot{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line2);font-size:10.5px;color:var(--tx3);line-height:1.75}
 .foot b{color:var(--tx2)}
 
+/* ───────── v2 · radar & todo ───────── */
+.radar-card{border:1px solid var(--line);border-radius:18px;padding:12px 10px 10px;margin-bottom:16px;
+  background:radial-gradient(120% 100% at 50% 0%, #1f1a29 0%, #15131c 72%);overflow:hidden}
+.radar-head{display:flex;align-items:center;gap:7px;padding:0 4px 2px;font-size:11px;color:var(--tx2)}
+.radar-head .sym{color:var(--gold);font-size:13px;flex:0 0 auto}
+.radar-head b{margin-left:auto;font-size:9.5px;font-weight:500;letter-spacing:.03em;color:var(--tx3)}
+.radar{display:block;width:100%;max-width:340px;height:auto;margin:2px auto 0;overflow:visible}
+.radar text{font-family:inherit;letter-spacing:-.01em}
+.radar .grid{fill:none;stroke:rgba(255,255,255,.075);stroke-width:1}
+.radar .grid.mid{stroke:rgba(232,198,122,.34);stroke-dasharray:3 3}
+.radar .grid.out{stroke:rgba(232,198,122,.26)}
+.radar .axis{stroke:rgba(232,198,122,.16);stroke-width:1}
+.radar .scale{fill:var(--tx3);font-size:8px;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#171520;stroke-width:2.4px;stroke-linejoin:round}
+.radar .lbl{fill:var(--tx2);font-size:10.5px;font-weight:500}
+.radar .val{fill:var(--gold2);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.radar .val.weak{fill:var(--warn)}
+.radar-shape{transform-box:view-box;transform-origin:161px 148px;transform:scale(.08);opacity:0;
+  transition:transform .95s cubic-bezier(.3,.9,.3,1), opacity .45s ease}
+.radar-shape.in{transform:scale(1);opacity:1}
+.radar .area{fill:rgba(232,198,122,.16);stroke:var(--gold);stroke-width:1.8;stroke-linejoin:round;
+  filter:drop-shadow(0 0 6px rgba(232,198,122,.28))}
+.radar .pt{fill:#1b1823;stroke:var(--gold2);stroke-width:1.6}
+.radar-foot{display:flex;justify-content:center;gap:14px;padding:6px 4px 2px;font-size:9.5px;color:var(--tx3)}
+.radar-foot span{display:inline-flex;align-items:center;gap:5px}
+.radar-foot i{display:inline-block;width:14px;height:0;border-top:1.5px solid rgba(232,198,122,.45)}
+.radar-foot i.mid{border-top-style:dashed}
+.radar-foot i.out{border-top-color:rgba(232,198,122,.7)}
+
+/* todo v2 */
+.progress-card{border:1px solid var(--line);border-radius:16px;padding:13px 15px 14px;margin-bottom:12px;
+  background:radial-gradient(120% 120% at 50% 0%, #241e2e 0%, #16141d 72%)}
+.progress-top{display:flex;align-items:center;gap:8px;min-width:0}
+.progress-top>.sym{color:var(--gold);font-size:15px;flex:0 0 auto}
+.progress-title{font-size:10.5px;letter-spacing:.08em;color:var(--tx3);white-space:nowrap}
+.progress-sum{margin-left:auto;font-size:11.5px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.progress-sum b{color:var(--gold2);font-weight:700}
+.progress-sum .done-num{color:var(--ok);font-weight:700}
+.progress-track{height:5px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:10px;overflow:hidden}
+.progress-track i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,rgba(232,198,122,.6),var(--gold));transition:width .35s ease}
+
+.filter-row{display:flex;gap:6px;margin-bottom:4px}
+.fchip{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 3px;border-radius:11px;
+  border:1px solid var(--line2);font-size:10.5px;color:var(--tx2);background:rgba(255,255,255,.025);white-space:nowrap;transition:border-color .18s,background .18s,color .18s}
+.fchip .sym{font-size:12px;flex:0 0 auto}
+.fchip b{font-weight:600;color:var(--tx3);font-variant-numeric:tabular-nums;font-size:10px}
+.fchip.on{border-color:rgba(232,198,122,.42);color:var(--gold2);background:rgba(232,198,122,.09)}
+.fchip.on b{color:var(--gold2)}
+
+.tgroup{margin-bottom:2px}
+.tgroup-h{display:flex;align-items:center;gap:7px;margin:14px 2px 8px;font-size:11.5px;font-weight:650;color:var(--tx)}
+.tgroup-h>.sym{font-size:14px;color:var(--gold);flex:0 0 auto}
+.tgroup-h.self>.sym{color:#9fc7e8}
+.tgroup-h .n{font-size:10px;color:var(--tx3);font-weight:500;margin-left:auto;font-variant-numeric:tabular-nums}
+
+.todo{cursor:pointer;padding:12px 13px;margin-bottom:8px}
+.todo:active{background:linear-gradient(170deg,#221e2d,#191722)}
+.todo .t-body{min-width:0;flex:1 1 auto}
+.todo-t{overflow-wrap:anywhere;word-break:keep-all}
+.todo-m{overflow-wrap:anywhere;word-break:keep-all}
+.badge-row{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.tbadge{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:600;letter-spacing:.02em;
+  padding:3px 7px 3px 6px;border-radius:6px;border:1px solid transparent;line-height:1.2}
+.tbadge .sym{width:11px;height:11px;stroke-width:1.7}
+.tbadge.self{color:#a9cbe6;border-color:rgba(159,199,232,.3);background:rgba(159,199,232,.09)}
+.tbadge.ai{color:var(--gold2);border-color:rgba(232,198,122,.32);background:rgba(232,198,122,.1)}
+.todo.on .tbadge{opacity:.6}
+
+.prompt-wrap{margin-top:9px;padding:9px;border-radius:11px;border:1px solid rgba(232,198,122,.2);background:rgba(232,198,122,.045);cursor:default}
+.prompt-lbl{display:flex;align-items:center;gap:5px;font-size:9.5px;letter-spacing:.03em;color:var(--gold-dim);margin-bottom:6px}
+.prompt-lbl .sym{font-size:11px;flex:0 0 auto}
+.prompt-box{font-size:11px;line-height:1.62;color:var(--tx);white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;
+  user-select:text;-webkit-user-select:text;padding:8px 9px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid var(--line2);margin-bottom:8px}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;height:36px;border-radius:10px;
+  border:1px solid rgba(232,198,122,.34);background:linear-gradient(180deg,rgba(232,198,122,.16),rgba(232,198,122,.07));
+  color:var(--gold2);font-size:11.5px;font-weight:600;letter-spacing:.01em;transition:background .15s,border-color .15s,color .15s}
+.copy-btn:active{transform:translateY(1px)}
+.copy-btn .sym{font-size:13px;flex:0 0 auto}
+.copy-btn.copied{border-color:rgba(127,199,160,.5);color:#a9dcbe;background:rgba(127,199,160,.12)}
+.copy-btn.fail{border-color:rgba(217,128,128,.45);color:#eaa5a5;background:rgba(217,128,128,.1)}
+
+.done-toggle{width:100%;display:flex;align-items:center;gap:8px;padding:12px 14px;margin:16px 0 0;border-radius:13px;
+  border:1px solid var(--line);background:rgba(232,198,122,.05);color:var(--tx2);font-size:11.5px;text-align:left}
+.done-toggle>.sym.lead{color:var(--gold);font-size:14px;flex:0 0 auto}
+.done-toggle .cnt{color:var(--gold2);font-weight:700;font-variant-numeric:tabular-nums}
+.done-toggle>.chev{margin-left:auto;font-size:13px;color:var(--tx3);transition:transform .25s}
+.done-toggle[aria-expanded="true"]>.chev{transform:rotate(180deg);color:var(--gold)}
+.done-panel{display:none;padding-top:9px}
+.done-panel.open{display:block}
+.done-empty{font-size:11px;color:var(--tx3);padding:10px 4px;line-height:1.6}
+.done-panel .todo.on{opacity:.9}
+
 /* tabs */
 nav.tabs{
   position:fixed;left:0;right:0;bottom:0;z-index:20;
@@ -300,80 +392,9 @@ nav.tabs{
 
   <main id="main">
 
-    <!-- ══ 1. AI 픽업 기준 ══ -->
+    <!-- ══ 1. 냉정 진단 (첫 화면) ══ -->
     <section class="pane on" id="p1">
-      <div class="eyebrow">01 · Solution</div>
-      <h1>AI는 <em>검색이 아니라, 읽은 것</em>으로<br>가게를 추천한다</h1>
-      <p class="lead">"홍대 보컬학원 추천해줘"라고 물은 손님은 검색 목록을 훑지 않습니다. AI가 이미 고른 두세 곳 중에서 고릅니다. 그 후보에 드는 조건은 딱 여섯 가지입니다.</p>
-
-      <div class="card gold">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-crawl"/></svg></div>
-          <div><div class="c-title">① 검색 색인 · 크롤링</div><div class="c-sub">robots.txt / sitemap.xml</div></div>
-          <div class="c-no">01</div>
-        </div>
-        <div class="c-body">AI도 결국 <b>크롤러가 긁어 간 문서</b>만 압니다. robots.txt에서 AI 봇(GPTBot · ClaudeBot · OAI-SearchBot)을 열어 두고, sitemap.xml로 페이지 목록을 제출해야 '읽을 거리'가 생깁니다.</div>
-        <div class="state"><svg class="sym"><use href="#i-check"/></svg><div><b>연호 스튜디오:</b> AI 봇 5종 허용, sitemap 3개 URL 제출, 구글·네이버 소유확인 완료. 다만 수집 반영은 아직.</div></div>
-      </div>
-
-      <div class="card gold">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-schema"/></svg></div>
-          <div><div class="c-title">② 구조화 데이터</div><div class="c-sub">JSON-LD · LocalBusiness / FAQPage</div></div>
-          <div class="c-no">02</div>
-        </div>
-        <div class="c-body">주소·영업시간·가격·FAQ를 <b>기계가 읽는 표</b>로 만들어 두는 것. AI는 화면 글자를 추측하는 대신 이 표를 그대로 인용합니다. 틀린 정보를 물려주지 않으니 인용률도 올라갑니다.</div>
-        <div class="state"><svg class="sym"><use href="#i-check"/></svg><div><b>연호 스튜디오:</b> MusicSchool(업종) · FAQPage · SoftwareApplication · Blog 탑재. <b>Person</b>(대표·특허 보유자)만 비어 있음.</div></div>
-      </div>
-
-      <div class="card gold">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-llms"/></svg></div>
-          <div><div class="c-title">③ llms.txt</div><div class="c-sub">AI에게 주는 한 장 요약</div></div>
-          <div class="c-no">03</div>
-        </div>
-        <div class="c-body">사이트 루트의 <b>/llms.txt</b> 한 파일에 업종·위치·가격·특허·FAQ를 요약해 두면, AI가 수십 페이지 대신 이 한 장을 먼저 읽습니다. 2026년 들어 학원가에서도 빠르게 퍼지는 중입니다.</div>
-        <div class="state"><svg class="sym"><use href="#i-check"/></svg><div><b>연호 스튜디오:</b> 12월 17일 배포 완료(200 OK). 홍대권 학원 중 <b>어썸·이메이진·미라클사운드</b>도 이미 도입.</div></div>
-      </div>
-
-      <div class="card gold">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-qa"/></svg></div>
-          <div><div class="c-title">④ 질문형 · 답변 우선 페이지</div><div class="c-sub">사람이 AI에게 묻는 문장 그대로</div></div>
-          <div class="c-no">04</div>
-        </div>
-        <div class="c-body">제목은 <b>"홍대 근처 음치교정 보컬학원 있을까?"</b>처럼 손님이 실제로 말하는 문장. 본문 첫 문단에서 답부터 주고, 근거(가격·위치·특허)를 뒤에 붙입니다. AI는 앞문장을 인용합니다.</div>
-        <div class="state"><svg class="sym"><use href="#i-check"/></svg><div><b>연호 스튜디오:</b> <b>hongdae-vocal-guide.html</b> 배포 — 질문 6개에 답부터 쓰는 형식. 블로그 연재와 이어 붙이면 효과가 커짐.</div></div>
-      </div>
-
-      <div class="card gold">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-pin"/></svg></div>
-          <div><div class="c-title">⑤ 외부 채널 NAP 통일</div><div class="c-sub">상호 · 주소 · 전화 · 리뷰 숫자</div></div>
-          <div class="c-no">05</div>
-        </div>
-        <div class="c-body">홈페이지·네이버 플레이스·당근·숨고·구글에 적힌 <b>상호·주소·전화·리뷰 수가 글자 단위로 같아야</b> AI가 '같은 가게'로 확신합니다. 조금씩 다르면 서로 다른 곳으로 취급돼 신뢰가 쪼개집니다.</div>
-        <div class="state"><svg class="sym"><use href="#i-alert"/></svg><div><b>연호 스튜디오:</b> 리뷰 수가 채널마다 다름 — 숨고 518 · 당근 43 · 구글 27 · 홈페이지 "588+"·"770여". <b>하나로 고정</b>해야 함.</div></div>
-      </div>
-
-      <div class="card gold">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-badge"/></svg></div>
-          <div><div class="c-title">⑥ 신뢰 근거의 일관성</div><div class="c-sub">특허 · 리뷰 · 실물 증거</div></div>
-          <div class="c-no">06</div>
-        </div>
-        <div class="c-body">AI는 <b>검증 가능한 사실</b>을 좋아합니다. 특허번호·리뷰 점수·수상 경력이 여러 곳에서 같은 값으로 반복되면 '확인된 사실'로 승격됩니다. 사진·영상은 그 사실을 사람에게 납득시키는 마지막 한 칸.</div>
-        <div class="state"><svg class="sym"><use href="#i-alert"/></svg><div><b>연호 스튜디오:</b> 특허 2건은 텍스트로 명시. 다만 <b>번호로 검색하면 가게가 안 나옴</b> — 아직 'AI가 아는 사실'이 아님.</div></div>
-      </div>
-
-      <div class="hr"></div>
-      <p class="small">정리하면 — <b style="color:var(--gold2)">내용은 이미 갖춰져 있고, 발견되는 통로가 약한 상태</b>입니다. 다음 탭에서 연호 스튜디오를 그대로 채점합니다.</p>
-      <div class="foot">출처 · 2026-12-17 홈페이지 실접속(yeonhostudio.com/robots.txt·sitemap.xml·llms.txt·JSON-LD), 경쟁사 사이트 실접속, 공개 검색 결과.</div>
-    </section>
-
-    <!-- ══ 2. 냉정 진단 ══ -->
-    <section class="pane" id="p2">
-      <div class="eyebrow">02 · Fact check</div>
+      <div class="eyebrow">01 · Fact check</div>
       <h1>냉정하게, <em>63점</em></h1>
       <p class="lead">2026년 12월 17일 기준. 잘한 것을 세지 않고, AI가 우리를 찾지 못하는 이유만 셉니다.</p>
 
@@ -393,6 +414,54 @@ nav.tabs{
             <div class="badge"><svg class="sym" style="font-size:11px"><use href="#i-dot"/></svg>발견의 문턱 · 색인 대기</div>
             <div class="score-note">AI가 읽을 준비는 끝났지만, 아직 <b style="color:var(--tx)">읽고 기억하는 단계</b>에 들어가지 못했습니다. 색인 반영까지 2~4주가 승부처.</div>
           </div>
+        </div>
+      </div>
+
+      <!-- 육각형 레이더 차트 -->
+      <div class="radar-card" id="radarCard">
+        <div class="radar-head">
+          <svg class="sym"><use href="#i-radar"/></svg>
+          <span>6개 기준 한눈에 보기</span>
+          <b>종합 63 / 100</b>
+        </div>
+        <svg class="radar" viewBox="0 0 322 286" role="img" aria-label="냉정 진단 육각형 레이더 차트 — 검색 색인 50, 구조화 데이터 82, llms.txt 88, 질문형 페이지 72, 외부 채널 통일 45, 신뢰 근거 40">
+          <polygon class="grid" points="161,127.5 178.75,137.75 178.75,158.25 161,168.5 143.25,158.25 143.25,137.75"/>
+          <polygon class="grid mid" points="161,107 196.5,127.5 196.5,168.5 161,189 125.5,168.5 125.5,127.5"/>
+          <polygon class="grid" points="161,86.5 214.27,117.25 214.27,178.75 161,209.5 107.73,178.75 107.73,117.25"/>
+          <polygon class="grid out" points="161,66 232,107 232,189 161,230 90,189 90,107"/>
+          <line class="axis" x1="161" y1="148" x2="161" y2="66"/>
+          <line class="axis" x1="161" y1="148" x2="232" y2="107"/>
+          <line class="axis" x1="161" y1="148" x2="232" y2="189"/>
+          <line class="axis" x1="161" y1="148" x2="161" y2="230"/>
+          <line class="axis" x1="161" y1="148" x2="90" y2="189"/>
+          <line class="axis" x1="161" y1="148" x2="90" y2="107"/>
+          <text class="scale" x="165" y="78" text-anchor="start">100</text>
+          <text class="scale" x="165" y="120" text-anchor="start">50</text>
+          <g class="radar-shape" id="radarShape">
+            <polygon class="area" points="161,107 219.23,114.38 223.49,184.08 161,207.04 129.04,166.45 132.59,131.6"/>
+            <circle class="pt" cx="161" cy="107" r="2.6"/>
+            <circle class="pt" cx="219.23" cy="114.38" r="2.6"/>
+            <circle class="pt" cx="223.49" cy="184.08" r="2.6"/>
+            <circle class="pt" cx="161" cy="207.04" r="2.6"/>
+            <circle class="pt" cx="129.04" cy="166.45" r="2.6"/>
+            <circle class="pt" cx="132.59" cy="131.6" r="2.6"/>
+          </g>
+          <text class="lbl" x="161" y="38" text-anchor="middle">검색 색인</text>
+          <text class="val weak" x="161" y="53" text-anchor="middle">50</text>
+          <text class="lbl" x="240" y="103" text-anchor="start">구조화 데이터</text>
+          <text class="val" x="240" y="119" text-anchor="start">82</text>
+          <text class="lbl" x="240" y="185" text-anchor="start">llms.txt</text>
+          <text class="val" x="240" y="201" text-anchor="start">88</text>
+          <text class="lbl" x="161" y="249" text-anchor="middle">질문형 페이지</text>
+          <text class="val" x="161" y="265" text-anchor="middle">72</text>
+          <text class="lbl" x="82" y="185" text-anchor="end">외부 채널 통일</text>
+          <text class="val weak" x="82" y="201" text-anchor="end">45</text>
+          <text class="lbl" x="82" y="103" text-anchor="end">신뢰 근거</text>
+          <text class="val weak" x="82" y="119" text-anchor="end">40</text>
+        </svg>
+        <div class="radar-foot">
+          <span><i class="mid"></i>점선 = 50점 기준선</span>
+          <span><i class="out"></i>바깥 테두리 = 100점</span>
         </div>
       </div>
 
@@ -430,9 +499,9 @@ nav.tabs{
       <div class="foot">점수는 6개 기준을 같은 무게로 평균한 내부 지표(2026-12-17). 공개 검색·사이트 실접속으로 확인한 사실만 반영했습니다.</div>
     </section>
 
-    <!-- ══ 3. 경쟁사 ══ -->
-    <section class="pane" id="p3">
-      <div class="eyebrow">03 · Competitors</div>
+    <!-- ══ 2. 경쟁사 ══ -->
+    <section class="pane" id="p2">
+      <div class="eyebrow">02 · Competitors</div>
       <h1>홍대·연남 <em>6곳은 이렇게</em><br>잡히고 있다</h1>
       <p class="lead">카드를 누르면 비교 항목이 열립니다. 우리와 겹치는 자리, 우리가 이길 수 있는 자리를 구분해 보세요.</p>
 
@@ -551,50 +620,35 @@ nav.tabs{
       <div class="foot">2026-12-17 공개 검색·각 사 홈페이지 실접속으로 확인한 내용입니다. 가격·후기 수는 확인 시점 기준이며 변동될 수 있습니다.</div>
     </section>
 
-    <!-- ══ 4. 로드맵 ══ -->
-    <section class="pane" id="p4">
-      <div class="eyebrow">04 · Today &amp; Roadmap</div>
-      <h1>오늘 <em>4가지</em>,<br>이번 주에 순서를 세운다</h1>
-      <p class="lead">체크하면 이 기기에 저장됩니다. 큰 그림보다 오늘 손이 움직이는 것부터.</p>
+    <!-- ══ 3. 로드맵 ══ -->
+    <section class="pane" id="p3">
+      <div class="eyebrow">03 · Today &amp; Roadmap</div>
+      <h1>오늘 <em>7가지</em>,<br>이번 주에 순서를 세운다</h1>
+      <p class="lead">체크한 항목은 아래 <b style="color:var(--tx2)">완료된 할 일</b>로 접혀 들어갑니다. <b style="color:var(--tx2)">직접 할 일</b>과 <b style="color:var(--gold2)">피클에게 부탁할 일</b>을 나눠 두었습니다 — AI 항목은 주문 문장을 복사해 피클에게 그대로 붙여넣으면 됩니다.</p>
 
-      <div class="done-wrap">
-        <svg class="sym" style="color:var(--gold)"><use href="#i-cal"/></svg>
-        <div class="lbl">오늘의 실행</div>
-        <div class="mini-track"><i id="miniFill"></i></div>
-        <div class="cnt"><span id="doneCnt">0</span> / 4</div>
-      </div>
-
-      <div class="todo" data-todo="t1">
-        <div class="box"><svg class="sym"><use href="#i-check"/></svg></div>
-        <div>
-          <div class="todo-t">서치콘솔·서치어드바이저에서 색인 요청 3건 누르기</div>
-          <div class="todo-m">/ · /patent.html · /hongdae-vocal-guide.html — 제출만 해 두고 결과는 2~4주 뒤 확인.</div>
+      <div class="progress-card">
+        <div class="progress-top">
+          <svg class="sym"><use href="#i-cal"/></svg>
+          <div class="progress-title">오늘의 실행</div>
+          <div class="progress-sum" id="progressSum" aria-live="polite">남은 할 일 <b id="leftCnt">7</b>개 · 완료 <span class="done-num" id="doneCnt">0</span>개</div>
         </div>
+        <div class="progress-track"><i id="miniFill"></i></div>
       </div>
 
-      <div class="todo" data-todo="t2">
-        <div class="box"><svg class="sym"><use href="#i-check"/></svg></div>
-        <div>
-          <div class="todo-t">블로그 제목을 질문형으로 한 편 올리기</div>
-          <div class="todo-m">예: "홍대입구에서 음치교정 되는 1:1 보컬학원 있을까?" — 첫 문단에 답부터, 가격·특강 조건은 뒤에.</div>
-        </div>
+      <div class="filter-row" role="tablist" aria-label="할 일 구분 필터">
+        <button class="fchip on" type="button" data-filter="all" role="tab" aria-selected="true"><span>전체</span><b id="fAll">7</b></button>
+        <button class="fchip" type="button" data-filter="self" role="tab" aria-selected="false"><svg class="sym"><use href="#i-user"/></svg><span>직접 할 일</span><b id="fSelf">3</b></button>
+        <button class="fchip" type="button" data-filter="ai" role="tab" aria-selected="false"><svg class="sym"><use href="#i-bot"/></svg><span>AI에게 부탁</span><b id="fAi">4</b></button>
       </div>
 
-      <div class="todo" data-todo="t3">
-        <div class="box"><svg class="sym"><use href="#i-check"/></svg></div>
-        <div>
-          <div class="todo-t">얼굴 근육·연구개 시범 사진 2장 찍어 올리기</div>
-          <div class="todo-m">홈페이지 · 네이버 플레이스 · 당근에 같은 사진. 캡션에 "직접 시범" 한 줄.</div>
-        </div>
-      </div>
+      <div id="todoList"></div>
 
-      <div class="todo" data-todo="t4">
-        <div class="box"><svg class="sym"><use href="#i-check"/></svg></div>
-        <div>
-          <div class="todo-t">숨고·당근·구글 소개글의 숫자를 홈페이지와 맞추기</div>
-          <div class="todo-m">상호·주소·전화(02-337-1960)·리뷰 표기. 채널마다 다른 숫자는 AI에게 다른 가게다.</div>
-        </div>
-      </div>
+      <button class="done-toggle" id="doneToggle" type="button" aria-expanded="false" aria-controls="donePanel">
+        <svg class="sym lead"><use href="#i-check"/></svg>
+        <span>완료된 할 일 (<span class="cnt" id="doneTotal">0</span>개)</span>
+        <svg class="sym chev"><use href="#i-chev"/></svg>
+      </button>
+      <div class="done-panel" id="donePanel" aria-hidden="true"></div>
 
       <h2><svg class="sym"><use href="#i-route"/></svg>주차별 로드맵</h2>
       <div class="week">
@@ -638,13 +692,84 @@ nav.tabs{
         연호 스튜디오 내부 진단용 · 외부 공유 시 최신 수치로 갱신하세요.
       </div>
     </section>
+    <!-- ══ 4. AI 픽업 기준 ══ -->
+    <section class="pane" id="p4">
+      <div class="eyebrow">04 · Solution</div>
+      <h1>AI는 <em>검색이 아니라, 읽은 것</em>으로<br>가게를 추천한다</h1>
+      <p class="lead">"홍대 보컬학원 추천해줘"라고 물은 손님은 검색 목록을 훑지 않습니다. AI가 이미 고른 두세 곳 중에서 고릅니다. 그 후보에 드는 조건은 딱 여섯 가지입니다.</p>
+
+      <div class="card gold">
+        <div class="c-top">
+          <div class="c-ico"><svg class="sym"><use href="#i-crawl"/></svg></div>
+          <div><div class="c-title">① 검색 색인 · 크롤링</div><div class="c-sub">robots.txt / sitemap.xml</div></div>
+          <div class="c-no">01</div>
+        </div>
+        <div class="c-body">AI도 결국 <b>크롤러가 긁어 간 문서</b>만 압니다. robots.txt에서 AI 봇(GPTBot · ClaudeBot · OAI-SearchBot)을 열어 두고, sitemap.xml로 페이지 목록을 제출해야 '읽을 거리'가 생깁니다.</div>
+        <div class="state"><svg class="sym"><use href="#i-check"/></svg><div><b>연호 스튜디오:</b> AI 봇 5종 허용, sitemap 3개 URL 제출, 구글·네이버 소유확인 완료. 다만 수집 반영은 아직.</div></div>
+      </div>
+
+      <div class="card gold">
+        <div class="c-top">
+          <div class="c-ico"><svg class="sym"><use href="#i-schema"/></svg></div>
+          <div><div class="c-title">② 구조화 데이터</div><div class="c-sub">JSON-LD · LocalBusiness / FAQPage</div></div>
+          <div class="c-no">02</div>
+        </div>
+        <div class="c-body">주소·영업시간·가격·FAQ를 <b>기계가 읽는 표</b>로 만들어 두는 것. AI는 화면 글자를 추측하는 대신 이 표를 그대로 인용합니다. 틀린 정보를 물려주지 않으니 인용률도 올라갑니다.</div>
+        <div class="state"><svg class="sym"><use href="#i-check"/></svg><div><b>연호 스튜디오:</b> MusicSchool(업종) · FAQPage · SoftwareApplication · Blog 탑재. <b>Person</b>(대표·특허 보유자)만 비어 있음.</div></div>
+      </div>
+
+      <div class="card gold">
+        <div class="c-top">
+          <div class="c-ico"><svg class="sym"><use href="#i-llms"/></svg></div>
+          <div><div class="c-title">③ llms.txt</div><div class="c-sub">AI에게 주는 한 장 요약</div></div>
+          <div class="c-no">03</div>
+        </div>
+        <div class="c-body">사이트 루트의 <b>/llms.txt</b> 한 파일에 업종·위치·가격·특허·FAQ를 요약해 두면, AI가 수십 페이지 대신 이 한 장을 먼저 읽습니다. 2026년 들어 학원가에서도 빠르게 퍼지는 중입니다.</div>
+        <div class="state"><svg class="sym"><use href="#i-check"/></svg><div><b>연호 스튜디오:</b> 12월 17일 배포 완료(200 OK). 홍대권 학원 중 <b>어썸·이메이진·미라클사운드</b>도 이미 도입.</div></div>
+      </div>
+
+      <div class="card gold">
+        <div class="c-top">
+          <div class="c-ico"><svg class="sym"><use href="#i-qa"/></svg></div>
+          <div><div class="c-title">④ 질문형 · 답변 우선 페이지</div><div class="c-sub">사람이 AI에게 묻는 문장 그대로</div></div>
+          <div class="c-no">04</div>
+        </div>
+        <div class="c-body">제목은 <b>"홍대 근처 음치교정 보컬학원 있을까?"</b>처럼 손님이 실제로 말하는 문장. 본문 첫 문단에서 답부터 주고, 근거(가격·위치·특허)를 뒤에 붙입니다. AI는 앞문장을 인용합니다.</div>
+        <div class="state"><svg class="sym"><use href="#i-check"/></svg><div><b>연호 스튜디오:</b> <b>hongdae-vocal-guide.html</b> 배포 — 질문 6개에 답부터 쓰는 형식. 블로그 연재와 이어 붙이면 효과가 커짐.</div></div>
+      </div>
+
+      <div class="card gold">
+        <div class="c-top">
+          <div class="c-ico"><svg class="sym"><use href="#i-pin"/></svg></div>
+          <div><div class="c-title">⑤ 외부 채널 NAP 통일</div><div class="c-sub">상호 · 주소 · 전화 · 리뷰 숫자</div></div>
+          <div class="c-no">05</div>
+        </div>
+        <div class="c-body">홈페이지·네이버 플레이스·당근·숨고·구글에 적힌 <b>상호·주소·전화·리뷰 수가 글자 단위로 같아야</b> AI가 '같은 가게'로 확신합니다. 조금씩 다르면 서로 다른 곳으로 취급돼 신뢰가 쪼개집니다.</div>
+        <div class="state"><svg class="sym"><use href="#i-alert"/></svg><div><b>연호 스튜디오:</b> 리뷰 수가 채널마다 다름 — 숨고 518 · 당근 43 · 구글 27 · 홈페이지 "588+"·"770여". <b>하나로 고정</b>해야 함.</div></div>
+      </div>
+
+      <div class="card gold">
+        <div class="c-top">
+          <div class="c-ico"><svg class="sym"><use href="#i-badge"/></svg></div>
+          <div><div class="c-title">⑥ 신뢰 근거의 일관성</div><div class="c-sub">특허 · 리뷰 · 실물 증거</div></div>
+          <div class="c-no">06</div>
+        </div>
+        <div class="c-body">AI는 <b>검증 가능한 사실</b>을 좋아합니다. 특허번호·리뷰 점수·수상 경력이 여러 곳에서 같은 값으로 반복되면 '확인된 사실'로 승격됩니다. 사진·영상은 그 사실을 사람에게 납득시키는 마지막 한 칸.</div>
+        <div class="state"><svg class="sym"><use href="#i-alert"/></svg><div><b>연호 스튜디오:</b> 특허 2건은 텍스트로 명시. 다만 <b>번호로 검색하면 가게가 안 나옴</b> — 아직 'AI가 아는 사실'이 아님.</div></div>
+      </div>
+
+      <div class="hr"></div>
+      <p class="small">정리하면 — <b style="color:var(--gold2)">내용은 이미 갖춰져 있고, 발견되는 통로가 약한 상태</b>입니다. 첫 화면인 '냉정 진단' 탭에서 연호 스튜디오를 그대로 채점합니다.</p>
+      <div class="foot">출처 · 2026-12-17 홈페이지 실접속(yeonhostudio.com/robots.txt·sitemap.xml·llms.txt·JSON-LD), 경쟁사 사이트 실접속, 공개 검색 결과.</div>
+    </section>
+
   </main>
 
   <nav class="tabs">
-    <button class="tab on" data-p="1"><svg class="sym"><use href="#i-book"/></svg><span>AI 픽업</span></button>
-    <button class="tab" data-p="2"><svg class="sym"><use href="#i-pulse"/></svg><span>냉정 진단</span></button>
-    <button class="tab" data-p="3"><svg class="sym"><use href="#i-swords"/></svg><span>경쟁사</span></button>
-    <button class="tab" data-p="4"><svg class="sym"><use href="#i-cal"/></svg><span>로드맵</span></button>
+    <button class="tab on" data-p="1"><svg class="sym"><use href="#i-pulse"/></svg><span>냉정 진단</span></button>
+    <button class="tab" data-p="2"><svg class="sym"><use href="#i-swords"/></svg><span>경쟁사</span></button>
+    <button class="tab" data-p="3"><svg class="sym"><use href="#i-list"/></svg><span>로드맵</span></button>
+    <button class="tab" data-p="4"><svg class="sym"><use href="#i-book"/></svg><span>AI 픽업</span></button>
   </nav>
 </div>
 
@@ -674,6 +799,11 @@ nav.tabs{
     <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="6.4" r="2.4"/><circle cx="18" cy="17.6" r="2.4"/><path d="M6 8.8v4.4a3.2 3.2 0 0 0 3.2 3.2h4.6"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.6l1.9 5.3 5.3 1.9-5.3 1.9L12 18l-1.9-5.3L4.8 10.8l5.3-1.9z"/><path d="M18.4 16.2l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
     <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4.6 19.4V12M12 19.4V6.6M19.4 19.4V10"/><path d="M3 20.6h18"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><polygon points="12,3.4 19.5,7.7 19.5,16.3 12,20.6 4.5,16.3 4.5,7.7"/><polygon points="12,8 15.8,10.2 15.8,13.8 12,16 8.2,13.8 8.2,10.2"/><circle cx="12" cy="12" r=".8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.8-3.6 3.6-5.6 7.2-5.6s6.4 2 7.2 5.6"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4.4" y="7.6" width="15.2" height="11.4" rx="3"/><path d="M12 7.6V4.6"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13.2" r="1.1"/><circle cx="15" cy="13.2" r="1.1"/><path d="M9.4 16.2h5.2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.6" y="8.6" width="10.4" height="11.4" rx="2"/><path d="M15.4 8.6V6.4a2 2 0 0 0-2-2H6.4a2 2 0 0 0-2 2v8.2a2 2 0 0 0 2 2h2.2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.6 6.6h11M8.6 12h11M8.6 17.4h11"/><circle cx="4.6" cy="6.6" r="1.1"/><circle cx="4.6" cy="12" r="1.1"/><circle cx="4.6" cy="17.4" r="1.1"/></symbol>
   </defs>
 </svg>
 
@@ -685,7 +815,7 @@ nav.tabs{
   var PIN_HASH = "27d7888a69b1131cf3a44edb7d27e698b5dd6a7835c56f0a74982bbe04fcef03";
   var SALT = "::ai-pulse::yh-studio-2026";
   var REMEMBER_KEY = "aipulse.remember.v1";
-  var DONE_KEY = "aipulse.todo.v1";
+  var DONE_KEY = "aipulse.todo.v2";
   var entered = "";
   var busy = false;
 
@@ -783,6 +913,7 @@ nav.tabs{
     panes[n].scrollTop = 0;
     tabs.forEach(function(t){ t.classList.toggle("on", +t.getAttribute("data-p") === n); });
     cur = n;
+    if (n === 1) paintDiag();
   }
   tabs.forEach(function(t){
     t.addEventListener("click", function(){ go(+t.getAttribute("data-p")); });
@@ -827,24 +958,28 @@ nav.tabs{
       };
       requestAnimationFrame(step);
     }
+    paintDiag();
   }
 
-  /* 냉정 진단 탭을 열 때 바 채우기 */
+  /* 냉정 진단 탭: 기준별 바 + 육각형 레이더 차트 등장 */
   var barsPainted = false;
-  function paintBars(){
-    if (barsPainted) return;
-    barsPainted = true;
-    var fills = document.querySelectorAll(".fill");
-    for (var i = 0; i < fills.length; i++) {
-      (function(el, i){
-        setTimeout(function(){ el.style.width = (el.getAttribute("data-w") || 0) + "%"; }, 90 * i);
-      })(fills[i], i);
+  function paintDiag(){
+    var pane = document.getElementById("p1");
+    if (!pane || !pane.classList.contains("on")) return;
+    if (!barsPainted) {
+      barsPainted = true;
+      var fills = document.querySelectorAll(".fill");
+      for (var i = 0; i < fills.length; i++) {
+        (function(el, i){
+          setTimeout(function(){ el.style.width = (el.getAttribute("data-w") || 0) + "%"; }, 90 * i);
+        })(fills[i], i);
+      }
+    }
+    var rs = document.getElementById("radarShape");
+    if (rs && !rs.classList.contains("in")) {
+      setTimeout(function(){ rs.classList.add("in"); }, 140);
     }
   }
-  var observer = new MutationObserver(function(){
-    if (panes[2].classList.contains("on")) paintBars();
-  });
-  observer.observe(panes[2], {attributes:true, attributeFilter:["class"]});
 
   /* ───────── 경쟁사 펼치기 ───────── */
   document.querySelectorAll("[data-comp]").forEach(function(c){
@@ -855,33 +990,248 @@ nav.tabs{
     });
   });
 
-  /* ───────── 오늘 할 일 (localStorage) ───────── */
+  /* ───────── 오늘 할 일 v2 (구분 배지 · 접이식 완료 · 피클 주문 복사 · localStorage) ───────── */
+  var TODO_DATA = [
+    { id: "t1", kind: "self", title: "서치콘솔·서치어드바이저 색인 요청 버튼 클릭 (계정 본인 확인)", meta: "/ · /patent.html · /hongdae-vocal-guide.html — 제출만 해 두고 결과는 2~4주 뒤 확인." },
+    { id: "t2", kind: "self", title: "얼굴 근육·연구개 시범 사진 2장 촬영", meta: "홈페이지 · 네이버 플레이스 · 당근에 같은 사진. 캡션에 \"직접 시범\" 한 줄." },
+    { id: "t3", kind: "self", title: "숨고·당근·구글 소개글 숫자(17년·리뷰) 최종 검수·수정", meta: "상호·주소·전화(02-337-1960)·리뷰 표기를 홈페이지와 같게. 채널마다 다른 숫자는 AI에게 다른 가게입니다." },
+    { id: "t4", kind: "ai", title: "질문형 블로그 글 초안 작성", meta: "예: \"홍대입구에서 음치교정 되는 1:1 보컬학원 있을까?\" — 첫 문단에 답부터, 가격·특강 조건은 뒤에.", prompt: "연호 스튜디오 블로그에 올릴 질문형 글 1편의 제목 3안과 첫 문단 초안을 써 줘. \"홍대입구에서 음치교정 되는 1:1 보컬학원 있을까?\"처럼 손님 질문 문장 그대로, 답부터. 가격·무료 특강·특허는 뒤에. 올리기 전에 나한테 먼저 보여 줘." },
+    { id: "t5", kind: "ai", title: "Person JSON-LD 스키마 추가", meta: "정현호 대표의 경력·특허를 기존 LocalBusiness 스키마와 연결.", prompt: "yeonhostudio.com에 Person JSON-LD 스키마를 추가할 코드를 만들어 줘. 정현호 대표의 경력·특허(등록 제10-2519216호, 출원 제10-2026-0263892호)를 기존 LocalBusiness와 연결하고, 기존 JSON-LD·FAQ는 그대로 둬." },
+    { id: "t6", kind: "ai", title: "llms.txt·홈페이지 수치 주기적 갱신", meta: "리뷰 수·가격·무료 특강 일정처럼 바뀌는 숫자를 한 달에 한 번 같은 값으로.", prompt: "연호 스튜디오 홈페이지와 llms.txt의 리뷰 수·가격·무료 특강 일정 같은 바뀌는 수치를 오늘 기준으로 맞춰 줘. 숨고·당근·구글 표기와 다르면 하나로 통일해 줘." },
+    { id: "t7", kind: "ai", title: "경쟁사 변동 주간 추적", meta: "홍대·연남 경쟁사 6곳의 제목·가격·llms.txt·리뷰 수를 주 1회 기록.", prompt: "홍대·연남 보컬학원 경쟁사 6곳(JW Art Company, 어썸보컬 홍대점, KMC, 미라클사운드, 보이스디자인, 이메이진뮤직)의 제목·가격·llms.txt·리뷰 수 변동을 이번 주 기준으로 조사해 표로 정리해 줘." }
+  ];
   var done = {};
   try { done = JSON.parse(localStorage.getItem(DONE_KEY) || "{}") || {}; } catch(e){ done = {}; }
-  var items = Array.prototype.slice.call(document.querySelectorAll("[data-todo]"));
+  (function(){
+    var clean = {};
+    TODO_DATA.forEach(function(it){ if (done && done[it.id]) clean[it.id] = true; });
+    done = clean;
+  })();
+  var todoFilter = "all";
+  var doneOpen = false;
+  var SVGNS = "http://www.w3.org/2000/svg";
 
-  function paintTodos(){
-    var n = 0;
-    items.forEach(function(el){
-      var on = !!done[el.getAttribute("data-todo")];
-      el.classList.toggle("on", on);
-      el.setAttribute("aria-checked", on ? "true" : "false");
-      if (on) n++;
-    });
-    var c = document.getElementById("doneCnt");
-    if (c) c.textContent = n;
-    var f = document.getElementById("miniFill");
-    if (f) f.style.width = (n / items.length * 100) + "%";
+  function todoIcon(id, cls){
+    var s = document.createElementNS(SVGNS, "svg");
+    s.setAttribute("class", cls ? "sym " + cls : "sym");
+    var u = document.createElementNS(SVGNS, "use");
+    u.setAttribute("href", "#" + id);
+    s.appendChild(u);
+    return s;
   }
-  items.forEach(function(el){
-    el.addEventListener("click", function(){
-      var id = el.getAttribute("data-todo");
-      done[id] = !done[id];
-      try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch(e){}
-      paintTodos();
+
+  function saveDone(){
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch(e){}
+  }
+
+  function toggleTodo(id){
+    if (done[id]) delete done[id]; else done[id] = true;
+    saveDone();
+    renderTodos();
+  }
+
+  function copyFallback(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+    document.body.appendChild(ta);
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); } catch(e){}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function flashCopy(btn, labelEl, ok){
+    if (btn._timer) clearTimeout(btn._timer);
+    btn.classList.toggle("copied", ok);
+    btn.classList.toggle("fail", !ok);
+    labelEl.textContent = ok ? "복사됨 ✓" : "복사 실패 · 길게 눌러 선택";
+    btn._timer = setTimeout(function(){
+      if (!btn.isConnected) return;
+      btn.classList.remove("copied");
+      btn.classList.remove("fail");
+      labelEl.textContent = "피클 주문 복사";
+    }, ok ? 1800 : 2600);
+  }
+
+  function copyPrompt(it, btn, labelEl){
+    if (!it || !it.prompt) return;
+    var text = it.prompt;
+    function finish(ok){ flashCopy(btn, labelEl, ok); }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ finish(true); }, function(){ finish(copyFallback(text)); });
+    } else {
+      finish(copyFallback(text));
+    }
+  }
+
+  function buildTodoCard(it, isDone){
+    var card = document.createElement("div");
+    card.className = "todo" + (isDone ? " on" : "");
+    card.setAttribute("data-todo", it.id);
+    card.setAttribute("data-kind", it.kind);
+    card.setAttribute("aria-checked", isDone ? "true" : "false");
+    card.setAttribute("tabindex", "0");
+
+    var box = document.createElement("div");
+    box.className = "box";
+    box.appendChild(todoIcon("i-check"));
+    card.appendChild(box);
+
+    var body = document.createElement("div");
+    body.className = "t-body";
+
+    var brow = document.createElement("div");
+    brow.className = "badge-row";
+    var badge = document.createElement("span");
+    badge.className = "tbadge " + it.kind;
+    badge.appendChild(todoIcon(it.kind === "self" ? "i-user" : "i-bot"));
+    var btxt = document.createElement("span");
+    btxt.textContent = it.kind === "self" ? "직접 할 일" : "AI에게 부탁";
+    badge.appendChild(btxt);
+    brow.appendChild(badge);
+    body.appendChild(brow);
+
+    var t = document.createElement("div");
+    t.className = "todo-t";
+    t.textContent = it.title;
+    body.appendChild(t);
+
+    var m = document.createElement("div");
+    m.className = "todo-m";
+    m.textContent = it.meta;
+    body.appendChild(m);
+
+    if (it.kind === "ai" && it.prompt) {
+      var pw = document.createElement("div");
+      pw.className = "prompt-wrap";
+      pw.addEventListener("click", function(e){ e.stopPropagation(); });
+
+      var lbl = document.createElement("div");
+      lbl.className = "prompt-lbl";
+      lbl.appendChild(todoIcon("i-spark"));
+      var lt = document.createElement("span");
+      lt.textContent = "피클에게 보낼 주문 — 그대로 복사해 붙여넣기";
+      lbl.appendChild(lt);
+      pw.appendChild(lbl);
+
+      var pb = document.createElement("div");
+      pb.className = "prompt-box";
+      pb.textContent = it.prompt;
+      pw.appendChild(pb);
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.setAttribute("data-copy", it.id);
+      btn.setAttribute("aria-label", it.title + " — 피클 주문 복사");
+      btn.appendChild(todoIcon("i-copy"));
+      var bl = document.createElement("span");
+      bl.textContent = "피클 주문 복사";
+      btn.appendChild(bl);
+      btn.addEventListener("click", function(e){
+        e.stopPropagation();
+        copyPrompt(it, btn, bl);
+      });
+      pw.appendChild(btn);
+
+      body.appendChild(pw);
+    }
+
+    card.appendChild(body);
+
+    card.addEventListener("click", function(){ toggleTodo(it.id); });
+    card.addEventListener("keydown", function(e){
+      if (e.target !== card) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleTodo(it.id); }
+    });
+    return card;
+  }
+
+  function renderTodos(){
+    var listEl = document.getElementById("todoList");
+    listEl.innerHTML = "";
+    var leftTotal = 0, doneCount = 0, selfLeft = 0, aiLeft = 0;
+    TODO_DATA.forEach(function(it){
+      if (done[it.id]) doneCount++;
+      else { leftTotal++; if (it.kind === "self") selfLeft++; else aiLeft++; }
+    });
+
+    ["self", "ai"].forEach(function(kind){
+      if (todoFilter !== "all" && todoFilter !== kind) return;
+      var leftItems = TODO_DATA.filter(function(it){ return it.kind === kind && !done[it.id]; });
+      var totalOfKind = TODO_DATA.filter(function(it){ return it.kind === kind; }).length;
+
+      var gh = document.createElement("div");
+      gh.className = "tgroup-h " + kind;
+      gh.appendChild(todoIcon(kind === "self" ? "i-user" : "i-bot"));
+      var gn = document.createElement("span");
+      gn.textContent = kind === "self" ? "직접 할 일" : "AI(피클)에게 부탁할 일";
+      gh.appendChild(gn);
+      var cnt = document.createElement("span");
+      cnt.className = "n";
+      cnt.textContent = "남은 " + leftItems.length + " / " + totalOfKind;
+      gh.appendChild(cnt);
+      listEl.appendChild(gh);
+
+      var group = document.createElement("div");
+      group.className = "tgroup";
+      if (!leftItems.length) {
+        var em = document.createElement("div");
+        em.className = "done-empty";
+        em.textContent = kind === "self" ? "직접 할 일을 모두 마쳤습니다." : "AI에게 부탁할 일을 모두 마쳤습니다.";
+        group.appendChild(em);
+      } else {
+        leftItems.forEach(function(it){ group.appendChild(buildTodoCard(it, false)); });
+      }
+      listEl.appendChild(group);
+    });
+
+    document.getElementById("leftCnt").textContent = leftTotal;
+    document.getElementById("doneCnt").textContent = doneCount;
+    document.getElementById("doneTotal").textContent = doneCount;
+    document.getElementById("fAll").textContent = leftTotal;
+    document.getElementById("fSelf").textContent = selfLeft;
+    document.getElementById("fAi").textContent = aiLeft;
+    var f = document.getElementById("miniFill");
+    if (f) f.style.width = (TODO_DATA.length ? doneCount / TODO_DATA.length * 100 : 0) + "%";
+
+    var dp = document.getElementById("donePanel");
+    dp.innerHTML = "";
+    var doneItems = TODO_DATA.filter(function(it){ return !!done[it.id]; });
+    if (!doneItems.length) {
+      var em2 = document.createElement("div");
+      em2.className = "done-empty";
+      em2.textContent = "완료한 항목이 아직 없습니다.";
+      dp.appendChild(em2);
+    } else {
+      doneItems.forEach(function(it){ dp.appendChild(buildTodoCard(it, true)); });
+    }
+    dp.classList.toggle("open", doneOpen);
+    dp.setAttribute("aria-hidden", doneOpen ? "false" : "true");
+    document.getElementById("doneToggle").setAttribute("aria-expanded", doneOpen ? "true" : "false");
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".fchip"), function(chip){
+    chip.addEventListener("click", function(){
+      todoFilter = chip.getAttribute("data-filter");
+      Array.prototype.forEach.call(document.querySelectorAll(".fchip"), function(c){
+        var on = c === chip;
+        c.classList.toggle("on", on);
+        c.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      renderTodos();
     });
   });
-  paintTodos();
+
+  document.getElementById("doneToggle").addEventListener("click", function(){
+    doneOpen = !doneOpen;
+    renderTodos();
+  });
+
+  renderTodos();
 
   /* ───────── 다시 잠그기 ───────── */
   document.getElementById("relock").addEventListener("click", function(){

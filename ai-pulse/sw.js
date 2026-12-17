@@ -1,5 +1,5 @@
 /* AI PULSE — 연호 스튜디오 팩트 진단 (offline shell) */
-var CACHE = "ai-pulse-v1";
+var CACHE = "ai-pulse-v2";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function(e){
