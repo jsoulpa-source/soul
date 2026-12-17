@@ -1,0 +1,32 @@
+/* ==========================================================================
+   연호 스튜디오 v9.23 · 2026-12-17
+   정현호 님(민정 님 모바일 화면 녹화) 신고 — 데일리 레슨 모바일(≤559px 세로) 3건 긴급 수정
+   ① 시작 버튼이 안 보이고 레슨이 시작되지 않음
+      · v8.95 가 #v9nStart 를 무대(.v9n-main) 밖(아래)으로 꺼내 두었는데,
+        v9.00 의 「무대 밖으로 페인트 금지」(#dlv9Narrow .v9n-main{overflow:hidden!important; contain:paint})
+        가 그 버튼을 잘라 먹었다 → 좁은 화면에 한해 무대를 다시 열어 버튼이 보이게.
+        (캐릭터 줌 상한은 v9.00 에서 1.08 로 낮춰 무대 밖 침범 없음)
+   ② 안내 문구(#dlV9Tip)가 「오늘 / 은」·「음 / 정」처럼 단어 중간에서 쪼개짐
+      · v8.58 이 display:flex; flex-wrap:wrap 으로 잡아 텍스트 노드와 <b> 가 각각 flex 항목이 됨
+        → 다시 block 인라인 흐름으로. (★추가 버튼은 inline 으로 그대로)
+   ③ 「오늘의 읽을거리」 카드가 오른쪽으로 넘침 (360×800 등 높이 820 이하)
+      · 높이 820 이하 미디어쿼리의 nowrap 제목(min-content)이 1fr 1fr 그리드 열을 밀어냈다
+        → minmax(0,1fr) + 카드/글상자 min-width:0 으로 말줄임이 카드 안에서 끝나게.
+   ========================================================================== */
+
+/* ① 좁은 화면 — 무대 상자 밖에 있는 시작 버튼(#v9nStart)이 잘리지 않게 */
+@media (max-width:559px) and (orientation:portrait){
+  html #dlv9Narrow .v9n-main{overflow:visible !important; contain:none !important}
+}
+
+/* ② 안내 문구 — 인라인 문장으로 자연스럽게 줄바꿈 */
+#dailyRoot #dlV9Tip{display:block !important; text-align:center; line-height:1.5; word-break:keep-all}
+#dailyRoot #dlV9Tip .v858-add{margin:2px 3px}
+
+/* ③ 오늘의 읽을거리 — 카드가 그리드 밖으로 밀려나지 않게 */
+#yh35ReadRow.cols4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+@media (min-width:560px){
+  #yh35ReadRow.cols4{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+}
+.yh35-rc{min-width:0}
+.yh35-rc-tx{min-width:0; flex:1 1 auto}

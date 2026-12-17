@@ -1,4 +1,9 @@
-/* 연호 스튜디오 — 서비스워커 (v9.22 · 2026-12-17 — 🎄 크리스마스 테마)
+/* 연호 스튜디오 — 서비스워커 (v9.23 · 2026-12-17 — 데일리 레슨 모바일 클릭·레이아웃 긴급 수정)
+   (v9.23 · 2026-12-17 — 정현호 님(민정 님 모바일 녹화) 신고 3건
+    · ① 좁은 화면에서 시작 버튼(#v9nStart)이 v9.00 overflow:hidden 에 잘려 레슨이 시작되지 않던 문제
+    · ② 안내 문구(#dlV9Tip) flex 로 단어가 쪼개지던 문제 → 인라인 문장
+    · ③ 「오늘의 읽을거리」 카드 가로 넘침 → minmax(0,1fr)·min-width:0
+    · css/v923.css 추가 · 캐시 yh-studio-v9.23-2026-12-17-daily-mobile-fix)
    (v9.22 · 2026-12-17 — 🎄 정현호 님 요청: vocal-player 에만 「🎄 크리스마스」 테마 추가
     · 딥 포레스트/에메랄드 + 버건디·크림슨 포인트 + 샴페인 골드 + 아이보리 글자
     · 은은한 눈 내리기(#xmSnow · pointer-events:none · reduced-motion 존중)
@@ -64,7 +69,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.22-2026-12-17-xmas-theme';
+const CACHE = 'yh-studio-v9.23-2026-12-17-daily-mobile-fix';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -614,6 +619,11 @@ const V922 = [
   'js/v922.js?v=922a'
 ];
 
+/* v9.23 — 데일리 레슨 모바일 클릭·레이아웃 긴급 수정 */
+const V923 = [
+  'css/v923.css?v=923a'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -660,7 +670,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901, V903, V904, V922).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901, V903, V904, V922, V923).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }
