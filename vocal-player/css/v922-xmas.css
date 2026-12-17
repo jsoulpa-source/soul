@@ -1,0 +1,1085 @@
+/* ==========================================================================
+   연호 스튜디오 v9.22 — 🎄 크리스마스 테마
+   --------------------------------------------------------------------------
+   정현호 님 요청 (2026-12-17 · 이비 경유):
+     "vocal-player 에만, 고를 수 있는 새 테마 「🎄 크리스마스」를 하나 더.
+      촌스러운 원색 말고 깊은 포레스트/에메랄드 딥그린 + 버건디/크림슨 포인트
+      + 샴페인 골드 + 아이보리 글자로 고급스럽게. 은은한 눈 내리는 효과
+      (pointer-events:none · 낮은 불투명도 · 가독성 최우선). 상단 진행 바나
+      포인트 요소에 캔디케인 스트라이프 / 미니 눈사람·트리 아이콘까지."
+
+   · 이 파일은 html[data-xmas="1"] 일 때만 작동한다. 기존 테마(미드나잇 퍼플·
+     코냑·에메랄드 버건디·테라코타 오렌지·아이보리·그래피티 모드)는 건드리지 않는다.
+   · 표면 = 딥 포레스트(파인) + 샴페인 골드 헤어라인 + 버건디 포인트 + 아이보리 글자
+   · 장식 = 캔디케인(상단 바·진행 바·포인트), 미니 트리·눈사람, 은은한 눈
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- 0. 토큰 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null){
+  --xm-pine0:#05170f;   /* 가장 깊은 바탕 */
+  --xm-pine1:#08201a;
+  --xm-pine2:#0b2a20;
+  --xm-panel:#0f3327;
+  --xm-panel2:#14402f;
+  --xm-ivory:#f7f2e4;   /* 본문 — 딥그린 위 14:1 */
+  --xm-ivory2:#efe6d2;
+  --xm-sage:#c5d3c4;
+  --xm-dim:#a0b4a5;
+  --xm-gold:#e8cd93;    /* 샴페인 골드 */
+  --xm-gold2:#c8a765;
+  --xm-goldink:#241608;
+  --xm-berry:#b3253a;   /* 버건디/크림슨 포인트 */
+  --xm-berry2:#d2586a;
+  --xm-frost:#9ed8c0;
+  --xm-line:rgba(232,205,147,.22);
+  --xm-line2:rgba(232,205,147,.40);
+  --xm-cane:#f6eeda;    /* 캔디케인 흰 줄 */
+  --xm-cane2:#a5233a;   /* 캔디케인 붉은 줄 */
+  --xm-serif:'Gowun Batang','Nanum Myeongjo',serif;
+
+  /* 기존 테마가 쓰는 색 이름표도 크리스마스 팔레트로 (보라 잔재 제거) */
+  --bg:var(--xm-pine1) !important;
+  --bg2:var(--xm-pine2) !important;
+  --card:var(--xm-panel) !important;
+  --card2:var(--xm-panel2) !important;
+  --line:var(--xm-line) !important;
+  --line2:var(--xm-line2) !important;
+  --ink:var(--xm-ivory) !important;
+  --muted:var(--xm-sage) !important;
+  --dim:var(--xm-dim) !important;
+  --lilac:var(--xm-gold) !important;
+  --purple:var(--xm-gold2) !important;
+  --pink:var(--xm-berry2) !important;
+  --gold:var(--xm-gold) !important;
+  --gold2:var(--xm-gold2) !important;
+  --goldink:var(--xm-goldink) !important;
+  --theme-gold:var(--xm-gold) !important;
+  --theme-ink:var(--xm-ivory) !important;
+  --theme-accent:var(--xm-berry) !important;
+
+  --sg-bg1:var(--xm-panel) !important;
+  --sg-bg2:var(--xm-pine1) !important;
+  --sg-card:var(--xm-panel) !important;
+  --sg-card2:var(--xm-panel2) !important;
+  --sg-ink:var(--xm-ivory) !important;
+  --sg-mut:var(--xm-sage) !important;
+  --sg-dim:var(--xm-dim) !important;
+  --sg-line:var(--xm-line) !important;
+  --sg-line2:var(--xm-line2) !important;
+  --sg-acc:var(--xm-gold) !important;
+  --sg-accink:var(--xm-goldink) !important;
+  --sg-acc2:var(--xm-berry) !important;
+  --sg-acc2ink:#fff6ef !important;
+  --sg-soft:rgba(255,255,255,.06) !important;
+
+  --cm-p1:var(--xm-panel) !important;
+  --cm-p2:var(--xm-pine1) !important;
+  --cm-ink:var(--xm-ivory) !important;
+  --cm-near:#d9cfa9 !important;
+  --cm-mut:var(--xm-dim) !important;
+  --cm-line:var(--xm-line) !important;
+  --cm-acc:var(--xm-gold) !important;
+  --cm-acc2:var(--xm-berry) !important;
+  --cm-accink:var(--xm-goldink) !important;
+  --cm-chip:rgba(255,255,255,.10) !important;
+  --cm-hue:120deg !important;
+
+  color-scheme:dark;
+}
+
+/* 데일리 레슨은 #dailyRoot 의 인라인 --d-* 토큰이 화면 전체를 칠한다
+   → 크리스마스 모드에서는 그 토큰 자체를 바꿔 카드·글자·테두리를 한 번에 갈아 끼운다 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #dailyRoot{
+  --d-bg-grad:
+    radial-gradient(620px 400px at 50% -8%, rgba(232,205,147,.13), rgba(232,205,147,0) 62%),
+    radial-gradient(520px 360px at 100% 12%, rgba(179,37,58,.13), rgba(179,37,58,0) 66%),
+    linear-gradient(170deg,#0b2a20,#05170f) !important;
+  --d-card:rgba(15,51,39,.93) !important;
+  --d-card2:rgba(20,64,47,.95) !important;
+  --d-line:rgba(232,205,147,.24) !important;
+  --d-line2:rgba(232,205,147,.42) !important;
+  --d-ink:#f7f2e4 !important;
+  --d-mut:#c5d3c4 !important;
+  --d-dim:#a0b4a5 !important;
+  --d-gold:#e8cd93 !important;
+  --d-gold2:#c8a765 !important;
+  --d-emph:#f0dcae !important;
+  --d-accent:#c04652 !important;
+  --d-paper:#0f3327 !important;
+  --d-paper-ink:#f7f1e2 !important;
+  --d-stage:
+    radial-gradient(70% 46% at 50% 6%, rgba(232,205,147,.14), rgba(232,205,147,0) 66%),
+    linear-gradient(170deg,#0d3125,#08201a) !important;
+  --d-active-ink:#241608 !important;
+  --d-play:
+    radial-gradient(620px 380px at 50% -10%, rgba(232,205,147,.15), rgba(232,205,147,0) 64%),
+    linear-gradient(178deg,#14402f,#0a2419) !important;
+  --d-study:#123a2b !important;
+  --d-study-ink:#f7f2e4 !important;
+  --d-study-mut:#c5d3c4 !important;
+  --d-study-emph:#e8cd93 !important;
+  --d-study-line:rgba(232,205,147,.28) !important;
+  --d-shadow:0 16px 34px -26px rgba(0,0,0,.9) !important;
+}
+
+/* ------------------------------------------------------- 1. 바탕 · 눈빛 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) body{
+  color:var(--xm-ivory) !important;
+  background:
+    radial-gradient(74% 42% at 50% -10%, rgba(232,205,147,.15), rgba(232,205,147,0) 62%),
+    radial-gradient(48% 32% at 104% 6%, rgba(179,37,58,.17), rgba(179,37,58,0) 66%),
+    radial-gradient(64% 40% at -8% 92%, rgba(31,110,82,.26), rgba(31,110,82,0) 70%),
+    radial-gradient(circle at 24% 18%, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1.8px) 0 0/68px 68px,
+    linear-gradient(178deg,#0b2a20 0%,#08201a 44%,#05170f 100%) !important;
+  background-attachment:scroll !important;
+  background-color:var(--xm-pine0) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #homeScreen{
+  background:
+    radial-gradient(58% 34% at 50% -6%, rgba(232,205,147,.14), rgba(232,205,147,0) 64%),
+    radial-gradient(46% 30% at 106% 10%, rgba(179,37,58,.12), rgba(179,37,58,0) 66%),
+    linear-gradient(176deg,#0a281d,#05170f) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .app{color:var(--xm-ivory)}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) ::selection{background:rgba(232,205,147,.32); color:#12210f}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) h1,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) h2{color:var(--xm-ivory)}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) *::-webkit-scrollbar{width:6px; height:6px}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) *::-webkit-scrollbar-thumb{background:rgba(232,205,147,.32); border-radius:99px}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) *::-webkit-scrollbar-track{background:rgba(255,255,255,.03)}
+
+/* ---------------------------------------------- 2. 초기 화면 — 제목·상단 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-title{
+  background:linear-gradient(104deg,#fff8e4 0%,#f0dcae 44%,#e8cd93 70%,#c8a765 100%) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  filter:drop-shadow(0 3px 16px rgba(232,205,147,.26)) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-slogan{color:rgba(232,205,147,.62) !important}
+
+/* 미니 트리·눈사람 장식 (JS 가 .hm-title 옆에 넣는다) */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .xm-orn{
+  display:inline-block; width:19px; height:19px; margin:0 7px; vertical-align:-4px;
+  background-color:rgba(232,205,147,.92);
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  -webkit-mask-position:center; mask-position:center;
+  -webkit-mask-size:contain; mask-size:contain;
+  filter:drop-shadow(0 1px 4px rgba(232,205,147,.35));
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .xm-orn.tree{
+  -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.6 7.9 8.8h8.2L12 2.6z'/><path d='M12 7.4 6.7 14.1h10.6L12 7.4z'/><path d='M12 12.7 5.9 19.9h12.2L12 12.7z'/><path d='M12 19.9v1.6'/></svg>");
+  mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.6 7.9 8.8h8.2L12 2.6z'/><path d='M12 7.4 6.7 14.1h10.6L12 7.4z'/><path d='M12 12.7 5.9 19.9h12.2L12 12.7z'/><path d='M12 19.9v1.6'/></svg>");
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .xm-orn.snowman{
+  -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='7.1' r='3.1'/><circle cx='12' cy='14.4' r='4.3'/><path d='M12 17.7v1.1M9.3 20.8h5.4'/><path d='M7.9 12.3 4.9 10.9M16.1 12.3l3-1.4'/></svg>");
+  mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='7.1' r='3.1'/><circle cx='12' cy='14.4' r='4.3'/><path d='M12 17.7v1.1M9.3 20.8h5.4'/><path d='M7.9 12.3 4.9 10.9M16.1 12.3l3-1.4'/></svg>");
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-hd b .xm-orn{width:16px; height:16px; margin:0 4px 0 0; vertical-align:-3px}
+
+/* 설정 · 컬러 모드 알약 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #yhHomeSet,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .cm-entry{
+  color:var(--xm-gold) !important;
+  background:linear-gradient(150deg,rgba(15,51,39,.94),rgba(8,32,26,.92)) !important;
+  border:1px solid var(--xm-line2) !important;
+  box-shadow:0 12px 26px -20px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .cm-entry .cm-sw{
+  width:14px !important; height:14px !important; border:0 !important; border-radius:0 !important;
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.6 7.9 8.8h8.2L12 2.6z'/><path d='M12 7.4 6.7 14.1h10.6L12 7.4z'/><path d='M12 12.7 5.9 19.9h12.2L12 12.7z'/><path d='M12 19.9v1.6'/></svg>") center/contain no-repeat !important;
+  mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.6 7.9 8.8h8.2L12 2.6z'/><path d='M12 7.4 6.7 14.1h10.6L12 7.4z'/><path d='M12 12.7 5.9 19.9h12.2L12 12.7z'/><path d='M12 19.9v1.6'/></svg>") center/contain no-repeat !important;
+  box-shadow:none !important;
+  background:#e8cd93 !important;
+}
+
+/* 무대 위 알약 — 카메라 · 풀 밴드 · 내 곡 · 꾸미기 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmCamTog .pf-cam-btn,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hm-topbar .hm-stagecap,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmStage .hm-prof,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmStage .hm-probtn,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmStage button.hm-deco{
+  color:#f4e9cf !important;
+  background:linear-gradient(150deg,rgba(10,40,29,.78),rgba(6,26,19,.86)) !important;
+  border:1px solid rgba(232,205,147,.30) !important;
+  box-shadow:0 10px 22px -18px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmCamTog .pf-cam-btn.on{
+  color:var(--xm-goldink) !important;
+  background:linear-gradient(150deg,#f3e6c4,#e8cd93) !important;
+  border-color:rgba(232,205,147,.85) !important;
+}
+
+/* 무대 창 — 금색 헤어라인 + 아래쪽 캔디케인 한 줄 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmStage{
+  border:1px solid rgba(232,205,147,.26) !important;
+  box-shadow:0 30px 60px -44px rgba(0,0,0,.98), inset 0 0 0 1px rgba(0,0,0,.35) !important;
+  background-color:#0a2419 !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmStage::after{
+  content:""; position:absolute; left:12px; right:12px; bottom:8px; height:3px; z-index:30;
+  border-radius:99px; pointer-events:none; opacity:.62;
+  background:repeating-linear-gradient(115deg,var(--xm-cane) 0 7px,var(--xm-cane2) 7px 14px);
+  box-shadow:0 1px 6px rgba(0,0,0,.55);
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmStage .hm-taphint{background:rgba(6,26,19,.72) !important; color:var(--xm-gold) !important}
+
+/* 4개 타일 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-quad .qd{
+  background:
+    radial-gradient(120% 62% at 50% -18%, rgba(232,205,147,.10), rgba(232,205,147,0) 62%),
+    linear-gradient(152deg,#123a2b 0%,#0d2f23 56%,#092319 100%) !important;
+  border:1px solid rgba(232,205,147,.20) !important;
+  box-shadow:0 18px 34px -28px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-quad .qd .qd-i{
+  background:radial-gradient(circle at 32% 26%,#16432f,#0b281d 76%) !important;
+  border:1px solid rgba(232,205,147,.24) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 8px 18px -14px rgba(0,0,0,.9) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-quad .qd b,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-quad .qd .qd-t{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-quad .qd .qd-n{
+  color:var(--xm-gold) !important; background:rgba(232,205,147,.13) !important;
+  border:1px solid rgba(232,205,147,.34) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-quad .qd.studio .qd-n{
+  color:var(--xm-frost) !important; background:rgba(158,216,192,.12) !important;
+  border-color:rgba(158,216,192,.32) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-quad .qd.player .qd-n{
+  color:#f0dcae !important; background:rgba(232,205,147,.10) !important;
+  border-color:rgba(232,205,147,.30) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-quad .qd.lab .qd-n{
+  color:#f0b8bf !important; background:rgba(179,37,58,.20) !important;
+  border-color:rgba(210,88,106,.36) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-quad .qd.lab b{
+  background:linear-gradient(100deg,#fff6dd,#e8cd93 58%,#c8a765) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-quad .qd .v886-seal,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .home .hm-quad .qd .lockbadge{
+  background:rgba(232,205,147,.14) !important; border-color:rgba(232,205,147,.4) !important; color:var(--xm-gold) !important;
+}
+
+/* 안내 · 게시판 묶음 판 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmLinks{
+  background:linear-gradient(158deg,rgba(14,48,37,.94),rgba(8,30,23,.95)) !important;
+  border:1px solid rgba(232,205,147,.16) !important;
+}
+/* 안내 · 게시판 두 줄 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmLinks .hlt{
+  background:linear-gradient(150deg,rgba(16,54,42,.95),rgba(9,35,26,.95)) !important;
+  border:1px solid rgba(232,205,147,.18) !important;
+  box-shadow:0 14px 28px -26px rgba(0,0,0,.95) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmLinks .hlt .hlt-em{
+  background:rgba(232,205,147,.12) !important; border:1px solid rgba(232,205,147,.26) !important;
+  color:var(--xm-gold) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmLinks .hlt .hlt-tx b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmLinks .hlt .hlt-tx span{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmLinks .hlt .hlt-ar,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmLinks .hlt .hlt-ch{color:var(--xm-gold) !important}
+
+/* 월드팝 카드 · 오늘의 음악 기사 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #wpCard,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #wpCard.wp-card{
+  background:linear-gradient(150deg,rgba(14,48,37,.95),rgba(8,32,25,.96)) !important;
+  border:1px solid rgba(232,205,147,.22) !important;
+  box-shadow:0 16px 30px -28px rgba(0,0,0,.95) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #wpCard .wp-hd b{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #wpCard .wp-hd span,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #wpWeek{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #wpCard .wp-cv{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #yh35WpNews{
+  background:linear-gradient(158deg,#f8f1de,#f1e7d0) !important;
+  border:1px solid rgba(232,205,147,.55) !important;
+  box-shadow:0 10px 22px -18px rgba(0,0,0,.7) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #yh35WpNews b{color:#1e3327 !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #yh35WpNews span{color:#5c7263 !important}
+
+/* 차트인 분석 · 만화 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #wpcBar{
+  background:linear-gradient(150deg,rgba(15,51,39,.92),rgba(9,34,26,.94)) !important;
+  border:1px dashed rgba(232,205,147,.40) !important; color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #wpcBar b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #wpcBar .wpc-go,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #wpcBar em{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #mcEntryWpc{
+  background:linear-gradient(150deg,rgba(16,54,42,.95),rgba(10,36,27,.96)) !important;
+  border:2px solid rgba(232,205,147,.28) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #mcEntryWpc .mc-e-em{background:rgba(232,205,147,.12) !important; color:var(--xm-gold) !important; border-color:rgba(232,205,147,.3) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #mcEntryWpc .mc-e-tx b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #mcEntryWpc .mc-e-tx span{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #mcEntryWpc .mc-e-go{
+  background:linear-gradient(150deg,#f3e6c4,#e8cd93) !important; color:var(--xm-goldink) !important;
+  border:1px solid rgba(232,205,147,.75) !important;
+}
+
+/* 아래 서명 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .vh-sign{color:rgba(197,211,196,.72) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .vh-sign b{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .buildtag{color:rgba(232,205,147,.55) !important}
+
+/* --------------------------------------------------- 3. 스튜디오 목록 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #studioView{
+  background:
+    radial-gradient(58% 34% at 50% -6%, rgba(232,205,147,.10), rgba(232,205,147,0) 64%),
+    linear-gradient(176deg,#0a281d,#05170f) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .stu-h b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .stu-h span{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .stu-row{
+  background:linear-gradient(150deg,rgba(16,54,42,.94),rgba(9,34,26,.95)) !important;
+  border:1px solid rgba(232,205,147,.18) !important;
+  box-shadow:0 14px 28px -26px rgba(0,0,0,.95) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .stu-row .si{
+  background:radial-gradient(circle at 32% 26%,#16432f,#0b281d 76%) !important;
+  border:1px solid rgba(232,205,147,.22) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .stu-row .stx b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .stu-row .stx span{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .stu-row .sgo{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .stu-row .sbadge{
+  color:var(--xm-gold) !important; background:rgba(232,205,147,.13) !important;
+  border:1px solid rgba(232,205,147,.32) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .stu-row.stu-course{
+  border-color:rgba(210,88,106,.34) !important;
+  background:linear-gradient(150deg,rgba(40,18,22,.72),rgba(9,34,26,.94)) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #studioBack{background:rgba(8,32,25,.9) !important; color:var(--xm-gold) !important}
+
+/* ------------------------------------------------ 4. 플레이어 · 탭 · 카드 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .app .top,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .app .top.slim{
+  background:linear-gradient(180deg,rgba(8,32,25,.96),rgba(7,26,20,.88)) !important;
+  border-bottom:1px solid rgba(232,205,147,.20) !important;
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+}
+/* 상단 바 아래 캔디케인 한 줄 — '진행 바/포인트' 디테일 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .app .top{position:relative}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .app .top::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; pointer-events:none;
+  background:repeating-linear-gradient(115deg,var(--xm-cane) 0 9px,var(--xm-cane2) 9px 18px);
+  opacity:.5;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .minitog{
+  color:var(--xm-gold) !important;
+  background:rgba(232,205,147,.08) !important;
+  border:1px solid rgba(232,205,147,.26) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .minitog b{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #pager{background:transparent !important; border:0 !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #pager .tabbtn{
+  color:var(--xm-sage) !important;
+  background:linear-gradient(150deg,rgba(15,51,39,.92),rgba(9,34,26,.94)) !important;
+  border:1px solid rgba(232,205,147,.18) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #pager .tabbtn.on{
+  color:#fdf6e3 !important;
+  background:linear-gradient(150deg,#16432f,#0c2b20) !important;
+  border:1px solid rgba(232,205,147,.58) !important;
+  box-shadow:0 12px 26px -20px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  position:relative;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #pager .tabbtn.on::after{
+  content:""; position:absolute; left:26%; right:26%; bottom:4px; height:2px; border-radius:99px;
+  background:repeating-linear-gradient(115deg,var(--xm-cane) 0 7px,var(--xm-cane2) 7px 14px);
+  opacity:.62; pointer-events:none;
+}
+
+/* 카드 공통 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .app .card,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .app section.card,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #loadCard,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #page1 .card,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #page2 .card{
+  background:linear-gradient(160deg,#10362a 0%,#0c2d22 52%,#082018 100%) !important;
+  border:1px solid rgba(232,205,147,.20) !important;
+  color:var(--xm-ivory) !important;
+  box-shadow:0 24px 48px -40px rgba(0,0,0,.98), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hint,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .app .hint{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .p1step{background:rgba(232,205,147,.08) !important; border-color:rgba(232,205,147,.22) !important; color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .p1step .stnum{background:rgba(232,205,147,.18) !important; color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .p1step .sttx{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .srcbtn{
+  background:rgba(232,205,147,.07) !important; border:1px solid rgba(232,205,147,.30) !important;
+  color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .srcbtn.strong,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #demoBtn,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #startCta,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #p1Act .go{
+  background:linear-gradient(150deg,#f6ecce,#e8cd93 62%,#d8b877) !important;
+  color:var(--xm-goldink) !important; border:1px solid rgba(232,205,147,.8) !important;
+  box-shadow:0 14px 28px -22px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.5) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #dropZone{
+  background:rgba(255,255,255,.035) !important;
+  border:1px dashed rgba(232,205,147,.36) !important; color:var(--xm-sage) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #searchInput,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .searchrow input{
+  background:rgba(255,255,255,.05) !important; border:1px solid rgba(232,205,147,.22) !important;
+  color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #searchInput::placeholder,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .searchrow input::placeholder{color:rgba(197,211,196,.6) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #searchBtn{
+  background:rgba(232,205,147,.12) !important; border:1px solid rgba(232,205,147,.34) !important; color:var(--xm-gold) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .mois-card{
+  background:linear-gradient(150deg,rgba(16,54,42,.95),rgba(9,34,26,.95)) !important;
+  border:1px solid rgba(232,205,147,.18) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .mois-card .mc-tx b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .mois-card .d{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .mois-card .mc-go{color:var(--xm-gold) !important}
+
+/* 연습 화면 — 무대 카드 · 곡 정보 · 비트 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #page2 .card.stage{
+  background:
+    radial-gradient(120% 60% at 50% -14%, rgba(232,205,147,.10), rgba(232,205,147,0) 62%),
+    linear-gradient(168deg,#0e3227,#071d15 78%) !important;
+  border:1px solid rgba(232,205,147,.22) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #trackTitle{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #trackSub{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .badge,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #modeBadge{
+  color:var(--xm-gold) !important; background:rgba(232,205,147,.13) !important;
+  border:1px solid rgba(232,205,147,.32) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .fbtn,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .swapbtn{
+  background:rgba(232,205,147,.09) !important; border:1px solid rgba(232,205,147,.26) !important; color:var(--xm-gold) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .beatwrap{
+  background:rgba(255,255,255,.04) !important; border:1px solid rgba(232,205,147,.16) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .beatbtn{
+  background:rgba(232,205,147,.12) !important; border:1px solid rgba(232,205,147,.34) !important; color:var(--xm-gold) !important;
+}
+
+/* 가사 — 활성 줄은 아이보리, 진행 바는 골드→버건디 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #page2 .lyricswrap,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #page2 .lyrics{background:transparent !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #page2 .ll .llin{color:rgba(197,211,196,.72) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #page2 .ll.near .llin{color:#d9cfa9 !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #page2 .ll.active .llin{color:#fffaf0 !important; text-shadow:0 2px 16px rgba(232,205,147,.30) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #page2 .ll.inst .llin{color:rgba(197,211,196,.55) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #page2 .w{
+  background-image:linear-gradient(90deg,var(--xm-gold) 0%,var(--xm-berry2) calc(var(--p,0)*100%),rgba(255,255,255,.14) calc(var(--p,0)*100%),rgba(255,255,255,.14) 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #page2 .ll.done .llin{color:rgba(197,211,196,.5) !important; -webkit-text-fill-color:rgba(197,211,196,.5) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #lyricsViewport .lyr-line{color:var(--xm-sage)}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #lyricsViewport .lyr-line.on{color:#fffaf0}
+
+/* 데일리·연습 화면 바탕 (VIP 보라 바탕을 이긴다) */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #dailyRoot,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rhythmRoot,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #harmonyRoot,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot{
+  background:
+    radial-gradient(620px 400px at 50% -8%, rgba(232,205,147,.12), rgba(232,205,147,0) 62%),
+    radial-gradient(460px 320px at 106% 6%, rgba(179,37,58,.14), rgba(179,37,58,0) 60%),
+    linear-gradient(176deg,#0a281d,#05170f) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .empty{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .empty b{color:var(--xm-gold) !important}
+
+/* ------------------------------------------------------- 5. 데일리 레슨 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .rt-pill{
+  background:rgba(232,205,147,.10) !important; border:1px solid rgba(232,205,147,.28) !important; color:var(--xm-gold) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .rt-ttl b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .rt-ttl span{color:var(--xm-sage) !important}
+/* 상단 진행 바 — 캔디케인 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .dl-prog span{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .dl-prog i{
+  background:rgba(255,255,255,.10) !important;
+  box-shadow:inset 0 0 0 1px rgba(232,205,147,.18) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .dl-prog i b{
+  background:repeating-linear-gradient(115deg,var(--xm-cane) 0 6px,var(--xm-cane2) 6px 12px) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .dlv9-tabs{background:rgba(255,255,255,.04) !important; border:1px solid rgba(232,205,147,.16) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .dlv9-tab{color:var(--xm-sage) !important; background:transparent !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .dlv9-tab.on{
+  color:var(--xm-goldink) !important; background:linear-gradient(150deg,#f6ecce,#e8cd93) !important;
+  border-color:rgba(232,205,147,.85) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .v9n-card,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .v9n-mid,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .dlv9-card,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .dlv9-week,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #v9nInfo{
+  background:linear-gradient(158deg,rgba(16,54,42,.94),rgba(9,34,26,.95)) !important;
+  border:1px solid rgba(232,205,147,.18) !important;
+  color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .v9n-card b,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .v9n-main b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .v9n-card span{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .v9n-tabs .v9n-tab{
+  background:rgba(255,255,255,.045) !important; border:1px solid rgba(232,205,147,.16) !important; color:var(--xm-sage) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .v9n-tabs .v9n-tab.on{
+  background:linear-gradient(150deg,rgba(232,205,147,.20),rgba(232,205,147,.10)) !important;
+  border-color:rgba(232,205,147,.6) !important; color:var(--xm-gold) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .v9n-start,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .v9n-go{
+  background:linear-gradient(150deg,#f6ecce,#e8cd93) !important; color:var(--xm-goldink) !important;
+  border:1px solid rgba(232,205,147,.8) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .v9n-week .v9n-day{background:rgba(255,255,255,.05) !important; color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .v9n-week .v9n-day.on{
+  background:rgba(232,205,147,.20) !important; color:#fff6de !important; border-color:rgba(232,205,147,.55) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .dlv9-tip,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #dlV9Tip{
+  background:rgba(232,205,147,.08) !important; border:1px solid rgba(232,205,147,.22) !important; color:#efe6d2 !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #dlV9Tip b{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh35-read,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh35-rc{
+  background:linear-gradient(156deg,rgba(16,54,42,.94),rgba(9,34,26,.95)) !important;
+  border:1px solid rgba(232,205,147,.18) !important; color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh35-read-hd b,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh35-rc-tx b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh35-read-hd span,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh35-rc-tx span{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh35-rc-em{background:rgba(232,205,147,.12) !important; color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh35-rc-ck{color:var(--xm-gold) !important}
+
+/* ------------------------------------------- 6. 리듬 · 화음 · 프로듀싱 · 랩 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx{
+  background:
+    radial-gradient(60% 34% at 50% -8%, rgba(232,205,147,.08), rgba(232,205,147,0) 64%),
+    var(--xm-pine1) !important;
+  color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .hx-tabs{background:rgba(255,255,255,.04) !important; border-color:rgba(232,205,147,.16) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .hx-tab{color:var(--xm-sage) !important; background:transparent !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .hx-tab.on{
+  color:var(--xm-gold) !important; background:rgba(232,205,147,.14) !important;
+  border-color:rgba(232,205,147,.5) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .hx-panel{background:linear-gradient(158deg,rgba(16,54,42,.94),rgba(9,34,26,.95)) !important; border-color:rgba(232,205,147,.18) !important; color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .hx-h{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx p{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .hx-opt{
+  background:rgba(255,255,255,.05) !important; border:1px solid rgba(232,205,147,.20) !important; color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .hx-opt.on{
+  background:rgba(232,205,147,.18) !important; border-color:rgba(232,205,147,.65) !important; color:#fff6de !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .hx-btn{
+  background:rgba(232,205,147,.10) !important; border:1px solid rgba(232,205,147,.3) !important; color:var(--xm-gold) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .hx-btn.primary,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .v864-big,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .v864-big.demo{
+  background:linear-gradient(150deg,#f8eed2,#e8cd93 58%,#d6b878) !important;
+  background-image:linear-gradient(150deg,#f8eed2,#e8cd93 58%,#d6b878) !important;
+  color:var(--xm-goldink) !important;
+  border:1px solid rgba(232,205,147,.8) !important;
+  box-shadow:0 12px 24px -20px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.45) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .hx-btn.pink,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .v864-big.pink{
+  background:linear-gradient(150deg,#a9273a,#7d1826) !important;
+  background-image:linear-gradient(150deg,#a9273a,#7d1826) !important;
+  color:#fff4ee !important;
+  border:1px solid rgba(210,88,106,.55) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .rt-navcard,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .rt-navcard.next{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .rt-navcard b{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .rt-navcard,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx details.yhd,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .v864-sh{
+  background:rgba(255,255,255,.05) !important; border:1px solid rgba(232,205,147,.18) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .rt-navcard b,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .v864-sh b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .rt-navcard span,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .v864-sh span,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .v864-note{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .v864-chip,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .v864-note.on{
+  background:rgba(232,205,147,.12) !important; border-color:rgba(232,205,147,.32) !important; color:var(--xm-gold) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rapRoot{
+  background:
+    radial-gradient(60% 34% at 50% -8%, rgba(232,205,147,.08), rgba(232,205,147,0) 64%),
+    linear-gradient(176deg,#0a281d,#05170f) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rapRoot .rap-top,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rapRoot .rap-ttl b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rapRoot .rfl-card,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rapRoot .rap-tcard,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rapRoot .rfl-acc-h{
+  background:linear-gradient(156deg,rgba(16,54,42,.94),rgba(9,34,26,.95)) !important;
+  border:1px solid rgba(232,205,147,.18) !important; color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rapRoot .rfl-lvhead b,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rapRoot .rfl-acc-h b{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rapRoot .rfl-gear-prof{background:rgba(232,205,147,.10) !important; border-color:rgba(232,205,147,.3) !important; color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .rap-prog i{background:rgba(255,255,255,.10) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .rap-prog i.on{
+  background:repeating-linear-gradient(115deg,var(--xm-cane) 0 5px,var(--xm-cane2) 5px 10px) !important;
+}
+
+
+/* ------------------------------- 7-b. 리듬 왕초보 책(.nb-*) · 프로듀싱(.pd-*) */
+/* 리듬 책의 페이지 바탕 — VIP 보라 한 겹을 걷어낸다 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rhythmRoot .rt-pg{
+  background:linear-gradient(150deg,rgba(12,42,31,.97),rgba(5,24,18,.98)) !important;
+  border-color:rgba(232,205,147,.18) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rhythmRoot .rt-book{background:transparent !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rhythmRoot .nb-sim{
+  background:linear-gradient(150deg,rgba(14,48,37,.95),rgba(8,30,23,.96)) !important;
+  border:1px solid rgba(232,205,147,.18) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rhythmRoot .rt-big-say{
+  background:linear-gradient(150deg,rgba(16,54,42,.95),rgba(9,34,26,.96)) !important;
+  border:1px solid rgba(232,205,147,.20) !important; color:#efe6d2 !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .rt-pghd .num{
+  background:linear-gradient(150deg,#f6ecce,#e8cd93) !important; color:var(--xm-goldink) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-pill,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-spot .nb-pill{
+  background:rgba(8,32,24,.95) !important; border:1px solid rgba(232,205,147,.30) !important;
+  color:#f2e9d2 !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-pill b.gu{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-pill i{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-say{
+  background:linear-gradient(150deg,rgba(16,54,42,.95),rgba(9,34,26,.96)) !important;
+  border:1px solid rgba(232,205,147,.18) !important; color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-say b{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .rt-big-say{color:#efe6d2 !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .rt-big-say b{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-step{
+  background:linear-gradient(156deg,rgba(16,54,42,.95),rgba(9,34,26,.96)) !important;
+  border:1px solid rgba(232,205,147,.18) !important; color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-sh b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-score{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-btn.primary,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-btn{
+  background:rgba(255,255,255,.05) !important; border:1px solid rgba(232,205,147,.22) !important;
+  color:var(--xm-gold) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-btn.primary{
+  background:linear-gradient(150deg,#f8eed2,#e8cd93) !important; color:var(--xm-goldink) !important;
+  border-color:rgba(232,205,147,.8) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-q{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-choice{
+  background:rgba(255,255,255,.05) !important; border:1px solid rgba(232,205,147,.20) !important;
+  color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-choice em{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-choice.ok{background:rgba(143,220,176,.16) !important; border-color:rgba(143,220,176,.5) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-choice.no{background:rgba(236,154,161,.14) !important; border-color:rgba(236,154,161,.45) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-kit{position:relative}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-kit::after{
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:18px; z-index:1;
+  background:radial-gradient(72% 62% at 50% 42%, rgba(12,48,34,.05), rgba(4,20,14,.42));
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .nb-kit .nb-spot{z-index:2}
+
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pd-card{
+  background:linear-gradient(156deg,rgba(16,54,42,.95),rgba(9,34,26,.96)) !important;
+  border:1px solid rgba(232,205,147,.20) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pd-card.cover{
+  border-color:rgba(210,88,106,.34) !important;
+  background:linear-gradient(156deg,rgba(16,54,42,.95),rgba(9,34,26,.96)) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pc-t{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pc-d,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pd854-step{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pc-go{
+  background:linear-gradient(150deg,#f8eed2,#e8cd93) !important; color:var(--xm-goldink) !important;
+  border:1px solid rgba(232,205,147,.75) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pc-em{
+  background:rgba(232,205,147,.10) !important; border:1px solid rgba(232,205,147,.22) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pd-card b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pd-card span{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pd-card .go,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pd-card .pd-go,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pd-card em{
+  background:linear-gradient(150deg,#f8eed2,#e8cd93) !important; color:var(--xm-goldink) !important;
+  border:1px solid rgba(232,205,147,.75) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pd-hint{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #produceRoot .pd-sec,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) details.yhd{background:transparent !important; color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) details.yhd > summary{
+  background:linear-gradient(150deg,rgba(16,54,42,.95),rgba(9,34,26,.96)) !important;
+  border:1px solid rgba(232,205,147,.22) !important; color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yhd-b,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yhd-b *{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yhd-b b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pd-note{color:var(--xm-sage) !important}
+
+/* ------------------------------------------------------------ 7. 프로필 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #profRoot{
+  background:
+    radial-gradient(58% 34% at 50% -8%, rgba(232,205,147,.10), rgba(232,205,147,0) 64%),
+    linear-gradient(176deg,#0a281d,#05170f) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .prof-top{background:transparent !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .prof-top .rap-ttl b,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .rap-ttl b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .prof-top .rap-ttl span,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .rap-ttl span{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .prof-top .rap-pill{
+  background:rgba(232,205,147,.10) !important; border-color:rgba(232,205,147,.28) !important; color:var(--xm-gold) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-say,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-bandcard,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-total{
+  background:linear-gradient(156deg,rgba(16,54,42,.94),rgba(9,34,26,.95)) !important;
+  border:1px solid rgba(232,205,147,.18) !important; color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-say .say-q,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-say .say-n{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .say-edit,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-hf2 span,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-total span,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-mbtn span{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-hf2 b,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-total b,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-mbtn b,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-stats .n{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-chip{
+  background:rgba(255,255,255,.05) !important; border:1px solid rgba(232,205,147,.2) !important; color:var(--xm-sage) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-chip.on{
+  background:rgba(232,205,147,.18) !important; border-color:rgba(232,205,147,.62) !important; color:#fff6de !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-mbtn{
+  background:linear-gradient(150deg,rgba(16,54,42,.95),rgba(9,34,26,.95)) !important;
+  border:1px solid rgba(232,205,147,.2) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-tip{
+  background:rgba(232,205,147,.08) !important; border:1px solid rgba(232,205,147,.22) !important; color:#efe6d2 !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-fullbtn,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-evo{background:rgba(232,205,147,.10) !important; border-color:rgba(232,205,147,.28) !important; color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-legend > *{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-legend .on{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-badge{background:rgba(232,205,147,.13) !important; border-color:rgba(232,205,147,.3) !important; color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .lp-bar{background:rgba(255,255,255,.05) !important; border-color:rgba(232,205,147,.2) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .lp-t{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .lp-go{background:linear-gradient(150deg,#f6ecce,#e8cd93) !important; color:var(--xm-goldink) !important}
+
+/* ------------------------------------------------- 8. 캐릭터 선택 · 상점 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cpick-card{
+  background:linear-gradient(168deg,#0f3327,#0a271e 60%,#05170f) !important;
+  border:1px solid rgba(232,205,147,.30) !important;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cpick-hd b,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cpick-tx b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cpick-tx span,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cpick-tx p,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cpick-meta{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cpick-x{
+  background:rgba(255,255,255,.06) !important; border:1px solid rgba(232,205,147,.22) !important; color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cpick-ok{
+  background:linear-gradient(150deg,#f6ecce,#e8cd93) !important; color:var(--xm-goldink) !important;
+  border-color:rgba(232,205,147,.85) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cpick-cancel{
+  background:rgba(255,255,255,.06) !important; border:1px solid rgba(232,205,147,.22) !important; color:var(--xm-sage) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .chr-cell{
+  background:linear-gradient(156deg,rgba(16,54,42,.94),rgba(9,34,26,.95)) !important;
+  border:1px solid rgba(232,205,147,.16) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .chr-cell.on{
+  border-color:rgba(232,205,147,.72) !important;
+  box-shadow:0 0 0 1px rgba(232,205,147,.4), 0 12px 26px -22px rgba(0,0,0,.95) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .chr-cell .ck b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .chr-cell .ck span{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .shop-tabs{background:rgba(255,255,255,.04) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .shop-tab{color:var(--xm-sage) !important; background:transparent !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .shop-tab.on{
+  color:var(--xm-goldink) !important; background:linear-gradient(150deg,#f6ecce,#e8cd93) !important; border-color:rgba(232,205,147,.8) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .shop-c{background:linear-gradient(156deg,rgba(16,54,42,.94),rgba(9,34,26,.95)) !important; border-color:rgba(232,205,147,.16) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .shop-n{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .shop-d{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .shop-b{
+  background:rgba(232,205,147,.14) !important; border:1px solid rgba(232,205,147,.4) !important; color:var(--xm-gold) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .shop-b.own{background:rgba(255,255,255,.05) !important; color:var(--xm-sage) !important; border-color:rgba(255,255,255,.14) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .shop-c.on{border-color:rgba(232,205,147,.6) !important; box-shadow:0 0 0 1px rgba(232,205,147,.35) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .shop-unlockbar{background:rgba(255,255,255,.10) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .shop-unlockbar span{background:repeating-linear-gradient(115deg,var(--xm-cane) 0 5px,var(--xm-cane2) 5px 10px) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .shop-legend,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .sl-coin{color:var(--xm-gold) !important}
+
+/* ---------------------------------------------------- 9. 시트 · 모달 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-mask,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-mask{background:rgba(3,14,10,.72) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yhm-card{
+  background:linear-gradient(168deg,#10362a,#0b2a20 60%,#061c14) !important;
+  border:1px solid rgba(232,205,147,.30) !important;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.96), inset 0 1px 0 rgba(255,255,255,.07) !important;
+  color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yhm-hd{border-bottom:1px solid rgba(232,205,147,.16) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yhm-hd b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yhm-x{
+  background:rgba(255,255,255,.06) !important; border:1px solid rgba(232,205,147,.2) !important; color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yhm-body{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yhm-foot{border-top:1px solid rgba(232,205,147,.14) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yhm-ok{
+  background:linear-gradient(150deg,#f6ecce,#e8cd93) !important; color:var(--xm-goldink) !important;
+  border-color:rgba(232,205,147,.85) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-set{
+  background:linear-gradient(168deg,#10362a,#0b2a20 62%,#061c14) !important;
+  border:1px solid rgba(232,205,147,.26) !important; color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-set .yh-set-h{border-bottom:1px solid rgba(232,205,147,.16) !important; color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hxToast{background:rgba(15,51,39,.96) !important; border:1px solid rgba(232,205,147,.3) !important; color:var(--xm-ivory) !important}
+
+/* 컬러 모드 시트 — 크리스마스 카드 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-card{
+  background:linear-gradient(168deg,#10362a,#0a271e 62%,#061c14) !important;
+  border:1px solid rgba(232,205,147,.32) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-hd b{color:#f7ecd0 !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-sub{color:rgba(197,211,196,.72) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-blk{
+  background:rgba(255,255,255,.045) !important; border:1px solid rgba(232,205,147,.16) !important; color:var(--xm-ivory) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-blk i{color:rgba(197,211,196,.6) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-blk[aria-pressed="true"]{
+  border-color:rgba(232,205,147,.78) !important; background:rgba(232,205,147,.14) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-blk[aria-pressed="true"] b{color:#fbe9b8 !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-now{background:rgba(255,255,255,.05) !important; border:1px solid rgba(232,205,147,.18) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-now b{color:#fbe9b8 !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-now span{color:rgba(197,211,196,.75) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-x{background:rgba(255,255,255,.06) !important; border-color:rgba(232,205,147,.22) !important; color:var(--xm-ivory) !important}
+/* 시트 안 크리스마스 블록 — 캔디케인 테두리 + 트리 (테마와 무관하게 이 블록은 늘 이 모양) */
+.cm-blk.cm-xmas .cm-bsw{
+  background:repeating-linear-gradient(115deg,#f6eeda 0 6px,#a5233a 6px 12px) !important;
+  border-color:rgba(232,205,147,.7) !important;
+  position:relative; overflow:hidden;
+}
+.cm-blk.cm-xmas .cm-bsw::after{
+  content:""; position:absolute; inset:3px; border-radius:6px; background:#0a271e;
+}
+.cm-blk.cm-xmas .cm-bsw::before{
+  content:""; position:absolute; inset:5px; z-index:1; background-color:#e8cd93;
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.6 7.9 8.8h8.2L12 2.6z'/><path d='M12 7.4 6.7 14.1h10.6L12 7.4z'/><path d='M12 12.7 5.9 19.9h12.2L12 12.7z'/><path d='M12 19.9v1.6'/></svg>") center/contain no-repeat;
+  mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.6 7.9 8.8h8.2L12 2.6z'/><path d='M12 7.4 6.7 14.1h10.6L12 7.4z'/><path d='M12 12.7 5.9 19.9h12.2L12 12.7z'/><path d='M12 19.9v1.6'/></svg>") center/contain no-repeat;
+}
+.cm-blk.cm-xmas[aria-pressed="true"] .cm-bsw{box-shadow:0 0 0 2px rgba(6,28,20,.9), 0 0 0 4px rgba(232,205,147,.45)}
+
+/* ------------------------------------- 9-a. 슬라이더 (BPM · 재생 바 · 조광기) */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) input[type="range"]{background:transparent !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) input[type="range"]::-webkit-slider-runnable-track{
+  background:linear-gradient(90deg,rgba(232,205,147,.55),rgba(179,37,58,.55)) !important;
+  border-radius:99px !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) input[type="range"]::-webkit-slider-thumb{
+  background:linear-gradient(150deg,#f8eed2,#e8cd93) !important;
+  border:1px solid rgba(232,205,147,.9) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) input[type="range"]::-moz-range-track{
+  background:linear-gradient(90deg,rgba(232,205,147,.55),rgba(179,37,58,.55)) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) input[type="range"]::-moz-range-progress{background:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) input[type="range"]::-moz-range-thumb{
+  background:linear-gradient(150deg,#f8eed2,#e8cd93) !important; border:1px solid rgba(232,205,147,.9) !important;
+}
+
+/* ------------------------------------- 9-b. 연습 화면 오른쪽 조작판(속도·키·싱크) */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #remote .rm-tog{
+  background:linear-gradient(150deg,rgba(16,54,42,.95),rgba(9,34,26,.95)) !important;
+  border:1px solid rgba(232,205,147,.24) !important; color:var(--xm-gold) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #remote .rblock{
+  background:linear-gradient(156deg,rgba(14,48,37,.94),rgba(8,30,23,.95)) !important;
+  border:1px solid rgba(232,205,147,.16) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #remote .rlab b{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #remote .rlab{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #remote .rstack button,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #remote .rblock button{
+  background:rgba(255,255,255,.05) !important;
+  border:1px solid rgba(232,205,147,.18) !important;
+  color:#e9dfc6 !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #remote .rstack button.on,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #remote .rstack button[aria-pressed="true"]{
+  background:linear-gradient(150deg,#f6ecce,#e8cd93) !important;
+  color:var(--xm-goldink) !important; border-color:rgba(232,205,147,.8) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #remote .rval{
+  background:rgba(232,205,147,.14) !important; border-color:rgba(232,205,147,.34) !important; color:var(--xm-gold) !important;
+}
+
+/* 데일리 「음악 역사 연재 만화」 카드 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .mc-entry,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #mcEntryRead{
+  background:linear-gradient(150deg,rgba(16,54,42,.95),rgba(9,34,26,.96)) !important;
+  border:1px solid rgba(232,205,147,.26) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .mc-entry .mc-e-em{background:rgba(232,205,147,.12) !important; color:var(--xm-gold) !important; border-color:rgba(232,205,147,.3) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .mc-entry .mc-e-tx b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .mc-entry .mc-e-tx span{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .mc-entry .mc-e-go{
+  background:linear-gradient(150deg,#f6ecce,#e8cd93) !important; color:var(--xm-goldink) !important;
+  border:1px solid rgba(232,205,147,.75) !important;
+}
+
+/* 랩 훈련소 벽 사진 — 딥 포레스트 한 겹 (글·악보 가독성) */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rapRoot .rg-photo{position:relative}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #rapRoot .rg-photo::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(70% 46% at 50% 0%, rgba(232,205,147,.10), rgba(232,205,147,0) 62%),
+    linear-gradient(180deg,rgba(7,32,23,.60),rgba(4,18,13,.86));
+}
+
+/* 프로필 — 풀 밴드 무대 보기(질감 버튼) */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .pf-fullbtn{
+  background-image:linear-gradient(150deg,rgba(16,54,42,.96),rgba(9,34,26,.96)) !important;
+  background-color:transparent !important;
+  color:var(--xm-gold) !important; border:1px solid rgba(232,205,147,.28) !important;
+}
+
+/* 무대 아래 캔디케인 리본 (JS 가 #hmStage 안에 넣는다) */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #hmStage .xm-stage-ribbon{
+  position:absolute; left:14px; right:14px; bottom:9px; height:3px; z-index:40;
+  border-radius:99px; pointer-events:none; opacity:.62;
+  background:repeating-linear-gradient(115deg,var(--xm-cane) 0 7px,var(--xm-cane2) 7px 14px);
+  box-shadow:0 1px 6px rgba(0,0,0,.6);
+}
+
+
+
+/* 데일리 v9 · 퀴즈 화면 토큰 (#dlV9 의 --v9-*) */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #dlV9{
+  --v9-ink:#f7f2e4 !important;
+  --v9-mut:#c5d3c4 !important;
+  --v9-dim:#a3b8a8 !important;
+  --v9-card:rgba(15,51,39,.92) !important;
+  --v9-card2:rgba(20,64,47,.95) !important;
+  --v9-line:rgba(232,205,147,.24) !important;
+  --v9-line2:rgba(232,205,147,.44) !important;
+  --v9-gold:#e8cd93 !important;
+  --v9-gold2:#c8a765 !important;
+  --v9-gold3:#8f6c22 !important;
+  --v9-goldink:#241608 !important;
+  --v9-ok:#8fdcb0 !important;
+  --v9-no:#ec9aa1 !important;
+  --v9-lilac:#e8cd93 !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #dailyRoot .qz-play.ghost{
+  background:rgba(232,205,147,.10) !important; border-color:rgba(232,205,147,.42) !important; color:var(--xm-gold) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #dailyRoot .qz-play{
+  background:linear-gradient(150deg,#f8eed2,#e8cd93 60%,#d6b878) !important; color:var(--xm-goldink) !important;
+  border-color:rgba(232,205,147,.8) !important;
+}
+
+/* 설정 시트 (⚙) — 행·스위치·세그먼트 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-set-grab{background:rgba(232,205,147,.28) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-set-sec > h3{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-set-box{
+  background:linear-gradient(180deg,#10362a,#0b2a20) !important;
+  border:1px solid rgba(232,205,147,.16) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-row{border-bottom-color:rgba(232,205,147,.12) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-row-k b{color:var(--xm-ivory) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-row-k span{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-row-k em{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-sw{
+  background:rgba(255,255,255,.12) !important; border-color:rgba(232,205,147,.24) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-sw > i{background:linear-gradient(180deg,#fffdf6,#f2e9d4) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-sw[aria-pressed="true"]{
+  background:linear-gradient(150deg,#f6ecce,#e8cd93) !important; border-color:rgba(232,205,147,.8) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-seg{background:rgba(255,255,255,.06) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-seg > button{color:var(--xm-sage) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-seg > button.on{
+  background:linear-gradient(150deg,#f6ecce,#e8cd93) !important; color:var(--xm-goldink) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #yhSetVer{color:rgba(197,211,196,.62) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yh-set-x,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #yhSetX{
+  background:rgba(255,255,255,.06) !important; border:1px solid rgba(232,205,147,.22) !important; color:var(--xm-ivory) !important;
+}
+
+/* 그림자도 보라 잔재 없이 — 카드·패널 아래 검정 그림자 */
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .hx .hx-panel,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .app .card,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .v9n-card,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .yhm-card,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .cm-card,
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) .stu-row{
+  box-shadow:0 24px 48px -40px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #bpmVal{color:var(--xm-gold) !important}
+html[data-xmas="1"]:not(#xm-null):not(#xm-null) #dailyRoot .v9n-ring .bg{stroke:rgba(232,205,147,.28) !important}
+
+/* ------------------------------------------------ 10. 은은한 눈 내리기 */
+#xmSnow{
+  position:fixed; inset:0; z-index:900; overflow:hidden;
+  pointer-events:none !important; user-select:none;
+  contain:strict;
+}
+#xmSnow i{
+  position:absolute; top:-8vh; display:block; border-radius:50%;
+  background:radial-gradient(circle at 36% 32%, #ffffff 0 52%, rgba(255,255,255,.55) 66%, rgba(255,255,255,0) 72%);
+  opacity:.42;
+  animation-name:xmFall; animation-timing-function:linear; animation-iteration-count:infinite;
+  will-change:transform;
+}
+@keyframes xmFall{
+  0%{transform:translate3d(0,-10vh,0)}
+  100%{transform:translate3d(var(--dx,14px),112vh,0)}
+}
+@media (prefers-reduced-motion: reduce){
+  #xmSnow i{animation:none !important; top:auto; bottom:auto; transform:none; opacity:.30}
+  html[data-xmas="1"] .cm-blk.cm-xmas .cm-bsw,
+  html[data-xmas="1"] .dl-prog i b{background-image:repeating-linear-gradient(115deg,var(--xm-cane) 0 6px,var(--xm-cane2) 6px 12px) !important}
+}
