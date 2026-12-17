@@ -133,7 +133,9 @@
 
   function mediaInfo(el) {
     var s = el.currentSrc || el.getAttribute('src') || '';
-    var m = /(?:singers|motion|buddies)\/([a-z0-9]+)(?:@2x)?(?:-loop)?\.(?:webp|webm|mp4)/.exec(s);
+    /* v9.24 — 표정 컷(-smile·-wink·-face) 그림도 같은 캐릭터로 인식해 크기·자리 계산을 유지한다
+       (전에는 -smile 이 들어오는 순간 표가 null 이 되어 확대가 풀려 그림만 작아졌다) */
+    var m = /(?:singers|motion|buddies)\/([a-z0-9]+)(?:-(?:loop|smile|wink|face))?(?:@2x)?\.(?:webp|webm|mp4)/.exec(s);
     if (!m) return null;
     return { id: m[1], k: el.tagName === 'VIDEO' ? 'v' : 'i' };
   }
