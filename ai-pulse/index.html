@@ -1830,6 +1830,17 @@ nav.tabs{
     showTab(1);
   });
 
+  /* v4에서 올라온 기기 배려 — 예전 기억(단일 PIN 해시)과 체크리스트를 연호 스튜디오로 옮긴다 */
+  try {
+    var LEGACY_PIN_HASH = '27d7888a69b1131cf3a44edb7d27e698b5dd6a7835c56f0a74982bbe04fcef03';
+    if (!localStorage.getItem(REMEMBER_KEY) && localStorage.getItem('aipulse.remember.v1') === LEGACY_PIN_HASH) {
+      localStorage.setItem(REMEMBER_KEY, 'yeonho');
+    }
+    if (!localStorage.getItem('aipulse.todo.v2.yeonho') && localStorage.getItem('aipulse.todo.v2')) {
+      localStorage.setItem('aipulse.todo.v2.yeonho', localStorage.getItem('aipulse.todo.v2'));
+    }
+  } catch(e){}
+
   /* 기억된 가게로 바로 열기 */
   try {
     var saved = localStorage.getItem(REMEMBER_KEY);
