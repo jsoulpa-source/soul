@@ -727,10 +727,10 @@ nav.tabs{
       if (h === PIN_HASH) {
         openApp(true);
       } else {
+        entered = "";
         err.classList.add("on");
         paintDots(true);
-        entered = "";
-        setTimeout(function(){ paintDots(false); err.classList.remove("on"); }, 700);
+        setTimeout(function(){ err.classList.remove("on"); }, 1200);
       }
       busy = false;
     }).catch(function(){
