@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0f0e13">
 <meta name="format-detection" content="telephone=no">
-<title>대 AI 시대에 당신 가게는 안녕하십니까? · 연호 스튜디오 AI 픽업 &amp; 팩트 진단</title>
-<meta name="description" content="AI가 우리 가게를 추천 후보에 올리려면 무엇이 필요한가 — 연호 스튜디오 실측 진단 리포트.">
+<title>대 AI 시대에 당신 가게는 안녕하십니까? · AI 픽업 &amp; 팩트 진단</title>
+<meta name="description" content="AI가 우리 가게를 추천 후보에 올리려면 무엇이 필요한가 — 가게별 실측 진단 리포트.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -453,10 +453,10 @@ nav.tabs{
   <div class="lock-mark"><svg class="sym" aria-hidden="true"><use href="#i-lock"/></svg></div>
   <div class="lock-kicker">AI PULSE · PRIVATE</div>
   <p class="lock-title">대 AI 시대에<br>당신 가게는 안녕하십니까?</p>
-  <p class="lock-sub">연호 스튜디오 · AI 픽업 &amp; 팩트 진단 리포트</p>
+  <p class="lock-sub">초대 코드를 입력하면 내 가게 리포트가 열립니다</p>
 
   <div class="dots" id="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
-  <div class="lock-err" id="lockErr">비밀번호가 맞지 않습니다</div>
+  <div class="lock-err" id="lockErr">초대 코드가 맞지 않습니다</div>
 
   <div class="pad" id="pad">
     <button class="key" data-k="1">1</button>
@@ -472,7 +472,7 @@ nav.tabs{
     <button class="key" data-k="0">0</button>
     <button class="key ghost" data-k="ok" aria-label="확인"><svg class="sym"><use href="#i-arrow"/></svg></button>
   </div>
-  <p class="lock-foot">이 리포트는 연호 스튜디오 내부 진단용입니다.<br>기기에서는 한 번 열면 다시 묻지 않습니다.</p>
+  <p class="lock-foot">이 리포트는 초대 코드를 받은 가게만 봅니다.<br>기기에서는 한 번 열면 다시 묻지 않습니다.</p>
 </div>
 
 <!-- ───────── app ───────── -->
@@ -482,442 +482,17 @@ nav.tabs{
       <div class="brand-mark"><svg class="sym"><use href="#i-pulse"/></svg></div>
       <div class="brand-txt">
         <div class="brand-k">AI PULSE</div>
-        <div class="brand-t">연호 스튜디오 · 팩트 진단</div>
+        <div class="brand-t" id="brandTitle">팩트 진단</div>
       </div>
     </div>
     <button class="icon-btn" id="relock" aria-label="잠금"><svg class="sym" style="width:16px;height:16px"><use href="#i-lock"/></svg></button>
   </header>
 
   <main id="main">
-
-    <!-- ══ 1. 냉정 진단 (첫 화면) ══ -->
-    <section class="pane on" id="p1">
-      <div class="eyebrow">01 · Fact check</div>
-      <h1>냉정하게, <em>63점</em></h1>
-      <p class="lead">2026년 12월 17일 기준. 잘한 것을 세지 않고, AI가 우리를 찾지 못하는 이유만 셉니다.</p>
-
-      <div class="scorebox">
-        <div class="score-row">
-          <div class="ring">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#f3dda8"/><stop offset="1" stop-color="#c9a35c"/>
-              </linearGradient></defs>
-              <circle class="bg" cx="50" cy="50" r="42"/>
-              <circle class="fg" id="ringFg" cx="50" cy="50" r="42"/>
-            </svg>
-            <div class="num"><div><strong id="scoreNum">0</strong><span>/ 100</span></div></div>
-          </div>
-          <div class="score-txt">
-            <div class="badge"><svg class="sym" style="font-size:11px"><use href="#i-dot"/></svg>발견의 문턱 · 색인 대기</div>
-            <div class="score-note">AI가 읽을 준비는 끝났지만, 아직 <b style="color:var(--tx)">읽고 기억하는 단계</b>에 들어가지 못했습니다. 색인 반영까지 2~4주가 승부처.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 육각형 레이더 차트 -->
-      <div class="radar-card" id="radarCard">
-        <div class="radar-head">
-          <svg class="sym"><use href="#i-radar"/></svg>
-          <span>6개 기준 한눈에 보기</span>
-          <b>종합 63 / 100</b>
-        </div>
-        <svg class="radar" viewBox="0 0 322 286" role="img" aria-label="냉정 진단 육각형 레이더 차트 — 검색 색인 50, 구조화 데이터 82, llms.txt 88, 질문형 페이지 72, 외부 채널 통일 45, 신뢰 근거 40">
-          <polygon class="grid" points="161,127.5 178.75,137.75 178.75,158.25 161,168.5 143.25,158.25 143.25,137.75"/>
-          <polygon class="grid mid" points="161,107 196.5,127.5 196.5,168.5 161,189 125.5,168.5 125.5,127.5"/>
-          <polygon class="grid" points="161,86.5 214.27,117.25 214.27,178.75 161,209.5 107.73,178.75 107.73,117.25"/>
-          <polygon class="grid out" points="161,66 232,107 232,189 161,230 90,189 90,107"/>
-          <line class="axis" x1="161" y1="148" x2="161" y2="66"/>
-          <line class="axis" x1="161" y1="148" x2="232" y2="107"/>
-          <line class="axis" x1="161" y1="148" x2="232" y2="189"/>
-          <line class="axis" x1="161" y1="148" x2="161" y2="230"/>
-          <line class="axis" x1="161" y1="148" x2="90" y2="189"/>
-          <line class="axis" x1="161" y1="148" x2="90" y2="107"/>
-          <text class="scale" x="165" y="78" text-anchor="start">100</text>
-          <text class="scale" x="165" y="120" text-anchor="start">50</text>
-          <g class="radar-shape" id="radarShape">
-            <polygon class="area" points="161,107 219.23,114.38 223.49,184.08 161,207.04 129.04,166.45 132.59,131.6"/>
-            <circle class="pt" cx="161" cy="107" r="2.6"/>
-            <circle class="pt" cx="219.23" cy="114.38" r="2.6"/>
-            <circle class="pt" cx="223.49" cy="184.08" r="2.6"/>
-            <circle class="pt" cx="161" cy="207.04" r="2.6"/>
-            <circle class="pt" cx="129.04" cy="166.45" r="2.6"/>
-            <circle class="pt" cx="132.59" cy="131.6" r="2.6"/>
-          </g>
-          <text class="lbl" x="161" y="38" text-anchor="middle">검색 색인</text>
-          <text class="val weak" x="161" y="53" text-anchor="middle">50</text>
-          <text class="lbl" x="240" y="103" text-anchor="start">구조화 데이터</text>
-          <text class="val" x="240" y="119" text-anchor="start">82</text>
-          <text class="lbl" x="240" y="185" text-anchor="start">llms.txt</text>
-          <text class="val" x="240" y="201" text-anchor="start">88</text>
-          <text class="lbl" x="161" y="249" text-anchor="middle">질문형 페이지</text>
-          <text class="val" x="161" y="265" text-anchor="middle">72</text>
-          <text class="lbl" x="82" y="185" text-anchor="end">외부 채널 통일</text>
-          <text class="val weak" x="82" y="201" text-anchor="end">45</text>
-          <text class="lbl" x="82" y="103" text-anchor="end">신뢰 근거</text>
-          <text class="val weak" x="82" y="119" text-anchor="end">40</text>
-        </svg>
-        <div class="radar-foot">
-          <span><i class="mid"></i>점선 = 50점 기준선</span>
-          <span><i class="out"></i>바깥 테두리 = 100점</span>
-        </div>
-      </div>
-
-      <h2><svg class="sym"><use href="#i-bars"/></svg>기준별 점수</h2>
-      <div class="bar"><div class="bar-h"><b>검색 색인</b><span>· robots·sitemap·소유확인</span><i>50</i></div><div class="track"><div class="fill low" data-w="50"></div></div></div>
-      <div class="bar"><div class="bar-h"><b>구조화 데이터</b><span>· JSON-LD 5종</span><i>82</i></div><div class="track"><div class="fill" data-w="82"></div></div></div>
-      <div class="bar"><div class="bar-h"><b>llms.txt</b><span>· 오늘 배포</span><i>88</i></div><div class="track"><div class="fill" data-w="88"></div></div></div>
-      <div class="bar"><div class="bar-h"><b>질문형 페이지</b><span>· 1장 + 블로그</span><i>72</i></div><div class="track"><div class="fill" data-w="72"></div></div></div>
-      <div class="bar"><div class="bar-h"><b>외부 채널 통일</b><span>· 표기 제각각</span><i>45</i></div><div class="track"><div class="fill low" data-w="45"></div></div></div>
-      <div class="bar"><div class="bar-h"><b>신뢰 근거 연결</b><span>· 특허·실물 사진</span><i>40</i></div><div class="track"><div class="fill low" data-w="40"></div></div></div>
-
-      <h2><svg class="sym"><use href="#i-check"/></svg>이미 이긴 것</h2>
-      <div class="card">
-        <div class="rows">
-          <div class="row"><svg class="sym g"><use href="#i-check"/></svg><div><b>가격·FAQ·특허가 이미지가 아니라 텍스트.</b> AI가 읽고 그대로 인용할 수 있는 형태.</div></div>
-          <div class="row"><svg class="sym g"><use href="#i-check"/></svg><div><b>제목에 지역+서비스+이름</b> — "연남동 보컬 레슨 · 연호 스튜디오 | 홍대입구 보컬 트레이너 정현호".</div></div>
-          <div class="row"><svg class="sym g"><use href="#i-check"/></svg><div><b>특허 구분 표기</b> — 등록 제10-2519216호 / 출원 제10-2026-0263892호를 섞지 않음.</div></div>
-          <div class="row"><svg class="sym g"><use href="#i-check"/></svg><div><b>오늘 llms.txt + 질문형 가이드 + 특허 페이지</b> 배포. 다만 llms.txt는 이제 경쟁 6곳 중 4곳도 자동 생성으로 갖고 있음 — 우리 차이는 <b>파일 안에 가격·FAQ·특허가 문장으로 들어 있다</b>는 것.</div></div>
-          <div class="row"><svg class="sym g"><use href="#i-check"/></svg><div><b>리뷰 5.0</b> — 숨고 518 · 당근 43 · 구글 27. 숫자 자체가 증거.</div></div>
-        </div>
-      </div>
-
-      <h2><svg class="sym"><use href="#i-alert"/></svg>빈틈 (팩트)</h2>
-      <div class="card gold">
-        <div class="rows">
-          <div class="row"><svg class="sym r"><use href="#i-x"/></svg><div><b>"홍대 보컬학원" 검색 상위 8건에 없음.</b> 그 자리는 대형 학원(MODU·KMC·잼)과 숨고·매칭 플랫폼이 차지.</div></div>
-          <div class="row"><svg class="sym r"><use href="#i-x"/></svg><div><b>사이트 자체가 검색에 안 잡힘.</b> "yeonhostudio.com 연호 스튜디오"로 찾아도 홈페이지가 결과에 없음 — 색인 반영 대기.</div></div>
-          <div class="row"><svg class="sym r"><use href="#i-x"/></svg><div><b>특허 번호로 검색해도 가게가 안 나옴.</b> 특허 원문은 특허DB에 있지만, 번호→연호 스튜디오로 이어지는 고리가 없음.</div></div>
-          <div class="row"><svg class="sym r"><use href="#i-x"/></svg><div><b>얼굴 근육·연구개 직접 시범의 실물 사진이 부족.</b> 말로는 최고의 차별점인데, 눈으로 확인할 자료가 없음.</div></div>
-        </div>
-      </div>
-
-      <div class="hr"></div>
-      <p class="small">이 63점은 <b>우리 가게의 실력 점수가 아니라 발견 점수</b>입니다. 실력은 이미 이 동네 상위인데, AI가 그걸 아직 모르는 상태.</p>
-      <div class="foot">점수는 6개 기준을 같은 무게로 평균한 내부 지표(2026-12-17). 공개 검색·사이트 실접속으로 확인한 사실만 반영했습니다.</div>
-    </section>
-
-    <!-- ══ 2. 경쟁사 ══ -->
-    <section class="pane" id="p2">
-      <div class="eyebrow">02 · Competitors</div>
-      <h1>홍대·연남 <em>6곳은 이렇게</em><br>잡히고 있다</h1>
-      <p class="lead">카드를 누르면 <b style="color:var(--tx2)">우리 점수와 겹친 육각 레이더</b>가 열립니다. 배지의 <b style="color:var(--warn)">▲</b>는 우리보다 높은 곳, <b style="color:var(--ok)">▼</b>는 낮은 곳.</p>
-
-      <div class="cm-sum">
-        <div class="me"><span>우리</span><b>63</b><i>점</i></div>
-        <div class="txt">같은 6기준으로 6곳을 실제 채점 — 평균 <b>52점</b>. 우리보다 높은 곳은 <b>어썸 71점</b> 하나, 코앞은 <b>보이스디자인 62점</b>.</div>
-      </div>
-
-      <div class="card comp" data-comp>
-        <div class="comp-h">
-          <div class="c-ico"><svg class="sym"><use href="#i-store"/></svg></div>
-          <div><div class="comp-n">JW Art Company</div><div class="comp-loc">연남동 · 가장 가까운 경쟁자</div></div>
-          <svg class="sym chev"><use href="#i-chev"/></svg>
-        </div>
-        <div class="tagline"><span class="tag warn">거리 최근접</span><span class="tag">당근 후기 54</span><span class="tag">단골 159</span></div>
-        <div class="comp-b">
-          <div class="cm-viz" data-viz></div>
-          <div class="kv"><div class="k">잡히는 법</div><div class="v">당근 동네업체 <b>5.0 · 후기 54 · 단골 159</b>로 압도적. 크몽에 레슨 상품을 따로 올려 <b>검색 밖 판매</b>까지 연결. 유튜브 채널 병행.</div></div>
-          <div class="kv"><div class="k">가격</div><div class="v">4회 <b>20만원</b> · 3개월 55만원 · 무료 원데이 60분(정규와 동일)<b> · AI 음원 제작 커플 패키지 13만원</b> 같은 이색 상품.</div></div>
-          <div class="kv"><div class="k">우리 대비</div><div class="v">후기 수는 우리(43)보다 많고, '무료 체험 = 정규 60분'이라는 문장이 강함. 대신 <b>특허·1:1 50분·앱</b>은 없음.</div></div>
-          <div class="answer"><b>대응:</b> "무료 특강 1회 = 원포인트 진단 + 솔루션"을 그들의 '무료 60분'과 같은 급으로 보이게 — 특강에서 <b>무엇을 진단해 주는지</b>를 문장으로 못 박기.</div>
-        </div>
-      </div>
-
-      <div class="card comp" data-comp>
-        <div class="comp-h">
-          <div class="c-ico"><svg class="sym"><use href="#i-store"/></svg></div>
-          <div><div class="comp-n">어썸보컬드럼학원 홍대점</div><div class="comp-loc">홍대 · 양화로16길</div></div>
-          <svg class="sym chev"><use href="#i-chev"/></svg>
-        </div>
-        <div class="tagline"><span class="tag bad">키워드 선점</span><span class="tag">llms.txt 있음</span><span class="tag">자체 교재</span></div>
-        <div class="comp-b">
-          <div class="cm-viz" data-viz></div>
-          <div class="kv"><div class="k">잡히는 법</div><div class="v">페이지 제목이 <b>"홍대보컬학원 | 어썸보컬드럼학원"</b> — 키워드를 맨 앞에 붙임. <b>llms.txt 자동 생성</b> 탑재. 네이버 블로그에 수강생 체험 후기 다수(4개월 수강기 등).</div></div>
-          <div class="kv"><div class="k">가격</div><div class="v">1개월 <b>19만원</b>(주 1회) · 3개월 54만원 · 6개월 105만원. 전 지점 연습실 공유·자체 공연장·발표회.</div></div>
-          <div class="kv"><div class="k">우리 대비</div><div class="v">'홍대보컬학원'이라는 <b>연속 문자열</b>을 제목에 넣은 쪽이 검색에서 이김. 우리 제목은 '연남동 보컬 레슨'이라 그 자리가 비어 있음.</div></div>
-          <div class="answer"><b>대응:</b> 홈페이지·블로그 제목에 <b>"홍대 보컬학원"</b>을 연속어로 한 번은 넣기(단, 지역 사실과 어긋나지 않게 '홍대입구 도보 8분' 병기).</div>
-        </div>
-      </div>
-
-      <div class="card comp" data-comp>
-        <div class="comp-h">
-          <div class="c-ico"><svg class="sym"><use href="#i-store"/></svg></div>
-          <div><div class="comp-n">KMC 홍대실용음악학원</div><div class="comp-loc">동교동 · 2008년부터</div></div>
-          <svg class="sym chev"><use href="#i-chev"/></svg>
-        </div>
-        <div class="tagline"><span class="tag">대형 · 160평</span><span class="tag">무료 프로그램</span></div>
-        <div class="comp-b">
-          <div class="cm-viz" data-viz></div>
-          <div class="kv"><div class="k">잡히는 법</div><div class="v">제목 <b>"홍대보컬학원 KMC 학원소개"</b>, 네이버 예약 연동, '무료 프로그램'을 전면에 세워 검색 유입을 잡음. 160평·공연장·레코딩 스튜디오.</div></div>
-          <div class="kv"><div class="k">가격</div><div class="v">사이트에 가격 미표기 — 상담 유도형. (AI는 가격이 보이는 곳을 더 잘 인용함)</div></div>
-          <div class="kv"><div class="k">우리 대비</div><div class="v">규모·프로그램 수로는 못 이김. 대신 <b>가격·특허·1:1</b>이 숫자로 공개된 우리 쪽이 AI 인용에는 유리.</div></div>
-          <div class="answer"><b>대응:</b> 규모 경쟁은 피하고, "1:1 50분 25만원 / 무료 특강 / 특허 2건"을 <b>한 문장</b>으로 반복 노출.</div>
-        </div>
-      </div>
-
-      <div class="card comp" data-comp>
-        <div class="comp-h">
-          <div class="c-ico"><svg class="sym"><use href="#i-store"/></svg></div>
-          <div><div class="comp-n">미라클사운드</div><div class="comp-loc">동교동 · 홍대입구역 5·7번 출구 1분</div></div>
-          <svg class="sym chev"><use href="#i-chev"/></svg>
-        </div>
-        <div class="tagline"><span class="tag bad">AI 대응 가장 앞섬</span><span class="tag">llms.txt + MCP</span><span class="tag">유튜브 3만</span></div>
-        <div class="comp-b">
-          <div class="cm-viz" data-viz></div>
-          <div class="kv"><div class="k">잡히는 법</div><div class="v"><b>llms.txt에 MCP 엔드포인트까지</b> 공개 — AI 에이전트가 사이트를 직접 조회. "홍대입구역 도보 1분"을 반복. 네이버 블로그 <b>제3자 체험 후기</b>가 검색 상단에 다수.</div></div>
-          <div class="kv"><div class="k">가격</div><div class="v">사이트 가격 미표기 · 무료 상담 중심. 유튜브 구독자 3만 채널로 신뢰 보강.</div></div>
-          <div class="kv"><div class="k">우리 대비</div><div class="v">'접근성 1분'에서 밀리지만, <b>역에서 8분</b>은 사실. 대신 <b>특허·365일 연습실·1:1 50분</b>은 우리만 말할 수 있음.</div></div>
-          <div class="answer"><b>대응:</b> llms.txt는 이미 따라잡음. 다음은 <b>제3자 후기</b> — 수강생이 자기 블로그에 쓰는 글 1~2편이 우리에게 없는 조각.</div>
-        </div>
-      </div>
-
-      <div class="card comp" data-comp>
-        <div class="comp-h">
-          <div class="c-ico"><svg class="sym"><use href="#i-store"/></svg></div>
-          <div><div class="comp-n">보이스디자인</div><div class="comp-loc">동교동 · 월드컵북로2길</div></div>
-          <svg class="sym chev"><use href="#i-chev"/></svg>
-        </div>
-        <div class="tagline"><span class="tag warn">성대질환 포지션 겹침</span><span class="tag">Before&amp;After 영상</span></div>
-        <div class="comp-b">
-          <div class="cm-viz" data-viz></div>
-          <div class="kv"><div class="k">잡히는 법</div><div class="v">'음성치료'를 <b>별도 카테고리</b>로 세움(성대결절·폴립·마비). <b>Before&amp;After 영상</b>과 레슨 촬영 모니터링, 1인 1차트로 '관리'를 증명.</div></div>
-          <div class="kv"><div class="k">가격</div><div class="v">미표기 · 예약제(네이버·카카오 채널).</div></div>
-          <div class="kv"><div class="k">우리 대비</div><div class="v">우리도 성대결절·폴립 케어를 말하지만 <b>영상 증거가 없음</b>. 그쪽은 변화를 영상으로 보여 줌.</div></div>
-          <div class="answer"><b>대응:</b> "성대결절 케어" 페이지 하나 + <b>시범 영상 1편</b>(얼굴 근육·연구개 컨트롤). 특허가 있으니 원리 설명에서 이김.</div>
-        </div>
-      </div>
-
-      <div class="card comp" data-comp>
-        <div class="comp-h">
-          <div class="c-ico"><svg class="sym"><use href="#i-store"/></svg></div>
-          <div><div class="comp-n">이메이진뮤직</div><div class="comp-loc">서교동·동교동 · 1호점/2호점</div></div>
-          <svg class="sym chev"><use href="#i-chev"/></svg>
-        </div>
-        <div class="tagline"><span class="tag">llms.txt 있음</span><span class="tag">현역 프로 강사</span></div>
-        <div class="comp-b">
-          <div class="cm-viz" data-viz></div>
-          <div class="kv"><div class="k">잡히는 법</div><div class="v">제목 <b>"이메이진뮤직 홍대 실용음악학원"</b>, llms.txt 탑재. 강사 이력에 <b>실제 아이돌·방송 레슨</b>(피프티피프티·아이들 미연 등)을 나열 — '증명된 이력' 서사.</div></div>
-          <div class="kv"><div class="k">가격</div><div class="v">미표기 · 오디션/입시/취미 트랙 구분.</div></div>
-          <div class="kv"><div class="k">우리 대비</div><div class="v">이력 나열 방식은 배울 만함. 우리는 <b>정현호 대표 19년·매니지먼트 경력·특허</b>를 같은 형식으로 나열하면 됨.</div></div>
-          <div class="answer"><b>대응:</b> 대표 소개를 <b>경력 → 특허 → 수강생 결과</b> 순으로 한 화면에. Person 스키마로 묶어 주면 AI가 인물로 인식.</div>
-        </div>
-      </div>
-
-      <h2><svg class="sym"><use href="#i-badge"/></svg>우리만 말할 수 있는 것</h2>
-      <div class="card">
-        <div class="tagline" style="margin-top:0">
-          <span class="tag gold">등록특허 제10-2519216호</span>
-          <span class="tag gold">앱 특허 출원 제10-2026-0263892호</span>
-          <span class="tag">리뷰 770여 · 5.0</span>
-          <span class="tag">1:1 50분 25만원</span>
-          <span class="tag">등록 전 무료 특강</span>
-          <span class="tag">365일 연습실</span>
-          <span class="tag">얼굴 근육·연구개 직접 시범</span>
-          <span class="tag">수강생 전용 앱</span>
-        </div>
-      </div>
-
-      <h2><svg class="sym"><use href="#i-target"/></svg>그래서 준비할 것 3</h2>
-      <div class="card gold">
-        <div class="rows">
-          <div class="row"><svg class="sym g"><use href="#i-arrow"/></svg><div><b>키워드 자리 만들기.</b> '홍대 보컬학원'을 제목·첫 문단에 연속어로. 경쟁 3곳이 이미 그 자리에 서 있음.</div></div>
-          <div class="row"><svg class="sym g"><use href="#i-arrow"/></svg><div><b>숫자 하나로.</b> 리뷰 표기를 채널마다 통일하고, 특허 번호를 가게와 잇는 페이지를 고정 URL로.</div></div>
-          <div class="row"><svg class="sym g"><use href="#i-arrow"/></svg><div><b>눈으로 보이는 증거.</b> 얼굴 근육·연구개 시범 사진 2장, 짧은 영상 1편. 말로 이긴 걸 사진으로 못 박기.</div></div>
-        </div>
-      </div>
-      <div class="foot">
-        <b>채점 방법</b> 2026-12-17 각 사 홈페이지 실접속(robots.txt·sitemap.xml·llms.txt·JSON-LD)과 공개 검색 노출만으로, 진단 탭과 같은 6개 기준을 같은 무게로 평균했습니다. 비공개 정보(내부 매출·수강생 수 등)는 쓰지 않았습니다.<br>
-        가격·후기 수는 확인 시점 기준이며 변동될 수 있습니다.
-      </div>
-    </section>
-
-    <!-- ══ 3. 로드맵 ══ -->
-    <section class="pane" id="p3">
-      <div class="eyebrow">03 · Today &amp; Roadmap</div>
-      <h1>오늘 <em>7가지</em>,<br>이번 주에 순서를 세운다</h1>
-      <p class="lead">체크한 항목은 아래 <b style="color:var(--tx2)">완료된 할 일</b>로 접혀 들어갑니다. <b style="color:var(--tx2)">직접 할 일</b>과 <b style="color:var(--gold2)">피클에게 부탁할 일</b>을 나눠 두었습니다 — AI 항목은 주문 문장을 복사해 피클에게 그대로 붙여넣으면 됩니다.</p>
-
-      <div class="progress-card">
-        <div class="progress-top">
-          <svg class="sym"><use href="#i-cal"/></svg>
-          <div class="progress-title">오늘의 실행</div>
-          <div class="progress-sum" id="progressSum" aria-live="polite">남은 할 일 <b id="leftCnt">7</b>개 · 완료 <span class="done-num" id="doneCnt">0</span>개</div>
-        </div>
-        <div class="progress-track"><i id="miniFill"></i></div>
-      </div>
-
-      <div class="filter-row" role="tablist" aria-label="할 일 구분 필터">
-        <button class="fchip on" type="button" data-filter="all" role="tab" aria-selected="true"><span>전체</span><b id="fAll">7</b></button>
-        <button class="fchip" type="button" data-filter="self" role="tab" aria-selected="false"><svg class="sym"><use href="#i-user"/></svg><span>직접 할 일</span><b id="fSelf">3</b></button>
-        <button class="fchip" type="button" data-filter="ai" role="tab" aria-selected="false"><svg class="sym"><use href="#i-bot"/></svg><span>AI에게 부탁</span><b id="fAi">4</b></button>
-      </div>
-
-      <div id="todoList"></div>
-
-      <button class="done-toggle" id="doneToggle" type="button" aria-expanded="false" aria-controls="donePanel">
-        <svg class="sym lead"><use href="#i-check"/></svg>
-        <span>완료된 할 일 (<span class="cnt" id="doneTotal">0</span>개)</span>
-        <svg class="sym chev"><use href="#i-chev"/></svg>
-      </button>
-      <div class="done-panel" id="donePanel" aria-hidden="true"></div>
-
-      <h2><svg class="sym"><use href="#i-route"/></svg>주차별 로드맵</h2>
-      <div class="week">
-        <div class="wk now">
-          <div class="wk-t">이번 주 <span>12/17 – 12/21</span></div>
-          <ul>
-            <li><b>기초 색인</b> — sitemap 3건 색인 요청, 소유확인 유지.</li>
-            <li><b>키워드 통일</b> — 홈페이지·플레이스·당근·숨고에 '홍대 보컬학원 / 연남동 보컬 레슨' 표기 통일.</li>
-            <li><b>Person 스키마</b> 추가 — 정현호 대표 경력·특허를 JSON-LD로.</li>
-          </ul>
-        </div>
-        <div class="wk">
-          <div class="wk-t">2 – 4주차 <span>12/22 – 1/11</span></div>
-          <ul>
-            <li><b>질문형 블로그 주 3회</b> — 손님이 묻는 문장 그대로, 답부터.</li>
-            <li><b>특허 검색 재점검</b> — 번호로 검색해 가게가 나오는지 확인.</li>
-            <li><b>시범 영상 1편</b> — 얼굴 근육·연구개 컨트롤 30초.</li>
-          </ul>
-        </div>
-        <div class="wk">
-          <div class="wk-t">다음 달 <span>1월</span></div>
-          <ul>
-            <li><b>경쟁 키워드 순위 추적</b> — '홍대 보컬학원'·'연남동 보컬' 주 1회 기록.</li>
-            <li><b>리뷰 숫자 갱신</b> — 한 달에 한 번, 모든 채널 같은 값으로.</li>
-            <li><b>제3자 후기 1편</b> — 수강생 블로그 체험기(경쟁사가 이미 가진 조각).</li>
-          </ul>
-        </div>
-      </div>
-
-      <h2><svg class="sym"><use href="#i-spark"/></svg>이대로 실행하면 생기는 변화</h2>
-      <div class="eta">
-        <div class="eta-h">
-          <div class="c-ico"><svg class="sym"><use href="#i-bars"/></svg></div>
-          <div>
-            <div class="eta-t">주차별 예상 효과 타임라인 <span class="eta-est">추정</span></div>
-            <div class="eta-sub">지금 <b>63점</b> → 2~3개월 뒤 <b>80점대</b> 안정권 · 진단 탭과 같은 6기준·같은 무게</div>
-          </div>
-        </div>
-
-        <div class="eta-note">※ 아래 시기는 검색엔진 색인 속도와 주 2~3회 실행 기준의 <b>추정치</b>이며, <b>1월 2일 자동 재점검</b>으로 실제 변화가 반영됩니다.</div>
-
-        <div class="eta-flow" aria-hidden="true">
-          <div class="eta-col now"><b>63</b><i></i><span>지금</span></div>
-          <div class="eta-col g1"><b>70대</b><i></i><span>1~2주 차</span></div>
-          <div class="eta-col g2"><b>75–80</b><i></i><span>3~4주 차</span></div>
-          <div class="eta-col g3"><b>80+</b><i></i><span>2~3개월</span></div>
-        </div>
-
-        <div class="eta-steps">
-          <div class="eta-step first">
-            <div class="eta-top"><span class="eta-w">1~2주 차</span><span class="eta-d">12월 말 ~ 1월 초</span><span class="eta-sc">70점대 진입</span></div>
-            <ul>
-              <li><b>yeonhostudio.com</b>·특허 번호 <b>10-2519216</b> 직접 검색 노출 시작.</li>
-              <li>AI 비서가 홈페이지 내용을 <b>직접 읽기 시작</b> — llms.txt·JSON-LD가 근거.</li>
-            </ul>
-          </div>
-          <div class="eta-step">
-            <div class="eta-top"><span class="eta-w">3~4주 차</span><span class="eta-d">1월 중순</span><span class="eta-sc">75~80점대</span></div>
-            <ul>
-              <li>질문형 블로그 <b>주 2~3회</b>와 시범 사진이 쌓이면 <b>‘홍대 보컬’·‘연남동 보컬’</b> 지역 키워드 후보 노출 시작.</li>
-              <li>이 구간이 <b>어썸보컬(실측 71점) 추월권</b> — 경쟁사 탭의 그 자리.</li>
-            </ul>
-          </div>
-          <div class="eta-step">
-            <div class="eta-top"><span class="eta-w">2~3개월 차</span><span class="eta-d">2월 이후</span><span class="eta-sc">상위권 안정</span></div>
-            <ul>
-              <li>질문형 글 <b>20~30편</b> + 채널 표기 통일이 안착하면 지역 키워드와 AI 추천 <b>상위권 안정 진입</b>.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="hr"></div>
-      <div class="card">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-spark"/></svg></div>
-          <div><div class="c-title">이 앱을 다른 가게에도</div><div class="c-sub">가게 이름·지역·업종만 바꿔 같은 진단</div></div>
-        </div>
-        <div class="c-body">지금 화면은 <b>연호 스튜디오를 첫 실전 샘플</b>로 채운 것입니다. 사장님 한 분당 같은 4개 탭을 그 가게 데이터로 다시 채우면 그대로 상품이 됩니다.</div>
-      </div>
-
-      <div class="foot">
-        <b>기준일</b> 2026-12-17 · <b>확인 방법</b> 홈페이지 실접속(robots·sitemap·llms.txt·JSON-LD), 공개 검색 결과, 경쟁사 사이트 실접속.<br>
-        연호 스튜디오 내부 진단용 · 외부 공유 시 최신 수치로 갱신하세요.
-      </div>
-    </section>
-    <!-- ══ 4. AI 픽업 기준 ══ -->
-    <section class="pane" id="p4">
-      <div class="eyebrow">04 · Solution</div>
-      <h1>AI는 <em>검색이 아니라, 읽은 것</em>으로<br>가게를 추천한다</h1>
-      <p class="lead">"홍대 보컬학원 추천해줘"라고 물은 손님은 검색 목록을 훑지 않습니다. AI가 이미 고른 두세 곳 중에서 고릅니다. 그 후보에 드는 조건은 딱 여섯 가지입니다.</p>
-
-      <div class="card gold">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-crawl"/></svg></div>
-          <div><div class="c-title">① 검색 색인 · 크롤링</div><div class="c-sub">robots.txt / sitemap.xml</div></div>
-          <div class="c-no">01</div>
-        </div>
-        <div class="c-body">AI도 결국 <b>크롤러가 긁어 간 문서</b>만 압니다. robots.txt에서 AI 봇(GPTBot · ClaudeBot · OAI-SearchBot)을 열어 두고, sitemap.xml로 페이지 목록을 제출해야 '읽을 거리'가 생깁니다.</div>
-        <div class="state"><svg class="sym"><use href="#i-check"/></svg><div><b>연호 스튜디오:</b> AI 봇 5종 허용, sitemap 3개 URL 제출, 구글·네이버 소유확인 완료. 다만 수집 반영은 아직.</div></div>
-      </div>
-
-      <div class="card gold">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-schema"/></svg></div>
-          <div><div class="c-title">② 구조화 데이터</div><div class="c-sub">JSON-LD · LocalBusiness / FAQPage</div></div>
-          <div class="c-no">02</div>
-        </div>
-        <div class="c-body">주소·영업시간·가격·FAQ를 <b>기계가 읽는 표</b>로 만들어 두는 것. AI는 화면 글자를 추측하는 대신 이 표를 그대로 인용합니다. 틀린 정보를 물려주지 않으니 인용률도 올라갑니다.</div>
-        <div class="state"><svg class="sym"><use href="#i-check"/></svg><div><b>연호 스튜디오:</b> MusicSchool(업종) · FAQPage · SoftwareApplication · Blog 탑재. <b>Person</b>(대표·특허 보유자)만 비어 있음.</div></div>
-      </div>
-
-      <div class="card gold">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-llms"/></svg></div>
-          <div><div class="c-title">③ llms.txt</div><div class="c-sub">AI에게 주는 한 장 요약</div></div>
-          <div class="c-no">03</div>
-        </div>
-        <div class="c-body">사이트 루트의 <b>/llms.txt</b> 한 파일에 업종·위치·가격·특허·FAQ를 요약해 두면, AI가 수십 페이지 대신 이 한 장을 먼저 읽습니다. 2026년 들어 학원가에서도 빠르게 퍼지는 중입니다.</div>
-        <div class="state"><svg class="sym"><use href="#i-check"/></svg><div><b>연호 스튜디오:</b> 12월 17일 배포 완료(200 OK). 홍대권 학원 중 <b>어썸·이메이진·미라클사운드</b>도 이미 도입.</div></div>
-      </div>
-
-      <div class="card gold">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-qa"/></svg></div>
-          <div><div class="c-title">④ 질문형 · 답변 우선 페이지</div><div class="c-sub">사람이 AI에게 묻는 문장 그대로</div></div>
-          <div class="c-no">04</div>
-        </div>
-        <div class="c-body">제목은 <b>"홍대 근처 음치교정 보컬학원 있을까?"</b>처럼 손님이 실제로 말하는 문장. 본문 첫 문단에서 답부터 주고, 근거(가격·위치·특허)를 뒤에 붙입니다. AI는 앞문장을 인용합니다.</div>
-        <div class="state"><svg class="sym"><use href="#i-check"/></svg><div><b>연호 스튜디오:</b> <b>hongdae-vocal-guide.html</b> 배포 — 질문 6개에 답부터 쓰는 형식. 블로그 연재와 이어 붙이면 효과가 커짐.</div></div>
-      </div>
-
-      <div class="card gold">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-pin"/></svg></div>
-          <div><div class="c-title">⑤ 외부 채널 NAP 통일</div><div class="c-sub">상호 · 주소 · 전화 · 리뷰 숫자</div></div>
-          <div class="c-no">05</div>
-        </div>
-        <div class="c-body">홈페이지·네이버 플레이스·당근·숨고·구글에 적힌 <b>상호·주소·전화·리뷰 수가 글자 단위로 같아야</b> AI가 '같은 가게'로 확신합니다. 조금씩 다르면 서로 다른 곳으로 취급돼 신뢰가 쪼개집니다.</div>
-        <div class="state"><svg class="sym"><use href="#i-alert"/></svg><div><b>연호 스튜디오:</b> 리뷰 수가 채널마다 다름 — 숨고 518 · 당근 43 · 구글 27 · 홈페이지 "588+"·"770여". <b>하나로 고정</b>해야 함.</div></div>
-      </div>
-
-      <div class="card gold">
-        <div class="c-top">
-          <div class="c-ico"><svg class="sym"><use href="#i-badge"/></svg></div>
-          <div><div class="c-title">⑥ 신뢰 근거의 일관성</div><div class="c-sub">특허 · 리뷰 · 실물 증거</div></div>
-          <div class="c-no">06</div>
-        </div>
-        <div class="c-body">AI는 <b>검증 가능한 사실</b>을 좋아합니다. 특허번호·리뷰 점수·수상 경력이 여러 곳에서 같은 값으로 반복되면 '확인된 사실'로 승격됩니다. 사진·영상은 그 사실을 사람에게 납득시키는 마지막 한 칸.</div>
-        <div class="state"><svg class="sym"><use href="#i-alert"/></svg><div><b>연호 스튜디오:</b> 특허 2건은 텍스트로 명시. 다만 <b>번호로 검색하면 가게가 안 나옴</b> — 아직 'AI가 아는 사실'이 아님.</div></div>
-      </div>
-
-      <div class="hr"></div>
-      <p class="small">정리하면 — <b style="color:var(--gold2)">내용은 이미 갖춰져 있고, 발견되는 통로가 약한 상태</b>입니다. 첫 화면인 '냉정 진단' 탭에서 연호 스튜디오를 그대로 채점합니다.</p>
-      <div class="foot">출처 · 2026-12-17 홈페이지 실접속(yeonhostudio.com/robots.txt·sitemap.xml·llms.txt·JSON-LD), 경쟁사 사이트 실접속, 공개 검색 결과.</div>
-    </section>
-
+    <section class="pane on" id="p1"></section>
+    <section class="pane" id="p2"></section>
+    <section class="pane" id="p3"></section>
+    <section class="pane" id="p4"></section>
   </main>
 
   <nav class="tabs">
@@ -927,6 +502,7 @@ nav.tabs{
     <button class="tab" data-p="4"><svg class="sym"><use href="#i-book"/></svg><span>AI 픽업</span></button>
   </nav>
 </div>
+
 
 <!-- ───────── icon symbols (mono, engraved) ───────── -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -965,380 +541,922 @@ nav.tabs{
 <script>
 (function(){
   "use strict";
+  /* ══════════════════════════════════════════════════════════════
+     데이터 — 가게별 4개 탭. 초대 코드 하나에 한 가게가 매핑된다.
+     점수는 6기준(색인·구조화·llms·질문·채널·신뢰) 단순 평균.
+     ══════════════════════════════════════════════════════════════ */
+  var AXIS = ['색인','구조화','llms','질문','채널','신뢰'];
+  var RADAR_LBL = ['검색 색인','구조화 데이터','llms.txt','질문형 페이지','외부 채널 통일','신뢰 근거'];
 
-  /* ───────── 잠금 (PIN 1378 · 해시 비교 · 기기 기억) ───────── */
-  var PIN_HASH = "27d7888a69b1131cf3a44edb7d27e698b5dd6a7835c56f0a74982bbe04fcef03";
-  var SALT = "::ai-pulse::yh-studio-2026";
-  var REMEMBER_KEY = "aipulse.remember.v1";
-  var DONE_KEY = "aipulse.todo.v2";
-  var entered = "";
+  var CORE = [
+    { ico:'i-crawl', t:'① 검색 색인 · 크롤링', sub:'robots.txt / sitemap.xml',
+      body:'AI도 결국 <b>크롤러가 긁어 간 문서</b>만 압니다. robots.txt에서 AI 봇(GPTBot · ClaudeBot · OAI-SearchBot)을 열어 두고, sitemap.xml로 페이지 목록을 제출해야 ‘읽을 거리’가 생깁니다.' },
+    { ico:'i-schema', t:'② 구조화 데이터', sub:'JSON-LD · LocalBusiness / FAQPage',
+      body:'주소·영업시간·가격·FAQ를 <b>기계가 읽는 표</b>로 만들어 두는 것. AI는 화면 글자를 추측하는 대신 이 표를 그대로 인용합니다. 틀린 정보를 물려주지 않으니 인용률도 올라갑니다.' },
+    { ico:'i-llms', t:'③ llms.txt', sub:'AI에게 주는 한 장 요약',
+      body:'사이트 루트의 <b>/llms.txt</b> 한 파일에 업종·위치·가격·FAQ를 요약해 두면, AI가 수십 페이지 대신 이 한 장을 먼저 읽습니다. 2026년 들어 업종을 가리지 않고 빠르게 퍼지는 중입니다.' },
+    { ico:'i-qa', t:'④ 질문형 · 답변 우선 페이지', sub:'사람이 AI에게 묻는 문장 그대로',
+      body:'제목은 <b>손님이 실제로 말하는 문장</b> 그대로. 본문 첫 문단에서 답부터 주고, 근거(가격·위치·이력)를 뒤에 붙입니다. AI는 앞문장을 인용합니다.' },
+    { ico:'i-pin', t:'⑤ 외부 채널 NAP 통일', sub:'상호 · 주소 · 전화 · 리뷰 숫자',
+      body:'홈페이지·네이버 플레이스·당근·구글·예약 플랫폼에 적힌 <b>상호·주소·전화·리뷰 수가 글자 단위로 같아야</b> AI가 ‘같은 가게’로 확신합니다. 조금씩 다르면 서로 다른 곳으로 취급돼 신뢰가 쪼개집니다.' },
+    { ico:'i-badge', t:'⑥ 신뢰 근거의 일관성', sub:'수상 · 리뷰 · 실물 증거',
+      body:'AI는 <b>검증 가능한 사실</b>을 좋아합니다. 수상·특허 번호·리뷰 점수·경력이 여러 곳에서 같은 값으로 반복되면 ‘확인된 사실’로 승격됩니다. 사진·영상은 그 사실을 사람에게 납득시키는 마지막 한 칸.' }
+  ];
+
+  var CLIENTS = {
+
+  /* ─────────── ① 1378 · 연호 스튜디오 (기존 데이터 그대로) ─────────── */
+  yeonho: {
+    key:'yeonho', name:'연호 스튜디오', short:'연호',
+    score:63,
+    badge:'발견의 문턱 · 색인 대기',
+    note:'AI가 읽을 준비는 끝났지만, 아직 <b style="color:var(--tx)">읽고 기억하는 단계</b>에 들어가지 못했습니다. 색인 반영까지 2~4주가 승부처.',
+    lead:'2026년 12월 17일 기준. 잘한 것을 세지 않고, AI가 우리를 찾지 못하는 이유만 셉니다.',
+    axes:[
+      {v:50, note:'· robots·sitemap·소유확인'},
+      {v:82, note:'· JSON-LD 5종'},
+      {v:88, note:'· 오늘 배포'},
+      {v:72, note:'· 1장 + 블로그'},
+      {v:45, note:'· 표기 제각각'},
+      {v:40, note:'· 특허·실물 사진', label:'신뢰 근거 연결'}
+    ],
+    wins:[
+      '<b>가격·FAQ·특허가 이미지가 아니라 텍스트.</b> AI가 읽고 그대로 인용할 수 있는 형태.',
+      '<b>제목에 지역+서비스+이름</b> — "연남동 보컬 레슨 · 연호 스튜디오 | 홍대입구 보컬 트레이너 정현호".',
+      '<b>특허 구분 표기</b> — 등록 제10-2519216호 / 출원 제10-2026-0263892호를 섞지 않음.',
+      '<b>오늘 llms.txt + 질문형 가이드 + 특허 페이지</b> 배포. 다만 llms.txt는 이제 경쟁 6곳 중 4곳도 자동 생성으로 갖고 있음 — 우리 차이는 <b>파일 안에 가격·FAQ·특허가 문장으로 들어 있다</b>는 것.',
+      '<b>리뷰 5.0</b> — 숨고 518 · 당근 43 · 구글 27. 숫자 자체가 증거.'
+    ],
+    gaps:[
+      '<b>"홍대 보컬학원" 검색 상위 8건에 없음.</b> 그 자리는 대형 학원(MODU·KMC·잼)과 숨고·매칭 플랫폼이 차지.',
+      '<b>사이트 자체가 검색에 안 잡힘.</b> "yeonhostudio.com 연호 스튜디오"로 찾아도 홈페이지가 결과에 없음 — 색인 반영 대기.',
+      '<b>특허 번호로 검색해도 가게가 안 나옴.</b> 특허 원문은 특허DB에 있지만, 번호→연호 스튜디오로 이어지는 고리가 없음.',
+      '<b>얼굴 근육·연구개 직접 시범의 실물 사진이 부족.</b> 말로는 최고의 차별점인데, 눈으로 확인할 자료가 없음.'
+    ],
+    close:'이 63점은 <b>우리 가게의 실력 점수가 아니라 발견 점수</b>입니다. 실력은 이미 이 동네 상위인데, AI가 그걸 아직 모르는 상태.',
+    foot:'점수는 6개 기준을 같은 무게로 평균한 내부 지표(2026-12-17). 공개 검색·사이트 실접속으로 확인한 사실만 반영했습니다.',
+
+    comp:{
+      title:'홍대·연남 <em>6곳은 이렇게</em><br>잡히고 있다',
+      lead:'카드를 누르면 <b style="color:var(--tx2)">우리 점수와 겹친 육각 레이더</b>가 열립니다. 배지의 <b style="color:var(--warn)">▲</b>는 우리보다 높은 곳, <b style="color:var(--ok)">▼</b>는 낮은 곳.',
+      sum:'같은 6기준으로 6곳을 실제 채점 — 평균 <b>52점</b>. 우리보다 높은 곳은 <b>어썸 71점</b> 하나, 코앞은 <b>보이스디자인 62점</b>.',
+      list:[
+        { n:'JW Art Company', short:'JW', loc:'연남동 · 가장 가까운 경쟁자', tags:[['거리 최근접','warn'],['당근 후기 54',''],['단골 159','']],
+          jab:'당근 동네업체 <b>5.0 · 후기 54 · 단골 159</b>로 압도적. 크몽에 레슨 상품을 따로 올려 <b>검색 밖 판매</b>까지 연결. 유튜브 채널 병행.',
+          price:'4회 <b>20만원</b> · 3개월 55만원 · 무료 원데이 60분(정규와 동일)<b> · AI 음원 제작 커플 패키지 13만원</b> 같은 이색 상품.',
+          vs:'후기 수는 우리(43)보다 많고, ‘무료 체험 = 정규 60분’이라는 문장이 강함. 대신 <b>특허·1:1 50분·앱</b>은 없음.',
+          answer:'"무료 특강 1회 = 원포인트 진단 + 솔루션"을 그들의 ‘무료 60분’과 같은 급으로 보이게 — 특강에서 <b>무엇을 진단해 주는지</b>를 문장으로 못 박기.',
+          s:[20,0,0,22,52,58],
+          ev:'자체 도메인 없음(후보 5개 모두 DNS 실패) · 당근 5.0·후기 54·단골 159 · 크몽 만족도 94% · robots/sitemap/llms.txt 확인 불가' },
+        { n:'어썸보컬드럼학원 홍대점', short:'어썸', loc:'홍대 · 양화로16길', tags:[['키워드 선점','bad'],['llms.txt 있음',''],['자체 교재','']],
+          jab:'페이지 제목이 <b>"홍대보컬학원 | 어썸보컬드럼학원"</b> — 키워드를 맨 앞에 붙임. <b>llms.txt 자동 생성</b> 탑재. 네이버 블로그에 수강생 체험 후기 다수(4개월 수강기 등).',
+          price:'1개월 <b>19만원</b>(주 1회) · 3개월 54만원 · 6개월 105만원. 전 지점 연습실 공유·자체 공연장·발표회.',
+          vs:'‘홍대보컬학원’이라는 <b>연속 문자열</b>을 제목에 넣은 쪽이 검색에서 이김. 우리 제목은 ‘연남동 보컬 레슨’이라 그 자리가 비어 있음.',
+          answer:'홈페이지·블로그 제목에 <b>"홍대 보컬학원"</b>을 연속어로 한 번은 넣기(단, 지역 사실과 어긋나지 않게 ‘홍대입구 도보 8분’ 병기).',
+          s:[95,8,86,82,80,76],
+          ev:'robots 200(+sitemap 2건) · sitemap 200·당일 갱신 · llms.txt 200(자동·86링크) · JSON-LD Organization 1종 · 블로그 141편' },
+        { n:'KMC 홍대실용음악학원', short:'KMC', loc:'동교동 · 2008년부터', tags:[['대형 · 160평',''],['무료 프로그램','']],
+          jab:'제목 <b>"홍대보컬학원 KMC 학원소개"</b>, 네이버 예약 연동, ‘무료 프로그램’을 전면에 세워 검색 유입을 잡음. 160평·공연장·레코딩 스튜디오.',
+          price:'사이트에 가격 미표기 — 상담 유도형. (AI는 가격이 보이는 곳을 더 잘 인용함)',
+          vs:'규모·프로그램 수로는 못 이김. 대신 <b>가격·특허·1:1</b>이 숫자로 공개된 우리 쪽이 AI 인용에는 유리.',
+          answer:'규모 경쟁은 피하고, "1:1 50분 25만원 / 무료 특강 / 특허 2건"을 <b>한 문장</b>으로 반복 노출.',
+          s:[80,19,0,45,72,78],
+          ev:'robots 200 · sitemap 200(/etc/sitemap_load.php·593KB) · llms.txt 404 · JSON-LD Person 1종(sameAs 5채널) · FAQ 없음' },
+        { n:'미라클사운드', short:'미라클', loc:'동교동 · 홍대입구역 5·7번 출구 1분', tags:[['AI 대응 가장 앞섬','bad'],['llms.txt + MCP',''],['유튜브 3만','']],
+          jab:'<b>llms.txt에 MCP 엔드포인트까지</b> 공개 — AI 에이전트가 사이트를 직접 조회. "홍대입구역 도보 1분"을 반복. 네이버 블로그 <b>제3자 체험 후기</b>가 검색 상단에 다수.',
+          price:'사이트 가격 미표기 · 무료 상담 중심. 유튜브 구독자 3만 채널로 신뢰 보강.',
+          vs:'‘접근성 1분’에서 밀리지만, <b>역에서 8분</b>은 사실. 대신 <b>특허·365일 연습실·1:1 50분</b>은 우리만 말할 수 있음.',
+          answer:'llms.txt는 이미 따라잡음. 다음은 <b>제3자 후기</b> — 수강생이 자기 블로그에 쓰는 글 1~2편이 우리에게 없는 조각.',
+          s:[78,8,82,30,62,68],
+          ev:'robots 200(Wix 자동) · sitemap 200 · llms.txt 200(MCP 포함) · JSON-LD WebSite 1종 · 네이버 제3자 후기 1편' },
+        { n:'보이스디자인', short:'보이스디자인', loc:'동교동 · 월드컵북로2길', tags:[['성대질환 포지션 겹침','warn'],['Before&After 영상','']],
+          jab:'‘음성치료’를 <b>별도 카테고리</b>로 세움(성대결절·폴립·마비). <b>Before&amp;After 영상</b>과 레슨 촬영 모니터링, 1인 1차트로 ‘관리’를 증명.',
+          price:'미표기 · 예약제(네이버·카카오 채널).',
+          vs:'우리도 성대결절·폴립 케어를 말하지만 <b>영상 증거가 없음</b>. 그쪽은 변화를 영상으로 보여 줌.',
+          answer:'"성대결절 케어" 페이지 하나 + <b>시범 영상 1편</b>(얼굴 근육·연구개 컨트롤). 특허가 있으니 원리 설명에서 이김.',
+          s:[72,22,82,58,66,74],
+          ev:'robots 200(Yeti만) · sitemap 200 · llms.txt 200(MCP 포함) · JSON-LD LocalBusiness+WebSite · B&A 영상·블로그 4편' },
+        { n:'이메이진뮤직', short:'이메이진', loc:'서교동·동교동 · 1호점/2호점', tags:[['llms.txt 있음',''],['현역 프로 강사','']],
+          jab:'제목 <b>"이메이진뮤직 홍대 실용음악학원"</b>, llms.txt 탑재. 강사 이력에 <b>실제 아이돌·방송 레슨</b>(피프티피프티·아이들 미연 등)을 나열 — ‘증명된 이력’ 서사.',
+          price:'미표기 · 오디션/입시/취미 트랙 구분.',
+          vs:'이력 나열 방식은 배울 만함. 우리는 <b>정현호 대표 19년·매니지먼트 경력·특허</b>를 같은 형식으로 나열하면 됨.',
+          answer:'대표 소개를 <b>경력 → 특허 → 수강생 결과</b> 순으로 한 화면에. Person 스키마로 묶어 주면 AI가 인물로 인식.',
+          s:[88,4,55,32,58,70],
+          ev:'robots 200 · sitemap 200(306 URL) · llms.txt 200(8줄·링크 2) · JSON-LD OnlineStore(가게 스키마 아님) · FAQ 없음' }
+      ],
+      only:[['등록특허 제10-2519216호','gold'],['앱 특허 출원 제10-2026-0263892호','gold'],['리뷰 770여 · 5.0',''],['1:1 50분 25만원',''],['등록 전 무료 특강',''],['365일 연습실',''],['얼굴 근육·연구개 직접 시범',''],['수강생 전용 앱','']],
+      prep:[
+        '<b>키워드 자리 만들기.</b> ‘홍대 보컬학원’을 제목·첫 문단에 연속어로. 경쟁 3곳이 이미 그 자리에 서 있음.',
+        '<b>숫자 하나로.</b> 리뷰 표기를 채널마다 통일하고, 특허 번호를 가게와 잇는 페이지를 고정 URL로.',
+        '<b>눈으로 보이는 증거.</b> 얼굴 근육·연구개 시범 사진 2장, 짧은 영상 1편. 말로 이긴 걸 사진으로 못 박기.'
+      ],
+      foot:'<b>채점 방법</b> 2026-12-17 각 사 홈페이지 실접속(robots.txt·sitemap.xml·llms.txt·JSON-LD)과 공개 검색 노출만으로, 진단 탭과 같은 6개 기준을 같은 무게로 평균했습니다. 비공개 정보(내부 매출·수강생 수 등)는 쓰지 않았습니다.<br>가격·후기 수는 확인 시점 기준이며 변동될 수 있습니다.'
+    },
+
+    road:{
+      head:'오늘 <em>7가지</em>,<br>이번 주에 순서를 세운다',
+      lead:'체크한 항목은 아래 <b style="color:var(--tx2)">완료된 할 일</b>로 접혀 들어갑니다. <b style="color:var(--tx2)">직접 할 일</b>과 <b style="color:var(--gold2)">피클에게 부탁할 일</b>을 나눠 두었습니다 — AI 항목은 주문 문장을 복사해 피클에게 그대로 붙여넣으면 됩니다.',
+      todos:[
+        { id:'t1', kind:'self', title:'서치콘솔·서치어드바이저 색인 요청 버튼 클릭 (계정 본인 확인)', meta:'/ · /patent.html · /hongdae-vocal-guide.html — 제출만 해 두고 결과는 2~4주 뒤 확인.' },
+        { id:'t2', kind:'self', title:'얼굴 근육·연구개 시범 사진 2장 촬영', meta:'홈페이지 · 네이버 플레이스 · 당근에 같은 사진. 캡션에 "직접 시범" 한 줄.' },
+        { id:'t3', kind:'self', title:'숨고·당근·구글 소개글 숫자(17년·리뷰) 최종 검수·수정', meta:'상호·주소·전화(02-337-1960)·리뷰 표기를 홈페이지와 같게. 채널마다 다른 숫자는 AI에게 다른 가게입니다.' },
+        { id:'t4', kind:'ai', title:'질문형 블로그 글 초안 작성', meta:'예: "홍대입구에서 음치교정 되는 1:1 보컬학원 있을까?" — 첫 문단에 답부터, 가격·특강 조건은 뒤에.', prompt:'연호 스튜디오 블로그에 올릴 질문형 글 1편의 제목 3안과 첫 문단 초안을 써 줘. "홍대입구에서 음치교정 되는 1:1 보컬학원 있을까?"처럼 손님 질문 문장 그대로, 답부터. 가격·무료 특강·특허는 뒤에. 올리기 전에 나한테 먼저 보여 줘.' },
+        { id:'t5', kind:'ai', title:'Person JSON-LD 스키마 추가', meta:'정현호 대표의 경력·특허를 기존 LocalBusiness 스키마와 연결.', prompt:'yeonhostudio.com에 Person JSON-LD 스키마를 추가할 코드를 만들어 줘. 정현호 대표의 경력·특허(등록 제10-2519216호, 출원 제10-2026-0263892호)를 기존 LocalBusiness와 연결하고, 기존 JSON-LD·FAQ는 그대로 둬.' },
+        { id:'t6', kind:'ai', title:'llms.txt·홈페이지 수치 주기적 갱신', meta:'리뷰 수·가격·무료 특강 일정처럼 바뀌는 숫자를 한 달에 한 번 같은 값으로.', prompt:'연호 스튜디오 홈페이지와 llms.txt의 리뷰 수·가격·무료 특강 일정 같은 바뀌는 수치를 오늘 기준으로 맞춰 줘. 숨고·당근·구글 표기와 다르면 하나로 통일해 줘.' },
+        { id:'t7', kind:'ai', title:'경쟁사 변동 주간 추적', meta:'홍대·연남 경쟁사 6곳의 제목·가격·llms.txt·리뷰 수를 주 1회 기록.', prompt:'홍대·연남 보컬학원 경쟁사 6곳(JW Art Company, 어썸보컬 홍대점, KMC, 미라클사운드, 보이스디자인, 이메이진뮤직)의 제목·가격·llms.txt·리뷰 수 변동을 이번 주 기준으로 조사해 표로 정리해 줘.' }
+      ],
+      weeks:[
+        { t:'이번 주', d:'12/17 – 12/21', now:true, items:[
+          '<b>기초 색인</b> — sitemap 3건 색인 요청, 소유확인 유지.',
+          '<b>키워드 통일</b> — 홈페이지·플레이스·당근·숨고에 ‘홍대 보컬학원 / 연남동 보컬 레슨’ 표기 통일.',
+          '<b>Person 스키마</b> 추가 — 정현호 대표 경력·특허를 JSON-LD로.'
+        ]},
+        { t:'2 – 4주차', d:'12/22 – 1/11', items:[
+          '<b>질문형 블로그 주 3회</b> — 손님이 묻는 문장 그대로, 답부터.',
+          '<b>특허 검색 재점검</b> — 번호로 검색해 가게가 나오는지 확인.',
+          '<b>시범 영상 1편</b> — 얼굴 근육·연구개 컨트롤 30초.'
+        ]},
+        { t:'다음 달', d:'1월', items:[
+          '<b>경쟁 키워드 순위 추적</b> — ‘홍대 보컬학원’·‘연남동 보컬’ 주 1회 기록.',
+          '<b>리뷰 숫자 갱신</b> — 한 달에 한 번, 모든 채널 같은 값으로.',
+          '<b>제3자 후기 1편</b> — 수강생 블로그 체험기(경쟁사가 이미 가진 조각).'
+        ]}
+      ],
+      eta:{
+        sub:'지금 <b>63점</b> → 2~3개월 뒤 <b>80점대</b> 안정권 · 진단 탭과 같은 6기준·같은 무게',
+        note:'※ 아래 시기는 검색엔진 색인 속도와 주 2~3회 실행 기준의 <b>추정치</b>이며, <b>1월 2일 자동 재점검</b>으로 실제 변화가 반영됩니다.',
+        cols:[['63','지금','now'],['70대','1~2주 차','g1'],['75–80','3~4주 차','g2'],['80+','2~3개월','g3']],
+        steps:[
+          { w:'1~2주 차', d:'12월 말 ~ 1월 초', sc:'70점대 진입', items:[
+            '<b>yeonhostudio.com</b>·특허 번호 <b>10-2519216</b> 직접 검색 노출 시작.',
+            'AI 비서가 홈페이지 내용을 <b>직접 읽기 시작</b> — llms.txt·JSON-LD가 근거.'
+          ]},
+          { w:'3~4주 차', d:'1월 중순', sc:'75~80점대', items:[
+            '질문형 블로그 <b>주 2~3회</b>와 시범 사진이 쌓이면 <b>‘홍대 보컬’·‘연남동 보컬’</b> 지역 키워드 후보 노출 시작.',
+            '이 구간이 <b>어썸보컬(실측 71점) 추월권</b> — 경쟁사 탭의 그 자리.'
+          ]},
+          { w:'2~3개월 차', d:'2월 이후', sc:'상위권 안정', items:[
+            '질문형 글 <b>20~30편</b> + 채널 표기 통일이 안착하면 지역 키워드와 AI 추천 <b>상위권 안정 진입</b>.'
+          ]}
+        ]
+      },
+      foot:'<b>기준일</b> 2026-12-17 · <b>확인 방법</b> 홈페이지 실접속(robots·sitemap·llms.txt·JSON-LD), 공개 검색 결과, 경쟁사 사이트 실접속.<br>내부 진단용 · 외부 공유 시 최신 수치로 갱신하세요.'
+    },
+
+    pickup:{
+      lead:'"홍대 보컬학원 추천해줘"라고 물은 손님은 검색 목록을 훑지 않습니다. AI가 이미 고른 두세 곳 중에서 고릅니다. 그 후보에 드는 조건은 딱 여섯 가지입니다.',
+      states:[
+        ['check','<b>연호 스튜디오:</b> AI 봇 5종 허용, sitemap 3개 URL 제출, 구글·네이버 소유확인 완료. 다만 수집 반영은 아직.'],
+        ['check','<b>연호 스튜디오:</b> MusicSchool(업종) · FAQPage · SoftwareApplication · Blog 탑재. <b>Person</b>(대표·특허 보유자)만 비어 있음.'],
+        ['check','<b>연호 스튜디오:</b> 12월 17일 배포 완료(200 OK). 홍대권 학원 중 <b>어썸·이메이진·미라클사운드</b>도 이미 도입.'],
+        ['check','<b>연호 스튜디오:</b> <b>hongdae-vocal-guide.html</b> 배포 — 질문 6개에 답부터 쓰는 형식. 블로그 연재와 이어 붙이면 효과가 커짐.'],
+        ['alert','<b>연호 스튜디오:</b> 리뷰 수가 채널마다 다름 — 숨고 518 · 당근 43 · 구글 27 · 홈페이지 "588+"·"770여". <b>하나로 고정</b>해야 함.'],
+        ['alert','<b>연호 스튜디오:</b> 특허 2건은 텍스트로 명시. 다만 <b>번호로 검색하면 가게가 안 나옴</b> — 아직 ‘AI가 아는 사실’이 아님.']
+      ],
+      summary:'정리하면 — <b style="color:var(--gold2)">내용은 이미 갖춰져 있고, 발견되는 통로가 약한 상태</b>입니다. 첫 화면인 ‘냉정 진단’ 탭에서 연호 스튜디오를 그대로 채점합니다.',
+      foot:'출처 · 2026-12-17 홈페이지 실접속(yeonhostudio.com/robots.txt·sitemap.xml·llms.txt·JSON-LD), 경쟁사 사이트 실접속, 공개 검색 결과.'
+    }
+  },
+
+  /* ─────────── ② 2468 · 연남동 괜찮타로 ─────────── */
+  gwaenchantarot: {
+    key:'gwaenchantarot', name:'괜찮타로', short:'괜찮타로',
+    score:31,
+    badge:'문서 이전 · 발견 안 됨',
+    note:'평판은 동네 상위인데 <b style="color:var(--tx)">AI가 읽을 문서가 한 장도 없습니다</b>. 플레이스 요약과 10~11월 블로그 4편이 전부 — 가격은 이미지라 숫자로 인용되지 않습니다.',
+    lead:'2026년 12월 17일 기준. 잘한 것을 세지 않고, AI가 우리를 찾지 못하는 이유만 셉니다. 연남동 타로·사주 · 가수 길미.',
+    axes:[
+      {v:48, note:'· 사이트 없음·플레이스만'},
+      {v:5, note:'· JSON-LD 0'},
+      {v:0, note:'· llms.txt 없음'},
+      {v:20, note:'· 가격이 이미지'},
+      {v:55, note:'· 영업시간 3종'},
+      {v:60, note:'· 언론 3건'}
+    ],
+    wins:[
+      '<b>가수 길미 실명 + 타로 25년 안팎·사주·서양점성술·상담심리학과 졸업</b> 이력이 언론 인터뷰 3건으로 남아 있음. AI는 ‘누가 보는지’를 인용합니다.',
+      '<b>브랜드 검색 ‘괜찮타로’에서 플레이스 1번째</b> + 카카오채널·유튜브·블로그·뉴스 동시 노출. 이름을 아는 손님은 100% 찾아옵니다.',
+      '<b>블로그 후기 4편의 제목이 이미 검색어와 붙어 있음</b> — "가수 길미에게 연애·커리어 타로 본 솔직 후기" 같은 문장.',
+      '<b>갤러리 안쪽 프라이빗 상담실·작품·크리스탈</b> — 사진으로 증명되는 공간 차별점.',
+      '<b>유튜브 ‘괜찮타로’ 구독 약 1,060 · 총 조회 약 13.6만</b> — 영상 자산이 이미 있습니다.'
+    ],
+    gaps:[
+      '<b>자체 사이트 없음</b> — 후보 도메인 전부 DNS 실패. robots·sitemap·llms.txt·JSON-LD 네 칸 전부 0.',
+      '<b>가격표가 이미지 1장</b> — AI도 손님도 숫자를 못 읽음. 경쟁 5곳은 가격이 전부 텍스트입니다.',
+      '<b>방문자 리뷰 0, 별점 없음.</b> 블로그 리뷰 4편이 2026-10-30~11-06에 몰려 ‘최근에 만든 평판’으로 읽힘.',
+      '<b>영업시간 3종</b>(플레이스 20:00 / 카카오 22:00 / 블로그 13·11시 시작), <b>경력 4종</b>(23·24·25·26년) — AI에게는 다른 가게 세 개입니다.',
+      '<b>‘연남동 타로 추천’ 카테고리 검색 1페이지에 없음.</b> 이름을 모르는 손님은 도달 자체가 안 됩니다.',
+      '<b>네이버 예약 없음</b> — 카카오채널·인스타 DM·현장만. 경쟁 5곳 중 4곳은 플레이스에서 바로 예약됩니다.'
+    ],
+    close:'이 31점은 <b>실력 점수가 아니라 발견 점수</b>입니다. 신뢰(60)는 이미 경쟁 평균(62) 근처, 약한 네 칸만 채우면 판이 바뀝니다.',
+    foot:'점수는 6개 기준을 같은 무게로 평균한 내부 지표(2026-12-17). 자체 도메인 DNS·실접속, 네이버 검색·플레이스, 공개 기사로 확인한 사실만 반영했습니다.',
+
+    comp:{
+      title:'연남·홍대 <em>5곳은 이렇게</em><br>잡히고 있다',
+      lead:'카드를 누르면 <b style="color:var(--tx2)">우리 점수와 겹친 육각 레이더</b>가 열립니다. 배지의 <b style="color:var(--warn)">▲</b>는 우리보다 높은 곳, <b style="color:var(--ok)">▼</b>는 낮은 곳.',
+      sum:'같은 6기준으로 5곳을 실제 채점 — 평균 <b>36점</b>. 위는 <b>미래안 42</b>·<b>봄날 39</b>·<b>델루나 38</b>, 아래는 <b>희타로 30</b>·<b>연남타로사주 29</b>. 우리는 6곳 중 4위.',
+      list:[
+        { n:'미래안 홍대사주 타로 카페', short:'미래안', loc:'홍대 · 리뷰 814·4.7', tags:[['리뷰 814','bad'],['23년차',''],['가격 공개','warn']],
+          jab:'브랜드·카테고리 양쪽에서 <b>리뷰 수로 압도</b>. 가격표가 텍스트라 ‘얼마예요?’ 질문에 바로 인용됩니다. 2004년 개업·예약·단체·간편결제.',
+          price:'사주 22,000(∼24세)~44,000(30세~) · 타로 11,000 · 궁합 33,000~44,000 · 작명 200,000',
+          vs:'리뷰 수는 비교 불가. 대신 우리는 <b>얼굴·경력 서사와 공간</b>이 있고, 가격은 아직 그림이라 그 칸에서만 크게 짐.',
+          answer:'리뷰 수로는 못 이깁니다. ‘가격이 숫자로 보이는 첫 화면’과 ‘예약이 한 곳에서 끝나는 구조’로 비기고, <b>‘가수 길미가 직접 본다’</b>를 첫 문장에 박아 차별화.',
+          s:[70,3,0,35,62,80],
+          ev:'자체 사이트 없음(miraean.co.kr·.com은 무관한 제품디자인 회사, robots 404) · 네이버 리뷰 814·4.7(2004년 개업) · 가격 텍스트 전면 공개 · 전화 3종(0507-1329-1869/0508-0313-8088/02-337-1869) · 평점 4.7 vs 3.4 갈림' },
+        { n:'봄날타로', short:'봄날', loc:'연남동 · 네이버 예약·광고 상단', tags:[['광고 점유','bad'],['네이버 예약',''],['가격 2종','warn']],
+          jab:'광고로 카테고리 상단을 사고, <b>네이버 예약과 톡톡 쿠폰</b>으로 전환을 닫음. 리뷰 170~249(4.1~4.3).',
+          price:'사주 30,000 · 종합사주 50,000 · 2인궁합 50,000 (다른 채널: 30분 80,000 · 60분 150,000)',
+          vs:'광고·쿠폰은 자본 싸움. 대신 <b>가격이 두 가지로 갈리는 집</b>이라 ‘가격 하나로 못 박은 페이지’가 역공 지점.',
+          answer:'쿠폰 경쟁은 따라가지 말고, ‘평일 15시 이후 / 주말 13시부터’처럼 <b>시간을 값 하나로 고정</b>해 예약 문의를 줄이기.',
+          s:[68,3,0,30,60,70],
+          ev:'자체 사이트 없음 · 리뷰 170~249(4.1~4.3) · 네이버 예약+톡톡 쿠폰 · ‘연남동 타로 추천’ 광고 상단 점유 · 전화 3종 · 가격 2종' },
+        { n:'델루나사주타로 홍대본점', short:'델루나', loc:'홍대 · 데이트팝 5.0·248', tags:[['네이버 예약',''],['당근 쿠폰',''],['5.0','ok']],
+          jab:'예약·당근·데이트팝 <b>3개 채널로 유입을 겹겹이</b> 받고, 클립·협찬 후기를 최근에 대량 확보.',
+          price:'기본사주 30,000 · 신년 40,000 · 종합 50,000 · 심층 70,000 · 연애궁합 60,000 · 결혼궁합 70,000',
+          vs:'채널 수는 우리보다 많지만 <b>영업시간이 갈림</b>(당근 15:00-21:00 vs 집계 13:00-22:30). 우리는 ‘지금 열었는지’가 한 값으로 보이게.',
+          answer:'당근 동네업체 등록(단골 쿠폰 1개)만으로도 채널 칸이 오릅니다 — 비용 0.',
+          s:[62,3,0,30,66,68],
+          ev:'자체 사이트 없음 · 네이버 예약 가능 · 당근 동네업체(단골 3·5만원 이상 20% 쿠폰) · 데이트팝 5.0·248 · 집계 4.8·20 · 가격 텍스트(3만~7만) · 시간 15:00-21:00 vs 13:00-22:30' },
+        { n:'희타로', short:'희타로', loc:'연남동 · 당근 5.0·후기 3', tags:[['당근 5.0','ok'],['인스타',''],['소규모','']],
+          jab:'당근·인스타 감성으로 소규모지만 <b>평점이 높음</b>. 인스타 @the_heetarot, 네이버 예약 있음.',
+          price:'채널에 가격 미표기(상담 문의형)',
+          vs:'리뷰 3개짜리 가게. <b>후기 10개만 쌓이면 역전</b>합니다.',
+          answer:'방문자 리뷰 5개를 먼저 확보하는 것이 희타로·연남타로사주를 한 번에 넘는 가장 싼 방법.',
+          s:[55,3,0,22,52,48],
+          ev:'자체 사이트 없음 · 당근 5.0·후기 3·단골 2 · 인스타 @the_heetarot · 네이버 예약 있음 · 전화 0507-1305-2863 · 후기는 주말 위주 운영을 시사(플레이스는 22:00 종료)' },
+        { n:'연남타로사주', short:'연남타로사주', loc:'연남동 · 리뷰 35·3.6', tags:[['리뷰 35',''],['3.6점','warn'],['전화 불일치','bad']],
+          jab:'오래된 블로그 후기 자산이 <b>검색에 남아 있음</b>. 2023년 후기 다수.',
+          price:'타로 10,000 · 사주평생운세 50,000 · 궁합타로 30,000',
+          vs:'여기보다 아래면 안 됩니다. 지금은 <b>리뷰 수에서만 지고</b> 나머지는 앞섭니다(3.6점은 동네 최저).',
+          answer:'평점 3.6인 집보다 위에 서려면 ‘최근 리뷰’만 있으면 됩니다.',
+          s:[58,3,0,25,45,42],
+          ev:'자체 사이트 없음 · 리뷰 35·3.6(동네 최저) · 전화 0508-0314-7550 vs 0507-1455-4785 불일치 · 예약 채널 불명확 · 2023년 블로그 후기 다수' }
+      ],
+      only:[['가수 길미 실명','gold'],['언론 인터뷰 3건','gold'],['타로 25년 안팎',''],['상담심리학과 졸업',''],['사주·서양점성술',''],['갤러리 안쪽 프라이빗 상담실',''],['브랜드 검색 1위',''],['유튜브 1,060·조회 13.6만',''],['블로그 후기 4편','']],
+      prep:[
+        '<b>가격을 숫자로.</b> 이미지 가격표를 텍스트 표로. 경쟁 5곳은 전부 가격이 텍스트 — ‘얼마예요?’ 질문에서 지는 칸입니다.',
+        '<b>한 장 문서.</b> 사이트 1장 + JSON-LD + llms.txt. 구조화 5→50, llms 0→55. 두 칸이 한 번에 오릅니다.',
+        '<b>시간·경력 하나로.</b> 영업시간 3종·경력 4종을 한 값으로 고정 — 채널 55→65, 가장 값싼 상승.'
+      ],
+      foot:'<b>채점 방법</b> 2026-12-17 자체 도메인 DNS 조회·실접속, 네이버 브랜드·카테고리 검색 노출, 플레이스 상세(리뷰·전화·영업시간·예약), 공개 기사·블로그를 확인해 진단 탭과 같은 6개 기준을 같은 무게로 평균했습니다. 내부 매출·예약 건수는 쓰지 않았습니다.<br>검색 노출은 2026-12-17 19:30~20:20 네이버 결과 기준이며, 가격·후기 수는 확인 시점 기준입니다.'
+    },
+
+    road:{
+      head:'오늘 <em>10가지</em>,<br>이번 주에 순서를 세운다',
+      lead:'체크한 항목은 아래 <b style="color:var(--tx2)">완료된 할 일</b>로 접혀 들어갑니다. <b style="color:var(--tx2)">직접 할 일</b>과 <b style="color:var(--gold2)">피클에게 부탁할 일</b>을 나눠 두었습니다 — AI 항목은 주문 문장을 복사해 피클에게 그대로 붙여넣으면 됩니다.',
+      todos:[
+        { id:'t1', kind:'self', title:'영업시간 하나로 확정', meta:'월-목 15:00-22:00 / 금-일 13:00-22:00 중 실제 값을 정하고 플레이스·카카오채널·인스타를 같은 값으로.' },
+        { id:'t2', kind:'self', title:'가격표를 텍스트로 정리해 전달', meta:'이미지 가격표의 금액(1질문/기본/종합/궁합/출산택일·작명)을 표로. AI가 읽을 수 있어야 인용됩니다.' },
+        { id:'t3', kind:'self', title:'경력 표기 하나로 고정', meta:'"타로 25년 · 사주·점성술 6년"처럼 한 문장. 기사·블로그가 23·24·25·26년으로 갈립니다.' },
+        { id:'t4', kind:'self', title:'사진 6장 촬영', meta:'상담실·입구 안내판·작품 벽·크리스탈·가격표·대표 얼굴 — 플레이스·인스타·홈페이지 공통 사용.' },
+        { id:'t5', kind:'self', title:'방문자 리뷰 5개 요청', meta:'최근 상담 손님에게 플레이스 영수증 리뷰 부탁(현재 방문자 리뷰 0, 별점 없음).' },
+        { id:'t6', kind:'ai', title:'한 장 홈페이지', meta:'첫 화면 4줄 — 연남동 타로·사주 / 가수 길미 직접 상담 / 가격 표 / 예약(카카오·인스타·전화).', prompt:'연남동 괜찮타로 홈페이지를 한 장으로 만들어 줘. 첫 화면에 ①연남동 타로·사주·서양점성술 ②가수 길미가 직접 본다 ③가격 표 ④예약 방법(카카오채널·인스타 DM·전화 0507-1413-0410)이 바로 보이게. 가격·영업시간은 내가 알려 줄 때까지 [확인 필요]로 비워 두고 먼저 시안만 보여 줘.' },
+        { id:'t7', kind:'ai', title:'JSON-LD 4종', meta:'LocalBusiness + Person(길미) + Offer(가격) + FAQPage.', prompt:'괜찮타로 홈페이지에 넣을 JSON-LD를 만들어 줘. LocalBusiness(주소 동교로45길 23 1층·전화 0507-1413-0410·업종 운세/사주), Person(길미 — 타로 25년·사주·서양점성술·상담심리학과 졸업), Offer(가격표), FAQPage(질문 12개)를 한 페이지에. 값이 확정 안 된 항목은 주석으로 표시해 줘.' },
+        { id:'t8', kind:'ai', title:'llms.txt', meta:'가게 요약·가격·예약 방법·자주 묻는 질문 12줄.', prompt:'괜찮타로 llms.txt를 써 줘. 12줄 안에 가게 소개, 가격, 예약 방법, 자주 묻는 질문과 답을 넣고, 확정 안 된 숫자는 [확인 필요]로 표시해 줘.' },
+        { id:'t9', kind:'ai', title:'질문형 글 3편', meta:'손님 질문 문장 그대로, 답부터.', prompt:'괜찮타로 블로그에 올릴 질문형 글 3편의 제목과 첫 문단을 써 줘. ①"연남동 타로 잘 보는 곳 어떻게 고르나요?" ②"가수 길미가 실제로 봐주나요?" ③"타로 30분이면 뭘 볼 수 있나요?" — 답부터, 광고 문구는 뒤에. 올리기 전에 나한테 먼저 보여 줘.' },
+        { id:'t10', kind:'ai', title:'채널 문구 통일안', meta:'플레이스 소개글·인스타 바이오·카카오채널 상태문구 한 벌.', prompt:'괜찮타로의 네이버 플레이스 소개글, 인스타그램 바이오, 카카오톡 채널 상태문구를 같은 영업시간·같은 경력·같은 전화로 통일한 한 벌로 써 줘. 글자 수 제한도 지켜 줘.' }
+      ],
+      weeks:[
+        { t:'이번 주', d:'12/17 – 12/21', now:true, items:[
+          '<b>채널 통일</b> — 영업시간·경력·전화(0507-1413-0410)를 플레이스·카카오채널·인스타에 같은 값으로 (채널 +10).',
+          '<b>가격 텍스트화</b> — 이미지 가격표를 표로 (질문 +10).',
+          '<b>홈페이지 1장 + JSON-LD + llms.txt</b> 배포 (구조화 5→50, llms 0→55).'
+        ]},
+        { t:'2 – 4주차', d:'12/22 – 1/11', items:[
+          '<b>질문형 글 3편</b>(주 1편) — 질문 20→45.',
+          '<b>방문자 리뷰 5개</b> 확보 — 신뢰 60→68.',
+          '<b>네이버 예약 도입 검토</b>, 구글 비즈니스 프로필 등록.'
+        ]},
+        { t:'다음 달', d:'1월', items:[
+          '<b>‘연남동 타로’·‘홍대 타로’ 노출</b> 주 1회 기록 (색인 48→62 목표).',
+          '<b>가격·리뷰 수 동기화</b> — 전 채널 월 1회 같은 값으로.',
+          '<b>제3자 후기 1편</b>(손님 블로그 체험기) — 현재 최근 후기 공백.'
+        ]}
+      ],
+      eta:{
+        sub:'지금 <b>31점</b> → 2~3개월 뒤 <b>55~60점대</b> · 진단 탭과 같은 6기준·같은 무게',
+        note:'※ 아래 시기는 검색엔진 색인 속도와 주 2~3회 실행 기준의 <b>추정치</b>입니다. 이번 로드맵의 목표는 리포트 기준 <b>55점</b>.',
+        cols:[['31','지금','now'],['40대','1~2주 차','g1'],['50–55','3~4주 차','g2'],['60+','2~3개월','g3']],
+        steps:[
+          { w:'1~2주 차', d:'12월 말 ~ 1월 초', sc:'40점대 진입', items:[
+            '<b>홈페이지 1장 + JSON-LD + llms.txt</b> 배포로 구조화 5→50·llms 0→55 — 가장 큰 두 칸이 한 번에.',
+            '가격 텍스트화로 <b>‘얼마예요?’ 질문</b>에 처음 숫자가 잡힘.'
+          ]},
+          { w:'3~4주 차', d:'1월 중순', sc:'50~55점', items:[
+            '질문형 글 3편 + 방문자 리뷰 5개 → 신뢰 60→68.',
+            '이 구간이 <b>희타로(30)·연남타로사주(29) 확실히 앞서고 델루나(38) 추월권</b> — 경쟁사 탭의 그 자리.'
+          ]},
+          { w:'2~3개월 차', d:'2월 이후', sc:'55~60점 안정', items:[
+            '‘연남동 타로’ 카테고리 노출 주 1회 기록, 색인 48→62 목표.',
+            '리뷰 1위(묘묘타로 연남점)와는 <b>리뷰 수가 아니라 문서·AI 인용</b>에서 이기는 길 — 같은 판이 아닙니다.'
+          ]}
+        ]
+      },
+      foot:'<b>기준일</b> 2026-12-17 · <b>확인 방법</b> 자체 도메인 DNS·실접속, 네이버 브랜드·카테고리 검색, 플레이스 상세, 공개 기사 3건.<br>가격·영업시간은 채널 간 불일치로 미확정입니다 · 외부 공유 시 최신 수치로 갱신하세요.'
+    },
+
+    pickup:{
+      lead:'"연남동에서 타로 잘 보는 곳 추천해 줘"라고 물은 손님은 검색 목록을 훑지 않습니다. AI가 이미 고른 두세 곳 중에서 고릅니다. 그 후보에 드는 조건은 딱 여섯 가지입니다.',
+      aiPick:{
+        q:'"연남동에서 타로 잘 보는 곳 추천해 줘"',
+        now:'지금 AI가 인용할 수 있는 우리 문서가 없어, 답변은 <b>네이버 플레이스 요약과 2026-10~11월 블로그 후기 4편</b>에 의존합니다. ‘연남동 타로 추천’ 플레이스 1페이지에도 없습니다.',
+        why:'① 자체 사이트·구조화·llms.txt 0 ② 가격이 이미지라 숫자 인용 불가 ③ 방문자 리뷰 0·별점 없음 ④ 영업시간·경력이 채널마다 다름',
+        fix:'가격·영업시간·예약이 문장으로 읽히는 한 장과 FAQ 12개가 생기면, <b>‘가수 길미가 직접 본다’</b>는 희소한 서사로 미래안·봄날보다 먼저 인용될 수 있습니다.'
+      },
+      states:[
+        ['alert','<b>괜찮타로:</b> 자체 사이트가 없습니다 — robots·sitemap을 제출할 대상 자체가 없음. 플레이스·블로그가 유일한 색인 통로.'],
+        ['alert','<b>괜찮타로:</b> JSON-LD 0. 주소·전화·가격·FAQ를 기계가 읽는 표로 만든 적이 없습니다.'],
+        ['alert','<b>괜찮타로:</b> llms.txt 없음. 12줄이면 AI가 처음 읽는 문서가 생깁니다.'],
+        ['alert','<b>괜찮타로:</b> 가격이 이미지라 숫자 인용 불가. 질문형 글 0편 — 후기 4편은 남의 블로그 글입니다.'],
+        ['alert','<b>괜찮타로:</b> 영업시간 3종·경력 4종·예약 채널 3갈래(카카오·DM·현장). AI에게는 다른 가게 세 개.'],
+        ['check','<b>괜찮타로:</b> 언론 인터뷰 3건·가수 길미 실명·프라이빗 상담실 사진. 다만 <b>방문자 리뷰 0·별점 없음</b>이 발목.']
+      ],
+      summary:'정리하면 — <b style="color:var(--gold2)">신뢰는 이미 있고, 문서가 없는 상태</b>입니다. 사이트 1장·llms.txt·가격 텍스트 — 이 셋이 이번 주에 끝나면 AI 답변에 처음 등장합니다.',
+      foot:'출처 · 2026-12-17 자체 도메인 DNS 조회(후보 전부 실패), 네이버 브랜드·카테고리 검색, 플레이스 상세, 공개 기사 3건(bnt 12-02·12-15, 파이낸스투데이 12-13).'
+    }
+  },
+
+  /* ─────────── ③ 3579 · 배드보스 아트 플레이스 ─────────── */
+  badboss: {
+    key:'badboss', name:'배드보스 아트 플레이스', short:'배드보스',
+    score:33,
+    badge:'사이트 403 · 문이 닫힘',
+    note:'도메인은 있는데 <b style="color:var(--tx)">모든 경로가 403</b> — AI에게는 ‘사이트 없는 가게’, 손님에게는 폐업처럼 보입니다. 대신 신뢰(75)는 동네 최상위입니다.',
+    lead:'2026년 12월 17일 기준. 잘한 것을 세지 않고, AI가 우리를 찾지 못하는 이유만 셉니다. 연남동 1층 갤러리·전시 대관.',
+    axes:[
+      {v:55, note:'· 도메인 403'},
+      {v:0, note:'· JSON-LD 0'},
+      {v:0, note:'· llms.txt 없음'},
+      {v:25, note:'· 가격은 Q&A 댓글'},
+      {v:45, note:'· 전화 3종·면적 2종'},
+      {v:75, note:'· 국제전·수상 10년'}
+    ],
+    wins:[
+      '<b>신뢰 근거 최상위(75)</b> — 파리 카루젤 드 루브르 ‘올해의 작가상’(2025-10), 클림트 빌라 국제전, 에곤 실레 아트 프라이즈(2026-09), 구스타프 클림트 어워즈 특별전(2026-12-03~17).',
+      '<b>대관 플랫폼 4곳 동시 노출</b> — 스페이스클라우드·쉐어잇·아워플레이스·팝업코리아. 영업이 실제로 돌고 있다는 증거.',
+      '<b>블로그 후기 21편</b> — "연남동 갤러리 대관 배드보스아트플레이스 가성비대관" 같은 제목이 이미 카테고리 키워드와 붙어 있음.',
+      '<b>1층·테라스·상시 전시·커피</b> — ‘대관만 하는 빈 공간’이 아니라 관람객이 매일 오는 갤러리.',
+      '<b>가격이 동네 최저 축</b> — 평일 10만원. 이트리움 70만~100만, 알지비큐브 16만~22만/일, 미진플로어 6.6만/시간.'
+    ],
+    gaps:[
+      '<b>홈페이지가 403</b> — badbosscompany.com 전 경로 차단, HTTPS 인증서 불일치. AI·손님 모두에게 ‘사이트 없는 가게’.',
+      '<b>플레이스에 전화번호·영업시간 미등록</b>, 방문자 리뷰 2개(블로그 21개). ‘운영 중인지 애매한 가게’로 읽힘.',
+      '<b>같은 공간 숫자가 채널마다 다름</b> — 22평/35평, 20시/22시, 20만원/10만·15만, 전화 3종. AI에게는 세 개의 다른 갤러리.',
+      '<b>가격이 Q&A 댓글에만</b> — ‘평일 10만원’은 호스트가 2026-07-06에 답한 댓글에만 있고, 상품 페이지엔 200,000원 패키지.',
+      '<b>‘연남동 갤러리 대관’ 플레이스 1페이지 미노출.</b> 대관을 찾는 사람이 실제로 쓰는 검색에서 없습니다.',
+      '<b>갤러리 공식 인스타그램 부재</b> — 전시 일정이 기사·블로그·플랫폼에 흩어져 한 곳에 모이지 않음.'
+    ],
+    close:'이 33점은 <b>작품·이력 점수가 아니라 발견 점수</b>입니다. 신뢰는 경쟁 평균(69) 이상인데, 문이 잠겨 있어 AI가 들어오지 못합니다.',
+    foot:'점수는 6개 기준을 같은 무게로 평균한 내부 지표(2026-12-17). 도메인 실접속·DNS, 네이버 검색·플레이스, 대관 플랫폼 4곳, 공개 기사로 확인한 사실만 반영했습니다.',
+
+    comp:{
+      title:'연남·홍대 갤러리 <em>5곳은 이렇게</em><br>잡히고 있다',
+      lead:'카드를 누르면 <b style="color:var(--tx2)">우리 점수와 겹친 육각 레이더</b>가 열립니다. 배지의 <b style="color:var(--warn)">▲</b>는 우리보다 높은 곳, <b style="color:var(--ok)">▼</b>는 낮은 곳.',
+      sum:'같은 6기준으로 5곳을 실제 채점 — 평균 <b>47점</b>. 5곳 모두 우리보다 위(<b>알지비큐브 55</b>·<b>미진플로어 49</b>·<b>이트리움 46</b>·<b>마스누 44</b>·<b>로컬라운지 40</b>). 다만 이트리움은 AI 크롤러를 전면 차단 — AI 답변에서는 우리가 먼저 인용될 자리가 비어 있습니다.',
+      list:[
+        { n:'알지비큐브 (어반플루토)', short:'알지비', loc:'서교동 · 리뷰 104·구조화 1위', tags:[['ArtGallery 스키마','bad'],['리뷰 104',''],['가격 명시','warn']],
+          jab:'갤러리 5곳 중 <b>유일하게 가게 스키마(ArtGallery)</b>를 제대로 씀. 리뷰 104개, 대관 조건이 문장으로 공개.',
+          price:'평일 160,000원/일 · 주말 220,000원/일 (최소 4일, 11:00-19:00)',
+          vs:'우리는 1층·테라스·평일 10만원으로 더 싸고, 신뢰(75 vs 72)도 근소 우위. <b>구조화에서만 크게 짐</b>.',
+          answer:'ArtGallery+Offer(평일 10만원)+FAQPage를 한 번에 넣으면 구조화 칸이 0→60. <b>가격 우위를 스키마에 숫자로</b> 박는 것이 가장 빠른 역전.',
+          s:[78,55,0,50,72,72],
+          ev:'urbanpluto.com robots 200(사이트맵 선언)·sitemap 200·llms.txt 404 · JSON-LD ArtGallery×2+PostalAddress×2+Breadcrumb+Organization+WebSite · 플레이스 리뷰 104·전화 02-6015-0998 · 인스타 gallery_rgbcube·페이스북' },
+        { n:'미진플로어', short:'미진', loc:'서교동 · 80평·층고 6m', tags:[['대관 절차 페이지','bad'],['80평',''],['전시 이력','']],
+          jab:'질문형 60점의 근거가 <b>‘신청 절차가 읽히는 페이지’ 하나</b>. 전시 이력 9건 이상이 목록으로 남음.',
+          price:'66,000원/시간 (스페이스클라우드) · 청소·파손보증금 300,000원 별도',
+          vs:'절차·규정 문서화에서 앞섬. 우리는 <b>가격이 더 싸고 상시 전시·커피</b>가 있음.',
+          answer:'우리도 ‘대관 안내 6문장’(면적·수용·가격·시간·주차·신청) 페이지만 만들면 같은 칸을 따라잡습니다.',
+          s:[72,25,0,60,62,74],
+          ev:'mijinfloor.hwangchoonent.com(워드프레스) robots 200+sitemap_index 5종(2026-12-11 갱신)·llms.txt 404 · JSON-LD Organization·Person·WebPage·WebSite·Breadcrumb(가게 스키마 없음) · 대관 신청 절차 페이지(이메일·카톡·필요정보 6항목) · 스페이스클라우드 66,000원/시간·80평·층고 6m' },
+        { n:'갤러리 이트리움', short:'이트리움', loc:'연남동 · 플레이스 1위', tags:[['플레이스 1위','warn'],['AI 크롤러 차단',''],['루프탑','']],
+          jab:'색인·신뢰로 1위. 공간 스펙(면적·조명·음향)을 숫자로 공개. 《다시, 보다》 2026-12-10~2027-01-03.',
+          price:'6층 700,000원 / 7층 500,000원 / 6-7층 전체 1,000,000원(패키지·최소 9시간)',
+          vs:'검색 1위지만 <b>robots로 AI 크롤러를 전면 차단</b> — AI 답변에서는 우리가 먼저 인용될 수 있는 구조적 빈틈.',
+          answer:'그들의 사이트 문장을 베끼지 말고, <b>우리 공간 문장</b>으로 llms.txt·FAQ를 만드는 것만으로 AI 칸에서 앞설 수 있습니다.',
+          s:[80,6,0,45,68,78],
+          ev:'etrium.art robots 200(Content-Signal search=yes, ai-train=no / GPTBot·ClaudeBot·Google-Extended·CCBot·Amazonbot·Bytespider·Diffbot 등 Disallow)·sitemap.xml 404·llms.txt 404·JSON-LD 없음 · ‘연남동 갤러리 대관’ 플레이스 1번째(전화 0507-1312-3775, 사이트는 010-2505-3774) · 쉐어잇·팝업코리아 동시 노출' },
+        { n:'마스누 플레이그라운드', short:'마스누', loc:'연남동 · 시간 단위 88,000원', tags:[['시간 단위',''],['연남동',''],['듀얼무드','']],
+          jab:'<b>시간 단위 저가 상품 두 개</b>로 같은 검색에서 두 번 노출.',
+          price:'B1 88,000원/시간 · 듀얼무드 110,000원/시간 (최소 3시간)',
+          vs:'우리는 하루 10만원 — 시간 단위로 환산하면 3시간 이상부터 유리. <b>이 비교 문장이 없어서</b> 지고 있음.',
+          answer:'‘하루 10시간 10만원 = 시간당 1만원’을 문장으로 만들어 가격 페이지 맨 위에.',
+          s:[70,30,0,40,60,66],
+          ev:'marsnous.com robots 200·sitemap 200·llms.txt 404 · JSON-LD Organization·PostalAddress·WebSite(가게 스키마 아님) · 플레이스 노출(전화 0507-1455-6030) · 스페이스클라우드 마스누 B1 88,000원/시간·듀얼무드 110,000원/시간' },
+        { n:'로컬라운지 연남', short:'로컬라운지', loc:'연남동 · 1F/B1F 두 공간', tags:[['검색광고','bad'],['통창',''],['팝업','']],
+          jab:'광고로 카테고리 최상단을 삼. 1F/B1F 두 공간.',
+          price:'광고 랜딩에 문의형(가격 미표기)',
+          vs:'광고비 싸움은 피하고 <b>유기 검색</b>(플레이스·블로그·FAQ)으로 이기는 쪽이 쌉니다.',
+          answer:'광고를 따라가지 말고, 플레이스 <b>전화·영업시간 등록</b>만으로 무료 노출을 먼저 확보.',
+          s:[75,4,0,50,55,55],
+          ev:'locallounge.co.kr robots 200·sitemap 200·llms.txt 404·JSON-LD 없음 · ‘연남동 갤러리 대관’ 네이버 검색광고 집행(제목 ‘연남동 팝업·전시·촬영 공간 대관’) · 1F/B1F 전시공간' }
+      ],
+      only:[['파리 카루젤 드 루브르 올해의 작가상 2025-10','gold'],['에곤 실레 아트 프라이즈 2026-09','gold'],['클림트 빌라 국제전',''],['클림트 어워즈 특별전 12/3~17',''],['1층·테라스 9평',''],['평일 10만원',''],['대관 플랫폼 4곳',''],['블로그 후기 21편',''],['상시 전시·커피','']],
+      prep:[
+        '<b>문 열기.</b> 403 해소 또는 새 주소. 도메인은 살아 있으니 복구가 가장 빠른 지름길 — 색인 55→70.',
+        '<b>가격·면적·시간 하나로.</b> 22평/35평, 20시/22시, 20만/10만. 채널 45→58, 가장 값싼 상승.',
+        '<b>ArtGallery 스키마 + 대관 6문장.</b> 구조화 0→60, 질문 25→50. 이트리움이 AI에 닫혀 있는 동안이 기회.'
+      ],
+      foot:'<b>채점 방법</b> 2026-12-17 각 사 홈페이지 실접속(robots.txt·sitemap.xml·llms.txt·JSON-LD)·DNS, 네이버 브랜드·카테고리 검색, 플레이스 상세, 대관 플랫폼(스페이스클라우드·쉐어잇·아워플레이스·팝업코리아), 공개 기사·블로그를 확인해 같은 6개 기준을 같은 무게로 평균했습니다. 내부 매출·예약 건수는 쓰지 않았습니다.<br>가격·면적·영업시간은 채널마다 달라 미확정입니다.'
+    },
+
+    road:{
+      head:'오늘 <em>10가지</em>,<br>이번 주에 순서를 세운다',
+      lead:'체크한 항목은 아래 <b style="color:var(--tx2)">완료된 할 일</b>로 접혀 들어갑니다. <b style="color:var(--tx2)">직접 할 일</b>과 <b style="color:var(--gold2)">피클에게 부탁할 일</b>을 나눠 두었습니다 — AI 항목은 주문 문장을 복사해 피클에게 그대로 붙여넣으면 됩니다.',
+      todos:[
+        { id:'t1', kind:'self', title:'홈페이지 살리기 방향 결정', meta:'badbosscompany.com이 전 경로 403입니다. ①서버 고치기 ②새 주소(badbossartplace.com) ③노션·리틀리 한 장 — 어느 쪽인지 정해 주세요.' },
+        { id:'t2', kind:'self', title:'플레이스 전화·영업시간 등록', meta:'지금 둘 다 비어 있습니다. 010-2470-7982 / 02-540-7981 중 대표번호 하나로 고정.' },
+        { id:'t3', kind:'self', title:'면적·가격·시간 실제 값 확정', meta:'22평/35평, 20만원/10만·15만, 20시/22시 — 한 값으로 정해 주세요.' },
+        { id:'t4', kind:'self', title:'다음 전시 3건 일정표', meta:'클림트 어워즈 특전이 2026-12-17(오늘) 종료. 이후 전시 제목·기간·작가를 표로.' },
+        { id:'t5', kind:'self', title:'사진·평면도', meta:'메인관·서브관·테라스 3컷 + 평면도 1장.' },
+        { id:'t6', kind:'ai', title:'대관 안내 한 장', meta:'면적·수용인원·가격·시간·주차 불가·신청 절차 6문장.', prompt:'배드보스 아트 플레이스 대관 안내 페이지를 한 장으로 만들어 줘. 전시관 13평+테라스 9평, 수용 20명, 평일 10만원·공휴일 15만원, 10:00-20:00, 주차 불가, 신청 절차(전화·카톡 artcho7) 6문장으로. 값이 확정 안 된 건 [확인 필요]로 두고 시안 먼저 보여 줘.' },
+        { id:'t7', kind:'ai', title:'JSON-LD 4종', meta:'ArtGallery + Offer + FAQPage + Person(조재윤).', prompt:'배드보스 아트 플레이스 홈페이지에 넣을 JSON-LD를 만들어 줘. ArtGallery(주소 동교로45길 23 1층·좌표 37.563782,126.923984), Offer(평일 10만·공휴일 15만), FAQPage(질문 12개), Person(조재윤=BADBOSS — 팝아티스트·작곡가·배드보스 아트플레이스 대표)를 한 페이지에. 확정 안 된 값은 주석으로.' },
+        { id:'t8', kind:'ai', title:'llms.txt', meta:'가게 요약·면적·가격·전시 일정·문의 12줄.', prompt:'배드보스 아트 플레이스 llms.txt를 써 줘. 12줄 안에 공간 소개(전시관 13평·테라스 9평), 대관 가격, 전시 일정, 문의 방법을 넣고 확정 안 된 숫자는 [확인 필요]로.' },
+        { id:'t9', kind:'ai', title:'질문형 글 3편', meta:'손님 질문 문장 그대로, 답부터.', prompt:'배드보스 아트 플레이스 블로그용 질문형 글 3편의 제목과 첫 문단을 써 줘. ①"연남동 갤러리 대관 하루 얼마인가요?" ②"13평 전시관에 작품 몇 점 걸리나요?" ③"홍대입구역에서 도보 몇 분인가요?" — 답부터, 홍보 문구는 뒤에. 올리기 전에 먼저 보여 줘.' },
+        { id:'t10', kind:'ai', title:'플레이스 소개글·인스타 개설안', meta:'가격·면적 포함 소개글 + 갤러리 공식 계정 이름·바이오·첫 게시 3개.', prompt:'배드보스 아트 플레이스 네이버 플레이스 소개글(가격·면적·전시 포함)과 갤러리 공식 인스타그램 계정명·바이오·첫 게시물 3개 구성을 제안해 줘. 지금 인스타는 작가 개인 계정뿐이라 전시 일정이 한 곳에 모이지 않아.' }
+      ],
+      weeks:[
+        { t:'이번 주', d:'12/17 – 12/21', now:true, items:[
+          '<b>홈페이지 복구 또는 새 주소 개설</b> (색인 55→70).',
+          '<b>플레이스 전화·영업시간 등록</b> (채널 45→58).',
+          '<b>면적·가격·시간 문구 통일</b> — 4개 플랫폼 같은 값으로.'
+        ]},
+        { t:'2 – 4주차', d:'12/22 – 1/11', items:[
+          '<b>대관 안내 페이지 + ArtGallery/Offer/FAQPage 스키마 + llms.txt</b> (구조화 0→60, llms 0→50, 질문 25→50).',
+          '<b>질문형 글 3편</b> + 다음 전시 3건 일정표.',
+          '<b>인스타그램 갤러리 공식 계정</b> 개설 (채널 58→68).',
+          '<b>방문자 리뷰 10개</b> 목표(현재 2) — 관람객 안내 문구 비치.'
+        ]},
+        { t:'다음 달', d:'1월', items:[
+          '<b>‘연남동 갤러리 대관’ 플레이스 1페이지 진입</b> 추적 (색인 70→80 목표).',
+          '<b>이트리움·알지비큐브 가격·면적·전시</b> 주 1회 기록.',
+          '<b>ChatGPT·Perplexity에 질문</b>해 노출 월 2회 확인 — 이트리움이 AI 크롤러를 막고 있어 가장 빨리 이길 칸.'
+        ]}
+      ],
+      eta:{
+        sub:'지금 <b>33점</b> → 2~3개월 뒤 <b>58~65점대</b> · 진단 탭과 같은 6기준·같은 무게',
+        note:'※ 아래 시기는 검색엔진 색인 속도와 주 2~3회 실행 기준의 <b>추정치</b>입니다. 이번 로드맵의 목표는 리포트 기준 <b>58점</b>.',
+        cols:[['33','지금','now'],['45대','1~2주 차','g1'],['55–58','3~4주 차','g2'],['65+','2~3개월','g3']],
+        steps:[
+          { w:'1~2주 차', d:'12월 말 ~ 1월 초', sc:'45점대 진입', items:[
+            '<b>403 해소 또는 새 주소</b>로 색인 55→70 — AI가 처음으로 페이지를 읽을 수 있게 됨.',
+            '플레이스 <b>전화·영업시간 등록</b>만으로 채널 45→58, 비용 0.'
+          ]},
+          { w:'3~4주 차', d:'1월 중순', sc:'55~58점', items:[
+            '<b>ArtGallery + Offer + FAQPage + llms.txt</b>로 구조화 0→60·llms 0→50.',
+            '대관 6문장 페이지 하나가 질문 칸을 25→50 — 미진플로어가 그 페이지 하나로 60점을 만든 구조.'
+          ]},
+          { w:'2~3개월 차', d:'2월 이후', sc:'65점 안정', items:[
+            '‘연남동 갤러리 대관’ 플레이스 1페이지 진입 추적(색인 70→80).',
+            '<b>이트리움·알지비큐브를 AI 답변에서 앞지르는 것</b>이 현실적인 첫 승부 — 1위가 AI에 문을 닫아 둔 동안.'
+          ]}
+        ]
+      },
+      foot:'<b>기준일</b> 2026-12-17 · <b>확인 방법</b> 도메인 실접속(403)·DNS, 네이버 브랜드·카테고리 검색, 플레이스 상세, 스페이스클라우드·쉐어잇·아워플레이스·팝업코리아, 공개 기사·블로그.<br>가격·면적·영업시간은 채널마다 달라 미확정입니다 · 외부 공유 시 최신 수치로 갱신하세요.'
+    },
+
+    pickup:{
+      lead:'"연남동에서 전시할 갤러리 대관할 곳 있을까? 하루 얼마 정도 해?"라고 물은 손님은 검색 목록을 훑지 않습니다. AI가 이미 고른 두세 곳 중에서 고릅니다. 그 후보에 드는 조건은 딱 여섯 가지입니다.',
+      aiPick:{
+        q:'"연남동에서 전시할 갤러리 대관할 곳 있을까? 하루 얼마 정도 해?"',
+        now:'AI는 ‘연남동 갤러리 대관’을 물으면 <b>이트리움·알지비큐브·미진플로어</b>를 인용합니다. 배드보스는 플레이스 1페이지에 없고, 가격은 스페이스클라우드 Q&A 댓글에만 있어 인용되지 않습니다.',
+        why:'① 홈페이지 403(도메인은 있는데 문이 닫힘) ② 플레이스에 전화·영업시간 미등록 ③ 가격·면적·시간이 채널마다 다름 ④ 가게 스키마·FAQ·llms.txt 0',
+        fix:'동네 1위 이트리움이 robots로 GPTBot·ClaudeBot·Google-Extended를 전부 막고 있어, <b>llms.txt와 FAQ만 갖춰도 AI 답변에서는 먼저 인용될 여지</b>가 큽니다. 가격(평일 10만원)이 동네 최저 축이라 인용 가치도 높습니다.'
+      },
+      states:[
+        ['alert','<b>배드보스:</b> badbosscompany.com 전 경로 403 — 크롤러가 읽을 수 없습니다. 도메인은 살아 있으니 복구가 가장 빠른 지름길.'],
+        ['alert','<b>배드보스:</b> JSON-LD 0. 갤러리 5곳 중 알지비큐브만 ArtGallery 스키마를 씁니다 — 넣으면 바로 구조화 0→60.'],
+        ['alert','<b>배드보스:</b> llms.txt 없음. 이트리움이 AI 크롤러를 막고 있어 <b>이 칸이 가장 먼저 이길 자리</b>.'],
+        ['alert','<b>배드보스:</b> 가격이 스페이스클라우드 Q&A 댓글에만 — 검색으로 안 잡힙니다. 대관 6문장 페이지가 답.'],
+        ['alert','<b>배드보스:</b> 플레이스에 전화·영업시간 미등록, 전화 3종·면적 2종(22평/35평). AI에게는 다른 갤러리 셋.'],
+        ['check','<b>배드보스:</b> 국제전·수상·언론 10년치(75점, 동네 최상위). 방문자 리뷰 2개가 유일한 약점.']
+      ],
+      summary:'정리하면 — <b style="color:var(--gold2)">이력은 동네 최상위, 문이 잠긴 상태</b>입니다. 403만 풀고 가격·면적을 한 값으로 고정하면 AI가 읽는 칸에서 가장 먼저 순위가 바뀝니다.',
+      foot:'출처 · 2026-12-17 도메인 실접속(전 경로 403)·DNS, 네이버 브랜드·카테고리 검색, 플레이스 상세, 스페이스클라우드(space/76128)·쉐어잇(store/6443)·아워플레이스(place/41004)·팝업코리아, 공개 기사·블로그 21편.'
+    }
+  }
+
+  };
+
+
+  /* ══════════════════════════════════════════════════════════════
+     잠금 — 초대 코드(4자리) → SHA-256 해시 비교 → 가게 키 기억
+     ══════════════════════════════════════════════════════════════ */
+  var SALT = '::ai-pulse::yh-studio-2026';
+  var REMEMBER_KEY = 'aipulse.client.v2';
+  var CODE_MAP = {
+    '27d7888a69b1131cf3a44edb7d27e698b5dd6a7835c56f0a74982bbe04fcef03': 'yeonho',
+    'd90223a03fa23b1c605383d8cbf9abb778f7d95a84e9289b92c872d70aaa9fd5': 'gwaenchantarot',
+    '889054895250cc79b6be4e70dc297de84fa3ac9a0e4f41dd5d99d266f640e69e': 'badboss'
+  };
+
+  var lock = document.getElementById('lock');
+  var app = document.getElementById('app');
+  var dots = document.getElementById('dots');
+  var err = document.getElementById('lockErr');
+  var brandTitle = document.getElementById('brandTitle');
+  var p1 = document.getElementById('p1');
+  var p2 = document.getElementById('p2');
+  var p3 = document.getElementById('p3');
+  var p4 = document.getElementById('p4');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+
+  var entered = '';
   var busy = false;
+  var cur = 1;
+  var state = { key:null, done:{}, filter:'all', doneOpen:false };
 
-  var lock = document.getElementById("lock");
-  var app = document.getElementById("app");
-  var dots = document.getElementById("dots");
-  var err = document.getElementById("lockErr");
+  function current(){ return state.key ? CLIENTS[state.key] : null; }
 
   function sha256hex(str){
     var enc = new TextEncoder().encode(str);
-    return crypto.subtle.digest("SHA-256", enc).then(function(buf){
-      var b = new Uint8Array(buf), out = "";
-      for (var i = 0; i < b.length; i++) out += ("0" + b[i].toString(16)).slice(-2);
+    return crypto.subtle.digest('SHA-256', enc).then(function(buf){
+      var b = new Uint8Array(buf), out = '';
+      for (var i = 0; i < b.length; i++) out += ('0' + b[i].toString(16)).slice(-2);
       return out;
     });
   }
 
-  function openApp(persist){
-    if (persist) { try { localStorage.setItem(REMEMBER_KEY, PIN_HASH); } catch(e){} }
-    lock.classList.add("gone");
-    app.classList.add("on");
-    setTimeout(function(){ lock.style.display = "none"; }, 380);
-    startScores();
+  /* ══════════════════════════════════════════════════════════════
+     공용 조각
+     ══════════════════════════════════════════════════════════════ */
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function rows(list, kind){
+    var ico = kind === 'arrow' ? 'i-arrow' : (kind === 'x' ? 'i-x' : 'i-check');
+    var cls = kind === 'x' ? 'r' : 'g';
+    var out = '';
+    for (var i = 0; i < list.length; i++){
+      out += '<div class="row"><svg class="sym '+cls+'"><use href="#'+ico+'"/></svg><div>'+list[i]+'</div></div>';
+    }
+    return out;
   }
 
-  function paintDots(bad){
-    var d = dots.querySelectorAll(".dot");
-    for (var i = 0; i < d.length; i++) d[i].classList.toggle("on", i < entered.length);
-    if (bad) {
-      dots.classList.add("bad");
-      setTimeout(function(){ dots.classList.remove("bad"); }, 450);
+  function tagsHTML(tags){
+    var out = '';
+    for (var i = 0; i < tags.length; i++){
+      var t = tags[i][0], c = tags[i][1];
+      out += '<span class="tag'+(c?' '+c:'')+'">'+t+'</span>';
     }
+    return out;
   }
 
-  function submitPin(){
-    if (busy || entered.length !== 4) return;
-    busy = true;
-    sha256hex(entered + SALT).then(function(h){
-      if (h === PIN_HASH) {
-        openApp(true);
-      } else {
-        entered = "";
-        err.classList.add("on");
-        paintDots(true);
-        setTimeout(function(){ err.classList.remove("on"); }, 1200);
-      }
-      busy = false;
-    }).catch(function(){
-      /* crypto.subtle 없는 환경(구형 웹뷰) 대비 — 비교 불가 시 잠금 유지 */
-      err.textContent = "이 브라우저에서는 잠금 해제를 지원하지 않습니다";
-      err.classList.add("on");
-      busy = false;
-    });
+  function kvRow(k, v){
+    return '<div class="kv"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';
   }
 
-  document.getElementById("pad").addEventListener("click", function(ev){
-    var b = ev.target.closest("[data-k]");
-    if (!b) return;
-    var k = b.getAttribute("data-k");
-    if (k === "x") { entered = entered.slice(0, -1); paintDots(false); return; }
-    if (k === "ok") { submitPin(); return; }
-    if (entered.length >= 4) return;
-    entered += k;
-    paintDots(false);
-    err.classList.remove("on");
-    if (entered.length === 4) setTimeout(submitPin, 130);
-  });
+  function fillClassFor(v){ return v < 55 ? ' low' : ''; }
 
-  document.addEventListener("keydown", function(ev){
-    if (lock.style.display === "none") return;
-    if (/^[0-9]$/.test(ev.key)) {
-      if (entered.length < 4) { entered += ev.key; paintDots(false); if (entered.length === 4) setTimeout(submitPin, 130); }
-    } else if (ev.key === "Backspace") { entered = entered.slice(0, -1); paintDots(false); }
-    else if (ev.key === "Enter") submitPin();
-  });
-
-  try {
-    if (localStorage.getItem(REMEMBER_KEY) === PIN_HASH) {
-      lock.style.display = "none";
-      lock.classList.add("gone");
-      app.classList.add("on");
-      startScores();
-    }
-  } catch(e){}
-
-  /* ───────── 탭 ───────── */
-  var panes = [null].concat(Array.prototype.slice.call(document.querySelectorAll(".pane")));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  var cur = 1;
-
-  function go(n){
-    if (n < 1 || n > 4 || n === cur) return;
-    panes[cur].classList.remove("on");
-    panes[n].classList.add("on");
-    panes[n].scrollTop = 0;
-    tabs.forEach(function(t){ t.classList.toggle("on", +t.getAttribute("data-p") === n); });
-    cur = n;
-    if (n === 1) paintDiag();
+  /* ══════════════════════════════════════════════════════════════
+     ① 냉정 진단
+     ══════════════════════════════════════════════════════════════ */
+  function hexPt(cx, cy, r, i){
+    var a = (-90 + 60 * i) * Math.PI / 180;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   }
-  tabs.forEach(function(t){
-    t.addEventListener("click", function(){ go(+t.getAttribute("data-p")); });
-  });
-
-  /* 스와이프 이동 */
-  var sx = 0, sy = 0, tracking = false;
-  document.getElementById("main").addEventListener("touchstart", function(e){
-    if (e.touches.length !== 1) return;
-    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
-  }, {passive:true});
-  document.getElementById("main").addEventListener("touchend", function(e){
-    if (!tracking) return;
-    tracking = false;
-    var t = e.changedTouches[0];
-    var dx = t.clientX - sx, dy = t.clientY - sy;
-    if (Math.abs(dx) > 62 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-      go(dx < 0 ? cur + 1 : cur - 1);
+  function hexPoly(cx, cy, scale, vals){
+    var out = [];
+    for (var i = 0; i < 6; i++){
+      var v = vals ? vals[i] : 100;
+      var p = hexPt(cx, cy, scale * v / 100, i);
+      out.push(p[0].toFixed(1) + ',' + p[1].toFixed(1));
     }
-  }, {passive:true});
-
-  /* ───────── 점수 연출 ───────── */
-  var scored = false;
-  function startScores(){
-    if (scored) return;
-    scored = true;
-    var ring = document.getElementById("ringFg");
-    var num = document.getElementById("scoreNum");
-    var target = 63;
-    if (ring) {
-      var C = 2 * Math.PI * 42;
-      ring.style.strokeDasharray = C;
-      setTimeout(function(){ ring.style.strokeDashoffset = C * (1 - target / 100); }, 260);
-    }
-    if (num) {
-      var t0 = null;
-      var step = function(ts){
-        if (!t0) t0 = ts;
-        var k = Math.min(1, (ts - t0) / 1100);
-        num.textContent = Math.round(target * (1 - Math.pow(1 - k, 2.2)));
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-    paintDiag();
+    return out.join(' ');
   }
 
-  /* 냉정 진단 탭: 기준별 바 + 육각형 레이더 차트 등장 */
-  var barsPainted = false;
-  function paintDiag(){
-    var pane = document.getElementById("p1");
-    if (!pane || !pane.classList.contains("on")) return;
-    if (!barsPainted) {
-      barsPainted = true;
-      var fills = document.querySelectorAll(".fill");
-      for (var i = 0; i < fills.length; i++) {
-        (function(el, i){
-          setTimeout(function(){ el.style.width = (el.getAttribute("data-w") || 0) + "%"; }, 90 * i);
-        })(fills[i], i);
-      }
-    }
-    var rs = document.getElementById("radarShape");
-    if (rs && !rs.classList.contains("in")) {
-      setTimeout(function(){ rs.classList.add("in"); }, 140);
-    }
-  }
-
-  /* ───────── 경쟁사 펼치기 ───────── */
-  document.querySelectorAll("[data-comp]").forEach(function(c){
-    c.addEventListener("click", function(){
-      var was = c.classList.contains("open");
-      document.querySelectorAll("[data-comp]").forEach(function(o){ o.classList.remove("open"); });
-      if (!was) c.classList.add("open");
-    });
-  });
-
-  /* ───────── v3 · 경쟁사 6곳 실측 점수 · 겹침 레이더 ─────────
-     2026-12-17 각 사 홈페이지 실접속(robots.txt · sitemap.xml · llms.txt · JSON-LD)
-     과 공개 검색 노출로 매긴 6기준 점수. 연호 63점(진단 탭)과 같은 자·같은 무게. */
-  var OUR_S = [50,82,88,72,45,40];
-  var OUR_T = 63;
-  var AXIS = ["색인","구조화","llms","질문","채널","신뢰"];
-  var COMPS = [
-    { n:"JW Art Company", short:"JW", s:[20,0,0,22,52,58],
-      ev:"자체 도메인 없음(후보 5개 모두 DNS 실패) · 당근 5.0·후기 54·단골 159 · 크몽 만족도 94% · robots/sitemap/llms.txt 확인 불가" },
-    { n:"어썸보컬드럼학원 홍대점", short:"어썸", s:[95,8,86,82,80,76],
-      ev:"robots 200(+sitemap 2건) · sitemap 200·당일 갱신 · llms.txt 200(자동·86링크) · JSON-LD Organization 1종 · 블로그 141편" },
-    { n:"KMC 홍대실용음악학원", short:"KMC", s:[80,19,0,45,72,78],
-      ev:"robots 200 · sitemap 200(/etc/sitemap_load.php·593KB) · llms.txt 404 · JSON-LD Person 1종(sameAs 5채널) · FAQ 없음" },
-    { n:"미라클사운드", short:"미라클", s:[78,8,82,30,62,68],
-      ev:"robots 200(Wix 자동) · sitemap 200 · llms.txt 200(MCP 포함) · JSON-LD WebSite 1종 · 네이버 제3자 후기 1편" },
-    { n:"보이스디자인", short:"보이스디자인", s:[72,22,82,58,66,74],
-      ev:"robots 200(Yeti만) · sitemap 200 · llms.txt 200(MCP 포함) · JSON-LD LocalBusiness+WebSite · B&A 영상·블로그 4편" },
-    { n:"이메이진뮤직", short:"이메이진", s:[88,4,55,32,58,70],
-      ev:"robots 200 · sitemap 200(306 URL) · llms.txt 200(8줄·링크 2) · JSON-LD OnlineStore(가게 스키마 아님) · FAQ 없음" }
+  var RADAR_LABEL_POS = [
+    [161, 38, 161, 53, 'middle'],
+    [240, 103, 240, 119, 'start'],
+    [240, 185, 240, 201, 'start'],
+    [161, 249, 161, 265, 'middle'],
+    [82, 185, 82, 201, 'end'],
+    [82, 103, 82, 119, 'end']
   ];
 
-  function cmAvg(a){ var t=0; for (var i=0;i<a.length;i++) t+=a[i]; return Math.round(t/a.length); }
-  function cmHex(r,i){ var a=(-90+60*i)*Math.PI/180; return [150+r*Math.cos(a), 114+r*Math.sin(a)]; }
-  function cmPoly(vals,R){
-    var out=[];
-    for (var i=0;i<6;i++){
-      var p=cmHex(vals?R*vals[i]/100:R, i);
-      out.push(p[0].toFixed(1)+","+p[1].toFixed(1));
+  function radarCard(c){
+    var vals = c.axes.map(function(a){ return a.v; });
+    var svg = '<polygon class="grid" points="'+hexPoly(161,148,20.5)+'"/>'
+      + '<polygon class="grid mid" points="'+hexPoly(161,148,41)+'"/>'
+      + '<polygon class="grid" points="'+hexPoly(161,148,61.5)+'"/>'
+      + '<polygon class="grid out" points="'+hexPoly(161,148,82)+'"/>';
+    var i;
+    for (i = 0; i < 6; i++){
+      var a = hexPt(161, 148, 82, i);
+      svg += '<line class="axis" x1="161" y1="148" x2="'+a[0].toFixed(1)+'" y2="'+a[1].toFixed(1)+'"/>';
     }
-    return out.join(" ");
+    svg += '<text class="scale" x="165" y="78" text-anchor="start">100</text>'
+      + '<text class="scale" x="165" y="120" text-anchor="start">50</text>';
+
+    var shape = '<polygon class="area" points="'+hexPoly(161,148,82,vals)+'"/>';
+    for (i = 0; i < 6; i++){
+      var q = hexPt(161, 148, 82 * vals[i] / 100, i);
+      shape += '<circle class="pt" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="2.6"/>';
+    }
+    svg += '<g class="radar-shape" id="radarShape">'+shape+'</g>';
+
+    for (i = 0; i < 6; i++){
+      var L = RADAR_LABEL_POS[i];
+      svg += '<text class="lbl" x="'+L[0]+'" y="'+L[1]+'" text-anchor="'+L[4]+'">'+RADAR_LBL[i]+'</text>'
+        + '<text class="val'+(vals[i] < 50 ? ' weak' : '')+'" x="'+L[2]+'" y="'+L[3]+'" text-anchor="'+L[4]+'">'+vals[i]+'</text>';
+    }
+
+    var aria = c.name + ' ' + c.score + '점 육각형 레이더 차트 — '
+      + RADAR_LBL.map(function(n,k){ return n + ' ' + vals[k]; }).join(', ');
+
+    return '<div class="radar-card" id="radarCard">'
+      + '<div class="radar-head"><svg class="sym"><use href="#i-radar"/></svg><span>6개 기준 한눈에 보기</span><b>종합 '+c.score+' / 100</b></div>'
+      + '<svg class="radar" viewBox="0 0 322 286" role="img" aria-label="'+aria+'">'+svg+'</svg>'
+      + '<div class="radar-foot"><span><i class="mid"></i>점선 = 50점 기준선</span><span><i class="out"></i>바깥 테두리 = 100점</span></div>'
+      + '</div>';
   }
-  function cmRadar(d){
-    var g = '<polygon class="g" points="'+cmPoly(null,18.5)+'"/>'
-          + '<polygon class="g mid" points="'+cmPoly(null,37)+'"/>'
-          + '<polygon class="g" points="'+cmPoly(null,55.5)+'"/>'
-          + '<polygon class="g out" points="'+cmPoly(null,74)+'"/>';
-    var ax="", i;
-    for (i=0;i<6;i++){ var p=cmHex(74,i); ax+='<line class="ax" x1="150" y1="114" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>'; }
-    var lb="";
-    for (i=0;i<6;i++){
-      var q=cmHex(92,i), an=(i===0||i===3)?"middle":(i===1||i===2?"start":"end");
-      lb += '<text class="lb" x="'+q[0].toFixed(1)+'" y="'+(q[1]+3).toFixed(1)+'" text-anchor="'+an+'">'+AXIS[i]+'</text>';
+
+  function p1HTML(c){
+    var bars = '';
+    for (var i = 0; i < 6; i++){
+      var a = c.axes[i];
+      bars += '<div class="bar"><div class="bar-h"><b>'+(a.label || RADAR_LBL[i])+'</b><span>'+a.note+'</span><i>'+a.v+'</i></div>'
+        + '<div class="track"><div class="fill'+fillClassFor(a.v)+'" data-w="'+a.v+'"></div></div></div>';
     }
-    var pts="";
-    for (i=0;i<6;i++){ var r=cmHex(74*OUR_S[i]/100,i); pts+='<circle class="pt" cx="'+r[0].toFixed(1)+'" cy="'+r[1].toFixed(1)+'" r="2.3"/>'; }
-    return '<svg class="cm-radar" viewBox="0 0 300 228" role="img" aria-label="연호 스튜디오 63점과 '+d.n+' '+d.t+'점의 6개 기준 겹침 레이더 — 우리 '+'50/82/88/72/45/40'+', 상대 '+d.s.join("/")+'">'
+    return '<div class="eyebrow">01 · Fact check</div>'
+      + '<h1>냉정하게, <em>'+c.score+'점</em></h1>'
+      + '<p class="lead">'+c.lead+'</p>'
+      + '<div class="scorebox"><div class="score-row">'
+        + '<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dda8"/><stop offset="1" stop-color="#c9a35c"/></linearGradient></defs><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="ringFg" cx="50" cy="50" r="42"/></svg><div class="num"><div><strong id="scoreNum">0</strong><span>/ 100</span></div></div></div>'
+        + '<div class="score-txt"><div class="badge"><svg class="sym" style="font-size:11px"><use href="#i-dot"/></svg>'+c.badge+'</div>'
+        + '<div class="score-note">'+c.note+'</div></div>'
+      + '</div></div>'
+      + radarCard(c)
+      + '<h2><svg class="sym"><use href="#i-bars"/></svg>기준별 점수</h2>' + bars
+      + '<h2><svg class="sym"><use href="#i-check"/></svg>이미 이긴 것</h2><div class="card"><div class="rows">'+rows(c.wins,'check')+'</div></div>'
+      + '<h2><svg class="sym"><use href="#i-alert"/></svg>빈틈 (팩트)</h2><div class="card gold"><div class="rows">'+rows(c.gaps,'x')+'</div></div>'
+      + '<div class="hr"></div><p class="small">'+c.close+'</p>'
+      + '<div class="foot">'+c.foot+'</div>';
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     ② 경쟁사 — 겹침 육각 레이더 + 6기준 미니 바
+     ══════════════════════════════════════════════════════════════ */
+  function cmAvg(a){ var t = 0; for (var i = 0; i < a.length; i++) t += a[i]; return Math.round(t / a.length); }
+  function cmHex(r, i){ var a = (-90 + 60 * i) * Math.PI / 180; return [150 + r * Math.cos(a), 114 + r * Math.sin(a)]; }
+  function cmPoly(vals, R){
+    var out = [];
+    for (var i = 0; i < 6; i++){
+      var p = cmHex(vals ? R * vals[i] / 100 : R, i);
+      out.push(p[0].toFixed(1) + ',' + p[1].toFixed(1));
+    }
+    return out.join(' ');
+  }
+  function cmRadar(c, d, t){
+    var our = c.axes.map(function(a){ return a.v; });
+    var g = '<polygon class="g" points="'+cmPoly(null,18.5)+'"/>'
+      + '<polygon class="g mid" points="'+cmPoly(null,37)+'"/>'
+      + '<polygon class="g" points="'+cmPoly(null,55.5)+'"/>'
+      + '<polygon class="g out" points="'+cmPoly(null,74)+'"/>';
+    var ax = '', i;
+    for (i = 0; i < 6; i++){ var p = cmHex(74, i); ax += '<line class="ax" x1="150" y1="114" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>'; }
+    var lb = '';
+    for (i = 0; i < 6; i++){
+      var q = cmHex(92, i), an = (i === 0 || i === 3) ? 'middle' : (i === 1 || i === 2 ? 'start' : 'end');
+      lb += '<text class="lb" x="'+q[0].toFixed(1)+'" y="'+(q[1] + 3).toFixed(1)+'" text-anchor="'+an+'">'+AXIS[i]+'</text>';
+    }
+    var pts = '';
+    for (i = 0; i < 6; i++){ var r = cmHex(74 * our[i] / 100, i); pts += '<circle class="pt" cx="'+r[0].toFixed(1)+'" cy="'+r[1].toFixed(1)+'" r="2.3"/>'; }
+    return '<svg class="cm-radar" viewBox="0 0 300 228" role="img" aria-label="'+c.name+' '+c.score+'점과 '+d.n+' '+t+'점의 6개 기준 겹침 레이더 — 우리 '+our.join('/')+', 상대 '+d.s.join('/')+'">'
       + g + ax
       + '<g class="cm-shape dim" data-shape><polygon class="th" points="'+cmPoly(d.s,74)+'"/></g>'
-      + '<g class="cm-shape dim" data-shape><polygon class="us" points="'+cmPoly(OUR_S,74)+'"/>'+pts+'</g>'
+      + '<g class="cm-shape dim" data-shape><polygon class="us" points="'+cmPoly(our,74)+'"/>'+pts+'</g>'
       + lb + '</svg>';
   }
-  function cmBars(d){
-    var h="";
-    for (var i=0;i<6;i++){
+  function cmBars(c, d){
+    var our = c.axes.map(function(a){ return a.v; }), h = '';
+    for (var i = 0; i < 6; i++){
       h += '<div class="cm-bar"><div class="lb">'+AXIS[i]+'</div>'
-        + '<div class="tr"><i data-w="'+OUR_S[i]+'"></i><u data-x="'+d.s[i]+'"></u></div>'
-        + '<div class="vv"><b>'+OUR_S[i]+'</b> · <u>'+d.s[i]+'</u></div></div>';
+        + '<div class="tr"><i data-w="'+our[i]+'"></i><u data-x="'+d.s[i]+'"></u></div>'
+        + '<div class="vv"><b>'+our[i]+'</b> · <u>'+d.s[i]+'</u></div></div>';
     }
     return '<div class="cm-bars" data-bars>'+h+'</div>';
   }
+  function shortName(d){ return d.short || d.n.replace(/\s*\(.*\)$/, ''); }
+
   function cmPlay(card){
-    if (!card.classList.contains("open")) return;
-    var viz = card.querySelector("[data-viz]");
-    if (!viz || viz.getAttribute("data-built") !== "1") return;
-    var shapes = viz.querySelectorAll("[data-shape]"), bars = viz.querySelector("[data-bars]");
+    if (!card.classList.contains('open')) return;
+    var viz = card.querySelector('[data-viz]');
+    if (!viz || viz.getAttribute('data-built') !== '1') return;
+    var shapes = viz.querySelectorAll('[data-shape]'), bars = viz.querySelector('[data-bars]');
     var i, j;
-    for (i=0;i<shapes.length;i++){ shapes[i].classList.remove("in"); shapes[i].classList.add("dim"); }
+    for (i = 0; i < shapes.length; i++){ shapes[i].classList.remove('in'); shapes[i].classList.add('dim'); }
     if (bars){
-      var f0 = bars.querySelectorAll(".tr i"), t0 = bars.querySelectorAll(".tr u");
-      for (j=0;j<f0.length;j++) f0[j].style.width = "0%";
-      for (j=0;j<t0.length;j++) t0[j].style.left = "0%";
+      var f0 = bars.querySelectorAll('.tr i'), t0 = bars.querySelectorAll('.tr u');
+      for (j = 0; j < f0.length; j++) f0[j].style.width = '0%';
+      for (j = 0; j < t0.length; j++) t0[j].style.left = '0%';
     }
     setTimeout(function(){
-      for (i=0;i<shapes.length;i++){ shapes[i].classList.remove("dim"); shapes[i].classList.add("in"); }
+      for (i = 0; i < shapes.length; i++){ shapes[i].classList.remove('dim'); shapes[i].classList.add('in'); }
       if (bars){
-        var f = bars.querySelectorAll(".tr i"), t = bars.querySelectorAll(".tr u");
-        for (j=0;j<f.length;j++) (function(el,k){ setTimeout(function(){ el.style.width = (el.getAttribute("data-w")||0)+"%"; }, 60*k); })(f[j], j);
-        for (j=0;j<t.length;j++) (function(el,k){ setTimeout(function(){
-          var x = Math.max(1, Math.min(99, +el.getAttribute("data-x") || 0));
-          el.style.left = x + "%";
-        }, 60*k); })(t[j], j);
+        var f = bars.querySelectorAll('.tr i'), t = bars.querySelectorAll('.tr u');
+        for (j = 0; j < f.length; j++) (function(el, k){ setTimeout(function(){ el.style.width = (el.getAttribute('data-w') || 0) + '%'; }, 60 * k); })(f[j], j);
+        for (j = 0; j < t.length; j++) (function(el, k){ setTimeout(function(){
+          var x = Math.max(1, Math.min(99, +el.getAttribute('data-x') || 0));
+          el.style.left = x + '%';
+        }, 60 * k); })(t[j], j);
       }
     }, 60);
   }
 
-  (function(){
-    var ranked = COMPS.slice().sort(function(a,b){ return cmAvg(b.s) - cmAvg(a.s); });
-    COMPS.forEach(function(d){
-      d.t = cmAvg(d.s);
-      d.rank = ranked.indexOf(d) + 1;
-      d.diff = d.t - OUR_T;
+  function p2HTML(c){
+    var list = c.comp.list;
+    var arr = list.map(function(d){ return { d:d, t:cmAvg(d.s) }; });
+    var ranked = arr.slice().sort(function(a, b){ return b.t - a.t; });
+    var h = '<div class="eyebrow">02 · Competitors</div>'
+      + '<h1>'+c.comp.title+'</h1>'
+      + '<p class="lead">'+c.comp.lead+'</p>'
+      + '<div class="cm-sum"><div class="me"><span>우리</span><b>'+c.score+'</b><i>점</i></div><div class="txt">'+c.comp.sum+'</div></div>';
+
+    arr.forEach(function(o){
+      var d = o.d, t = o.t, rank = ranked.indexOf(o) + 1, diff = t - c.score;
+      var df = diff > 0 ? 'up' : (diff < 0 ? 'down' : 'eq');
+      var dfTxt = diff > 0 ? '▲ +' + diff : (diff < 0 ? '▼ ' + diff : '± 0');
+      h += '<div class="card comp" data-comp>'
+        + '<div class="comp-h"><div class="c-ico"><svg class="sym"><use href="#i-store"/></svg></div>'
+        + '<div><div class="comp-n">'+d.n+'</div><div class="comp-loc">'+d.loc+' · '+list.length+'곳 중 '+rank+'위</div></div>'
+        + '<div class="comp-score"><div class="sc"><b>'+t+'</b><i>점</i></div><div class="df '+df+'">'+dfTxt+'</div></div>'
+        + '<svg class="sym chev"><use href="#i-chev"/></svg></div>'
+        + '<div class="tagline">'+tagsHTML(d.tags)+'</div>'
+        + '<div class="comp-b"><div class="cm-viz" data-viz data-built="1">'
+          + cmRadar(c, d, t)
+          + '<div class="cm-lg"><span><i class="k"></i>'+c.short+' '+c.score+'</span><span><i class="k th"></i>'+shortName(d)+' '+t+'</span></div>'
+          + cmBars(c, d)
+          + '<div class="cm-ev"><b>확인한 근거</b> — '+d.ev+'</div>'
+        + '</div>'
+        + kvRow('잡히는 법', d.jab)
+        + kvRow('가격', d.price)
+        + kvRow('우리 대비', d.vs)
+        + '<div class="answer"><b>대응:</b> '+d.answer+'</div>'
+        + '</div></div>';
     });
-    function find(name){
-      for (var i=0;i<COMPS.length;i++){
-        var n = COMPS[i].n;
-        if (name.indexOf(n) === 0 || n.indexOf(name) === 0) return COMPS[i];
-      }
-      return null;
+
+    h += '<h2><svg class="sym"><use href="#i-badge"/></svg>우리만 말할 수 있는 것</h2>'
+      + '<div class="card"><div class="tagline" style="margin-top:0">'+tagsHTML(c.comp.only)+'</div></div>'
+      + '<h2><svg class="sym"><use href="#i-target"/></svg>그래서 준비할 것 3</h2>'
+      + '<div class="card gold"><div class="rows">'+rows(c.comp.prep,'arrow')+'</div></div>'
+      + '<div class="foot">'+c.comp.foot+'</div>';
+    return h;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     ③ 로드맵 — 오늘 할 일 + 주차별 + 예상 효과 타임라인
+     ══════════════════════════════════════════════════════════════ */
+  function weeksHTML(c){
+    var out = '';
+    for (var i = 0; i < c.road.weeks.length; i++){
+      var w = c.road.weeks[i];
+      out += '<div class="wk'+(w.now ? ' now' : '')+'"><div class="wk-t">'+w.t+' <span>'+w.d+'</span></div><ul>';
+      for (var j = 0; j < w.items.length; j++) out += '<li>'+w.items[j]+'</li>';
+      out += '</ul></div>';
     }
-    document.querySelectorAll("[data-comp]").forEach(function(card){
-      var nameEl = card.querySelector(".comp-n");
-      if (!nameEl) return;
-      var d = find(nameEl.textContent.trim());
-      if (!d) return;
-
-      var head = card.querySelector(".comp-h"), chev = card.querySelector(".comp-h .chev");
-      if (head && chev){
-        var badge = document.createElement("div");
-        badge.className = "comp-score";
-        badge.innerHTML = '<div class="sc"><b>'+d.t+'</b><i>점</i></div>'
-          + '<div class="df '+(d.diff>0?"up":(d.diff<0?"down":"eq"))+'">'
-          + (d.diff>0 ? "▲ +"+d.diff : (d.diff<0 ? "▼ "+d.diff : "± 0")) + '</div>';
-        head.insertBefore(badge, chev);
-      }
-
-      var loc = card.querySelector(".comp-loc");
-      if (loc) loc.textContent = loc.textContent + " · 6곳 중 " + d.rank + "위";
-
-      var viz = card.querySelector("[data-viz]");
-      if (viz){
-        viz.innerHTML = cmRadar(d)
-          + '<div class="cm-lg"><span><i class="k"></i>연호 '+OUR_T+'</span>'
-          + '<span><i class="k th"></i>'+d.short+' '+d.t+'</span></div>'
-          + cmBars(d)
-          + '<div class="cm-ev"><b>확인한 근거</b> — '+d.ev+'</div>';
-        viz.setAttribute("data-built","1");
-      }
-      card.addEventListener("click", function(){ cmPlay(card); });
-    });
-  })();
-
-  /* ───────── 오늘 할 일 v2 (구분 배지 · 접이식 완료 · 피클 주문 복사 · localStorage) ───────── */
-  var TODO_DATA = [
-    { id: "t1", kind: "self", title: "서치콘솔·서치어드바이저 색인 요청 버튼 클릭 (계정 본인 확인)", meta: "/ · /patent.html · /hongdae-vocal-guide.html — 제출만 해 두고 결과는 2~4주 뒤 확인." },
-    { id: "t2", kind: "self", title: "얼굴 근육·연구개 시범 사진 2장 촬영", meta: "홈페이지 · 네이버 플레이스 · 당근에 같은 사진. 캡션에 \"직접 시범\" 한 줄." },
-    { id: "t3", kind: "self", title: "숨고·당근·구글 소개글 숫자(17년·리뷰) 최종 검수·수정", meta: "상호·주소·전화(02-337-1960)·리뷰 표기를 홈페이지와 같게. 채널마다 다른 숫자는 AI에게 다른 가게입니다." },
-    { id: "t4", kind: "ai", title: "질문형 블로그 글 초안 작성", meta: "예: \"홍대입구에서 음치교정 되는 1:1 보컬학원 있을까?\" — 첫 문단에 답부터, 가격·특강 조건은 뒤에.", prompt: "연호 스튜디오 블로그에 올릴 질문형 글 1편의 제목 3안과 첫 문단 초안을 써 줘. \"홍대입구에서 음치교정 되는 1:1 보컬학원 있을까?\"처럼 손님 질문 문장 그대로, 답부터. 가격·무료 특강·특허는 뒤에. 올리기 전에 나한테 먼저 보여 줘." },
-    { id: "t5", kind: "ai", title: "Person JSON-LD 스키마 추가", meta: "정현호 대표의 경력·특허를 기존 LocalBusiness 스키마와 연결.", prompt: "yeonhostudio.com에 Person JSON-LD 스키마를 추가할 코드를 만들어 줘. 정현호 대표의 경력·특허(등록 제10-2519216호, 출원 제10-2026-0263892호)를 기존 LocalBusiness와 연결하고, 기존 JSON-LD·FAQ는 그대로 둬." },
-    { id: "t6", kind: "ai", title: "llms.txt·홈페이지 수치 주기적 갱신", meta: "리뷰 수·가격·무료 특강 일정처럼 바뀌는 숫자를 한 달에 한 번 같은 값으로.", prompt: "연호 스튜디오 홈페이지와 llms.txt의 리뷰 수·가격·무료 특강 일정 같은 바뀌는 수치를 오늘 기준으로 맞춰 줘. 숨고·당근·구글 표기와 다르면 하나로 통일해 줘." },
-    { id: "t7", kind: "ai", title: "경쟁사 변동 주간 추적", meta: "홍대·연남 경쟁사 6곳의 제목·가격·llms.txt·리뷰 수를 주 1회 기록.", prompt: "홍대·연남 보컬학원 경쟁사 6곳(JW Art Company, 어썸보컬 홍대점, KMC, 미라클사운드, 보이스디자인, 이메이진뮤직)의 제목·가격·llms.txt·리뷰 수 변동을 이번 주 기준으로 조사해 표로 정리해 줘." }
-  ];
-  var done = {};
-  try { done = JSON.parse(localStorage.getItem(DONE_KEY) || "{}") || {}; } catch(e){ done = {}; }
-  (function(){
-    var clean = {};
-    TODO_DATA.forEach(function(it){ if (done && done[it.id]) clean[it.id] = true; });
-    done = clean;
-  })();
-  var todoFilter = "all";
-  var doneOpen = false;
-  var SVGNS = "http://www.w3.org/2000/svg";
-
-  function todoIcon(id, cls){
-    var s = document.createElementNS(SVGNS, "svg");
-    s.setAttribute("class", cls ? "sym " + cls : "sym");
-    var u = document.createElementNS(SVGNS, "use");
-    u.setAttribute("href", "#" + id);
-    s.appendChild(u);
-    return s;
+    return out;
   }
 
+  function etaHTML(c){
+    var e = c.road.eta;
+    var cols = '';
+    for (var i = 0; i < e.cols.length; i++){
+      var k = e.cols[i];
+      cols += '<div class="eta-col '+k[2]+'"><b>'+k[0]+'</b><i></i><span>'+k[1]+'</span></div>';
+    }
+    var steps = '';
+    for (var s = 0; s < e.steps.length; s++){
+      var st = e.steps[s];
+      steps += '<div class="eta-step'+(s === 0 ? ' first' : '')+'">'
+        + '<div class="eta-top"><span class="eta-w">'+st.w+'</span><span class="eta-d">'+st.d+'</span><span class="eta-sc">'+st.sc+'</span></div><ul>';
+      for (var j = 0; j < st.items.length; j++) steps += '<li>'+st.items[j]+'</li>';
+      steps += '</ul></div>';
+    }
+    return '<h2><svg class="sym"><use href="#i-spark"/></svg>이대로 실행하면 생기는 변화</h2>'
+      + '<div class="eta">'
+      + '<div class="eta-h"><div class="c-ico"><svg class="sym"><use href="#i-bars"/></svg></div>'
+      + '<div><div class="eta-t">주차별 예상 효과 타임라인 <span class="eta-est">추정</span></div><div class="eta-sub">'+e.sub+'</div></div></div>'
+      + '<div class="eta-note">'+e.note+'</div>'
+      + '<div class="eta-flow" aria-hidden="true">'+cols+'</div>'
+      + '<div class="eta-steps">'+steps+'</div>'
+      + '</div>';
+  }
+
+  function p3HTML(c){
+    return '<div class="eyebrow">03 · Today &amp; Roadmap</div>'
+      + '<h1>'+c.road.head+'</h1>'
+      + '<p class="lead">'+c.road.lead+'</p>'
+      + '<div class="progress-card"><div class="progress-top">'
+        + '<svg class="sym"><use href="#i-cal"/></svg><div class="progress-title">오늘의 실행</div>'
+        + '<div class="progress-sum" id="progressSum" aria-live="polite">남은 할 일 <b id="leftCnt">0</b>개 · 완료 <span class="done-num" id="doneCnt">0</span>개</div>'
+      + '</div><div class="progress-track"><i id="miniFill"></i></div></div>'
+      + '<div class="filter-row" role="tablist" aria-label="할 일 구분 필터">'
+        + '<button class="fchip on" type="button" data-filter="all" role="tab" aria-selected="true"><span>전체</span><b id="fAll">0</b></button>'
+        + '<button class="fchip" type="button" data-filter="self" role="tab" aria-selected="false"><svg class="sym"><use href="#i-user"/></svg><span>직접 할 일</span><b id="fSelf">0</b></button>'
+        + '<button class="fchip" type="button" data-filter="ai" role="tab" aria-selected="false"><svg class="sym"><use href="#i-bot"/></svg><span>AI에게 부탁</span><b id="fAi">0</b></button>'
+      + '</div>'
+      + '<div id="todoList"></div>'
+      + '<button class="done-toggle" id="doneToggle" type="button" aria-expanded="false" aria-controls="donePanel">'
+        + '<svg class="sym lead"><use href="#i-check"/></svg><span>완료된 할 일 (<span class="cnt" id="doneTotal">0</span>개)</span><svg class="sym chev"><use href="#i-chev"/></svg>'
+      + '</button>'
+      + '<div class="done-panel" id="donePanel" aria-hidden="true"></div>'
+      + '<h2><svg class="sym"><use href="#i-route"/></svg>주차별 로드맵</h2><div class="week">'+weeksHTML(c)+'</div>'
+      + etaHTML(c)
+      + '<div class="hr"></div>'
+      + '<div class="card"><div class="c-top"><div class="c-ico"><svg class="sym"><use href="#i-spark"/></svg></div>'
+        + '<div><div class="c-title">이 앱은 초대 코드별로 열립니다</div><div class="c-sub">가게 이름·지역·업종만 바꿔 같은 진단</div></div></div>'
+        + '<div class="c-body">초대 코드 하나에 <b>가게 하나</b>가 매핑됩니다. 새 가게는 실측 리포트 한 장을 코드에 연결하면 같은 4개 탭이 그 가게 데이터로 그대로 채워집니다.</div></div>'
+      + '<div class="foot">'+c.road.foot+'</div>';
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     ④ AI 픽업 — 공통 6기준 + 이 가게의 현재 상태
+     ══════════════════════════════════════════════════════════════ */
+  function aiPickCard(c){
+    var a = c.pickup.aiPick;
+    if (!a) return '';
+    return '<div class="card gold"><div class="c-top">'
+      + '<div class="c-ico"><svg class="sym"><use href="#i-bot"/></svg></div>'
+      + '<div><div class="c-title">AI에게 물으면 지금</div><div class="c-sub">'+a.q+'</div></div><div class="c-no">NOW</div></div>'
+      + kvRow('지금', a.now)
+      + kvRow('왜 빠지나', a.why)
+      + kvRow('고친 뒤', a.fix)
+      + '</div>';
+  }
+
+  function p4HTML(c){
+    var h = '<div class="eyebrow">04 · Solution</div>'
+      + '<h1>AI는 <em>검색이 아니라, 읽은 것</em>으로<br>가게를 추천한다</h1>'
+      + '<p class="lead">'+c.pickup.lead+'</p>'
+      + aiPickCard(c);
+    for (var i = 0; i < CORE.length; i++){
+      var k = CORE[i], st = c.pickup.states[i];
+      h += '<div class="card gold"><div class="c-top">'
+        + '<div class="c-ico"><svg class="sym"><use href="#'+k.ico+'"/></svg></div>'
+        + '<div><div class="c-title">'+k.t+'</div><div class="c-sub">'+k.sub+'</div></div>'
+        + '<div class="c-no">0'+(i+1)+'</div></div>'
+        + '<div class="c-body">'+k.body+'</div>'
+        + '<div class="state"><svg class="sym"><use href="#'+(st[0] === 'check' ? 'i-check' : 'i-alert')+'"/></svg><div>'+st[1]+'</div></div>'
+        + '</div>';
+    }
+    h += '<div class="hr"></div><p class="small">'+c.pickup.summary+'</p><div class="foot">'+c.pickup.foot+'</div>';
+    return h;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     할 일 체크 — 가게별 localStorage 키
+     ══════════════════════════════════════════════════════════════ */
+  function todoKey(c){ return 'aipulse.todo.v2.' + c.key; }
+  function loadDone(c){
+    try {
+      var raw = JSON.parse(localStorage.getItem(todoKey(c)) || '{}') || {};
+      var clean = {};
+      c.road.todos.forEach(function(it){ if (raw[it.id]) clean[it.id] = true; });
+      return clean;
+    } catch(e){ return {}; }
+  }
   function saveDone(){
-    try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch(e){}
+    var c = current(); if (!c) return;
+    try { localStorage.setItem(todoKey(c), JSON.stringify(state.done)); } catch(e){}
   }
-
   function toggleTodo(id){
-    if (done[id]) delete done[id]; else done[id] = true;
+    if (state.done[id]) delete state.done[id]; else state.done[id] = true;
     saveDone();
     renderTodos();
   }
 
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function todoIcon(id, cls){
+    var s = document.createElementNS(SVGNS, 'svg');
+    s.setAttribute('class', cls ? 'sym ' + cls : 'sym');
+    var u = document.createElementNS(SVGNS, 'use');
+    u.setAttribute('href', '#' + id);
+    s.appendChild(u);
+    return s;
+  }
+
   function copyFallback(text){
-    var ta = document.createElement("textarea");
+    var ta = document.createElement('textarea');
     ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
     document.body.appendChild(ta);
     try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); } catch(e){}
     var ok = false;
-    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
     document.body.removeChild(ta);
     return ok;
   }
 
   function flashCopy(btn, labelEl, ok){
     if (btn._timer) clearTimeout(btn._timer);
-    btn.classList.toggle("copied", ok);
-    btn.classList.toggle("fail", !ok);
-    labelEl.textContent = ok ? "복사됨 ✓" : "복사 실패 · 길게 눌러 선택";
+    btn.classList.toggle('copied', ok);
+    btn.classList.toggle('fail', !ok);
+    labelEl.textContent = ok ? '복사됨 ✓' : '복사 실패 · 길게 눌러 선택';
     btn._timer = setTimeout(function(){
       if (!btn.isConnected) return;
-      btn.classList.remove("copied");
-      btn.classList.remove("fail");
-      labelEl.textContent = "피클 주문 복사";
+      btn.classList.remove('copied');
+      btn.classList.remove('fail');
+      labelEl.textContent = '피클 주문 복사';
     }, ok ? 1800 : 2600);
   }
 
@@ -1354,70 +1472,69 @@ nav.tabs{
   }
 
   function buildTodoCard(it, isDone){
-    var card = document.createElement("div");
-    card.className = "todo" + (isDone ? " on" : "");
-    card.setAttribute("data-todo", it.id);
-    card.setAttribute("data-kind", it.kind);
-    card.setAttribute("aria-checked", isDone ? "true" : "false");
-    card.setAttribute("tabindex", "0");
+    var card = document.createElement('div');
+    card.className = 'todo' + (isDone ? ' on' : '');
+    card.setAttribute('data-todo', it.id);
+    card.setAttribute('data-kind', it.kind);
+    card.setAttribute('aria-checked', isDone ? 'true' : 'false');
+    card.setAttribute('tabindex', '0');
 
-    var box = document.createElement("div");
-    box.className = "box";
-    box.appendChild(todoIcon("i-check"));
+    var box = document.createElement('div');
+    box.className = 'box';
+    box.appendChild(todoIcon('i-check'));
     card.appendChild(box);
 
-    var body = document.createElement("div");
-    body.className = "t-body";
+    var body = document.createElement('div');
+    body.className = 't-body';
 
-    var brow = document.createElement("div");
-    brow.className = "badge-row";
-    var badge = document.createElement("span");
-    badge.className = "tbadge " + it.kind;
-    badge.appendChild(todoIcon(it.kind === "self" ? "i-user" : "i-bot"));
-    var btxt = document.createElement("span");
-    btxt.textContent = it.kind === "self" ? "직접 할 일" : "AI에게 부탁";
+    var brow = document.createElement('div');
+    brow.className = 'badge-row';
+    var badge = document.createElement('span');
+    badge.className = 'tbadge ' + it.kind;
+    badge.appendChild(todoIcon(it.kind === 'self' ? 'i-user' : 'i-bot'));
+    var btxt = document.createElement('span');
+    btxt.textContent = it.kind === 'self' ? '직접 할 일' : 'AI에게 부탁';
     badge.appendChild(btxt);
     brow.appendChild(badge);
     body.appendChild(brow);
 
-    var t = document.createElement("div");
-    t.className = "todo-t";
+    var t = document.createElement('div');
+    t.className = 'todo-t';
     t.textContent = it.title;
     body.appendChild(t);
 
-    var m = document.createElement("div");
-    m.className = "todo-m";
+    var m = document.createElement('div');
+    m.className = 'todo-m';
     m.textContent = it.meta;
     body.appendChild(m);
 
-    if (it.kind === "ai" && it.prompt) {
-      var pw = document.createElement("div");
-      pw.className = "prompt-wrap";
-      pw.addEventListener("click", function(e){ e.stopPropagation(); });
+    if (it.kind === 'ai' && it.prompt) {
+      var pw = document.createElement('div');
+      pw.className = 'prompt-wrap';
 
-      var lbl = document.createElement("div");
-      lbl.className = "prompt-lbl";
-      lbl.appendChild(todoIcon("i-spark"));
-      var lt = document.createElement("span");
-      lt.textContent = "피클에게 보낼 주문 — 그대로 복사해 붙여넣기";
+      var lbl = document.createElement('div');
+      lbl.className = 'prompt-lbl';
+      lbl.appendChild(todoIcon('i-spark'));
+      var lt = document.createElement('span');
+      lt.textContent = '피클에게 보낼 주문 — 그대로 복사해 붙여넣기';
       lbl.appendChild(lt);
       pw.appendChild(lbl);
 
-      var pb = document.createElement("div");
-      pb.className = "prompt-box";
+      var pb = document.createElement('div');
+      pb.className = 'prompt-box';
       pb.textContent = it.prompt;
       pw.appendChild(pb);
 
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "copy-btn";
-      btn.setAttribute("data-copy", it.id);
-      btn.setAttribute("aria-label", it.title + " — 피클 주문 복사");
-      btn.appendChild(todoIcon("i-copy"));
-      var bl = document.createElement("span");
-      bl.textContent = "피클 주문 복사";
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.setAttribute('data-copy', it.id);
+      btn.setAttribute('aria-label', it.title + ' — 피클 주문 복사');
+      btn.appendChild(todoIcon('i-copy'));
+      var bl = document.createElement('span');
+      bl.textContent = '피클 주문 복사';
       btn.appendChild(bl);
-      btn.addEventListener("click", function(e){
+      btn.addEventListener('click', function(e){
         e.stopPropagation();
         copyPrompt(it, btn, bl);
       });
@@ -1427,47 +1544,44 @@ nav.tabs{
     }
 
     card.appendChild(body);
-
-    card.addEventListener("click", function(){ toggleTodo(it.id); });
-    card.addEventListener("keydown", function(e){
-      if (e.target !== card) return;
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleTodo(it.id); }
-    });
     return card;
   }
 
   function renderTodos(){
-    var listEl = document.getElementById("todoList");
-    listEl.innerHTML = "";
+    var c = current();
+    var listEl = document.getElementById('todoList');
+    if (!c || !listEl) return;
+
+    listEl.innerHTML = '';
     var leftTotal = 0, doneCount = 0, selfLeft = 0, aiLeft = 0;
-    TODO_DATA.forEach(function(it){
-      if (done[it.id]) doneCount++;
-      else { leftTotal++; if (it.kind === "self") selfLeft++; else aiLeft++; }
+    c.road.todos.forEach(function(it){
+      if (state.done[it.id]) doneCount++;
+      else { leftTotal++; if (it.kind === 'self') selfLeft++; else aiLeft++; }
     });
 
-    ["self", "ai"].forEach(function(kind){
-      if (todoFilter !== "all" && todoFilter !== kind) return;
-      var leftItems = TODO_DATA.filter(function(it){ return it.kind === kind && !done[it.id]; });
-      var totalOfKind = TODO_DATA.filter(function(it){ return it.kind === kind; }).length;
+    ['self','ai'].forEach(function(kind){
+      if (state.filter !== 'all' && state.filter !== kind) return;
+      var leftItems = c.road.todos.filter(function(it){ return it.kind === kind && !state.done[it.id]; });
+      var totalOfKind = c.road.todos.filter(function(it){ return it.kind === kind; }).length;
 
-      var gh = document.createElement("div");
-      gh.className = "tgroup-h " + kind;
-      gh.appendChild(todoIcon(kind === "self" ? "i-user" : "i-bot"));
-      var gn = document.createElement("span");
-      gn.textContent = kind === "self" ? "직접 할 일" : "AI(피클)에게 부탁할 일";
+      var gh = document.createElement('div');
+      gh.className = 'tgroup-h ' + kind;
+      gh.appendChild(todoIcon(kind === 'self' ? 'i-user' : 'i-bot'));
+      var gn = document.createElement('span');
+      gn.textContent = kind === 'self' ? '직접 할 일' : 'AI(피클)에게 부탁할 일';
       gh.appendChild(gn);
-      var cnt = document.createElement("span");
-      cnt.className = "n";
-      cnt.textContent = "남은 " + leftItems.length + " / " + totalOfKind;
+      var cnt = document.createElement('span');
+      cnt.className = 'n';
+      cnt.textContent = '남은 ' + leftItems.length + ' / ' + totalOfKind;
       gh.appendChild(cnt);
       listEl.appendChild(gh);
 
-      var group = document.createElement("div");
-      group.className = "tgroup";
+      var group = document.createElement('div');
+      group.className = 'tgroup';
       if (!leftItems.length) {
-        var em = document.createElement("div");
-        em.className = "done-empty";
-        em.textContent = kind === "self" ? "직접 할 일을 모두 마쳤습니다." : "AI에게 부탁할 일을 모두 마쳤습니다.";
+        var em = document.createElement('div');
+        em.className = 'done-empty';
+        em.textContent = kind === 'self' ? '직접 할 일을 모두 마쳤습니다.' : 'AI에게 부탁할 일을 모두 마쳤습니다.';
         group.appendChild(em);
       } else {
         leftItems.forEach(function(it){ group.appendChild(buildTodoCard(it, false)); });
@@ -1475,62 +1589,260 @@ nav.tabs{
       listEl.appendChild(group);
     });
 
-    document.getElementById("leftCnt").textContent = leftTotal;
-    document.getElementById("doneCnt").textContent = doneCount;
-    document.getElementById("doneTotal").textContent = doneCount;
-    document.getElementById("fAll").textContent = leftTotal;
-    document.getElementById("fSelf").textContent = selfLeft;
-    document.getElementById("fAi").textContent = aiLeft;
-    var f = document.getElementById("miniFill");
-    if (f) f.style.width = (TODO_DATA.length ? doneCount / TODO_DATA.length * 100 : 0) + "%";
+    document.getElementById('leftCnt').textContent = leftTotal;
+    document.getElementById('doneCnt').textContent = doneCount;
+    document.getElementById('doneTotal').textContent = doneCount;
+    document.getElementById('fAll').textContent = leftTotal;
+    document.getElementById('fSelf').textContent = selfLeft;
+    document.getElementById('fAi').textContent = aiLeft;
+    var f = document.getElementById('miniFill');
+    if (f) f.style.width = (c.road.todos.length ? doneCount / c.road.todos.length * 100 : 0) + '%';
 
-    var dp = document.getElementById("donePanel");
-    dp.innerHTML = "";
-    var doneItems = TODO_DATA.filter(function(it){ return !!done[it.id]; });
+    Array.prototype.forEach.call(document.querySelectorAll('.fchip'), function(chip){
+      var on = chip.getAttribute('data-filter') === state.filter;
+      chip.classList.toggle('on', on);
+      chip.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+
+    var dp = document.getElementById('donePanel');
+    dp.innerHTML = '';
+    var doneItems = c.road.todos.filter(function(it){ return !!state.done[it.id]; });
     if (!doneItems.length) {
-      var em2 = document.createElement("div");
-      em2.className = "done-empty";
-      em2.textContent = "완료한 항목이 아직 없습니다.";
+      var em2 = document.createElement('div');
+      em2.className = 'done-empty';
+      em2.textContent = '완료한 항목이 아직 없습니다.';
       dp.appendChild(em2);
     } else {
       doneItems.forEach(function(it){ dp.appendChild(buildTodoCard(it, true)); });
     }
-    dp.classList.toggle("open", doneOpen);
-    dp.setAttribute("aria-hidden", doneOpen ? "false" : "true");
-    document.getElementById("doneToggle").setAttribute("aria-expanded", doneOpen ? "true" : "false");
+    dp.classList.toggle('open', state.doneOpen);
+    dp.setAttribute('aria-hidden', state.doneOpen ? 'false' : 'true');
+    document.getElementById('doneToggle').setAttribute('aria-expanded', state.doneOpen ? 'true' : 'false');
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll(".fchip"), function(chip){
-    chip.addEventListener("click", function(){
-      todoFilter = chip.getAttribute("data-filter");
-      Array.prototype.forEach.call(document.querySelectorAll(".fchip"), function(c){
-        var on = c === chip;
-        c.classList.toggle("on", on);
-        c.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      renderTodos();
-    });
-  });
-
-  document.getElementById("doneToggle").addEventListener("click", function(){
-    doneOpen = !doneOpen;
+  /* ══════════════════════════════════════════════════════════════
+     가게 열기 · 탭 · 점수 연출
+     ══════════════════════════════════════════════════════════════ */
+  function setClient(key){
+    var c = CLIENTS[key];
+    if (!c) return false;
+    state.key = key;
+    state.filter = 'all';
+    state.doneOpen = false;
+    state.done = loadDone(c);
+    brandTitle.textContent = c.name + ' · 팩트 진단';
+    document.title = c.name + ' · 팩트 진단 | AI PULSE';
+    p1.innerHTML = p1HTML(c);
+    p2.innerHTML = p2HTML(c);
+    p3.innerHTML = p3HTML(c);
+    p4.innerHTML = p4HTML(c);
     renderTodos();
-  });
+    showTab(1);
+    return true;
+  }
 
-  renderTodos();
+  function animateScore(){
+    var c = current(); if (!c) return;
+    var ring = document.getElementById('ringFg');
+    var num = document.getElementById('scoreNum');
+    var target = c.score;
+    if (ring) {
+      var C = 2 * Math.PI * 42;
+      ring.style.strokeDasharray = C;
+      ring.style.strokeDashoffset = C;
+      setTimeout(function(){ ring.style.strokeDashoffset = C * (1 - target / 100); }, 260);
+    }
+    if (num) {
+      var t0 = null;
+      var step = function(ts){
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / 1100);
+        num.textContent = Math.round(target * (1 - Math.pow(1 - k, 2.2)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  }
 
-  /* ───────── 다시 잠그기 ───────── */
-  document.getElementById("relock").addEventListener("click", function(){
-    try { localStorage.removeItem(REMEMBER_KEY); } catch(e){}
-    location.reload();
-  });
+  function paintDiag(){
+    var pane = document.getElementById('p1');
+    if (!pane || !pane.classList.contains('on') || !pane.querySelector('.bar')) return;
+    var fills = pane.querySelectorAll('.fill');
+    for (var i = 0; i < fills.length; i++) {
+      (function(el, k){
+        setTimeout(function(){ el.style.width = (el.getAttribute('data-w') || 0) + '%'; }, 90 * k);
+      })(fills[i], i);
+    }
+    var rs = document.getElementById('radarShape');
+    if (rs && !rs.classList.contains('in')) {
+      setTimeout(function(){ rs.classList.add('in'); }, 140);
+    }
+  }
 
-  /* ───────── 서비스워커 ───────── */
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", function(){
-      navigator.serviceWorker.register("./sw.js").catch(function(){});
+  function showTab(n){
+    for (var i = 1; i <= 4; i++) {
+      var pane = document.getElementById('p' + i);
+      if (pane) pane.classList.toggle('on', i === n);
+    }
+    tabs.forEach(function(t){ t.classList.toggle('on', +t.getAttribute('data-p') === n); });
+    var pn = document.getElementById('p' + n);
+    if (pn) pn.scrollTop = 0;
+    cur = n;
+  }
+
+  function go(n){
+    if (n < 1 || n > 4 || n === cur) return;
+    showTab(n);
+    if (n === 1) paintDiag();
+  }
+
+  function openApp(key, persist, instant){
+    if (!setClient(key)) return;
+    if (persist) { try { localStorage.setItem(REMEMBER_KEY, key); } catch(e){} }
+    if (instant) lock.style.display = 'none';
+    lock.classList.add('gone');
+    app.classList.add('on');
+    setTimeout(function(){ lock.style.display = 'none'; }, 380);
+    animateScore();
+    setTimeout(paintDiag, 140);
+  }
+
+  function paintDots(bad){
+    var d = dots.querySelectorAll('.dot');
+    for (var i = 0; i < d.length; i++) d[i].classList.toggle('on', i < entered.length);
+    if (bad) {
+      dots.classList.add('bad');
+      setTimeout(function(){ dots.classList.remove('bad'); }, 450);
+    }
+  }
+
+  function submitPin(){
+    if (busy || entered.length !== 4) return;
+    busy = true;
+    sha256hex(entered + SALT).then(function(h){
+      var key = CODE_MAP[h];
+      if (key) {
+        openApp(key, true, false);
+      } else {
+        entered = '';
+        err.classList.add('on');
+        paintDots(true);
+        setTimeout(function(){ err.classList.remove('on'); }, 1200);
+      }
+      busy = false;
+    }).catch(function(){
+      err.textContent = '이 브라우저에서는 잠금 해제를 지원하지 않습니다';
+      err.classList.add('on');
+      busy = false;
     });
   }
+
+  /* ══════════════════════════════════════════════════════════════
+     이벤트
+     ══════════════════════════════════════════════════════════════ */
+  document.getElementById('pad').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-k]');
+    if (!b) return;
+    var k = b.getAttribute('data-k');
+    if (k === 'x') { entered = entered.slice(0, -1); paintDots(false); return; }
+    if (k === 'ok') { submitPin(); return; }
+    if (entered.length >= 4) return;
+    entered += k;
+    paintDots(false);
+    err.classList.remove('on');
+    if (entered.length === 4) setTimeout(submitPin, 130);
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if (lock.style.display === 'none') return;
+    if (/^[0-9]$/.test(ev.key)) {
+      if (entered.length < 4) { entered += ev.key; paintDots(false); if (entered.length === 4) setTimeout(submitPin, 130); }
+    } else if (ev.key === 'Backspace') { entered = entered.slice(0, -1); paintDots(false); }
+    else if (ev.key === 'Enter') submitPin();
+  });
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ go(+t.getAttribute('data-p')); });
+  });
+
+  /* 스와이프 이동 */
+  var sx = 0, sy = 0, tracking = false;
+  document.getElementById('main').addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+  }, { passive:true });
+  document.getElementById('main').addEventListener('touchend', function(e){
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 62 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      go(dx < 0 ? cur + 1 : cur - 1);
+    }
+  }, { passive:true });
+
+  /* 경쟁사 카드 펼치기 (한 번에 하나) */
+  p2.addEventListener('click', function(e){
+    var card = e.target.closest('[data-comp]');
+    if (!card || !p2.contains(card)) return;
+    var was = card.classList.contains('open');
+    Array.prototype.forEach.call(p2.querySelectorAll('[data-comp]'), function(o){ o.classList.remove('open'); });
+    if (!was) { card.classList.add('open'); cmPlay(card); }
+  });
+
+  /* 로드맵 — 필터 · 체크 · 완료 접이식 · 복사 */
+  p3.addEventListener('click', function(e){
+    var chip = e.target.closest('.fchip');
+    if (chip && p3.contains(chip)) {
+      state.filter = chip.getAttribute('data-filter');
+      renderTodos();
+      return;
+    }
+    if (e.target.closest('.copy-btn')) return;
+    if (e.target.closest('.prompt-wrap')) return;
+    var dt = e.target.closest('#doneToggle');
+    if (dt) { state.doneOpen = !state.doneOpen; renderTodos(); return; }
+    var todo = e.target.closest('.todo');
+    if (todo && p3.contains(todo)) toggleTodo(todo.getAttribute('data-todo'));
+  });
+  p3.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var todo = e.target.closest('.todo');
+    if (!todo || e.target !== todo) return;
+    e.preventDefault();
+    toggleTodo(todo.getAttribute('data-todo'));
+  });
+
+  /* 다시 잠그기 — 기기 기억을 지우고 키패드로 */
+  document.getElementById('relock').addEventListener('click', function(){
+    try { localStorage.removeItem(REMEMBER_KEY); } catch(e){}
+    state.key = null;
+    state.done = {};
+    state.filter = 'all';
+    state.doneOpen = false;
+    entered = '';
+    paintDots(false);
+    err.textContent = '초대 코드가 맞지 않습니다';
+    err.classList.remove('on');
+    app.classList.remove('on');
+    lock.style.display = 'flex';
+    lock.classList.remove('gone');
+    showTab(1);
+  });
+
+  /* 기억된 가게로 바로 열기 */
+  try {
+    var saved = localStorage.getItem(REMEMBER_KEY);
+    if (saved && CLIENTS[saved]) openApp(saved, false, true);
+  } catch(e){}
+
+  /* 서비스워커 */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    });
+  }
+
 })();
 </script>
 </body>
