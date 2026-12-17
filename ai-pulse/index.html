@@ -288,6 +288,52 @@ h2 .sym{color:var(--gold);font-size:15px}
 .wk li{font-size:11.5px;line-height:1.68;color:var(--tx2);margin-bottom:4px}
 .wk li b{color:var(--tx);font-weight:600}
 
+/* ───────── v4 · 이대로 실행 시 예상 효과 타임라인 ───────── */
+.eta{border:1px solid var(--line);border-radius:20px;padding:15px 15px 13px;margin:2px 0 6px;
+  background:radial-gradient(125% 110% at 100% 0%, #251f30 0%, #16141d 68%);
+  position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.26)}
+.eta:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--gold),rgba(232,198,122,.05))}
+.eta-h{display:flex;align-items:flex-start;gap:9px}
+.eta-h .c-ico{margin-top:1px}
+.eta-h>div:last-child{min-width:0}
+.eta-t{font-size:13.5px;font-weight:650;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.eta-est{font-size:9px;font-weight:600;letter-spacing:.05em;color:var(--gold2);
+  border:1px solid rgba(232,198,122,.32);background:rgba(232,198,122,.09);border-radius:6px;padding:2px 5px}
+.eta-sub{font-size:10.5px;color:var(--tx3);margin-top:4px;line-height:1.55;word-break:keep-all}
+.eta-sub b{color:var(--gold2);font-weight:600}
+.eta-note{margin:11px 0 2px;padding:9px 10px;border-radius:10px;border:1px dashed rgba(232,198,122,.24);
+  background:rgba(232,198,122,.045);font-size:9.5px;line-height:1.7;color:var(--tx3);word-break:keep-all;overflow-wrap:anywhere}
+.eta-note b{color:var(--tx2);font-weight:600}
+.eta-flow{display:flex;align-items:flex-end;gap:6px;margin:14px 0 15px;padding:0 1px}
+.eta-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.eta-col>b{font-size:10.5px;font-weight:700;color:var(--tx2);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.eta-col>i{display:block;width:100%;height:16px;border-radius:6px 6px 2px 2px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.025))}
+.eta-col>span{font-size:9px;color:var(--tx3);letter-spacing:.02em;white-space:nowrap;line-height:1}
+.eta-col.now>b{color:var(--tx3)}
+.eta-col.g1>b,.eta-col.g2>b,.eta-col.g3>b{color:var(--gold2)}
+.eta-col.g1>i{height:26px;border-color:rgba(232,198,122,.24);
+  background:linear-gradient(180deg,rgba(232,198,122,.24),rgba(232,198,122,.06))}
+.eta-col.g2>i{height:36px;border-color:rgba(232,198,122,.34);
+  background:linear-gradient(180deg,rgba(232,198,122,.38),rgba(232,198,122,.1))}
+.eta-col.g3>i{height:46px;border-color:rgba(232,198,122,.46);
+  background:linear-gradient(180deg,rgba(232,198,122,.9),rgba(232,198,122,.16))}
+.eta-steps{border-left:1px solid rgba(232,198,122,.22);padding-left:14px;margin-left:4px}
+.eta-step{position:relative;padding:0 0 15px}
+.eta-step:last-child{padding-bottom:2px}
+.eta-step:before{content:"";position:absolute;left:-19px;top:3px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--gold-dim)}
+.eta-step.first:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px rgba(232,198,122,.55)}
+.eta-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.eta-w{font-size:12px;font-weight:650;color:var(--tx);white-space:nowrap}
+.eta-d{font-size:9.5px;color:var(--gold-dim);letter-spacing:.06em;white-space:nowrap}
+.eta-sc{margin-left:auto;font-size:10px;font-weight:600;color:var(--gold2);padding:3px 7px;border-radius:7px;
+  border:1px solid rgba(232,198,122,.3);background:rgba(232,198,122,.08);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eta-step ul{margin:7px 0 0;padding-left:15px}
+.eta-step li{font-size:11.5px;line-height:1.68;color:var(--tx2);margin-bottom:3px}
+.eta-step li b{color:var(--tx);font-weight:600}
+
 .foot{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line2);font-size:10.5px;color:var(--tx3);line-height:1.75}
 .foot b{color:var(--tx2)}
 
@@ -741,6 +787,49 @@ nav.tabs{
             <li><b>리뷰 숫자 갱신</b> — 한 달에 한 번, 모든 채널 같은 값으로.</li>
             <li><b>제3자 후기 1편</b> — 수강생 블로그 체험기(경쟁사가 이미 가진 조각).</li>
           </ul>
+        </div>
+      </div>
+
+      <h2><svg class="sym"><use href="#i-spark"/></svg>이대로 실행하면 생기는 변화</h2>
+      <div class="eta">
+        <div class="eta-h">
+          <div class="c-ico"><svg class="sym"><use href="#i-bars"/></svg></div>
+          <div>
+            <div class="eta-t">주차별 예상 효과 타임라인 <span class="eta-est">추정</span></div>
+            <div class="eta-sub">지금 <b>63점</b> → 2~3개월 뒤 <b>80점대</b> 안정권 · 진단 탭과 같은 6기준·같은 무게</div>
+          </div>
+        </div>
+
+        <div class="eta-note">※ 아래 시기는 검색엔진 색인 속도와 주 2~3회 실행 기준의 <b>추정치</b>이며, <b>1월 2일 자동 재점검</b>으로 실제 변화가 반영됩니다.</div>
+
+        <div class="eta-flow" aria-hidden="true">
+          <div class="eta-col now"><b>63</b><i></i><span>지금</span></div>
+          <div class="eta-col g1"><b>70대</b><i></i><span>1~2주 차</span></div>
+          <div class="eta-col g2"><b>75–80</b><i></i><span>3~4주 차</span></div>
+          <div class="eta-col g3"><b>80+</b><i></i><span>2~3개월</span></div>
+        </div>
+
+        <div class="eta-steps">
+          <div class="eta-step first">
+            <div class="eta-top"><span class="eta-w">1~2주 차</span><span class="eta-d">12월 말 ~ 1월 초</span><span class="eta-sc">70점대 진입</span></div>
+            <ul>
+              <li><b>yeonhostudio.com</b>·특허 번호 <b>10-2519216</b> 직접 검색 노출 시작.</li>
+              <li>AI 비서가 홈페이지 내용을 <b>직접 읽기 시작</b> — llms.txt·JSON-LD가 근거.</li>
+            </ul>
+          </div>
+          <div class="eta-step">
+            <div class="eta-top"><span class="eta-w">3~4주 차</span><span class="eta-d">1월 중순</span><span class="eta-sc">75~80점대</span></div>
+            <ul>
+              <li>질문형 블로그 <b>주 2~3회</b>와 시범 사진이 쌓이면 <b>‘홍대 보컬’·‘연남동 보컬’</b> 지역 키워드 후보 노출 시작.</li>
+              <li>이 구간이 <b>어썸보컬(실측 71점) 추월권</b> — 경쟁사 탭의 그 자리.</li>
+            </ul>
+          </div>
+          <div class="eta-step">
+            <div class="eta-top"><span class="eta-w">2~3개월 차</span><span class="eta-d">2월 이후</span><span class="eta-sc">상위권 안정</span></div>
+            <ul>
+              <li>질문형 글 <b>20~30편</b> + 채널 표기 통일이 안착하면 지역 키워드와 AI 추천 <b>상위권 안정 진입</b>.</li>
+            </ul>
+          </div>
         </div>
       </div>
 
