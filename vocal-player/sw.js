@@ -93,7 +93,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.26-2026-12-18-deep-scroll-boot-dark';
+const CACHE = 'yh-studio-v9.26-2026-12-19-comic-ep12';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -321,7 +321,14 @@ const V835 = [
   'img/comic/ep11/p03.webp',
   'img/comic/cards/marleymarl.webp',
   'img/comic/cards/ericbrakim.webp',
-  'img/comic/cards/publicenemy.webp'
+  'img/comic/cards/publicenemy.webp',
+  /* 12-19 데이터 — 📚 12화 첫 세 컷 + 새 인물 카드 (N.W.A·팹 파이브 프레디·빅 대디 케인) */
+  'img/comic/ep12/p01.webp',
+  'img/comic/ep12/p02.webp',
+  'img/comic/ep12/p03.webp',
+  'img/comic/cards/nwa.webp',
+  'img/comic/cards/fab5freddy.webp',
+  'img/comic/cards/bigdaddykane.webp'
 ];
 
 /* v8.1 · 🎸 밴드 멤버 5명 (320×400 webp · 합계 약 110KB) */
