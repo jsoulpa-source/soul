@@ -1,0 +1,38 @@
+/* ============================================================================
+   연호 스튜디오 Vocals — v9.26 (2026-12-18)
+   ① 「심화 과정」 목록에서 손가락·휠 세로 스크롤이 통째로 먹히던 문제 복구
+   ② 첫 페인트부터 미드나잇 퍼플 — 흰 캔버스 깜빡임 제거
+   ============================================================================ */
+
+/* ---------------------------------------------------------------------------
+   ① 원인: css/v851.css 의  `.home .hm-studio{overflow-y:auto; overscroll-behavior:contain}`
+   목록 상자가 내용 높이만큼 함께 늘어나(scrollHeight == clientHeight) 실제로는 아무것도
+   스크롤하지 못하는 '빈 스크롤 상자'가 됐고, 거기에 overscroll-behavior:contain 이 붙어
+   목록 위에서 시작한 휠·터치가 부모(.home) 스크롤로 이어지지 않고 그 자리에서 삼켜졌다.
+   (목록 위 = 0px 이동, 목록 바깥 여백 = 정상 이동으로 재현 확인)
+   → 상자를 풀고, 스크롤은 .home(studio-open) 하나가 맡는다.
+   --------------------------------------------------------------------------- */
+.home .hm-studio{overflow:visible !important; overscroll-behavior:auto !important}
+
+.home.studio-open{
+  overflow-y:auto !important; overflow-x:hidden !important;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  /* 맨 아래 카드가 제스처 바·홈 인디케이터에 가리지 않게 */
+  padding-bottom:calc(36px + env(safe-area-inset-bottom)) !important;
+  scroll-padding-bottom:calc(36px + env(safe-area-inset-bottom));
+}
+/* 목록 끝에 살짝 숨 쉴 여백 */
+.home.studio-open .hm-studio{padding-bottom:6px}
+.home.studio-open #v925More{margin-bottom:2px}
+
+/* 넓은 화면(폴드·태블릿)에서도 같은 이유로 목록 상자가 스크롤을 먹지 않게 */
+@media (min-width:640px){ .home .hm-studio{overflow:visible !important} }
+
+/* ---------------------------------------------------------------------------
+   ② 첫 페인트 — html 캔버스가 흰색이라 문서를 읽는 동안 흰 화면이 번쩍였다.
+   앱 첫 화면과 같은 미드나잇 퍼플로 깔고, 밝은 테마를 고른 기기만 밝게.
+   --------------------------------------------------------------------------- */
+html{background:radial-gradient(680px 420px at 50% 34%, rgba(168,85,247,.18), rgba(168,85,247,0) 64%), #0e0b1a}
+html[data-theme="light"]{background:#f7f5fc}

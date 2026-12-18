@@ -11,15 +11,35 @@
 <!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v9.25-2026-12-18-home-simplify-seal-audit">
+<meta name="build" content="v9.26-2026-12-18-deep-scroll-boot-dark">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
+<!-- v9.26 — 첫 페인트: 흰 캔버스 → 미드나잇 퍼플 · 문서를 읽는 동안 브랜드 베일 -->
+<style id="v926boot">
+html{background:radial-gradient(680px 420px at 50% 34%, rgba(168,85,247,.18), rgba(168,85,247,0) 64%), #0e0b1a}
+html[data-theme="light"]{background:#f7f5fc}
+#bootVeil{position:fixed; left:50%; top:50%; width:400vmax; height:400vmax; transform:translate(-50%,-50%); z-index:9998;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px;
+  background:radial-gradient(680px 420px at 50% 50%, rgba(168,85,247,.18), rgba(168,85,247,0) 64%), #0e0b1a;
+  pointer-events:none; transition:opacity .38s ease, visibility .38s ease;
+  animation:bvHide .32s ease 6.5s forwards}
+#bootVeil.gone{opacity:0; visibility:hidden}
+#bootVeil .bv-mark{font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:30px;
+  letter-spacing:.16em; text-indent:.16em; color:#e8cf93; text-shadow:0 2px 18px rgba(232,207,147,.32)}
+#bootVeil .bv-sub{font-size:9px; font-weight:800; letter-spacing:.34em; text-indent:.34em; color:#8e82b5}
+#bootVeil .bv-bar{width:104px; height:2px; border-radius:2px; background:#241b3c; overflow:hidden}
+#bootVeil .bv-bar i{display:block; width:38%; height:100%; border-radius:2px;
+  background:linear-gradient(90deg,#6d4fb0,#e8cf93); animation:bvSlide 1.15s ease-in-out infinite}
+@keyframes bvSlide{0%{transform:translateX(-105%)}100%{transform:translateX(275%)}}
+@keyframes bvHide{to{opacity:0; visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#bootVeil .bv-bar i{animation:none; width:62%}}
+</style>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Voice Art · 연호 스튜디오">
 <meta name="description" content="연호 스튜디오 — 박자 · 리듬 · 화음 · 프로듀싱 올인원. 뮤직 플레이어(음원·LRC 칼박 트래킹·A-B 구간 저장·집중 모드·속도·키) + 🥁 4페이지 드럼 책(왕초보 입문·기둥·장르·6곡) + 🎶 5단계 화음(3도·5도·7th·9th·멜리즈마) + 🎛️ 프로듀싱 스튜디오(작곡 체험 5단계·자켓 앨범 3000px)">
-<link rel="manifest" href="manifest.webmanifest?v=6.1">
+<link rel="manifest" href="manifest.webmanifest?v=926">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6.1">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6.1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" onerror="this.remove()">
@@ -8149,6 +8169,19 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 </style>
 </head>
 <body>
+<!-- v9.26 — 첫 화면 베일 (7MB 문서를 읽는 동안) · pointer-events:none · 홈이 뜨면 스스로 걷힌다 -->
+<div id="bootVeil" aria-hidden="true">
+  <div class="bv-mark">YH</div>
+  <div class="bv-sub">YEONHO STUDIO</div>
+  <div class="bv-bar"><i></i></div>
+</div>
+<script>(function(){var v=document.getElementById('bootVeil');if(!v)return;var done=0;
+function hide(){if(done)return;done=1;v.className='gone';setTimeout(function(){try{v.remove()}catch(e){v.style.display='none'}},800);}
+function ready(){var h=document.getElementById('homeScreen');return !!(h&&!h.hidden&&h.getClientRects().length>0);}
+var t0=Date.now();
+(function poll(){if(done)return;if((ready()&&Date.now()-t0>350)||Date.now()-t0>6000){hide();return;}setTimeout(poll,120);})();
+window.addEventListener('load',function(){setTimeout(hide,180)});
+})();</script>
 <script>
 /* =====================================================================
    v7.2 · ⭐ 즐겨찾기 저장소 (localStorage · yhFavV72)
@@ -45742,6 +45775,8 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v922.js?v=922a" defer></script>
 <!-- v9.23 — 데일리 레슨 모바일 3건 긴급 수정: 시작 버튼 잘림 · 안내 문구 쪼개짐 · 읽을거리 가로 넘침 -->
 <link rel="stylesheet" href="css/v923.css?v=923a">
+<!-- v9.26 — 「심화 과정」 세로 스크롤 복구(v8.51 빈 스크롤 상자 제거) · 첫 페인트 다크 캔버스 -->
+<link rel="stylesheet" href="css/v926.css?v=926a">
 <!-- v9.24 — 데일리 무대 '한 겹' 보장: 루프 영상이 실제 재생 중(.loopvid.on · data-loop-on=1)이면
      정지 그림(#v9nFace / #dlV9Face)을 :has() 와 속성 선택자 양쪽으로 확실히 숨긴다 -->
 <style id="v924">
