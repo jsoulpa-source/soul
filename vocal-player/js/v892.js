@@ -34,7 +34,9 @@
     nagi: 'img/motion/nagi-loop.webm?v=907', nova: 'img/motion/nova-loop.webm?v=908',
     crt: 'img/motion/crt-loop.webm?v=908', gumiho: 'img/motion/gumiho-loop.webm?v=908',
     dokkaebi: 'img/motion/dokkaebi-loop.webm?v=908',
-    ebi: 'img/motion/lumi-loop.webm?v=907'
+    ebi: 'img/motion/lumi-loop.webm?v=907',
+    /* v9.25 — 🦭 하프물범 누락: 엔딩 짝꿍 표에 없어 하프물범 이용자는 이든(기본)이 서 있었다 */
+    seal: 'img/motion/seal-loop.webm'
     /* v9.02 — 아리(roa2)·쿼카 리아(quokkaf)·눈쿼카(snowquokka)는 새 누끼 그림으로 교체되어
        옛 루프 영상을 쓰지 않는다 — 엔딩 무대에서도 새 그림이 그대로 서 있게(contain) 둔다. */
   };
@@ -43,7 +45,7 @@
   /* 랜덤 짝꿍 후보 순서 — 매번 같은 순서로 뽑히지 않게 섞어 쓴다 */
   var IDS = ['eden', 'sera', 'noah', 'julian', 'leo', 'soul', 'fred', 'marcus', 'ace', 'ren',
     'roa', 'seoyeon', 'quokka', 'miko', 'mask', 'guitar', 'nagi', 'nova', 'crt', 'gumiho',
-    'dokkaebi', 'ebi', 'roa2', 'quokkaf', 'snowquokka', 'cyan'];
+    'dokkaebi', 'ebi', 'roa2', 'quokkaf', 'snowquokka', 'seal', 'cyan'];
 
   var ST = { el: null, opts: null, on: false, pair: [], tShow: 0, vids: [], tune: null };
 
