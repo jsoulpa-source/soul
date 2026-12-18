@@ -45856,11 +45856,13 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <style id="v925">
 /* ---------- ① 첫 화면 — 세 가지만 ---------- */
 .home #hmTopBar,
-.home .hm-links,
-.home .wp-card,
-.home .wpc-bar,
 .home .vh-sign,
 .home .hm-foot{display:none !important}
+/* 홈 첫 화면에서는 감추고, 심화 과정 「안내 · 더 보기」로 옮겨 그대로 연다 (v9.25) */
+#homeMain #hmLinks,
+#homeMain .wp-card,
+#homeMain .wpc-bar,
+#homeMain #mcEntryWpc{display:none !important}
 .home .hm-in{gap:10px; max-width:430px}
 #homeScreen:not(.studio-open):not(.board-open) .hm-in{min-height:calc(100dvh - 40px); justify-content:center;
   padding-bottom:58px}
@@ -45935,6 +45937,7 @@ html[data-grf="1"] .home .hm-emblem .hm-title-h1{transform:rotate(-1.4deg) !impo
 
 /* ---------- ③ 테마 — 밝은 테마·컬러 모드·크리스마스·그래피티 ---------- */
 html[data-theme="light"] .v925-card::after{display:none}
+html[data-theme="light"] .home .hm-emblem .hm-slogan{color:rgba(124,58,237,.55)}
 html[data-theme="light"] .v925-card{color:#2f2547;
   background:linear-gradient(160deg,#fff,#f7f2ff); border-color:#e7dcfa;
   box-shadow:0 18px 34px -28px rgba(64,32,130,.45), inset 0 1px 0 #fff}
@@ -45979,8 +45982,13 @@ html[data-grf="1"] .v925-player{background:linear-gradient(150deg,#ffe6ae,#e2b46
 html[data-grf="1"] #quickPlayer::after{display:none !important}
 /* v9.25 — 첫 화면에서는 「내 곡」 배경음 버튼을 감춘다 (플레이어에서 그대로 쓸 수 있다) */
 .home #v862BgmBtn{display:none !important}
-/* v9.25 — 연재 만화 입구 카드는 첫 화면에서 감춘다. 데일리 레슨 「오늘의 읽을거리」 안(#mcEntryRead)에서 그대로 열 수 있다 */
-.home #mcEntryWpc{display:none !important}
+
+/* 심화 과정 아래 「안내 · 더 보기」 — 홈에서 옮겨 온 게시판·월드팝·차트인·만화 */
+#studioView .v925-more{display:flex; flex-direction:column; gap:9px; width:100%; margin-top:14px}
+#studioView .v925-more > .v925-more-hd{display:flex; align-items:center; gap:7px; padding:0 3px 1px;
+  font-size:10.5px; font-weight:900; letter-spacing:.02em; color:rgba(242,212,136,.72)}
+#studioView .v925-more > .v925-more-hd::before{content:""; width:14px; height:1px; background:rgba(242,212,136,.5)}
+#studioView .v925-more > .v925-more-hd::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(242,212,136,.30),rgba(242,212,136,0))}
 
 /* ---------- ④ 좁은·낮은 화면 ---------- */
 @media (max-width:360px){
@@ -46078,8 +46086,34 @@ html[data-grf="1"] #quickPlayer::after{display:none !important}
     } finally { setTimeout(function () { busy = false; }, 80); }
   }
 
+  /* ---------- ③ 홈에서 감춘 안내·월드팝·차트인·만화를 심화 과정 아래로 옮긴다 ---------- */
+  function moveMore() {
+    var st = document.getElementById('studioView');
+    if (!st || st.querySelector('.v925-more')) return;
+    var box = document.createElement('div');
+    box.className = 'v925-more';
+    box.id = 'v925More';
+    var hd = document.createElement('div');
+    hd.className = 'v925-more-hd';
+    hd.textContent = '안내 · 더 보기';
+    box.appendChild(hd);
+    ['hmLinks', 'wpCard', 'wpcBar', 'mcEntryWpc'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) box.appendChild(el);
+    });
+    /* 만화 입구는 차트인 바 «뒤»에 붙어 생기므로 한 번 더 챙긴다 */
+    var mc = document.getElementById('mcEntryWpc');
+    if (mc && mc.parentNode !== box) box.appendChild(mc);
+    st.appendChild(box);
+    /* 홈 무대 캡션/설정 알약 등이 심화 화면에서 겹치지 않게 */
+    try { window.dispatchEvent(new Event('resize')); } catch (e) { /* noop */ }
+  }
+
   function boot() {
     wirePlayer();
+    moveMore();
+    setTimeout(moveMore, 900);
+    setTimeout(moveMore, 2600);
     harden();
     setTimeout(harden, 700);
     setTimeout(harden, 1800);
