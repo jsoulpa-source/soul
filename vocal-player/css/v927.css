@@ -3,20 +3,23 @@
    ① 넓은 화면(태블릿 가로 · 데스크톱) 홈 첫 화면이 430px 로 눌리던 문제
       · v9.25 인라인 CSS 의 `.home .hm-in{gap:10px; max-width:430px}` 가 뒤에 와서
         앞의 넓은 화면 규칙(최대 960/980px · 좌우 2단)을 덮어썼다.
-        → 넓은 화면은 다시 2단(왼쪽 무대 · 오른쪽 카드 2장, 최대 980px)으로 펼친다.
-        → 폰(좁은 화면 · 세로)은 v9.25 의 430px 한 칸 그대로 — 건드리지 않는다.
+        → 넓은 화면의 «첫 화면»만 다시 2단(왼쪽 무대 · 오른쪽 카드 2장, 최대 980px)으로 펼친다.
+      · 선택자에 #homeScreen.home:not(.studio-open):not(.board-open) 를 붙여(v9.25 보다 우선 순위↑)
+        !important 없이 이긴다 — v8.38 폴드(640~1000px·낮은 높이)의 !important 1단 규칙은 그대로 살아 있다.
+      · 심화 과정(studio-open) · 게시판(board-open) · 모바일(좁은 화면·세로)은 v9.25 의 430px 한 칸 그대로.
+      · 바뀌는 것은 hm-in 최대폭·gap 과 오른쪽 카드 묶음의 flex 뿐 — 무대·캐릭터·카드·플레이어 버튼은 손대지 않는다.
    ============================================================================ */
 
-/* 가로로 넓은 화면(데스크톱 · 태블릿 가로) — 홈 2단 */
+/* 가로로 넓은 화면(데스크톱 · 태블릿 가로) — 홈 첫 화면 2단 */
 @media (min-width:900px) and (min-height:600px) and (orientation:landscape){
-  .home .hm-in{max-width:980px; gap:26px}
-  .home .hm-tiles-wrap{flex:1 1 52%}
+  #homeScreen.home:not(.studio-open):not(.board-open) .hm-in{max-width:980px; gap:26px}
+  #homeScreen.home:not(.studio-open):not(.board-open) .hm-tiles-wrap{flex:1 1 52%}
 }
 
 /* 가로가 넓고 세로가 낮은 노트북·태블릿 가로 */
 @media (orientation:landscape) and (min-width:1000px) and (max-height:599px){
-  .home .hm-in{max-width:min(1000px,100%); gap:18px}
-  .home .hm-tiles-wrap{flex:1 1 52%}
+  #homeScreen.home:not(.studio-open):not(.board-open) .hm-in{max-width:min(1000px,100%); gap:18px}
+  #homeScreen.home:not(.studio-open):not(.board-open) .hm-tiles-wrap{flex:1 1 52%}
 }
 
 /* 카드 제목은 낱말 중간에서 꺾이지 않게 (「데일리 레/슨」 방지) */
