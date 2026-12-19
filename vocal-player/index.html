@@ -34683,7 +34683,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   <section class="rap rfl" id="rapRoot" hidden aria-label="랩 박자 훈련소">
     <div class="rap-top">
       <button class="rap-pill rap-homebtn" id="rapHomeBtn" type="button" aria-label="홈"><svg class="rap-hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 10.9 12 3.9l8.4 7"/><path d="M5.7 9.6v9.9h12.6V9.6"/><path d="M9.7 19.5v-5.1h4.6v5.1"/></svg><span>홈</span></button>
-      <div class="rap-ttl"><b>랩 박자 훈련소</b><span id="rapSub">99단계 커리큘럼 · 2연속 통과 · 힙합 세계관</span></div>
+      <div class="rap-ttl"><b>랩 박자 훈련소</b><span id="rapSub">94단계 커리큘럼 · 2연속 통과 · 힙합 세계관</span></div>
       <button class="rap-pill rap-gearbtn" id="rapGearBtn" type="button" data-rfl="gear" aria-label="연습 설정" title="연습 설정"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.2 13.4a1.5 1.5 0 0 0 .3 1.65l.05.05a1.8 1.8 0 1 1-2.55 2.55l-.05-.05a1.5 1.5 0 0 0-1.65-.3 1.5 1.5 0 0 0-.9 1.37v.14a1.8 1.8 0 1 1-3.6 0v-.07a1.5 1.5 0 0 0-.98-1.37 1.5 1.5 0 0 0-1.65.3l-.05.05a1.8 1.8 0 1 1-2.55-2.55l.05-.05a1.5 1.5 0 0 0 .3-1.65 1.5 1.5 0 0 0-1.37-.9H4.2a1.8 1.8 0 1 1 0-3.6h.07a1.5 1.5 0 0 0 1.37-.98 1.5 1.5 0 0 0-.3-1.65l-.05-.05A1.8 1.8 0 1 1 7.84 4.3l.05.05a1.5 1.5 0 0 0 1.65.3h.07a1.5 1.5 0 0 0 .9-1.37V3.2a1.8 1.8 0 1 1 3.6 0v.07a1.5 1.5 0 0 0 .9 1.37 1.5 1.5 0 0 0 1.65-.3l.05-.05a1.8 1.8 0 1 1 2.55 2.55l-.05.05a1.5 1.5 0 0 0-.3 1.65v.07a1.5 1.5 0 0 0 1.37.9h.14a1.8 1.8 0 1 1 0 3.6h-.07a1.5 1.5 0 0 0-1.37.9z"/></svg></button>
     </div>
 
@@ -34698,7 +34698,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
             <button type="button" data-rfl="filter" data-v="3">Lv3</button>
             <button type="button" data-rfl="filter" data-v="0">전체</button>
           </div>
-          <span id="rflProg">0 / 99 완료</span>
+          <span id="rflProg">0 / 94 완료</span>
           <button class="rfl-fold" id="rflFoldBtn" type="button" aria-pressed="false" title="완료한 리듬 접어 두기">완료 접기</button>
         </div>
         <div id="rflList"></div>
@@ -36193,9 +36193,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     $$('#rflChips button').forEach(function (b) {
       b.classList.toggle('on', Number(b.getAttribute('data-v')) === S.filter);
     });
-    var done = ITEMS.filter(function (it) { return cleared(it.id); }).length;
+    /* v9.27 — 진행률은 실제 리듬 패턴 94개 기준 (중간 콤보 테스트 5개는 「94단계」에 넣지 않는다) */
+    var done = P.filter(function (p) { return cleared(p.id); }).length;
     var pr = $('#rflProg');
-    if (pr) pr.textContent = done + ' / ' + ITEMS.length + ' 완료';
+    if (pr) pr.textContent = done + ' / ' + P.length + ' 완료';
     var fold0 = $('#rflFoldBtn');
     if (fold0) {
       fold0.setAttribute('aria-pressed', S.foldDone ? 'true' : 'false');
@@ -37180,7 +37181,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (S.view === 'test') s.textContent = '사전 레벨 판정 테스트 · 1분 30초';
     else if (S.view === 'world') s.textContent = '힙합 세계관 · 4대 요소 · 시대 흐름 · 개념';
     else if (S.view === 'legend') s.textContent = '레전드 아티스트 · 꼭 들어야 하는 이름들';
-    else s.textContent = ITEMS.length + '단계 커리큘럼 · 2연속 통과 · 힙합 세계관';   /* v9.27 — 실제 항목 수(94 패턴 + 5 콤보 테스트 = 99)로 진행률과 통일 */
+    else s.textContent = P.length + '단계 커리큘럼 · 2연속 통과 · 힙합 세계관';   /* v9.27 — 실제 리듬 패턴 수(94) · 진행률(P.length)과 통일 */
   }
   function openRap() {
     var r = $('#rapRoot');
@@ -38152,7 +38153,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     <button class="labm-x" id="labmX" type="button" aria-label="닫기">✕</button>
     <div class="labm-key">🔐</div>
     <h2 id="labmTitle">VIP <em>비밀 발성 연구실</em></h2>
-    <p>1:1 레슨생 전용 연구실이에요.<br>VIP 코드는 원장님께 문의해 주세요.<br>코드를 넣으면 열려요.</p>
+    <p>1:1 레슨생 전용 · 원장님께 문의<br>VIP 코드를 넣으면 열려요.</p>
     <div class="labm-field">
       <input id="labmPw" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="VIP 코드" aria-label="VIP 코드">
       <button class="labm-go" id="labmGo" type="button">열기</button>
@@ -45801,7 +45802,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v9.26 — 「심화 과정」 세로 스크롤 복구(v8.51 빈 스크롤 상자 제거) · 첫 페인트 다크 캔버스 -->
 <link rel="stylesheet" href="css/v926.css?v=926a">
 <!-- v9.27 — 넓은 화면 홈 2단 복구 · 오늘 학습 진도 배지 · 버전 v9.27 통일 · 랩 99단계 · 기타 심화 실제 강 수 · VIP 코드 안내 -->
-<link rel="stylesheet" href="css/v927.css?v=927a">
+<link rel="stylesheet" href="css/v927.css?v=927b">
 <!-- v9.24 — 데일리 무대 '한 겹' 보장: 루프 영상이 실제 재생 중(.loopvid.on · data-loop-on=1)이면
      정지 그림(#v9nFace / #dlV9Face)을 :has() 와 속성 선택자 양쪽으로 확실히 숨긴다 -->
 <style id="v924">
