@@ -444,6 +444,144 @@ nav.tabs{
 .tab.on .sym{filter:drop-shadow(0 0 7px rgba(232,198,122,.45))}
 .tab.on span{font-weight:600}
 @media (max-width:359px){:root{--pad:16px}.pad{grid-template-columns:repeat(3,64px)}}
+
+/* ───────── v9 · 업데이트 안내 팝업 ───────── */
+[hidden]{display:none!important}
+.wn{position:fixed;inset:0;z-index:120;display:none}
+.wn.on{display:block}
+.wn-back{position:absolute;inset:0;background:rgba(6,5,9,.74);backdrop-filter:blur(4px);animation:wnFade .22s ease}
+@keyframes wnFade{from{opacity:0}to{opacity:1}}
+@keyframes wnUp{from{transform:translateY(104%)}to{transform:none}}
+.wn-sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;display:flex;flex-direction:column;
+  border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;
+  background:radial-gradient(120% 80% at 50% 0%, #251f31 0%, #14121b 64%);
+  box-shadow:0 -18px 54px rgba(0,0,0,.6);
+  padding:0 18px calc(16px + env(safe-area-inset-bottom));
+  animation:wnUp .34s cubic-bezier(.25,.9,.3,1) both}
+.wn-grip{width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.16);margin:10px auto 4px}
+.wn-head{position:relative;flex:0 0 auto;padding-bottom:10px}
+.wn-kicker{font-size:9.5px;letter-spacing:.26em;color:var(--gold-dim)}
+.wn-title{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:8px 0 4px;line-height:1.3}
+.wn-sub{font-size:11.5px;color:var(--tx3);margin:0;line-height:1.55}
+.wn-close{position:absolute;right:0;top:4px;width:32px;height:32px;border-radius:10px;border:1px solid var(--line2);
+  display:grid;place-items:center;color:var(--tx3);background:rgba(255,255,255,.02);font-size:13px}
+.wn-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:2px 0 4px}
+.wn-ver{border:1px solid var(--line2);border-radius:16px;padding:12px 13px 13px;margin-bottom:9px;
+  background:linear-gradient(170deg,#1c1926,#16141d)}
+.wn-ver.cur{border-color:rgba(232,198,122,.4);
+  background:radial-gradient(120% 130% at 100% 0%, #2b2338 0%, #17151f 72%);
+  box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.wn-vtop{display:flex;align-items:center;gap:7px;margin-bottom:9px;min-width:0}
+.wn-tag{flex:0 0 auto;font-size:9.5px;font-weight:700;letter-spacing:.05em;color:#1a1508;background:var(--gold);
+  border-radius:6px;padding:3px 6px;line-height:1.2}
+.wn-tag.old{background:rgba(255,255,255,.08);color:var(--tx2);font-weight:600}
+.wn-vtitle{font-size:12.5px;font-weight:650;color:var(--tx);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wn-vdate{margin-left:auto;flex:0 0 auto;font-size:9.5px;color:var(--tx3);font-variant-numeric:tabular-nums}
+.wn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.wn-list li{display:flex;gap:8px;font-size:11.5px;line-height:1.64;color:var(--tx2);word-break:keep-all;overflow-wrap:anywhere}
+.wn-list li .sym{flex:0 0 auto;margin-top:3px;font-size:11px;color:var(--gold)}
+.wn-list li b{color:var(--tx);font-weight:600}
+.wn-prev{display:none}
+.wn-prev.open{display:block;animation:wnFade .2s ease}
+.wn-foot{flex:0 0 auto;display:flex;gap:8px;padding-top:12px}
+.wn-more{flex:1 1 auto;height:44px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.025);
+  color:var(--tx2);font-size:11.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.wn-more .sym{font-size:13px;color:var(--gold-dim)}
+.wn-more:active{background:rgba(232,198,122,.08);color:var(--gold2)}
+.wn-ok{flex:0 0 108px;height:44px;border-radius:13px;background:linear-gradient(180deg,var(--gold2),var(--gold));
+  color:#1a1508;font-size:13px;font-weight:700;letter-spacing:.02em}
+.wn-ok:active{transform:translateY(1px)}
+
+/* ───────── v9 · 셀프 진단 모드 ───────── */
+.ver-chip{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:999px;
+  border:1px solid rgba(232,198,122,.3);background:rgba(232,198,122,.07);color:var(--gold2);
+  font-size:10.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;flex:0 0 auto}
+.ver-chip .sym{font-size:11px}
+.ver-chip:active{background:rgba(232,198,122,.17)}
+.ver-chip.self-switch{border-color:var(--line2);background:rgba(255,255,255,.03);color:var(--tx2);font-weight:500}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:6px;min-width:0;flex:0 0 auto}
+.hdr-right .icon-btn{margin-left:0}
+.brand{flex:1 1 auto}
+.self-entry{margin-top:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:46px;padding:0 20px;border-radius:14px;border:1px solid rgba(232,198,122,.38);
+  background:linear-gradient(180deg,rgba(232,198,122,.16),rgba(232,198,122,.05));
+  color:var(--gold2);font-size:12.5px;font-weight:650;letter-spacing:.01em;
+  box-shadow:0 6px 18px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.06)}
+.self-entry:active{transform:translateY(1px);background:rgba(232,198,122,.2)}
+.self-entry .sym{font-size:15px}
+.lock-ver{margin-top:12px;height:28px;border-color:var(--line2);background:rgba(255,255,255,.025);color:var(--tx3);font-weight:500}
+#self{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;
+  background:radial-gradient(110% 55% at 50% 0%, #241d2f 0%, rgba(15,14,19,0) 62%), var(--bg);
+  opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .26s ease, transform .26s ease}
+#self.on{opacity:1;transform:none;pointer-events:auto}
+.self-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line2);
+  background:rgba(15,14,19,.74);backdrop-filter:blur(10px)}
+.self-back{display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 10px 0 6px;border-radius:11px;
+  border:1px solid var(--line2);color:var(--tx2);font-size:11.5px;background:rgba(255,255,255,.02);flex:0 0 auto}
+.self-back .sym{font-size:14px;transform:rotate(90deg)}
+.self-h-txt{min-width:0}
+.self-k{font-size:9px;letter-spacing:.24em;color:var(--gold-dim)}
+.self-t{font-size:12.5px;font-weight:650;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.self-scroll{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:16px var(--pad) calc(40px + env(safe-area-inset-bottom))}
+.self-steps{display:flex;gap:6px;margin:2px 0 14px}
+.ss{flex:1 1 0;display:flex;align-items:center;gap:5px;padding:7px 7px;border-radius:11px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.02);font-size:10px;color:var(--tx3);white-space:nowrap;min-width:0}
+.ss i{font-style:normal;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  border:1px solid var(--line2);font-size:9px;font-weight:700;color:var(--tx3)}
+.ss span{overflow:hidden;text-overflow:ellipsis}
+.ss.on{border-color:rgba(232,198,122,.4);color:var(--gold2);background:rgba(232,198,122,.08)}
+.ss.on i{background:var(--gold);border-color:var(--gold);color:#1a1508}
+.ss.done{border-color:rgba(127,199,160,.3);color:#a9dcbe}
+.ss.done i{background:rgba(127,199,160,.85);border-color:transparent;color:#10251a}
+.self-sec{border:1px solid var(--line2);border-radius:16px;padding:15px 14px 14px;margin-bottom:12px;
+  background:linear-gradient(170deg,var(--card2),var(--card));box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.self-sec.gold{border-color:var(--line);position:relative;overflow:hidden}
+.self-sec.gold:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--gold),rgba(232,198,122,0))}
+.self-sec-h{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.self-sec-t{font-size:13px;font-weight:650;line-height:1.35;min-width:0}
+.self-sec-s{font-size:11px;color:var(--tx3);line-height:1.62;margin:4px 0 12px;word-break:keep-all}
+.self-sec-s b{color:var(--tx2);font-weight:600}
+.field{margin-bottom:10px}
+.field label{display:flex;align-items:baseline;gap:6px;font-size:11px;color:var(--tx2);font-weight:600;margin-bottom:6px}
+.field label i{font-style:normal;font-size:9.5px;font-weight:500;color:var(--tx3)}
+.field input,.field textarea{width:100%;border:1px solid var(--line2);border-radius:12px;background:rgba(0,0,0,.26);
+  color:var(--tx);font:inherit;font-size:13px;padding:11px 12px;line-height:1.5;outline:none;
+  transition:border-color .15s, background .15s;-webkit-appearance:none;appearance:none}
+.field textarea{resize:vertical;min-height:64px}
+.field input::placeholder,.field textarea::placeholder{color:#6d677a;font-size:11.5px}
+.field input:focus,.field textarea:focus{border-color:rgba(232,198,122,.55);background:rgba(0,0,0,.34)}
+.field.err input{border-color:rgba(217,128,128,.75)}
+.self-btn{width:100%;height:46px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid rgba(232,198,122,.45);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1508;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;margin-top:4px}
+.self-btn:active{transform:translateY(1px)}
+.self-btn.ghost{background:rgba(255,255,255,.03);border-color:var(--line2);color:var(--tx2);font-weight:600}
+.self-btn .sym{font-size:15px}
+.self-btn.copied{border-color:rgba(127,199,160,.55);background:rgba(127,199,160,.16);color:#a9dcbe}
+.self-btn.fail{border-color:rgba(217,128,128,.5);background:rgba(217,128,128,.12);color:#eaa5a5}
+.self-msg{display:none;margin:10px 0 0;padding:10px 11px;border-radius:11px;border:1px solid rgba(217,128,128,.4);
+  background:rgba(217,128,128,.09);font-size:11.5px;line-height:1.62;color:#eaa5a5;word-break:keep-all}
+.self-msg.on{display:block}
+.self-msg.ok{border-color:rgba(127,199,160,.4);background:rgba(127,199,160,.09);color:#a9dcbe}
+.self-prompt{font-size:11px;line-height:1.66;color:var(--tx);white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;
+  padding:11px;border-radius:11px;background:rgba(0,0,0,.3);border:1px solid var(--line2);
+  max-height:250px;overflow-y:auto;user-select:text;-webkit-user-select:text;margin:8px 0 8px}
+.self-saved-row{display:flex;gap:8px}
+.self-saved-row .self-btn{margin-top:0}
+.self-foot{margin:14px 2px 0;font-size:10.5px;color:var(--tx3);line-height:1.7;text-align:center}
+@media (max-height:760px){
+  #lock{padding-top:18px;padding-bottom:16px;justify-content:flex-start;overflow-y:auto}
+  .lock-mark{width:46px;height:46px;border-radius:14px;font-size:21px}
+  .lock-kicker{margin-top:12px}
+  .lock-title{margin-top:8px;font-size:15px}
+  .dots{margin:16px 0 4px}
+  .pad{margin-top:12px;gap:9px 14px}
+  .key{height:52px}
+  .lock-foot{margin-top:14px}
+  .self-entry{margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -473,6 +611,8 @@ nav.tabs{
     <button class="key ghost" data-k="ok" aria-label="확인"><svg class="sym"><use href="#i-arrow"/></svg></button>
   </div>
   <p class="lock-foot">이 리포트는 초대 코드를 받은 가게만 봅니다.<br>기기에서는 한 번 열면 다시 묻지 않습니다.</p>
+  <button class="self-entry" id="selfEntry" type="button"><svg class="sym" aria-hidden="true"><use href="#i-spark"/></svg><span>내 가게 셀프로 진단하기</span></button>
+  <button class="ver-chip lock-ver" id="lockVerChip" type="button">v9 · 업데이트 소식</button>
 </div>
 
 <!-- ───────── app ───────── -->
@@ -485,7 +625,11 @@ nav.tabs{
         <div class="brand-t" id="brandTitle">팩트 진단</div>
       </div>
     </div>
-    <button class="icon-btn" id="relock" aria-label="잠금"><svg class="sym" style="width:16px;height:16px"><use href="#i-lock"/></svg></button>
+    <div class="hdr-right">
+      <button class="ver-chip" id="hdrVerChip" type="button" aria-label="v9 업데이트 소식">v9 · 소식</button>
+      <button class="ver-chip self-switch" id="selfSwitch" type="button" aria-label="다른 가게로 바꾸기" hidden>다른 가게</button>
+      <button class="icon-btn" id="relock" aria-label="잠금"><svg class="sym" style="width:16px;height:16px"><use href="#i-lock"/></svg></button>
+    </div>
   </header>
 
   <main id="main">
@@ -503,6 +647,131 @@ nav.tabs{
   </nav>
 </div>
 
+
+<!-- ───────── v9 · 셀프 진단 모드 ───────── -->
+<div id="self" aria-hidden="true">
+  <div class="self-head">
+    <button class="self-back" id="selfBack" type="button" aria-label="뒤로"><svg class="sym"><use href="#i-chev"/></svg>뒤로</button>
+    <div class="self-h-txt">
+      <div class="self-k">AI PULSE · SELF CHECK</div>
+      <div class="self-t">내 피클과 함께 셀프 진단</div>
+    </div>
+  </div>
+  <div class="self-scroll" id="selfScroll">
+    <div class="self-steps" aria-hidden="true">
+      <div class="ss on" data-ss="1"><i>1</i><span>가게 정보</span></div>
+      <div class="ss" data-ss="2"><i>2</i><span>주문서 복사</span></div>
+      <div class="ss" data-ss="3"><i>3</i><span>결과 붙여넣기</span></div>
+    </div>
+
+    <div class="self-sec gold" id="selfSavedCard" hidden>
+      <div class="self-sec-h">
+        <div class="c-ico"><svg class="sym"><use href="#i-badge"/></svg></div>
+        <div class="self-sec-t">저장된 셀프 진단이 있어요</div>
+      </div>
+      <div class="self-sec-s" id="selfSavedInfo"></div>
+      <div class="self-saved-row">
+        <button class="self-btn" id="selfResumeBtn" type="button"><svg class="sym"><use href="#i-radar"/></svg><span>대시보드 이어보기</span></button>
+        <button class="self-btn ghost" id="selfNewBtn" type="button">새 가게로</button>
+      </div>
+    </div>
+
+    <section class="self-sec gold" id="selfFormCard">
+      <div class="self-sec-h">
+        <div class="c-ico"><svg class="sym"><use href="#i-store"/></svg></div>
+        <div class="self-sec-t">1 · 내 가게 정보</div>
+        <div class="c-no">STEP 1</div>
+      </div>
+      <div class="self-sec-s">가게명과 업종·지역만 적어도 시작할 수 있어요. 링크와 강점은 있으면 더 정확해집니다.</div>
+      <div class="field" id="fNameWrap">
+        <label for="sfName">가게명 <i>필수</i></label>
+        <input id="sfName" type="text" autocomplete="organization" placeholder="예: 담양 깊은실92" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="sfIndustry">업종</label>
+        <input id="sfIndustry" type="text" placeholder="예: 보컬 학원 · 요가원 · 카페 · 애견펜션" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="sfRegion">지역</label>
+        <input id="sfRegion" type="text" placeholder="예: 담양군 · 마포구 연남동" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="sfLinks">주요 링크·채널 <i>선택</i></label>
+        <textarea id="sfLinks" rows="2" placeholder="홈페이지, 네이버 플레이스, 인스타그램, 유튜브 등 (없으면 비워 두세요)"></textarea>
+      </div>
+      <div class="field">
+        <label for="sfStrength">핵심 강점 한 줄 <i>선택</i></label>
+        <input id="sfStrength" type="text" placeholder="예: 특허 받은 1:1 발성 코칭 19년" maxlength="120">
+      </div>
+      <div class="self-msg" id="selfFormMsg"></div>
+      <button class="self-btn" id="selfMakeBtn" type="button"><svg class="sym"><use href="#i-spark"/></svg><span>피클 진단 주문서 만들기</span></button>
+    </section>
+
+    <section class="self-sec" id="selfPromptCard" hidden>
+      <div class="self-sec-h">
+        <div class="c-ico"><svg class="sym"><use href="#i-llms"/></svg></div>
+        <div class="self-sec-t">2 · 피클 진단 주문서</div>
+        <div class="c-no">STEP 2</div>
+      </div>
+      <div class="self-sec-s">아래 주문서를 복사해서 평소 쓰는 <b>피클</b> 대화창에 그대로 붙여넣고 보내세요. 피클이 인터넷을 살펴보고 <b>JSON 결과</b>까지 돌려줍니다.</div>
+      <div class="self-prompt" id="selfPrompt"></div>
+      <button class="self-btn" id="selfCopyBtn" type="button"><svg class="sym"><use href="#i-copy"/></svg><span>주문서 원클릭 복사</span></button>
+    </section>
+
+    <section class="self-sec" id="selfApplyCard">
+      <div class="self-sec-h">
+        <div class="c-ico"><svg class="sym"><use href="#i-bot"/></svg></div>
+        <div class="self-sec-t">3 · 피클 결과 붙여넣기</div>
+        <div class="c-no">STEP 3</div>
+      </div>
+      <div class="self-sec-s">피클이 준 답변 <b>전체</b>를 그대로 붙여넣어도 되고, 맨 끝 <b>{ ... }</b> JSON 부분만 붙여넣어도 됩니다. 붙여넣고 <b>적용하기</b>를 누르면 나만의 4탭 대시보드가 열립니다.</div>
+      <div class="field">
+        <label for="selfJson">피클 결과 (JSON)</label>
+        <textarea id="selfJson" rows="6" placeholder='예: { "name": "내 가게", "score": 62, "axes": { "색인": 50, ... }, ... }'></textarea>
+      </div>
+      <div class="self-msg" id="selfApplyMsg"></div>
+      <button class="self-btn" id="selfApplyBtn" type="button"><svg class="sym"><use href="#i-radar"/></svg><span>적용하기 · 내 대시보드 열기</span></button>
+    </section>
+
+    <p class="self-foot">셀프 진단은 이 기기(브라우저)에만 저장됩니다 · 서버로 보내지 않아요</p>
+  </div>
+</div>
+
+<!-- ───────── v9 · 업데이트 안내 팝업 ───────── -->
+<div class="wn" id="whatsNew" aria-hidden="true">
+  <div class="wn-back" id="wnBack"></div>
+  <div class="wn-sheet" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
+    <div class="wn-grip"></div>
+    <div class="wn-head">
+      <div class="wn-kicker">AI PULSE · WHAT'S NEW</div>
+      <button class="wn-close" id="wnClose" type="button" aria-label="닫기"><svg class="sym"><use href="#i-x"/></svg></button>
+      <h2 class="wn-title" id="wnTitle"></h2>
+      <p class="wn-sub" id="wnSub"></p>
+    </div>
+    <div class="wn-body" id="wnBody"></div>
+    <div class="wn-foot">
+      <button class="wn-more" id="wnMore" type="button" aria-expanded="false"><svg class="sym"><use href="#i-list"/></svg><span id="wnMoreTxt">이전 버전 이력 보기</span></button>
+      <button class="wn-ok" id="wnOk" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ───────── v9 · 다른 가게로 확인 ───────── -->
+<div class="wn" id="selfConfirm" aria-hidden="true">
+  <div class="wn-back" id="scBack"></div>
+  <div class="wn-sheet" role="dialog" aria-modal="true" aria-labelledby="scTitle">
+    <div class="wn-grip"></div>
+    <div class="wn-head">
+      <div class="wn-kicker">AI PULSE · SELF MODE</div>
+      <h2 class="wn-title" id="scTitle">다른 가게로 바꿀까요?</h2>
+      <p class="wn-sub">이 기기에 저장된 셀프 진단을 지우고 잠금 화면으로 돌아갑니다. 다른 가게를 새로 진단할 수 있어요.</p>
+    </div>
+    <div class="wn-foot">
+      <button class="wn-more" id="scCancel" type="button">취소</button>
+      <button class="wn-ok" id="scOk" type="button">지우고 돌아가기</button>
+    </div>
+  </div>
+</div>
 
 <!-- ───────── icon symbols (mono, engraved) ───────── -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -547,6 +816,40 @@ nav.tabs{
      ══════════════════════════════════════════════════════════════ */
   var AXIS = ['색인','구조화','llms','질문','채널','신뢰'];
   var RADAR_LBL = ['검색 색인','구조화 데이터','llms.txt','질문형 페이지','외부 채널 통일','신뢰 근거'];
+
+  /* ───────── v9 · 버전 표시와 업데이트 이력 ───────── */
+  var APP_VERSION = 'v9';
+  var CHANGELOG = [
+    { v:'v9', date:'2026.12.19', title:'셀프 진단 모드 · 업데이트 안내 팝업', items:[
+      '<b>내 피클과 함께 셀프 진단</b> — 잠금 화면 아래 「내 가게 셀프로 진단하기」에서 가게 정보를 적고, 「피클 진단 주문서」를 복사해 내 피클에게 보내면 됩니다.',
+      '피클이 돌려준 답(JSON)을 붙여넣으면 <b>나만의 4탭 대시보드</b>(냉정 진단 · 경쟁사 · 로드맵 · AI 픽업)가 바로 열립니다.',
+      '앱을 켤 때마다 <b>이번 업데이트 안내</b>가 한 번 뜨고, 헤더와 잠금 화면의 <b>v9 · 업데이트 소식</b>으로 언제든 다시 볼 수 있어요.'
+    ]},
+    { v:'v8', date:'2026.12.19', title:'담양 깊은실92 추가', items:[
+      '<b>담양 깊은실92</b>(초대 코드 7392) — 애견동반 복층 독채 풀빌라 실측 30점 · 경쟁 5곳 · 로드맵 · AI 픽업 반영.'
+    ]},
+    { v:'v7', date:'2026.12.19', title:'연호 스튜디오 일일 점검', items:[
+      '연호 스튜디오 구글 리뷰 27→48 · 3플랫폼 누적 609+ 반영, 홈페이지 리뷰 표기 통일(12-18) · 12-19 재확인 문구.'
+    ]},
+    { v:'v6', date:'2026.12.18', title:'거제도 로겸요가 추가', items:[
+      '<b>로겸요가</b>(초대 코드 5273) — 거제·장승포 요가원 실측 30점 · 경쟁 5곳 반영.'
+    ]},
+    { v:'v5', date:'2026.12.18', title:'멀티 업체 초대 코드', items:[
+      '초대 코드 하나에 가게 하나 — 1378 연호 스튜디오 · 2468 괜찮타로 · 3579 배드보스 아트 플레이스.'
+    ]},
+    { v:'v4', date:'2026.12.17', title:'예상 효과 타임라인', items:[
+      '로드맵 탭에 <b>주차별 예상 효과 타임라인(추정)</b> 카드 추가.'
+    ]},
+    { v:'v3', date:'2026.12.17', title:'경쟁사 실측 점수 · 겹침 레이더', items:[
+      '경쟁사 6곳 실측 점수 배지 · 우리와 겹친 육각 레이더 · 6기준 미니 바.'
+    ]},
+    { v:'v2', date:'2026.12.17', title:'냉정 진단 첫 화면', items:[
+      '6축 육각 레이더 차트 · 완료하면 접히는 투두 · 피클 주문 복사.'
+    ]},
+    { v:'v1', date:'2026.12.17', title:'AI PULSE 첫 출시', items:[
+      '4탭(냉정 진단 · 경쟁사 · 로드맵 · AI 픽업) · 초대 코드 잠금 PWA.'
+    ]}
+  ];
 
   var CORE = [
     { ico:'i-crawl', t:'① 검색 색인 · 크롤링', sub:'robots.txt / sitemap.xml',
@@ -1402,7 +1705,7 @@ nav.tabs{
   /* ══════════════════════════════════════════════════════════════
      공용 조각
      ══════════════════════════════════════════════════════════════ */
-  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
   function rows(list, kind){
     var ico = kind === 'arrow' ? 'i-arrow' : (kind === 'x' ? 'i-x' : 'i-check');
@@ -1586,7 +1889,14 @@ nav.tabs{
   }
 
   function p2HTML(c){
-    var list = c.comp.list;
+    var list = c.comp.list || [];
+    if (!list.length){
+      return '<div class="eyebrow">02 · Competitors</div>'
+        + '<h1>' + c.comp.title + '</h1>'
+        + '<p class="lead">' + c.comp.lead + '</p>'
+        + '<div class="card gold"><div class="rows"><div class="row"><svg class="sym r"><use href="#i-alert"/></svg><div><b>경쟁사 정보가 아직 비어 있어요.</b> 피클에게 “같은 지역·업종 경쟁사 3~5곳을 찾아서 이름·위치·점수·강점·약점·우리 대응까지 조사해 줘”라고 다시 부탁한 뒤, 돌려받은 JSON을 셀프 모드에 다시 붙여넣어 주세요.</div></div></div></div>'
+        + '<div class="foot">' + (c.comp.foot || '') + '</div>';
+    }
     var arr = list.map(function(d){ return { d:d, t:cmAvg(d.s) }; });
     var ranked = arr.slice().sort(function(a, b){ return b.t - a.t; });
     var h = '<div class="eyebrow">02 · Competitors</div>'
@@ -1685,9 +1995,13 @@ nav.tabs{
       + '<h2><svg class="sym"><use href="#i-route"/></svg>주차별 로드맵</h2><div class="week">'+weeksHTML(c)+'</div>'
       + etaHTML(c)
       + '<div class="hr"></div>'
-      + '<div class="card"><div class="c-top"><div class="c-ico"><svg class="sym"><use href="#i-spark"/></svg></div>'
-        + '<div><div class="c-title">이 앱은 초대 코드별로 열립니다</div><div class="c-sub">가게 이름·지역·업종만 바꿔 같은 진단</div></div></div>'
-        + '<div class="c-body">초대 코드 하나에 <b>가게 하나</b>가 매핑됩니다. 새 가게는 실측 리포트 한 장을 코드에 연결하면 같은 4개 탭이 그 가게 데이터로 그대로 채워집니다.</div></div>'
+      + (c.selfMode
+        ? '<div class="card"><div class="c-top"><div class="c-ico"><svg class="sym"><use href="#i-user"/></svg></div>'
+          + '<div><div class="c-title">이 셀프 진단은 이 기기에만 저장됩니다</div><div class="c-sub">서버로 보내지 않아요 · 다른 가게는 헤더의 「다른 가게」</div></div></div>'
+          + '<div class="c-body">내 피클이 조사한 결과를 바탕으로 만든 <b>나만의 진단</b>입니다. 새 가게를 진단하려면 헤더의 <b>다른 가게</b> 버튼으로 저장된 내용을 지우고 잠금 화면으로 돌아가세요.</div></div>'
+        : '<div class="card"><div class="c-top"><div class="c-ico"><svg class="sym"><use href="#i-spark"/></svg></div>'
+          + '<div><div class="c-title">이 앱은 초대 코드별로 열립니다</div><div class="c-sub">가게 이름·지역·업종만 바꿔 같은 진단</div></div></div>'
+          + '<div class="c-body">초대 코드 하나에 <b>가게 하나</b>가 매핑됩니다. 새 가게는 실측 리포트 한 장을 코드에 연결하면 같은 4개 탭이 그 가게 데이터로 그대로 채워집니다.</div></div>')
       + '<div class="foot">'+c.road.foot+'</div>';
   }
 
@@ -1953,8 +2267,10 @@ nav.tabs{
     state.filter = 'all';
     state.doneOpen = false;
     state.done = loadDone(c);
-    brandTitle.textContent = c.name + ' · 팩트 진단';
-    document.title = c.name + ' · 팩트 진단 | AI PULSE';
+    var kindTxt = c.selfMode ? ' · 셀프 진단' : ' · 팩트 진단';
+    brandTitle.textContent = c.name + kindTxt;
+    document.title = c.name + kindTxt + ' | AI PULSE';
+    if (selfSwitchBtn) selfSwitchBtn.hidden = !c.selfMode;
     p1.innerHTML = p1HTML(c);
     p2.innerHTML = p2HTML(c);
     p3.innerHTML = p3HTML(c);
@@ -2061,6 +2377,738 @@ nav.tabs{
   }
 
   /* ══════════════════════════════════════════════════════════════
+     v9 · 업데이트 안내 팝업 (What's New)
+     ══════════════════════════════════════════════════════════════ */
+  var SEEN_KEY = 'ai_pulse_seen_version';
+  var SELF_KEY = 'aipulse.self.v1';
+  var D = new Date();
+  var TODAY = D.getFullYear() + '-' + ('0' + (D.getMonth() + 1)).slice(-2) + '-' + ('0' + D.getDate()).slice(-2);
+
+  var wnEl = document.getElementById('whatsNew');
+  var wnTitle = document.getElementById('wnTitle');
+  var wnSub = document.getElementById('wnSub');
+  var wnBody = document.getElementById('wnBody');
+  var wnMore = document.getElementById('wnMore');
+  var wnMoreTxt = document.getElementById('wnMoreTxt');
+
+  function versionBlockHTML(v, isCur){
+    var its = '';
+    for (var i = 0; i < v.items.length; i++){
+      its += '<li><svg class="sym"><use href="#' + (isCur ? 'i-spark' : 'i-check') + '"/></svg><div>' + v.items[i] + '</div></li>';
+    }
+    return '<div class="wn-ver' + (isCur ? ' cur' : '') + '">'
+      + '<div class="wn-vtop"><span class="wn-tag' + (isCur ? '' : ' old') + '">' + v.v + (isCur ? ' · NEW' : '') + '</span>'
+      + '<span class="wn-vtitle">' + v.title + '</span><span class="wn-vdate">' + v.date + '</span></div>'
+      + '<ul class="wn-list">' + its + '</ul></div>';
+  }
+
+  function renderWhatsNew(){
+    var cur = CHANGELOG[0], prev = '';
+    for (var i = 1; i < CHANGELOG.length; i++) prev += versionBlockHTML(CHANGELOG[i], false);
+    wnTitle.textContent = '✨ ' + APP_VERSION + ' 업데이트 안내';
+    wnSub.textContent = cur.date + ' · 이번에 새로워진 내용을 먼저 보여 드려요';
+    wnBody.innerHTML = versionBlockHTML(cur, true) + '<div class="wn-prev" id="wnPrev">' + prev + '</div>';
+    wnMore.setAttribute('aria-expanded', 'false');
+    wnMoreTxt.textContent = '이전 버전 이력 보기';
+  }
+
+  function showWhatsNew(){
+    renderWhatsNew();
+    wnEl.classList.add('on');
+    wnEl.setAttribute('aria-hidden', 'false');
+    var ok = document.getElementById('wnOk');
+    if (ok) setTimeout(function(){ try { ok.focus({ preventScroll: true }); } catch(e){} }, 80);
+  }
+
+  function hideWhatsNew(){
+    if (!wnEl.classList.contains('on')) return;
+    wnEl.classList.remove('on');
+    wnEl.setAttribute('aria-hidden', 'true');
+    try { localStorage.setItem(SEEN_KEY, APP_VERSION); } catch(e){}
+  }
+
+  wnMore.addEventListener('click', function(){
+    var pv = document.getElementById('wnPrev');
+    if (!pv) return;
+    var open = pv.classList.toggle('open');
+    wnMore.setAttribute('aria-expanded', open ? 'true' : 'false');
+    wnMoreTxt.textContent = open ? '이전 버전 이력 접기' : '이전 버전 이력 보기';
+    if (open && pv.scrollIntoView) { try { pv.scrollIntoView({ behavior:'smooth', block:'nearest' }); } catch(e){} }
+  });
+  document.getElementById('wnOk').addEventListener('click', hideWhatsNew);
+  document.getElementById('wnClose').addEventListener('click', hideWhatsNew);
+  document.getElementById('wnBack').addEventListener('click', hideWhatsNew);
+  document.getElementById('lockVerChip').addEventListener('click', showWhatsNew);
+  document.getElementById('hdrVerChip').addEventListener('click', showWhatsNew);
+
+  /* ══════════════════════════════════════════════════════════════
+     v9 · 셀프 진단 모드 — 내 피클과 함께
+     ══════════════════════════════════════════════════════════════ */
+  var selfEl = document.getElementById('self');
+  var selfScroll = document.getElementById('selfScroll');
+  var sfName = document.getElementById('sfName');
+  var sfIndustry = document.getElementById('sfIndustry');
+  var sfRegion = document.getElementById('sfRegion');
+  var sfLinks = document.getElementById('sfLinks');
+  var sfStrength = document.getElementById('sfStrength');
+  var selfPromptCard = document.getElementById('selfPromptCard');
+  var selfPromptBox = document.getElementById('selfPrompt');
+  var selfFormMsg = document.getElementById('selfFormMsg');
+  var selfApplyMsg = document.getElementById('selfApplyMsg');
+  var selfJson = document.getElementById('selfJson');
+  var selfSavedCard = document.getElementById('selfSavedCard');
+  var selfSavedInfo = document.getElementById('selfSavedInfo');
+  var selfEntry = document.getElementById('selfEntry');
+  var selfSwitchBtn = document.getElementById('selfSwitch');
+  var selfConfirmEl = document.getElementById('selfConfirm');
+  var lastPrompt = '';
+
+  var SELF_JSON_TEMPLATE = {
+    name: '가게 이름',
+    region: '지역',
+    industry: '업종',
+    score: 0,
+    summary: '냉정한 한두 문장 진단',
+    axes: { '색인': 0, '구조화': 0, 'llms': 0, '질문': 0, '채널': 0, '신뢰': 0 },
+    axis_notes: { '색인': '근거 한 줄', '구조화': '', 'llms': '', '질문': '', '채널': '', '신뢰': '' },
+    strengths: ['이미 잘하고 있는 점'],
+    weaknesses: ['채널 불일치·빈틈'],
+    competitors: [
+      { name: '경쟁사 이름', region: '위치', score: 0, axes: [0,0,0,0,0,0],
+        strength: '어떻게 잡히는지', price: '가격', weakness: '우리와 비교', action: '우리 대응', evidence: '확인한 근거' }
+    ],
+    unique: ['우리만 말할 수 있는 것'],
+    prep: ['그래서 준비할 것'],
+    todos: [
+      { task: '할 일', who: 'self', detail: '설명' },
+      { task: '할 일', who: 'ai', detail: '설명', prompt: '피클에게 붙여넣을 주문 문장' }
+    ],
+    weeks: [ { title: '이번 주', period: '날짜 범위', items: ['할 일'] } ],
+    eta: {
+      summary: '지금 0점 → 2~3개월 뒤 0점대',
+      cols: [['0','지금','now'], ['0','1~2주 차','g1'], ['0','3~4주 차','g2'], ['0','2~3개월','g3']],
+      steps: [ { week: '1~2주 차', date: '날짜', score: '0점대', items: ['변화'] } ]
+    },
+    pickup: {
+      question: '손님이 AI에게 물을 질문 한 문장',
+      now: '지금 AI에게 물으면 어떤 답이 나오는지',
+      why: '왜 우리가 빠지는지',
+      fix: '고친 뒤 어떻게 되는지',
+      lead: 'AI 픽업 설명 첫 문단',
+      states: [['alert','색인 상태'], ['alert','구조화 상태'], ['alert','llms 상태'], ['alert','질문 상태'], ['alert','채널 상태'], ['alert','신뢰 상태']],
+      summary: '정리 한 문장'
+    }
+  };
+
+  function showSelfMsg(el, text, ok){
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add('on');
+    el.classList.toggle('ok', !!ok);
+  }
+  function hideSelfMsg(el){ if (el) el.classList.remove('on', 'ok'); }
+
+  function setSelfStep(n){
+    Array.prototype.forEach.call(document.querySelectorAll('.ss'), function(el){
+      var i = +el.getAttribute('data-ss');
+      el.classList.toggle('on', i === n);
+      el.classList.toggle('done', i < n);
+    });
+  }
+
+  function openSelf(){
+    var saved = CLIENTS.self;
+    if (saved){
+      selfSavedCard.hidden = false;
+      selfSavedInfo.innerHTML = '<b>' + esc(saved.name) + '</b> · 종합 <b>' + saved.score + '점</b><br>이 기기에 저장된 셀프 진단이 있어요. 이어서 보거나, 아래에서 새 가게를 진단할 수 있어요.';
+    } else {
+      selfSavedCard.hidden = true;
+    }
+    selfEl.classList.add('on');
+    selfEl.setAttribute('aria-hidden', 'false');
+    selfScroll.scrollTop = 0;
+  }
+
+  function closeSelf(){
+    selfEl.classList.remove('on');
+    selfEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function selfFormData(){
+    return {
+      name: (sfName.value || '').trim(),
+      industry: (sfIndustry.value || '').trim(),
+      region: (sfRegion.value || '').trim(),
+      links: (sfLinks.value || '').trim(),
+      strength: (sfStrength.value || '').trim()
+    };
+  }
+
+  function buildSelfPrompt(f){
+    var L = [];
+    L.push('내 가게가 AI 검색(챗GPT · 제미나이 · 클로드 등)에 얼마나 잘 노출되는지, 내 피클과 함께 냉정하게 진단해 줘.');
+    L.push('');
+    L.push('[내 가게]');
+    L.push('- 가게명: ' + (f.name || '미입력'));
+    L.push('- 업종: ' + (f.industry || '미입력'));
+    L.push('- 지역: ' + (f.region || '미입력'));
+    L.push('- 주요 링크·채널: ' + (f.links || '미입력'));
+    L.push('- 핵심 강점: ' + (f.strength || '미입력'));
+    L.push('');
+    L.push('[부탁할 일]');
+    L.push('인터넷 검색과 공개 페이지(홈페이지 · 네이버 플레이스 · 인스타그램 · 구글 지도 · 블로그 · 예약 플랫폼 등)를 실제로 확인해서 아래를 조사해 줘. 추측은 추측이라고 표시하고, 확인한 사실만 점수에 반영해 줘.');
+    L.push('');
+    L.push('1) 다음 6가지 기준을 각각 0~100점으로 매기고, 왜 그 점수인지 한 줄 근거를 적어 줘.');
+    L.push('   - 색인: 검색엔진에 우리 가게 페이지가 잘 잡히는가');
+    L.push('   - 구조화: 주소·영업시간·가격·자주 묻는 질문이 기계가 읽는 표(JSON-LD)로 있는가');
+    L.push('   - llms: llms.txt처럼 AI가 먼저 읽는 요약 문서가 있는가');
+    L.push('   - 질문: 손님이 실제로 묻는 문장 그대로 쓴 페이지나 글이 있는가');
+    L.push('   - 채널: 홈페이지·네이버 플레이스·인스타·구글 등에 상호·주소·전화·영업시간·가격이 똑같이 적혀 있는가 — 채널마다 다른 정보(채널 불일치)가 있으면 꼭 짚어 줘');
+    L.push('   - 신뢰: 리뷰·수상·경력·사진 같은 증거가 여러 곳에서 같은 내용으로 보이는가');
+    L.push('   → 종합 점수(score)는 6개 점수의 평균을 정수로.');
+    L.push('');
+    L.push('2) 이미 잘하고 있는 점(강점) 3개 이상.');
+    L.push('3) AI가 우리를 추천하지 못하게 막는 빈틈(약점) 3개 이상 — 채널마다 다른 정보가 있으면 구체적으로.');
+    L.push('4) 같은 지역·업종 경쟁사 3~5곳을 실제로 찾아 조사해서: 이름, 위치, 6축 점수, 어떻게 잡히는지(강점), 가격, 우리와 비교한 약점, 우리가 맞설 방법, 확인한 근거. 경쟁사가 우리보다 높은지 낮은지도 함께.');
+    L.push('5) 이번 주부터 할 일 체크리스트 5~8개 — 사장님이 직접 할 일(who는 "self")과 피클에게 부탁할 일(who는 "ai")로 나눠서. AI에게 부탁할 일에는 내가 그대로 붙여넣을 수 있는 주문 문장(prompt)도 함께.');
+    L.push('6) 그 일을 하면 1~2주 뒤, 3~4주 뒤, 2~3개월 뒤 점수가 어떻게 오를지 추정.');
+    L.push('7) "지역 + 업종 + 추천해줘"라고 손님이 AI에게 물으면 지금 어떤 답이 나오는지와, 고친 뒤 어떻게 달라지는지.');
+    L.push('');
+    L.push('[답변 형식 — 꼭 지켜 줘]');
+    L.push('조사한 내용을 아래 JSON 형식 하나로 정리해서, 답변 맨 마지막에 ```json 코드블록으로 꼭 붙여 줘. 점수는 0~100 정수, 모르는 값은 null로 두면 돼.');
+    L.push('```json');
+    L.push(JSON.stringify(SELF_JSON_TEMPLATE, null, 2));
+    L.push('```');
+    return L.join('\n');
+  }
+
+  function copyPlainText(text, btn, labelEl, idleLabel){
+    function finish(ok){
+      btn.classList.toggle('copied', ok);
+      btn.classList.toggle('fail', !ok);
+      labelEl.textContent = ok ? '복사됨 ✓' : '복사 실패 · 길게 눌러 선택';
+      if (btn._t) clearTimeout(btn._t);
+      btn._t = setTimeout(function(){
+        if (!btn.isConnected) return;
+        btn.classList.remove('copied', 'fail');
+        labelEl.textContent = idleLabel;
+      }, ok ? 1800 : 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ finish(true); }, function(){ finish(copyFallback(text)); });
+    } else {
+      finish(copyFallback(text));
+    }
+  }
+
+  function tryParseJson(s){
+    try { return JSON.parse(s); } catch(e){}
+    try { return JSON.parse(String(s).replace(/,\s*([}\]])/g, '$1')); } catch(e){}
+    return null;
+  }
+
+  function extractJson(text){
+    var t = String(text || '').trim();
+    if (!t) return null;
+    if (t.charCodeAt(0) === 0xFEFF) t = t.slice(1);
+    var v = tryParseJson(t);
+    if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+    var re = /```[a-zA-Z]*\s*\n?([\s\S]*?)```/g, m;
+    while ((m = re.exec(t))){
+      var body = (m[1] || '').trim();
+      if (body && body.charAt(0) === '{'){
+        v = tryParseJson(body);
+        if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+      }
+    }
+    var a = t.indexOf('{'), b = t.lastIndexOf('}');
+    if (a >= 0 && b > a){
+      v = tryParseJson(t.slice(a, b + 1));
+      if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+    }
+    return null;
+  }
+
+  var AXIS_ALIASES = [
+    ['색인', 'index', 'crawl', '검색색인', '검색 색인'],
+    ['구조화', 'schema', 'structured', 'jsonld', 'json-ld', '구조화데이터', '구조화 데이터'],
+    ['llms', 'llm', 'llms.txt', 'lmstxt'],
+    ['질문', 'qa', 'question', '질문형', '질문형페이지', '질문형 페이지'],
+    ['채널', 'channel', 'nap', '외부채널', '외부 채널', '채널통일'],
+    ['신뢰', 'trust', '신뢰근거', '신뢰 근거', '신뢰도']
+  ];
+
+  function normKey(s){ return String(s == null ? '' : s).toLowerCase().replace(/[\s_.\-]/g, ''); }
+
+  function toNum(v, def){
+    if (typeof v === 'number' && isFinite(v)) return v;
+    if (typeof v === 'string'){
+      var m = v.match(/-?\d+(\.\d+)?/);
+      if (m){ var n = parseFloat(m[0]); if (isFinite(n)) return n; }
+    }
+    if (v && typeof v === 'object' && v.v != null) return toNum(v.v, def);
+    return def;
+  }
+  function clampScore(v, def){
+    var n = toNum(v, NaN);
+    if (!isFinite(n)) return def;
+    return Math.max(0, Math.min(100, Math.round(n)));
+  }
+  function toStr(v){
+    if (v == null) return '';
+    if (typeof v === 'string') return v.trim();
+    if (typeof v === 'number') return String(v);
+    if (Array.isArray(v)) return v.map(toStr).filter(Boolean).join(' · ');
+    if (typeof v === 'object'){
+      var parts = [];
+      ['title','task','name','text','detail','meta','description'].forEach(function(k){ if (v[k] != null) parts.push(toStr(v[k])); });
+      if (parts.length) return parts.join(' — ');
+      return toStr(v.value);
+    }
+    return String(v);
+  }
+  function toTextList(v){
+    if (v == null) return [];
+    if (Array.isArray(v)) return v.map(toStr).filter(Boolean);
+    var s = toStr(v);
+    return s ? [s] : [];
+  }
+  function rich(s){
+    return esc(String(s == null ? '' : s))
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\n+/g, '<br>');
+  }
+
+  function pickAxes(rawAxes, rawNotes){
+    var vals = [null, null, null, null, null, null];
+    var notes = ['', '', '', '', '', ''];
+    function setVal(i, v){
+      if (v == null) return;
+      if (typeof v === 'object' && !Array.isArray(v)){
+        if (v.v != null || v.score != null || v.value != null){
+          vals[i] = clampScore(v.v != null ? v.v : (v.score != null ? v.score : v.value), 0);
+          if (v.note || v.reason || v.why || v.근거) notes[i] = toStr(v.note || v.reason || v.why || v.근거);
+        }
+        return;
+      }
+      vals[i] = clampScore(v, 0);
+    }
+    var i, j;
+    if (Array.isArray(rawAxes)){
+      for (i = 0; i < 6; i++) if (i < rawAxes.length) setVal(i, rawAxes[i]);
+    } else if (rawAxes && typeof rawAxes === 'object'){
+      var map = {};
+      Object.keys(rawAxes).forEach(function(k){ map[normKey(k)] = rawAxes[k]; });
+      for (i = 0; i < 6; i++){
+        for (j = 0; j < AXIS_ALIASES[i].length; j++){
+          var nk = normKey(AXIS_ALIASES[i][j]);
+          if (Object.prototype.hasOwnProperty.call(map, nk)){ setVal(i, map[nk]); break; }
+        }
+      }
+    }
+    if (rawNotes){
+      if (Array.isArray(rawNotes)){
+        for (i = 0; i < 6 && i < rawNotes.length; i++) if (!notes[i]) notes[i] = toStr(rawNotes[i]);
+      } else if (typeof rawNotes === 'object'){
+        var nm = {};
+        Object.keys(rawNotes).forEach(function(k){ nm[normKey(k)] = rawNotes[k]; });
+        for (i = 0; i < 6; i++){
+          if (notes[i]) continue;
+          for (j = 0; j < AXIS_ALIASES[i].length; j++){
+            var nk2 = normKey(AXIS_ALIASES[i][j]);
+            if (Object.prototype.hasOwnProperty.call(nm, nk2)){ notes[i] = toStr(nm[nk2]); break; }
+          }
+        }
+      }
+    }
+    return { vals: vals, notes: notes };
+  }
+
+  function autoBadge(score){
+    if (score >= 80) return 'AI 발견 상위권';
+    if (score >= 65) return '발견의 문턱';
+    if (score >= 50) return '기초 체력 보강';
+    if (score >= 35) return '문서 부족 · 발견 약함';
+    return '문서 이전 · 발견 안 됨';
+  }
+
+  function normalizeSelfResult(input, form){
+    var raw = input;
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('not object');
+    if (raw.axes == null && raw.score == null && raw.가게명 == null && raw.name == null){
+      var ks = Object.keys(raw);
+      for (var ki = 0; ki < ks.length; ki++){
+        var cand = raw[ks[ki]];
+        if (cand && typeof cand === 'object' && !Array.isArray(cand) && (cand.axes != null || cand.scores != null || cand.score != null || cand.name != null)){
+          raw = cand; break;
+        }
+      }
+    }
+    var f = form || {};
+    var i;
+    var name = toStr(raw.name || raw.가게명 || raw.상호 || raw.shop || raw.store || f.name) || '내 가게';
+    var region = toStr(raw.region || raw.지역 || raw.location || raw.area || f.region);
+    var industry = toStr(raw.industry || raw.업종 || raw.category || raw.분야 || f.industry);
+    var strength = toStr(raw.strength || raw.핵심강점 || f.strength);
+
+    var axInput = raw.axes != null ? raw.axes : (raw.axis != null ? raw.axis : (raw.scores != null ? raw.scores : (raw.axis_scores != null ? raw.axis_scores : (raw.점수 != null ? raw.점수 : raw['6축']))));
+    var axNotes = raw.axis_notes != null ? raw.axis_notes : (raw.axisNotes != null ? raw.axisNotes : raw.notes);
+    var ax = pickAxes(axInput, axNotes);
+    var anyAxis = false;
+    for (i = 0; i < 6; i++) if (ax.vals[i] != null) anyAxis = true;
+    var axVals = [];
+    for (i = 0; i < 6; i++) axVals.push(ax.vals[i] == null ? 0 : ax.vals[i]);
+
+    var score = clampScore(raw.score != null ? raw.score : (raw.total != null ? raw.total : raw.종합), NaN);
+    if (!isFinite(score)){
+      if (anyAxis) score = Math.round(axVals.reduce(function(a, b){ return a + b; }, 0) / 6);
+      else score = 0;
+    }
+    if (!anyAxis){
+      for (i = 0; i < 6; i++) axVals[i] = score;
+    }
+    var notes = [];
+    for (i = 0; i < 6; i++){
+      if (!anyAxis) notes.push('· 세부 점수 없음 · 종합 점수로 표시');
+      else {
+        var nt = ax.notes[i] ? ax.notes[i].replace(/^[·\-\s]+/, '') : '';
+        notes.push('· ' + (nt || '근거 미제공'));
+      }
+    }
+
+    var wins = toTextList(raw.strengths || raw.wins || raw.강점 || raw.strong_points);
+    if (!wins.length && strength) wins.push(strength);
+    if (!wins.length) wins.push('피클 답변에 강점이 없었어요. 피클에게 “잘하고 있는 점 3가지”를 다시 물어보면 채워집니다.');
+    var gaps = toTextList(raw.weaknesses || raw.gaps || raw.약점 || raw.weak_points);
+    if (!gaps.length) gaps.push('피클 답변에 약점이 없었어요. 피클에게 “AI가 우리를 추천하지 못하는 이유 3가지”를 다시 물어보면 채워집니다.');
+
+    /* 경쟁사 */
+    var compsRaw = raw.competitors || raw.competitor || raw.경쟁사 || raw.rivals || [];
+    if (!Array.isArray(compsRaw)) compsRaw = compsRaw ? [compsRaw] : [];
+    var comps = [];
+    for (i = 0; i < compsRaw.length && i < 8; i++){
+      var co = compsRaw[i] || {};
+      if (typeof co === 'string') co = { name: co };
+      var cn = toStr(co.name || co.n || co.이름 || co.상호) || ('경쟁사 ' + (i + 1));
+      var caxesRaw = co.axes != null ? co.axes : (co.s != null ? co.s : (co.scores != null ? co.scores : null));
+      var ca = pickAxes(caxesRaw, null);
+      var cAny = false, ci;
+      for (ci = 0; ci < 6; ci++) if (ca.vals[ci] != null) cAny = true;
+      var cscore = clampScore(co.score != null ? co.score : (co.점수 != null ? co.점수 : (cAny ? ca.vals.reduce(function(a, b){ return a + b; }, 0) / 6 : 0)), 0);
+      var cs = [];
+      for (ci = 0; ci < 6; ci++) cs.push(cAny ? (ca.vals[ci] == null ? cscore : ca.vals[ci]) : cscore);
+      var diff = cscore - score;
+      var cShort = toStr(co.short || co.약칭) || (cn.length > 8 ? cn.slice(0, 8) : cn);
+      var ctags = [[cscore + '점', ''], [diff > 0 ? '우리보다 ▲ ' + diff : (diff < 0 ? '우리보다 ▼ ' + Math.abs(diff) : '우리와 동점'), diff > 0 ? 'warn' : (diff < 0 ? 'ok' : '')]];
+      if (toStr(co.price || co.가격)) ctags.push(['가격 공개', '']);
+      comps.push({
+        n: rich(cn), short: rich(cShort),
+        loc: rich(toStr(co.region || co.loc || co.위치 || co.location) || region || '위치 미상'),
+        tags: ctags,
+        jab: rich(toStr(co.strength || co.jab || co.강점 || co.잡히는법) || '피클 답변에 설명이 없었어요.'),
+        price: rich(toStr(co.price || co.가격) || '가격 정보 없음'),
+        vs: rich(toStr(co.weakness || co.vs || co.비교 || co.약점) || '비교 정보 없음'),
+        answer: rich(toStr(co.action || co.answer || co.대응 || co.대처) || '피클에게 대응 방법을 다시 물어보세요.'),
+        s: cs,
+        ev: rich(toStr(co.evidence || co.ev || co.근거) || '근거 미제공 — 피클에게 확인한 근거를 다시 물어보세요.')
+      });
+    }
+    var compTitle = comps.length
+      ? (region ? rich(region) + ' <em>' + comps.length + '곳은 이렇게</em><br>잡히고 있다' : '경쟁 <em>' + comps.length + '곳은 이렇게</em><br>잡히고 있다')
+      : '경쟁사는 <em>아직 비어 있어요</em>';
+    var compSum;
+    if (comps.length){
+      var avg = Math.round(comps.reduce(function(a, c){ return a + cmAvg(c.s); }, 0) / comps.length);
+      var cmpTxt = score > avg ? '우리가 평균보다 <b>' + (score - avg) + '점</b> 위' : (score < avg ? '우리가 평균보다 <b>' + (avg - score) + '점</b> 아래' : '우리와 평균이 같음');
+      compSum = '같은 6기준으로 ' + comps.length + '곳과 비교 — 평균 <b>' + avg + '점</b>. ' + cmpTxt + '.';
+    } else {
+      compSum = '경쟁사 정보가 아직 비어 있어요. 피클에게 다시 물어보면 채워집니다.';
+    }
+
+    var onlyRaw = raw.unique || raw.only || raw.우리만 || null;
+    var only = [];
+    if (Array.isArray(onlyRaw)){
+      onlyRaw.forEach(function(u){ var uu = toStr(u); if (uu) only.push([rich(uu), '']); });
+    } else if (typeof onlyRaw === 'string' && onlyRaw.trim()){
+      only.push([rich(onlyRaw), '']);
+    }
+    if (!only.length){
+      toTextList(raw.strengths || raw.wins || raw.강점).slice(0, 6).forEach(function(u){ only.push([rich(u), '']); });
+    }
+    if (only.length) only[0][1] = 'gold';
+    if (!only.length) only.push(['피클에게 우리만의 강점을 다시 물어보세요', '']);
+
+    var prep = toTextList(raw.prep || raw.prepare || raw.준비 || raw.준비할것).map(rich);
+    if (!prep.length) prep = toTextList(raw.weaknesses || raw.gaps || raw.약점).slice(0, 3).map(rich);
+    if (!prep.length) prep.push(rich('피클에게 “그래서 준비할 것 3가지”를 다시 물어보세요.'));
+
+    /* 할 일 */
+    var todosRaw = raw.todos || raw.checklist || raw.tasks || raw.할일 || raw.체크리스트 || [];
+    if (!Array.isArray(todosRaw)) todosRaw = todosRaw ? [todosRaw] : [];
+    var todos = [];
+    for (i = 0; i < todosRaw.length; i++){
+      var t = todosRaw[i] || {};
+      if (typeof t === 'string') t = { task: t };
+      var title = toStr(t.task || t.title || t.할일 || t.text || t.name);
+      if (!title) continue;
+      var who = toStr(t.who || t.kind || t.owner || t.담당 || '').toLowerCase();
+      var promptTxt = toStr(t.prompt || t.주문 || t.주문서 || t.주문문장 || '');
+      var metaTxt = toStr(t.detail || t.meta || t.설명 || t.description || '');
+      var isSelf = /self|직접|사장|내가|owner|me\b/.test(who);
+      var kind = (!isSelf && (/ai|피클|pickle|비서|claude|chatgpt|gpt/.test(who) || promptTxt)) ? 'ai' : 'self';
+      if (kind === 'ai' && !promptTxt){
+        promptTxt = '“' + title + '”을(를) ' + name + (region ? ' (' + region + ')' : '') + ' 기준으로 해 줘.' + (metaTxt ? ' ' + metaTxt : '');
+      }
+      todos.push({ id: 't' + (todos.length + 1), kind: kind, title: title, meta: metaTxt || (kind === 'ai' ? '피클에게 부탁할 일' : '직접 할 일'), prompt: promptTxt });
+    }
+    var todoFallback = false;
+    if (!todos.length){
+      todoFallback = true;
+      todos = [
+        { id:'t1', kind:'self', title:'가게 이름·주소·전화·영업시간을 모든 채널에 똑같이 맞추기', meta:'홈페이지·네이버 플레이스·인스타·구글 지도에 적힌 상호·주소·전화·영업시간을 한 글자도 다르지 않게 통일하세요.' },
+        { id:'t2', kind:'ai', title:'질문형 블로그 글 1편 초안 쓰기', meta:'손님이 AI에게 물을 법한 질문 문장 그대로, 답부터.', prompt: name + (region ? ' (' + region + ')' : '') + ' 블로그에 올릴 질문형 글 1편의 제목 3안과 첫 문단 초안을 써 줘. 손님이 실제로 말하는 질문 문장 그대로, 답부터. 가격·위치·강점은 뒤에. 올리기 전에 나한테 먼저 보여 줘.' },
+        { id:'t3', kind:'ai', title:'AI가 읽을 가게 요약(llms.txt) 한 장 쓰기', meta:'AI가 먼저 읽는 한 장 요약.', prompt: name + '의 llms.txt를 써 줘. 가게 소개·위치·영업시간·가격·대표 서비스·자주 묻는 질문과 답을 한 장에 담고, 확정 안 된 값은 [확인 필요]로 표시해 줘.' }
+      ];
+    }
+
+    /* 주차별 로드맵 */
+    var weeksRaw = raw.weeks || raw.roadmap || raw.로드맵 || [];
+    if (!Array.isArray(weeksRaw)) weeksRaw = [];
+    var weeks = [];
+    for (i = 0; i < weeksRaw.length; i++){
+      var w = weeksRaw[i] || {};
+      if (typeof w === 'string') w = { title: w, items: [] };
+      var wItems = toTextList(w.items || w.할일 || w.list).map(rich);
+      if (!wItems.length) continue;
+      weeks.push({ t: rich(toStr(w.title || w.t || w.기간 || w.week) || ('STEP ' + (weeks.length + 1))), d: rich(toStr(w.period || w.d || w.날짜 || w.date) || ''), now: false, items: wItems });
+    }
+    if (!weeks.length){
+      var tw = todos.slice(0, 3).map(function(x){ return '<b>' + esc(x.title) + '</b>' + (x.meta ? ' — ' + esc(x.meta) : ''); });
+      var nw = todos.slice(3, 6).map(function(x){ return '<b>' + esc(x.title) + '</b>' + (x.meta ? ' — ' + esc(x.meta) : ''); });
+      weeks = [
+        { t:'이번 주', d:'지금부터', now:true, items: tw.length ? tw : ['피클에게 주차별 로드맵을 다시 물어보세요.'] },
+        { t:'2 – 4주차', d:'다음 3~4주', now:false, items: nw.length ? nw : ['피클에게 재진단을 받아 점수 변화를 확인하세요.'] },
+        { t:'다음 달', d:'2~3개월', now:false, items: ['채널 표기를 한 값으로 유지하고, 질문형 글을 꾸준히 쌓으세요.'] }
+      ];
+    }
+    if (weeks.length) weeks[0].now = true;
+
+    /* 예상 효과 타임라인 */
+    var etaRaw = raw.eta || raw.timeline || raw.타임라인 || {};
+    if (typeof etaRaw !== 'object' || Array.isArray(etaRaw)) etaRaw = {};
+    var etaCols = [];
+    if (Array.isArray(etaRaw.cols)){
+      etaRaw.cols.forEach(function(c){
+        if (Array.isArray(c) && c.length >= 2){
+          var cls = (c[2] === 'now' || c[2] === 'g1' || c[2] === 'g2' || c[2] === 'g3') ? c[2] : (etaCols.length === 0 ? 'now' : 'g' + Math.min(3, etaCols.length));
+          etaCols.push([esc(toStr(c[0])), esc(toStr(c[1])), cls]);
+        }
+      });
+    }
+    if (etaCols.length < 2){
+      var s1 = Math.min(100, score + 8), s2 = Math.min(100, score + 15), s3 = Math.min(100, score + 22);
+      etaCols = [[String(score), '지금', 'now'], [s1 + '대', '1~2주 차', 'g1'], [s2 + '대', '3~4주 차', 'g2'], [s3 + '+', '2~3개월', 'g3']];
+    }
+    var etaSteps = [];
+    if (Array.isArray(etaRaw.steps)){
+      etaRaw.steps.forEach(function(st){
+        if (!st) return;
+        if (typeof st === 'string') st = { w: st, items: [] };
+        var sits = toTextList(st.items || st.할일 || st.list).map(rich);
+        if (!sits.length) return;
+        etaSteps.push({ w: rich(toStr(st.week || st.w || st.기간) || ('STEP ' + (etaSteps.length + 1))), d: rich(toStr(st.date || st.d || st.날짜) || ''), sc: rich(toStr(st.score || st.sc || st.점수) || '변화'), items: sits });
+      });
+    }
+    if (!etaSteps.length){
+      etaSteps.push({ w:'1~2주 차', d:'지금부터', sc:'첫 변화', items:['피클에게 받은 할 일을 위에서부터 하나씩 실행 — 특히 <b>채널 표기 통일</b>과 <b>질문형 글</b>이 먼저 점수를 올립니다.'] });
+    }
+    var etaSub = toStr(etaRaw.summary || etaRaw.sub) ? rich(toStr(etaRaw.summary || etaRaw.sub))
+      : ('지금 <b>' + score + '점</b> → 2~3개월 뒤 <b>' + Math.min(100, score + 20) + '점대</b> · 진단 탭과 같은 6기준·같은 무게');
+    var etaNote = toStr(etaRaw.note) ? rich(toStr(etaRaw.note))
+      : '※ 아래 시기는 피클이 추정한 값이며, 실제 순위·점수는 검색엔진 반영 속도에 따라 달라질 수 있습니다.';
+
+    /* AI 픽업 */
+    var pRaw = raw.pickup || raw.ai_pickup || raw.픽업 || {};
+    if (typeof pRaw !== 'object' || Array.isArray(pRaw)) pRaw = {};
+    var weakIdx = [0,1,2,3,4,5].sort(function(a, b){ return axVals[a] - axVals[b]; });
+    var weakNames = weakIdx.slice(0, 2).map(function(k){ return RADAR_LBL[k]; });
+    var qBase = (region ? region + ' ' : '') + (industry || '가게');
+    var pLead = toStr(pRaw.lead) ? rich(toStr(pRaw.lead))
+      : rich('"' + qBase + ' 추천해줘"라고 물은 손님은 검색 목록을 훑지 않습니다. AI가 이미 고른 두세 곳 중에서 고릅니다. 그 후보에 드는 조건은 딱 여섯 가지입니다.');
+    var aiPick = null;
+    if (toStr(pRaw.question || pRaw.now || pRaw.why || pRaw.fix)){
+      aiPick = {
+        q: rich(toStr(pRaw.question) || ('"' + qBase + ' 추천해줘"')),
+        now: rich(toStr(pRaw.now || pRaw.지금) || '아직 피클이 조사한 AI 답변 내용이 없어요.'),
+        why: rich(toStr(pRaw.why || pRaw.왜) || '—'),
+        fix: rich(toStr(pRaw.fix || pRaw.고친뒤) || '—')
+      };
+    }
+    var states = [];
+    if (Array.isArray(pRaw.states)){
+      pRaw.states.forEach(function(st){
+        if (states.length >= 6) return;
+        if (Array.isArray(st) && st.length >= 2){
+          states.push([(st[0] === 'check' || st[0] === 'ok' || st[0] === true) ? 'check' : 'alert', rich(toStr(st[1]))]);
+        } else if (typeof st === 'string' && st.trim()){
+          states.push(['alert', rich(st)]);
+        }
+      });
+    }
+    for (i = states.length; i < 6; i++){
+      var stKind = axVals[i] >= 60 ? 'check' : 'alert';
+      var noteTxt = ax.notes[i] ? ax.notes[i].replace(/^[·\-\s]+/, '') : '';
+      var showNote = noteTxt && noteTxt !== '근거 미제공' && noteTxt.indexOf('세부 점수 없음') < 0;
+      states.push([stKind, '<b>' + esc(name) + ':</b> ' + RADAR_LBL[i] + ' ' + axVals[i] + '점' + (showNote ? ' — ' + rich(noteTxt) : '')]);
+    }
+    var pSummary = toStr(pRaw.summary) ? rich(toStr(pRaw.summary))
+      : ('정리하면 — 종합 <b>' + score + '점</b>. 약한 기준(<b>' + esc(weakNames.join(' · ')) + '</b>)부터 채우면 AI 추천 후보에 가까워집니다.');
+    var pFoot = toStr(pRaw.foot) ? rich(toStr(pRaw.foot)) : ('출처 · ' + TODAY + ' 내 피클이 공개 정보로 조사한 셀프 진단 결과.');
+
+    var roadLead = '체크한 항목은 아래 <b style="color:var(--tx2)">완료된 할 일</b>로 접혀 들어갑니다. <b style="color:var(--tx2)">직접 할 일</b>과 <b style="color:var(--gold2)">피클에게 부탁할 일</b>을 나눠 두었습니다 — AI 항목은 주문 문장을 복사해 피클에게 그대로 붙여넣으면 됩니다.'
+      + (todoFallback ? '<br><span class="small">※ 피클 답변에 할 일 목록이 없어 기본 항목으로 채웠어요. 피클에게 다시 물어보면 더 정확해집니다.</span>' : '');
+
+    var leadTxt = toStr(raw.lead) ? rich(toStr(raw.lead))
+      : (esc(TODAY) + ' 기준 · 내 피클과 함께한 셀프 진단' + ((industry || region) ? ' · ' + esc([industry, region].filter(Boolean).join(' · ')) : '') + '. 잘한 것을 세지 않고, AI가 우리를 찾지 못하는 이유만 셉니다.');
+
+    var client = {
+      key: 'self', selfMode: true,
+      name: name, short: name, score: score,
+      badge: toStr(raw.badge) ? rich(toStr(raw.badge)) : autoBadge(score),
+      note: toStr(raw.summary || raw.note) ? rich(toStr(raw.summary || raw.note)) : '피클이 돌려준 진단 요약이 없어 점수만 표시합니다. 피클에게 “냉정한 한두 문장 진단”을 다시 물어보면 채워집니다.',
+      lead: leadTxt,
+      axes: axVals.map(function(v, k){ return { v: v, note: notes[k] }; }),
+      wins: wins.map(rich),
+      gaps: gaps.map(rich),
+      close: toStr(raw.close) ? rich(toStr(raw.close)) : '이 점수는 <b>실력 점수가 아니라 발견 점수</b>입니다. 빈틈을 하나씩 채우면 AI 추천 후보에 가까워집니다.',
+      foot: toStr(raw.foot) ? rich(toStr(raw.foot)) : ('점수는 6개 기준을 같은 무게로 평균한 내부 지표(' + esc(TODAY) + ' 셀프 진단). 내 피클이 공개 정보를 조사한 결과입니다.'),
+      comp: {
+        title: compTitle,
+        lead: '카드를 누르면 <b style="color:var(--tx2)">우리 점수와 겹친 육각 레이더</b>가 열립니다. 배지의 <b style="color:var(--warn)">▲</b>는 우리보다 높은 곳, <b style="color:var(--ok)">▼</b>는 낮은 곳.',
+        sum: compSum,
+        list: comps,
+        only: only,
+        prep: prep,
+        foot: '셀프 진단 · 경쟁사 점수는 내 피클이 공개 정보를 조사해 같은 6기준으로 채점한 값입니다. 확인 시점에 따라 달라질 수 있습니다.'
+      },
+      road: {
+        head: '오늘 <em>' + todos.length + '가지</em>,<br>이번 주에 순서를 세운다',
+        lead: roadLead,
+        todos: todos,
+        weeks: weeks,
+        eta: { sub: etaSub, note: etaNote, cols: etaCols, steps: etaSteps },
+        foot: toStr(raw.road_foot) ? rich(toStr(raw.road_foot)) : ('<b>기준일</b> ' + esc(TODAY) + ' · <b>확인 방법</b> 내 피클이 공개 정보(홈페이지·네이버 플레이스·인스타·구글 등)를 조사한 셀프 진단입니다.<br>내 기기에만 저장됩니다 · 외부 공유 시 최신 수치로 갱신하세요.')
+      },
+      pickup: {
+        lead: pLead,
+        aiPick: aiPick,
+        states: states,
+        summary: pSummary,
+        foot: pFoot
+      }
+    };
+    return client;
+  }
+
+  /* 셀프 모드 버튼 · 이벤트 */
+  selfEntry.addEventListener('click', openSelf);
+  document.getElementById('selfBack').addEventListener('click', closeSelf);
+  document.getElementById('selfResumeBtn').addEventListener('click', function(){
+    if (!CLIENTS.self) return;
+    closeSelf();
+    openApp('self', true, false);
+  });
+  document.getElementById('selfNewBtn').addEventListener('click', function(){
+    hideSelfMsg(selfFormMsg); hideSelfMsg(selfApplyMsg);
+    try { sfName.focus(); } catch(e){}
+    try { document.getElementById('selfFormCard').scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e){}
+  });
+  document.getElementById('selfMakeBtn').addEventListener('click', function(){
+    var f = selfFormData();
+    hideSelfMsg(selfFormMsg);
+    if (!f.name){
+      document.getElementById('fNameWrap').classList.add('err');
+      showSelfMsg(selfFormMsg, '가게명을 먼저 적어 주세요. 예: 담양 깊은실92');
+      try { sfName.focus(); } catch(e){}
+      return;
+    }
+    document.getElementById('fNameWrap').classList.remove('err');
+    lastPrompt = buildSelfPrompt(f);
+    selfPromptBox.textContent = lastPrompt;
+    selfPromptCard.hidden = false;
+    setSelfStep(2);
+    setTimeout(function(){
+      try { selfPromptCard.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e){}
+    }, 80);
+  });
+  document.getElementById('selfCopyBtn').addEventListener('click', function(){
+    if (!lastPrompt) return;
+    var btn = this, lbl = btn.querySelector('span');
+    copyPlainText(lastPrompt, btn, lbl, '주문서 원클릭 복사');
+    setSelfStep(3);
+  });
+  document.getElementById('selfApplyBtn').addEventListener('click', function(){
+    hideSelfMsg(selfApplyMsg);
+    var rawTxt = (selfJson.value || '').trim();
+    if (!rawTxt){
+      showSelfMsg(selfApplyMsg, '붙여넣은 내용이 비어 있어요. 피클이 돌려준 답변(JSON)을 복사해서 이 칸에 붙여넣어 주세요.');
+      try { selfJson.focus(); } catch(e){}
+      return;
+    }
+    var obj = extractJson(rawTxt);
+    if (!obj){
+      showSelfMsg(selfApplyMsg, 'JSON 형식을 찾지 못했어요. 피클 답변에서 { 로 시작해서 } 로 끝나는 부분을 통째로 복사해 붙여넣어 보세요. (그래도 안 되면 피클에게 “아까 말한 JSON 코드블록 그대로 다시 보여 줘”라고 부탁해 보세요.)');
+      return;
+    }
+    var client;
+    try {
+      client = normalizeSelfResult(obj, selfFormData());
+    } catch(e){
+      showSelfMsg(selfApplyMsg, '붙여넣은 내용을 진단으로 바꾸지 못했어요. 피클 답변의 JSON 코드블록을 처음부터 끝까지 다시 복사해 붙여넣어 주세요.');
+      return;
+    }
+    try { localStorage.setItem(SELF_KEY, JSON.stringify(client)); } catch(e){}
+    CLIENTS.self = client;
+    closeSelf();
+    openApp('self', true, false);
+  });
+
+  function hideSelfConfirm(){
+    selfConfirmEl.classList.remove('on');
+    selfConfirmEl.setAttribute('aria-hidden', 'true');
+  }
+  selfSwitchBtn.addEventListener('click', function(){
+    selfConfirmEl.classList.add('on');
+    selfConfirmEl.setAttribute('aria-hidden', 'false');
+  });
+  document.getElementById('scBack').addEventListener('click', hideSelfConfirm);
+  document.getElementById('scCancel').addEventListener('click', hideSelfConfirm);
+  document.getElementById('scOk').addEventListener('click', function(){
+    hideSelfConfirm();
+    try { localStorage.removeItem(SELF_KEY); } catch(e){}
+    try { localStorage.removeItem(REMEMBER_KEY); } catch(e){}
+    delete CLIENTS.self;
+    state.key = null; state.done = {}; state.filter = 'all'; state.doneOpen = false;
+    if (selfSwitchBtn) selfSwitchBtn.hidden = true;
+    app.classList.remove('on');
+    lock.style.display = 'flex';
+    lock.classList.remove('gone');
+    entered = ''; paintDots(false);
+    sfName.value = ''; sfIndustry.value = ''; sfRegion.value = ''; sfLinks.value = ''; sfStrength.value = '';
+    selfJson.value = ''; lastPrompt = ''; selfPromptCard.hidden = true; selfPromptBox.textContent = '';
+    setSelfStep(1);
+    hideSelfMsg(selfFormMsg); hideSelfMsg(selfApplyMsg);
+    showTab(1);
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if (ev.key !== 'Escape') return;
+    if (selfConfirmEl.classList.contains('on')) hideSelfConfirm();
+    else if (wnEl.classList.contains('on')) hideWhatsNew();
+    else if (selfEl.classList.contains('on')) closeSelf();
+  });
+
+  /* ══════════════════════════════════════════════════════════════
      이벤트
      ══════════════════════════════════════════════════════════════ */
   document.getElementById('pad').addEventListener('click', function(ev){
@@ -2078,6 +3126,9 @@ nav.tabs{
 
   document.addEventListener('keydown', function(ev){
     if (lock.style.display === 'none') return;
+    if (selfEl.classList.contains('on') || wnEl.classList.contains('on') || selfConfirmEl.classList.contains('on')) return;
+    var ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) return;
     if (/^[0-9]$/.test(ev.key)) {
       if (entered.length < 4) { entered += ev.key; paintDots(false); if (entered.length === 4) setTimeout(submitPin, 130); }
     } else if (ev.key === 'Backspace') { entered = entered.slice(0, -1); paintDots(false); }
@@ -2164,11 +3215,26 @@ nav.tabs{
     }
   } catch(e){}
 
+  /* 저장된 셀프 진단 복원 */
+  try {
+    var savedRaw = localStorage.getItem(SELF_KEY);
+    if (savedRaw){
+      var sObj = JSON.parse(savedRaw);
+      if (sObj && sObj.key === 'self' && sObj.axes && sObj.road && sObj.road.todos && sObj.comp && sObj.pickup) CLIENTS.self = sObj;
+    }
+  } catch(e){}
+
   /* 기억된 가게로 바로 열기 */
   try {
     var saved = localStorage.getItem(REMEMBER_KEY);
-    if (saved && CLIENTS[saved]) openApp(saved, false, true);
+    if (saved === 'self' && CLIENTS.self) openApp('self', false, true);
+    else if (saved && CLIENTS[saved]) openApp(saved, false, true);
   } catch(e){}
+
+  /* v9 · 처음 보는 버전이면 업데이트 안내를 한 번 띄운다 */
+  try {
+    if (localStorage.getItem(SEEN_KEY) !== APP_VERSION) setTimeout(showWhatsNew, 420);
+  } catch(e){ setTimeout(showWhatsNew, 420); }
 
   /* 서비스워커 */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
