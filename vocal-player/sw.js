@@ -1,4 +1,13 @@
-/* 연호 스튜디오 — 서비스워커 (v9.26 · 2026-12-18 — 심화 과정 스크롤 복구 + 첫 페인트 다크)
+/* 연호 스튜디오 — 서비스워커 (v9.27 · 2026-12-19 — 홈 오늘 학습 진도 배지 · 넓은 화면 홈 2단 · 버전 통일 · VIP 코드 안내)
+   (v9.27 · 2026-12-19 — 정현호 님 요청 3건 + VIP 코드 안내 1건
+    · ① 홈 「데일리 레슨」 배지 0/18 → 오늘 학습 진도 (오늘 완료한 문제 수 / 25 · 데일리 시작 팝업과 같은 값)
+    · ② 넓은 화면(데스크톱)에서 홈이 430px 로 눌려 「데일리 레/슨」처럼 글자가 꺾이던 문제
+      → css/v927.css 로 넓은 화면 홈 2단(최대 980px) 복구 · 모바일 430px 한 칸은 그대로
+    · ③ 버전 표기 v9.27 · 2026-12-19 로 통일 (배너·설정·앱 정보·홈 하단) · 랩 박자 훈련소 99단계(94 패턴 + 5 콤보)
+      · 기타 심화 연습 소개문을 실제 강 수(리듬 10 · 화음 9 · 세계관 10)로
+    · ④ 「특허 발성」 카드·VIP 코드 입력 창에 「1:1 레슨생 전용 · 원장님께 문의」 안내 한 줄
+    · css/v927.css 추가 · js/v882.js?v=927a · 캐시 yh-studio-v9.27-2026-12-19-home-progress-wide-version)
+   서비스워커 (v9.26 · 2026-12-18 — 심화 과정 스크롤 복구 + 첫 페인트 다크)
    (v9.26 · 2026-12-18 — 민정 님 실사용 녹화·스크린샷 신고 2건
     · ① 「심화 과정」 목록 위에서 세로 스크롤이 전혀 먹지 않던 문제
       원인: css/v851.css 의 `.home .hm-studio{overflow-y:auto; overscroll-behavior:contain}`
@@ -93,7 +102,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.26-2026-12-19-comic-ep12-chart19';
+const CACHE = 'yh-studio-v9.27-2026-12-19-home-progress-wide-version';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -675,6 +684,12 @@ const V926 = [
   'css/v926.css?v=926a'
 ];
 
+/* v9.27 — 홈 오늘 학습 진도 배지 · 넓은 화면 홈 2단 · 버전 v9.27 통일 · VIP 코드 안내 */
+const V927 = [
+  'css/v927.css?v=927a',
+  'js/v882.js?v=927a'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -721,7 +736,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901, V903, V904, V922, V923, V925, V926).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901, V903, V904, V922, V923, V925, V926, V927).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }
