@@ -608,6 +608,13 @@ h1,h2,h3,p{margin:0}
 .foot-btn:active{transform:scale(.95)}
 .foot-btn[disabled]{opacity:.42}
 .foot-btn.on{border-color:var(--orange); color:var(--orange-dd); background:var(--orange-tint)}
+.foot-btn.gold{border-color:#D8B26A; background:#FFF6E4; color:#8A5A12}
+.foot-btn.gold .ico{stroke-width:2.2}
+.q-foot.cols3{gap:6px}
+.q-foot.cols3 .foot-btn{flex:1 1 0; min-width:0; justify-content:center; padding:0 6px; gap:5px; font-size:13px; white-space:nowrap}
+.q-foot.cols3 .foot-btn .ico{width:16px; height:16px}
+.q-foot.reveal-row{margin-top:8px}
+.foot-btn.full{width:100%; justify-content:center}
 .foot-btn .dots{display:inline-flex; gap:3px; margin-left:3px}
 .foot-btn .dots i{width:7px; height:7px; border-radius:50%; background:#D9C7AE}
 .foot-btn .dots i.on{background:#E9A91B}
@@ -657,12 +664,14 @@ h1,h2,h3,p{margin:0}
 .slot-en .sblank.filled{border-style:solid; border-color:var(--orange); background:var(--orange-soft)}
 .slot-en .sblank.ng{border-style:solid; border-color:var(--red); background:var(--red-soft); color:var(--red)}
 .slot-ko{font-size:17px; line-height:1.6; font-weight:700; color:var(--ink2); margin-top:10px}
-.slot-tools{display:flex; gap:8px; margin-top:14px}
+.slot-tools{display:flex; gap:6px; margin-top:14px}
 .slot-tools button{
-  min-height:44px; padding:0 14px; border-radius:13px; border:1px solid var(--line2); background:var(--paper2);
-  font-size:14px; font-weight:900; color:var(--ink2); display:inline-flex; align-items:center; gap:6px;
+  min-height:44px; padding:0 9px; border-radius:13px; border:1px solid var(--line2); background:var(--paper2);
+  font-size:13px; font-weight:900; color:var(--ink2); display:inline-flex; align-items:center; gap:4px; white-space:nowrap; flex:none; justify-content:center;
 }
-.slot-tools button.main{background:linear-gradient(180deg,var(--orange-l),var(--orange-d)); border:none; color:#fff; box-shadow:0 3px 0 #AD460C; padding:0 20px}
+.slot-tools button .ico{width:16px; height:16px}
+.slot-tools button.main{flex:1 1 auto; background:linear-gradient(180deg,var(--orange-l),var(--orange-d)); border:none; color:#fff; box-shadow:0 3px 0 #AD460C; padding:0 10px}
+.slot-tools button.gold{border-color:#D8B26A; background:#FFF6E4; color:#8A5A12}
 .slot-tools button:active{transform:scale(.95)}
 .wheels-wrap{position:relative; margin-top:14px}
 .wheels{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; height:216px; position:relative; z-index:1}
@@ -828,6 +837,14 @@ h1,h2,h3,p{margin:0}
 }
 .toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
 
+@media (max-width:360px){
+  .q-foot.cols3{gap:4px}
+  .q-foot.cols3 .foot-btn{font-size:12px; padding:0 4px; gap:4px}
+  .q-foot.cols3 .foot-btn .ico{width:15px; height:15px}
+  .slot-tools{gap:4px}
+  .slot-tools button{font-size:12px; padding:0 6px; gap:3px}
+  .slot-tools button .ico{width:15px; height:15px}
+}
 @media (min-width:521px){
   .app{border-left:1px solid var(--line); border-right:1px solid var(--line)}
   .quiz{left:50%; transform:translateX(-50%); max-width:520px; border-left:1px solid var(--line2); border-right:1px solid var(--line2)}
@@ -852,6 +869,7 @@ h1,h2,h3,p{margin:0}
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.2v2.2M12 18.6v2.2M4.6 7.6l1.9 1.1M17.5 15.3l1.9 1.1M4.6 16.4l1.9-1.1M17.5 8.7l1.9-1.1M8.7 4.9 9.8 6.8M14.2 17.2l1.1 1.9M8.7 19.1l1.1-1.9M14.2 6.8l1.1-1.9"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.55 5.3 5.85.8-4.25 4.05 1.05 5.8L12 16.75l-5.2 2.8 1.05-5.8L3.6 9.7l5.85-.8L12 3.6z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.5 4.5L19 7.4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12s3.5-6.2 9.2-6.2S21.2 12 21.2 12s-3.5 6.2-9.2 6.2S2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.7"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4v3.2M8.8 20.6h6.4"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4"/></symbol>
   <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.8" y="6" width="18.4" height="12" rx="2.8"/><path d="M6.2 10.2h.01M9.2 10.2h.01M12.2 10.2h.01M15.2 10.2h.01M18 10.2h.01M6.2 13.4h.01M9.2 13.4h.01M12.2 13.4h.01M15.2 13.4h.01M18 13.4h.01M8.4 15.9h7.2"/></symbol>
@@ -1102,7 +1120,7 @@ h1,h2,h3,p{margin:0}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>window.__APP_BUILD__='lightup-hermes-2026-12-20';</script>
+<script>window.__APP_BUILD__='lightup-hermes-2026-12-20.3';</script>
 <script>
   if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
     try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
@@ -2013,7 +2031,7 @@ h1,h2,h3,p{margin:0}
   }
   function openGuide() {
     openSheet('<div class="sheet-head"><h3>📖 사용 설명서</h3><button class="sheet-close" type="button" aria-label="닫기"><svg class="ico sm"><use href="#i-close"/></svg></button></div>' +
-      '<p class="s-p"><b>① 데일리 연습</b> — 홈 화면 오른쪽 세로 인덱스 탭 5개(빈칸 말하기 · 단어 조립 · 3열 슬롯 · 리스닝 · 티키타카)를 골라 주황 버튼으로 오늘의 문제를 풀어요. 문제마다 아래 마이크를 누르고 영어로 말하거나 <b>키보드 모드</b>로 입력해요.</p>' +
+      '<p class="s-p"><b>① 데일리 연습</b> — 홈 화면 오른쪽 세로 인덱스 탭 5개(빈칸 말하기 · 단어 조립 · 3열 슬롯 · 리스닝 · 티키타카)를 골라 주황 버튼으로 오늘의 문제를 풀어요. 문제마다 아래 마이크를 누르고 영어로 말하거나 <b>키보드 모드</b>로 입력해요. 모르는 문제는 <b>정답 보기</b>로 모범 답안·발음 팁을 확인하고 <b>다음 문제</b>로 넘어가요.</p>' +
       '<p class="s-p"><b>② 전체 학습 · 문장 사전</b> — 하단 「전체 학습」 탭에서 레슨 문장 168개를 주제별(수업 운영 · 추임새 · 곡 코칭 · 축가 · 호흡 · 연구개 · 혀·성대 · 판정 문구 · 실전 티키타카)로 쭉 보며 외워요. 문장마다 🔊 듣기, <b>0.8x</b> 느리게, ⭐ 즐겨찾기, ✓ 외움 체크가 있어요.</p>' +
       '<p class="s-p"><b>마이크</b> — 처음 한 번 권한을 허용해 주세요. 음성 인식이 안 되는 브라우저에서는 자동으로 <b>키보드 모드</b>로 풀 수 있어요.</p>' +
       '<h4>소리가 안 들릴 때</h4><ul>' +
@@ -2240,8 +2258,9 @@ h1,h2,h3,p{margin:0}
     var enHtml = opt.enHtml || (s ? hlEnHtml(s) : '');
     var said = opt.said ? '<div class="fb-said">내가 한 말: <b>' + esc(opt.said) + '</b></div>' : '';
     var tip = s && s.tip ? '<div class="fb-explain' + (opt.tipWarn ? ' warn' : '') + '">' + s.tip + '</div>' : '';
-    return '<div class="q-card fb-card" id="qCard">' +
-      '<div class="q-tag-row"><span class="q-tag">' + esc(opt.tag || ('레벨 ' + (s ? s.level : ''))) + '</span><span class="q-tag right' + (opt.ok ? ' blue' : '') + '">' + (opt.ok ? '정답' : '확인') + '</span></div>' +
+    var tagR = opt.reveal ? '모범 답안' : (opt.ok ? '정답' : '확인');
+    return '<div class="q-card fb-card' + (opt.reveal ? ' reveal' : '') + '" id="qCard">' +
+      '<div class="q-tag-row"><span class="q-tag">' + esc(opt.tag || ('레벨 ' + (s ? s.level : ''))) + '</span><span class="q-tag right' + (opt.ok ? ' blue' : '') + '">' + tagR + '</span></div>' +
       '<div class="fb-head"><h2 class="' + headCls + '">' + esc(opt.head) + '</h2>' + stars + '</div>' +
       (s ? '<div class="fb-ko">' + esc(s.ko) + '</div><div class="fb-en">' + enHtml + '</div>' : '') +
       said + tip +
@@ -2306,7 +2325,8 @@ h1,h2,h3,p{margin:0}
       var ok = q.lastOk;
       var said = q.lastSaid;
       body.innerHTML = fbCard({
-        s: s, ok: ok, head: ok ? (q.head || 'Perfect!!') : (q.attempts >= 2 ? '아쉬워요!' : '한 번 더!'),
+        s: s, ok: ok, reveal: q.revealed,
+        head: q.revealed ? '이렇게 말해요!' : (ok ? (q.head || 'Perfect!!') : (q.attempts >= 2 ? '아쉬워요!' : '한 번 더!')),
         said: said, last: q.i + 1 >= q.list.length
       });
       wireFb(s);
@@ -2333,8 +2353,9 @@ h1,h2,h3,p{margin:0}
         '<p class="mic-hint" id="micHint">마이크를 누르고 빈칸에 들어갈 영어를 말해 보세요</p>' +
       '</div>' +
       '<div class="kb-row" id="kbRow" hidden><input id="kbInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어로 입력" enterkeyhint="done"><button type="button" id="kbGo">확인</button></div>' +
-      '<div class="q-foot">' +
+      '<div class="q-foot cols3">' +
         '<button type="button" class="foot-btn" id="hintBtn"><svg class="ico"><use href="#i-book"/></svg> 힌트 보기</button>' +
+        '<button type="button" class="foot-btn gold" id="revealBtn"><svg class="ico"><use href="#i-eye"/></svg> 정답 보기</button>' +
         '<button type="button" class="foot-btn" id="kbBtn"><svg class="ico"><use href="#i-keyboard"/></svg> 키보드 모드</button>' +
       '</div>';
     wireBlank(s);
@@ -2382,6 +2403,8 @@ h1,h2,h3,p{margin:0}
       tip.hidden = false; tip.innerHTML = '💡 힌트: <b>' + esc(hintPattern(s.key)) + '</b> — 빈칸은 <b>' + esc(s.key.split(' ').length > 1 ? s.key.split(' ').length + '단어' : '한 단어') + '</b>예요.';
       sfx('tap');
     });
+    var revealBtn = $('#revealBtn');
+    if (revealBtn) revealBtn.addEventListener('click', function () { revealBlank(s); });
     var kbBtn = $('#kbBtn');
     if (kbBtn) kbBtn.addEventListener('click', function () { Q.kb = !Q.kb; enableKb(); if (!Q.kb) { var r = $('#kbRow'); if (r) r.hidden = true; } });
     var kbGo = $('#kbGo');
@@ -2389,6 +2412,15 @@ h1,h2,h3,p{margin:0}
     var kbIn = $('#kbInput');
     if (kbIn) kbIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitKb(); });
     function submitKb() { var v = (kbIn && kbIn.value) || ''; if (!v.trim()) return; judgeBlank(s, v); }
+  }
+  function revealBlank(s) {
+    if (!Q || Q.stage !== 'q') return;
+    stopListen(); setMicListeningUI(false);
+    Q.revealed = true; Q.qdone = true; Q.stage = 'fb'; Q.lastOk = false; Q.lastSaid = null;
+    addAnswer(false, s); updHead();
+    sfx('tap');
+    renderBlank();
+    window.__lastResult = { id: s.id, ok: false, revealed: true };
   }
   function judgeBlank(s, text) {
     if (!Q || Q.stage !== 'q') return;
@@ -2426,7 +2458,7 @@ h1,h2,h3,p{margin:0}
     var body = $('#qBody');
     var gt = grammarTokens(s);
     if (q.stage === 'fb') {
-      body.innerHTML = fbCard({ s: s, ok: q.lastOk, head: q.lastOk ? (q.head || 'Perfect!!') : '아쉬워요!', last: q.i + 1 >= q.list.length });
+      body.innerHTML = fbCard({ s: s, ok: q.lastOk, reveal: q.revealed, head: q.revealed ? '이렇게 말해요!' : (q.lastOk ? (q.head || 'Perfect!!') : '아쉬워요!'), last: q.i + 1 >= q.list.length });
       wireFb(s);
       return;
     }
@@ -2456,7 +2488,7 @@ h1,h2,h3,p{margin:0}
       '</div>' +
       '<div class="bank" id="qBank">' + bankHtml + '</div>' +
       '<div class="q-foot2">' +
-        '<button type="button" class="btn-view" id="revealBtn"><svg class="ico"><use href="#i-check"/></svg>정답 보기</button>' +
+        '<button type="button" class="btn-view" id="revealBtn"><svg class="ico"><use href="#i-eye"/></svg>정답 보기</button>' +
         '<button type="button" class="btn-check" id="checkBtn"' + (q.ans.length ? '' : ' disabled') + '>확인</button>' +
       '</div>';
     wireGrammar(s);
@@ -2498,7 +2530,7 @@ h1,h2,h3,p{margin:0}
       addCheckPop($('#qCard'));
       window.__lastResult = { id: s.id, ok: true, guess: guess };
     } else if (ok && revealed) {
-      Q.qdone = true; Q.stage = 'fb'; Q.lastOk = false;
+      Q.revealed = true; Q.qdone = true; Q.stage = 'fb'; Q.lastOk = false;
       addAnswer(false, s); updHead();
       sfx('tap');
       renderGrammar();
@@ -2539,7 +2571,7 @@ h1,h2,h3,p{margin:0}
     var q = Q, item = q.list[q.i], s = item.s;
     var body = $('#qBody');
     if (q.stage === 'fb') {
-      body.innerHTML = fbCard({ s: s, ok: q.lastOk, head: q.lastOk ? (q.head || 'Perfect!!') : '아쉬워요!', last: q.i + 1 >= q.list.length });
+      body.innerHTML = fbCard({ s: s, ok: q.lastOk, reveal: q.revealed, head: q.revealed ? '이렇게 말해요!' : (q.lastOk ? (q.head || 'Perfect!!') : '아쉬워요!'), last: q.i + 1 >= q.list.length });
       wireFb(s);
       return;
     }
@@ -2547,7 +2579,7 @@ h1,h2,h3,p{margin:0}
       var it = slotItemBuild(s); if (!it) { nextQuestion(); return; }
       q.slot = { sid: s.id, indices: it.indices, targets: it.targets, cols: it.cols };
       q.sel = [null, null, null];
-    }
+    } else if (!q.sel) { q.sel = [null, null, null]; }
     var ws = s.en.split(' ');
     var enHtml = '';
     ws.forEach(function (w, i) {
@@ -2575,6 +2607,7 @@ h1,h2,h3,p{margin:0}
           '<button type="button" class="main" id="slotCheck"><svg class="ico sm"><use href="#i-check"/></svg>확인</button>' +
           '<button type="button" id="slotReset" aria-label="처음으로"><svg class="ico sm"><use href="#i-reset"/></svg>처음</button>' +
           '<button type="button" id="slotKb" aria-label="키보드로 풀기"><svg class="ico sm"><use href="#i-keyboard"/></svg>입력</button>' +
+          '<button type="button" class="gold" id="revealBtn" aria-label="정답 보기"><svg class="ico sm"><use href="#i-eye"/></svg>정답 보기</button>' +
         '</div>' +
       '</div>' +
       '<div class="wheels-wrap"><div class="wheels" id="wheels">' + wheels + '</div><span class="wheel-arrow" aria-hidden="true">▲</span></div>' +
@@ -2598,6 +2631,7 @@ h1,h2,h3,p{margin:0}
       });
     });
     var check = $('#slotCheck'); if (check) check.addEventListener('click', function () { checkSlot(s, false, null); });
+    var reveal = $('#revealBtn'); if (reveal) reveal.addEventListener('click', function () { revealSlot(s); });
     var reset = $('#slotReset'); if (reset) reset.addEventListener('click', function () {
       Q.sel = [null, null, null];
       wheels.forEach(function (wh) { wh.scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -2670,6 +2704,14 @@ h1,h2,h3,p{margin:0}
       }
     }
   }
+  function revealSlot(s) {
+    if (!Q || Q.stage !== 'q') return;
+    Q.revealed = true; Q.qdone = true; Q.stage = 'fb'; Q.lastOk = false;
+    addAnswer(false, s); updHead();
+    sfx('tap');
+    renderSlot();
+    window.__lastResult = { id: s.id, ok: false, revealed: true };
+  }
 
   /* ============================================================
      모드 4 — 리스닝
@@ -2707,8 +2749,8 @@ h1,h2,h3,p{margin:0}
     var body = $('#qBody');
     if (q.stage === 'fb') {
       body.innerHTML = fbCard({
-        s: s, ok: q.lastOk, head: q.lastOk ? (q.head || 'Perfect!!') : '아쉬워요!',
-        stars: q.stars != null ? q.stars : null, said: q.lastSaid, last: q.i + 1 >= q.list.length
+        s: s, ok: q.lastOk, reveal: q.revealed, head: q.revealed ? '이렇게 말해요!' : (q.lastOk ? (q.head || 'Perfect!!') : '아쉬워요!'),
+        stars: (!q.revealed && q.stars != null) ? q.stars : null, said: q.revealed ? null : q.lastSaid, last: q.i + 1 >= q.list.length
       });
       wireFb(s);
       return;
@@ -2736,7 +2778,8 @@ h1,h2,h3,p{margin:0}
         '<button type="button" class="foot-btn" id="reListenBtn"><svg class="ico"><use href="#i-speaker"/></svg> 다시 듣기 <span class="dots" id="ldots"><i class="on"></i><i class="on"></i><i class="on"></i></span></button>' +
         '<button type="button" class="foot-btn" id="slowBtn"><svg class="ico"><use href="#i-turtle"/></svg> 0.8x</button>' +
         '<button type="button" class="foot-btn" id="kbBtn"><svg class="ico"><use href="#i-keyboard"/></svg> 키보드</button>' +
-      '</div>';
+      '</div>' +
+      '<div class="q-foot reveal-row"><button type="button" class="foot-btn gold full" id="revealBtn"><svg class="ico"><use href="#i-eye"/></svg> 정답 보기</button></div>';
     wireListen(s);
     updateListenDots();
     // 자동 1회 재생
@@ -2747,6 +2790,7 @@ h1,h2,h3,p{margin:0}
   function wireListen(s) {
     var mic = $('#micBtn');
     if (mic) mic.addEventListener('click', function () { toggleListening(s, function (t) { judgeListen(s, t); }); });
+    var revealBtn = $('#revealBtn'); if (revealBtn) revealBtn.addEventListener('click', function () { revealListen(s); });
     var re = $('#reListenBtn'); if (re) re.addEventListener('click', function () { playListenAudio(s, 1.0, true); });
     var slow = $('#slowBtn'); if (slow) slow.addEventListener('click', function () { var b = $('#slowBtn'); if (b) b.classList.add('on'); playListenAudio(s, 0.8, true); setTimeout(function () { if (b) b.classList.remove('on'); }, 1500); });
     var kbBtn = $('#kbBtn'); if (kbBtn) kbBtn.addEventListener('click', function () { Q.kb = !Q.kb; enableKb(); if (!Q.kb) { var r = $('#kbRow'); if (r) r.hidden = true; } });
@@ -2781,6 +2825,15 @@ h1,h2,h3,p{margin:0}
       }
     }
   }
+  function revealListen(s) {
+    if (!Q || Q.stage !== 'q') return;
+    stopListen(); stopTTS(); setMicListeningUI(false);
+    Q.revealed = true; Q.qdone = true; Q.stage = 'fb'; Q.lastOk = false; Q.stars = null; Q.lastSaid = null;
+    addAnswer(false, s); updHead();
+    sfx('tap');
+    renderListen();
+    window.__lastResult = { id: s.id, ok: false, revealed: true };
+  }
 
   /* ============================================================
      모드 5 — 실전 티키타카
@@ -2788,7 +2841,7 @@ h1,h2,h3,p{margin:0}
   function startTiki(epId) {
     var ep = D.tiki.filter(function (e) { return e.id === epId; })[0]; if (!ep) return;
     stopListen(); stopTTS();
-    Q = { mode: 'tiki', ep: ep, list: ep.turns, i: 0, qdone: false, correct: 0, attempts: 0, stage: 'q', half: false, kb: false, tikiStars: [] };
+    Q = { mode: 'tiki', ep: ep, list: ep.turns, i: 0, qdone: false, correct: 0, attempts: 0, stage: 'q', half: false, revealed: false, kb: false, tikiStars: [] };
     store.lastMode = 'tiki'; homeMode = 'tiki'; save();
     openQuiz();
     renderTiki(); updHead();
@@ -2799,9 +2852,9 @@ h1,h2,h3,p{margin:0}
     var me = BY_ID[turn.sid];
     if (q.stage === 'fb') {
       var sc = q.tkScoreRes || { n: 1 };
-      var head = sc.n >= 3 ? 'Perfect!!' : (sc.n === 2 ? 'Good!!' : 'Try again!');
+      var head = q.revealed ? '이렇게 말해요!' : (sc.n >= 3 ? 'Perfect!!' : (sc.n === 2 ? 'Good!!' : 'Try again!'));
       body.innerHTML = fbCard({
-        s: me, ok: sc.n >= 2, head: head, stars: sc.n, said: q.lastSaid, last: q.i + 1 >= q.list.length,
+        s: me, ok: sc.n >= 2, reveal: q.revealed, head: head, stars: q.revealed ? null : sc.n, said: q.revealed ? null : q.lastSaid, last: q.i + 1 >= q.list.length,
         tag: '티키타카 ' + (q.i + 1) + '/' + q.list.length
       }) + '<div style="height:10px"></div>';
       wireFb(me);
@@ -2830,13 +2883,15 @@ h1,h2,h3,p{margin:0}
         '<p class="mic-hint" id="micHint">선생님처럼 영어로 대답해 보세요 — 별점과 팁이 바로 나와요</p>' +
       '</div>' +
       '<div class="kb-row" id="kbRow" hidden><input id="kbInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어로 대답 입력" enterkeyhint="done"><button type="button" id="kbGo">확인</button></div>' +
-      '<div class="q-foot">' +
+      '<div class="q-foot cols3">' +
         '<button type="button" class="foot-btn" id="hintBtn"><svg class="ico"><use href="#i-book"/></svg> 힌트 보기</button>' +
+        '<button type="button" class="foot-btn gold" id="revealBtn"><svg class="ico"><use href="#i-eye"/></svg> 정답 보기</button>' +
         '<button type="button" class="foot-btn" id="kbBtn"><svg class="ico"><use href="#i-keyboard"/></svg> 키보드 모드</button>' +
       '</div>';
     // wire
     var mic = $('#micBtn');
     if (mic) mic.addEventListener('click', function () { toggleListening(me, function (t) { judgeTiki(me, t); }); });
+    var revealBtn = $('#revealBtn'); if (revealBtn) revealBtn.addEventListener('click', function () { revealTiki(me); });
     var kbBtn = $('#kbBtn'); if (kbBtn) kbBtn.addEventListener('click', function () { Q.kb = !Q.kb; enableKb(); if (!Q.kb) { var r = $('#kbRow'); if (r) r.hidden = true; } });
     var kbGo = $('#kbGo'); if (kbGo) kbGo.addEventListener('click', function () { var v = ($('#kbInput') || {}).value || ''; if (v.trim()) judgeTiki(me, v); });
     var kbIn = $('#kbInput'); if (kbIn) kbIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var v = kbIn.value || ''; if (v.trim()) judgeTiki(me, v); } });
@@ -2867,6 +2922,17 @@ h1,h2,h3,p{margin:0}
     renderTiki();
     window.__lastResult = { id: me.id, ok: sc.n >= 2, guess: text, stars: sc.n };
   }
+  function revealTiki(me) {
+    if (!Q || Q.stage !== 'q') return;
+    stopListen(); stopTTS(); setMicListeningUI(false);
+    Q.tikiStars.push(0);
+    Q.tkScoreRes = { n: 0 }; Q.lastSaid = null;
+    Q.revealed = true; Q.qdone = true; Q.stage = 'fb';
+    addAnswer(false, me); updHead();
+    sfx('tap');
+    renderTiki();
+    window.__lastResult = { id: me.id, ok: false, revealed: true, stars: 0 };
+  }
 
   /* ---------- 피드백 버튼 공통 ---------- */
   function wireFb(s) {
@@ -2877,8 +2943,11 @@ h1,h2,h3,p{margin:0}
       var act = b.getAttribute('data-fb');
       if (act === 'play') { speakNow(findTargetEn(s), 1.0); sfx('tap'); }
       else if (act === 'retry') {
+        var wasReveal = Q.revealed;
         Q.stage = 'q'; Q.qdone = false; Q.attempts = 0; Q.listens = 0; Q.revealed = false; Q.kb = false;
         if (Q.mode === 'tiki') { Q.tikiStars.pop(); }
+        if (wasReveal && Q.mode === 'grammar') Q.ans = [];
+        if (wasReveal && Q.mode === 'slot') Q.sel = [null, null, null];
         updHead();
         renderQuestion();
       } else if (act === 'next') {
