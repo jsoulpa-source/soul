@@ -39228,8 +39228,12 @@ document.addEventListener('click', function (e) {
       .filter(function (s, i, a) { return a.indexOf(s) === i; });
     SDB.eq.stage = SMIG[SDB.eq.stage] || SDB.eq.stage;
     /* v9.28 — 숨긴 무대(화성)를 골라 둔 기기는 안전한 기본 무대(연남동)로 폴백 */
-    if (SDB.eq.stage === 'mars') SDB.eq.stage = 'yeonnam';
-    SDB.own.stage = SDB.own.stage.filter(function (s) { return s !== 'mars'; });
+    if (SDB.eq.stage === 'mars') {
+      SDB.eq.stage = 'yeonnam';
+      SDB.own.stage = SDB.own.stage.filter(function (s) { return s !== 'mars'; });
+      /* v9.28 — 폴백 결과를 기기에 저장해 둔다 (다음에도 화성이 선택돼 있지 않게) */
+      try { localStorage.setItem(SHOP_KEY, JSON.stringify(SDB)); } catch (eM) { /* noop */ }
+    }
     if (SDB.own.stage.indexOf('yeonnam') < 0) SDB.own.stage.push('yeonnam');
     if (SDB.own.stage.indexOf(SDB.eq.stage) < 0) SDB.eq.stage = 'yeonnam';
     if (SDB.own.light.indexOf('basic') < 0) SDB.own.light.push('basic');
