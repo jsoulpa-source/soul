@@ -102,7 +102,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.27-2026-12-19-home-progress-wide-version-chart20-comic-ep13';
+const CACHE = 'yh-studio-v9.27-2026-12-19-home-progress-wide-version-chart20-comic-ep13-comic-ep14';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -344,7 +344,14 @@ const V835 = [
   'img/comic/ep13/p03.webp',
   'img/comic/cards/delasoul.webp',
   'img/comic/cards/queenlatifah.webp',
-  'img/comic/cards/spikelee.webp'
+  'img/comic/cards/spikelee.webp',
+  /* 12-21 데이터 — 📚 14화 첫 세 컷 + 새 인물 카드 (어 트라이브 콜드 퀘스트·MC 해머·바닐라 아이스) */
+  'img/comic/ep14/p01.webp',
+  'img/comic/ep14/p02.webp',
+  'img/comic/ep14/p03.webp',
+  'img/comic/cards/atcq.webp',
+  'img/comic/cards/mchammer.webp',
+  'img/comic/cards/vanillaice.webp'
 ];
 
 /* v8.1 · 🎸 밴드 멤버 5명 (320×400 webp · 합계 약 110KB) */
