@@ -88,7 +88,7 @@
     var mm = /img\/singers\/([a-z0-9]+)\.webp/.exec(src);
     if (mm) return mm[1];
     try { var o = JSON.parse(localStorage.getItem('yhDailyV9') || '{}'); if (o && o.char) return o.char; } catch (e) { /* noop */ }
-    return 'eden';
+    return 'seal';   /* v9.28 — 기본 하프물범 */
   }
   function nameOf(id) { return (id || '').toUpperCase().slice(0, 1) + (id || '').slice(1); }
 

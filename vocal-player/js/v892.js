@@ -69,7 +69,7 @@
       var mm = /img\/singers\/([a-z0-9]+?)(?:@2x)?(?:-smile|-wink|-face)?\.webp/.exec(src);
       if (mm && LOOP[mm[1]]) return mm[1];
     }
-    return 'eden';
+    return 'seal';   /* v9.28 — 기본 하프물범 */
   }
 
   /* 내 캐릭터가 아닌 다른 캐릭터 중 랜덤 1명 */
