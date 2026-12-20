@@ -39,7 +39,10 @@
     if (!row) return;
     var si = row.querySelector('.si');
     if (!si) return;
-    si.innerHTML = '<img class="v883-si-img" src="img/graffiti/rap-icon.webp" alt="" decoding="async">';
+    /* v9.28 — 원래 박자 SVG 아이콘을 지우지 않고 그래피티 그림을 덧붙이기만 (css/v928.css 가 그림만 숨긴다) */
+    if (!si.querySelector('.v883-si-img')) {
+      si.insertAdjacentHTML('beforeend', '<img class="v883-si-img" src="img/graffiti/rap-icon.webp" alt="" decoding="async">');
+    }
     si.classList.add('v883-si');
     ICON_DONE = true;
   }

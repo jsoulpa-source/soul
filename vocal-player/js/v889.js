@@ -19,6 +19,8 @@
   };
 
   function paint(id) {
+    /* v9.28 — 박자 화면 그래피티 벽 정리: v928 다이어트 모드에서는 벽을 칠하지 않는다 */
+    if (window.__V928_DIET) return;
     var el = document.getElementById(id);
     if (!el) return;
     var m = MAP[id];

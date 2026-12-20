@@ -132,6 +132,17 @@
   function todayDow() { return DAYORDER[(new Date().getDay() + 5) % 7]; }   /* 일=0 → 월 … 화=화 */
   function ordered() {
     var arr = CH.list.slice();
+    /* v9.28 — 요일 중복(화, 화, 수, 수 …) 수정: 날짜별 1개 · 같은 요일은 가장 최근 날짜 하나만 남긴다 */
+    var best = {};
+    arr.forEach(function (x) {
+      var w = String(x.day || '').trim();
+      var d = String(x.date || '');
+      var key = w || d;
+      if (!key) return;
+      var cur = best[key];
+      if (!cur || d > String(cur.date || '')) best[key] = x;
+    });
+    arr = Object.keys(best).map(function (k) { return best[k]; });
     arr.sort(function (a, b) {
       var da = DAYORDER.indexOf(a.day), db = DAYORDER.indexOf(b.day);
       if (da < 0) da = 9; if (db < 0) db = 9;
@@ -174,7 +185,7 @@
     var prev = CH.ord[CH.idx - 1], next = CH.ord[CH.idx + 1];
     var blocks = [
       ['가수', c.who], ['보컬 · 음악 분석', c.analysis], ['데뷔 준비생 연습 포인트', c.practice]
-    ].filter(function (b) { return b[1]; }).map(function (b) {
+    ].filter(function (b) { return b[1] && b[0] !== '데뷔 준비생 연습 포인트'; /* v9.28 — 연습 포인트 미노출 */ }).map(function (b) {
       return '<div class="wpc-blk"><span class="lb">' + b[0] + '</span><p>' + b[1] + '</p></div>';
     }).join('');
     markRead(c);
