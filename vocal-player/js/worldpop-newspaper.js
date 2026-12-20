@@ -226,7 +226,9 @@
         card.appendChild(el('span', 'k', a.category_ko || a.category_en));
         card.appendChild(el('span', 't', a.title_ko || a.title_en));
         card.appendChild(el('span', 'd', a.deck_ko || a.deck_en));
-        card.appendChild(el('span', 's', (a.source || '') + (a.published ? ' · ' + a.published : '')));
+        /* v9.28 — 목록에는 기사 제목 + 출처만 (요약·날짜 숨김) */
+        card.appendChild(el('span', 's', a.source || ''));
+        if (a.published) card.appendChild(el('span', 's v928-np-date', ' · ' + a.published));
         card.addEventListener('click', function () { open(a.id); });
         wrap.appendChild(card);
       })(DATA.articles[i]);

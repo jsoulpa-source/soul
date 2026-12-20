@@ -322,7 +322,7 @@
         (c.why ? '<p class="wpc-why">' + c.why + '</p>' : '') +
         colBlock('가수', c.who) +
         colBlock('보컬 · 음악 분석', c.analysis) +
-        colBlock('데뷔 준비생 연습 포인트', c.practice) +
+        (false ? colBlock('데뷔 준비생 연습 포인트', c.practice) : '') +   /* v9.28 — 연습 포인트 미노출 */
       '</div>' +
       ((COL.data && COL.data.note) ? '<p class="wpc-note">' + esc(COL.data.note) + '</p>' : '');
   }

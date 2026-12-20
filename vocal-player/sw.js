@@ -1,4 +1,7 @@
-/* 연호 스튜디오 — 서비스워커 (v9.27 · 2026-12-19 — 홈 오늘 학습 진도 배지 · 넓은 화면 홈 2단 · 버전 통일 · VIP 코드 안내)
+/* 연호 스튜디오 — 서비스워커 (v9.28 · 2026-12-21 — 🎤 보컬 전문 다이어트: 숨김·이동만 · 🎧 음악 인사이트 · 설정 홈 한 곳 · 무대 정리 · 차트인 요일 중복 수정)
+   (v9.28 — css/v928.css 추가 · js/v928.js 추가 · js/v882.js?v=928a · js/v844.js?v=928a · js/v858.js?v=928a · js/worldpop-newspaper.js?v=928a
+    · 캐시 ...-v928-diet)
+   서비스워커 (v9.27 · 2026-12-19 — 홈 오늘 학습 진도 배지 · 넓은 화면 홈 2단 · 버전 통일 · VIP 코드 안내)
    (v9.27 · 2026-12-19 — 정현호 님 요청 3건 + VIP 코드 안내 1건
     · ① 홈 「데일리 레슨」 배지 0/18 → 오늘 학습 진도 (오늘 완료한 문제 수 / 25 · 데일리 시작 팝업과 같은 값)
     · ② 넓은 화면(데스크톱)에서 홈이 430px 로 눌려 「데일리 레/슨」처럼 글자가 꺾이던 문제
@@ -102,7 +105,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.27-2026-12-19-home-progress-wide-version-chart20-comic-ep13-comic-ep14-chart21b';
+const CACHE = 'yh-studio-v9.27-2026-12-19-home-progress-wide-version-chart20-comic-ep13-comic-ep14-chart21b-v928-diet';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -704,6 +707,20 @@ const V927 = [
   'js/v882.js?v=927a'
 ];
 
+/* v9.28 — 🎤 보컬 전문 다이어트 (숨김·이동만) · 🎧 음악 인사이트 · 차트인 요일 중복 수정 */
+const V928 = [
+  'css/v928.css?v=928a',
+  'js/v928.js?v=928a',
+  'js/v882.js?v=928a',
+  'js/v883.js?v=928a',
+  'js/v893.js?v=928a',
+  'js/v889.js?v=928a',
+  'js/v888.js?v=928a',
+  'js/v844.js?v=928a',
+  'js/v858.js?v=928a',
+  'js/worldpop-newspaper.js?v=928a'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -750,7 +767,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901, V903, V904, V922, V923, V925, V926, V927).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901, V903, V904, V922, V923, V925, V926, V927, V928).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }

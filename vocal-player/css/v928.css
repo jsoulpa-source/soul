@@ -1,0 +1,344 @@
+/* ============================================================================
+   연호 스튜디오 Vocal — v9.28 (2026-12-21)
+   🎤 보컬 전문 다이어트 — «삭제 없이 숨김·이동만» (언젠가 다시 돌릴 수 있게)
+   ----------------------------------------------------------------------------
+   ① 메인(홈): 안내·게시판 복귀 / 카드 문구 정리 / 설정(⚙️)은 홈 오른쪽 위 한 곳만
+   ② 심화 과정: 프로듀싱·6면체·기타 심화·피치 노트 숨김, 헤더 정리, 이동 문구 숨김,
+                 🎧 음악 인사이트 신설 (이번 주 월드팝 · 차트인 분석 · 음악 역사 만화 · 레전드 아티스트)
+   ③ 플레이어(박자): 모이시스 숨김 · ⚙️ 숨김 · 잠시 쉬기 숨김 자리에 곡/심화/피치 노트 ·
+                     박자 화면 그래피티·힙합 연출 → 다른 메뉴와 같은 톤
+   ④ 리듬: ①입문·②기둥·③장르·⑤필인 숨김 (④곡·⑥심화만) / 화음: 1·기준음 숨김
+   ⑤ 스튜디오 꾸미기·무대: 무대·조명·밴드 샵 → 무대만, 화성 숨김(폴백), 고척돔 무대 전체 크기·중앙,
+                           풀밴드 UI·내가 할 마디·밴드 멤버 숨김
+   ⑥ 데일리 레슨: 상단 「오늘」 하나로 접기(5축·점수·난이도) · 헤더 부제 숨김 · 오답 노트 표기 ·
+                   주간 요일 악기 아이콘 숨김 · 「🎧 오늘의 인사이트」 · 「오늘」 펼침
+   ⑦ 오늘의 음악 기사 목록: 제목 + 출처만
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   ① 메인(홈)
+   --------------------------------------------------------------------------- */
+/* 카드: 「오늘의 음정 / 8가지 도구」 숨기고, 부제에 포인트 색 */
+.v925-card .v925-go{display:none !important}
+.v925-sub.v928-pt{font-weight:900 !important}
+.v925-sub.v928-pt-gold{color:#f2d488 !important}
+.v925-sub.v928-pt-pink{color:#ffc3dd !important}
+html[data-theme="light"] .v925-sub.v928-pt-gold,
+html[data-theme="paper"] .v925-sub.v928-pt-gold{color:#a9741a !important}
+html[data-theme="light"] .v925-sub.v928-pt-pink,
+html[data-theme="paper"] .v925-sub.v928-pt-pink{color:#c2407c !important}
+html[data-theme="cm"] .v925-sub.v928-pt{color:var(--theme-gold,#f2d488) !important}
+
+/* 📍 연호 스튜디오 안내 · 레슨 문의 + 📋 게시판 → 메인 홈 화면에 (v9.25 숨김 되돌림) */
+#homeMain #hmLinks{display:flex !important; margin-top:10px}
+/* 옛 「안내 · 더 보기」 상자는 비운다 (코드는 그대로) */
+#v925More, #studioView .v925-more{display:none !important}
+
+/* ---------------------------------------------------------------------------
+   ② 설정(⚙️) 버튼 통합 — 메인 홈 화면 제일 오른쪽 위 한 곳만
+   --------------------------------------------------------------------------- */
+#yhSetBtn, #yhProfSet, #rapGearBtn, #hxMelOptTog{display:none !important}
+.home .yh-homeset{left:auto !important; right:0 !important}
+#homeScreen.studio-open .yh-homeset, #homeScreen.board-open .yh-homeset{display:none !important}
+.home .cm-entry{right:88px !important}
+@media (max-width:420px){
+  .home .yh-homeset{right:0 !important}
+  .home .cm-entry{right:84px !important}
+}
+
+/* ---------------------------------------------------------------------------
+   ② 심화 과정 — 숨김 · 정리 · 🎧 음악 인사이트
+   --------------------------------------------------------------------------- */
+#modeProduce, #modeFileCube, #modeCourse, #modePitch{display:none !important}
+#studioView .stu-h .hd-ico{display:none !important}
+#studioView .stu-h div > span{display:none !important}
+#studioView .sgo{display:none !important}
+
+#insightView{justify-content:flex-start !important; gap:10px; padding-bottom:24px}
+#insightView .stu-h div b{font-size:17px; font-weight:900; letter-spacing:-.04em; color:#f7f2ff}
+#insightView .stu-h button{font-size:10.5px; padding:7px 10px; white-space:nowrap}
+#insightView .stu-h button#insightBack{color:#f2d488; border-color:rgba(242,212,136,.34);
+  background:rgba(255,255,255,.06)}
+.v928-ins-body{display:flex; flex-direction:column; gap:10px; width:100%; min-width:0}
+.v928-ins-body > *{display:block; width:100% !important; max-width:100% !important;
+  margin-left:0 !important; margin-right:0 !important; box-sizing:border-box}
+.v928-ins-body > #wpcBar{display:flex !important}
+.v928-ins-body > #mcEntryWpc{display:flex !important}
+.v928-ins-body > .rap-world{display:flex !important; margin-top:0}
+.v928-ins-body .wp-card{order:1}
+.v928-ins-body #wpcBar{order:2}
+.v928-ins-body #mcEntryWpc{order:3}
+.v928-ins-body #insightLegendsBtn{order:4}
+html[data-theme="light"] #insightView .stu-h div b{color:#2c2444}
+html[data-theme="light"] #insightView .stu-h button#insightBack{color:#7c3aed; border-color:#e2d3f8; background:#fff}
+
+/* ---------------------------------------------------------------------------
+   ③ 데일리 레슨
+   --------------------------------------------------------------------------- */
+/* 상단 헤더 부제 「이론 1장 → 바로 퀴즈」 숨김 */
+#dailyRoot > .rt-top .rt-ttl span{display:none !important}
+
+/* 「오늘」 하나만 보이고, 누르면 5축 현황·오늘 점수·난이도가 펼쳐진다 */
+#dailyRoot:not(.v928-today-open) #v9nInfo,
+#dailyRoot:not(.v928-today-open) #dlv9SumLine,
+#dailyRoot:not(.v928-today-open) .dlv9-left{display:none !important}
+#dlV9StartOpen[aria-expanded="true"]{box-shadow:0 0 0 1.5px rgba(242,212,136,.65) inset}
+#dlV9StartOpen::after{content:' ▾'; font-size:9px; opacity:.8; margin-left:2px}
+#dlV9StartOpen[aria-expanded="true"]::after{content:' ▴'}
+#v9nInfo{flex-wrap:wrap}
+#v9nInfo .v928-today-go{flex:none; display:inline-flex; align-items:center; justify-content:center;
+  min-height:30px; padding:0 12px; border-radius:999px; border:1px solid rgba(242,212,136,.5);
+  background:linear-gradient(150deg,#f9e8bb,#e2c07d); color:#241704; font:inherit;
+  font-size:11px; font-weight:900; letter-spacing:-.02em; cursor:pointer; white-space:nowrap}
+#v9nInfo .v928-today-go[hidden]{display:none !important}
+
+/* 오답 노트: 이모지·개수 표기 없이 「오답 노트」만 */
+.v928-note-cnt{display:none !important}
+
+/* 이번 주 학습 현황 — 요일 칸 안 악기 아이콘 제거 */
+#dlV9Week .dlv9-day .dinst,
+#v9nWeek .v9n-day .dinst{display:none !important}
+
+/* 오늘의 인사이트 (제목 글자 안 아이콘 정렬) */
+#yh35Read .yh35-read-hd b{display:inline-flex; align-items:center; gap:5px}
+
+/* ---------------------------------------------------------------------------
+   ④ 모이시스 숨김 (빈 자리는 비워 둠)
+   --------------------------------------------------------------------------- */
+.mois-card{display:none !important}
+.hx-moi{display:none !important}
+
+/* ---------------------------------------------------------------------------
+   ⑤ 리듬 연습 — ①입문 · ②기둥 · ③장르 · ⑤필인 숨김 (④곡 · ⑥심화만)
+   --------------------------------------------------------------------------- */
+#rtHub #rtP1, #rtHub #rtP2, #rtHub #rtP3, #rtHub #rtP5{display:none !important}
+#rtDots .rt-dot[data-pg="1"],
+#rtDots .rt-dot[data-pg="2"],
+#rtDots .rt-dot[data-pg="3"],
+#rtDots .rt-dot[data-pg="5"]{display:none !important}
+#rtP4Prev, #rtP4Next, #rtP6Prev{display:none !important}
+
+/* ---------------------------------------------------------------------------
+   ⑥ 화음 쌓기 — 1 · 🎯 기준음 숨김 (2단계 3·5도부터)
+   --------------------------------------------------------------------------- */
+#hxTabs .hx-tab[data-step="1"],
+#hxP1,
+#harmonyRoot [data-hxinfo="1"],
+#harmonyRoot [data-hxprev="1"],
+#harmonyRoot [data-next="1"]{display:none !important}
+
+/* ---------------------------------------------------------------------------
+   ⑦ 플레이어(박자) — 힙합 연출 정리 · 잠시 쉬기 숨김 · 곡/심화/피치 노트
+   --------------------------------------------------------------------------- */
+/* 박자 화면 — 그래피티 벽·스프레이·네온 제거, 다른 화면과 같은 미드나잇 퍼플 톤 */
+#rapRoot{background-color:#0e0b1a !important}
+html[data-theme="vip"] #rapRoot{
+  background:
+    radial-gradient(620px 400px at 50% -8%, rgba(168,85,247,.16), rgba(168,85,247,0) 62%),
+    radial-gradient(460px 320px at 106% 6%, rgba(168,85,247,.10), rgba(168,85,247,0) 60%),
+    #0e0b1a !important;
+  background-image:
+    radial-gradient(620px 400px at 50% -8%, rgba(168,85,247,.16), rgba(168,85,247,0) 62%),
+    radial-gradient(460px 320px at 106% 6%, rgba(168,85,247,.10), rgba(168,85,247,0) 60%),
+    linear-gradient(180deg,#0e0b1a,#0e0b1a) !important;
+  background-size:auto !important; background-position:0 0 !important; background-repeat:no-repeat !important}
+#rapRoot:not([data-theme]) , html:not([data-theme="vip"]) #rapRoot{
+  background-image:
+    radial-gradient(620px 400px at 50% -8%, rgba(168,85,247,.14), rgba(168,85,247,0) 62%),
+    linear-gradient(180deg,#0e0b1a,#0e0b1a) !important;
+  background-size:auto !important; background-position:0 0 !important; background-repeat:no-repeat !important}
+#rapRoot .rg-wall, #rapRoot .rg-photo, #rapRoot .rg-tag{display:none !important}
+#rapRoot[data-rg] .rap-top{border-bottom:1px solid rgba(255,255,255,.08) !important}
+#rapRoot[data-rg] .rap-ttl b::after{display:none !important}
+#rapRoot .rfl-lvhead > b{background:none !important; -webkit-background-clip:border-box !important; background-clip:border-box !important;
+  color:#f7f2ff !important; -webkit-text-fill-color:#f7f2ff !important; filter:none !important; text-shadow:none !important}
+#rapRoot #rflLvCard .lvm{background:linear-gradient(150deg,#2f2559,#261d4b) !important;
+  color:#f7f2ff !important; text-shadow:none !important; border:1px solid rgba(242,212,136,.34) !important}
+#rapRoot #rflLvCard .lvm::after{display:none !important}
+#rapRoot #rflLvCard .lvt b::first-letter{color:inherit !important}
+#rapRoot .rfl-chips button[data-v="1"]::before,
+#rapRoot .rfl-chips button[data-v="2"]::before,
+#rapRoot .rfl-chips button[data-v="3"]::before{display:none !important}
+#rapRoot .rfl-chips button[data-v="1"],
+#rapRoot .rfl-chips button[data-v="2"],
+#rapRoot .rfl-chips button[data-v="3"]{padding-left:8px !important}
+#rapRoot .rfl-chips button.on[data-v="1"],
+#rapRoot .rfl-chips button.on[data-v="2"],
+#rapRoot .rfl-chips button.on[data-v="3"]{
+  color:#2a1d05 !important;
+  background:linear-gradient(150deg,#f9e8bb,#e2c07d) !important;
+  border-color:rgba(242,212,136,.85) !important;
+  box-shadow:0 6px 14px -10px rgba(0,0,0,.8) !important; text-shadow:none !important}
+
+/* 박자 홈 — 힙합 세계관·레전드 아티스트는 🎧 음악 인사이트로 이동 (숨김) */
+#rapHome > .rap-world[data-rfl="world"],
+#rapHome > .rap-world[data-rfl="legends"]{display:none !important}
+/* 잠시 쉬기 숨김 (그 자리에 곡 · 심화 · 피치 노트 & 건반) */
+#rflRestBtn{display:none !important}
+#rapHome > .v928-jump{margin-top:6px}
+#rapHome > .v928-jump .go{color:#f2d488}
+#rapHome > .v928-jump .em{font-size:18px}
+
+/* 심화 과정 「박자」 카드 — 스프레이 아이콘·그래피티 배경 제거, 다른 카드와 같은 톤 */
+.home .stu-row.rap{position:relative; overflow:hidden; isolation:isolate;
+  border-color:#3b2f6c !important; background:linear-gradient(150deg,#2a2152,#241c48) !important;
+  box-shadow:0 16px 32px -26px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.10) !important}
+.home .stu-row.rap::before, .home .stu-row.rap::after{display:none !important}
+.home .stu-row.rap .si, .home .stu-row.rap .si.si-ico{
+  background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.18), rgba(255,255,255,.05) 74%) !important;
+  border-color:rgba(255,255,255,.20) !important; padding:6px !important; overflow:visible !important;
+  background-image:radial-gradient(circle at 30% 24%, rgba(255,255,255,.18), rgba(255,255,255,.05) 74%) !important}
+.home .stu-row.rap .si.si-ico svg{display:block !important}
+.home .stu-row.rap .si img.v883-si-img{display:none !important}
+.home .stu-row.rap .stx b{color:#f7f2ff !important; text-shadow:none !important}
+.home .stu-row.rap .stx span{color:#b3a6d6 !important}
+.home .stu-row.rap .sgo{color:#f2d488 !important}
+html[data-theme="light"] .home .stu-row.rap{background:linear-gradient(150deg,#fff,#fbf7ff) !important;
+  border-color:#e8dcfa !important}
+html[data-theme="light"] .home .stu-row.rap .stx b{color:#2c2444 !important}
+html[data-theme="light"] .home .stu-row.rap .stx span{color:#7c6f9c !important}
+html[data-theme="light"] .home .stu-row.rap .si.si-ico{background:radial-gradient(circle at 30% 24%, #fff, #f3e8ff 74%) !important;
+  border-color:#ece0fd !important}
+html[data-theme="light"] .home .stu-row.rap .sgo{color:#7c3aed !important}
+
+/* ---------------------------------------------------------------------------
+   ⑧ 스튜디오 꾸미기 · 무대
+   --------------------------------------------------------------------------- */
+/* 풀밴드 무대 관련 UI · 내가 할 마디(하얀 박스) · 밴드 멤버/연출 숨김 */
+#profRoot .pf-fullbtn{display:none !important}
+#profRoot .pf-say{display:none !important}
+#profRoot .pf-tip{display:none !important}
+#profRoot .pf-fig, #hmStage .pf-fig, #hmBandFigs, .pf-riser{display:none !important}
+#profRoot .v928-bandhide{display:none !important}
+#hmStageCap{display:none !important}
+
+/* 「무대 · 조명 · 밴드 샵」 → 무대만 */
+.shop-tabs .shop-tab[data-k="light"],
+.shop-tabs .shop-tab[data-k="member"],
+.shop-unlockbar,
+.shop-legend .sl-n,
+.shop-hint{display:none !important}
+.shop-tabs{grid-template-columns:1fr !important}
+
+/* ---------------------------------------------------------------------------
+   ⑨ 🎧 음악 인사이트(차트인 분석 · 음악 역사 만화) · 신문 목록
+   --------------------------------------------------------------------------- */
+#yh35NewsList .yhnp-card .k,
+#yh35NewsList .yhnp-card .d,
+#yh35NewsList .yhnp-card .v928-np-date{display:none !important}
+#yh35NewsList .yhnp-card .s{display:block; margin-top:5px; font-size:10.5px; font-weight:800;
+  letter-spacing:.04em; color:#7d2b1e}
+
+/* 인사이트 안에서 여는 레전드 아티스트 화면 — 그래피티 벽 대신 깔끔한 어두운 판 */
+#rapLegend, #rapWorld{background-image:none !important; background-color:transparent !important; border-radius:0 !important}
+#rapLegend .rap-thd, #rapWorld .rap-thd{background:none !important; border-bottom:1px solid rgba(255,255,255,.08)}
+
+/* ---------------------------------------------------------------------------
+   ⑩ 메인 홈 무대 — 밴드 멤버(기타리스트 등) 모두 숨김 · 보컬 캐릭터는 무대 정중앙(센터) 바닥에
+   --------------------------------------------------------------------------- */
+#hmStage #hmBandFigs, #hmStage #hmBandFigs .pf-fig, #hmStage .pf-fig, #hmStage #hmStageRiser,
+#hmStage .pf-riser{display:none !important}
+#hmStage #hmLead{left:0; right:0}
+#hmStage #hmLead > img, #hmStage #hmLead > video{left:50% !important; translate:-50% 0 !important}
+
+/* ---------------------------------------------------------------------------
+   ⑪ 박자(플레이어) 화면 — v8.93 의 딥 그린·딥 레드 «힙합 톤»을 미드나잇 퍼플·골드로 통일
+       (v893.css 는 #rapRoot#rapRoot 로 강하게 칠해 두어서 html + #rapRoot#rapRoot 로 이긴다)
+   --------------------------------------------------------------------------- */
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot{
+  --sg-bg1:#0e0b1a; --sg-bg2:#0e0b1a; --sg-card:#1c1638; --sg-card2:#171232;
+  --sg-ink:#f7f2ff; --sg-mut:#b9aee0; --sg-dim:#9a8fc4;
+  --sg-line:rgba(242,212,136,.22); --sg-line2:rgba(255,255,255,.10);
+  --sg-acc:#e9c766; --sg-accink:#2a1d05; --sg-acc2:#b98bff; --sg-acc2ink:#110d2b;
+  --sg-good:#8ee0ad; --sg-goodbg:rgba(20,108,76,.24); --sg-goodline:rgba(142,224,173,.38);
+  --sg-soft:rgba(255,255,255,.06);
+  --rg-acc:#f2d488; --rg-acc2:#b98bff; --rg-ink:#f7f2ff; --rg-mut:#b9aee0;
+  --rg-card:#1c1638; --rg-card2:#171232; --rg-bg2:#0e0b1a; --rg-line:rgba(242,212,136,.24);
+  --rg-soft:rgba(255,255,255,.07); --rg-red:#3b2f6c; --rg-red2:#2a2152;
+  background-color:#0e0b1a !important;
+}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot[data-rg]{
+  background-image:
+    radial-gradient(620px 400px at 50% -8%, rgba(168,85,247,.16), rgba(168,85,247,0) 62%),
+    radial-gradient(460px 320px at 106% 6%, rgba(168,85,247,.10), rgba(168,85,247,0) 60%),
+    linear-gradient(180deg,#0e0b1a,#0e0b1a) !important;
+  background-position:0 0 !important; background-size:auto !important;
+  background-repeat:no-repeat !important; background-color:#0e0b1a !important;
+}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot[data-rg] .rg-wall,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot[data-rg] .rg-photo,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot[data-rg] .rg-tag{display:none !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-ttl b{color:#f7f2ff !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-ttl span{color:#b9aee0 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot[data-rg] .rap-ttl b::after{display:none !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-top{border-bottom:1px solid rgba(255,255,255,.08) !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-pill{background:rgba(255,255,255,.06) !important; border:1px solid rgba(255,255,255,.16) !important; color:#f7f2ff !important}
+
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-lv,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-tools,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-world,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-rest,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-folded{
+  background:rgba(20,16,40,.82) !important; border-color:rgba(242,212,136,.18) !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-lv .lvt b{color:#f7f2ff !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-lv .lvt span{color:#b9aee0 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot #rflLvCard .lvm{
+  background:linear-gradient(150deg,#33285f,#261d4b) !important; background-image:none !important;
+  color:#f7f2ff !important; text-shadow:none !important; border:1px solid rgba(242,212,136,.34) !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot #rflLvCard .lvm::after{display:none !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot #rflLvCard .lvt b::first-letter{color:#f2d488 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-lv .lvb.go,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot #rflLvCard .lvb.go{
+  background:linear-gradient(150deg,#f9e8bb,#e2c07d) !important;
+  border-color:rgba(242,212,136,.7) !important; color:#241704 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-lv .lvb.re,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot #rflLvCard .lvb.re{
+  background:rgba(255,255,255,.06) !important; border-color:rgba(242,212,136,.30) !important; color:#f2d488 !important}
+
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-tools{border:1px solid rgba(255,255,255,.10) !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-tools #rflProg{color:#b9aee0 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-tools .rfl-fold{
+  color:#f3ecff !important; background:rgba(124,58,237,.42) !important; border:1px solid rgba(185,139,255,.45) !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-chips button{
+  color:#c3b6e6 !important; background:rgba(255,255,255,.06) !important; border:1px solid rgba(255,255,255,.12) !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-chips button[data-v="1"]::before,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-chips button[data-v="2"]::before,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-chips button[data-v="3"]::before{display:none !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-chips button[data-v="1"],
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-chips button[data-v="2"],
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-chips button[data-v="3"]{padding-left:10px !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-chips button.on{
+  color:#2a1d05 !important; background:linear-gradient(150deg,#f9e8bb,#e2c07d) !important;
+  border-color:rgba(242,212,136,.85) !important; box-shadow:0 8px 16px -12px rgba(0,0,0,.8) !important; text-shadow:none !important}
+
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-lvhead{background:transparent !important; border:0 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-lvhead > b{
+  background:none !important; -webkit-background-clip:border-box !important; background-clip:border-box !important;
+  color:#f7f2ff !important; -webkit-text-fill-color:#f7f2ff !important; filter:none !important; text-shadow:none !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-lvhead > span{color:#b9aee0 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-lvhead > em{color:#d8c9f0 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-grp{background:transparent !important; border:0 !important; border-bottom:1px dashed rgba(255,255,255,.10) !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-grp > b{color:#f7f2ff !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-grp > span{color:#b9aee0 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-grp > em{color:#f2d488 !important}
+
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-p,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-pcard,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-tcard,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-cards .rfl-card{
+  background:linear-gradient(170deg,#1c1638,#171232) !important;
+  border:1px solid rgba(242,212,136,.14) !important;
+  box-shadow:0 12px 26px -22px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05) !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-p-tx b{color:#f7f2ff !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-p-tx span{color:#b9aee0 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-p .tip{color:#c3b6e6 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-p.cl{border-color:rgba(242,212,136,.42) !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-p .mk,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-p .mk.go,
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rfl-p .mk.lock2{
+  background:rgba(124,58,237,.36) !important; border-color:rgba(185,139,255,.45) !important; color:#f3ecff !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-world .go{color:#f2d488 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-world b{color:#f7f2ff !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-world span{color:#b9aee0 !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-rest .rr-tx b{color:#f7f2ff !important}
+html:not(#v928a):not(#v928b) body #rapRoot#rapRoot .rap-rest .rr-tx span{color:#b9aee0 !important}
