@@ -366,7 +366,8 @@
     b.type = 'button';
     b.id = 'v888NoteTab';
     b.className = 'v9n-tab v888-note';
-    b.innerHTML = '<b class="v9n-lb">📒 오답</b><span class="v9n-cnt">노트</span>';
+    /* v9.28 — 이모지·개수 없이 「오답 노트」만 */
+    b.innerHTML = '<b class="v9n-lb">오답 노트</b><span class="v9n-cnt"></span>';
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
       var src = $('#dlV9Axes .v885-note');
@@ -381,7 +382,7 @@
     if (!b) return;
     var n = noteCount();
     var c = b.querySelector('.v9n-cnt');
-    if (c) c.textContent = n.open ? (n.open + '개') : (n.all ? '정리' : '노트');
+    if (c) c.textContent = '';   /* v9.28 — 개수 표기 숨김 */
     b.classList.toggle('has', !!n.open);
   }
 
