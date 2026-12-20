@@ -114,7 +114,7 @@
       var mm = /img\/singers\/([a-z0-9]+)\.webp/.exec(src);
       if (mm) id = mm[1];
     }
-    if (!id) { try { id = localStorage.getItem('yhCharId') || 'eden'; } catch (e) { id = 'eden'; } }
+    if (!id) { try { id = localStorage.getItem('yhCharId') || 'seal'; } catch (e) { id = 'seal'; } }   /* v9.28 — 기본 하프물범 */
     var nm = document.getElementById('hmMascot');
     if (nm) {
       if (id === 'nagi') {

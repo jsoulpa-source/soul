@@ -147,7 +147,7 @@
     var ch = st && st.getAttribute('data-ch');
     if (ch) return ch;
     try { var o = JSON.parse(localStorage.getItem('yhDailyV9') || '{}'); if (o && o.char) return o.char; } catch (e) { /* noop */ }
-    return 'eden';
+    return 'seal';   /* v9.28 — 기본 하프물범 */
   }
   function vocId() {
     var st = $('#pfStage');

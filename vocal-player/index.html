@@ -28752,7 +28752,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (S && S.char && knownCharId(S.char)) return S.char;
     try { var __o = JSON.parse(localStorage.getItem('yhDailyV9') || '{}'); if (__o && __o.char && knownCharId(__o.char)) return __o.char; } catch (e) { /* noop */ }
     try { var __c = localStorage.getItem('yhCharId'); if (__c && knownCharId(__c)) return __c; } catch (e) { /* noop */ }
-    return 'mask';
+    return 'seal';   /* v9.28 — 첫 진입 기본 캐릭터: 하프물범(뀨우) */
   }
   /* v8.71 — 「연남동 호랭이」 그림을 갈아 끼웠다. 예전 그림이 캐시에서 나오지 않게
      바뀐 캐릭터만 버전 쿼리를 붙인다 (sw 미리 받기 목록과 같은 값). */
@@ -28777,7 +28777,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!box) return;
     var id = sid || charId();
     var a = AV_ANCHOR[id];
-    if (!a) { id = 'mask'; a = AV_ANCHOR.mask; }
+    if (!a) { id = 'seal'; a = AV_ANCHOR.seal; }   /* v9.28 — 기본 하프물범 */
     var cx = a[0], cy = a[1], side = a[2];
     var sizePct = (640 / side * 100).toFixed(1);
     var posX = ((cx - side / 2) / (640 - side) * 100).toFixed(2);
@@ -32649,7 +32649,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         lv: S.level, startPop: S.startPop, doneQ: doneToday() };
     },
     setReview: function (list) { S.review = (list || []).slice(); save(); paintHome(); return S.review.length; },
-    setChar: function (id) { S.char = id || 'mask'; save(); try { LOOP.id = ''; LOOP.cuts = null; } catch (e) { /* noop */ } paintHome(); return S.char; },
+    setChar: function (id) { S.char = id || 'seal';   /* v9.28 — 기본 하프물범 */ save(); try { LOOP.id = ''; LOOP.cuts = null; } catch (e) { /* noop */ } paintHome(); return S.char; },
     motion: function () { return MOTION; },
     curChar: function () { return charId(); },
     makeItem: function (axis, type, lv) {
@@ -39324,7 +39324,7 @@ document.addEventListener('click', function (e) {
   function ensure() {
     if (!DB.list.length) {
       var id = uid();
-      DB.list.push({ id: id, name: '연호', av: 'mask', at: Date.now() });
+      DB.list.push({ id: id, name: '연호', av: 'seal', at: Date.now() });   /* v9.28 — 첫 진입 기본 캐릭터 하프물범(뀨우) */
       DB.data[id] = { keys: snapshotKeys(), base: axes(), at: Date.now() };
       DB.active = id;
       saveDB();
@@ -39333,7 +39333,7 @@ document.addEventListener('click', function (e) {
     if (!DB.data[DB.active]) DB.data[DB.active] = { keys: snapshotKeys(), base: null, at: Date.now() };
     var p = current(), changed = false;
     if (p && ALIAS[p.av]) { p.av = ALIAS[p.av]; changed = true; }
-    if (p && !charOf(p.av)) { p.av = 'eden'; changed = true; }
+    if (p && !charOf(p.av)) { p.av = 'seal'; changed = true; }   /* v9.28 — 기본 하프물범 */
     if (changed) saveDB();
   }
   function saveActive() {
@@ -43242,9 +43242,9 @@ body:not(.cm-on-home) .g-theme{display:none !important}
       var raw = localStorage.getItem('yhDailyV9');
       var o = raw ? JSON.parse(raw) : null;
       /* v9.25 — 데일리 저장에 캐릭터가 비어 있어도 기기 기억(yhCharId)을 먼저 본다 */
-      var id = (o && o.char) || (function () { try { return localStorage.getItem('yhCharId') || 'mask'; } catch (e2) { return 'mask'; } })();
+      var id = (o && o.char) || (function () { try { return localStorage.getItem('yhCharId') || 'seal'; } catch (e2) { return 'seal'; } })();   /* v9.28 — 기본 하프물범 */
       if (!m.getAttribute('src') || /tiger/i.test(m.getAttribute('src') || '')) m.src = 'img/singers/' + id + '.webp' + (FACEVER[id] ? '?v=' + FACEVER[id] : '');
-    } catch (e) { m.src = 'img/singers/mask.webp?v=871'; }
+    } catch (e) { m.src = 'img/singers/seal.webp'; }   /* v9.28 — 기본 하프물범 */
     m.classList.add('ready');
   }
 
@@ -44528,7 +44528,7 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
       if (o && o.char) return o.char;
     } catch (e) { /* noop */ }
     try { var c = localStorage.getItem('yhCharId'); if (c) return c; } catch (e) { /* noop */ }
-    return 'mask';
+    return 'seal';   /* v9.28 — 기본 하프물범 */
   }
   function hardOff(id) {
     var lead = document.getElementById('hmLead');
@@ -44629,8 +44629,8 @@ html[data-theme="vip"] #harmonyRoot .vb-steps span{color:#d9cdf5}
 
 <!-- ===================== v8.35 · 읽을거리 · 신문 · 심화 리듬 (동작) ===================== -->
 <script src="js/worldpop-newspaper.js?v=928a"></script>
-<script src="js/v836.js?v=909"></script>
-<script src="js/v838.js?v=925a"></script>
+<script src="js/v836.js?v=928a"></script>
+<script src="js/v838.js?v=928a"></script>
 <script src="js/v844.js?v=928a"></script>
 <script>
 /* =====================================================================
@@ -45727,18 +45727,18 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
   else go();
 })();
 </script>
-<script src="js/v840.js"></script>
+<script src="js/v840.js?v=928a"></script>
 <script src="js/v851.js?v=890d"></script>
 <!-- v8.57 — 5가지 컬러 모드 전수 가독성 · 스페셜 그룹 무대 · 보컬 토글 (맨 마지막에 덧입힌다) -->
 <link rel="stylesheet" href="css/v857.css?v=857a">
-<script src="js/v857.js?v=857a"></script>
+<script src="js/v857.js?v=928a"></script>
 <!-- v8.58 — 정현호 님 12/09 QA 후속 (데일리·리듬·화음·올클리어·자유연습실·만화·차트인) -->
 <link rel="stylesheet" href="css/v858.css?v=858a">
 <script src="js/us-map-paths.js?v=858a"></script>
 <script src="js/v858.js?v=928a"></script>
 <!-- v8.61 — 캐릭터(이비·그룹)·무대 움직임·데일리·작곡 체험 개편 -->
 <link rel="stylesheet" href="css/v861.css?v=861b">
-<script src="js/v861.js?v=861a"></script>
+<script src="js/v861.js?v=928a"></script>
 <script src="js/v861-lyrics.js?v=861a"></script>
 <!-- v8.62 — 🎢 비브라토 시범 음원 · 🎙️ 목소리 저장 · 🎼 작곡 3·4단계 · 🎵 내 곡 배경음 -->
 <link rel="stylesheet" href="css/v862.css?v=862a">
@@ -45779,7 +45779,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v876.js?v=878a"></script>
 <!-- v8.77 — 🎨 캐릭터 발끝 바닥 정렬 · 로아·쿼카 리아·눈쿼카·아리 잘림 보완 · 나나세/홍총망총/이비 EVIE · 기본 캐릭터 연남동 호랭이 · 🥁 랩 박자 훈련소 힙합 그래피티 스킨 -->
 <link rel="stylesheet" href="css/v877.css?v=881a">
-<script src="js/v877.js?v=881a"></script>
+<script src="js/v877.js?v=928a"></script>
 <!-- v8.78 — 🎬 듀엣 미리보기 잔상 제거 · 🔁 듀엣 버튼은 0/2부터 · 🔊 걸그룹 무대 소리(따로 뽑은 비트) · 🎤 일반 캐릭터 선택 시 스페셜 무대 해제 · ✂️ 쿼카 리아·눈쿼카·아리 잘림 복구 · ⏹ 화음 및 기교 정지 + 화면 이동 시 즉시 정지 -->
 <link rel="stylesheet" href="css/v878.css?v=878a">
 <script src="js/v878.js?v=878a"></script>
@@ -45816,7 +45816,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.92 — 🥁 랩 박자 훈련소·데일리 리듬 시작 인트로 «Drop the beat!»(민정 님 1번 스크래치 녹음) · 🎶 데일리 화음 완료 듀엣 «Two voices, one chord.» 풀 화면(내 캐릭터 + 랜덤 짝꿍 · 「오늘도 끝!」음성·폭죽은 화음에서 제외) -->
 <!-- v9.11 — 정현호 님: 「Two voices, one chord.」 듀엣 엔딩에서 세라·루미 키·머리 높이가 달라 보임 → 28명 듀엣·엔딩 «같은 몸 높이 · 같은 발끝» 통일 -->
 <link rel="stylesheet" href="css/v892.css?v=911">
-<script src="js/v892.js?v=925a"></script><!-- v8.93 — 🥁 랩 박자 훈련소 딥 그린·딥 레드 + ⚙️ 설정 시트(속도·연습 설정 이동) · ⏭ 시범 스킵 · 👀 다음 마디 미리보기 · 🎉 성공 «YEAH!» / 실패 «SHAKE IT OFF» 그래픽·효과음 · 🎨 그래피티 무대 썸네일 · 🎤 나나세·아리 키·가까이 · 🎧 플레이어 원키·끊김 수정 · 📚 배너 제거 -->
+<script src="js/v892.js?v=928a"></script><!-- v8.93 — 🥁 랩 박자 훈련소 딥 그린·딥 레드 + ⚙️ 설정 시트(속도·연습 설정 이동) · ⏭ 시범 스킵 · 👀 다음 마디 미리보기 · 🎉 성공 «YEAH!» / 실패 «SHAKE IT OFF» 그래픽·효과음 · 🎨 그래피티 무대 썸네일 · 🎤 나나세·아리 키·가까이 · 🎧 플레이어 원키·끊김 수정 · 📚 배너 제거 -->
 <link rel="stylesheet" href="css/v893.css?v=893a">
 <script src="js/v893.js?v=928a"></script>
 <!-- v8.94 — 🎶 화음 이론 1장 위→아래 개편(8화음 외우기 → 터치패드 → 퀴즈) · 한자어 → 영어 표기 · 중복 버튼 3개 제거 · 터치패드 5개 무음 버그 수정 · 터치패드 '뾱' 제거 -->

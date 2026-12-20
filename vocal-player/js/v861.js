@@ -24,7 +24,7 @@
     if (mm) return mm[1];
     try { var o = JSON.parse(localStorage.getItem('yhDailyV9') || '{}'); if (o && o.char) return o.char; } catch (e) { /* noop */ }
     try { var c = localStorage.getItem('yhCharId'); if (c) return c; } catch (e) { /* noop */ }
-    return 'eden';
+    return 'seal';   /* v9.28 — 기본 하프물범 */
   }
   function homeMotion() {
     var lead = document.getElementById('hmLead');
