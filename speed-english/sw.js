@@ -1,7 +1,7 @@
-/* 라이트업 잉글리시 — 서비스워커 (lightup-hermes-2026-12-20.2)
+/* 라이트업 잉글리시 — 서비스워커 (lightup-hermes-2026-12-20.3)
    캐시를 두지 않고 네트워크로 그대로 보낸다(고치면 새로고침만으로 바로 반영).
    홈 화면 추가/앱 설치가 되도록 등록만 담당한다. */
-var SW_VERSION = 'lightup-hermes-2026-12-20.2';
+var SW_VERSION = 'lightup-hermes-2026-12-20.3';
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(self.clients.claim().then(function () {
