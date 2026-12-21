@@ -229,6 +229,16 @@ html[data-theme="light"] #studioView #modeInsight::after{color:rgba(150,110,40,.
 #yhModalBody .pf-stage .pf-riser,
 #hmStage .pf-riser{box-shadow:none !important}
 
+/* 모든 무대(홈 · 스튜디오 꾸미기 · 풀 밴드 · 데일리·프로필 어디든) — 캐릭터 발밑 그림자·필터 전부 제거 */
+.pf-lead img, .pf-fig img, .pf-lead video, .pf-fig video, .pf-lead .exprcut, .pf-fig .exprcut,
+.hm-guest img{filter:none !important; -webkit-filter:none !important; box-shadow:none !important}
+.pf-lead, .pf-fig, .hm-guest{filter:none !important; -webkit-filter:none !important}
+.pf-lead::after, .pf-fig::after, .pf-lead[data-sh]::after, .pf-fig[data-sh]::after,
+.duet-slot::after, .duet-slot[data-sh]::after, .hm-guest::after{
+  content:none !important; display:none !important; background:none !important; box-shadow:none !important}
+.pf-shade{display:none !important}
+.pf-riser{box-shadow:none !important}
+
 /* ---------------------------------------------------------------------------
    ⑦ 듀엣 임시 닫기(SHOW_DUET=false) — 진입 버튼 안전장치 (코드·데이터는 보존)
    --------------------------------------------------------------------------- */
