@@ -9,6 +9,9 @@
   'use strict';
   var DKEY = 'yhDuetV838';
   var OKEY = 'yhDuetOnV838';
+  /* v9.29 — 듀엣 임시 닫기. true 로 바꾸면 듀엣 진입 버튼과 듀엣 무대가 다시 열린다.
+     (듀엣 코드·저장된 짝 DKEY 는 그대로 보존 — 이 값만 true 로 되돌리면 된다) */
+  var SHOW_DUET = false;
   var LOOP = {
     eden: 'img/motion/eden-loop.webm?v=909', sera: 'img/motion/sera-loop.webm?v=907',
     noah: 'img/motion/noah-loop.webm?v=909', julian: 'img/motion/julian-loop.webm?v=909',
@@ -100,7 +103,7 @@
       return a.filter(function (x) { return typeof x === 'string'; }).slice(0, 2);
     } catch (e) { return []; }
   }
-  function isOn() { try { return localStorage.getItem(OKEY) === '1'; } catch (e) { return false; } }
+  function isOn() { if (!SHOW_DUET) return false; try { return localStorage.getItem(OKEY) === '1'; } catch (e) { return false; } }
   function setOn(v) { try { localStorage.setItem(OKEY, v ? '1' : '0'); } catch (e) { /* noop */ } }
   function setPair(a) {
     try { localStorage.setItem(DKEY, JSON.stringify((a || []).slice(0, 2))); } catch (e) { /* noop */ }
@@ -277,7 +280,7 @@
     if (!hd || !title) return;
     var isChar = /캐릭터\s*바꾸기/.test(title.textContent || '');
     var btn = document.getElementById('yhDuetTog');
-    if (!isChar) {
+    if (!isChar || !SHOW_DUET) {
       if (btn) btn.remove();
       if (card) card.classList.remove('is-char-modal');
       if (body) body.classList.remove('duet-mode');
@@ -335,6 +338,13 @@
 
   /* ---------- 시작 ---------- */
   function boot() {
+    /* v9.29 — SHOW_DUET=false: 예전에 켜 둔 듀엣 상태가 남아 있어도 버튼·듀엣 무대를 모두 걷어 내고 솔로로 보여 준다 */
+    if (!SHOW_DUET) {
+      var oldBtn = document.getElementById('yhDuetTog'); if (oldBtn) oldBtn.remove();
+      $$('.duet-hd').forEach(function (b) { b.remove(); });
+      var body0 = document.getElementById('yhModalBody'); if (body0) body0.classList.remove('duet-mode');
+      setTimeout(apply, 0); setTimeout(apply, 400); setTimeout(apply, 1200);
+    }
     var mask = document.getElementById('yhMask');
     var body = document.getElementById('yhModalBody');
     if (body && window.MutationObserver) {
@@ -368,7 +378,8 @@
   }
 
   window.YH_DUET = {
-    pair: pair, isOn: isOn, set: setPair, toggle: function (v) { setOn(!!v); paintToggle(); apply(); },
+    SHOW: SHOW_DUET,
+    pair: pair, isOn: isOn, set: setPair, toggle: function (v) { if (!SHOW_DUET) return; setOn(!!v); paintToggle(); apply(); },
     /* v8.73 — 내 프로필로 들어올 때 두 명이 곧바로 서 있게 (다른 모듈이 슬롯을 건드린 뒤에도) */
     refresh: function () { apply(); setTimeout(apply, 120); setTimeout(apply, 420); },
     apply: apply,
