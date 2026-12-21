@@ -1,0 +1,235 @@
+/* ============================================================================
+   연호 스튜디오 Vocal — v9.29 (2026-12-21)
+   UI 정리
+     ① 첫 페인트 — 보라 그라데이션 없이 홈과 같은 미드나잇 인디고(#151029) 단색
+     ② 「심화 과정」 위 4개 카드 — 비밀 발성 연구실 홈 네 문(2×2)과 같은
+        다크 네이비 + 샴페인 골드 감성의 2×2 그리드
+     ③ 「음악 인사이트」 — 2×2 바로 아래 작고 단정한 컴팩트 가로 바
+     ④ 「무대」 모달 — 상단 왼쪽 중복 「무대」 헤더와 1개짜리 탭 바 제거(× 는 유지)
+     ⑤ 「실력 오각형」 모달 — 전체 화면(full-height)으로 시원하게 정리
+     ⑥ 무대 미리보기(무대 전체·가까이) 캐릭터 발밑 그림자 전부 제거
+     ⑦ 듀엣 임시 닫기 — 버튼·듀엣 무대 안전장치
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   ① 첫 페인트
+   --------------------------------------------------------------------------- */
+html{background:#151029 !important}
+html[data-theme="light"]{background:#f7f5fc !important}
+
+/* ---------------------------------------------------------------------------
+   ② 「심화 과정」 — 2×2 그리드 (특허 발성 · 박자 · 리듬 · 화음 및 기교)
+   --------------------------------------------------------------------------- */
+#studioView{
+  display:grid !important;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  align-content:start;
+  align-items:stretch;
+  justify-content:start;
+  max-width:430px;
+}
+#studioView[hidden]{display:none !important}
+#studioView .stu-h{grid-column:1 / -1; margin-bottom:2px}
+#studioView .vh-sign{grid-column:1 / -1; margin-top:16px}
+
+#studioView .stu-row{
+  position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+  gap:0; width:auto; min-height:156px; max-height:none; flex:none;
+  padding:14px 13px 15px; border-radius:20px; overflow:hidden; isolation:isolate;
+  text-align:left; color:#f6f1e6;
+  background:
+    radial-gradient(130px 96px at 28px 34px, rgba(214,188,138,.15), rgba(214,188,138,0) 70%),
+    linear-gradient(158deg,#18222f 0%,#121b28 58%,#0e1622 100%) !important;
+  border:1px solid rgba(214,188,138,.24) !important;
+  box-shadow:0 16px 34px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.06) !important;
+  transition:transform .14s, border-color .18s, box-shadow .18s;
+}
+#studioView .stu-row:active{transform:scale(.985); border-color:rgba(214,188,138,.46) !important}
+#studioView .stu-row::before{display:none !important}
+#studioView .stu-row::after{
+  content:''; display:block !important; position:absolute; top:13px; right:14px;
+  width:auto; height:auto; left:auto; bottom:auto; transform:none;
+  font-size:9.4px; font-weight:900; letter-spacing:.2em; line-height:1;
+  color:rgba(214,188,138,.46); background:none !important; box-shadow:none !important;
+  pointer-events:none;
+}
+#modeLabTile::after{content:'01' !important}
+#modeRap::after{content:'02' !important}
+#modeRhythm::after{content:'03' !important}
+#modeHarmony::after{content:'04' !important}
+
+/* 금빛 유리 타일 아이콘 — 연구실 네 문과 같은 톤 */
+#studioView .stu-row .si,
+#studioView .stu-row .si.si-ico{
+  flex:none; width:42px; height:42px; margin:0 0 13px; border-radius:13px; padding:9px !important;
+  display:grid; place-items:center; color:#e8d3a2;
+  background:linear-gradient(155deg, rgba(214,188,138,.20), rgba(214,188,138,.05)) !important;
+  border:1px solid rgba(214,188,138,.30) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10) !important;
+}
+#studioView .stu-row .si svg{
+  display:block !important; width:100% !important; height:100% !important;
+  filter:sepia(.85) saturate(.7) hue-rotate(345deg) brightness(1.08) drop-shadow(0 1px 1px rgba(0,0,0,.30)) !important;
+}
+
+#studioView .stu-row .stx{flex:0 0 auto; width:100%; min-width:0; padding:0 2px 4px 0}
+#studioView .stu-row .stx b{
+  display:block; font-size:15.4px !important; line-height:1.28 !important; font-weight:900 !important;
+  letter-spacing:-.045em !important; color:#f6f1e6 !important; text-shadow:none !important;
+  word-break:keep-all;
+}
+#studioView .stu-row .stx span{
+  display:block; margin-top:5px !important; font-size:10px !important; line-height:1.46 !important;
+  font-weight:700 !important; color:#a9a190 !important; letter-spacing:-.01em;
+  word-break:keep-all;
+}
+#studioView .stu-row .sgo{display:none !important}
+
+/* ---------------------------------------------------------------------------
+   ③ 「음악 인사이트」 — 2×2 아래 컴팩트 가로 바
+   --------------------------------------------------------------------------- */
+#studioView #modeInsight{
+  grid-column:1 / -1; flex-direction:row; align-items:center; justify-content:flex-start;
+  gap:11px; min-height:62px; padding:11px 38px 11px 14px; border-radius:17px; margin-top:1px;
+  background:linear-gradient(158deg,#141d2a 0%,#111926 60%,#0e1520 100%) !important;
+  border-color:rgba(214,188,138,.18) !important;
+  box-shadow:0 12px 24px -20px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+#studioView #modeInsight::after{
+  content:'›' !important; top:50% !important; right:14px !important; transform:translateY(-50%) !important;
+  font-size:19px !important; font-weight:800; letter-spacing:0 !important; line-height:1;
+  color:rgba(214,188,138,.62) !important;
+}
+#studioView #modeInsight .si,
+#studioView #modeInsight .si.si-ico{width:36px; height:36px; margin:0; border-radius:12px; padding:7px !important}
+#studioView #modeInsight .stx{padding:0; display:flex; flex-direction:column; gap:2px}
+#studioView #modeInsight .stx b{font-size:13.4px !important; line-height:1.25 !important}
+#studioView #modeInsight .stx span{
+  margin-top:0 !important; font-size:9.8px !important; line-height:1.35 !important;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+/* 밝은 테마 — 같은 2×2 비율을 아이보리·골드 카드로 */
+html[data-theme="light"] #studioView .stu-row{
+  background:
+    radial-gradient(130px 96px at 28px 34px, rgba(201,164,92,.16), rgba(201,164,92,0) 70%),
+    linear-gradient(158deg,#fffdf8 0%,#faf5ea 60%,#f4eddd 100%) !important;
+  border-color:#e4d6b8 !important;
+  box-shadow:0 14px 28px -22px rgba(80,55,20,.45), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] #studioView .stu-row .stx b{color:#2b2418 !important}
+html[data-theme="light"] #studioView .stu-row .stx span{color:#7c6d52 !important}
+html[data-theme="light"] #studioView .stu-row::after{color:rgba(150,110,40,.55)}
+html[data-theme="light"] #studioView .stu-row .si,
+html[data-theme="light"] #studioView .stu-row .si.si-ico{
+  background:linear-gradient(155deg,#fff8e8,#f3e6c8) !important; border-color:#e3d2ac !important}
+html[data-theme="light"] #studioView .stu-row .si svg{
+  filter:sepia(.9) saturate(.75) hue-rotate(345deg) brightness(.9) !important}
+html[data-theme="light"] #studioView #modeInsight{
+  background:linear-gradient(158deg,#fffdf8 0%,#f7f1e3 100%) !important;
+  border-color:#e4d6b8 !important}
+html[data-theme="light"] #studioView #modeInsight::after{color:rgba(150,110,40,.65) !important}
+
+/* ---------------------------------------------------------------------------
+   ④ 「무대」 모달 — 상단 왼쪽 중복 헤더 제거 · 1개뿐인 탭 바 숨김 (× 유지)
+   --------------------------------------------------------------------------- */
+.yhm-card.yhm-shop .yhm-hd{justify-content:flex-end; padding:10px 12px 0; min-height:44px}
+.yhm-card.yhm-shop .yhm-hd #yhModalTitle{display:none !important}
+.yhm-card.yhm-shop .shop-tabs{display:none !important}
+
+/* ---------------------------------------------------------------------------
+   5 「실력 오각형」 모달 — 전체 화면으로 정리
+   --------------------------------------------------------------------------- */
+.yh-mask .yhm-card.yhm-radar{
+  height:calc(100dvh - 6px);
+  max-height:calc(100dvh - 6px);
+  border-radius:26px 26px 0 0;
+}
+.yhm-radar .yhm-hd{padding:16px 18px 8px}
+.yhm-radar .yhm-body{
+  padding:0 16px 12px; gap:11px;
+  display:flex; flex-direction:column; overflow-y:auto;
+}
+.yhm-radar .pf-dia{
+  flex:1 1 auto; min-height:0; display:flex; flex-direction:column; justify-content:space-between;
+  padding:16px 14px 14px; border-radius:22px;
+}
+.yhm-radar .pf-total{margin:0 2px 10px; padding-bottom:10px}
+.yhm-radar .pf-total span{font-size:11px}
+.yhm-radar .pf-total b{font-size:32px}
+.yhm-radar .pf-total em{font-size:10px}
+.yhm-radar .pf-dia svg{width:100%; height:auto; max-height:46vh; margin:4px auto 2px; flex:0 1 auto}
+.yhm-radar .pf-legend{margin-top:6px}
+.yhm-radar .pf-legend span{font-size:9.5px}
+.yhm-radar .pf-stats{gap:8px; margin-top:10px}
+.yhm-radar .pf-stat{padding:11px 11px; border-radius:15px; gap:8px}
+.yhm-radar .pf-stat .ps-e{font-size:16px}
+.yhm-radar .pf-stat .ps-t b{font-size:10.5px}
+.yhm-radar .pf-stat .ps-v{font-size:14px}
+.yhm-radar .yhm-body > .pf-btn.primary{flex:none; padding:15px; font-size:12.5px; margin-top:2px}
+@media (min-width:700px){
+  .yh-mask .yhm-card.yhm-radar{
+    height:min(780px, calc(100dvh - 36px)); max-height:calc(100dvh - 36px);
+    margin:18px; border-radius:26px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   ⑥ 무대 미리보기 — 캐릭터 발밑 그림자 전부 제거
+   (스튜디오 꾸미기 「무대 전체」·「가까이」 · 풀 밴드 무대 · 홈 무대)
+   --------------------------------------------------------------------------- */
+#profRoot .pf-stage .pf-lead img,
+#profRoot .pf-stage .pf-fig img,
+#profRoot .pf-stage .pf-lead video,
+#profRoot .pf-stage .pf-fig video,
+#profRoot .pf-stage .pf-lead .exprcut,
+#profRoot .pf-stage .pf-fig .exprcut,
+#yhModalBody .pf-stage .pf-lead img,
+#yhModalBody .pf-stage .pf-fig img,
+#yhModalBody .pf-stage .pf-lead video,
+#yhModalBody .pf-stage .pf-fig video,
+#yhModalBody .pf-stage .pf-lead .exprcut,
+#yhModalBody .pf-stage .pf-fig .exprcut,
+#hmStage .pf-lead img,
+#hmStage .pf-fig img,
+#hmStage .pf-lead video,
+#hmStage .pf-fig video,
+#hmStage .pf-lead .exprcut,
+#hmStage .pf-fig .exprcut{
+  filter:none !important; -webkit-filter:none !important; box-shadow:none !important;
+}
+#profRoot .pf-stage .pf-lead,
+#yhModalBody .pf-stage .pf-lead,
+#hmStage .pf-lead,
+#hmStage .hm-guest{filter:none !important; -webkit-filter:none !important}
+
+#profRoot .pf-stage .pf-lead::after,
+#profRoot .pf-stage .pf-fig::after,
+#profRoot .pf-stage .pf-lead[data-sh]::after,
+#profRoot .pf-stage .pf-fig[data-sh]::after,
+#profRoot .pf-stage .duet-slot::after,
+#profRoot .pf-stage .duet-slot[data-sh]::after,
+#yhModalBody .pf-stage .pf-lead::after,
+#yhModalBody .pf-stage .pf-fig::after,
+#yhModalBody .pf-stage .pf-lead[data-sh]::after,
+#yhModalBody .pf-stage .pf-fig[data-sh]::after,
+#yhModalBody .pf-stage .duet-slot::after,
+#yhModalBody .pf-stage .duet-slot[data-sh]::after,
+#hmStage .duet-slot::after,
+#hmStage .duet-slot[data-sh]::after,
+.home .hm-guest::after,
+#hmStage .hm-guest::after{
+  content:none !important; display:none !important; background:none !important; box-shadow:none !important;
+}
+#profRoot .pf-stage .pf-shade,
+#yhModalBody .pf-stage .pf-shade,
+#hmStage .pf-shade{display:none !important}
+#profRoot .pf-stage .pf-riser,
+#yhModalBody .pf-stage .pf-riser,
+#hmStage .pf-riser{box-shadow:none !important}
+
+/* ---------------------------------------------------------------------------
+   ⑦ 듀엣 임시 닫기(SHOW_DUET=false) — 진입 버튼 안전장치 (코드·데이터는 보존)
+   --------------------------------------------------------------------------- */
+#yhDuetTog, .yhm-hd .duet-hd, #duetBar{display:none !important}
