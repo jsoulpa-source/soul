@@ -21,17 +21,66 @@ html[data-theme="light"]{background:#f7f5fc !important}
    ② 「심화 과정」 — 2×2 그리드 (특허 발성 · 박자 · 리듬 · 화음 및 기교)
    --------------------------------------------------------------------------- */
 #studioView{
+  position:relative;
   display:grid !important;
   grid-template-columns:1fr 1fr;
+  /* 1 헤더 · 2~3 카드 2×2 · 4 음악 인사이트 · 5 유동 여백 · 6 하단 브랜드 */
+  grid-template-rows:auto auto auto auto minmax(0,1fr) auto;
   gap:11px;
-  align-content:start;
+  align-content:stretch;
   align-items:stretch;
   justify-content:start;
   max-width:430px;
+  /* v9.29.2 — v851 의 100dvh-96px 대신, v926 아래 여백(36px)까지 포함해 한 화면에 꼭 맞게 */
+  min-height:calc(100dvh - 121px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
 }
 #studioView[hidden]{display:none !important}
-#studioView .stu-h{grid-column:1 / -1; margin-bottom:2px}
-#studioView .vh-sign{grid-column:1 / -1; margin-top:16px}
+/* v9.29.2 — v834 의 hm-in 최소 높이(100dvh-15px)까지 더해지면 29px 넘쳐 스크롤이 생기므로, 심화 과정에서는 내용 높이에 맡긴다 */
+.home.studio-open .hm-in{min-height:0 !important}
+/* v9.29.2 — 헤더는 위에 그대로 두고, 카드 묶음만 화면 높이에 맞춰 살짝 아래로 */
+#studioView .stu-h{grid-column:1 / -1; margin-bottom:clamp(26px, 5.2vh, 44px)}
+
+
+/* v9.29.2 — 하단 브랜드 시그니처 — 홈 상단 「VOICE ART · 연호 스튜디오」를 은은하게 녹임
+   · 샴페인 골드 스몰캡 + 뮤트 톤 세리프 · 과하지 않은 투명도 · 터치 방해 없음 */
+#studioView .vh-sign{
+  grid-column:1 / -1;
+  grid-row:6;
+  align-self:end;
+  display:flex !important;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  margin:0;
+  padding:8px 0 8px;
+  opacity:1;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#studioView .vh-sign::before{
+  content:''; display:block; width:36px; height:1px; margin-bottom:2px;
+  background:linear-gradient(90deg, rgba(214,188,138,0), rgba(214,188,138,.55), rgba(214,188,138,0));
+}
+#studioView .vh-sign b{
+  font-family:'Montserrat',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:8.8px; font-weight:600; letter-spacing:.56em; text-indent:.56em;
+  line-height:1; text-transform:uppercase;
+  color:rgba(226,199,143,.68) !important;
+}
+#studioView .vh-sign span{
+  font-family:'Gowun Batang',Nanum Myeongjo,serif;
+  font-size:13.5px; font-weight:700; letter-spacing:.34em; text-indent:.34em;
+  line-height:1.15; color:rgba(215,200,168,.64) !important;
+}
+html[data-theme="light"] #studioView .vh-sign::before{
+  background:linear-gradient(90deg, rgba(169,116,26,0), rgba(169,116,26,.42), rgba(169,116,26,0));
+}
+html[data-theme="light"] #studioView .vh-sign b{color:rgba(150,106,30,.74) !important}
+html[data-theme="light"] #studioView .vh-sign span{color:rgba(98,88,72,.66) !important}
+/* 라이트 테마 — 심화 과정 헤더 제목이 흰색으로 떠 읽기 어렵던 것 */
+html[data-theme="light"] #studioView .stu-h b{color:#2c2444}
 
 #studioView .stu-row{
   position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
