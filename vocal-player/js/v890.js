@@ -57,7 +57,7 @@
 
   var G = {
     open: false, mode: 'train', show: null, phase: 'idle', bar: 0,
-    spb: 0.6, bars: 1, onsets: [], marks: [], trial: { failed: false, streak: 0 },
+    spb: 0.6, bars: 1, onsets: [], guides: [], marks: [], trial: { failed: false, streak: 0 },
     acc: 0, res: null, attempt: 0, done: null, raf: 0, timer: 0,
     t0: 0, countStart: 0, listenStart: 0, tapStart: 0, endTime: 0,
     judge: null, judgeT: 0, extra: 0, live: null, autoT: null,
@@ -103,6 +103,8 @@
       A.guide = A.ctx.createGain(); A.guide.gain.value = 0.92; A.guide.connect(A.master);
       A.tap = A.ctx.createGain(); A.tap.gain.value = 0.9; A.tap.connect(A.master);
       A.ui = A.ctx.createGain(); A.ui.gain.value = 0.6; A.ui.connect(A.master);
+      /* v9.31 — 카운트 «딱·딱·딱·딱» 전용 통로. 비트 OFF(A.beat gain 0)여도 항상 들리게 */
+      A.click = A.ctx.createGain(); A.click.gain.value = 0.9; A.click.connect(A.master);
       A.noise = makeNoise(0.3);
     }
     if (A.ctx.state === 'suspended') { try { A.ctx.resume(); } catch (e) { /* noop */ } }
@@ -300,7 +302,17 @@
       o.start(t); o.stop(t + 0.18);
     }
   }
+  /* v9.31 — 시범(듣기) 음표 타이밍마다 «딱» 우드블록 클릭. 비트 OFF 여도 A.guide 로 들린다 */
+  function woodClick(t, acc) {
+    if (!A.ctx) return;
+    var out = A.guide || A.master || A.ctx.destination;
+    try {
+      osc('square', acc ? 1620 : 1210, t, 0.038, acc ? 0.42 : 0.30, out, acc ? 880 : 680);
+      noiseHit(t, 0.016, 'highpass', 3300, 1.15, 0.10, out);
+    } catch (e) { /* noop */ }
+  }
   function guide(t, acc) {
+    woodClick(t, acc ? 1 : 0.6);
     demoClap(t, acc ? 1 : 0.6);
     osc('sine', acc ? 1760 : 1320, t, 0.02, 0.10, A.guide);
   }
@@ -1198,15 +1210,8 @@
           '<span class="g90-wave" id="g90Wave"></span>' +
           '<span class="g90-judge" id="g90Judge"></span>' +
         '</div>' +
-        '<div class="g90-bars" id="g90Bars"></div>' +
         '<p class="g90-cap" id="g90Cap">LP판을 터치해서 바늘을 찍어 보세요!' +
           '<span>음표 아래에 내 타이밍이 바로 찍혀요</span></p>' +
-      '</div>' +
-      '<div class="g90-key">' +
-        '<i><em style="background:#16a34a"></em>정확</i>' +
-        '<i><em style="background:#0891b2"></em>살짝</i>' +
-        '<i><em style="background:#ea580c"></em>빠름</i>' +
-        '<i><em style="background:#4f46e5"></em>느림</i>' +
       '</div>' +
       '<div id="g90Res" hidden></div>';
   }
@@ -1230,19 +1235,24 @@
 
   function buildOnsets() {
     var slots = slotsOf(G.show);
-    var out = [];
+    var out = [], guides = [];
     slots.forEach(function (sl, si) {
       var items = (sl.pat && sl.pat.byBar && sl.pat.byBar[sl.idx]) || [];
       items.forEach(function (it, k) {
+        var off = it.note ? (it.note.o || 0) / 1000 : 0;
         out.push({
           bar: si, i: k, p: it.pInBar, acc: it.note ? it.note.acc : 0.7,
           o: it.note ? (it.note.o || 0) : 0,
-          t: G.tapStart + (si * 4 + it.pInBar) * G.spb + (it.note ? (it.note.o || 0) / 1000 : 0),
+          t: G.tapStart + (si * 4 + it.pInBar) * G.spb + off,
           grade: null, d: 0
         });
+        /* v9.31 — 시범(듣기) 구간 음표 시각. 예전엔 듣기 가이드가 «내 턴» 시각(tapStart)으로
+           예약돼 시범 구간이 통째로 무음이었다 → 듣기 시작(listenStart) 기준으로 따로 잡는다 */
+        guides.push({ t: G.listenStart + (si * 4 + it.pInBar) * G.spb + off, acc: it.note ? it.note.acc : 0.7 });
       });
     });
     G.onsets = out;
+    G.guides = guides;
   }
 
   function setPhase(kind, label, cls) {
@@ -1510,7 +1520,9 @@
   /* ---- v9.00 — 시범 전 4박 카운트 «딱» (나무 막대소리) ---- */
   function countClick(t, accent) {
     if (!A.ctx) return;
-    var out = A.beat || A.master || A.ctx.destination;
+    /* v9.31 — A.beat 은 비트 OFF 일 때 gain 0 이라 카운트 소리가 통째로 묻혔다.
+       비트 설정과 무관한 A.click 으로 보낸다 */
+    var out = A.click || A.guide || A.master || A.ctx.destination;
     try {
       osc('square', accent ? 1760 : 1230, t, 0.045, accent ? 0.5 : 0.36, out, accent ? 900 : 700);
       noiseHit(t, 0.018, 'highpass', 3200, 1.1, 0.10, out);
@@ -1542,13 +1554,13 @@
       G.clicksDone = true;
       for (var ci = 0; ci < 4; ci++) countClick(G.clickStart + ci * G.spb, ci === 0);
     }
-    /* 듣기 가이드 */
+    /* 듣기(시범) 가이드 — 듣기 시작 시각 기준으로 예약된 음표 타이밍마다 «딱» */
     guard = 0;
     while (guard++ < 64) {
-      var on = G.onsets[G.nextGuide];
-      if (!on) break;
-      if (on.t > horizon) break;
-      if (on.t > now - 0.04) guide(on.t, on.acc >= 0.8);
+      var gd = G.guides[G.nextGuide];
+      if (!gd) break;
+      if (gd.t > horizon) break;
+      if (gd.t > now - 0.04) guide(gd.t, gd.acc >= 0.8);
       G.nextGuide++;
     }
   }

@@ -30,6 +30,8 @@
   }
 
   function build() {
+    /* v9.31 — 정현호 님: 「내 곡 배경음」 기능 자체를 없앰 (버튼·동작 제거, 코드는 보존) */
+    return;
     var stage = $('#hmStage');
     if (!stage || $('#v862BgmBtn')) return;
     var b = document.createElement('button');
@@ -53,6 +55,7 @@
   }
 
   async function play() {
+    return false;   /* v9.31 — 「내 곡 배경음」 기능 제거 */
     var s = saved();
     if (!s || !s.song) { toast('🎼 작곡 체험 4단계에서 완성곡을 저장해 주세요'); return false; }
     var api = window.YH862C;

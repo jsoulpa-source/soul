@@ -11,7 +11,7 @@
 <!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v9.32-2026-12-22-gold-emblem-settings">
+<meta name="build" content="v9.32-2026-12-22-gold-emblem-settings-rhythm-sound-daily-top">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <!-- v9.29 — 첫 페인트: 홈과 같은 미드나잇 인디고(#151029) 단색.
@@ -20,10 +20,17 @@
 html{background:#151029}
 html[data-theme="light"]{background:#f7f5fc}
 #bootVeil{position:fixed; inset:0; z-index:9998; background:#151029; pointer-events:none;
-  transition:opacity .28s ease, visibility .28s ease; animation:bvHide .3s ease 6.5s forwards}
+  transition:opacity .28s ease, visibility .28s ease}
 html[data-theme="light"] #bootVeil{background:#f7f5fc}
 #bootVeil.gone{opacity:0; visibility:hidden}
 @keyframes bvHide{to{opacity:0; visibility:hidden}}
+/* v9.31 — 첫 페인트 보호(파란 화면에 큰 YH 글자·alt 글자 깜빡임 방지):
+   맨 끝에서 불러오는 css/v930.css·v932.css 를 기다리지 않고, 홈 엠블럼 크기와 캐릭터 로딩 숨김을 먼저 잡아 둔다 */
+.home .hm-emblem > .hm-emblem-logo{display:block; width:auto; height:clamp(50px,15.5vw,74px); max-width:100%;
+  margin:0 auto 5px; pointer-events:none; user-select:none; -webkit-user-drag:none}
+#hmMascot{opacity:0}
+#hmMascot.ready{opacity:1}
+#hmMascot:not([src]),#hmMascot[src=""]{visibility:hidden}
 </style>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8161,14 +8168,16 @@ html[data-theme="vip"]:not(#vh817) details.yhd>summary{background:#241b4b; borde
 </style>
 </head>
 <body>
-<!-- v9.29 — 첫 화면 베일: 보라 그라데이션·로고 없이 바탕색(#151029) 한 겹만 덮어 두었다가 홈이 준비되면 사라진다 -->
+<!-- v9.29 — 첫 화면 베일: 바탕색(#151029) 한 겹.
+     v9.31 — 문서를 다 읽고 맨 끝의 스타일·스크립트까지 준비된 뒤(window load)에만 걷는다.
+     (예전엔 홈 태그가 보이자마자 걷어, 끝쪽 CSS 가 오기 전 «큰 YH 글자»가 깜빡였다) -->
 <div id="bootVeil" aria-hidden="true"></div>
-<script>(function(){var v=document.getElementById('bootVeil');if(!v)return;var done=0;
+<script>(function(){var v=document.getElementById('bootVeil');if(!v){return;}var done=0;
 function hide(){if(done)return;done=1;v.className='gone';setTimeout(function(){try{v.remove()}catch(e){v.style.display='none'}},500);}
-function ready(){var h=document.getElementById('homeScreen');return !!(h&&!h.hidden&&h.getClientRects().length>0);}
+function go(){setTimeout(hide,120);}
 var t0=Date.now();
-(function poll(){if(done)return;if((ready()&&Date.now()-t0>350)||Date.now()-t0>6000){hide();return;}setTimeout(poll,120);})();
-window.addEventListener('load',function(){setTimeout(hide,180)});
+if(document.readyState==='complete')go();else window.addEventListener('load',go);
+(function poll(){if(done)return;if(Date.now()-t0>9000){hide();return;}setTimeout(poll,250);})();
 })();</script>
 <script>
 /* =====================================================================
@@ -8558,7 +8567,7 @@ window.addEventListener('load',function(){setTimeout(hide,180)});
 
    <div class="hm-id" id="hmHero">
     <div class="hm-emblem">
-      <img class="hm-emblem-logo" id="hmEmblemLogo" src="img/brand/yh-emblem-gold.png?v=932gold" alt="" aria-hidden="true" decoding="async">
+      <img class="hm-emblem-logo" id="hmEmblemLogo" src="img/brand/yh-emblem-gold.png?v=932gold" style="display:block;width:auto;height:clamp(50px,15.5vw,74px);max-width:100%;margin:0 auto 5px" alt="" aria-hidden="true" decoding="async">
       <div class="hm-slogan" aria-hidden="true">V O I C E&#160;&#160;&#160;A R T</div>
       <h1 class="hm-title-h1">
         <span class="a11y">연호 스튜디오</span>
@@ -43110,7 +43119,7 @@ body:not(.cm-on-home) .g-theme{display:none !important}
     m.classList.remove('on'); CM.open = false;
     setTimeout(function () { if (!CM.open) m.hidden = true; }, 190);
   }
-  window.YHCM = { open: openSheet, close: closeSheet, modes: MODES, paint: paintSheet };
+  window.YHCM = { open: openSheet, close: closeSheet, modes: MODES, paint: paintSheet, pick: pick, isOpen: function () { return !!CM.open; } };
 
   /* html[data-cm] — 테마별 스킨용 */
   function setCm(id) {
@@ -45733,7 +45742,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v862-compose.js?v=902a"></script>
 <script src="js/v862-vibrato.js?v=862a"></script>
 <script src="js/v862-voice.js?v=862a"></script>
-<script src="js/v862-home.js?v=862a"></script>
+<script src="js/v862-home.js?v=931a"></script>
 <script src="js/v863.js?v=863a"></script>
 <!-- v8.64 — 🎢 비브라토 전면 개편 · 🎼 작곡 6단계(리듬 신설) · 자유연습실 이름 · 연구실 비번 유지 · 프로필 모션 -->
 <link rel="stylesheet" href="css/v864.css?v=864a">
@@ -45775,7 +45784,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v880.js?v=880b"></script>
 <!-- v8.82 — ⚙ 설정(옵션) · 🎉 고득점(80~85%↑) 폭죽·팡파레 · 🎨 스튜디오 꾸미기 · 🫧 발성·공명 · 아이폰 감성 음각·양각 아이콘 -->
 <link rel="stylesheet" href="css/v882.css?v=882a">
-<script src="js/v882.js?v=932a"></script>
+<script src="js/v882.js?v=932b"></script>
 <!-- v8.83 — 🎨 그래피티 모드·골목길 무대 · 🦭 하프물범 · 🥁 크림 악보(음표 방향 교정) · 한 곡 반복 아이콘 정중앙 · 정지=녹음실 ON/OFF · 🏅 100% 축하·「오늘도 끝!」 · 만화 좌우 스와이프·인물 도감 자동 스크롤 -->
 <link rel="stylesheet" href="css/v883.css?v=883a">
 <script src="js/v883.js?v=928a"></script>
@@ -45796,7 +45805,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v889.js?v=928a"></script>
 <!-- v8.90 — 💿 랩 박자 훈련소 «그래피티 LP» (신문지 악보 · 회전 LP·바늘 · 음표 밑 마커 · 2연속 성공 · 비트 ON/OFF · 스크래치 타격음) -->
 <link rel="stylesheet" href="css/v890.css?v=890c">
-<script src="js/v890.js?v=919b"></script><!-- v8.99 — 🎶 94개 리듬 악보 «두툼 손그림 코믹» 음표·쉼표 (민정 님 승인 v2 시안 · notes.py 파라메트릭 생성기 이식) -->
+<script src="js/v890.js?v=931a"></script><!-- v8.99 — 🎶 94개 리듬 악보 «두툼 손그림 코믹» 음표·쉼표 (민정 님 승인 v2 시안 · notes.py 파라메트릭 생성기 이식) -->
 <!-- v8.91 — 🎤 리듬 완료 에이스 «Nailed the pocket!» 풀 화면 엔딩(「오늘도 끝!」음성·폭죽은 리듬에서 제외) · 🥁 LP 회전 눈금선 ON/OFF · 📚 데일리 상단 중복 줄 제거·무대 확대 · 🎥 카메라 「가까이·무대 전체」만 · 🎛️ 자유 연습실 「랩 박자→박자」 -->
 <link rel="stylesheet" href="css/v891.css?v=895a">
 <script src="js/v891.js?v=907"></script>
@@ -46109,6 +46118,9 @@ html[data-grf="1"] #quickPlayer::after{display:none !important}
 <link rel="stylesheet" href="css/v929.css?v=929b">
 <link rel="stylesheet" href="css/v930.css?v=930a">
 <link rel="stylesheet" href="css/v932.css?v=932a">
+<!-- v9.31 — 카운트·시범 소리 / 하단 범례 제거 / 데일리 상단(오늘·요일·무대) / 플레이어 피치 노트 / 첫 페인트 보호 -->
+<link rel="stylesheet" href="css/v931.css?v=931a">
+<script src="js/v931.js?v=931a" defer></script>
 <script id="v925js">
 /* =========================================================================
    v9.25 · 첫 화면 단순화 + 🦭 캐릭터 하나로 통일
