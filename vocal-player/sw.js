@@ -1,4 +1,5 @@
-/* 연호 스튜디오 — 서비스워커 (v9.33 · 2026-12-22 — 리듬 게임 진입 시 메트로놈(비트) 기본 ON · LP 판 위 음표 타이밍 직선(눈금선) 제거 · 데일리 무대 하단 어두운 띠 제거·모든 캐릭터 무대 안에 비율 맞춤 · 데일리 상단 「데일리 레슨」 타이틀 · 그래피티 «DAILY · MIC CHECK 1,2» 태그 제거 · 아래 v9.32b~ 포함)
+/* 연호 스튜디오 — 서비스워커 (v9.35 · 2026-12-22 — 데일리 레슨 무대 발 뒤 골드 2줄(바닥선·발밑 타원 빛무리) 제거 · css/v935.css · 캐시 yh-studio-v9.35-2026-12-22-stage-floor-clean)
+   서비스워커 (v9.33 · 2026-12-22 — 리듬 게임 진입 시 메트로놈(비트) 기본 ON · LP 판 위 음표 타이밍 직선(눈금선) 제거 · 데일리 무대 하단 어두운 띠 제거·모든 캐릭터 무대 안에 비율 맞춤 · 데일리 상단 「데일리 레슨」 타이틀 · 그래피티 «DAILY · MIC CHECK 1,2» 태그 제거 · 아래 v9.32b~ 포함)
    서비스워커 (v9.32b · 2026-12-22 — 리듬 카운트·시범 «딱» 소리 + 하단 범례/막대줄 제거 + 데일리 상단 개편 + 플레이어 피치 노트 + 첫 페인트 보호 · 아래 v9.32 설정 컬러 모드·샴페인 골드 엠블럼 포함)
    서비스워커 (v9.32 · 2026-12-22 — 홈 YH 엠블럼 1번 샴페인 골드 각인 교체 · 컬러 모드 알약을 ⚙ 설정 시트 안으로 이동 · 홈 상단 당김(hm-in 46px) · css/v932.css · js/v882.js?v=932a · img/brand/yh-emblem-gold.png?v=932gold)
    서비스워커 (v9.31 · 2026-12-22 — 1안 딥 네이비 #101E38 볼드 YH + 골드 음파 앱 아이콘 5종 교체: 스퀴클(n=3.6) 투명 512/192/favicon · maskable 풀 블리드 86% 안전 수납 · apple-touch 180 풀 블리드 · 아이콘 캐시 ?v=931navy)
@@ -111,7 +112,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.34-2026-12-22-daily-stage-scale';
+const CACHE = 'yh-studio-v9.35-2026-12-22-stage-floor-clean';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -787,6 +788,11 @@ const V934 = [
   'js/v898.js?v=934a'
 ];
 
+/* v9.35 — 데일리 레슨 무대 발 뒤 골드 2줄(바닥 수평선·발밑 타원 빛무리) 제거 */
+const V935 = [
+  'css/v935.css?v=935a'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -833,7 +839,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901, V903, V904, V922, V923, V925, V926, V927, V928, V929, V930, V932, V931, V933, V934).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901, V903, V904, V922, V923, V925, V926, V927, V928, V929, V930, V932, V931, V933, V934, V935).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }
