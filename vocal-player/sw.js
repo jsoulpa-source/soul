@@ -111,7 +111,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.33-2026-12-22-metro-on-lp-lines-off-daily-stage-title';
+const CACHE = 'yh-studio-v9.34-2026-12-22-daily-stage-scale';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -782,6 +782,11 @@ const V933 = [
   'js/v896.js?v=933a'
 ];
 
+/* v9.34 — 데일리 레슨 무대(좁은·넓은) 캐릭터 비율 축소(0.86 → 0.70) */
+const V934 = [
+  'js/v898.js?v=934a'
+];
+
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
 const BACKDROPS = [
   'img/backdrops/lesson.webp',
@@ -828,7 +833,7 @@ self.addEventListener('install', function (e) {
     try {
       const c = await caches.open(CACHE);
       /* 하나가 실패해도 설치가 멈추지 않게 */
-      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901, V903, V904, V922, V923, V925, V926, V927, V928, V929, V930, V932, V931, V933).map(function (p) {
+      await Promise.all(PETS.concat(SINGERS, BAND, ARTISTS, STAGES, DRONES, BACKDROPS, CLIPS, V835, V852, V865, V877, V878, V880, V882, V883, V884, V886, V887, V888, V891, V892, V893, V894, V895, V898, V900, V901, V903, V904, V922, V923, V925, V926, V927, V928, V929, V930, V932, V931, V933, V934).map(function (p) {
         return c.add(new Request(p, { cache: 'reload' })).catch(function () { /* noop */ });
       }));
     } catch (err) { /* noop */ }

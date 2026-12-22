@@ -289,6 +289,8 @@
        (예전엔 부모 .v9n-mid 를 재서, 옆 탭 열까지 포함한 더 큰 상자 높이에 캐릭터를 맞춰
         머리·발·꼬리가 무대 프레임 밖(버튼·옆 탭 쪽)으로 밀려났다) */
     var narrowDaily = host.classList.contains('v9n-main');
+    /* v9.34 — 넓은 데일리 무대(#dlV9Stage > #dlV9Char)도 좁은 무대와 같은 비율 기준을 쓴다 */
+    var wideDaily = !narrowDaily && (host.id === 'dlV9Char' || (host.parentElement && host.parentElement.id === 'dlV9Stage'));
     var st = narrowDaily ? host : (host.closest('.pf-stage') || host.parentElement);
     if (!st) return;
     /* v9.10 — 이 무대의 발밑 그림자는 매번 다시 그린다 (칸이 바뀌면 옛 그림자가 남지 않게) */
@@ -308,9 +310,10 @@
       bottomY = S.y + S.height * (1 + feetDrop(cam, st));
     } else {
       /* 데일리 레슨 무대 — 앱의 − ＋ 확대(--dlz)를 그대로 곱한다 */
-      /* v9.33 — 좁은 화면 데일리 무대는 무대 높이의 86% 로: 머리 위·발밑에 여백을 두고
-         모든 캐릭터(키 큰 소울·가로로 넓은 하프물범 등)가 무대 프레임 안에 통째로 들어간다 */
-      D = (narrowDaily ? .86 : (duet ? .88 : .92)) * S.height * dailyZoom();
+      /* v9.34 — 데일리 레슨 무대(좁은 .v9n-main · 넓은 #dlV9Stage) 캐릭터 기준 높이를 0.86 → 0.70(듀엣 0.68)으로 낮춘다.
+         무대 트러스·조명과 캐릭터 크기를 비교했을 때 캐릭터가 무대를 거의 꽉 채우던 것을 줄여,
+         상단 조명 아래와 바닥·양옆에 여백이 자연스럽게 살아나게 한다 (가로로 넓은 하프물범도 과하게 차지 않는다) */
+      D = (duet ? .68 : .70) * S.height * dailyZoom();
       bottomY = S.y + S.height - 2;   /* 발끝이 무대 아래 테두리에 닿지 않게 2px */
     }
 
@@ -324,7 +327,7 @@
     } else {
       var cx = S.x + S.width / 2;
       Array.prototype.slice.call(host.children).forEach(function (el) {
-        if (el.tagName === 'IMG' || el.tagName === 'VIDEO') place(el, D, bottomY, cx, S, { fitBox: narrowDaily });
+        if (el.tagName === 'IMG' || el.tagName === 'VIDEO') place(el, D, bottomY, cx, S, { fitBox: narrowDaily || wideDaily });
       });
     }
   }
