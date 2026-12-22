@@ -11,7 +11,7 @@
 <!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v9.32-2026-12-22-gold-emblem-settings-rhythm-sound-daily-top">
+<meta name="build" content="v9.33-2026-12-22-metro-on-lp-lines-off-daily-stage-title">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <!-- v9.29 — 첫 페인트: 홈과 같은 미드나잇 인디고(#151029) 단색.
@@ -28970,7 +28970,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
 
   function stageHosts() { return [$('#dlV9Char'), document.querySelector('#dlv9Narrow .v9n-main')].filter(Boolean); }
-  function baseFaceOf(host) { return host ? host.querySelector('img:not(.exprcut):not(.loopvid)') : null; }
+  function baseFaceOf(host) { return host ? (host.querySelector('#v9nFace, #dlV9Face') || host.querySelector('img:not(.exprcut):not(.loopvid):not(.v888-rig-img)')) : null; }   /* v9.33 — 좁은 무대 .v9n-main 의 첫 img 는 콘서트 조명(.v888-rig-img)이라, 표정 컷·src 교체 대상이 조명으로 바뀌어 캐릭터가 두 마리로 보이던 문제 수정 */
 
   function stopExprCuts() {
     if (LOOP.cuts) { clearInterval(LOOP.cuts); LOOP.cuts = null; }
@@ -45805,7 +45805,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v889.js?v=928a"></script>
 <!-- v8.90 — 💿 랩 박자 훈련소 «그래피티 LP» (신문지 악보 · 회전 LP·바늘 · 음표 밑 마커 · 2연속 성공 · 비트 ON/OFF · 스크래치 타격음) -->
 <link rel="stylesheet" href="css/v890.css?v=890c">
-<script src="js/v890.js?v=931a"></script><!-- v8.99 — 🎶 94개 리듬 악보 «두툼 손그림 코믹» 음표·쉼표 (민정 님 승인 v2 시안 · notes.py 파라메트릭 생성기 이식) -->
+<script src="js/v890.js?v=933a"></script><!-- v8.99 — 🎶 94개 리듬 악보 «두툼 손그림 코믹» 음표·쉼표 (민정 님 승인 v2 시안 · notes.py 파라메트릭 생성기 이식) -->
 <!-- v8.91 — 🎤 리듬 완료 에이스 «Nailed the pocket!» 풀 화면 엔딩(「오늘도 끝!」음성·폭죽은 리듬에서 제외) · 🥁 LP 회전 눈금선 ON/OFF · 📚 데일리 상단 중복 줄 제거·무대 확대 · 🎥 카메라 「가까이·무대 전체」만 · 🎛️ 자유 연습실 「랩 박자→박자」 -->
 <link rel="stylesheet" href="css/v891.css?v=895a">
 <script src="js/v891.js?v=907"></script>
@@ -45821,11 +45821,11 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.95 — C코드 통일(Lv1~3) · 화음 답지 구성 원리 설명 · 전위/기본 전환 스위치 · 듀엣 완료 캐릭터 잘림 0건 · 「Two voices, one chord.」 음원(2번 스트링 패드) · 정확도 100% 오표시 수정 · 엔딩 뒤 옛 요약 제거 · 비밀 연구실 v8.53 동기화 · 데일리 상단 정리 · 코드 버튼 꾹 즐겨찾기 -->
 <link rel="stylesheet" href="css/v895.css?v=895a">
 <link rel="stylesheet" href="css/v896.css?v=896a">
-<script src="js/v896.js?v=896a"></script>
+<script src="js/v896.js?v=933a"></script>
 <!-- v8.98 — 🎤 캐릭터 키 통일·잘림 0 (아리·나나세·쿼카 리아·눈쿼카·소울·루미 / 홈·프로필·데일리 · 무대 전체·가까이) · 🎨 그래피티 모드 가독성·타이틀
      v9.11 — 표를 28명 «루프 영상 실제 재생 16프레임» 중앙값으로 전수 재실측(나나세 0.956→0.896 · 시안 0.989→0.864 · 쿼카 리아 · 눈쿼카) -->
 <link rel="stylesheet" href="css/v898.css?v=898a">
-<script src="js/v898.js?v=924a"></script>
+<script src="js/v898.js?v=933a"></script>
 <!-- v9.00 — 정현호 님(이비 경유) 요청 17건 한 번에: 데일리 무대 줌 상한 · 믹스 멈춤 대비 · 🎧 플레이어 첫 재생 원키/끊김 · 컬러 모드 시트 2열 · 캐릭터 팔·손끝 · 홈 듀엣 춤 · 아리 카드 목 · 소울/연희 누끼 · 만화 카드 완독 ✓ · 발성 결과 슬림 · 데일리 리듬 3·4·5 = LP 훈련소 바로 · 리듬 결과 진행 바 · 시범 4박 카운트 · 킥·스네어 실제 드럼 · 화음 3 코드 세로 · 멜리즈마 설명 정리 · 특허 발성 깜빡임 -->
 <link rel="stylesheet" href="css/v900.css?v=900a">
 <!-- v9.01 — 정현호 님 실기기 제보(12/14): 🎤 아리 선택 카드 «목 위 잘림»(v8.89 키 균형 확대가 미리보기까지 잡던 것) · 📰 신문 지면 제호·제목 잉크색(worldpop-newspaper.css) · 📚 만화=뒤로가기 한 번에 닫기/paint 마다 쌓이던 스와이프(+2·+3컷)/영어 제거 -->
@@ -46121,6 +46121,9 @@ html[data-grf="1"] #quickPlayer::after{display:none !important}
 <!-- v9.31 — 카운트·시범 소리 / 하단 범례 제거 / 데일리 상단(오늘·요일·무대) / 플레이어 피치 노트 / 첫 페인트 보호 -->
 <link rel="stylesheet" href="css/v931.css?v=931a">
 <script src="js/v931.js?v=931a" defer></script>
+<!-- v9.33 — 리듬 메트로놈 기본 ON · LP 판 타이밍 직선 제거 · 데일리 무대 하단 띠 제거·캐릭터 무대 안에 맞춤 · 데일리 레슨 타이틀 · MIC CHECK 1,2 태그 제거 -->
+<link rel="stylesheet" href="css/v933.css?v=933a">
+<script src="js/v933.js?v=933a" defer></script>
 <script id="v925js">
 /* =========================================================================
    v9.25 · 첫 화면 단순화 + 🦭 캐릭터 하나로 통일

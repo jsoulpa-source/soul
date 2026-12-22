@@ -12,7 +12,7 @@
 
   var TAGS = [
     { key: 'home',    sel: '#homeScreen .hm-emblem', text: 'YH STUDIO · SEOUL', cls: 'c', pos: 'tl' },
-    { key: 'daily',   sel: '#dailyRoot .rt-top',     text: 'DAILY · MIC CHECK 1,2', cls: 'g', pos: 'br' },
+    /* v9.33 — 데일리 상단 «DAILY · MIC CHECK 1,2» 태그 제거 (정현호 님: 금·토·일 위에 걸린 영어 체크 1,2 없애 줘) */
     { key: 'player',  sel: '#app .pager',            text: 'BOOM BAP DECK', cls: 'c', pos: 'tr' }
   ];
 
