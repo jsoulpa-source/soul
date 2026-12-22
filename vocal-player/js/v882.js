@@ -350,12 +350,10 @@
 
       '<div class="yh-set-sec"><h3>소리</h3><div class="yh-set-box">' +
       rowSwitch('yhSwSfx', '버튼 효과음', '버튼을 누를 때 나는 소리', sfxOn()) +
-      rowSwitch('yhSwLoop', '한 곡 반복', '곡이 끝나면 처음부터 다시', loopOn()) +
-      rowSwitch('yhSwBgm', '내 곡 배경음', '작곡 체험에서 저장한 곡을 무대 배경음으로', bgmOn()) +
       '</div></div>' +
 
       '<div class="yh-set-sec"><h3>화면</h3><div class="yh-set-box">' +
-      rowSwitch('yhSwDark', '다크 모드', '끄면 라이트(종이) 모드', darkOn()) +
+      /* v9.31 — 화면 다크 모드 항목은 없앰(컬러 모드 섹션으로 대체). 한 곡 반복·내 곡 배경음 항목도 제거 */
       '<div class="yh-row"><span class="yh-row-k"><b>무대 시점</b><span>홈 무대를 어디서 볼지</span></span>' +
       '<span class="yh-seg" id="yhSegCam" role="group" aria-label="무대 시점">' +
       CAM.map(function (v) {
@@ -409,29 +407,8 @@
       if (b) b.click();
       this.setAttribute('aria-pressed', sfxOn() ? 'true' : 'false');
     });
-    $('#yhSwLoop').addEventListener('click', function () {
-      var b = $('#oneLoopBtn');
-      if (b) b.click();
-      this.setAttribute('aria-pressed', loopOn() ? 'true' : 'false');
-    });
-    $('#yhSwBgm').addEventListener('click', function () {
-      var b = $('#v862BgmBtn');
-      if (!b) { toast('무대 배경음은 홈에서 쓸 수 있어요'); return; }
-      if (!bgmAvailable()) { toast('작곡 체험에서 완성곡을 먼저 저장해 주세요'); return; }
-      b.click();
-      var self = this;
-      setTimeout(function () { self.setAttribute('aria-pressed', bgmOn() ? 'true' : 'false'); }, 260);
-      this.setAttribute('aria-pressed', bgmOn() ? 'true' : 'false');
-    });
 
     /* 화면 */
-    $('#yhSwDark').addEventListener('click', function () {
-      var set = window.__YH_THEME && window.__YH_THEME.set;
-      if (set) set(darkOn() ? 'light' : 'vip');
-      else document.documentElement.setAttribute('data-theme', darkOn() ? 'light' : 'vip');
-      this.setAttribute('aria-pressed', darkOn() ? 'true' : 'false');
-      syncColor();
-    });
     $('#yhSegCam').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-cam]');
       if (!b) return;
@@ -491,14 +468,11 @@
 
   function syncSheet() {
     if (!document.getElementById('yhSetBd')) return;
-    var m = [['yhSwSfx', sfxOn()], ['yhSwLoop', loopOn()], ['yhSwBgm', bgmOn()],
-      ['yhSwDark', darkOn()], ['yhSwCel', celOn()]];
+    var m = [['yhSwSfx', sfxOn()], ['yhSwCel', celOn()]];
     m.forEach(function (p) {
       var el = document.getElementById(p[0]);
       if (el) el.setAttribute('aria-pressed', p[1] ? 'true' : 'false');
     });
-    var bg = document.getElementById('yhSwBgm');
-    if (bg) bg.setAttribute('aria-disabled', bgmAvailable() ? 'false' : 'true');
     $$('#yhSegCam button').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-cam') === camNow());
     });

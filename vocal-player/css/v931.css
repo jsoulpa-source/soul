@@ -1,0 +1,171 @@
+/* ============================================================================
+   연호 스튜디오 Vocal — v9.31 (2026-12-22)
+     ① 리듬(랩 박자 훈련소·데일리 리듬) 하단 범례·막대줄 제거 → 안내 문구 겹침 해소
+     ② 데일리 레슨 상단 — 📖 오늘 을 🏠 홈 옆 같은 줄로, 월~일 칩을 그 자리로 끌어올리고
+        글자를 칸 정중앙·크게, 남는 공간만큼 가운데 무대(캐릭터)를 위로 확장
+     ③ ⚙️ 설정 — 다크 모드 자리에 컬러 모드 점 단추(5색 + 더보기)
+     ④ 홈 메인 — 컬러 모드 버튼 제거 (설정으로 이동)
+     ⑤ ▶ 플레이어 「곡 고르기」 하단 — 🎹 피치 노트 & 건반 버튼 (컬러 모드 색감 통일)
+     ⑥ 내 곡 배경음 버튼 비노출(기능 제거)
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   ① 리듬 하단 — 범례(정확·살짝·빠름·느림)와 2마디 막대줄은 화면에서 뺀다
+   --------------------------------------------------------------------------- */
+#g90Play .g90-key,
+#g90Play .g90-bars{display:none !important}
+#g90Play .g90-cap{margin-bottom:2px}
+#g90Play .g90-stage{--lp:min(92vw, 420px, calc(100dvh - 372px))}
+
+/* ---------------------------------------------------------------------------
+   ② 데일리 레슨 상단
+   --------------------------------------------------------------------------- */
+/* 오늘 버튼 — 🏠 홈 옆 상단 행에 작은 알약으로 */
+.rt-top #dlV9StartOpen{
+  flex:none !important; width:auto !important; min-width:0 !important;
+  height:29px !important; min-height:0 !important; padding:0 11px !important; margin:0 !important;
+  display:inline-flex !important; align-items:center; justify-content:center; gap:2px;
+  border-radius:999px !important; font-size:11.5px !important; font-weight:900 !important; line-height:1 !important;
+  letter-spacing:-.02em; color:#f4d68f !important;
+  border:1px solid rgba(244,214,143,.55) !important; background:rgba(244,214,143,.10) !important;
+  box-shadow:none !important;
+}
+.rt-top #dlV9StartOpen em{font-style:normal; font-size:11.5px !important; margin:0 !important; display:inline !important}
+.rt-top #dlV9StartOpen::after{font-size:9px !important; margin-left:2px !important; opacity:.85}
+html[data-theme="light"] .rt-top #dlV9StartOpen{color:#8a5a12 !important; border-color:#d9b96a !important; background:#fffaf0 !important}
+html[data-theme="cm"] .rt-top #dlV9StartOpen{color:var(--theme-gold,#f2d488) !important; border-color:var(--line2,#e4d6b8) !important; background:var(--card2,rgba(255,255,255,.06)) !important}
+html[data-xmas="1"] .rt-top #dlV9StartOpen{color:#e8cd93 !important; border-color:rgba(232,205,147,.5) !important; background:rgba(232,205,147,.10) !important}
+
+/* 오늘 버튼을 옮겨 간 빈 탭 줄은 접어 둔다 (펼쳤을 때만 5축 요약 줄이 보인다) */
+#dailyRoot.v931-today-top:not(.v928-today-open) .dlv9-tabs{display:none !important}
+#dailyRoot.v931-today-top.v928-today-open .dlv9-tabs{padding-top:2px}
+
+/* 월~일 칩 — 글자를 칸 정중앙에, 크게 */
+#dlv9Narrow .v9n-card.v9n-top{padding:4px 8px 4px !important}
+#dlv9Narrow .v9n-week{gap:5px !important}
+#dlv9Narrow .v9n-day{
+  height:34px !important; padding:0 !important; border-radius:11px !important;
+  display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:center !important; gap:0 !important;
+}
+#dlv9Narrow .v9n-day b{
+  display:block !important; font-size:15px !important; line-height:1 !important; font-weight:900 !important;
+  letter-spacing:-.01em !important; margin:0 !important; padding:0 !important;
+}
+#dlv9Narrow .v9n-day em, #dlv9Narrow .v9n-day .dinst{display:none !important}
+/* 넓은 화면(요일 카드 줄)도 같은 결로 */
+#dlV9Week .dlv9-day{justify-content:center !important; align-items:center !important; padding:0 !important}
+#dlV9Week .dlv9-day b{font-size:12px !important}
+
+/* 위 배치로 확보된 공간만큼 가운데 무대(캐릭터)를 위로 확장 */
+#dailyRoot.v931-today-top #dlV9Home{gap:6px}
+#dailyRoot.v931-today-top #dlv9Narrow .v9n-mid{flex:1 1 auto !important; min-height:0 !important}
+#dailyRoot.v931-today-top #dlv9Narrow .v9n-main{flex:1 1 auto !important}
+#dailyRoot.v931-today-top #dlv9Narrow .v9n-face{height:68% !important}
+#dailyRoot.v931-today-top #dlv9Narrow .v9n-main .loopvid{height:74% !important}
+
+/* ---------------------------------------------------------------------------
+   ③ 설정 — 컬러 모드 점 단추
+   --------------------------------------------------------------------------- */
+.yh-row-cm .yh-row-k b{display:inline-flex !important; align-items:center; gap:5px}
+.yh-row-cm .yh-row-k b .yh-ico{width:15px; height:15px}
+.yh-cm-dots{display:flex; align-items:center; justify-content:flex-end; gap:6px; flex:0 1 auto; max-width:200px; flex-wrap:wrap}
+.yh-cm-dot{
+  width:25px; height:25px; flex:none; padding:0; border-radius:8px; cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.30); background:var(--sw,#888);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);
+}
+html[data-theme="light"] .yh-cm-dot, html[data-theme="cm"] .yh-cm-dot{border-color:rgba(60,40,100,.22)}
+.yh-cm-dot[aria-pressed="true"]{box-shadow:0 0 0 2px #fff, 0 0 0 4px rgba(124,58,237,.62)}
+.yh-cm-dot.yh-cm-more{
+  background:rgba(140,120,190,.22); color:inherit; font-size:14px; font-weight:900;
+  display:grid; place-items:center; line-height:1;
+}
+.yh-cm-dot.yh-cm-more.on{border-color:#f4d68f; color:#f4d68f}
+.yh-cm-dot:active{transform:scale(.94)}
+
+/* ---------------------------------------------------------------------------
+   ④ 홈 메인 — 컬러 모드 버튼은 설정으로 옮겼으므로 홈에서는 감춘다
+   --------------------------------------------------------------------------- */
+body .home .cm-entry, body.cm-on-home .home .cm-entry{display:none !important}
+
+/* ---------------------------------------------------------------------------
+   ⑤ ▶ 플레이어 「곡 고르기」 하단 — 🎹 피치 노트 & 건반
+   --------------------------------------------------------------------------- */
+.v931-pitch{
+  order:4; display:flex; align-items:center; gap:12px; width:100%; margin-top:2px; padding:14px 15px;
+  border-radius:18px; text-align:left; cursor:pointer; font-family:inherit;
+  color:var(--cm-ink,#f4eeff);
+  background:linear-gradient(160deg, var(--cm-p1,#2f2559) 0%, var(--cm-p2,#211a44) 100%);
+  border:1px solid var(--cm-line, rgba(242,212,136,.28));
+  box-shadow:0 20px 38px -28px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .13s ease, border-color .18s ease;
+}
+.v931-pitch:active{transform:scale(.985)}
+.v931-pitch .em{
+  flex:none; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; font-size:22px;
+  background:radial-gradient(circle at 32% 24%, rgba(255,238,196,.24), rgba(242,212,136,.06) 74%);
+  border:1px solid var(--cm-line, rgba(242,212,136,.38));
+  color:var(--cm-acc,#f4d68f);
+}
+.v931-pitch .tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.v931-pitch .tx b{display:block; font-size:15px; font-weight:900; letter-spacing:-.03em; color:var(--cm-ink,#fff)}
+.v931-pitch .tx span{display:block; font-size:10.5px; font-weight:800; letter-spacing:-.01em; color:var(--cm-mut,#b9aee0)}
+.v931-pitch .go{flex:none; font-size:12.5px; font-weight:900; letter-spacing:-.02em; color:var(--cm-acc,#f4d68f)}
+
+/* 라이트(아이보리) 테마 */
+html[data-theme="light"] .v931-pitch{
+  color:#2b2140;
+  background:linear-gradient(160deg,#fffdf8 0%,#f6f0ff 100%);
+  border-color:#e6d6fb; box-shadow:0 16px 30px -24px rgba(64,32,130,.45), inset 0 1px 0 #fff;
+}
+html[data-theme="light"] .v931-pitch .tx b{color:#2b2140}
+html[data-theme="light"] .v931-pitch .tx span{color:#7c6f9c}
+html[data-theme="light"] .v931-pitch .em{background:radial-gradient(circle at 32% 24%,#fff,#f1e6ff 74%); border-color:#e6d6fb; color:#7c3aed}
+html[data-theme="light"] .v931-pitch .go{color:#8b5cf6}
+/* 컬러 모드(코냑·에메랄드·오렌지) */
+html[data-theme="cm"] .v931-pitch{
+  background:linear-gradient(160deg, var(--card) 0%, var(--card2) 100%);
+  border-color:var(--line2, #e4d6b8);
+  color:var(--ink,#f4eeff);
+}
+html[data-theme="cm"] .v931-pitch .tx b{color:var(--ink,#fff)}
+html[data-theme="cm"] .v931-pitch .tx span{color:var(--muted,#b9aee0)}
+html[data-theme="cm"] .v931-pitch .em{color:var(--theme-gold,#f2d488); border-color:var(--line2,#e4d6b8); background:var(--card2,rgba(255,255,255,.06))}
+html[data-theme="cm"] .v931-pitch .go{color:var(--theme-gold,#f2d488)}
+/* 크리스마스 */
+html[data-xmas="1"] .v931-pitch{
+  background:linear-gradient(158deg,#123a2b 0%,#0d2f23 56%,#092319 100%) !important;
+  border-color:rgba(232,205,147,.28) !important; color:#f6efdd !important;
+}
+html[data-xmas="1"] .v931-pitch .tx b{color:#f6efdd !important}
+html[data-xmas="1"] .v931-pitch .tx span{color:#bfd5c7 !important}
+html[data-xmas="1"] .v931-pitch .em{color:#e8cd93 !important; border-color:rgba(232,205,147,.30) !important; background:radial-gradient(circle at 32% 26%,#16432f,#0b281d 76%) !important}
+html[data-xmas="1"] .v931-pitch .go{color:#e8cd93 !important}
+/* 그래피티 */
+html[data-grf="1"] .v931-pitch{
+  background:linear-gradient(160deg, var(--cm-p1,#171319), var(--cm-p2,#0b0a0d)) !important;
+  border-color:rgba(240,201,106,.36) !important;
+}
+html[data-grf="1"] .v931-pitch .em, html[data-grf="1"] .v931-pitch .go{color:#f0c96a !important}
+
+/* 피치 노트 화면 자체도 컬러 모드 색감을 따라간다 */
+html[data-theme="cm"] #pitchRoot{
+  --pt-bg:var(--bg); --pt-bg2:var(--bg2); --pt-card:var(--card); --pt-line:var(--line);
+  --pt-ink:var(--ink); --pt-mut:var(--muted); --pt-acc:var(--cm-acc2,#b98bff); --pt-gold:var(--theme-gold,#f2d488);
+  background:var(--bg);
+}
+html[data-xmas="1"] #pitchRoot{
+  --pt-bg:#0a1f17; --pt-bg2:#0d251c; --pt-card:#123a2b; --pt-line:rgba(232,205,147,.24);
+  --pt-ink:#f6efdd; --pt-mut:#bfd5c7; --pt-acc:#e8cd93; --pt-gold:#e8cd93;
+  background:radial-gradient(620px 420px at 50% -10%, rgba(232,205,147,.12), rgba(232,205,147,0) 62%), #0a1f17;
+}
+html[data-grf="1"] #pitchRoot{
+  --pt-bg:#0b0a0d; --pt-bg2:#171319; --pt-card:#171319; --pt-line:rgba(240,201,106,.28);
+  --pt-ink:#f7f1e3; --pt-mut:#cbc2b7; --pt-acc:#f0c96a; --pt-gold:#f0c96a;
+  background:radial-gradient(620px 420px at 50% -10%, rgba(255,79,163,.12), rgba(255,79,163,0) 62%), #0b0a0d;
+}
+
+/* ---------------------------------------------------------------------------
+   ⑥ 내 곡 배경음 버튼 비노출 (기능 제거)
+   --------------------------------------------------------------------------- */
+#v862BgmBtn{display:none !important}
