@@ -181,7 +181,7 @@
   }
 
   var SHADE = (typeof WeakMap === 'function') ? new WeakMap() : { get: function () { return null; }, set: function () {} };
-  function place(el, D, bottomY, cx, stage) {
+  function place(el, D, bottomY, cx, stage, opt) {
     if (!el || (el.tagName !== 'IMG' && el.tagName !== 'VIDEO')) return;
     var info = mediaInfo(el);
     if (!info) return;
@@ -202,6 +202,26 @@
     if (Math.abs(k - k0) > 0.0015) {
       el.style.setProperty('scale', String(k), 'important');
       r = el.getBoundingClientRect();
+    }
+
+    /* v9.33 — 데일리 좁은 무대: 모든 캐릭터 공통으로 실루엣 상자가 무대 프레임 안에 통째로
+       들어가게 한 번 더 맞춘다. 가로로 넓은 캐릭터(하프물범 등)는 폭에, 키가 크거나 팔을
+       든 캐릭터는 높이에 맞춰 비율을 조금 줄인다 (위·양옆 여백 확보). */
+    if (opt && opt.fitBox) {
+      var bx0 = silBox(r, f);
+      var maxW = stage.width - 8;
+      var maxH = bottomY - (stage.y + 8);
+      var f2 = 1;
+      if (bx0.w > maxW && bx0.w > 0) f2 = Math.min(f2, maxW / bx0.w);
+      if (bx0.h > maxH && bx0.h > 0) f2 = Math.min(f2, maxH / bx0.h);
+      if (f2 < 0.999) {
+        var kf = Math.round(k * f2 * 1000) / 1000;
+        if (kf > 0 && Math.abs(kf - k) > 0.0015) {
+          k = kf;
+          el.style.setProperty('scale', String(k), 'important');
+          r = el.getBoundingClientRect();
+        }
+      }
     }
 
     /* ② 가로 — 슬롯 한가운데, 단 무대 밖으로 나가지 않게 */
@@ -265,7 +285,11 @@
 
   function applyHost(host) {
     if (!host || !host.isConnected) return;
-    var st = host.closest('.pf-stage') || host.parentElement;
+    /* v9.33 — 데일리 좁은 화면 무대(.v9n-main)는 «무대 상자 자신»을 기준으로 잡는다.
+       (예전엔 부모 .v9n-mid 를 재서, 옆 탭 열까지 포함한 더 큰 상자 높이에 캐릭터를 맞춰
+        머리·발·꼬리가 무대 프레임 밖(버튼·옆 탭 쪽)으로 밀려났다) */
+    var narrowDaily = host.classList.contains('v9n-main');
+    var st = narrowDaily ? host : (host.closest('.pf-stage') || host.parentElement);
     if (!st) return;
     /* v9.10 — 이 무대의 발밑 그림자는 매번 다시 그린다 (칸이 바뀌면 옛 그림자가 남지 않게) */
     Array.prototype.forEach.call(st.querySelectorAll('.pf-shade'), function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
@@ -284,7 +308,9 @@
       bottomY = S.y + S.height * (1 + feetDrop(cam, st));
     } else {
       /* 데일리 레슨 무대 — 앱의 − ＋ 확대(--dlz)를 그대로 곱한다 */
-      D = (duet ? .88 : .92) * S.height * dailyZoom();
+      /* v9.33 — 좁은 화면 데일리 무대는 무대 높이의 86% 로: 머리 위·발밑에 여백을 두고
+         모든 캐릭터(키 큰 소울·가로로 넓은 하프물범 등)가 무대 프레임 안에 통째로 들어간다 */
+      D = (narrowDaily ? .86 : (duet ? .88 : .92)) * S.height * dailyZoom();
       bottomY = S.y + S.height - 2;   /* 발끝이 무대 아래 테두리에 닿지 않게 2px */
     }
 
@@ -298,7 +324,7 @@
     } else {
       var cx = S.x + S.width / 2;
       Array.prototype.slice.call(host.children).forEach(function (el) {
-        if (el.tagName === 'IMG' || el.tagName === 'VIDEO') place(el, D, bottomY, cx, S);
+        if (el.tagName === 'IMG' || el.tagName === 'VIDEO') place(el, D, bottomY, cx, S, { fitBox: narrowDaily });
       });
     }
   }

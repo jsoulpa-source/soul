@@ -1,0 +1,68 @@
+/* ============================================================================
+   연호 스튜디오 Vocal — v9.33 (2026-12-22)
+   정현호 님 요청 5건 (2026-12-22 낮)
+     ① 리듬 게임(랩 박자 훈련소·데일리 레슨 리듬) 들어가면 메트로놈(비트) 기본 ON
+        → js/v890.js (CFG 기본 genre boombap · open() 에서 none 이면 boombap)
+     ② 돌아가는 LP 판 위 음표 타이밍 직선(눈금선) 제거
+        → js/v890.js (grid 기본 false · open() 에서 항상 OFF) + 아래 CSS 로 버튼·선 숨김
+     ③ 데일리 레슨 무대 하단 어두운 띠(그림자) 제거 — 조명 이미지(lights-off/on)의
+        검은 배경이 screen 블렌드로 지워지지 않아, 이미지가 끝나는 무대 하단 1/3 부터
+        무대 배경(보라)이 띠처럼 드러나던 문제. .v888-rig 의 독립 스택을 풀어
+        컨서트 조명이 무대 배경 위로 제대로 screen 블렌드되게 한다.
+     ④ 데일리 레슨 상단 [🏠 홈] [📖 오늘] 오른쪽 빈 자리에 「데일리 레슨」 타이틀
+        → js/v933.js 가 .rt-top 에 .v933-daily-ttl 을 심고 아래 CSS 로 정렬·색
+     ⑤ 그래피티 모드의 «DAILY · MIC CHECK 1,2» 태그(데일리 상단 금·토·일 위) 숨김
+     ⑥ 좁은 화면 데일리 무대 캐릭터 — 모든 캐릭터가 무대 프레임 안에 여백 있게
+        → js/v898.js 비율 기준(.v9n-main) · 아래 CSS 로 넘침 안전장치
+   ============================================================================ */
+
+/* ---------------------------------------------------------------------------
+   ② LP 판 위 음표 타이밍 직선(눈금선) — 그리지 않고(js/v890.js) 흔적도 감춘다
+   --------------------------------------------------------------------------- */
+#g90Play .g90-grid,
+#g90Play .g90-gridbtn{display:none !important}
+
+/* ---------------------------------------------------------------------------
+   ③ 데일리 레슨 무대 — 하단 어두운 띠 제거
+   .v888-rig 가 contain:layout·z-index:1 로 자기 스택을 만들어서, 그 안의
+   .v888-rig-img{ mix-blend-mode:screen } 이 무대 배경(.v9n-main·.dlv9-stage)과
+   섞이지 못하고 검은 사각형 그대로 덮였다(무대 하단 1/3에 경계선이 생김).
+   → 스택을 풀어(screen 블렌드가 무대 배경까지 닿게) 검은 부분을 지운다.
+   --------------------------------------------------------------------------- */
+.v888-rig{z-index:auto !important; contain:style !important}
+
+/* ---------------------------------------------------------------------------
+   ④ 데일리 레슨 상단 — [🏠 홈] [📖 오늘] 오른쪽 끝 「데일리 레슨」 타이틀
+   --------------------------------------------------------------------------- */
+#dailyRoot .rt-top .v933-daily-ttl{
+  flex:none; margin-left:auto; align-self:center;
+  display:inline-flex; align-items:center; gap:6px;
+  padding-right:4px; white-space:nowrap;
+  font-size:15px; font-weight:900; letter-spacing:-.03em; line-height:1;
+  color:var(--d-ink, #f4eeff);
+  text-shadow:0 1px 2px rgba(0,0,0,.30);
+}
+#dailyRoot .rt-top .v933-daily-ttl::before{
+  content:""; flex:none; width:6px; height:6px; border-radius:50%;
+  background:var(--d-gold, #f4d68f);
+  box-shadow:0 0 8px rgba(244,214,143,.55);
+}
+html[data-theme="light"] #dailyRoot .rt-top .v933-daily-ttl,
+html[data-theme="paper"] #dailyRoot .rt-top .v933-daily-ttl{text-shadow:none}
+html[data-theme="vip"] #dailyRoot .rt-top .v933-daily-ttl{color:#f4eeff; text-shadow:none}
+
+/* ---------------------------------------------------------------------------
+   ⑤ 그래피티 모드 «DAILY · MIC CHECK 1,2» 태그 — 금·토·일 요일 칸 위에 걸치던 것
+   --------------------------------------------------------------------------- */
+.grf-tagchip[data-k="daily"],
+html[data-grf="1"] .rt-top .grf-tagchip[data-k="daily"]{display:none !important}
+
+/* ---------------------------------------------------------------------------
+   ⑥ 좁은 화면 데일리 무대 캐릭터 — 무대 프레임 밖으로 넘치지 않게(안전장치)
+   비율 계산은 js/v898.js 가 실루엣 실측값으로 하고, 여기서는 이미지 속성만 묶는다.
+   --------------------------------------------------------------------------- */
+@media (max-width:559px) and (orientation:portrait){
+  #dlv9Narrow .v9n-main .v9n-face{
+    max-width:100% !important; max-height:100% !important; object-fit:contain !important;
+  }
+}

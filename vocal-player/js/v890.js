@@ -32,15 +32,17 @@
      ====================================================================== */
   var PKEY = 'yhG90';
   var CFG = (function () {
-    /* v8.91 — grid: LP 회전 눈금선 (김민정 님 아이디어 · 켜고 끌 수 있다) */
-    var d = { genre: 'none', lp: 'a', disc: '1', beatVol: 55, grid: true };
+    /* v9.33 — 정현호 님: 「리듬 게임 들어갈 때 메트로놈을 그냥 다 깔아 주라」 → 진입 기본 비트 ON(붐뱁).
+       상단 ♪ 버튼으로 원할 때 끌 수는 있다 (open() 에서도 진입할 때마다 OFF 면 ON 으로 맞춘다). */
+    /* v9.33 — LP 회전 눈금선(grid)은 그리지 않는다 (기본 OFF 고정 · v8.91 눈금선 코드는 숨김만) */
+    var d = { genre: 'boombap', lp: 'a', disc: '1', beatVol: 55, grid: false };
     var v = ls(PKEY, null);
     if (v && typeof v === 'object') {
       if (['none', 'boombap', 'trap', 'funk', 'lofi'].indexOf(v.genre) >= 0) d.genre = v.genre;
       if (['a', 'b', 'c', 'd', 'e'].indexOf(v.lp) >= 0) d.lp = v.lp;
       if (+v.beatVol >= 0 && +v.beatVol <= 100) d.beatVol = +v.beatVol;
       if (v.disc === '1' || v.disc === '2') d.disc = v.disc;
-      if (v.grid === false) d.grid = false;
+      /* 예전 기기에 grid:true 가 저장돼 있어도 다시 켜지 않는다 (기본 false 유지) */
     }
     return d;
   })();
@@ -2119,6 +2121,11 @@
     if (el) el.hidden = false;
     var back = $('#g90Play [data-g90="back"]');
     if (back) back.textContent = G.mode === 'daily' ? '← 데일리' : '← 훈련소';
+    /* v9.33 — 랩 박자 훈련소·데일리 레슨 리듬 공통: 들어가면 메트로놈(비트) 기본 ON.
+       (지난번에 껐거나 저장값이 none 이어도 진입 기본값은 ON · 게임 중 상단 버튼으로 끌 수 있다) */
+    if (CFG.genre === 'none') { CFG.genre = 'boombap'; saveCfg(); }
+    /* v9.33 — LP 판 위 음표 타이밍 직선(눈금선) 제거: 진입할 때 항상 OFF */
+    if (CFG.grid) { CFG.grid = false; saveCfg(); }
     paintHead();
     ensureAudio();
     unlockAudio();
