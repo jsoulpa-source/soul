@@ -1,0 +1,108 @@
+/* ============================================================================
+   연호 스튜디오 Vocal — v9.32 (2026-12-22)
+   ① 홈 상단 정리 — 떠 있던 컬러 모드 알약(.cm-entry)을 ⚙ 설정 시트 안으로 옮기고
+      그 자리를 비운 만큼 YH 엠블럼 · VOICE ART · 연호 스튜디오 · 무대를 위로 당긴다
+      (승인 목업 비율: hm-in padding-top 46px · padding-bottom 16px · flex-start)
+   ② 홈 YH 엠블럼 — 1번 · 샴페인 골드 단색(명품 각인) PNG 로 교체
+      (밝은 테마 — 아이보리 · 테라코타 오렌지 — 에서는 골드를 깊게 눌러 대비 확보)
+   ③ ⚙ 설정 시트 안 「컬러 모드」 7타일 (5색 + 🎄 크리스마스 + 그래피티 모드)
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   ① 홈 상단 — 컬러 모드 알약은 설정 안으로 (혹시 남아도 홈에서는 숨김)
+   --------------------------------------------------------------------------- */
+.home .cm-entry{display:none !important}
+
+#homeScreen:not(.studio-open):not(.board-open) .hm-in{
+  justify-content:flex-start !important;
+  padding-top:calc(env(safe-area-inset-top, 0px) + 46px) !important;
+  padding-bottom:16px !important;
+}
+
+/* ---------------------------------------------------------------------------
+   ② 샴페인 골드 엠블럼 — 밝은 테마(아이보리 · 테라코타 오렌지)에서도 또렷하게
+   --------------------------------------------------------------------------- */
+html[data-theme="light"] .home .hm-emblem > .hm-emblem-logo,
+html[data-theme="cm"][data-cm="orange"] .home .hm-emblem > .hm-emblem-logo{
+  filter:brightness(.5) saturate(1.5) contrast(1.04) drop-shadow(0 3px 7px rgba(70,45,10,.24));
+}
+
+/* ---------------------------------------------------------------------------
+   ③ ⚙ 설정 시트 · 컬러 모드 섹션
+   --------------------------------------------------------------------------- */
+.yh-cm-hd{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 4px 4px}
+.yh-set-sec .yh-cm-hd > h3{margin:0; font-size:10px; font-weight:900; letter-spacing:.10em;
+  color:#9384ad; text-transform:uppercase}
+.yh-cm-now{font-size:10px; font-weight:900; letter-spacing:-.02em; color:#a9741a;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:62%; text-align:right}
+.yh-cm-box{padding:9px}
+.yh-cm-grid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px}
+.yh-cm-blk{display:flex; align-items:center; gap:9px; min-width:0; min-height:50px; padding:9px 11px;
+  border-radius:14px; border:1px solid rgba(120,96,170,.18); background:rgba(255,255,255,.74);
+  color:#2a1f42; text-align:left; font-family:inherit; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  transition:border-color .14s ease, background .14s ease, transform .12s ease}
+.yh-cm-blk:active{transform:scale(.98)}
+.yh-cm-blk .yh-cm-sw{flex:none; width:26px; height:26px; border-radius:9px; background:var(--sw,#888);
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 5px -2px rgba(20,10,40,.45)}
+.yh-cm-blk .yh-cm-tx{min-width:0; display:flex; flex-direction:column; gap:1px}
+.yh-cm-blk b{display:block; font-size:12.5px; font-weight:900; letter-spacing:-.03em; line-height:1.2;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.yh-cm-blk i{display:block; font-style:normal; font-size:8.8px; font-weight:800; letter-spacing:-.02em;
+  color:#8a7ba6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.yh-cm-blk[aria-pressed="true"]{border-color:#c9a34e; background:linear-gradient(160deg,#fff8e8,#f5e8ce);
+  box-shadow:inset 0 0 0 1px rgba(201,163,78,.55), 0 8px 18px -14px rgba(150,100,20,.7)}
+.yh-cm-blk[aria-pressed="true"] b{color:#7a5310}
+.yh-cm-blk[aria-pressed="true"] i{color:#9a7a3d}
+.yh-cm-blk[aria-pressed="true"] .yh-cm-sw{box-shadow:0 0 0 2px #fffdf8, 0 0 0 4px rgba(201,163,78,.8)}
+.yh-cm-blk:last-child:nth-child(odd){grid-column:1 / -1}
+.yh-cm-blk.yh-cm-xmas .yh-cm-sw{background:repeating-linear-gradient(115deg,#f6eeda 0 3px,#a5233a 3px 6px)}
+.yh-cm-blk.yh-cm-grf .yh-cm-sw{
+  background:radial-gradient(circle at 34% 30%,#ff5d8f 0 26%,#f0c96a 46%,#57d3ff 74%,#171319 100%)}
+
+/* 질감(현재 · 가죽 · 신문지) — 기존 컬러 모드 시트의 질감 칸을 설정 안으로 */
+.yh-cm-texrow{display:flex; align-items:center; gap:10px; margin-top:9px; padding:9px 2px 1px;
+  border-top:1px solid rgba(120,96,170,.14)}
+.yh-cm-texk{font-size:10.5px; font-weight:900; letter-spacing:.02em; color:#8a7ba6; margin-right:auto}
+.yh-cm-texseg > button{min-height:30px; padding:0 12px; font-size:10.5px}
+
+/* 다크 설정 시트 (기본 미드나잇 퍼플 = data-theme="vip") */
+html[data-theme="vip"] .yh-set-sec .yh-cm-hd > h3{color:#9c8ec4}
+html[data-theme="vip"] .yh-cm-now{color:#f2d488}
+html[data-theme="vip"] .yh-cm-blk{background:rgba(255,255,255,.045); border-color:rgba(180,150,255,.16);
+  color:#e9dcff; box-shadow:none}
+html[data-theme="vip"] .yh-cm-blk i{color:#a294c6}
+html[data-theme="vip"] .yh-cm-blk[aria-pressed="true"]{border-color:rgba(242,212,136,.78);
+  background:rgba(242,212,136,.13); box-shadow:none}
+html[data-theme="vip"] .yh-cm-blk[aria-pressed="true"] b{color:#fbe9b8}
+html[data-theme="vip"] .yh-cm-blk[aria-pressed="true"] i{color:#c9b78a}
+html[data-theme="vip"] .yh-cm-blk[aria-pressed="true"] .yh-cm-sw{
+  box-shadow:0 0 0 2px #171030, 0 0 0 4px rgba(242,212,136,.55)}
+html[data-theme="vip"] .yh-cm-texrow{border-top-color:rgba(180,150,255,.14)}
+html[data-theme="vip"] .yh-cm-texk{color:#a294c6}
+
+/* 🎄 크리스마스 — 딥 포레스트 설정 시트 */
+html[data-xmas="1"] .yh-set-sec .yh-cm-hd > h3{color:var(--xm-gold, #e8cd93)}
+html[data-xmas="1"] .yh-cm-now{color:var(--xm-gold, #e8cd93)}
+html[data-xmas="1"] .yh-cm-blk{background:rgba(255,255,255,.045); border-color:rgba(232,205,147,.22);
+  color:var(--xm-ivory, #f6efdd); box-shadow:none}
+html[data-xmas="1"] .yh-cm-blk i{color:var(--xm-sage, #bfd5c7)}
+html[data-xmas="1"] .yh-cm-blk[aria-pressed="true"]{border-color:rgba(232,205,147,.8);
+  background:rgba(232,205,147,.14); box-shadow:none}
+html[data-xmas="1"] .yh-cm-blk[aria-pressed="true"] b{color:#fbe9b8}
+html[data-xmas="1"] .yh-cm-blk[aria-pressed="true"] i{color:#d9c9a0}
+html[data-xmas="1"] .yh-cm-blk[aria-pressed="true"] .yh-cm-sw{
+  box-shadow:0 0 0 2px #0b281d, 0 0 0 4px rgba(232,205,147,.55)}
+html[data-xmas="1"] .yh-cm-texrow{border-top-color:rgba(232,205,147,.16)}
+html[data-xmas="1"] .yh-cm-texk{color:var(--xm-sage, #bfd5c7)}
+
+@media (max-width:360px){
+  .yh-cm-blk{min-height:48px; padding:8px 9px; gap:7px}
+  .yh-cm-blk .yh-cm-sw{width:23px; height:23px; border-radius:8px}
+  .yh-cm-blk b{font-size:11.5px}
+  .yh-cm-blk i{font-size:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .yh-cm-blk{transition:none}
+}

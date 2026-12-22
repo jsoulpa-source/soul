@@ -210,6 +210,118 @@
       (dis ? ' aria-disabled="true"' : '') + ' aria-label="' + title + '"><i></i></button></div>';
   }
 
+  /* ======================================================================
+     1-b. v9.32 — ⚙ 설정 안 「컬러 모드」 섹션
+       · 홈 위쪽에 떠 있던 컬러 모드 알약(.cm-entry)이 설정 안으로 들어왔다
+       · 색 선택은 기존과 똑같이 window.__YH_DIM.set(at, true) 한 경로로
+         data-theme · data-cm · localStorage('yhDailyDim') 까지 모두 동기화된다
+       · 🎄 크리스마스(YHXMAS) · 그래피티(YH883.graffiti) 도 여기서 켜고 끈다
+     ====================================================================== */
+  var CM_MODES = [
+    { key: 'dark',   at: 0,   nm: '미드나잇 퍼플',   sw: '#171034', sub: '밤의 콘서트홀' },
+    { key: 'cognac', at: 25,  nm: '코냑',            sw: '#3a2719', sub: '오래된 스튜디오' },
+    { key: 'forest', at: 50,  nm: '에메랄드 버건디', sw: '#0f3d24', sub: '클래식 하우스' },
+    { key: 'orange', at: 75,  nm: '테라코타 오렌지', sw: '#e8541a', sub: '크림 화이트' },
+    { key: 'ivory',  at: 100, nm: '아이보리',        sw: '#f3efe4', sub: '가장 밝은 낮' }
+  ];
+
+  function cmBlocksHTML() {
+    var src = (window.YHCM && window.YHCM.modes && window.YHCM.modes.length === 5) ? window.YHCM.modes : null;
+    var out = CM_MODES.map(function (m) {
+      var nm = m.nm, sw = m.sw;
+      if (src) {
+        for (var i = 0; i < src.length; i++) {
+          if (src[i] && src[i].id === m.key) { nm = src[i].nm || nm; sw = src[i].sw || sw; }
+        }
+      }
+      return '<button type="button" class="yh-cm-blk" data-cm-key="' + m.key + '" data-at="' + m.at + '" aria-pressed="false" style="--sw:' + sw + '">' +
+        '<span class="yh-cm-sw" aria-hidden="true"></span>' +
+        '<span class="yh-cm-tx"><b>' + nm + '</b><i>' + m.sub + '</i></span></button>';
+    }).join('');
+    out += '<button type="button" class="yh-cm-blk yh-cm-xmas" data-cm-key="xmas" aria-pressed="false">' +
+      '<span class="yh-cm-sw" aria-hidden="true"></span>' +
+      '<span class="yh-cm-tx"><b>🎄 크리스마스</b><i>딥 포레스트 · 버건디</i></span></button>';
+    out += '<button type="button" class="yh-cm-blk yh-cm-grf" data-cm-key="grf" aria-pressed="false">' +
+      '<span class="yh-cm-sw" aria-hidden="true"></span>' +
+      '<span class="yh-cm-tx"><b>그래피티 모드</b><i>스트리트 스프레이</i></span></button>';
+    return out;
+  }
+
+  function currentColorKey() {
+    var r = document.documentElement;
+    if (r.getAttribute('data-xmas') === '1') return 'xmas';
+    if (r.getAttribute('data-grf') === '1') return 'grf';
+    var th = r.getAttribute('data-theme');
+    if (th === 'vip') return 'dark';
+    if (th === 'light') return 'ivory';
+    var cm = r.getAttribute('data-cm');
+    if (cm === 'cognac' || cm === 'forest' || cm === 'orange') return cm;
+    /* 예외 상태(질감 복귀 등)는 기존 시트과 같이 yhDailyDim 의 가장 가까운 색으로 */
+    var v = (window.__YH_DIM && window.__YH_DIM.get) ? window.__YH_DIM.get() : 0;
+    var best = CM_MODES[0], bd = 1e9;
+    CM_MODES.forEach(function (m) { var d = Math.abs(v - m.at); if (d < bd) { bd = d; best = m; } });
+    return best.key;
+  }
+
+  function cmTexNow() {
+    try { if (window.YH854 && window.YH854.texNow) return window.YH854.texNow(); } catch (e) { /* noop */ }
+    try { var v = localStorage.getItem('yh-tex'); return (v === 'leather' || v === 'paper') ? v : 'none'; } catch (e) { return 'none'; }
+  }
+
+  function syncColor() {
+    var grid = document.getElementById('yhCmGrid');
+    if (!grid) return;
+    var cur = currentColorKey(), label = '';
+    $$('#yhCmGrid .yh-cm-blk').forEach(function (b) {
+      var on = b.getAttribute('data-cm-key') === cur;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on && !label) { var nn = b.querySelector('b'); label = nn ? nn.textContent : ''; }
+    });
+    var now = document.getElementById('yhCmNow');
+    if (now) now.textContent = label;
+    /* 질감(현재 · 가죽 · 신문지) — v854 와 같은 값(localStorage 'yh-tex') */
+    var tv = cmTexNow();
+    $$('#yhCmTex button[data-tex]').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-tex') === tv);
+    });
+  }
+
+  function cmTap() {
+    if (window.YH_SFX) { try { window.YH_SFX.play('tap'); } catch (e) { /* noop */ } }
+  }
+
+  function pickCmColor(at) {
+    var r = document.documentElement;
+    /* 다른 독립 테마(크리스마스 · 그래피티)가 켜져 있으면 끄고 고른 색으로 */
+    if (r.getAttribute('data-xmas') === '1' && window.YHXMAS && window.YHXMAS.off) {
+      try { window.YHXMAS.off(); } catch (e) { /* noop */ }
+    }
+    if (r.getAttribute('data-grf') === '1' && window.YH883 && window.YH883.graffiti) {
+      try { window.YH883.graffiti(false); } catch (e) { /* noop */ }
+    }
+    if (window.__YH_DIM && window.__YH_DIM.set) {
+      try { window.__YH_DIM.set(at, true); } catch (e) { /* noop */ }
+    }
+    try { if (window.YHCM && window.YHCM.paint) window.YHCM.paint(); } catch (e) { /* noop */ }
+    cmTap();
+    syncSheet();
+  }
+
+  function pickCmXmas() {
+    if (window.YHXMAS && window.YHXMAS.toggle) { try { window.YHXMAS.toggle(); } catch (e) { /* noop */ } }
+    try { if (window.YHCM && window.YHCM.paint) window.YHCM.paint(); } catch (e) { /* noop */ }
+    cmTap();
+    syncSheet();
+  }
+
+  function pickCmGrf() {
+    var active = document.documentElement.getAttribute('data-grf') === '1';
+    if (window.YH883 && window.YH883.graffiti) { try { window.YH883.graffiti(!active); } catch (e) { /* noop */ } }
+    try { if (window.YHCM && window.YHCM.paint) window.YHCM.paint(); } catch (e) { /* noop */ }
+    cmTap();
+    syncSheet();
+  }
+
   function buildSheet() {
     if (document.getElementById('yhSetBd')) return;
     var bd = document.createElement('div');
@@ -220,8 +332,21 @@
       '<div class="yh-set" id="yhSet" role="dialog" aria-modal="true" aria-label="설정">' +
       '<div class="yh-set-grab" aria-hidden="true"></div>' +
       '<div class="yh-set-hd">' + ico('gear', 'd') +
-      '<b>설정</b><span id="yhSetVer">v9.28</span>' +
+      '<b>설정</b><span id="yhSetVer">v9.32</span>' +
       '<button class="yh-set-x" id="yhSetX" type="button" aria-label="설정 닫기">✕</button></div>' +
+
+      '<div class="yh-set-sec yh-cm-sec">' +
+      '<div class="yh-cm-hd"><h3>컬러 모드</h3><span class="yh-cm-now" id="yhCmNow"></span></div>' +
+      '<div class="yh-set-box yh-cm-box"><div class="yh-cm-grid" id="yhCmGrid" role="group" aria-label="컬러 모드">' +
+      cmBlocksHTML() +
+      '</div>' +
+      '<div class="yh-cm-texrow"><span class="yh-cm-texk">질감</span>' +
+      '<span class="yh-seg yh-cm-texseg" id="yhCmTex" role="group" aria-label="질감 모드">' +
+      '<button type="button" data-tex="none">현재</button>' +
+      '<button type="button" data-tex="leather">가죽</button>' +
+      '<button type="button" data-tex="paper">신문지</button>' +
+      '</span></div>' +
+      '</div></div>' +
 
       '<div class="yh-set-sec"><h3>소리</h3><div class="yh-set-box">' +
       rowSwitch('yhSwSfx', '버튼 효과음', '버튼을 누를 때 나는 소리', sfxOn()) +
@@ -247,17 +372,36 @@
       '</span></div></div></div>' +
 
       '<div class="yh-set-sec"><h3>앱 정보</h3><div class="yh-set-box">' +
-      '<div class="yh-row"><span class="yh-row-k"><b>버전</b><span id="yhSetBuild">v9.28 · 2026-12-21</span></span>' +
+      '<div class="yh-row"><span class="yh-row-k"><b>버전</b><span id="yhSetBuild">v9.32 · 2026-12-22</span></span>' +
       '<button class="yh-mini" id="yhCache" type="button">캐시 지우기</button></div>' +
       '<div class="yh-row"><span class="yh-row-k"><b>내 소리·음원</b><span>모두 이 기기 안에서만 처리되고 서버로 올라가지 않아요</span></span></div>' +
       '</div></div>' +
 
-      '<p class="yh-set-foot">연호 스튜디오 v9.28 — 설정은 이 기기에 저장돼요.</p>' +
+      '<p class="yh-set-foot">연호 스튜디오 v9.32 — 설정은 이 기기에 저장돼요.</p>' +
       '</div>';
     document.body.appendChild(bd);
 
     bd.addEventListener('click', function (e) { if (e.target === bd) closeSheet(); });
     $('#yhSetX').addEventListener('click', closeSheet);
+
+    /* 컬러 모드 (v9.32 — 설정 시트 안) */
+    $('#yhCmGrid').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.yh-cm-blk') : null;
+      if (!b) return;
+      e.preventDefault();
+      if (b.classList.contains('yh-cm-xmas')) { pickCmXmas(); return; }
+      if (b.classList.contains('yh-cm-grf')) { pickCmGrf(); return; }
+      pickCmColor(+b.getAttribute('data-at'));
+    });
+    $('#yhCmTex').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('button[data-tex]') : null;
+      if (!b) return;
+      e.preventDefault();
+      var v = b.getAttribute('data-tex');
+      if (window.YH854 && window.YH854.setTex) { try { window.YH854.setTex(v); } catch (err) { /* noop */ } }
+      else { try { localStorage.setItem('yh-tex', v); } catch (err) { /* noop */ } }
+      syncSheet();
+    });
 
     /* 소리 */
     $('#yhSwSfx').addEventListener('click', function () {
@@ -286,6 +430,7 @@
       if (set) set(darkOn() ? 'light' : 'vip');
       else document.documentElement.setAttribute('data-theme', darkOn() ? 'light' : 'vip');
       this.setAttribute('aria-pressed', darkOn() ? 'true' : 'false');
+      syncColor();
     });
     $('#yhSegCam').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-cam]');
@@ -367,13 +512,14 @@
     if (sb) {
       var mb = document.querySelector('meta[name="build"]');
       var mm = mb && /^(v[\d.]+)-(\d{4}-\d{2}-\d{2})/.exec(mb.content || '');
-      sb.textContent = mm ? (mm[1] + ' · ' + mm[2]) : (versionTag() + ' · 2026-12-19');
+      sb.textContent = mm ? (mm[1] + ' · ' + mm[2]) : (versionTag() + ' · 2026-12-22');
     }
+    syncColor();
   }
 
   function versionTag() {
     var tag = document.getElementById('buildTag');
-    return (tag && tag.textContent) ? tag.textContent.trim() : 'v9.28';
+    return (tag && tag.textContent) ? tag.textContent.trim() : 'v9.32';
   }
 
   function openSheet() {
