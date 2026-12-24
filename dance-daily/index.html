@@ -142,6 +142,11 @@ h1,h2,h3,p{ margin:0; }
   font-size:10px; font-weight:700; padding:3px 7px; border-radius:999px;
   background:rgba(255,255,255,.06); color:var(--muted); border:1px solid var(--line);
 }
+.r-chip.hot{
+  color:#1a1407; font-weight:800; border-color:transparent;
+  background:linear-gradient(145deg, #f3dcae, #c9a866);
+  box-shadow:0 3px 10px rgba(216,185,124,.28);
+}
 .r-go{ flex:0 0 auto; font-size:24px; line-height:1; color:var(--gold); margin-left:2px; }
 
 .yt-card{
@@ -236,6 +241,32 @@ h1,h2,h3,p{ margin:0; }
     linear-gradient(180deg, #151927 0%, #0c0f18 100%);
 }
 #dancer{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+/* routine 02 — 실사 순자 영상 가이드 + 3-way 보기 (순자만 | 겹쳐보기 | 졸라맨만) */
+.guide.v02{ background:#001c43; }
+#sunjaVideo{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  display:none; background:#001c43;
+}
+.guide.v02[data-view="video"] #sunjaVideo,
+.guide.v02[data-view="overlay"] #sunjaVideo{ display:block; }
+.guide.v02[data-view="video"] #dancer{ display:none; }
+.guide.v02[data-view="overlay"] #dancer{ opacity:.65; pointer-events:none; }
+.mirror-on #sunjaVideo{ transform:scaleX(-1); }
+.view-pill{
+  position:absolute; top:10px; left:12px; z-index:5; display:flex; gap:2px; padding:3px;
+  border-radius:999px; background:rgba(8,10,16,.58); border:1px solid rgba(216,185,124,.38);
+  backdrop-filter:blur(6px); touch-action:manipulation;
+}
+.vp-btn{
+  border:none; background:transparent; cursor:pointer; padding:6px 9px; border-radius:999px;
+  font-size:11px; font-weight:800; letter-spacing:-.1px; color:var(--muted); white-space:nowrap;
+  transition:background .12s, color .12s; touch-action:manipulation;
+}
+.vp-btn.active{
+  background:linear-gradient(145deg, rgba(216,185,124,.95), rgba(201,168,102,.9));
+  color:#1a1407; box-shadow:0 4px 12px rgba(216,185,124,.25);
+}
+.stage[data-cam="on"][data-layout="pip"] .guide .view-pill{ top:44px; }
 .yt-wrap{ background:#000; }
 .yt-flip{ position:absolute; inset:0; }
 .yt-player{ position:absolute; inset:0; }
@@ -550,8 +581,14 @@ h1,h2,h3,p{ margin:0; }
 
       <div class="prac-main" id="pracMain">
         <div class="stage" id="stage" data-layout="stack" data-cam="off">
-          <div class="guide" id="guideWrap">
+          <div class="guide" id="guideWrap" data-view="canvas">
+            <video id="sunjaVideo" playsinline loop preload="auto" muted aria-label="순자 실사 안무 영상"></video>
             <canvas id="dancer" aria-label="춤 동작 가이드"></canvas>
+            <div class="view-pill" id="viewPill" role="group" aria-label="가이드 보기 방식" hidden>
+              <button class="vp-btn active" type="button" data-view="video">순자만</button>
+              <button class="vp-btn" type="button" data-view="overlay">겹쳐보기</button>
+              <button class="vp-btn" type="button" data-view="canvas">졸라맨만</button>
+            </div>
             <div class="count-cluster" id="countCluster">
               <div class="cnt-main"><span class="cnt-big" id="cntBig">1</span><span class="cnt-of">/ 8</span></div>
               <div class="cnt-nums" id="cntNums"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
@@ -682,7 +719,7 @@ function saveJSON(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }c
 var stats = loadJSON(LS_STATS, { days:{} });
 if(!stats || typeof stats !== 'object') stats = { days:{} };
 if(!stats.days || typeof stats.days !== 'object') stats.days = {};
-var settings = Object.assign({ durationMin:1, speed:1, mirror:true, muted:false, lastRoutine:'slickback' }, loadJSON(LS_SET, {}));
+var settings = Object.assign({ durationMin:1, speed:1, mirror:true, muted:false, lastRoutine:'slickback', view02:'video' }, loadJSON(LS_SET, {}));
 var recent = loadJSON(LS_RECENT, []);
 if(!Array.isArray(recent)) recent = [];
 
@@ -743,7 +780,7 @@ var MOVES = {
 
 var ROUTINES = [
   { id:'slickback', num:'01', title:'슬릭백 스텝 챌린지', sub:'슬릭백 → 크로스 → 포인트 킥', bpm:110, moves:['slick','slick','cross','kickPoint'] },
-  { id:'twostep',   num:'02', title:'투스텝 그루브 포인트', sub:'투 스텝 → 업 포인트 → 바운스 포인트', bpm:95,  moves:['twostep','point','bouncePoint','point'] },
+  { id:'twostep',   num:'02', title:'투스텝 그루브 포인트', sub:'투 스텝 → 업 포인트 → 바운스 포인트', bpm:96,  moves:['twostep','point','bouncePoint','point'], video:'./videos/twostep-sunja.mp4' },
   { id:'finger',    num:'03', title:'손가락·어깨 히트 훅', sub:'손가락 히트 → 어깨 히트 → 히트 포즈', bpm:100, moves:['fingerHit','shoulderPop','fingerHit','hit'] },
   { id:'popoutro',  num:'04', title:'팝·펑크 아웃트로 콤보', sub:'로봇 팝 → 히트 포즈 → 아웃트로 포즈', bpm:105, moves:['pop','pop','hit','outroPose'] },
   { id:'rnb',       num:'05', title:'느긋한 R&B 바운스 릴스', sub:'R&B 바운스 → 암 롤 → 넥 롤', bpm:80,  moves:['rnbSway','armRoll','rnbSway','headRoll'] }
@@ -987,6 +1024,9 @@ var timeGrid = $('timeGrid'), routineList = $('routineList');
 var ytUrl = $('ytUrl'), btnYtGo = $('btnYtGo'), ytMsg = $('ytMsg'), recentWrap = $('recentWrap'), recentChips = $('recentChips');
 var btnExit = $('btnExit'), btnMute = $('btnMute'), pracTitle = $('pracTitle'), pracMode = $('pracMode');
 var stage = $('stage'), guideWrap = $('guideWrap'), ytWrap = $('ytWrap'), ytPlayerBox = $('ytPlayer'), ytFallback = $('ytFallback'), ytFbText = $('ytFbText'), ytFbLink = $('ytFbLink'), ytThumb = $('ytThumb');
+var sunjaVideo = $('sunjaVideo'), viewPill = $('viewPill');
+var view02 = (settings.view02 === 'overlay' || settings.view02 === 'canvas') ? settings.view02 : 'video';
+var v02Fallback = false;
 var camPanel = $('camPanel'), camVideo = $('camVideo');
 var mirrorBadge = $('mirrorBadge'), mirrorBadgeYt = $('mirrorBadgeYt'), pauseVeil = $('pauseVeil');
 var countCluster = $('countCluster'), cntBig = $('cntBig'), cntNums = $('cntNums');
@@ -1046,7 +1086,7 @@ function renderRoutines(){
       '<span class="r-body">' +
         '<span class="r-title">' + r.title + '</span>' +
         '<span class="r-sub">' + r.sub + '</span>' +
-        '<span class="r-meta"><span class="r-chip">' + r.bpm + ' BPM</span><span class="r-chip">8카운트 × ' + r.moves.length + '</span></span>' +
+        '<span class="r-meta"><span class="r-chip">' + r.bpm + ' BPM</span><span class="r-chip">8카운트 × ' + r.moves.length + '</span>' + (r.video ? '<span class="r-chip hot">실사 순자</span>' : '') + '</span>' +
       '</span>' +
       '<span class="r-go" aria-hidden="true">›</span>' +
     '</button>';
@@ -1171,6 +1211,7 @@ function playBeat(b, when){
 }
 function scheduleAudio(){
   if(S.mode !== 'canvas' || !actx || !master || muted) return;
+  if(video02Active()) return;   // 실사 순자 영상 모드에서는 영상에 담긴 96 BPM 비트가 소리를 맡는다
   if(actx.state !== 'running'){ S.nextBeat = Math.max(S.nextBeat, Math.ceil(S.beatPos)); return; }
   var bps = curBpm() / 60;
   if(S.nextBeat < Math.floor(S.beatPos) - 1) S.nextBeat = Math.ceil(S.beatPos);
@@ -1211,6 +1252,12 @@ function updateMoveUI(mi){
 
 function drawGuide(){
   if(!S.routine) return;
+  // 카운트·동작 표시는 캔버스가 숨겨진 「순자만」 모드에서도 항상 갱신
+  var cnt = (Math.floor(S.beatPos + 1e-6) % 8) + 1;
+  if(cnt !== S.curCount){ S.curCount = cnt; updateCountUI(cnt); }
+  var mi = Math.floor(S.beatPos / BEATS_PER_MOVE) % S.routine.moves.length;
+  if(mi !== S.curMoveIdx){ S.curMoveIdx = mi; updateMoveUI(mi); }
+
   var W = guideCanvas.clientWidth, H = guideCanvas.clientHeight;
   if(!W || !H) return;
   var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -1220,48 +1267,55 @@ function drawGuide(){
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
 
-  var cnt = (Math.floor(S.beatPos + 1e-6) % 8) + 1;
-  if(cnt !== S.curCount){ S.curCount = cnt; updateCountUI(cnt); }
-  var mi = Math.floor(S.beatPos / BEATS_PER_MOVE) % S.routine.moves.length;
-  if(mi !== S.curMoveIdx){ S.curMoveIdx = mi; updateMoveUI(mi); }
-
+  var overlay = (guideWrap.dataset.view === 'overlay');
   var t = S.beatPos, p = frac(t);
   var groundY = H * 0.9;
   var sc = Math.min(H * 0.88 / 500, W * 0.8 / 300);
   var cx = W / 2;
+  if(overlay){
+    // object-fit:contain 영상 속 순자의 키·발 위치에 졸라맨을 맞춰 겹쳐 보여 준다
+    var AR = 720 / 1280, dw, dh, ox, oy;
+    if(W / H > AR){ dh = H; dw = H * AR; ox = (W - dw) / 2; oy = 0; }
+    else { dw = W; dh = W / AR; ox = 0; oy = (H - dh) / 2; }
+    cx = ox + dw * 0.5;
+    groundY = oy + dh * 0.851;
+    sc = Math.min(dh * 0.752 / 413, W * 0.45 / 115);
+  }
   var poseFn = POSE[S.routine.moves[mi]] || POSE.slick;
   var pose = buildPose(poseFn(t));
 
   ctx.save();
   if(settings.mirror){ ctx.translate(W, 0); ctx.scale(-1, 1); }
 
-  // aura
-  var aura = ctx.createRadialGradient(cx, groundY - 200*sc, 10, cx, groundY - 200*sc, 260*sc);
-  aura.addColorStop(0, 'rgba(140,122,230,0.22)');
-  aura.addColorStop(0.55, 'rgba(140,122,230,0.08)');
-  aura.addColorStop(1, 'rgba(140,122,230,0)');
-  ctx.fillStyle = aura;
-  ctx.fillRect(0, 0, W, H);
+  if(!overlay){
+    // aura
+    var aura = ctx.createRadialGradient(cx, groundY - 200*sc, 10, cx, groundY - 200*sc, 260*sc);
+    aura.addColorStop(0, 'rgba(140,122,230,0.22)');
+    aura.addColorStop(0.55, 'rgba(140,122,230,0.08)');
+    aura.addColorStop(1, 'rgba(140,122,230,0)');
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, W, H);
 
-  // floor shadow
-  ctx.save();
-  ctx.translate(cx, groundY + 6*sc);
-  ctx.scale(1, 0.26);
-  var sh = ctx.createRadialGradient(0, 0, 2, 0, 0, 120*sc);
-  sh.addColorStop(0, 'rgba(0,0,0,0.55)');
-  sh.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = sh;
-  ctx.beginPath(); ctx.arc(0, 0, 120*sc, 0, TAU); ctx.fill();
-  ctx.restore();
+    // floor shadow
+    ctx.save();
+    ctx.translate(cx, groundY + 6*sc);
+    ctx.scale(1, 0.26);
+    var sh = ctx.createRadialGradient(0, 0, 2, 0, 0, 120*sc);
+    sh.addColorStop(0, 'rgba(0,0,0,0.55)');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath(); ctx.arc(0, 0, 120*sc, 0, TAU); ctx.fill();
+    ctx.restore();
 
-  // beat pulse ring
-  ctx.save();
-  ctx.strokeStyle = 'rgba(216,185,124,' + (0.34*(1 - p)).toFixed(3) + ')';
-  ctx.lineWidth = Math.max(1.5, 2*sc);
-  ctx.beginPath();
-  ctx.ellipse(cx, groundY + 5*sc, (70 + 45*p)*sc, (18 + 11*p)*sc, 0, 0, TAU);
-  ctx.stroke();
-  ctx.restore();
+    // beat pulse ring
+    ctx.save();
+    ctx.strokeStyle = 'rgba(216,185,124,' + (0.34*(1 - p)).toFixed(3) + ')';
+    ctx.lineWidth = Math.max(1.5, 2*sc);
+    ctx.beginPath();
+    ctx.ellipse(cx, groundY + 5*sc, (70 + 45*p)*sc, (18 + 11*p)*sc, 0, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+  }
 
   drawFigure(ctx, pose, cx, groundY, sc);
   ctx.restore();
@@ -1348,9 +1402,42 @@ function cleanupMedia(){
   S.running = false;
   S.paused = false;
   try{ if(actx && actx.state === 'running') actx.suspend().catch(function(){}); }catch(e){}
+  try{ if(sunjaVideo){ sunjaVideo.pause(); } }catch(e){}
   destroyYtPlayer();
   stopCamera();
   updatePauseUI();
+}
+/* ---- routine 02: 실사 순자 영상 가이드 (동영상 시계 = 비트 시계) ---- */
+function video02Active(){ return S.mode === 'canvas' && !!(S.routine && S.routine.video) && !v02Fallback; }
+function videoClockActive(){ return video02Active() && sunjaVideo.readyState >= 2 && !sunjaVideo.error; }
+function applyView02(){
+  var on = (S.mode === 'canvas' && !!(S.routine && S.routine.video));
+  guideWrap.classList.toggle('v02', on);
+  viewPill.hidden = !on;
+  guideWrap.dataset.view = (on && !v02Fallback) ? view02 : 'canvas';
+  [].forEach.call(viewPill.querySelectorAll('.vp-btn'), function(b){
+    b.classList.toggle('active', on && !v02Fallback && b.dataset.view === view02);
+  });
+}
+function setView02(v, save){
+  if(v !== 'video' && v !== 'overlay' && v !== 'canvas') v = 'video';
+  view02 = v;
+  if(save){ settings.view02 = v; saveSettings(); }
+  applyView02();
+}
+function startVideo02(r){
+  v02Fallback = false;
+  if(!sunjaVideo.getAttribute('src')) sunjaVideo.setAttribute('src', r.video);
+  try{
+    sunjaVideo.pause();
+    sunjaVideo.currentTime = 0;
+    sunjaVideo.playbackRate = S.speed;
+    if('preservesPitch' in sunjaVideo) sunjaVideo.preservesPitch = true;
+    sunjaVideo.muted = !!muted;
+    sunjaVideo.loop = true;
+    var pr = sunjaVideo.play();
+    if(pr && pr.catch) pr.catch(function(){ try{ sunjaVideo.muted = true; sunjaVideo.play().catch(function(){}); }catch(e){} });
+  }catch(e){}
 }
 function destroyYtPlayer(){
   if(ytPlayer){ try{ ytPlayer.destroy(); }catch(e){} ytPlayer = null; }
@@ -1370,7 +1457,7 @@ function startBuiltin(id, durSec){
 
   guideWrap.hidden = false; ytWrap.hidden = true; countCluster.hidden = false; ytLoopRow.hidden = true;
   pracTitle.textContent = r.title;
-  pracMode.textContent = '쇼츠 댄스 · ' + durationLabel(S.duration);
+  pracMode.textContent = '쇼츠 댄스 · ' + durationLabel(S.duration) + (r.video ? ' · 실사 순자 96 BPM' : '');
   btnSkip.style.visibility = 'visible';
   S.curCount = -1; S.curMoveIdx = -1;
   cntBig.textContent = '1';
@@ -1378,12 +1465,15 @@ function startBuiltin(id, durSec){
   moveDots.innerHTML = '';
   showScreen('practice');
   startSession();
+  if(r.video) startVideo02(r); else v02Fallback = false;
+  applyView02();
 }
 
 function startYt(id, durSec){
   cleanupMedia();
   S.mode = 'yt'; S.ytId = id; S.routine = null; S.routineId = null;
   S.duration = durSec || (settings.durationMin * 60);
+  applyView02();
   guideWrap.hidden = true; ytWrap.hidden = false; countCluster.hidden = true; ytLoopRow.hidden = false;
   pracTitle.textContent = '내 쇼츠·릴스';
   pracMode.textContent = 'YouTube · ' + durationLabel(S.duration);
@@ -1421,10 +1511,12 @@ function togglePause(){
   if(S.paused){
     try{ if(actx && actx.state === 'running') actx.suspend().catch(function(){}); }catch(e){}
     if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.pauseVideo(); }catch(e){} }
+    if(video02Active()){ try{ sunjaVideo.pause(); }catch(e){} }
   } else {
     S.lastTs = 0;
     ensureAudio();
     if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.playVideo(); }catch(e){} }
+    if(video02Active()){ try{ var vp = sunjaVideo.play(); if(vp && vp.catch) vp.catch(function(){}); }catch(e){} }
   }
   updatePauseUI();
 }
@@ -1432,6 +1524,10 @@ function skipMove(){
   if(S.mode !== 'canvas' || !S.running) return;
   S.beatPos = (Math.floor(S.beatPos / BEATS_PER_MOVE) + 1) * BEATS_PER_MOVE;
   S.nextBeat = Math.ceil(S.beatPos);
+  if(videoClockActive()){
+    var nextMi = Math.floor(S.beatPos / BEATS_PER_MOVE) % S.routine.moves.length;
+    try{ sunjaVideo.currentTime = nextMi * (BEATS_PER_MOVE * 60 / S.routine.bpm); }catch(e){}
+  }
 }
 function finishSession(){
   if(!S.running) return;
@@ -1439,6 +1535,7 @@ function finishSession(){
   var sec = Math.max(1, Math.round(S.duration));
   try{ if(actx && actx.state === 'running') actx.suspend().catch(function(){}); }catch(e){}
   if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.pauseVideo(); }catch(e){} }
+  try{ if(sunjaVideo) sunjaVideo.pause(); }catch(e){}
   stopCamera();
   commitPractice(sec);
   renderDone(sec);
@@ -1466,8 +1563,13 @@ function drawLoop(ts){
     if(dt > 0.25) dt = 0.25; // tab was hidden — don't jump ahead
     S.elapsed += dt;
     if(S.mode === 'canvas'){
-      S.beatPos += dt * (curBpm() / 60);
-      scheduleAudio();
+      if(videoClockActive()){
+        // 영상 시계를 그대로 비트 시계로 사용 → 0.5x/0.75x/1.0x에서도 박자·영상 절대 어긋나지 않음
+        S.beatPos = sunjaVideo.currentTime * (S.routine.bpm / 60);
+      } else {
+        S.beatPos += dt * (curBpm() / 60);
+        scheduleAudio();
+      }
     }
     if(S.elapsed >= S.duration){
       S.elapsed = S.duration;
@@ -1515,6 +1617,7 @@ function setSpeed(rate){
   S.speed = rate;
   applySpeedChips();
   if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.setPlaybackRate(rate); }catch(e){} }
+  if(video02Active()){ try{ sunjaVideo.playbackRate = rate; if('preservesPitch' in sunjaVideo) sunjaVideo.preservesPitch = true; }catch(e){} }
 }
 function applyMirror(){
   stage.classList.toggle('mirror-on', !!settings.mirror);
@@ -1537,6 +1640,7 @@ function toggleMute(){
   muted = !!settings.muted;
   if(master){ try{ master.gain.value = muted ? 0 : 0.55; }catch(e){} }
   if(ytPlayer && ytState.ready){ try{ muted ? ytPlayer.mute() : ytPlayer.unMute(); }catch(e){} }
+  if(sunjaVideo){ try{ sunjaVideo.muted = muted; }catch(e){} }
   applyMuteUI();
 }
 
@@ -1851,6 +1955,16 @@ layoutChips.addEventListener('click', function(e){
   if(!b) return;
   setLayout(b.dataset.layout, true);
 });
+viewPill.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.vp-btn') : null;
+  if(!b) return;
+  setView02(b.dataset.view, true);
+});
+if(sunjaVideo){
+  sunjaVideo.addEventListener('error', function(){
+    if(video02Active()){ v02Fallback = true; applyView02(); toast('순자 영상을 불러오지 못해 졸라맨 가이드로 보여 드려요'); }
+  });
+}
 
 btnSetA.addEventListener('click', ytSetA);
 btnSetB.addEventListener('click', ytSetB);
@@ -1871,6 +1985,7 @@ renderRoutines();
 renderHome();
 setLayout('stack', false);
 updatePauseUI();
+applyView02();
 requestAnimationFrame(drawLoop);
 
 if('serviceWorker' in navigator){

@@ -1,6 +1,6 @@
 /* 하루 1~5분 쇼츠·릴스 댄스 따라 하기 — service worker */
-const CACHE = 'dance-daily-v1';
-const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'dance-daily-v2';
+const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './videos/twostep-sunja.mp4'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -25,6 +25,14 @@ self.addEventListener('fetch', (event) => {
   let url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
+
+  // 동영상 구간 요청(Range)은 받아오는 대로 흘려보내고, 오프라인이면 캐시된 전체 파일로 대체
+  if (req.headers.has('range')) {
+    event.respondWith(
+      fetch(req).catch(() => caches.match(url.pathname).then((c) => c || new Response('', { status: 503, statusText: 'offline' })))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(req).then((cached) => {
