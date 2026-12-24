@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0d12" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="댄스 데일리" />
+<meta name="description" content="하루 1~5분, 쇼츠·릴스 스타일 8카운트 포인트 안무와 내 유튜브 링크로 따라 하는 왕초보 댄스 연습 앱" />
+<title>하루 1~5분 쇼츠·릴스 댄스 따라 하기 · DANCE DAILY</title>
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" href="./icon-192.png" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+:root{
+  --bg:#0b0d12; --bg2:#10131c; --card:#131620; --card2:#181c29;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --gold:#d8b97c; --gold-hi:#f1d9a8; --gold-deep:#c9a866;
+  --violet:#8c7ae6; --violet-soft:#b3a6ff;
+  --txt:#f4f1ea; --muted:#9aa0b4; --dim:#6d7287;
+  --ok:#7fd6a4; --warn:#ff9b84;
+  --safe-top:env(safe-area-inset-top, 0px);
+  --safe-bot:env(safe-area-inset-bottom, 0px);
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ margin:0; padding:0; }
+html{ background:#0b0d12; }
+body{
+  min-height:100dvh;
+  font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  color:var(--txt);
+  background:
+    radial-gradient(1100px 620px at 88% -8%, rgba(140,122,230,.17), transparent 60%),
+    radial-gradient(820px 520px at -12% 18%, rgba(216,185,124,.10), transparent 58%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+button{ font-family:inherit; color:inherit; }
+h1,h2,h3,p{ margin:0; }
+[hidden]{ display:none !important; }
+
+/* ---------- screens ---------- */
+.screen{ display:none; }
+.screen.active{ display:flex; flex-direction:column; }
+
+/* ================= HOME ================= */
+.screen-home{
+  width:100%; max-width:520px; margin:0 auto;
+  padding: calc(16px + var(--safe-top)) 20px calc(30px + var(--safe-bot));
+}
+.home-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.brand{ display:flex; align-items:center; gap:8px; }
+.brand-mark{
+  width:12px; height:12px; border-radius:50%;
+  background: linear-gradient(145deg, var(--gold-hi), var(--violet));
+  box-shadow:0 0 14px rgba(216,185,124,.7);
+}
+.brand-name{ font-size:11px; font-weight:800; letter-spacing:.24em; color:var(--gold); }
+.streak-pill{
+  font-size:12.5px; font-weight:800; padding:8px 12px; border-radius:999px;
+  background:rgba(216,185,124,.12); border:1px solid rgba(216,185,124,.35); color:var(--gold-hi);
+  white-space:nowrap;
+}
+.hero{ margin-top:20px; }
+.hello{ font-size:13.5px; font-weight:700; color:var(--gold); margin-bottom:6px; }
+.hero-title{ font-size:clamp(26px, 7.6vw, 32px); line-height:1.22; font-weight:900; letter-spacing:-.8px; }
+.hero-sub{ margin-top:9px; font-size:13.5px; color:var(--muted); line-height:1.5; }
+
+.week-card{ margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:12px 14px; }
+.week-head{ display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted); margin-bottom:9px; }
+.week-head span:last-child{ color:var(--gold); font-weight:800; }
+.week-strip{ display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; }
+.wd{ display:flex; flex-direction:column; align-items:center; gap:5px; }
+.wd-l{ font-size:11px; font-weight:700; color:var(--dim); }
+.wd-c{
+  width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+  font-size:14px; font-weight:900; color:transparent;
+  background:rgba(255,255,255,.05); border:1px solid var(--line);
+}
+.wd.stamped .wd-c{
+  background:linear-gradient(145deg, var(--gold-hi), var(--gold-deep));
+  border-color:transparent; color:#1a1407;
+  box-shadow:0 4px 12px rgba(216,185,124,.35);
+}
+.wd.today .wd-c{ box-shadow:0 0 0 2px #0b0d12, 0 0 0 3.5px var(--gold); }
+.wd.today .wd-l{ color:var(--gold-hi); }
+.wd.future{ opacity:.55; }
+.week-strip.small{ max-width:300px; margin:0 auto; }
+.week-strip.small .wd-c{ width:26px; height:26px; font-size:12px; }
+.week-strip.small .wd-l{ font-size:10px; }
+
+.block-head{ display:flex; justify-content:space-between; align-items:baseline; margin:20px 2px 10px; }
+.block-head h2{ font-size:16px; font-weight:800; letter-spacing:-.2px; }
+.hint{ font-size:11.5px; color:var(--muted); }
+
+.time-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+.time-btn{
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:15px 6px 12px; border-radius:20px; cursor:pointer;
+  background:var(--card); border:1.5px solid var(--line); color:var(--txt);
+  transition:transform .12s ease, border-color .15s, background .15s, box-shadow .15s;
+  touch-action:manipulation;
+}
+.time-btn:active{ transform:scale(.97); }
+.time-btn.active{
+  border-color:rgba(216,185,124,.85);
+  background:linear-gradient(180deg, rgba(216,185,124,.20), rgba(216,185,124,.04));
+  box-shadow:0 8px 26px rgba(216,185,124,.16);
+}
+.t-num{ font-size:31px; font-weight:900; letter-spacing:-1px; line-height:1.05; }
+.time-btn.active .t-num{ color:var(--gold-hi); }
+.t-unit{ font-size:13px; font-weight:700; margin-left:2px; color:var(--muted); }
+.t-label{ font-size:13px; font-weight:800; margin-top:4px; }
+.t-desc{ font-size:10.5px; color:var(--dim); }
+
+.routine-list{ display:flex; flex-direction:column; gap:9px; }
+.routine-card{
+  display:flex; align-items:center; gap:13px; width:100%; text-align:left;
+  padding:14px 14px 14px 13px; border-radius:20px; cursor:pointer;
+  background:linear-gradient(135deg, var(--card) 0%, #151928 100%);
+  border:1px solid var(--line); color:var(--txt);
+  transition:transform .12s ease, border-color .15s, box-shadow .15s;
+  touch-action:manipulation;
+}
+.routine-card:active{ transform:scale(.985); border-color:rgba(216,185,124,.5); }
+.r-num{
+  flex:0 0 auto; width:42px; height:42px; border-radius:14px; display:grid; place-items:center;
+  font-size:14px; font-weight:900; letter-spacing:.02em;
+  background:rgba(140,122,230,.14); border:1px solid rgba(140,122,230,.4); color:var(--violet-soft);
+}
+.r-body{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.r-title{ font-size:15px; font-weight:800; letter-spacing:-.2px; }
+.r-sub{ font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.r-meta{ display:flex; gap:5px; margin-top:4px; flex-wrap:wrap; }
+.r-chip{
+  font-size:10px; font-weight:700; padding:3px 7px; border-radius:999px;
+  background:rgba(255,255,255,.06); color:var(--muted); border:1px solid var(--line);
+}
+.r-go{ flex:0 0 auto; font-size:24px; line-height:1; color:var(--gold); margin-left:2px; }
+
+.yt-card{
+  border-radius:24px; padding:17px 16px 15px;
+  background:linear-gradient(160deg, rgba(140,122,230,.18), rgba(19,22,32,.92) 62%);
+  border:1px solid rgba(140,122,230,.30);
+}
+.yt-card-head{ display:flex; gap:11px; align-items:flex-start; }
+.yt-ico{
+  flex:0 0 auto; width:36px; height:36px; border-radius:12px; display:grid; place-items:center;
+  font-size:13px; color:#fff;
+  background:linear-gradient(145deg, #a292f0, #7c69dd);
+  box-shadow:0 6px 18px rgba(140,122,230,.4);
+}
+.yt-card-head h2{ font-size:15.5px; font-weight:800; letter-spacing:-.2px; }
+.yt-card-head p{ margin-top:3px; font-size:12px; color:var(--muted); line-height:1.45; }
+.yt-form{ display:flex; gap:8px; margin-top:13px; }
+#ytUrl{
+  flex:1 1 auto; min-width:0; height:48px; border-radius:14px; padding:0 13px;
+  background:#0a0c12; border:1px solid var(--line2); color:var(--txt);
+  font-size:16px; font-family:inherit; outline:none;
+}
+#ytUrl::placeholder{ color:var(--dim); font-size:13.5px; }
+#ytUrl:focus{ border-color:rgba(216,185,124,.7); box-shadow:0 0 0 3px rgba(216,185,124,.14); }
+.yt-go{
+  flex:0 0 auto; height:48px; padding:0 15px; border-radius:14px; border:none; cursor:pointer;
+  font-size:14px; font-weight:800; color:#1a1407;
+  background:linear-gradient(145deg, #f3dcae, #c9a866);
+  box-shadow:0 6px 18px rgba(216,185,124,.25);
+  touch-action:manipulation;
+}
+.yt-go:active{ transform:scale(.97); }
+.yt-msg{ min-height:0; margin-top:7px; font-size:12px; color:var(--warn); line-height:1.4; }
+.yt-msg:empty{ display:none; }
+.recent-wrap{ margin-top:11px; display:flex; flex-direction:column; gap:6px; }
+.recent-label{ font-size:11px; font-weight:700; color:var(--muted); }
+.recent-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.recent-chip{
+  display:inline-flex; align-items:center; gap:5px; max-width:100%;
+  font-size:12px; font-weight:700; padding:8px 11px; border-radius:999px; cursor:pointer;
+  background:rgba(255,255,255,.06); border:1px solid var(--line2); color:var(--txt);
+  touch-action:manipulation;
+}
+.recent-chip:active{ transform:scale(.97); }
+.recent-chip i{ font-style:normal; color:var(--gold); }
+.yt-hint{ margin-top:11px; font-size:11px; color:var(--dim); line-height:1.5; }
+.shake{ animation:shake .38s ease; }
+@keyframes shake{ 0%,100%{ transform:translateX(0);} 25%{ transform:translateX(-5px);} 50%{ transform:translateX(5px);} 75%{ transform:translateX(-3px);} }
+
+.home-foot{ margin-top:22px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
+.precision-link{
+  font-size:12px; font-weight:700; color:var(--gold); text-decoration:none;
+  padding:9px 14px; border-radius:999px; border:1px solid rgba(216,185,124,.28);
+  background:rgba(216,185,124,.06);
+}
+.foot-note{ font-size:11px; color:var(--dim); line-height:1.55; }
+
+/* ================= PRACTICE ================= */
+.screen-practice{
+  width:100%; height:100dvh; overflow:hidden;
+  padding: calc(8px + var(--safe-top)) 12px calc(10px + var(--safe-bot));
+}
+.prac-inner{
+  width:100%; max-width:1040px; height:100%; margin:0 auto;
+  display:flex; flex-direction:column; gap:8px; min-height:0;
+}
+.prac-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:46px; flex:0 0 auto; }
+.icon-btn{
+  width:44px; height:44px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
+  background:rgba(255,255,255,.06); border:1px solid var(--line); font-size:16px; color:var(--txt);
+  touch-action:manipulation; flex:0 0 auto;
+}
+.icon-btn:active{ transform:scale(.94); }
+.prac-head-title{ display:flex; flex-direction:column; align-items:center; gap:1px; min-width:0; text-align:center; }
+.prac-head-title span{ font-size:15px; font-weight:800; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:70vw; }
+.prac-head-title small{ font-size:11px; color:var(--muted); font-weight:600; }
+
+.prac-main{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:8px; }
+
+.stage{
+  position:relative; flex:1 1 auto; min-height:0;
+  display:grid; grid-template-columns:1fr; grid-template-rows:1fr; gap:8px;
+}
+.guide, .yt-wrap{
+  grid-area:1 / 1; position:relative; min-width:0; min-height:0; overflow:hidden;
+  border-radius:24px; border:1px solid var(--line);
+}
+.guide{
+  background:
+    radial-gradient(120% 90% at 50% 12%, rgba(140,122,230,.24), transparent 56%),
+    radial-gradient(100% 70% at 50% 102%, rgba(216,185,124,.14), transparent 60%),
+    linear-gradient(180deg, #151927 0%, #0c0f18 100%);
+}
+#dancer{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.yt-wrap{ background:#000; }
+.yt-flip{ position:absolute; inset:0; }
+.yt-player{ position:absolute; inset:0; }
+.yt-player iframe{ position:absolute; inset:0; width:100% !important; height:100% !important; border:0; display:block; }
+.yt-wrap.failed .yt-player{ display:none; }
+.yt-fallback{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  overflow:hidden; background:radial-gradient(120% 90% at 50% 20%, rgba(140,122,230,.22), transparent 60%), #0c0f18;
+}
+.yt-thumb{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.42; filter:brightness(.65); }
+.yt-fb-overlay{ position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:22px; text-align:center; }
+.yt-fb-ico{ width:52px; height:52px; border-radius:50%; display:grid; place-items:center; font-size:18px; color:#fff; background:rgba(255,255,255,.1); border:1px solid var(--line2); }
+.yt-fallback p{ font-size:13.5px; color:var(--muted); line-height:1.55; white-space:pre-line; }
+.yt-fallback .btn-ghost.small{ background:rgba(10,12,18,.7); backdrop-filter:blur(6px); }
+.btn-ghost.small{ height:auto; padding:11px 16px; font-size:13px; display:inline-grid; }
+
+.cam-panel{
+  position:relative; min-width:0; min-height:0; overflow:hidden; background:#04050a;
+  border-radius:22px; border:1px solid rgba(216,185,124,.4);
+}
+.cam-panel video{ width:100%; height:100%; object-fit:cover; display:block; background:#000; }
+.cam-tag{
+  position:absolute; left:10px; top:10px; z-index:3;
+  font-size:10.5px; font-weight:800; color:var(--gold-hi);
+  padding:5px 9px; border-radius:999px; background:rgba(8,10,16,.6); border:1px solid rgba(216,185,124,.4);
+  backdrop-filter:blur(6px);
+}
+/* mirror */
+.mirror-on .yt-flip{ transform:scaleX(-1); }
+.mirror-on .cam-panel video{ transform:scaleX(-1); }
+.guide .stage-badge{ left:12px; bottom:11px; }
+.stage[data-cam="on"][data-layout="pip"] .guide .stage-badge{ top:11px; left:11px; bottom:auto; }
+.yt-wrap .stage-badge{ left:12px; bottom:11px; }
+
+/* camera layouts */
+.stage[data-cam="on"][data-layout="stack"]{ grid-template-columns:1fr; grid-template-rows:minmax(0,1.22fr) minmax(0,.8fr); }
+.stage[data-cam="on"][data-layout="stack"] .guide,
+.stage[data-cam="on"][data-layout="stack"] .yt-wrap{ grid-area:1 / 1; }
+.stage[data-cam="on"][data-layout="stack"] .cam-panel{ grid-area:2 / 1; }
+.stage[data-cam="on"][data-layout="side"]{ grid-template-columns:1fr 1fr; grid-template-rows:1fr; }
+.stage[data-cam="on"][data-layout="side"] .guide,
+.stage[data-cam="on"][data-layout="side"] .yt-wrap{ grid-area:1 / 1; }
+.stage[data-cam="on"][data-layout="side"] .cam-panel{ grid-area:1 / 2; }
+.stage[data-cam="on"][data-layout="pip"] .cam-panel{
+  position:absolute; right:10px; bottom:10px; width:35%; aspect-ratio:3 / 4; z-index:6;
+  border-radius:18px; border:1.5px solid rgba(216,185,124,.6);
+  box-shadow:0 12px 32px rgba(0,0,0,.55);
+  touch-action:none; cursor:grab;
+}
+.stage[data-cam="on"][data-layout="pip"] .cam-panel.big{ width:52%; }
+
+.stage-badge{
+  position:absolute; left:12px; bottom:11px; z-index:4; pointer-events:none;
+  font-size:10.5px; font-weight:800; color:var(--gold-hi);
+  padding:6px 10px; border-radius:999px;
+  background:rgba(8,10,16,.58); border:1px solid rgba(216,185,124,.35);
+  backdrop-filter:blur(6px);
+}
+
+.count-cluster{ position:absolute; top:10px; right:12px; z-index:3; display:flex; flex-direction:column; align-items:flex-end; gap:3px; pointer-events:none; }
+.cnt-main{ display:flex; align-items:baseline; gap:3px; }
+.cnt-big{
+  display:inline-block; font-size:clamp(38px, 11.5vw, 58px); font-weight:900; line-height:.95;
+  color:var(--gold-hi); font-variant-numeric:tabular-nums;
+  text-shadow:0 0 22px rgba(216,185,124,.65), 0 0 2px rgba(255,255,255,.5);
+}
+.cnt-big.pop{ animation:cntPop .26s ease-out; }
+@keyframes cntPop{ 0%{ transform:scale(1.42); color:#fff6e2; } 100%{ transform:scale(1); color:var(--gold-hi); } }
+.cnt-of{ font-size:12px; font-weight:800; color:var(--muted); }
+.cnt-nums{ display:flex; gap:3px; }
+.cnt-nums span{
+  width:15px; height:15px; border-radius:50%; display:grid; place-items:center;
+  font-size:9px; font-weight:800; color:var(--dim); background:rgba(255,255,255,.07);
+  transition:all .1s ease;
+}
+.cnt-nums span.done{ color:var(--gold); background:rgba(216,185,124,.16); }
+.cnt-nums span.on{ color:#1a1407; background:var(--gold); transform:scale(1.28); box-shadow:0 0 10px rgba(216,185,124,.7); }
+
+.pause-veil{
+  position:absolute; inset:0; z-index:8; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  border-radius:24px; background:rgba(6, 8, 14, .62); backdrop-filter:blur(5px); text-align:center;
+}
+.pv-ico{ width:52px; height:52px; border-radius:50%; display:grid; place-items:center; font-size:16px; color:var(--gold-hi); background:rgba(216,185,124,.14); border:1px solid rgba(216,185,124,.45); }
+.pv-txt{ font-size:17px; font-weight:800; color:var(--gold-hi); }
+.pv-sub{ font-size:11.5px; color:var(--muted); }
+
+.move-info{ flex:0 0 auto; padding:0 4px; display:flex; flex-direction:column; gap:3px; }
+.mi-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.mi-step{ font-size:11px; font-weight:800; color:var(--gold); letter-spacing:.04em; }
+.mi-dots{ display:flex; gap:4px; }
+.mi-dots span{ width:14px; height:4px; border-radius:99px; background:rgba(255,255,255,.12); }
+.mi-dots span.on{ background:var(--gold); box-shadow:0 0 8px rgba(216,185,124,.6); }
+.mi-name{ font-size:19px; font-weight:900; letter-spacing:-.3px; line-height:1.25; }
+.cue{
+  display:inline-block; align-self:flex-start; font-size:12.5px; font-weight:600; color:var(--txt);
+  padding:6px 11px; border-radius:999px; background:rgba(140,122,230,.16); border:1px solid rgba(140,122,230,.32);
+  line-height:1.35;
+}
+
+.progress-row{ flex:0 0 auto; display:flex; align-items:center; gap:10px; padding:0 2px; }
+.progress{ flex:1 1 auto; height:8px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
+.progress-fill{ height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg, var(--violet), var(--gold)); transition:width .12s linear; }
+.time-left{ font-size:13.5px; font-weight:800; color:var(--gold-hi); font-variant-numeric:tabular-nums; min-width:44px; text-align:right; }
+
+.toggle-row{ flex:0 0 auto; display:flex; align-items:center; gap:8px; }
+.seg{
+  display:flex; align-items:center; padding:3px; gap:2px; height:44px;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+}
+.seg-btn{
+  height:100%; padding:0 11px; border-radius:11px; border:none; background:transparent; cursor:pointer;
+  font-size:12.5px; font-weight:800; color:var(--muted); white-space:nowrap;
+  transition:background .12s, color .12s; touch-action:manipulation;
+}
+.seg-btn.active{ background:linear-gradient(145deg, rgba(216,185,124,.95), rgba(201,168,102,.9)); color:#1a1407; box-shadow:0 4px 12px rgba(216,185,124,.25); }
+.seg-btn.set{ color:var(--gold-hi); }
+.speed-seg{ flex:0 0 auto; }
+.speed-seg .seg-btn{ padding:0 10px; }
+.tog-btn{
+  flex:1 1 0; height:44px; border-radius:14px; padding:0 8px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  background:var(--card); border:1px solid var(--line); color:var(--muted);
+  font-size:12.5px; font-weight:800; white-space:nowrap; touch-action:manipulation;
+  transition:border-color .15s, color .15s, background .15s;
+}
+.tog-btn.active{ color:var(--gold-hi); border-color:rgba(216,185,124,.75); background:rgba(216,185,124,.14); }
+.tog-ico{ font-size:13px; }
+.sub-row{ justify-content:space-between; }
+.sub-label{ font-size:11.5px; font-weight:800; color:var(--muted); padding-left:4px; white-space:nowrap; }
+.sub-row .seg{ flex:1 1 auto; justify-content:space-between; height:42px; }
+.sub-row .seg .seg-btn{ flex:1 1 0; padding:0 4px; }
+#ytLoopChips .seg-btn{ font-size:12px; }
+
+.controls{ flex:0 0 auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; justify-items:center; padding-top:2px; }
+.side-btn{
+  display:flex; flex-direction:column; align-items:center; gap:3px; background:none; border:none; cursor:pointer;
+  color:var(--muted); touch-action:manipulation;
+}
+.side-btn .sb-ico{
+  width:50px; height:50px; border-radius:50%; display:grid; place-items:center; font-size:15px;
+  background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--txt);
+  transition:transform .1s ease;
+}
+.side-btn:active .sb-ico{ transform:scale(.92); }
+.side-btn small{ font-size:10.5px; font-weight:700; color:var(--muted); }
+.main-btn{
+  width:76px; height:76px; border-radius:50%; border:none; cursor:pointer; display:grid; place-items:center;
+  color:#1a1407; background:linear-gradient(145deg, #f6e2b7, #c9a866);
+  box-shadow:0 12px 30px rgba(216,185,124,.35), inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .1s ease; touch-action:manipulation;
+}
+.main-btn:active{ transform:scale(.94); }
+.main-btn .ico-play{ display:none; }
+.main-btn.paused .ico-pause{ display:none; }
+.main-btn.paused .ico-play{ display:block; margin-left:4px; }
+
+/* wide / Fold unfolded */
+@media (min-width:700px){
+  .screen-practice{ padding: calc(14px + var(--safe-top)) 24px calc(16px + var(--safe-bot)); }
+  .prac-inner{ gap:10px; }
+  .prac-head-title span{ max-width:60vw; font-size:17px; }
+  .move-info{ flex-direction:row; align-items:center; flex-wrap:wrap; gap:6px 14px; }
+  .move-info .mi-top{ order:3; flex:1 1 100%; }
+  .mi-name{ font-size:22px; }
+  .cue{ font-size:13.5px; }
+  .controls{ gap:22px; width:100%; max-width:560px; margin:0 auto; }
+  .toggle-row{ justify-content:center; gap:12px; }
+  .sub-row{ justify-content:space-between; }
+  .speed-seg .seg-btn{ padding:0 16px; }
+  .tog-btn{ flex:0 0 auto; padding:0 18px; }
+}
+
+/* ================= DONE ================= */
+.screen-done{
+  min-height:100dvh; align-items:center; justify-content:center;
+  padding: calc(24px + var(--safe-top)) 22px calc(30px + var(--safe-bot));
+}
+.done-inner{ width:100%; max-width:420px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
+.stamp{ position:relative; width:148px; height:148px; border-radius:50%; display:grid; place-items:center; margin:4px 0 8px; }
+.stamp.in{ animation:stampIn .55s cubic-bezier(.2,1.4,.4,1) both; }
+.stamp-ring{
+  position:absolute; inset:0; border-radius:50%; border:3px solid var(--gold);
+  box-shadow:0 0 0 4px rgba(216,185,124,.14), 0 0 42px rgba(216,185,124,.38), inset 0 0 22px rgba(216,185,124,.2);
+}
+.stamp-ring::before{ content:''; position:absolute; inset:9px; border-radius:50%; border:1.5px dashed rgba(216,185,124,.65); }
+.stamp-txt{ font-size:20px; font-weight:800; color:var(--gold-hi); line-height:1.15; letter-spacing:.02em; }
+.stamp-txt b{ font-size:23px; color:#fff3d6; }
+@keyframes stampIn{ 0%{ transform:scale(1.85) rotate(-14deg); opacity:0; } 60%{ transform:scale(.94) rotate(2deg); opacity:1; } 100%{ transform:scale(1) rotate(0); opacity:1; } }
+.done-title{ font-size:26px; font-weight:900; letter-spacing:-.5px; }
+.done-sub{ font-size:13.5px; color:var(--muted); margin-top:-4px; }
+.done-stats{ display:grid; grid-template-columns:repeat(3, 1fr); gap:9px; width:100%; margin-top:10px; }
+.stat{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:12px 4px; display:flex; flex-direction:column; gap:3px; }
+.stat-v{ font-size:17.5px; font-weight:900; color:var(--gold-hi); font-variant-numeric:tabular-nums; }
+.stat-l{ font-size:10.5px; color:var(--muted); font-weight:600; }
+.done-inner .week-strip{ width:100%; max-width:330px; margin-top:8px; }
+.done-btns{ display:flex; flex-direction:column; gap:9px; width:100%; margin-top:14px; }
+.btn-gold{
+  height:56px; border-radius:18px; border:none; cursor:pointer; font-size:16px; font-weight:900; color:#1a1407;
+  background:linear-gradient(145deg, #f6e2b7, #c9a866); box-shadow:0 10px 28px rgba(216,185,124,.3);
+  touch-action:manipulation;
+}
+.btn-gold:active{ transform:scale(.98); }
+.btn-ghost{
+  height:52px; border-radius:16px; cursor:pointer; font-size:14.5px; font-weight:700; color:var(--txt);
+  background:rgba(255,255,255,.04); border:1px solid var(--line); display:grid; place-items:center; text-decoration:none;
+  touch-action:manipulation;
+}
+.btn-ghost:active{ transform:scale(.98); }
+
+/* toast */
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + var(--safe-bot)); transform:translate(-50%, 16px);
+  z-index:99; max-width:calc(100vw - 32px); padding:12px 16px; border-radius:14px;
+  background:rgba(18,21,32,.96); border:1px solid rgba(216,185,124,.45); color:var(--txt);
+  font-size:13px; font-weight:600; line-height:1.4; text-align:center;
+  box-shadow:0 14px 40px rgba(0,0,0,.5); backdrop-filter:blur(8px);
+  opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease;
+}
+.toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001s !important; transition-duration:.001s !important; }
+}
+</style>
+</head>
+<body data-screen="home">
+<div id="app">
+
+  <!-- ================= HOME ================= -->
+  <section class="screen screen-home active" data-screen="home" id="screenHome">
+    <header class="home-top">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">DANCE DAILY</span></div>
+      <div class="streak-pill" id="streakPill">🌱 오늘부터 시작</div>
+    </header>
+
+    <div class="hero">
+      <p class="hello" id="greeting">좋은 저녁이에요!</p>
+      <h1 class="hero-title">하루 1~5분,<br>쇼츠 댄스 따라 하기</h1>
+      <p class="hero-sub" id="heroSub">오늘의 쇼츠 댄스, 1분만 따라해 볼까요?</p>
+    </div>
+
+    <div class="week-card">
+      <div class="week-head"><span>이번 주 연습 도장</span><span id="weekCount">0 / 7</span></div>
+      <div class="week-strip" id="weekStrip"></div>
+    </div>
+
+    <section class="block">
+      <div class="block-head"><h2>오늘 몇 분?</h2><span class="hint" id="todayHint">아직 0분</span></div>
+      <div class="time-grid" id="timeGrid">
+        <button class="time-btn active" data-min="1">
+          <span class="t-num">1<span class="t-unit">분</span></span>
+          <span class="t-label">몸풀기</span>
+          <span class="t-desc">쇼츠 한 번</span>
+        </button>
+        <button class="time-btn" data-min="3">
+          <span class="t-num">3<span class="t-unit">분</span></span>
+          <span class="t-label">리듬업</span>
+          <span class="t-desc">한 곡 반복</span>
+        </button>
+        <button class="time-btn" data-min="5">
+          <span class="t-num">5<span class="t-unit">분</span></span>
+          <span class="t-label">꽉 채우기</span>
+          <span class="t-desc">풀 루틴</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>쇼츠 댄스 챌린지</h2><span class="hint">골라서 바로 시작</span></div>
+      <div class="routine-list" id="routineList"></div>
+    </section>
+
+    <section class="block">
+      <div class="yt-card">
+        <div class="yt-card-head">
+          <span class="yt-ico" aria-hidden="true">▶</span>
+          <div>
+            <h2>내 쇼츠·릴스 링크 넣기</h2>
+            <p>유튜브 링크만 붙여넣으면 이 앱 안에서 속도·거울 모드·구간 반복으로 바로 따라 할 수 있어요.</p>
+          </div>
+        </div>
+        <div class="yt-form">
+          <input id="ytUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="YouTube Shorts / YouTube 링크 붙여넣기" aria-label="유튜브 링크" />
+          <button class="yt-go" id="btnYtGo" type="button">불러오기</button>
+        </div>
+        <div class="yt-msg" id="ytMsg" aria-live="polite"></div>
+        <div class="recent-wrap" id="recentWrap" hidden>
+          <span class="recent-label">최근 링크</span>
+          <div class="recent-chips" id="recentChips"></div>
+        </div>
+        <p class="yt-hint">유튜브 앱 → 공유 → ‘링크 복사’ → 여기에 붙여넣기<br>속도 0.5x / 0.75x / 1.0x · 거울 모드 · A-B 구간 반복 · 1~5분 타이머</p>
+      </div>
+    </section>
+
+    <footer class="home-foot">
+      <a class="precision-link" href="../dance/">🎥 어깨 아이솔레이션 정밀 카메라 (각도 피드백) →</a>
+      <p class="foot-note">자세 채점 AI는 없어요. 카메라 거울을 켜고 내 눈으로 직접 체크!<br>하루 1~5분, 가볍게 매일.</p>
+    </footer>
+  </section>
+
+  <!-- ================= PRACTICE ================= -->
+  <section class="screen screen-practice" data-screen="practice" id="screenPractice">
+    <div class="prac-inner">
+      <header class="prac-head">
+        <button class="icon-btn" id="btnExit" type="button" aria-label="그만하고 나가기" title="그만하기">✕</button>
+        <div class="prac-head-title">
+          <span id="pracTitle">슬릭백 스텝 챌린지</span>
+          <small id="pracMode">쇼츠 댄스 · 1분</small>
+        </div>
+        <button class="icon-btn" id="btnMute" type="button" aria-label="소리 켜기/끄기">🔊</button>
+      </header>
+
+      <div class="prac-main" id="pracMain">
+        <div class="stage" id="stage" data-layout="stack" data-cam="off">
+          <div class="guide" id="guideWrap">
+            <canvas id="dancer" aria-label="춤 동작 가이드"></canvas>
+            <div class="count-cluster" id="countCluster">
+              <div class="cnt-main"><span class="cnt-big" id="cntBig">1</span><span class="cnt-of">/ 8</span></div>
+              <div class="cnt-nums" id="cntNums"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+            </div>
+            <div class="stage-badge" id="mirrorBadge">⇆ 거울 모드</div>
+          </div>
+
+          <div class="yt-wrap" id="ytWrap" hidden>
+            <div class="yt-flip" id="ytFlip">
+              <div class="yt-player" id="ytPlayer"></div>
+            </div>
+            <div class="yt-fallback" id="ytFallback" hidden>
+              <img class="yt-thumb" id="ytThumb" alt="" referrerpolicy="no-referrer" />
+              <div class="yt-fb-overlay">
+                <div class="yt-fb-ico">▶</div>
+                <p id="ytFbText">영상을 불러오지 못했어요.</p>
+                <a id="ytFbLink" class="btn-ghost small" target="_blank" rel="noopener noreferrer">유튜브에서 열기 ↗</a>
+              </div>
+            </div>
+            <div class="stage-badge" id="mirrorBadgeYt">⇆ 거울 모드</div>
+          </div>
+
+          <div class="cam-panel" id="camPanel" hidden>
+            <video id="camVideo" playsinline muted autoplay></video>
+            <span class="cam-tag">내 모습</span>
+          </div>
+
+          <div class="pause-veil" id="pauseVeil" hidden>   
+            <div class="pv-ico">❚❚</div>
+            <div class="pv-txt">일시정지 중</div>
+            <div class="pv-sub">재생 버튼을 누르면 이어서 시작해요</div>
+          </div>
+        </div>
+
+        <div class="move-info" id="moveInfo">
+          <div class="mi-top"><span class="mi-step" id="moveStep">동작 1 / 4 · 8카운트</span><div class="mi-dots" id="moveDots"></div></div>
+          <div class="mi-name" id="moveName">슬릭백 스텝</div>
+          <div class="cue" id="cueText">발을 뒤로 슥— 슥! 팔은 자연스럽게 펌핑</div>
+        </div>
+
+        <div class="progress-row">
+          <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="time-left" id="timeLeft">01:00</span>
+        </div>
+
+        <div class="toggle-row">
+          <div class="seg speed-seg" id="speedChips" role="group" aria-label="속도 조절">
+            <button class="seg-btn" type="button" data-speed="0.5">0.5x</button>
+            <button class="seg-btn" type="button" data-speed="0.75">0.75x</button>
+            <button class="seg-btn active" type="button" data-speed="1">1.0x</button>
+          </div>
+          <button class="tog-btn" id="btnMirror" type="button" aria-pressed="true"><span class="tog-ico">⇆</span>거울 모드</button>
+          <button class="tog-btn" id="btnCam" type="button" aria-pressed="false"><span class="tog-ico">📷</span>내 모습</button>
+        </div>
+
+        <div class="toggle-row sub-row" id="layoutRow" hidden>
+          <span class="sub-label">화면 배치</span>
+          <div class="seg" id="layoutChips" role="group" aria-label="화면 배치">
+            <button class="seg-btn" type="button" data-layout="side">좌우</button>
+            <button class="seg-btn" type="button" data-layout="stack">위아래</button>
+            <button class="seg-btn" type="button" data-layout="pip">작은 창</button>
+          </div>
+        </div>
+
+        <div class="toggle-row sub-row" id="ytLoopRow" hidden>
+          <span class="sub-label">구간 반복</span>
+          <div class="seg" id="ytLoopChips" role="group" aria-label="구간 반복">
+            <button class="seg-btn" type="button" id="btnSetA">A 시작</button>
+            <button class="seg-btn" type="button" id="btnSetB">B 끝</button>
+            <button class="seg-btn active" type="button" id="btnLoop">반복 ON</button>
+            <button class="seg-btn" type="button" id="btnLoopClear">해제</button>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="side-btn" id="btnSkip" type="button"><span class="sb-ico">⏭</span><small>다음 동작</small></button>
+          <button class="main-btn" id="btnPause" type="button" aria-label="일시정지">
+            <svg class="ico ico-pause" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1.5" fill="currentColor"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5" fill="currentColor"/></svg>
+            <svg class="ico ico-play" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z" fill="currentColor"/></svg>
+          </button>
+          <button class="side-btn" id="btnStop" type="button"><span class="sb-ico">■</span><small>그만</small></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DONE ================= -->
+  <section class="screen screen-done" data-screen="done" id="screenDone">
+    <div class="done-inner">
+      <div class="stamp" id="stamp">
+        <div class="stamp-ring"></div>
+        <div class="stamp-txt">오늘도<br><b>완료!</b></div>
+      </div>
+      <h2 class="done-title">오늘도 완료!</h2>
+      <p class="done-sub" id="doneSub">슬릭백 스텝 챌린지 · 1분 완료</p>
+      <div class="done-stats">
+        <div class="stat"><span class="stat-v" id="statToday">01:00</span><span class="stat-l">오늘 연습</span></div>
+        <div class="stat"><span class="stat-v" id="statStreak">1일</span><span class="stat-l">연속 일수</span></div>
+        <div class="stat"><span class="stat-v" id="statWeek">1 / 7</span><span class="stat-l">이번 주 도장</span></div>
+      </div>
+      <div class="week-strip small" id="weekStripDone"></div>
+      <div class="done-btns">
+        <button class="btn-gold" id="btnAgain" type="button">한 번 더</button>
+        <button class="btn-ghost" id="btnHome" type="button">코스 고르기</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   storage & stats
+============================================================ */
+var LS_STATS = 'danceDaily.stats.v1';
+var LS_SET   = 'danceDaily.settings.v1';
+var LS_RECENT= 'danceDaily.recent.v1';
+var STAMP_SEC = 30;
+
+function todayStr(d){ d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function loadJSON(key, fb){ try{ var v = JSON.parse(localStorage.getItem(key)); return (v === null || v === undefined) ? fb : v; }catch(e){ return fb; } }
+function saveJSON(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){} }
+
+var stats = loadJSON(LS_STATS, { days:{} });
+if(!stats || typeof stats !== 'object') stats = { days:{} };
+if(!stats.days || typeof stats.days !== 'object') stats.days = {};
+var settings = Object.assign({ durationMin:1, speed:1, mirror:true, muted:false, lastRoutine:'slickback' }, loadJSON(LS_SET, {}));
+var recent = loadJSON(LS_RECENT, []);
+if(!Array.isArray(recent)) recent = [];
+
+function saveStats(){ saveJSON(LS_STATS, stats); }
+function saveSettings(){ saveJSON(LS_SET, settings); }
+function saveRecent(){ saveJSON(LS_RECENT, recent); }
+
+function commitPractice(sec){
+  var s = Math.floor(sec);
+  if(s <= 0) return 0;
+  var k = todayStr();
+  stats.days[k] = Math.min(6*3600, (stats.days[k]||0) + s);
+  saveStats();
+  return s;
+}
+function calcStreak(){
+  var d = new Date(); var streak = 0;
+  if((stats.days[todayStr(d)]||0) < STAMP_SEC) d.setDate(d.getDate()-1);
+  var guard = 0;
+  while((stats.days[todayStr(d)]||0) >= STAMP_SEC && guard++ < 400){ streak++; d.setDate(d.getDate()-1); }
+  return streak;
+}
+function fmtMMSS(sec){
+  sec = Math.max(0, Math.floor(sec));
+  var m = Math.floor(sec/60), s = sec % 60;
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+function fmtKorean(sec){
+  sec = Math.max(0, Math.round(sec));
+  if(sec < 60) return sec + '초';
+  var m = Math.floor(sec/60), s = sec % 60;
+  return m + '분' + (s ? ' ' + s + '초' : '');
+}
+function durationLabel(sec){ sec = Math.round(sec); return (sec % 60 === 0) ? (sec/60) + '분' : fmtKorean(sec); }
+
+/* ============================================================
+   move library & routines (Shorts / Reels point choreo)
+============================================================ */
+var TAU = Math.PI * 2;
+var BEATS_PER_MOVE = 8;
+
+var MOVES = {
+  slick:       { name:'슬릭백 스텝', cue:'발을 뒤로 슥— 슥! 팔은 자연스럽게 펌핑' },
+  cross:       { name:'크로스 스텝', cue:'오른발 크로스, 왼발 크로스! 엇박 스텝' },
+  kickPoint:   { name:'포인트 킥', cue:"한 발 차올리며 손가락 '삿!'" },
+  point:       { name:'업 포인트', cue:'위로 톡! 손끝으로 포인트, 엉덩이는 반대로' },
+  twostep:     { name:'투 스텝 그루브', cue:'오른쪽·왼쪽 스텝, 박수는 짝짝!' },
+  bouncePoint: { name:'바운스 포인트', cue:'무릎 톡톡, 가슴 앞에서 손가락 톡톡!' },
+  fingerHit:   { name:'손가락 히트', cue:"어깨 쏙— 손가락은 앞으로 '삿-삿!'" },
+  shoulderPop: { name:'어깨 히트', cue:'오른쪽 어깨 쏙, 왼쪽 어깨 쏙!' },
+  hit:         { name:'히트 포즈', cue:"팔짱 ↔ 브이! 비트에 딱 멈춰!" },
+  pop:         { name:'로봇 팝', cue:'팔을 툭- 툭! 로봇처럼 팝-팝!' },
+  outroPose:   { name:'아웃트로 포즈', cue:"옆으로 스텝— 양손으로 '짠!'" },
+  rnbSway:     { name:'R&B 바운스', cue:'무릎은 천천히, 허리는 살랑~ 여유롭게!' },
+  armRoll:     { name:'암 롤', cue:'팔을 둥글게 굴리며— 리듬에 실어요' },
+  headRoll:    { name:'넥 롤', cue:'고개를 천천히 돌리며— 여유롭게' }
+};
+
+var ROUTINES = [
+  { id:'slickback', num:'01', title:'슬릭백 스텝 챌린지', sub:'슬릭백 → 크로스 → 포인트 킥', bpm:110, moves:['slick','slick','cross','kickPoint'] },
+  { id:'twostep',   num:'02', title:'투스텝 그루브 포인트', sub:'투 스텝 → 업 포인트 → 바운스 포인트', bpm:95,  moves:['twostep','point','bouncePoint','point'] },
+  { id:'finger',    num:'03', title:'손가락·어깨 히트 훅', sub:'손가락 히트 → 어깨 히트 → 히트 포즈', bpm:100, moves:['fingerHit','shoulderPop','fingerHit','hit'] },
+  { id:'popoutro',  num:'04', title:'팝·펑크 아웃트로 콤보', sub:'로봇 팝 → 히트 포즈 → 아웃트로 포즈', bpm:105, moves:['pop','pop','hit','outroPose'] },
+  { id:'rnb',       num:'05', title:'느긋한 R&B 바운스 릴스', sub:'R&B 바운스 → 암 롤 → 넥 롤', bpm:80,  moves:['rnbSway','armRoll','rnbSway','headRoll'] }
+];
+
+/* ============================================================
+   procedural dancer — pose functions
+============================================================ */
+function frac(x){ return x - Math.floor(x); }
+function beatPulse(t){ return 0.5 + 0.5 * Math.cos(TAU * frac(t)); }
+function mix(a,b,k){ return a + (b-a)*k; }
+function smooth(k){ k = Math.max(0, Math.min(1, k)); return k*k*(3-2*k); }
+function armMix(A, B, k){ return { a: mix(A.a, B.a, k), af: mix(A.af, B.af, k) }; }
+function bump(x){ return (x > 0 && x < 1) ? Math.sin(Math.PI*x) : 0; }
+
+function baseCfg(){
+  return {
+    rootX:0, dip:4, lean:0, headTilt:0, headDx:0, headDy:0, shUpL:0, shUpR:0,
+    footL:{ x:-16, lift:0 }, footR:{ x:16, lift:0 },
+    armL:{ a:18, af:-8 }, armR:{ a:18, af:-8 }
+  };
+}
+
+var POSE = {
+  slick: function(t){
+    var be = beatPulse(t), s = Math.sin(Math.PI*t), o = baseCfg();
+    o.dip = 5 + 7*be; o.rootX = 6*s; o.headDy = 4 + 3*be; o.lean = 0.05;
+    o.footR = { x: 20 - 4*Math.max(0,-s), lift: 16*Math.max(0,-s) };
+    o.footL = { x: -20 + 4*Math.max(0,s), lift: 16*Math.max(0,s) };
+    var rF = smooth(0.5 - 0.5*s), lF = 1 - rF;
+    o.armR = armMix({a:14, af:22}, {a:34, af:-58}, rF);
+    o.armL = armMix({a:14, af:22}, {a:34, af:-58}, lF);
+    o.shUpL = 3*be; o.shUpR = 3*be;
+    return o;
+  },
+  cross: function(t){
+    var be = beatPulse(t), k = Math.sin(TAU*t/4), o = baseCfg();
+    var rk = Math.max(0,k), lk = Math.max(0,-k);
+    o.dip = 5 + 8*be; o.rootX = -10*k; o.lean = 0.05*k; o.headTilt = -0.04*k;
+    o.footR = { x: 20 - 44*rk, lift: 12*rk };
+    o.footL = { x: -20 + 44*lk, lift: 12*lk };
+    o.armL = armMix({a:20, af:-14}, {a:28, af:-100}, smooth(rk));
+    o.armR = armMix({a:20, af:-14}, {a:28, af:-100}, smooth(lk));
+    return o;
+  },
+  kickPoint: function(t){
+    var be = beatPulse(t), s = Math.sin(TAU*t/4), o = baseCfg();
+    var rks = smooth(Math.min(1, Math.max(0,s)*1.4)), lks = smooth(Math.min(1, Math.max(0,-s)*1.4));
+    o.dip = 4 + 8*be;
+    o.rootX = -8*rks + 8*lks;
+    o.lean = -0.08*rks + 0.08*lks;
+    o.headTilt = -0.04*rks + 0.04*lks;
+    o.footR = { x: 20 + 34*rks, lift: 22*rks };
+    o.footL = { x: -20 - 34*lks, lift: 22*lks };
+    o.armL = armMix({a:28, af:-55}, {a:108, af:104}, rks);
+    o.armR = armMix({a:28, af:-55}, {a:108, af:104}, lks);
+    return o;
+  },
+  point: function(t){
+    var be = beatPulse(t), s = Math.sin(TAU*t/4), o = baseCfg();
+    var r = smooth(Math.max(0,s)), l = smooth(Math.max(0,-s));
+    o.dip = 4 + 9*be; o.rootX = -12*s; o.lean = 0.07*s; o.headTilt = 0.05*s;
+    o.footL.x = -20; o.footR.x = 20;
+    o.armR = armMix({a:30, af:-58}, {a:150, af:160}, r);
+    o.armL = armMix({a:30, af:-58}, {a:150, af:160}, l);
+    return o;
+  },
+  twostep: function(t){
+    var be = beatPulse(t), o = baseCfg();
+    var tm = frac(t/4)*4;
+    var shift = 22*Math.sin(TAU*t/4);
+    var liftR = 12*(bump(tm) + bump(tm-3));
+    var liftL = 12*(bump(tm-1) + bump(tm-2));
+    o.dip = 4 + 10*be; o.rootX = shift; o.lean = 0.035*Math.sin(TAU*t/4);
+    o.footR = { x: shift + 18, lift: liftR };
+    o.footL = { x: shift - 18, lift: liftL };
+    var d = Math.min(Math.abs(tm-1), Math.abs(tm-3));
+    var clap = smooth(Math.max(0, 1 - d/0.55));
+    o.armL = armMix({a:20 + 4*be, af:-26}, {a:26, af:-76}, clap);
+    o.armR = armMix({a:20 + 4*be, af:-26}, {a:26, af:-76}, clap);
+    return o;
+  },
+  bouncePoint: function(t){
+    var be = beatPulse(t), o = baseCfg();
+    o.dip = 6 + 11*be; o.headDy = 3*be;
+    o.footL.x = -18; o.footR.x = 18;
+    var poke = 0.5 + 0.5*be;
+    o.armR = { a: 36 + 4*be, af: -72 - 16*poke };
+    o.armL = { a: 36 + 4*be, af: -72 - 16*poke };
+    return o;
+  },
+  fingerHit: function(t){
+    var be = beatPulse(t), sw = Math.sin(Math.PI*t), o = baseCfg();
+    var r = smooth(0.5 + 0.5*sw), l = 1 - r;
+    o.dip = 4 + 8*be; o.rootX = 5*sw; o.lean = 0.04*sw; o.headTilt = 0.03*sw;
+    o.shUpR = 6*r; o.shUpL = 6*l;
+    var hitArm = { a: 34 + 6*be, af: -58 - 22*be };
+    var restArm = { a: 28, af: -56 };
+    o.armR = armMix(restArm, hitArm, r);
+    o.armL = armMix(restArm, hitArm, l);
+    return o;
+  },
+  shoulderPop: function(t){
+    var be = beatPulse(t), cyc = Math.sin(TAU*t/4), o = baseCfg();
+    var rUp = 0.5 + 0.5*cyc, lUp = 1 - rUp;
+    o.dip = 3 + 5*be;
+    o.shUpR = 21*rUp; o.shUpL = 21*lUp;
+    o.lean = 0.035*(lUp - rUp);
+    o.headTilt = 0.10*(lUp - rUp);
+    o.headDx = 4*(lUp - rUp);
+    o.armR = { a: 14 + 4*be, af: 4 - 4*be };
+    o.armL = { a: 14 + 4*be, af: 4 - 4*be };
+    return o;
+  },
+  hit: function(t){
+    var be = beatPulse(t), k = smooth(Math.sin(Math.PI*frac(t))), o = baseCfg();
+    o.dip = 4 + 9*be; o.footL.x = -22; o.footR.x = 22;
+    var A_L = { a:26, af:-128 }, A_R = { a:26, af:-100 };
+    var B_L = { a:150, af:162 }, B_R = { a:150, af:162 };
+    o.armL = armMix(A_L, B_L, k);
+    o.armR = armMix(A_R, B_R, k);
+    o.headDy = 3*be; o.shUpL = 4*k; o.shUpR = 4*k;
+    return o;
+  },
+  pop: function(t){
+    var be = beatPulse(t), o = baseCfg();
+    var raw = 0.5 + 0.5*Math.sin(Math.PI*(t + 0.5));
+    var wR = smooth(0.5 + 1.9*(raw - 0.5));
+    o.dip = 5 + 9*be; o.footL.x = -22; o.footR.x = 22;
+    o.shUpR = 7*wR; o.shUpL = 7*(1 - wR);
+    o.lean = 0.03*(2*wR - 1);
+    o.armR = armMix({a:6, af:8}, {a:90, af:2}, wR);
+    o.armL = armMix({a:90, af:2}, {a:6, af:8}, wR);
+    o.headDy = 3*be; o.headTilt = 0.03*(2*wR - 1);
+    return o;
+  },
+  outroPose: function(t){
+    var be = beatPulse(t), s = Math.sin(TAU*t/8), o = baseCfg();
+    var r = smooth(Math.max(0,s)), l = smooth(Math.max(0,-s));
+    o.dip = 5 + 9*be; o.rootX = 20*s; o.lean = 0.05*s; o.headTilt = 0.04*s;
+    o.footR = { x: 22 + 8*r, lift: 6*r };
+    o.footL = { x: -22 - 8*l, lift: 6*l };
+    o.armR = armMix({a:28, af:-56}, {a:104, af:112}, r);
+    o.armL = armMix({a:28, af:-56}, {a:104, af:112}, l);
+    return o;
+  },
+  rnbSway: function(t){
+    var half = 0.5 + 0.5*Math.cos(TAU*frac(t/2)), s = Math.sin(TAU*t/8), o = baseCfg();
+    o.dip = 5 + 13*half; o.rootX = 12*s; o.lean = 0.08*s; o.headTilt = 0.06*s; o.headDy = 2*half;
+    o.footL.x = -20; o.footR.x = 20;
+    var fa = 0.5 + 0.5*Math.sin(TAU*t/8 + 0.8);
+    o.armR = { a: 22 + 8*fa, af: -26 + 10*fa };
+    o.armL = { a: 22 + 8*(1-fa), af: -26 + 10*(1-fa) };
+    return o;
+  },
+  armRoll: function(t){
+    var half = 0.5 + 0.5*Math.cos(TAU*frac(t/2)), th = TAU*t/2, o = baseCfg();
+    o.dip = 5 + 11*half; o.rootX = 8*Math.sin(TAU*t/8); o.lean = 0.05*Math.sin(TAU*t/8);
+    o.footL.x = -19; o.footR.x = 19;
+    o.armR = { a: 42 + 26*Math.sin(th), af: -34 + 34*Math.cos(th) };
+    o.armL = { a: 42 - 26*Math.sin(th), af: -34 - 34*Math.cos(th) };
+    o.headTilt = 0.03*Math.sin(TAU*t/8);
+    return o;
+  },
+  headRoll: function(t){
+    var half = 0.5 + 0.5*Math.cos(TAU*frac(t/2)), th = TAU*t/4, o = baseCfg();
+    o.dip = 5 + 10*half; o.rootX = 6*Math.sin(th); o.lean = -0.04*Math.sin(th);
+    o.headDx = 9*Math.sin(th); o.headDy = 4 + 4*Math.cos(th); o.headTilt = 0.10*Math.sin(th);
+    o.footL.x = -18; o.footR.x = 18;
+    o.armR = { a: 18 + 4*half, af: -8 };
+    o.armL = { a: 18 + 4*half, af: -8 };
+    return o;
+  }
+};
+
+/* ============================================================
+   skeleton solver
+============================================================ */
+var BASE_HIP_Y = -200, TORSO = 150, HEAD_R = 23, L_UP = 70, L_FORE = 62, L_THIGH = 100, L_SHIN = 97;
+
+function solveLeg(hip, foot, side){
+  var dx = foot.x - hip.x, dy = foot.y - hip.y;
+  var d = Math.hypot(dx, dy);
+  d = Math.max(12, Math.min(d, L_THIGH + L_SHIN - 1));
+  var a = (L_THIGH*L_THIGH - L_SHIN*L_SHIN + d*d) / (2*d);
+  var h = Math.sqrt(Math.max(0, L_THIGH*L_THIGH - a*a));
+  var ux = dx/d, uy = dy/d;
+  // guard tiny d
+  if(!isFinite(ux) || !isFinite(uy)){ ux = 0; uy = 1; }
+  var k1 = { x: hip.x + ux*a - uy*h, y: hip.y + uy*a + ux*h };
+  var k2 = { x: hip.x + ux*a + uy*h, y: hip.y + uy*a - ux*h };
+  return (side * k1.x > side * k2.x) ? k1 : k2;
+}
+function solveArm(sh, side, a, af){
+  var ar = a*Math.PI/180, afr = af*Math.PI/180;
+  var elbow = { x: sh.x + side*Math.sin(ar)*L_UP, y: sh.y + Math.cos(ar)*L_UP };
+  var wrist = { x: elbow.x + side*Math.sin(afr)*L_FORE, y: elbow.y + Math.cos(afr)*L_FORE };
+  return { elbow: elbow, wrist: wrist };
+}
+
+function buildPose(c){
+  var hipY = BASE_HIP_Y + c.dip;
+  var hip = { x: c.rootX, y: hipY };
+  var chest = { x: hip.x + Math.sin(c.lean)*TORSO*0.78, y: hip.y - Math.cos(c.lean)*TORSO*0.78 };
+  var neck  = { x: hip.x + Math.sin(c.lean)*TORSO, y: hip.y - Math.cos(c.lean)*TORSO };
+  var perpX = Math.cos(c.lean), perpY = Math.sin(c.lean);
+  var shL = { x: chest.x - 40*perpX, y: chest.y - 40*perpY - c.shUpL };
+  var shR = { x: chest.x + 40*perpX, y: chest.y + 40*perpY - c.shUpR };
+  var ha = c.lean + c.headTilt;
+  var head = { x: neck.x + Math.sin(ha)*44 + c.headDx, y: neck.y - Math.cos(ha)*44 + c.headDy };
+  var hipL = { x: hip.x - 22, y: hip.y + 4 }, hipR = { x: hip.x + 22, y: hip.y + 4 };
+  var anL = { x: c.footL.x, y: -10 - c.footL.lift }, anR = { x: c.footR.x, y: -10 - c.footR.lift };
+  var knL = solveLeg(hipL, anL, -1), knR = solveLeg(hipR, anR, 1);
+  var aL = solveArm(shL, -1, c.armL.a, c.armL.af);
+  var aR = solveArm(shR, 1, c.armR.a, c.armR.af);
+  return {
+    hip: hip, chest: chest, neck: neck, head: head,
+    shL: shL, shR: shR, elL: aL.elbow, wrL: aL.wrist, elR: aR.elbow, wrR: aR.wrist,
+    hipL: hipL, hipR: hipR, kneeL: knL, kneeR: knR, ankL: anL, ankR: anR
+  };
+}
+
+/* ============================================================
+   app state
+============================================================ */
+var S = {
+  screen: 'home', mode: 'canvas', running: false, paused: false,
+  elapsed: 0, beatPos: 0, nextBeat: 0, duration: 60, speed: 1,
+  routineId: null, routine: null, ytId: null,
+  lastTs: 0, curCount: -1, curMoveIdx: -1, ytPoll: 0, layout: 'stack'
+};
+var ytState = { ready:false, failed:false, a:null, b:null, loop:true, duration:0, id:null };
+var camOn = false, camStream = null, layoutManual = false;
+
+/* DOM refs */
+function $(id){ return document.getElementById(id); }
+var screens = document.querySelectorAll('.screen');
+var streakPill = $('streakPill'), greetingEl = $('greeting'), heroSub = $('heroSub');
+var weekStripEl = $('weekStrip'), weekCountEl = $('weekCount'), todayHint = $('todayHint');
+var timeGrid = $('timeGrid'), routineList = $('routineList');
+var ytUrl = $('ytUrl'), btnYtGo = $('btnYtGo'), ytMsg = $('ytMsg'), recentWrap = $('recentWrap'), recentChips = $('recentChips');
+var btnExit = $('btnExit'), btnMute = $('btnMute'), pracTitle = $('pracTitle'), pracMode = $('pracMode');
+var stage = $('stage'), guideWrap = $('guideWrap'), ytWrap = $('ytWrap'), ytPlayerBox = $('ytPlayer'), ytFallback = $('ytFallback'), ytFbText = $('ytFbText'), ytFbLink = $('ytFbLink'), ytThumb = $('ytThumb');
+var camPanel = $('camPanel'), camVideo = $('camVideo');
+var mirrorBadge = $('mirrorBadge'), mirrorBadgeYt = $('mirrorBadgeYt'), pauseVeil = $('pauseVeil');
+var countCluster = $('countCluster'), cntBig = $('cntBig'), cntNums = $('cntNums');
+var guideCanvas = $('dancer'), guideCtx = guideCanvas.getContext('2d');
+var moveStep = $('moveStep'), moveName = $('moveName'), cueText = $('cueText'), moveDots = $('moveDots');
+var progressFill = $('progressFill'), timeLeft = $('timeLeft');
+var speedChips = $('speedChips'), btnMirror = $('btnMirror'), btnCam = $('btnCam');
+var layoutRow = $('layoutRow'), layoutChips = $('layoutChips');
+var ytLoopRow = $('ytLoopRow'), btnSetA = $('btnSetA'), btnSetB = $('btnSetB'), btnLoop = $('btnLoop'), btnLoopClear = $('btnLoopClear');
+var btnSkip = $('btnSkip'), btnPause = $('btnPause'), btnStop = $('btnStop');
+var stamp = $('stamp'), doneSub = $('doneSub'), statToday = $('statToday'), statStreak = $('statStreak'), statWeek = $('statWeek'), weekStripDone = $('weekStripDone');
+var btnAgain = $('btnAgain'), btnHome = $('btnHome');
+var toastEl = $('toast');
+
+/* toast */
+var toastTimer = 0;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2800);
+}
+
+/* ============================================================
+   home rendering
+============================================================ */
+function greet(){
+  var h = new Date().getHours();
+  if(h < 6) return '늦은 밤이에요!';
+  if(h < 11) return '좋은 아침이에요!';
+  if(h < 17) return '좋은 오후예요!';
+  return '좋은 저녁이에요!';
+}
+function renderWeekStrip(el){
+  var now = new Date();
+  var dayIdx = (now.getDay() + 6) % 7; // 0=월 ... 6=일
+  var mon = new Date(now); mon.setDate(now.getDate() - dayIdx);
+  var labels = ['월','화','수','목','금','토','일'];
+  var html = '', count = 0, tkey = todayStr(now);
+  for(var i = 0; i < 7; i++){
+    var d = new Date(mon); d.setDate(mon.getDate() + i);
+    var key = todayStr(d);
+    var stamped = (stats.days[key] || 0) >= STAMP_SEC;
+    if(stamped) count++;
+    var isToday = key === tkey;
+    var future = key > tkey;
+    html += '<div class="wd' + (stamped ? ' stamped' : '') + (isToday ? ' today' : '') + (future ? ' future' : '') + '">' +
+      '<span class="wd-l">' + labels[i] + '</span><span class="wd-c">' + (stamped ? '✓' : '') + '</span></div>';
+  }
+  el.innerHTML = html;
+  return count;
+}
+function renderRoutines(){
+  routineList.innerHTML = ROUTINES.map(function(r){
+    return '<button class="routine-card" type="button" data-id="' + r.id + '">' +
+      '<span class="r-num">' + r.num + '</span>' +
+      '<span class="r-body">' +
+        '<span class="r-title">' + r.title + '</span>' +
+        '<span class="r-sub">' + r.sub + '</span>' +
+        '<span class="r-meta"><span class="r-chip">' + r.bpm + ' BPM</span><span class="r-chip">8카운트 × ' + r.moves.length + '</span></span>' +
+      '</span>' +
+      '<span class="r-go" aria-hidden="true">›</span>' +
+    '</button>';
+  }).join('');
+}
+function renderRecent(){
+  if(!recent.length){ recentWrap.hidden = true; return; }
+  recentWrap.hidden = false;
+  recentChips.innerHTML = recent.map(function(r, i){
+    return '<button class="recent-chip" type="button" data-id="' + r.id + '"><i>▶</i>' + r.id + '</button>';
+  }).join('');
+}
+function renderHome(){
+  var streak = calcStreak();
+  streakPill.textContent = streak > 0 ? ('🔥 ' + streak + '일 연속') : '🌱 오늘부터 시작';
+  greetingEl.textContent = greet();
+  var t = stats.days[todayStr()] || 0;
+  heroSub.textContent = t >= 1 ? ('오늘 벌써 ' + fmtKorean(t) + ' 연습했어요. 이어서 갈까요?') : '오늘의 쇼츠 댄스, 1분만 따라해 볼까요?';
+  var wc = renderWeekStrip(weekStripEl);
+  weekCountEl.textContent = wc + ' / 7';
+  todayHint.textContent = t >= 1 ? ('오늘 ' + fmtMMSS(t)) : '아직 0분 · 30초부터 도장!';
+  var mins = settings.durationMin;
+  [].forEach.call(timeGrid.querySelectorAll('.time-btn'), function(b){ b.classList.toggle('active', +b.dataset.min === mins); });
+  renderRecent();
+  applyMirror();
+  applySpeedChips();
+  applyMuteUI();
+}
+
+/* ============================================================
+   screen switching
+============================================================ */
+function showScreen(name){
+  S.screen = name;
+  [].forEach.call(screens, function(el){ el.classList.toggle('active', el.dataset.screen === name); });
+  document.body.dataset.screen = name;
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+
+/* ============================================================
+   audio — Web Audio beat synth
+============================================================ */
+var actx = null, master = null, noiseBuf = null;
+var muted = !!settings.muted;
+
+function ensureAudio(){
+  try{
+    if(!actx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      actx = new AC();
+      master = actx.createGain();
+      master.gain.value = muted ? 0 : 0.55;
+      master.connect(actx.destination);
+    }
+    if(actx.state === 'suspended') actx.resume().catch(function(){});
+  }catch(e){ actx = null; master = null; }
+}
+function getNoise(){
+  if(!noiseBuf){
+    var len = Math.floor(actx.sampleRate * 0.6);
+    noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+    var d = noiseBuf.getChannelData(0);
+    for(var i = 0; i < len; i++) d[i] = Math.random()*2 - 1;
+  }
+  return noiseBuf;
+}
+function sKick(when){
+  var o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(160, when);
+  o.frequency.exponentialRampToValueAtTime(46, when + 0.11);
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(0.9, when + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + 0.26);
+  o.connect(g); g.connect(master);
+  o.start(when); o.stop(when + 0.3);
+}
+function sClap(when){
+  var s = actx.createBufferSource(); s.buffer = getNoise();
+  var f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1700; f.Q.value = 0.9;
+  var g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(0.42, when + 0.003);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + 0.13);
+  s.connect(f); f.connect(g); g.connect(master);
+  s.start(when); s.stop(when + 0.16);
+}
+function sHat(when, vol){
+  var s = actx.createBufferSource(); s.buffer = getNoise();
+  var f = actx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7500;
+  var g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(vol * 0.55, when + 0.002);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + 0.035);
+  s.connect(f); f.connect(g); g.connect(master);
+  s.start(when); s.stop(when + 0.06);
+}
+function sBeep(when){
+  var o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(880, when);
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(0.12, when + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + 0.09);
+  o.connect(g); g.connect(master);
+  o.start(when); o.stop(when + 0.12);
+}
+function curBpm(){ return S.routine ? (S.routine.bpm * S.speed) : 95; }
+function playBeat(b, when){
+  if(!actx || !master) return;
+  try{
+    var inBar = ((b % 4) + 4) % 4;
+    if(inBar === 0 || inBar === 2) sKick(when);
+    if(inBar === 1 || inBar === 3) sClap(when);
+    var bps = curBpm() / 60;
+    var half = (1 / bps) * 0.5;
+    sHat(when, 0.16);
+    sHat(when + half, 0.09);
+    if(((b % 8) + 8) % 8 === 0) sBeep(when);
+  }catch(e){}
+}
+function scheduleAudio(){
+  if(S.mode !== 'canvas' || !actx || !master || muted) return;
+  if(actx.state !== 'running'){ S.nextBeat = Math.max(S.nextBeat, Math.ceil(S.beatPos)); return; }
+  var bps = curBpm() / 60;
+  if(S.nextBeat < Math.floor(S.beatPos) - 1) S.nextBeat = Math.ceil(S.beatPos);
+  var horizon = S.beatPos + bps * 0.16;
+  var guard = 0;
+  while(S.nextBeat <= horizon && guard++ < 16){
+    var delta = Math.max(0, (S.nextBeat - S.beatPos) / bps);
+    var when = actx.currentTime + delta + 0.012;
+    playBeat(S.nextBeat, when);
+    S.nextBeat++;
+  }
+}
+
+/* ============================================================
+   canvas dancer
+============================================================ */
+function updateCountUI(cnt){
+  cntBig.textContent = String(cnt);
+  cntBig.classList.remove('pop');
+  void cntBig.offsetWidth;
+  cntBig.classList.add('pop');
+  var kids = cntNums.children;
+  for(var i = 0; i < kids.length; i++){
+    kids[i].classList.toggle('on', i === cnt - 1);
+    kids[i].classList.toggle('done', i < cnt - 1);
+  }
+}
+function updateMoveUI(mi){
+  var r = S.routine; if(!r) return;
+  var mv = MOVES[r.moves[mi]] || MOVES.slick;
+  moveName.textContent = mv.name;
+  cueText.textContent = mv.cue;
+  moveStep.textContent = '동작 ' + (mi + 1) + ' / ' + r.moves.length + ' · 8카운트';
+  var html = '';
+  for(var i = 0; i < r.moves.length; i++) html += '<span' + (i === mi ? ' class="on"' : '') + '></span>';
+  moveDots.innerHTML = html;
+}
+
+function drawGuide(){
+  if(!S.routine) return;
+  var W = guideCanvas.clientWidth, H = guideCanvas.clientHeight;
+  if(!W || !H) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  var pw = Math.round(W*dpr), ph = Math.round(H*dpr);
+  if(guideCanvas.width !== pw || guideCanvas.height !== ph){ guideCanvas.width = pw; guideCanvas.height = ph; }
+  var ctx = guideCtx;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  var cnt = (Math.floor(S.beatPos + 1e-6) % 8) + 1;
+  if(cnt !== S.curCount){ S.curCount = cnt; updateCountUI(cnt); }
+  var mi = Math.floor(S.beatPos / BEATS_PER_MOVE) % S.routine.moves.length;
+  if(mi !== S.curMoveIdx){ S.curMoveIdx = mi; updateMoveUI(mi); }
+
+  var t = S.beatPos, p = frac(t);
+  var groundY = H * 0.9;
+  var sc = Math.min(H * 0.88 / 500, W * 0.8 / 300);
+  var cx = W / 2;
+  var poseFn = POSE[S.routine.moves[mi]] || POSE.slick;
+  var pose = buildPose(poseFn(t));
+
+  ctx.save();
+  if(settings.mirror){ ctx.translate(W, 0); ctx.scale(-1, 1); }
+
+  // aura
+  var aura = ctx.createRadialGradient(cx, groundY - 200*sc, 10, cx, groundY - 200*sc, 260*sc);
+  aura.addColorStop(0, 'rgba(140,122,230,0.22)');
+  aura.addColorStop(0.55, 'rgba(140,122,230,0.08)');
+  aura.addColorStop(1, 'rgba(140,122,230,0)');
+  ctx.fillStyle = aura;
+  ctx.fillRect(0, 0, W, H);
+
+  // floor shadow
+  ctx.save();
+  ctx.translate(cx, groundY + 6*sc);
+  ctx.scale(1, 0.26);
+  var sh = ctx.createRadialGradient(0, 0, 2, 0, 0, 120*sc);
+  sh.addColorStop(0, 'rgba(0,0,0,0.55)');
+  sh.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = sh;
+  ctx.beginPath(); ctx.arc(0, 0, 120*sc, 0, TAU); ctx.fill();
+  ctx.restore();
+
+  // beat pulse ring
+  ctx.save();
+  ctx.strokeStyle = 'rgba(216,185,124,' + (0.34*(1 - p)).toFixed(3) + ')';
+  ctx.lineWidth = Math.max(1.5, 2*sc);
+  ctx.beginPath();
+  ctx.ellipse(cx, groundY + 5*sc, (70 + 45*p)*sc, (18 + 11*p)*sc, 0, 0, TAU);
+  ctx.stroke();
+  ctx.restore();
+
+  drawFigure(ctx, pose, cx, groundY, sc);
+  ctx.restore();
+}
+
+function drawFigure(ctx, P, cx, gy, s){
+  function X(p){ return { x: cx + p.x*s, y: gy + p.y*s }; }
+  var hip = X(P.hip), chest = X(P.chest), neck = X(P.neck), head = X(P.head);
+  var shL = X(P.shL), shR = X(P.shR), elL = X(P.elL), elR = X(P.elR), wrL = X(P.wrL), wrR = X(P.wrR);
+  var hipL = X(P.hipL), hipR = X(P.hipR), knL = X(P.kneeL), knR = X(P.kneeR), anL = X(P.ankL), anR = X(P.ankR);
+  var toL = { x: anL.x - 14*s, y: anL.y + 10*s }, toR = { x: anR.x + 14*s, y: anR.y + 10*s };
+  var segs = [
+    [hip, chest, 20], [chest, neck, 16], [shL, shR, 12],
+    [shL, elL, 12], [elL, wrL, 10], [shR, elR, 12], [elR, wrR, 10],
+    [hipL, knL, 15], [knL, anL, 12], [hipR, knR, 15], [knR, anR, 12],
+    [anL, toL, 8], [anR, toR, 8]
+  ];
+  var i, a, b, w;
+  ctx.save();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // soft outer glow pass
+  ctx.strokeStyle = 'rgba(140,122,230,0.14)';
+  for(i = 0; i < segs.length; i++){ a = segs[i][0]; b = segs[i][1]; w = segs[i][2]; ctx.lineWidth = (w + 22)*s; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(140,122,230,0.34)';
+  for(i = 0; i < segs.length; i++){ a = segs[i][0]; b = segs[i][1]; w = segs[i][2]; ctx.lineWidth = (w + 9)*s; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+  ctx.restore();
+
+  // main gradient body
+  var grad = ctx.createLinearGradient(0, gy - 400*s, 0, gy);
+  grad.addColorStop(0, '#f6e2b7');
+  grad.addColorStop(0.5, '#d8b97c');
+  grad.addColorStop(1, '#9d8cf0');
+  ctx.save();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = grad;
+  for(i = 0; i < segs.length; i++){ a = segs[i][0]; b = segs[i][1]; w = segs[i][2]; ctx.lineWidth = w*s; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+
+  // head
+  var hr = HEAD_R*s;
+  var hg = ctx.createRadialGradient(head.x - hr*0.3, head.y - hr*0.3, hr*0.1, head.x, head.y, hr);
+  hg.addColorStop(0, '#2b3150');
+  hg.addColorStop(1, '#12141f');
+  ctx.fillStyle = hg;
+  ctx.beginPath(); ctx.arc(head.x, head.y, hr, 0, TAU); ctx.fill();
+  ctx.lineWidth = 5*s;
+  ctx.strokeStyle = grad;
+  ctx.stroke();
+  // hair bun
+  ctx.fillStyle = '#d8b97c';
+  ctx.beginPath(); ctx.arc(head.x - hr*0.55, head.y - hr*0.84, hr*0.34, 0, TAU); ctx.fill();
+
+  // joints
+  ctx.save();
+  ctx.shadowColor = 'rgba(240,214,160,0.9)';
+  ctx.shadowBlur = 10*s + 2;
+  ctx.fillStyle = '#f0d9a6';
+  var joints = [[shL,6],[shR,6],[elL,5],[elR,5],[wrL,5.5],[wrR,5.5],[hipL,6],[hipR,6],[knL,6.5],[knR,6.5],[anL,5],[anR,5]];
+  for(i = 0; i < joints.length; i++){
+    var j = joints[i][0], r = joints[i][1]*s;
+    ctx.beginPath(); ctx.arc(j.x, j.y, r, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+  ctx.restore();
+}
+
+/* ============================================================
+   session engine
+============================================================ */
+function updateProgressUI(force){
+  var now = performance.now();
+  if(!force && now - S._progAt < 70) return;
+  S._progAt = now;
+  var remain = Math.max(0, S.duration - S.elapsed);
+  progressFill.style.width = Math.min(100, (S.elapsed / S.duration) * 100).toFixed(1) + '%';
+  timeLeft.textContent = fmtMMSS(Math.ceil(remain));
+}
+function updatePauseUI(){
+  btnPause.classList.toggle('paused', !!S.paused);
+  pauseVeil.hidden = !S.paused;
+  btnPause.setAttribute('aria-label', S.paused ? '다시 재생' : '일시정지');
+}
+
+function cleanupMedia(){
+  S.running = false;
+  S.paused = false;
+  try{ if(actx && actx.state === 'running') actx.suspend().catch(function(){}); }catch(e){}
+  destroyYtPlayer();
+  stopCamera();
+  updatePauseUI();
+}
+function destroyYtPlayer(){
+  if(ytPlayer){ try{ ytPlayer.destroy(); }catch(e){} ytPlayer = null; }
+  ytState.ready = false;
+  ytPlayerBox.innerHTML = '';
+  ytWrap.classList.remove('failed');
+}
+
+function startBuiltin(id, durSec){
+  cleanupMedia();
+  var r = null;
+  for(var i = 0; i < ROUTINES.length; i++) if(ROUTINES[i].id === id) r = ROUTINES[i];
+  if(!r) r = ROUTINES[0];
+  S.mode = 'canvas'; S.routineId = r.id; S.routine = r; S.ytId = null;
+  S.duration = durSec || (settings.durationMin * 60);
+  settings.lastRoutine = r.id; saveSettings();
+
+  guideWrap.hidden = false; ytWrap.hidden = true; countCluster.hidden = false; ytLoopRow.hidden = true;
+  pracTitle.textContent = r.title;
+  pracMode.textContent = '쇼츠 댄스 · ' + durationLabel(S.duration);
+  btnSkip.style.visibility = 'visible';
+  S.curCount = -1; S.curMoveIdx = -1;
+  cntBig.textContent = '1';
+  [].forEach.call(cntNums.children, function(el, i){ el.classList.toggle('on', i === 0); el.classList.remove('done'); });
+  moveDots.innerHTML = '';
+  showScreen('practice');
+  startSession();
+}
+
+function startYt(id, durSec){
+  cleanupMedia();
+  S.mode = 'yt'; S.ytId = id; S.routine = null; S.routineId = null;
+  S.duration = durSec || (settings.durationMin * 60);
+  guideWrap.hidden = true; ytWrap.hidden = false; countCluster.hidden = true; ytLoopRow.hidden = false;
+  pracTitle.textContent = '내 쇼츠·릴스';
+  pracMode.textContent = 'YouTube · ' + durationLabel(S.duration);
+  btnSkip.style.visibility = 'hidden';
+  moveStep.textContent = 'YouTube 쇼츠·릴스';
+  moveDots.innerHTML = '';
+  moveName.textContent = '내 영상으로 연습';
+  ytPlayerBox.innerHTML = '';
+  ytFallback.hidden = true;
+  ytWrap.classList.remove('failed');
+  ytState = { ready:false, failed:false, a:null, b:null, loop:true, duration:0, id:id };
+  updateYtLoopUI();
+  showScreen('practice');
+  startSession();
+  loadYTApi().then(function(){
+    if(S.screen !== 'practice' || S.mode !== 'yt' || S.ytId !== id) return;
+    createYtPlayer(id);
+  }).catch(function(){
+    if(S.mode === 'yt' && S.ytId === id) showYtFallback('유튜브를 불러오지 못했어요.\n인터넷 연결을 확인하거나 새 창에서 열어 주세요.');
+  });
+}
+
+function startSession(){
+  ensureAudio();
+  S.running = true; S.paused = false; S.elapsed = 0; S.beatPos = 0; S.nextBeat = 0;
+  S.lastTs = 0; S._progAt = 0;
+  S.speed = +settings.speed || 1;
+  if(S.speed !== 0.5 && S.speed !== 0.75 && S.speed !== 1) S.speed = 1;
+  updatePauseUI();
+  updateProgressUI(true);
+}
+function togglePause(){
+  if(!S.running) return;
+  S.paused = !S.paused;
+  if(S.paused){
+    try{ if(actx && actx.state === 'running') actx.suspend().catch(function(){}); }catch(e){}
+    if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.pauseVideo(); }catch(e){} }
+  } else {
+    S.lastTs = 0;
+    ensureAudio();
+    if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.playVideo(); }catch(e){} }
+  }
+  updatePauseUI();
+}
+function skipMove(){
+  if(S.mode !== 'canvas' || !S.running) return;
+  S.beatPos = (Math.floor(S.beatPos / BEATS_PER_MOVE) + 1) * BEATS_PER_MOVE;
+  S.nextBeat = Math.ceil(S.beatPos);
+}
+function finishSession(){
+  if(!S.running) return;
+  S.running = false;
+  var sec = Math.max(1, Math.round(S.duration));
+  try{ if(actx && actx.state === 'running') actx.suspend().catch(function(){}); }catch(e){}
+  if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.pauseVideo(); }catch(e){} }
+  stopCamera();
+  commitPractice(sec);
+  renderDone(sec);
+  showScreen('done');
+}
+function stopSession(){
+  if(!S.running){ showScreen('home'); renderHome(); return; }
+  var sec = Math.min(S.duration, S.elapsed);
+  cleanupMedia();
+  var added = commitPractice(sec);
+  showScreen('home');
+  renderHome();
+  if(added >= 1) toast(fmtKorean(added) + ' 연습 기록됐어요 · 수고했어요!');
+}
+
+/* master render loop */
+function drawLoop(ts){
+  requestAnimationFrame(drawLoop);
+  if(S.screen !== 'practice'){ return; }
+  if(S.running && !S.paused){
+    if(!S.lastTs) S.lastTs = ts;
+    var dt = (ts - S.lastTs) / 1000;
+    S.lastTs = ts;
+    if(!isFinite(dt) || dt < 0) dt = 0;
+    if(dt > 0.25) dt = 0.25; // tab was hidden — don't jump ahead
+    S.elapsed += dt;
+    if(S.mode === 'canvas'){
+      S.beatPos += dt * (curBpm() / 60);
+      scheduleAudio();
+    }
+    if(S.elapsed >= S.duration){
+      S.elapsed = S.duration;
+      updateProgressUINow();
+      finishSession();
+      return;
+    }
+    updateProgressUI();
+  } else {
+    S.lastTs = ts;
+  }
+  if(S.mode === 'canvas') drawGuide();
+  if(S.mode === 'yt') pollYT(ts);
+}
+function updateProgressUINow(){ S._progAt = 0; updateProgressUI(true); }
+
+/* ============================================================
+   done screen
+============================================================ */
+function renderDone(sec){
+  var todayTotal = stats.days[todayStr()] || 0;
+  var streak = calcStreak();
+  var wc = renderWeekStrip(weekStripDone);
+  statToday.textContent = fmtMMSS(todayTotal);
+  statStreak.textContent = streak + '일';
+  statWeek.textContent = wc + ' / 7';
+  var title = (S.mode === 'canvas' && S.routine) ? S.routine.title : '내 쇼츠·릴스';
+  doneSub.textContent = title + ' · ' + fmtKorean(sec) + ' 완료';
+  stamp.classList.remove('in');
+  void stamp.offsetWidth;
+  stamp.classList.add('in');
+}
+
+/* ============================================================
+   speed / mirror / mute
+============================================================ */
+function applySpeedChips(){
+  [].forEach.call(speedChips.querySelectorAll('.seg-btn'), function(b){
+    b.classList.toggle('active', Math.abs(parseFloat(b.dataset.speed) - settings.speed) < 0.001);
+  });
+}
+function setSpeed(rate){
+  if(rate !== 0.5 && rate !== 0.75 && rate !== 1) return;
+  settings.speed = rate; saveSettings();
+  S.speed = rate;
+  applySpeedChips();
+  if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.setPlaybackRate(rate); }catch(e){} }
+}
+function applyMirror(){
+  stage.classList.toggle('mirror-on', !!settings.mirror);
+  btnMirror.classList.toggle('active', !!settings.mirror);
+  btnMirror.setAttribute('aria-pressed', settings.mirror ? 'true' : 'false');
+  mirrorBadge.hidden = !settings.mirror;
+  mirrorBadgeYt.hidden = !settings.mirror;
+}
+function toggleMirror(){
+  settings.mirror = !settings.mirror; saveSettings();
+  applyMirror();
+}
+function applyMuteUI(){
+  btnMute.textContent = settings.muted ? '🔇' : '🔊';
+  btnMute.setAttribute('aria-pressed', settings.muted ? 'true' : 'false');
+  btnMute.setAttribute('aria-label', settings.muted ? '소리 켜기' : '소리 끄기');
+}
+function toggleMute(){
+  settings.muted = !settings.muted; saveSettings();
+  muted = !!settings.muted;
+  if(master){ try{ master.gain.value = muted ? 0 : 0.55; }catch(e){} }
+  if(ytPlayer && ytState.ready){ try{ muted ? ytPlayer.mute() : ytPlayer.unMute(); }catch(e){} }
+  applyMuteUI();
+}
+
+/* ============================================================
+   camera mirror + layouts
+============================================================ */
+function autoLayout(){ return window.innerWidth >= 700 ? 'side' : 'stack'; }
+function setLayout(l, manual){
+  if(l !== 'side' && l !== 'stack' && l !== 'pip') l = 'stack';
+  S.layout = l;
+  stage.dataset.layout = l;
+  if(manual) layoutManual = true;
+  [].forEach.call(layoutChips.querySelectorAll('.seg-btn'), function(b){ b.classList.toggle('active', b.dataset.layout === l); });
+  camPanel.style.left = ''; camPanel.style.top = ''; camPanel.style.right = ''; camPanel.style.bottom = '';
+  camPanel.classList.remove('big');
+}
+function stopCamera(){
+  if(camStream){ try{ camStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} camStream = null; }
+  try{ camVideo.srcObject = null; }catch(e){}
+  camOn = false;
+  stage.dataset.cam = 'off';
+  camPanel.hidden = true;
+  layoutRow.hidden = true;
+  camPanel.style.left = ''; camPanel.style.top = ''; camPanel.style.right = ''; camPanel.style.bottom = '';
+  camPanel.classList.remove('big');
+  btnCam.classList.remove('active');
+  btnCam.setAttribute('aria-pressed', 'false');
+  layoutManual = false;
+}
+function toggleCamera(){
+  if(camOn){ stopCamera(); return; }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    toast('이 브라우저는 카메라를 지원하지 않아요 — 거울 없이도 같이 연습할 수 있어요');
+    return;
+  }
+  btnCam.disabled = true;
+  navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user', width:{ ideal:720 }, height:{ ideal:960 } }, audio:false })
+    .then(function(stream){
+      camStream = stream;
+      camVideo.srcObject = stream;
+      try{ camVideo.play().catch(function(){}); }catch(e){}
+      camOn = true;
+      btnCam.disabled = false;
+      camPanel.hidden = false;
+      stage.dataset.cam = 'on';
+      btnCam.classList.add('active');
+      btnCam.setAttribute('aria-pressed', 'true');
+      layoutRow.hidden = false;
+      layoutManual = false;
+      setLayout(autoLayout());
+    })
+    .catch(function(){
+      camOn = false; camStream = null;
+      btnCam.disabled = false;
+      stage.dataset.cam = 'off';
+      camPanel.hidden = true;
+      layoutRow.hidden = true;
+      btnCam.classList.remove('active');
+      btnCam.setAttribute('aria-pressed', 'false');
+      toast('카메라 권한이 없어요 — 거울 없이도 같이 연습할 수 있어요!');
+    });
+}
+
+/* PIP drag / tap-to-resize */
+var pip = { active:false, moved:false, sx:0, sy:0, px:0, py:0 };
+camPanel.addEventListener('pointerdown', function(e){
+  if(!camOn || S.layout !== 'pip') return;
+  var r = camPanel.getBoundingClientRect();
+  pip.active = true; pip.moved = false;
+  pip.sx = e.clientX; pip.sy = e.clientY; pip.px = r.left; pip.py = r.top;
+  try{ camPanel.setPointerCapture(e.pointerId); }catch(err){}
+});
+camPanel.addEventListener('pointermove', function(e){
+  if(!pip.active) return;
+  var dx = e.clientX - pip.sx, dy = e.clientY - pip.sy;
+  if(Math.abs(dx) + Math.abs(dy) > 6) pip.moved = true;
+  if(!pip.moved) return;
+  var sr = stage.getBoundingClientRect();
+  var w = camPanel.offsetWidth, h = camPanel.offsetHeight;
+  var x = pip.px + dx - sr.left, y = pip.py + dy - sr.top;
+  x = Math.max(6, Math.min(sr.width - w - 6, x));
+  y = Math.max(6, Math.min(sr.height - h - 6, y));
+  camPanel.style.left = x + 'px'; camPanel.style.top = y + 'px';
+  camPanel.style.right = 'auto'; camPanel.style.bottom = 'auto';
+});
+function pipEnd(){
+  if(!pip.active) return;
+  pip.active = false;
+  if(!pip.moved) camPanel.classList.toggle('big');
+}
+camPanel.addEventListener('pointerup', pipEnd);
+camPanel.addEventListener('pointercancel', pipEnd);
+camPanel.addEventListener('click', function(e){
+  if(camOn && S.layout === 'pip' && !pip.moved) e.preventDefault();
+});
+window.addEventListener('resize', function(){
+  if(camOn && !layoutManual && S.layout !== 'pip'){
+    var l = autoLayout();
+    if(l !== S.layout) setLayout(l);
+  }
+});
+
+/* ============================================================
+   YouTube embed (IFrame API) + A-B loop
+============================================================ */
+var ytPlayer = null, ytApiPromise = null;
+
+function parseYouTubeId(input){
+  var s = (input || '').trim();
+  if(!s) return null;
+  if(/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  if(!/^https?:\/\//i.test(s)) s = 'https://' + s;
+  var u;
+  try{ u = new URL(s); }catch(e){ return null; }
+  var host = u.hostname.replace(/^www\./i, '').replace(/^m\./i, '');
+  if(host === 'youtu.be'){
+    var id = u.pathname.split('/')[1] || '';
+    return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+  }
+  if(/(^|\.)youtube\.com$/i.test(host) || /(^|\.)youtube-nocookie\.com$/i.test(host)){
+    if(u.pathname === '/watch'){
+      var v = u.searchParams.get('v') || '';
+      return /^[A-Za-z0-9_-]{11}$/.test(v) ? v : null;
+    }
+    var m = u.pathname.match(/^\/(shorts|embed|live|v)\/([A-Za-z0-9_-]{11})/);
+    if(m) return m[2];
+  }
+  return null;
+}
+function loadYTApi(){
+  if(window.YT && window.YT.Player) return Promise.resolve();
+  if(ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise(function(resolve, reject){
+    var settled = false;
+    function done(){ if(settled) return; settled = true; resolve(); }
+    function fail(){ if(settled) return; settled = true; ytApiPromise = null; reject(new Error('yt api')); }
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){
+      try{ if(typeof prev === 'function') prev(); }catch(e){}
+      if(window.YT && window.YT.Player) done();
+    };
+    var sc = document.createElement('script');
+    sc.src = 'https://www.youtube.com/iframe_api';
+    sc.async = true;
+    sc.onerror = fail;
+    document.head.appendChild(sc);
+    setTimeout(function(){ if(window.YT && window.YT.Player) done(); else fail(); }, 9000);
+  });
+  return ytApiPromise;
+}
+function createYtPlayer(videoId){
+  try{
+    ytPlayer = new YT.Player('ytPlayer', {
+      width: '100%', height: '100%', videoId: videoId,
+      playerVars: { autoplay:1, playsinline:1, controls:0, rel:0, modestbranding:1, iv_load_policy:3, fs:0, disablekb:1 },
+      events: {
+        onReady: function(){
+          ytState.ready = true;
+          try{ ytPlayer.setPlaybackRate(S.speed); }catch(e){}
+          try{ if(muted) ytPlayer.mute(); else ytPlayer.unMute(); }catch(e){}
+          try{ if(S.running && !S.paused) ytPlayer.playVideo(); }catch(e){}
+        },
+        onStateChange: function(e){
+          if(e && e.data === 0){ // ended
+            if(ytState.loop){
+              var a = (ytState.a !== null && ytState.a !== undefined) ? ytState.a : 0;
+              try{ ytPlayer.seekTo(a, true); ytPlayer.playVideo(); }catch(err){}
+            } else {
+              S.paused = true; updatePauseUI();
+            }
+          }
+        },
+        onError: function(){ showYtFallback('이 영상은 앱 안에서 재생할 수 없어요.\n새 창에서 열어 보세요.'); }
+      }
+    });
+  }catch(e){
+    showYtFallback('유튜브 플레이어를 만들지 못했어요.\n새 창에서 열어 보세요.');
+  }
+}
+function showYtFallback(msg){
+  ytState.failed = true;
+  ytWrap.classList.add('failed');
+  ytFallback.hidden = false;
+  ytFbText.textContent = msg || '영상을 불러오지 못했어요.\n새 창에서 열어 보세요.';
+  var vid = S.ytId || '';
+  ytFbLink.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(vid);
+  if(ytThumb){
+    ytThumb.onerror = function(){ ytThumb.style.display = 'none'; };
+    ytThumb.style.display = '';
+    ytThumb.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg';
+  }
+  updateYtLoopUI();
+}
+function updateYtLoopUI(){
+  var a = ytState.a, b = ytState.b;
+  btnSetA.textContent = (a !== null && a !== undefined) ? ('A ' + fmtMMSS(a)) : 'A 시작';
+  btnSetB.textContent = (b !== null && b !== undefined) ? ('B ' + fmtMMSS(b)) : 'B 끝';
+  btnSetA.classList.toggle('set', a !== null && a !== undefined);
+  btnSetB.classList.toggle('set', b !== null && b !== undefined);
+  btnLoop.textContent = ytState.loop ? '반복 ON' : '반복 OFF';
+  btnLoop.classList.toggle('active', !!ytState.loop);
+  if(S.mode === 'yt'){
+    if(ytState.failed){
+      cueText.textContent = '새 창에서 영상을 열어 두고, 타이머로 시간을 재며 따라 해보세요';
+    } else if(ytState.loop && a !== null && a !== undefined && b !== null && b !== undefined){
+      cueText.textContent = '반복 구간 ' + fmtMMSS(a) + ' – ' + fmtMMSS(b) + ' · 속도를 바꿔가며 따라 해보세요';
+    } else if(ytState.loop){
+      cueText.textContent = '전체 반복 중 · A 시작 / B 끝으로 원하는 구간을 잡아보세요';
+    } else {
+      cueText.textContent = '구간 반복 꺼짐 · 영상이 끝나면 멈춰요';
+    }
+  }
+}
+function ytSetA(){
+  if(!ytPlayer || !ytState.ready) { toast('영상이 준비되면 A 지점을 찍을 수 있어요'); return; }
+  var t = 0; try{ t = ytPlayer.getCurrentTime(); }catch(e){ t = 0; }
+  ytState.a = Math.max(0, t);
+  if(ytState.b !== null && ytState.b !== undefined && ytState.b <= ytState.a + 0.5) ytState.b = null;
+  updateYtLoopUI();
+  toast('A 시작 ' + fmtMMSS(ytState.a) + ' 찍었어요');
+}
+function ytSetB(){
+  if(!ytPlayer || !ytState.ready) { toast('영상이 준비되면 B 지점을 찍을 수 있어요'); return; }
+  var t = 0; try{ t = ytPlayer.getCurrentTime(); }catch(e){ t = 0; }
+  if(ytState.a === null || ytState.a === undefined) ytState.a = 0;
+  if(t <= ytState.a + 0.5){ toast('B는 A보다 뒤에 찍어 주세요'); return; }
+  ytState.b = t;
+  ytState.loop = true;
+  updateYtLoopUI();
+  toast('반복 구간 ' + fmtMMSS(ytState.a) + ' – ' + fmtMMSS(ytState.b));
+}
+function pollYT(ts){
+  if(ts - S.ytPoll < 140) return;
+  S.ytPoll = ts;
+  if(!ytPlayer || !ytState.ready || S.paused) return;
+  var t = 0;
+  try{ t = ytPlayer.getCurrentTime(); }catch(e){ return; }
+  if(typeof t !== 'number' || !isFinite(t)) return;
+  if(ytState.loop){
+    var a = (ytState.a !== null && ytState.a !== undefined) ? ytState.a : 0;
+    if(ytState.b !== null && ytState.b !== undefined && t >= ytState.b - 0.03){
+      try{ ytPlayer.seekTo(a, true); }catch(e){}
+    } else if(t < a - 0.5){
+      try{ ytPlayer.seekTo(a, true); }catch(e){}
+    }
+  }
+}
+
+/* ============================================================
+   recent links
+============================================================ */
+function addRecent(id){
+  recent = recent.filter(function(r){ return r && r.id !== id; });
+  recent.unshift({ id: id, ts: Date.now() });
+  recent = recent.slice(0, 4);
+  saveRecent();
+  renderRecent();
+}
+function handleYtGo(){
+  var id = parseYouTubeId(ytUrl.value);
+  if(!id){
+    ytMsg.textContent = '유튜브 링크를 다시 확인해 주세요. 예: youtube.com/shorts/… 또는 youtu.be/…';
+    ytUrl.classList.remove('shake'); void ytUrl.offsetWidth; ytUrl.classList.add('shake');
+    return;
+  }
+  ytMsg.textContent = '';
+  ytUrl.classList.remove('shake');
+  ytUrl.blur();
+  addRecent(id);
+  startYt(id, settings.durationMin * 60);
+}
+
+/* ============================================================
+   event wiring
+============================================================ */
+timeGrid.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.time-btn') : null;
+  if(!b) return;
+  settings.durationMin = +b.dataset.min || 1;
+  saveSettings();
+  [].forEach.call(timeGrid.querySelectorAll('.time-btn'), function(x){ x.classList.toggle('active', x === b); });
+});
+routineList.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.routine-card') : null;
+  if(!b) return;
+  startBuiltin(b.dataset.id, settings.durationMin * 60);
+});
+btnYtGo.addEventListener('click', handleYtGo);
+ytUrl.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); handleYtGo(); } });
+recentChips.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.recent-chip') : null;
+  if(!b) return;
+  startYt(b.dataset.id, settings.durationMin * 60);
+});
+
+btnExit.addEventListener('click', stopSession);
+btnStop.addEventListener('click', stopSession);
+btnPause.addEventListener('click', togglePause);
+btnSkip.addEventListener('click', skipMove);
+btnMute.addEventListener('click', toggleMute);
+btnMirror.addEventListener('click', toggleMirror);
+btnCam.addEventListener('click', toggleCamera);
+ytWrap.addEventListener('click', function(){ if(S.mode === 'yt') togglePause(); });
+
+speedChips.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.seg-btn') : null;
+  if(!b) return;
+  setSpeed(parseFloat(b.dataset.speed));
+});
+layoutChips.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.seg-btn') : null;
+  if(!b) return;
+  setLayout(b.dataset.layout, true);
+});
+
+btnSetA.addEventListener('click', ytSetA);
+btnSetB.addEventListener('click', ytSetB);
+btnLoop.addEventListener('click', function(){ ytState.loop = !ytState.loop; updateYtLoopUI(); });
+btnLoopClear.addEventListener('click', function(){ ytState.a = null; ytState.b = null; updateYtLoopUI(); toast('구간 반복을 해제했어요'); });
+
+btnAgain.addEventListener('click', function(){
+  if(S.mode === 'canvas' && S.routineId) startBuiltin(S.routineId, S.duration);
+  else if(S.mode === 'yt' && S.ytId) startYt(S.ytId, S.duration);
+  else { showScreen('home'); renderHome(); }
+});
+btnHome.addEventListener('click', function(){ cleanupMedia(); showScreen('home'); renderHome(); });
+
+/* ============================================================
+   init
+============================================================ */
+renderRoutines();
+renderHome();
+setLayout('stack', false);
+updatePauseUI();
+requestAnimationFrame(drawLoop);
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    try{ navigator.serviceWorker.register('./sw.js').catch(function(){}); }catch(e){}
+  });
+}
+})();
+</script>
+</body>
+</html>
