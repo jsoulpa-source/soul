@@ -1,5 +1,5 @@
 /* 하루 1~5분 쇼츠·릴스 댄스 따라 하기 — service worker */
-const CACHE = 'dance-daily-v4';
+const CACHE = 'dance-daily-v5';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './videos/twostep-sunja.mp4', './videos/twostep-pose.json'];
 
 self.addEventListener('install', (event) => {
