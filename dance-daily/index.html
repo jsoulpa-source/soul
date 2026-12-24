@@ -241,17 +241,21 @@ h1,h2,h3,p{ margin:0; }
     linear-gradient(180deg, #151927 0%, #0c0f18 100%);
 }
 #dancer{ position:absolute; inset:0; width:100%; height:100%; display:block; }
-/* routine 02 — 실사 순자 영상 가이드 + 3-way 보기 (순자만 | 겹쳐보기 | 졸라맨만) */
+/* routine 02 — 실사 순자 영상 가이드 + 3-way 보기 (순자만 | 겹쳐보기 | 천재맨) */
 .guide.v02{ background:#001c43; }
+/* v4 — 위 pill·7/8 카운터와 겹치지 않게 영상·스켈레톤을 아래로 10% 내리고 .95배 (JS V02_FRAME과 같은 값!) */
 #sunjaVideo{
   position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
   display:none; background:#001c43;
+  transform:translateY(10%) scale(.95); transform-origin:50% 50%;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 3.2%);
+  mask-image:linear-gradient(180deg, transparent 0, #000 3.2%);
 }
 .guide.v02[data-view="video"] #sunjaVideo,
 .guide.v02[data-view="overlay"] #sunjaVideo{ display:block; }
 .guide.v02[data-view="video"] #dancer{ display:none; }
 .guide.v02[data-view="overlay"] #dancer{ opacity:.65; pointer-events:none; }
-.mirror-on #sunjaVideo{ transform:scaleX(-1); }
+.mirror-on #sunjaVideo{ transform:translateY(10%) scale(.95) scaleX(-1); }
 .view-pill{
   position:absolute; top:10px; left:12px; z-index:5; display:flex; gap:2px; padding:3px;
   border-radius:999px; background:rgba(8,10,16,.58); border:1px solid rgba(216,185,124,.38);
@@ -271,7 +275,7 @@ h1,h2,h3,p{ margin:0; }
 .part-pill .vp-btn{ padding:5px 9px; }
 .stage[data-cam="on"][data-layout="pip"] .guide .view-pill{ top:44px; }
 .stage[data-cam="on"][data-layout="pip"] .guide .part-pill{ top:76px; }
-/* 졸라맨만 모드에서는 실사 영상 배경 대신 스튜디오 남색 그라데이션 */
+/* 천재맨 모드에서는 실사 영상 배경 대신 스튜디오 남색 그라데이션 */
 .guide.v02[data-view="canvas"]{
   background:
     radial-gradient(120% 90% at 50% 12%, rgba(140,122,230,.24), transparent 56%),
@@ -598,7 +602,7 @@ h1,h2,h3,p{ margin:0; }
             <div class="view-pill" id="viewPill" role="group" aria-label="가이드 보기 방식" hidden>
               <button class="vp-btn active" type="button" data-view="video">순자만</button>
               <button class="vp-btn" type="button" data-view="overlay">겹쳐보기</button>
-              <button class="vp-btn" type="button" data-view="canvas">졸라맨만</button>
+              <button class="vp-btn" type="button" data-view="canvas">천재맨</button>
             </div>
             <div class="view-pill part-pill" id="partPill" role="group" aria-label="부위별 연습" hidden>
               <button class="vp-btn active" type="button" data-part="all">전체</button>
@@ -1384,7 +1388,7 @@ function drawTrackedFigure(ctx, tr, rect, opt){
   if(opt.mascot) drawMascotHead(ctx, head, hr, tr.ht, u, aUpper, S.beatPos);
 }
 
-/* 졸라맨만 — 《뭐라고 하는지 몰라서 내가 썼다》 왕귀·반눈 마스코트 얼굴 */
+/* 천재맨 — 《뭐라고 하는지 몰라서 내가 썼다》 왕귀·반눈 마스코트 얼굴 */
 function drawMascotHead(ctx, c, r, tilt, u, alpha, beatT){
   ctx.save();
   ctx.globalAlpha = alpha;
@@ -1459,6 +1463,17 @@ function drawMascotHead(ctx, c, r, tilt, u, alpha, beatT){
   ctx.restore();
 }
 
+/* routine 02 — 영상(object-fit:contain)과 스켈레톤 캔버스가 똑같이 쓰는 프레임 사각형.
+   CSS `#sunjaVideo{ transform:translateY(10%) scale(.95) }`와 같은 값 — 영상·겹쳐보기·천재맨 모두 같은 앵커라 토글해도 안 튄다 */
+var V02_FRAME = { scale: 0.95, shift: 0.10 };
+function v02FrameRect(W, H){
+  var AR = 720 / 1280, dw, dh, ox, oy;
+  if(W / H > AR){ dh = H; dw = H * AR; ox = (W - dw) / 2; oy = 0; }
+  else { dw = W; dh = W / AR; ox = 0; oy = (H - dh) / 2; }
+  var k = V02_FRAME.scale, dw2 = dw * k, dh2 = dh * k;
+  return { ox: ox + (dw - dw2) / 2, oy: oy + (dh - dh2) / 2 + H * V02_FRAME.shift, dw: dw2, dh: dh2 };
+}
+
 function drawGuide(){
   if(!S.routine) return;
   // 카운트·동작 표시는 캔버스가 숨겨진 「순자만」 모드에서도 항상 갱신
@@ -1481,9 +1496,7 @@ function drawGuide(){
 
   /* routine 02 — 순자 영상의 실제 추적 관절로 그린다 (실패 시 아래 기하 꿔라맨으로 폴백) */
   if(S.routine.video && pose02 && pose02State === 'ready'){
-    var ARp = 720 / 1280, vdw, vdh, vox, voy;
-    if(W / H > ARp){ vdh = H; vdw = H * ARp; vox = (W - vdw) / 2; voy = 0; }
-    else { vdw = W; vdh = W / ARp; vox = 0; voy = (H - vdh) / 2; }
+    var fr = v02FrameRect(W, H), vdw = fr.dw, vdh = fr.dh, vox = fr.ox, voy = fr.oy;
     var vt = t * 60 / S.routine.bpm;
     vt = vt - Math.floor(vt / 20) * 20; // 20초 루프
     var track = samplePose02(vt);
@@ -1491,7 +1504,7 @@ function drawGuide(){
       ctx.save();
       if(settings.mirror){ ctx.translate(W, 0); ctx.scale(-1, 1); }
       if(!overlay){
-        // 졸라맨만 — 스튜디오 aura + 발밑 그림자가 실제 발 위치를 따라가요
+        // 천재맨 — 스튜디오 aura + 발밑 그림자가 실제 발 위치를 따라가요
         var footY = Math.max(track.pts[15].y, track.pts[16].y, track.pts[13].y, track.pts[14].y) * vdh + voy;
         var midX = vox + vdw * 0.5;
         var aura = ctx.createRadialGradient(midX, voy + vdh * 0.42, 10, midX, voy + vdh * 0.42, vdh * 0.5);
@@ -1520,13 +1533,11 @@ function drawGuide(){
   var sc = Math.min(H * 0.88 / 500, W * 0.8 / 300);
   var cx = W / 2;
   if(overlay){
-    // object-fit:contain 영상 속 순자의 키·발 위치에 졸라맨을 맞춰 겹쳐 보여 준다
-    var AR = 720 / 1280, dw, dh, ox, oy;
-    if(W / H > AR){ dh = H; dw = H * AR; ox = (W - dw) / 2; oy = 0; }
-    else { dw = W; dh = W / AR; ox = 0; oy = (H - dh) / 2; }
-    cx = ox + dw * 0.5;
-    groundY = oy + dh * 0.851;
-    sc = Math.min(dh * 0.752 / 413, W * 0.45 / 115);
+    // 영상 속 순자의 키·발 위치에 천재맨을 맞춰 겹쳐 보여 준다 (영상과 같은 v02FrameRect)
+    var ofr = v02FrameRect(W, H);
+    cx = ofr.ox + ofr.dw * 0.5;
+    groundY = ofr.oy + ofr.dh * 0.851;
+    sc = Math.min(ofr.dh * 0.752 / 413, W * 0.45 / 115);
   }
   var poseFn = POSE[S.routine.moves[mi]] || POSE.slick;
   var pose = buildPose(poseFn(t));
@@ -1665,7 +1676,7 @@ function applyView02(){
   [].forEach.call(viewPill.querySelectorAll('.vp-btn'), function(b){
     b.classList.toggle('active', on && !v02Fallback && b.dataset.view === view02);
   });
-  // 부위별 연습 pill — 꿔라맨(겹쳐보기·졸라맨만)이 보일 때만
+  // 부위별 연습 pill — 천재맨(겹쳐보기·천재맨)이 보일 때만
   if(partPill){
     partPill.hidden = !(on && !v02Fallback && view02 !== 'video');
     [].forEach.call(partPill.querySelectorAll('.vp-btn'), function(b){
@@ -2225,7 +2236,7 @@ if(partPill){
 }
 if(sunjaVideo){
   sunjaVideo.addEventListener('error', function(){
-    if(video02Active()){ v02Fallback = true; applyView02(); toast('순자 영상을 불러오지 못해 졸라맨 가이드로 보여 드려요'); }
+    if(video02Active()){ v02Fallback = true; applyView02(); toast('순자 영상을 불러오지 못해 천재맨 가이드로 보여 드려요'); }
   });
 }
 
