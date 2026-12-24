@@ -266,7 +266,18 @@ h1,h2,h3,p{ margin:0; }
   background:linear-gradient(145deg, rgba(216,185,124,.95), rgba(201,168,102,.9));
   color:#1a1407; box-shadow:0 4px 12px rgba(216,185,124,.25);
 }
+/* 부위별 연습 (전체 | 하체만 | 상체만) — 보기 pill 바로 아래 */
+.part-pill{ top:44px; }
+.part-pill .vp-btn{ padding:5px 9px; }
 .stage[data-cam="on"][data-layout="pip"] .guide .view-pill{ top:44px; }
+.stage[data-cam="on"][data-layout="pip"] .guide .part-pill{ top:76px; }
+/* 졸라맨만 모드에서는 실사 영상 배경 대신 스튜디오 남색 그라데이션 */
+.guide.v02[data-view="canvas"]{
+  background:
+    radial-gradient(120% 90% at 50% 12%, rgba(140,122,230,.24), transparent 56%),
+    radial-gradient(100% 70% at 50% 102%, rgba(216,185,124,.14), transparent 60%),
+    linear-gradient(180deg, #151927 0%, #0c0f18 100%);
+}
 .yt-wrap{ background:#000; }
 .yt-flip{ position:absolute; inset:0; }
 .yt-player{ position:absolute; inset:0; }
@@ -589,6 +600,11 @@ h1,h2,h3,p{ margin:0; }
               <button class="vp-btn" type="button" data-view="overlay">겹쳐보기</button>
               <button class="vp-btn" type="button" data-view="canvas">졸라맨만</button>
             </div>
+            <div class="view-pill part-pill" id="partPill" role="group" aria-label="부위별 연습" hidden>
+              <button class="vp-btn active" type="button" data-part="all">전체</button>
+              <button class="vp-btn" type="button" data-part="lower">하체만</button>
+              <button class="vp-btn" type="button" data-part="upper">상체만</button>
+            </div>
             <div class="count-cluster" id="countCluster">
               <div class="cnt-main"><span class="cnt-big" id="cntBig">1</span><span class="cnt-of">/ 8</span></div>
               <div class="cnt-nums" id="cntNums"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
@@ -719,7 +735,8 @@ function saveJSON(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }c
 var stats = loadJSON(LS_STATS, { days:{} });
 if(!stats || typeof stats !== 'object') stats = { days:{} };
 if(!stats.days || typeof stats.days !== 'object') stats.days = {};
-var settings = Object.assign({ durationMin:1, speed:1, mirror:true, muted:false, lastRoutine:'slickback', view02:'video' }, loadJSON(LS_SET, {}));
+var settings = Object.assign({ durationMin:1, speed:1, mirror:true, muted:false, lastRoutine:'slickback', view02:'video', bodyPart02:'all' }, loadJSON(LS_SET, {}));
+if(settings.bodyPart02 !== 'lower' && settings.bodyPart02 !== 'upper') settings.bodyPart02 = 'all';
 var recent = loadJSON(LS_RECENT, []);
 if(!Array.isArray(recent)) recent = [];
 
@@ -1024,7 +1041,7 @@ var timeGrid = $('timeGrid'), routineList = $('routineList');
 var ytUrl = $('ytUrl'), btnYtGo = $('btnYtGo'), ytMsg = $('ytMsg'), recentWrap = $('recentWrap'), recentChips = $('recentChips');
 var btnExit = $('btnExit'), btnMute = $('btnMute'), pracTitle = $('pracTitle'), pracMode = $('pracMode');
 var stage = $('stage'), guideWrap = $('guideWrap'), ytWrap = $('ytWrap'), ytPlayerBox = $('ytPlayer'), ytFallback = $('ytFallback'), ytFbText = $('ytFbText'), ytFbLink = $('ytFbLink'), ytThumb = $('ytThumb');
-var sunjaVideo = $('sunjaVideo'), viewPill = $('viewPill');
+var sunjaVideo = $('sunjaVideo'), viewPill = $('viewPill'), partPill = $('partPill');
 var view02 = (settings.view02 === 'overlay' || settings.view02 === 'canvas') ? settings.view02 : 'video';
 var v02Fallback = false;
 var camPanel = $('camPanel'), camVideo = $('camVideo');
@@ -1250,6 +1267,198 @@ function updateMoveUI(mi){
   moveDots.innerHTML = html;
 }
 
+/* ============================================================
+   routine 02 — 실사 순자 실제 관절 (MediaPipe Pose, 24fps · 480프레임)
+   videos/twostep-pose.json: [head, shL, shR, elL, elR, wrL, wrR, ixL, ixR,
+                             hipL, hipR, knL, knR, anL, anR, toL, toR] (0..1000)
+============================================================ */
+var POSE02_URL = './videos/twostep-pose.json';
+var POSE02_N = 17;
+var pose02 = null, pose02State = 'idle'; // idle | loading | ready | failed
+
+function loadPose02(force){
+  if(pose02State === 'loading' || pose02State === 'ready') return;
+  if(pose02State === 'failed' && !force) return;
+  pose02State = 'loading';
+  try{
+    fetch(POSE02_URL).then(function(r){
+      if(!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function(j){
+      if(!j || !j.xy || !j.xy.length || !j.joints || j.joints.length !== POSE02_N) throw new Error('bad pose data');
+      pose02 = j; pose02State = 'ready';
+    }).catch(function(){ pose02State = 'failed'; });
+  }catch(e){ pose02State = 'failed'; }
+}
+function pose02IsCut(idx){
+  var c = (pose02 && pose02.cuts) || [];
+  for(var i = 0; i < c.length; i++) if(c[i] === idx) return true;
+  return false;
+}
+// 영상 시각 vt(초)의 관절 좌표를 인접 프레임 선형 보간으로 계산
+function samplePose02(vt){
+  if(!pose02) return null;
+  var fps = pose02.fps || 24, n = pose02.xy.length;
+  var f = vt * fps;
+  if(!isFinite(f)) f = 0;
+  f = Math.max(0, Math.min(n - 1, f));
+  var i0 = Math.floor(f), k = f - i0, i1 = Math.min(n - 1, i0 + 1);
+  if(k > 0 && pose02IsCut(i1)) k = 0; // 컷 경계에서는 영상처럼 딱 끊어서 넘어간다
+  var a = pose02.xy[i0], b = pose02.xy[i1], u = pose02.unit || 1000;
+  var pts = new Array(POSE02_N);
+  for(var j = 0; j < POSE02_N; j++){
+    pts[j] = { x: (a[2*j] + (b[2*j] - a[2*j]) * k) / u, y: (a[2*j+1] + (b[2*j+1] - a[2*j+1]) * k) / u };
+  }
+  var h0 = pose02.hr[i0], h1 = pose02.hr[i1];
+  var t0 = pose02.ht[i0], t1 = pose02.ht[i1];
+  return { pts: pts, hr: (h0 + (h1 - h0) * k) / u, ht: (t0 + (t1 - t0) * k) * Math.PI / 1800 };
+}
+
+function drawTrackedFigure(ctx, tr, rect, opt){
+  var ox = rect.ox, oy = rect.oy, dw = rect.dw, dh = rect.dh;
+  var u = dw / 720; // 영상 프레임 1px → 캔버스 px
+  var p = tr.pts;
+  function P(i){ return { x: ox + p[i].x * dw, y: oy + p[i].y * dh }; }
+  var head = P(0), shL = P(1), shR = P(2), elL = P(3), elR = P(4), wrL = P(5), wrR = P(6), ixL = P(7), ixR = P(8);
+  var hipL = P(9), hipR = P(10), knL = P(11), knR = P(12), anL = P(13), anR = P(14), toL = P(15), toR = P(16);
+  var shMid = { x: (shL.x + shR.x) / 2, y: (shL.y + shR.y) / 2 };
+  var hipMid = { x: (hipL.x + hipR.x) / 2, y: (hipL.y + hipR.y) / 2 };
+  var hr = Math.max(9 * u, tr.hr * dw);
+
+  var part = opt.part || 'all';
+  var overlay = !!opt.overlay;
+  // 겹쳐보기 캔버스는 CSS opacity .65 로 얹혀 있어서, 화면상 0.18 이 되도록 보정
+  var dimA = overlay ? 0.30 : 0.18;
+  var aLower = part === 'lower' ? 1 : (part === 'upper' ? dimA : 1);
+  var aUpper = part === 'upper' ? 1 : (part === 'lower' ? dimA : 1);
+
+  var topY = overlay ? (shMid.y - hr * 1.1) : (head.y - hr * 1.15);
+  var botY = Math.max(toL.y, toR.y, anL.y, anR.y) + 6 * u;
+  var grad = ctx.createLinearGradient(0, topY, 0, botY);
+  grad.addColorStop(0, '#f8e4ba');
+  grad.addColorStop(0.5, '#dcbd80');
+  grad.addColorStop(1, '#a594f2');
+
+  var lowerSegs = [
+    [hipL, hipR, 11], [hipL, knL, 14], [knL, anL, 11], [anL, toL, 7],
+    [hipR, knR, 14], [knR, anR, 11], [anR, toR, 7]
+  ];
+  var upperSegs = [
+    [shL, shR, 10], [shMid, hipMid, 15],
+    [shL, elL, 11], [elL, wrL, 9.5], [wrL, ixL, 5.5],
+    [shR, elR, 11], [elR, wrR, 9.5], [wrR, ixR, 5.5]
+  ];
+  if(opt.mascot){
+    // 목선: 머리 아래(관절 기울기 반영) → 어깨 가운데
+    var nb = { x: head.x + Math.sin(tr.ht) * hr * 0.96, y: head.y + Math.cos(tr.ht) * hr * 0.96 };
+    upperSegs.push([nb, shMid, 11]);
+  }
+  var lowerJoints = [[hipL, 5], [hipR, 5], [knL, 5.4], [knR, 5.4], [anL, 4.4], [anR, 4.4], [toL, 3.6], [toR, 3.6]];
+  var upperJoints = [[shL, 4.8], [shR, 4.8], [elL, 4.2], [elR, 4.2], [wrL, 4.4], [wrR, 4.4], [ixL, 3.2], [ixR, 3.2]];
+
+  function drawGroup(segs, joints, alpha){
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    var i, s;
+    // soft lilac glow
+    ctx.strokeStyle = 'rgba(140,122,230,0.20)';
+    for(i = 0; i < segs.length; i++){ s = segs[i]; ctx.lineWidth = (s[2] + 13) * u; ctx.beginPath(); ctx.moveTo(s[0].x, s[0].y); ctx.lineTo(s[1].x, s[1].y); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(140,122,230,0.42)';
+    for(i = 0; i < segs.length; i++){ s = segs[i]; ctx.lineWidth = (s[2] + 5) * u; ctx.beginPath(); ctx.moveTo(s[0].x, s[0].y); ctx.lineTo(s[1].x, s[1].y); ctx.stroke(); }
+    // main gradient body (슬림)
+    ctx.strokeStyle = grad;
+    for(i = 0; i < segs.length; i++){ s = segs[i]; ctx.lineWidth = s[2] * u; ctx.beginPath(); ctx.moveTo(s[0].x, s[0].y); ctx.lineTo(s[1].x, s[1].y); ctx.stroke(); }
+    // subtle joint dots
+    ctx.save();
+    ctx.shadowColor = 'rgba(240,214,160,0.9)';
+    ctx.shadowBlur = 6 * u + 1;
+    ctx.fillStyle = '#f4dfae';
+    for(i = 0; i < joints.length; i++){ ctx.beginPath(); ctx.arc(joints[i][0].x, joints[i][0].y, joints[i][1] * u, 0, TAU); ctx.fill(); }
+    ctx.restore();
+    ctx.restore();
+  }
+
+  drawGroup(lowerSegs, lowerJoints, aLower);
+  drawGroup(upperSegs, upperJoints, aUpper);
+  if(opt.mascot) drawMascotHead(ctx, head, hr, tr.ht, u, aUpper, S.beatPos);
+}
+
+/* 졸라맨만 — 《뭐라고 하는지 몰라서 내가 썼다》 왕귀·반눈 마스코트 얼굴 */
+function drawMascotHead(ctx, c, r, tilt, u, alpha, beatT){
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(c.x, c.y);
+  ctx.rotate(tilt || 0);
+
+  var ringW = 4.6 * u;
+  var ring = ctx.createLinearGradient(0, -r, 0, r);
+  ring.addColorStop(0, '#f8e4ba');
+  ring.addColorStop(0.5, '#dcbd80');
+  ring.addColorStop(1, '#a594f2');
+  var fill = ctx.createRadialGradient(-r*0.28, -r*0.30, r*0.10, 0, 0, r*1.05);
+  fill.addColorStop(0, '#343b60');
+  fill.addColorStop(1, '#12141f');
+
+  // 왕귀 — 크고 둥근 귀
+  var er = r * 0.43, ex = r * 0.98, ey = r * 0.15;
+  for(var s = -1; s <= 1; s += 2){
+    var ecx = s * (ex + er * 0.34);
+    ctx.beginPath(); ctx.arc(ecx, ey, er, 0, TAU);
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.lineWidth = ringW * 0.85; ctx.strokeStyle = ring; ctx.stroke();
+    ctx.beginPath(); ctx.arc(ecx + s * er * 0.10, ey + er * 0.05, er * 0.46, 0, TAU);
+    ctx.lineWidth = Math.max(1, 2 * u); ctx.strokeStyle = 'rgba(240,214,160,0.55)'; ctx.stroke();
+  }
+
+  // 얼굴 원판
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU);
+  ctx.fillStyle = fill; ctx.fill();
+  ctx.lineWidth = ringW; ctx.strokeStyle = ring; ctx.stroke();
+
+  // 반눈 — 반쯤 내린 눈꺼풀
+  var eyeX = 0.40 * r, eyeY = -0.08 * r, hw = 0.23 * r, hh = 0.18 * r;
+  for(s = -1; s <= 1; s += 2){
+    var cx = s * eyeX;
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(cx, eyeY, hw, hh, 0, 0, TAU);
+    ctx.fillStyle = '#f5ecd7'; ctx.fill();
+    ctx.clip();
+    // 동공
+    ctx.beginPath(); ctx.arc(cx + s * 0.025 * r, eyeY + 0.03 * r, 0.082 * r, 0, TAU);
+    ctx.fillStyle = '#181d33'; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + s * 0.025 * r - 0.03 * r, eyeY + 0.005 * r, 0.024 * r, 0, TAU);
+    ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fill();
+    // 위 눈꺼풀 (바깥쪽이 살짝 처지는 반눈)
+    ctx.save();
+    ctx.translate(cx, eyeY); ctx.rotate(s * 0.12);
+    ctx.fillStyle = '#1c2140';
+    ctx.fillRect(-hw * 1.4, -hh * 1.6, hw * 2.8, hh * 1.56);
+    ctx.restore();
+    ctx.restore();
+    // 아래 속눈썹 라인
+    ctx.beginPath(); ctx.ellipse(cx, eyeY, hw * 0.96, hh * 0.96, 0, 0.18 * Math.PI, 0.82 * Math.PI);
+    ctx.lineWidth = Math.max(1, 1.8 * u); ctx.strokeStyle = 'rgba(240,214,160,0.8)'; ctx.stroke();
+  }
+
+  // 짓궂은 반달 눈썹 (한쪽은 더 높이 올라간 아치)
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 3.1 * u; ctx.strokeStyle = '#f1d9a8';
+  ctx.beginPath(); ctx.moveTo(-0.63 * r, -0.30 * r); ctx.quadraticCurveTo(-0.42 * r, -0.50 * r, -0.20 * r, -0.36 * r); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0.20 * r, -0.42 * r); ctx.quadraticCurveTo(0.42 * r, -0.58 * r, 0.63 * r, -0.32 * r); ctx.stroke();
+
+  // 표정 있는 입 — 비트에 맞춰 살짝 벌렁여요
+  var be = beatPulse(beatT || 0);
+  var mry = r * (0.17 + 0.05 * be);
+  ctx.beginPath(); ctx.ellipse(0.02 * r, 0.44 * r, 0.16 * r, mry, 0, 0, TAU);
+  ctx.fillStyle = '#0a0d18'; ctx.fill();
+  ctx.lineWidth = 2.6 * u; ctx.strokeStyle = ring; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0.02 * r, 0.44 * r + mry * 0.42, 0.10 * r, Math.max(1, mry * 0.34), 0, 0, TAU);
+  ctx.fillStyle = 'rgba(179,166,255,0.85)'; ctx.fill();
+
+  ctx.restore();
+}
+
 function drawGuide(){
   if(!S.routine) return;
   // 카운트·동작 표시는 캔버스가 숨겨진 「순자만」 모드에서도 항상 갱신
@@ -1269,6 +1478,44 @@ function drawGuide(){
 
   var overlay = (guideWrap.dataset.view === 'overlay');
   var t = S.beatPos, p = frac(t);
+
+  /* routine 02 — 순자 영상의 실제 추적 관절로 그린다 (실패 시 아래 기하 꿔라맨으로 폴백) */
+  if(S.routine.video && pose02 && pose02State === 'ready'){
+    var ARp = 720 / 1280, vdw, vdh, vox, voy;
+    if(W / H > ARp){ vdh = H; vdw = H * ARp; vox = (W - vdw) / 2; voy = 0; }
+    else { vdw = W; vdh = W / ARp; vox = 0; voy = (H - vdh) / 2; }
+    var vt = t * 60 / S.routine.bpm;
+    vt = vt - Math.floor(vt / 20) * 20; // 20초 루프
+    var track = samplePose02(vt);
+    if(track){
+      ctx.save();
+      if(settings.mirror){ ctx.translate(W, 0); ctx.scale(-1, 1); }
+      if(!overlay){
+        // 졸라맨만 — 스튜디오 aura + 발밑 그림자가 실제 발 위치를 따라가요
+        var footY = Math.max(track.pts[15].y, track.pts[16].y, track.pts[13].y, track.pts[14].y) * vdh + voy;
+        var midX = vox + vdw * 0.5;
+        var aura = ctx.createRadialGradient(midX, voy + vdh * 0.42, 10, midX, voy + vdh * 0.42, vdh * 0.5);
+        aura.addColorStop(0, 'rgba(140,122,230,0.22)');
+        aura.addColorStop(0.55, 'rgba(140,122,230,0.08)');
+        aura.addColorStop(1, 'rgba(140,122,230,0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        ctx.translate(midX, footY + 3);
+        ctx.scale(1, 0.22);
+        var shd = ctx.createRadialGradient(0, 0, 2, 0, 0, vdh * 0.16);
+        shd.addColorStop(0, 'rgba(0,0,0,0.52)');
+        shd.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = shd;
+        ctx.beginPath(); ctx.arc(0, 0, vdh * 0.16, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+      drawTrackedFigure(ctx, track, { ox: vox, oy: voy, dw: vdw, dh: vdh }, { mascot: !overlay, overlay: overlay, part: settings.bodyPart02 });
+      ctx.restore();
+      return;
+    }
+  }
+
   var groundY = H * 0.9;
   var sc = Math.min(H * 0.88 / 500, W * 0.8 / 300);
   var cx = W / 2;
@@ -1418,6 +1665,13 @@ function applyView02(){
   [].forEach.call(viewPill.querySelectorAll('.vp-btn'), function(b){
     b.classList.toggle('active', on && !v02Fallback && b.dataset.view === view02);
   });
+  // 부위별 연습 pill — 꿔라맨(겹쳐보기·졸라맨만)이 보일 때만
+  if(partPill){
+    partPill.hidden = !(on && !v02Fallback && view02 !== 'video');
+    [].forEach.call(partPill.querySelectorAll('.vp-btn'), function(b){
+      b.classList.toggle('active', b.dataset.part === settings.bodyPart02);
+    });
+  }
 }
 function setView02(v, save){
   if(v !== 'video' && v !== 'overlay' && v !== 'canvas') v = 'video';
@@ -1465,7 +1719,7 @@ function startBuiltin(id, durSec){
   moveDots.innerHTML = '';
   showScreen('practice');
   startSession();
-  if(r.video) startVideo02(r); else v02Fallback = false;
+  if(r.video){ startVideo02(r); loadPose02(true); } else v02Fallback = false;
   applyView02();
 }
 
@@ -1960,6 +2214,15 @@ viewPill.addEventListener('click', function(e){
   if(!b) return;
   setView02(b.dataset.view, true);
 });
+if(partPill){
+  partPill.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.vp-btn') : null;
+    if(!b) return;
+    var v = b.dataset.part;
+    if(v !== 'all' && v !== 'lower' && v !== 'upper') return;
+    settings.bodyPart02 = v; saveSettings(); applyView02();
+  });
+}
 if(sunjaVideo){
   sunjaVideo.addEventListener('error', function(){
     if(video02Active()){ v02Fallback = true; applyView02(); toast('순자 영상을 불러오지 못해 졸라맨 가이드로 보여 드려요'); }
@@ -1986,6 +2249,7 @@ renderHome();
 setLayout('stack', false);
 updatePauseUI();
 applyView02();
+loadPose02(); // routine 02 관절 데이터 미리 받아 둔다
 requestAnimationFrame(drawLoop);
 
 if('serviceWorker' in navigator){
