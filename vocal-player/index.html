@@ -11,7 +11,7 @@
 <!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v9.40-2026-12-25-daily-3genre-2rap">
+<meta name="build" content="v9.41-2026-12-26-daily-harmony-5q">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <!-- v9.29 — 첫 페인트: 홈과 같은 미드나잇 인디고(#151029) 단색.
@@ -23849,6 +23849,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (q.axis === 'chord') {
       sp.root = +q.root; sp.quality = q.ctype; sp.inv = !!q.inv;
       if (q.drop != null) sp.drop = +q.drop;
+      /* v9.41 — 화음 새 종류(흐름·해결·꺼내기)도 오답 노트에서 그대로 되살린다 */
+      if (q.idx != null) sp.idx = +q.idx;
+      if (q.midi != null) sp.midi = +q.midi;
+      if (q.type === 'flow') { sp.flowQi = q.flowQi; sp.order = (q.order || []).slice(); }
+      if (q.type === 'resolve') sp.resId = q.resId || '';
     } else if (q.axis === 'rhythm') {
       if (q.pat) sp.pat = { genreId: q.pat.genre.id, bpm: q.pat.bpm,
         k: q.pat.k.slice(), s: q.pat.s.slice(), h: q.pat.h.slice() };
@@ -23867,7 +23872,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function revId(q) {
     var sp = specOf(q), a = [q.axis, q.type, sp.lv];
     if (q.type === 'name' || q.type === 'sing' || q.type === 'note') { a.push(sp.midi || '', (sp.seq || []).join('.')); return a.join('|'); }
-    if (q.axis === 'chord') a.push(sp.root, sp.quality, sp.inv ? 1 : 0, sp.drop == null ? '' : sp.drop);
+    if (q.axis === 'chord') {
+      a.push(sp.root, sp.quality, sp.inv ? 1 : 0, sp.drop == null ? '' : sp.drop);
+      if (q.type === 'flow') a.push('f' + sp.flowQi);
+      else if (q.type === 'resolve') a.push(sp.resId || '');
+      else if (q.type === 'hum' || q.type === 'humchoice') a.push('h' + (sp.idx || 1));
+    }
     else if (q.axis === 'rhythm') a.push(sp.pat ? sp.pat.genreId + '-' + sp.pat.bpm + '-' + sp.pat.k.join('.') + '-' + sp.pat.s.join('.') + '-' + sp.pat.h.join('.') : '');
     else if (q.axis === 'voice') a.push(sp.sid || '', sp.stageIdx == null ? '' : sp.stageIdx, sp.vq == null ? '' : sp.vq, sp.midi || '');
     else if (q.axis === 'world') a.push(sp.day || '');
@@ -23896,7 +23906,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         q0.axis = axis;                 /* 원래 축(화음) 안에서 나오도록 */
         return q0;
       }
-      if (axis === 'chord') return buildChordQ(type, lv, rnd, sp);
+      if (axis === 'chord') {
+        var v941r = v941RebuildChordQ(sp, lv, rnd);
+        if (v941r) return v941r;
+        return buildChordQ(type, lv, rnd, sp);
+      }
       if (axis === 'rhythm') return buildRhythmQ(type, lv, rnd, sp);
       if (axis === 'voice') return buildVoiceQ(type, lv, rnd, {}, sp);
       if (axis === 'world') {
@@ -26904,6 +26918,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function openPlay() { $('#dlV9Play').hidden = false; }
   function closePlay() {
     try { stopTapRun(); } catch (e) { /* noop */ }
+    try { v941FlowStop(); } catch (e) { /* noop */ }
     try { if (window.YH_RHYTHM_STOP) window.YH_RHYTHM_STOP(); } catch (e) { /* noop */ }
     stopMic(true);
     Q.on = false; Q.cur = null;
@@ -26939,6 +26954,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     sing: '듣고 따라 내기', name: '듣고 음 맞히기', melody: '멜로디 맞히기', real: '실제 목소리 따라내기',
     quality: '화음 이름 맞히기', code: '코드 이름 맞히기', missing: '빠진 음 찾기',
     tap: '리듬 찍기', genre: '장르 맞히기',
+    flow: '흐름 속 오답 찾기', resolve: '다음에 해결되는 코드', hum: '3음·7음 꺼내기', humchoice: '귀로 1음 고르기',
     note: '지정 음 내기', singer: '가수 따라내기', vibrato: '비브라토', vquiz: '발성 상식', wquiz: '세계관 퀴즈'
   };
 
@@ -27295,7 +27311,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       (q.listen === false ? '' :
         '<div class="qz-listen"><button class="qz-play" id="qzPlay" type="button">🔊 듣기</button>' +
         ((q.type === 'melody' || q.type === 'name') ? '<button class="qz-rep" id="qzRepeat" type="button" aria-label="같은 소리 3번 듣기">🔁 3번</button>' : '') +
-        (q.axis === 'chord' ? '<button class="qz-hintbtn" id="qzHintBtn" type="button">💡 힌트</button>' : '') +
+        (q.axis === 'chord' && !q.noHint ? '<button class="qz-hintbtn" id="qzHintBtn" type="button">💡 힌트</button>' : '') +
         '<span class="qz-note" id="qzNote">' + (noteTx || '한 번 듣고 맞히면 100점 · 들을수록 5점씩') + '</span></div>') +
       (q.world ? '<details class="wq-src"' + (q.subSolved ? ' hidden' : '') + '><summary>📖 지문 다시 보기</summary><p>' + q.world.body + '</p></details>' : '') +
       '<div class="qz-opts' + (q.cols === 1 ? ' one' : '') + '">' + opts + '</div></div>';
@@ -27478,7 +27494,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       q.listen = true;
       return optHtml(q, '🎧 멜로디 듣고 고르기', '기준음 + ' + (q.n || []).length + '음', '기준음(2옥 도) → 멜로디 · 한 번 듣고 맞히면 100점');
     }
-    if (q.type === 'quality') return optHtml(q, '🎶 듣고 화음 이름 맞히기', '장3 · 단3 · 세븐스(7th)', '화음이 하나씩 쌓여 울려요');
+    if (q.type === 'quality') return optHtml(q, '🎶 듣고 화음 이름 맞히기', '장3 · 단3 · 세븐스(7th)', q.twoTap ? '1타 블록 → 2타 → 아르페지오로 세 번 들려줘요' : '화음이 하나씩 쌓여 울려요');
+    /* v9.41 — 데일리 화음 5문제: 흐름 속 오답 · 해결 코드 · 3음/7음 꺼내기(허밍 · 보기) */
+    if (q.type === 'flow') return v941FlowHtml(q);
+    if (q.type === 'resolve') return optHtml(q, '🎵 다음에 이어질 코드', '진행의 역할', '');
+    if (q.type === 'hum') return v941HumHtml(q);
+    if (q.type === 'humchoice') return optHtml(q, '🎹 코드 듣고 1음 고르기', '귀로 1음 선택', '코드를 듣고 고르세요 · 고른 음은 다시 들어 볼 수 있어요');
     if (q.type === 'code') return optHtml(q, '🎹 듣고 코드 이름 맞히기', '근음 + 화음 종류', '근음과 화음 종류를 함께 들어요');
     if (q.type === 'missing') return optHtml(q, '🔍 빠진 음 찾기', '구성음 하나가 빠져 있어요', '들린 음을 하나씩 짚어 보세요');
     if (q.type === 'genre') return optHtml(q, '🥁 장르 맞히기', (q.listenDry ? '킥 · 스네어만' : '킥 · 스네어 · 하이햇'), '두 마디를 듣고 골라요');
@@ -27503,6 +27524,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         realFile: __rm ? __rm.file : null, realName: __rm ? __rm.name : null } : null;
     } catch (e) { /* noop */ }
     setDots();
+    try { v941FlowStop(); } catch (e) { /* noop */ }
     Q.busy = false;
     /* v8.38 — 틀려서 '뒤에서 한 번 더' 나온 문제는 __answered 가 남아 있어
        보기를 눌러도 아무 반응이 없었다(마지막 5/5 에서 멈춤). 화면을 그릴 때마다 새 시도로 되돌린다. */
@@ -27512,7 +27534,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     q.__takeAcc = [];
     /* v8.58 — 틀린 문제 복습까지 붙으면 총 문제 수가 6~10으로 늘어난다 */
     var _tot = Math.max(5, Q.solved + (Q.queue ? Q.queue.length : 0) + 1);
-    $('#dlV9PlSub').textContent = '퀴즈 ' + Math.min(v910DoneN() + 1, _tot) + '/' + _tot + ' · ' + (SUBLABEL[q.type] || '');
+    $('#dlV9PlSub').textContent = '퀴즈 ' + Math.min(v910DoneN() + 1, _tot) + '/' + _tot + ' · ' + (q.sublabel || SUBLABEL[q.type] || '');
     if (q.type === 'sing' && Q.noMic) { q = convertToName(q); Q.cur = q; }
     if ((q.type === 'note' || q.type === 'singer' || q.type === 'real' || q.type === 'vibrato') && Q.noMic) { q = convertVoiceNoMic(q); Q.cur = q; }
     var body = $('#dlV9Body');
@@ -27564,7 +27586,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     } else if (q.type === 'melody') {
       melodyPlay(q);
     } else if (q.type === 'quality' || q.type === 'code' || q.type === 'missing') {
-      chordPlay(q.playNotes || q.play || q.chord, 1.6, 1, 90, false);
+      if (q.twoTap) v941TwoTapPlay(q);                 /* v9.41 — 코드 색깔 듣기: 1타 → 2타 → 아르페지오 */
+      else chordPlay(q.playNotes || q.play || q.chord, 1.6, 1, 90, false);
+    } else if (q.type === 'flow') {
+      v941FlowPlayAll(q);                              /* v9.41 — 4코드 진행 + 보기 4개 차례로 */
+    } else if (q.type === 'resolve') {
+      v941ResolvePlay(q, !!q.__answered);              /* v9.41 — 진행 (답한 뒤엔 해결 코드까지) */
+    } else if (q.type === 'hum' || q.type === 'humchoice') {
+      v941TwoTapPlay(q);                               /* v9.41 — 코드를 2타 + 아르페지오로 듣고 3음/7음 꺼내기 */
     } else if (q.type === 'genre') {
       playRhythmOnce(q.pat, true, !!q.listenDry);
     } else if (q.type === 'tap') {
@@ -27948,7 +27977,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var alt = $('#qzNoMic');
     if (alt) alt.addEventListener('click', function () {
       /* v8.47 — 실제 사람 목소리도 ‘어느 동굴?’(scolor) 문제로 (버튼 이름과 같은 동작) */
-      var nq = (q.type === 'note' || q.type === 'singer' || q.type === 'vibrato' || q.type === 'real') ? convertVoiceNoMic(q) : convertToName(q);
+      /* v9.41 — 화음 Q5(허밍)는 ‘보기로 직접 맞히기’(humchoice) — 건너뛰기가 아니다 */
+      var nq = (q.type === 'hum') ? v941HumToChoice(q)
+        : ((q.type === 'note' || q.type === 'singer' || q.type === 'vibrato' || q.type === 'real') ? convertVoiceNoMic(q) : convertToName(q));
       Q.cur = nq; renderQuestion(nq);
     });
     if (q.type === 'tap') {
@@ -27979,6 +28010,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       clearTimeout(TAP.ctl);
       TAP.ctl = setTimeout(function () { if (Q.cur === q && !TAP.live) tapRun(q, true); }, 600);
     }
+    /* v9.41 — 흐름 속 오답 찾기: 보기 하나씩 · 진행만 듣기 */
+    if (q.type === 'flow') {
+      $$('#dlV9Body [data-flisten]').forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (Q.cur !== q) return;
+          v941FlowPlayOne(q, +b.getAttribute('data-flisten'));
+        });
+      });
+      var baseBtn = $('#v941Base');
+      if (baseBtn) baseBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (Q.cur !== q) return;
+        v941FlowBase(q);
+      });
+    }
     var rd = $('#qzRead');
     if (rd) rd.addEventListener('click', function (e) { e.preventDefault(); speakQ(q); });
     $$('#dlV9Body .qz-opt').forEach(function (b) {
@@ -28008,6 +28055,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       if (mid != null) { actx(); tone(mid, 1.2, null, 1); toast('🎹 ' + nameOf(mid) + ' 하나만 들려드려요'); }
       return;
     }
+    /* v9.41 — 흐름 속 오답 찾기: 답한 뒤 보기를 누르면 그 보기만 (진행 + 보기 1통) */
+    if (q.type === 'flow') { v941FlowPlayOne(q, i); return; }
+    /* v9.41 — 허밍 폴백(보기로 1음 고르기): 답한 뒤 보기를 누르면 그 음만 */
+    if (q.type === 'humchoice') {
+      if (o.midi != null) { actx(); tone(o.midi, 1.2, null, 1); toast('🎹 ' + nameOf(o.midi) + ' 하나만 들려드려요'); }
+      return;
+    }
     var ct = o.ctype || q.ctype || '';
     if (!CH[ct]) return;
     var rt = (o.root != null) ? o.root : (q.root != null ? q.root : 60);
@@ -28030,6 +28084,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function markChoices(q, pick) {
     q.__answered = true;
     q.__pick = pick;
+    try { if (q.type === 'flow') v941FlowStop(); } catch (e) { /* noop */ }
     /* v8.58 — 세계관 문제: 답한 뒤에야 부제(제목)와 지문이 열린다 */
     if (q && q.subSolved) {
       var _sm = document.querySelector('#dlV9Body .qz-q small');
@@ -28065,6 +28120,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var b = $('#qzPlay');
     if (!b || !q) return;
     var mx = listenMax(q), n = (+q.listens || 0);
+    /* v9.41 — 흐름 속 오답 찾기: 버튼 이름은 «차례로 듣기» 그대로 */
+    if (q.type === 'flow') {
+      var leftF = Math.max(0, mx - n);
+      if (mx >= 999) { b.disabled = false; b.innerHTML = '🔊 차례로 듣기'; return; }
+      b.innerHTML = leftF > 0 ? ('🔊 차례로 듣기 (' + leftF + '회 남음)') : '🔊 차례로 듣기 (횟수 소진)';
+      b.disabled = leftF <= 0;
+      return;
+    }
     if (mx >= 999) {
       b.disabled = false;
       b.innerHTML = (q.type === 'sing' ? '🔊 다시 듣기' : '🔊 듣기');
@@ -28681,7 +28744,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     patPlay(q, who, 2);
   }
   function usesListenScore(q) {
-    return !!q && ['quality', 'code', 'missing', 'genre', 'vquiz', 'wquiz', 'scolor', 'name'].indexOf(q.type) >= 0;
+    return !!q && ['quality', 'code', 'missing', 'genre', 'vquiz', 'wquiz', 'scolor', 'name', 'flow', 'resolve', 'humchoice'].indexOf(q.type) >= 0;
   }
   /* =========================================================================
      v8.29 · 정답 화면 개편 — 행동 버튼 3개(이론·다시 듣기·다음 문제) · 복습 예고 배지
@@ -29472,7 +29535,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!q || q.axis !== 'chord') return '';
     var opts = q.options || [];
     var btns = '', i;
-    if (q.type === 'quality' || q.type === 'code') {
+    if (q.type === 'quality' || q.type === 'code' || q.type === 'resolve') {
       var any = false;
       for (i = 0; i < opts.length; i++) {
         var o = opts[i] || {};
@@ -29483,7 +29546,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         var cls = 'cropt' + (i === q.ans ? ' ans' : '') + (i === q.__pick ? ' me' : '');
         btns += '<button class="' + cls + '" type="button" data-cropt="' + i + '">' +
           '<i>▶</i><b>' + chordName(rt, ct) + '</b>' +
-          '<em>' + (i === q.ans ? '정답' : (i === q.__pick ? '내 답' : (CHNAME[ct] || ''))) + '</em></button>';
+          '<em>' + (i === q.ans ? '정답' : (i === q.__pick ? '내 답' : ((q.type === 'resolve' ? (o.sub || '') : CHNAME[ct]) || ''))) + '</em></button>';
       }
       if (!any) return '';
     } else if (q.type === 'missing') {
@@ -29770,6 +29833,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function nextQuestion() {
     /* v8.76 — 「다음 문제」를 누르면 지금 나오고 있던 리듬·비트·화음·타이머는 무조건 즉시 정지 */
     try { stopTapRun(); } catch (e) { /* noop */ }
+    try { v941FlowStop(); } catch (e) { /* noop */ }
     try { if (window.YH_RHYTHM_STOP) window.YH_RHYTHM_STOP(); } catch (e) { /* noop */ }
     stopMic(true);
     Q.busy = false;
@@ -29964,9 +30028,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     openMic().then(function (ok) {
       if (!ok) {
         Q.busy = false;
-        if (btn) { btn.disabled = false; setSingBtn(btn, '내 보기', '3초'); btn.classList.remove('on'); }
-        toast('마이크를 쓸 수 없어 다른 문제로 바꿀게요');
-        var nq = (q.type === 'note' || q.type === 'singer' || q.type === 'vibrato' || q.type === 'real') ? convertVoiceNoMic(q) : convertToName(q);
+        if (btn) { btn.disabled = false; setSingBtn(btn, q.type === 'hum' ? '내 목으로' : '내 보기', q.type === 'hum' ? '2초' : '3초'); btn.classList.remove('on'); }
+        toast(q.type === 'hum' ? '마이크를 쓸 수 없어 — 보기로 직접 맞히기로 바꿀게요' : '마이크를 쓸 수 없어 다른 문제로 바꿀게요');
+        var nq = (q.type === 'hum') ? v941HumToChoice(q)
+          : ((q.type === 'note' || q.type === 'singer' || q.type === 'vibrato' || q.type === 'real') ? convertVoiceNoMic(q) : convertToName(q));
         Q.cur = nq; renderQuestion(nq);
         return;
       }
@@ -29997,7 +30062,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         }
       }, q.type === 'vibrato' ? 30 : 55);
       setSingBtn(btn, '듣는 중…', q.type === 'vibrato' ? (Math.round(q.reps * 15 / q.bpm * 10) / 10) + '초' : '');
-      setTimeout(function () { finishRecord(q); }, q.type === 'vibrato' ? Math.round(q.reps * 15 / q.bpm * 1000) + 700 : 3400);
+      setTimeout(function () { finishRecord(q); }, q.type === 'vibrato' ? Math.round(q.reps * 15 / q.bpm * 1000) + 700 : (q.type === 'hum' ? 2500 : 3400));
     });
   }
 
@@ -30052,7 +30117,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     stopMic(true);
     Q.busy = false;
     var btn = $('#qzSing');
-    if (btn) { btn.disabled = false; setSingBtn(btn, '내 보기', '3초'); btn.classList.remove('on'); }
+    if (btn) { btn.disabled = false; setSingBtn(btn, q.type === 'hum' ? '내 목으로' : '내 보기', q.type === 'hum' ? '2초' : '3초'); btn.classList.remove('on'); }
     var hint = $('#qzHint');
     if (MIC.samples.length < 6 && MIC.bands.length < 5) {
       q.__capFail = (+q.__capFail || 0) + 1;
@@ -30061,10 +30126,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         return;
       }
       /* v8.41 — 두 번 놓치면 마이크 없이 문제로 바꿔 5문제를 끝까지 간다 */
-      var nq0 = convertVoiceNoMic(q);
+      /* v9.41 — 화음 Q5(허밍)는 ‘보기로 직접 맞히기’(humchoice)로 — 건너뛰기가 아니다 */
+      var nq0 = (q.type === 'hum') ? v941HumToChoice(q) : convertVoiceNoMic(q);
       Q.cur = nq0; Q.busy = false;
       renderQuestion(nq0);
-      toast('소리를 두 번 놓쳐서 📖 발성 상식 문제로 바꿨어요');
+      toast(q.type === 'hum' ? '소리를 두 번 놓쳐서 — 보기로 직접 맞히기로 바꿨어요' : '소리를 두 번 놓쳐서 📖 발성 상식 문제로 바꿨어요');
       return;
     }
     pcmStop();
@@ -30146,6 +30212,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     Q.solved++;
     sfx('ok'); setChar('ok');
     var det = (typeof cents === 'number') ? ' <b>' + fmtCents(cents) + '센트</b>' : '';
+    /* v9.41 — 코드 듣고 3음·7음 꺼내기(허밍): 목표음 + 3음/7음 설명 */
+    if (q.type === 'hum') {
+      afterAnswer(q, true);   /* v9.41 — 허밍 정답도 오늘 진도·XP·연속 레벨에 똑같이 */
+      fb(true, pts, '정답!', '목표음 <b>' + nameOf(q.midi) + '</b>에' + (det ? det + ' — ' : ' ') +
+        (pts === 100 ? '한 번에 딱 맞혔어요.' : '맞혔어요. 다음엔 첫 시도에!') + '<br>' + (q.explain || ''), q);
+      return;
+    }
     fb(true, pts, '정답!', '목표음 <b>' + nameOf(q.midi) + '</b>에' + (det ? det + ' — ' : ' ') +
       (pts === 100 ? '한 번에 딱 맞혔어요.' : '맞혔어요. 다음엔 첫 시도에!'), q);
   }
@@ -30158,6 +30231,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var centsTx = (typeof cents === 'number')
       ? '<b>' + fmtCents(cents) + '센트</b> ' + (cents < 0 ? '낮았어요' : '높았어요') + ' — '
       : '';
+    /* v9.41 — 코드 듣고 3음·7음 꺼내기(허밍) 오답: 어느 음이었는지 한 줄 설명 */
+    if (q.type === 'hum') {
+      afterAnswer(q, false);  /* v9.41 — 허밍 오답도 오답 노트·2차전·레벨 조정에 똑같이 */
+      fb(false, 0, '아쉬워요', '목표는 <b>' + nameOf(q.midi) + '</b>. ' + centsTx +
+        (cents < 0 ? '조금만 더 올려서 다시 불러 볼까요?' : '조금만 내려서 다시 불러 볼까요?') +
+        '<br>' + (q.explain || '') + '<br>이 문제는 뒤에서 한 번 더 나와요.', q, true);
+      return;
+    }
     fb(false, 0, '아쉬워요', '목표는 <b>' + nameOf(q.midi) + '</b>. ' + centsTx +
       (cents < 0 ? '조금만 더 올려서 다시 불러 볼까요?' : '조금만 내려서 다시 불러 볼까요?') +
       '<br>이 문제는 뒤에서 한 번 더 나와요.', q, true);
@@ -30195,6 +30276,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   function finishAxis() {
     try { stopTapRun(); } catch (e) { /* noop */ }
+    try { v941FlowStop(); } catch (e) { /* noop */ }
     try { if (window.YH_RHYTHM_STOP) window.YH_RHYTHM_STOP(); } catch (e) { /* noop */ }
     stopMic(true);
     var ax = AXES.filter(function (x) { return x.id === Q.axis; })[0] || { name: '', em: '' };
@@ -31358,7 +31440,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   var _v885BuildAxis = buildAxisSession;
   buildAxisSession = function (axis, lv) {
     if (axis === 'voice') return v887VoiceSession(lv);   /* v8.87 — 실제 가수 샘플 클립 5개 */
-    if (axis === 'chord') return v885ChordSession(lv);
+    if (axis === 'chord') return v941ChordSession(lv);   /* v9.41 — 색깔 2 · 흐름 1 · 해결 1 · 꺼내기 1 */
     if (axis === 'rhythm') return v885RhythmSession(lv);
     return _v885BuildAxis(axis, lv);
   };
@@ -31417,27 +31499,401 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var cur = +S.v85ch[type] || 0;
     S.v85ch[type] = Math.max(0, Math.min(6, cur + (ok ? -1 : 2)));
   }
-  function v885ChordSession(lv) {
-    var rnd = mulberry32(seedOf(todayKey() + '|chord|' + lv));
-    var bias = v885ChordBias();
-    var types = ['quality', 'quality', 'quality', 'missing', 'missing'];
-    var out = [], lastType = '';
-    types.forEach(function (tp, i) {
-      /* 약한 종류 우선 — 같은 종류가 연달아 나오지 않게만 막는다 */
-      var pool = CH_LEARNED.slice().sort(function (a, b) {
-        var ba = (+bias[a] || 0), bb = (+bias[b] || 0);
-        if (bb !== ba) return bb - ba;
-        return (a === lastType ? 1 : 0) - (b === lastType ? 1 : 0);
-      });
-      var pickT = pool.filter(function (t) { return t !== lastType; });
-      var chosen = (pickT[Math.floor(rnd() * Math.min(2, pickT.length))] || pool[0]);
-      lastType = chosen;
-      var q = buildChordQ(tp, lv, rnd, { quality: chosen });
-      if (q.ctype !== chosen) { /* force 가 안 먹는 경우 대비 */ }
-      out.push(q);
-    });
-    return out;
+  /* ==========================================================================
+     v9.41 · 데일리 화음 5문제 — 4단계 로드맵을 하루 5문제로
+       정현호 님(2026-12-26): 대표님과의 화성학 논의(수학적 구조·정해진 코드 진행·대선)와
+       4단계 로드맵(색깔 → 역할/진행 → 내 목으로 꺼내기 → 전조 버티기)을 데일리 「화음」에.
+         1~2번  코드 색깔 듣기 — 1타(블록) → 짧은 쉼 → 2타(순수 블록) → 아르페지오
+                 Lv1~2: C · Cm · C7 · CM7 · Csus4  /  Lv3~: + Cadd9 · C9 · Cm9 · CM9
+         3번    코드 진행 속 반음 오답 찾기 — v9.37 「흐름 속 오답 찾기」 문제 은행 연결
+         4번    다음에 해결되는 코드 고르기 — I–IV–V7 → I · ii–V7 → I · I–vi–IV–V7 → I
+                 한 줄 힌트: “V7(불안정) → I(집으로 해결)”
+         5번    내 목으로 3음·7음 꺼내기 — 코드 듣고 ‘아—’ 2초 (마이크 피치 감지)
+                 마이크 권한이 없거나 조용한 곳에선 「보기로 직접 맞히기」로 (건너뛰기 아님)
+     ========================================================================== */
+  var V941_NUMS = ['①', '②', '③', '④'];
+  var V941_COLOR1 = ['maj', 'min', 'dom7', 'maj7', 'sus4'];                                   /* C · Cm · C7 · CM7 · Csus4 */
+  var V941_COLOR2 = ['maj', 'min', 'dom7', 'maj7', 'sus4', 'add9', 'dom9', 'min9', 'maj9'];   /* + Cadd9 · C9 · Cm9 · CM9 */
+  function v941ColorPool(lv) { return (lv >= 3 ? V941_COLOR2 : V941_COLOR1).slice(); }
+
+  /* ---- Q1·Q2 — 코드 색깔 듣기 (2타: ① 블록 → 쉼 → ② 블록 → 아르페지오) ---- */
+  function v941TwoTapPlan(q) {
+    var n = (q.playNotes || q.chord || []).slice();
+    var at1 = 0.06, d1 = 1.0;
+    var at2 = +(at1 + d1 + 0.35).toFixed(3), d2 = 1.15;
+    var arpGap = 0.15, d3 = 0.9;
+    var at3 = +(at2 + d2 + 0.18).toFixed(3);
+    return { notes: n, at1: at1, d1: d1, at2: at2, d2: d2, at3: at3, arpGap: arpGap, d3: d3 };
   }
+  function v941TwoTapPlay(q) {
+    var c = actx(); if (!c) return false;
+    var p = v941TwoTapPlan(q);
+    if (!p.notes.length) return false;
+    var t = c.currentTime, g = 0.95 / Math.max(1, Math.sqrt(p.notes.length));
+    /* 1타 — 블록 화음 (아주 살짝 굴려 쌓는다) */
+    p.notes.forEach(function (m, i) { tone(m, p.d1, t + p.at1 + i * 0.012, g); });
+    /* 짧은 쉼 → 2타 — 순수 블록 화음 (모든 음이 한꺼번에) */
+    p.notes.forEach(function (m) { tone(m, p.d2, t + p.at2, g * 1.05); });
+    /* 아르페지오 — 맨 아래부터 한 음씩 */
+    p.notes.forEach(function (m, i) { tone(m, p.d3, t + p.at3 + i * p.arpGap, 0.92); });
+    q.__tapPlan = { at1: p.at1, at2: p.at2, at3: p.at3, gap: p.arpGap, n: p.notes.length, d1: p.d1, d2: p.d2, d3: p.d3 };
+    return true;
+  }
+  function v941ColorQ(lv, rnd, forcedT) {
+    var lv0 = Math.max(1, Math.min(4, Math.round(+lv || 1)));
+    var pool = v941ColorPool(lv0);
+    var type_ = (forcedT && CH[forcedT]) ? forcedT : pool[Math.floor(rnd() * pool.length)];
+    var root = 60;
+    var notes = chordNotes(root, type_);
+    /* 보기는 그 레벨 색깔 풀에서 정답 + 셋 (모두 C 근음 — 절대음감이 아니라 ‘색’만 본다) */
+    var others = pool.filter(function (t) { return t !== type_ && CH[t]; });
+    var opts = [type_].concat(shuffled(others, rnd).slice(0, 3));
+    var labels = shuffled(opts, rnd).map(function (t) {
+      return { label: chordName(root, t), sub: CHNAME[t], ctype: t, root: root };
+    });
+    var q = { axis: 'chord', type: 'quality', diff: lv0, root: root, ctype: type_, chord: notes,
+      inv: false, tries: 0, relisten: false, plays: 0, score: 0, twoTap: true, sublabel: '코드 색깔 듣기' };
+    q.options = labels;
+    q.ans = 0; labels.forEach(function (o, i) { if (o.ctype === type_) q.ans = i; });
+    q.prompt = '이 코드는 어떤 색깔일까요?';
+    q.sub = '1타 블록 → 2타 → 아르페지오 — 같은 코드를 세 번 들려줘요';
+    q.explain = '정답은 <b>' + chordName(root, type_) + '</b> (' + CHNAME[type_] + ') — ' + chordRecipe(type_, root) + '.';
+    q.playNotes = notes;
+    return q;
+  }
+  function v941ColorPicks(lv, rnd) {
+    var pool = v941ColorPool(lv), bias = v885ChordBias();
+    function weakFirst(list) {
+      return list.slice().sort(function (a, b) { return ((+bias[b] || 0) - (+bias[a] || 0)) || 0; });
+    }
+    var s1 = weakFirst(pool);
+    var a = s1[Math.floor(rnd() * Math.min(2, s1.length))] || pool[0];
+    var s2 = weakFirst(pool.filter(function (t) { return t !== a; }));
+    var b = s2[Math.floor(rnd() * Math.min(2, s2.length))] || s2[0] || a;
+    return [a, b];
+  }
+
+  /* ---- Q3 — 흐름 속 오답 찾기 (v9.37 은행 그대로 · 4코드 진행 위 반음 충돌 찾기) ---- */
+  function v941FlowBank() {
+    try { return (window.YH937 && typeof window.YH937.bank === 'function') ? window.YH937.bank() : null; }
+    catch (e) { return null; }
+  }
+  function v941FlowQ(lv, rnd, qi, order) {
+    var BANK = v941FlowBank();
+    if (!BANK || !BANK.length) return null;
+    if (qi == null || isNaN(+qi) || !BANK[+qi]) qi = Math.floor(rnd() * BANK.length);
+    qi = +qi;
+    var b = BANK[qi];
+    if (!order || order.length !== 4) order = shuffled([0, 1, 2, 3], rnd);
+    var q = { axis: 'chord', type: 'flow', diff: lv, flowQi: qi, order: order.slice(), bank: b,
+      tries: 0, relisten: false, plays: 0, score: 0, sublabel: '흐름 속 오답 찾기' };
+    q.options = order.map(function (oi, i) { return { label: '보기 ' + V941_NUMS[i], sub: '' }; });
+    q.ans = order.indexOf(b.badIdx);
+    q.prompt = '이 4코드 진행 위에 얹은 보기 중, 반음이 부딪혀 <b>어긋난 오답 하나</b>를 찾아요';
+    q.sub = '보기마다 ▶로 들어 보고, ‘이게 오답!’인 번호를 골라요';
+    var bad = b.opts[b.badIdx] || {};
+    q.explain = (bad.explain || '') + '<br>어울리는 보기는 여러 개, 오답은 하나 — 이 진행에선 반음이 부딪혀 어긋나게 들려요.';
+    q.chord = [];
+    return q;
+  }
+  var V941F = { tok: 0, timers: [] };
+  function v941FlowStop() {
+    V941F.tok++;
+    V941F.timers.forEach(function (t) { clearTimeout(t); });
+    V941F.timers = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#dlV9Body .v941-flowrow.on'), function (el) { el.classList.remove('on'); });
+  }
+  function v941FlowPass(q, optIdx, at, beats) {
+    var b = q.bank; if (!b || !b.chords) return 0;
+    var bar = (60 / (b.bpm || 92)) * (beats || 2);
+    for (var i = 0; i < 4; i++) {
+      var ch = b.chords[i]; if (!ch) continue;
+      var tt = at + i * bar;
+      var notes = [ch.bass].concat(ch.notes || []);
+      var g = 0.85 / Math.max(1, Math.sqrt(notes.length));
+      notes.forEach(function (m) { tone(m, Math.min(bar * 0.94, 1.4), tt, g); });
+      if (optIdx >= 0 && b.opts && b.opts[optIdx] && b.opts[optIdx].notes) {
+        tone(b.opts[optIdx].notes[i], Math.min(bar * 0.74, 1.05), tt + 0.02, 1);
+      }
+    }
+    return bar * 4;
+  }
+  function v941FlowSeq(q, steps, onStep, onEnd, beats) {
+    var c = actx(); if (!c) return false;
+    v941FlowStop();
+    var tok = ++V941F.tok;
+    var b = q.bank || {};
+    var bar = (60 / (b.bpm || 92)) * (beats || 2);
+    var pass = bar * 4, gap = 0.45, t = c.currentTime + 0.12;
+    steps.forEach(function (oi, k) {
+      V941F.timers.push(setTimeout(function () {
+        if (tok !== V941F.tok) return;
+        if (onStep) onStep(oi, k);
+      }, Math.max(0, (t - c.currentTime) * 1000)));
+      v941FlowPass(q, oi, t, beats);
+      t += pass + gap;
+    });
+    V941F.timers.push(setTimeout(function () {
+      if (tok !== V941F.tok) return;
+      if (onEnd) onEnd();
+    }, Math.max(0, (t - gap - c.currentTime) * 1000 + 80)));
+    return true;
+  }
+  function v941FlowDom() {
+    return { rows: Array.prototype.slice.call(document.querySelectorAll('#dlV9Body .v941-flowrow')),
+      stat: document.getElementById('v941FlowStat') };
+  }
+  function v941FlowMark(rows, k) {
+    rows.forEach(function (r) { r.classList.toggle('on', +r.getAttribute('data-i') === k); });
+  }
+  function v941FlowPlayAll(q) {
+    var d = v941FlowDom(), ord = (q.order || [0, 1, 2, 3]);
+    if (d.stat) d.stat.textContent = '보기 4개를 차례로 들려줘요…';
+    v941FlowSeq(q, ord, function (oi, k) {
+      v941FlowMark(d.rows, k);
+      if (d.stat) d.stat.textContent = '보기 ' + V941_NUMS[k] + ' 듣는 중 (' + (k + 1) + '/4)';
+    }, function () {
+      v941FlowMark(d.rows, -1);
+      if (d.stat) d.stat.textContent = '다 들었어요 — 반음이 부딪힌 번호를 고르세요';
+    }, 2);
+  }
+  function v941FlowPlayOne(q, k) {
+    if (!q || !q.order || q.order[k] == null) return;
+    var d = v941FlowDom();
+    v941FlowSeq(q, [q.order[k]], function () {
+      v941FlowMark(d.rows, k);
+      if (d.stat) d.stat.textContent = '보기 ' + V941_NUMS[k] + ' 듣는 중…';
+    }, function () {
+      v941FlowMark(d.rows, -1);
+      if (d.stat) d.stat.textContent = '보기 ' + V941_NUMS[k] + ' 끝 — 다른 보기도 들어 보세요';
+    }, 2);
+  }
+  function v941FlowBase(q) {
+    var d = v941FlowDom();
+    v941FlowSeq(q, [-1], function () {
+      v941FlowMark(d.rows, -1);
+      if (d.stat) d.stat.textContent = '4코드 진행만 듣는 중…';
+    }, function () {
+      if (d.stat) d.stat.textContent = '진행만 들었어요 — 보기를 하나씩 들어 보세요';
+    }, 2);
+  }
+  function v941FlowHtml(q) {
+    var b = q.bank || {};
+    var progHtml = (b.prog || []).map(function (c) { return '<b>' + (c.n || '') + '</b>'; }).join('<i>–</i>');
+    var rows = (q.order || []).map(function (oi, i) {
+      return '<div class="v941-flowrow" data-i="' + i + '">' +
+        '<button class="v941-flisten" type="button" data-flisten="' + i + '" aria-label="보기 ' + V941_NUMS[i] + ' 듣기">▶ 듣기</button>' +
+        '<button class="qz-opt v941-flowopt" type="button" data-opt="' + i + '"><b>' + V941_NUMS[i] + '</b><em>이게 오답!</em></button>' +
+        '</div>';
+    }).join('');
+    return '<div class="qz qz-name v941-flowqz">' +
+      '<h2 class="qz-q">' + q.prompt + '<small>' + q.sub + '</small></h2>' +
+      '<div class="v941-progcard"><span class="v941-prog">' + progHtml + '</span>' +
+        '<span class="v941-proginfo">' + (b.keyLabel || '') + ' · ' + (b.bpm || 92) + ' BPM · 4마디</span></div>' +
+      '<div class="qz-listen">' +
+        '<button class="qz-play" id="qzPlay" type="button">🔊 차례로 듣기</button>' +
+        '<button class="v941-basebtn" id="v941Base" type="button">🎹 진행만</button>' +
+        '<span class="qz-note" id="v941FlowStat">보기 4개를 차례로 들려줘요</span>' +
+      '</div>' +
+      '<div class="v941-flowopts" id="v941FlowOpts">' + rows + '</div>' +
+      '</div>';
+  }
+
+  /* ---- Q4 — 다음에 해결되는 코드 고르기 (진행의 역할) ---- */
+  /* prog/opts: [근음MIDI, 종류, (역할표시)] · 정답은 I(C) — V7(불안정) → I(집으로 해결) */
+  var V941_RESOLVE = [
+    { id: 'r1', lv: 1, prog: [[60, 'maj'], [65, 'maj'], [67, 'dom7']], ans: [60, 'maj'],
+      sub: 'C – F – G7 다음, 어디로 가야 편안하게 끝날까요?',
+      opts: [[60, 'maj', 'I · 집'], [62, 'min', 'ii'], [64, 'min', 'iii'], [65, 'maj', 'IV']],
+      explain: '<b>G7(V7 · 불안정)</b> → <b>C(I · 집으로 해결)</b> — G7은 “집에 가고 싶은 7시” 소리예요. C로 가야 편안하게 끝나요.' },
+    { id: 'r2', lv: 1, prog: [[60, 'maj'], [67, 'dom7']], ans: [60, 'maj'],
+      sub: 'C – G7 다음, 어디로 가야 편안하게 끝날까요?',
+      opts: [[60, 'maj', 'I · 집'], [62, 'min', 'ii'], [64, 'min', 'iii'], [65, 'maj', 'IV']],
+      explain: '<b>G7(V7 · 불안정)</b> → <b>C(I · 집으로 해결)</b> — G7의 7음(파)이 반음 내려가 3음(미)에 앉으며 편안해져요.' },
+    { id: 'r3', lv: 2, prog: [[62, 'min7'], [67, 'dom7']], ans: [60, 'maj'],
+      sub: 'Dm7 – G7 다음, 어디로 가야 편안하게 끝날까요?',
+      opts: [[60, 'maj', 'I · 집'], [65, 'maj', 'IV'], [64, 'min', 'iii'], [62, 'min7', 'ii']],
+      explain: '<b>Dm7(ii) – G7(V7 · 불안정) → C(I · 집으로 해결)</b> — “ii–V–I”는 재즈·팝의 가장 흔한 집으로 가는 길이에요.' },
+    { id: 'r4', lv: 2, prog: [[60, 'maj'], [69, 'min'], [65, 'maj'], [67, 'dom7']], ans: [60, 'maj'],
+      sub: 'C – Am – F – G7 다음, 어디로 가야 편안하게 끝날까요?',
+      opts: [[60, 'maj', 'I · 집'], [62, 'min', 'ii'], [64, 'min', 'iii'], [65, 'maj', 'IV']],
+      explain: '<b>C(I) – Am(vi) – F(IV) – G7(V7 · 불안정) → C(I · 집으로 해결)</b> — 마지막 V7이 집을 부르면 C가 대답해요.' },
+    { id: 'r5', lv: 2, prog: [[65, 'maj'], [67, 'dom7']], ans: [60, 'maj'],
+      sub: 'F – G7 다음, 어디로 가야 편안하게 끝날까요?',
+      opts: [[60, 'maj', 'I · 집'], [62, 'min', 'ii'], [64, 'min', 'iii'], [65, 'maj', 'IV']],
+      explain: '<b>F(IV) – G7(V7 · 불안정) → C(I · 집으로 해결)</b> — IV → V7 → I, 가장 기본이 되는 ‘집으로 가는 길’이에요.' },
+    { id: 'r6', lv: 3, prog: [[60, 'maj'], [65, 'maj'], [62, 'min7'], [67, 'dom7']], ans: [60, 'maj'],
+      sub: 'C – F – Dm7 – G7 다음, 어디로 가야 편안하게 끝날까요?',
+      opts: [[60, 'maj', 'I · 집'], [62, 'min7', 'ii'], [64, 'min', 'iii'], [65, 'maj', 'IV']],
+      explain: '<b>C(I) – F(IV) – Dm7(ii) – G7(V7 · 불안정) → C(I · 집으로 해결)</b> — ii–V가 가까워지며 집이 더 간절해져요.' },
+    { id: 'r7', lv: 3, prog: [[69, 'min'], [62, 'min7'], [67, 'dom7']], ans: [60, 'maj'],
+      sub: 'Am – Dm7 – G7 다음, 어디로 가야 편안하게 끝날까요?',
+      opts: [[60, 'maj', 'I · 집'], [65, 'maj', 'IV'], [64, 'min', 'iii'], [62, 'min7', 'ii']],
+      explain: '<b>Am(vi) – Dm7(ii) – G7(V7 · 불안정) → C(I · 집으로 해결)</b> — vi–ii–V–I, 순서대로 내려와 C에서 편안해져요.' }
+  ];
+  function v941ResolveQ(lv, rnd, id) {
+    var lv0 = Math.max(1, Math.min(4, Math.round(+lv || 1)));
+    var pool = V941_RESOLVE.filter(function (r) { return lv0 >= 3 ? true : r.lv <= lv0; });
+    var def = null;
+    if (id) def = V941_RESOLVE.filter(function (r) { return r.id === id; })[0] || null;
+    if (!def) def = pool[Math.floor(rnd() * pool.length)] || V941_RESOLVE[0];
+    function chOf(t) { return { root: t[0], k: t[1], n: chordName(t[0], t[1]), role: t[2] || '' }; }
+    var prog = def.prog.map(chOf);
+    var opts = shuffled(def.opts.map(chOf), rnd);
+    var q = { axis: 'chord', type: 'resolve', diff: lv0, resId: def.id,
+      root: def.ans[0], ctype: def.ans[1], chord: chordNotes(def.ans[0], def.ans[1]),
+      prog: prog, ansN: chordName(def.ans[0], def.ans[1]), noHint: true,
+      tries: 0, relisten: false, plays: 0, score: 0, sublabel: '다음에 해결되는 코드' };
+    q.options = opts.map(function (c) { return { label: c.n, sub: c.role, ctype: c.k, root: c.root }; });
+    q.ans = 0;
+    opts.forEach(function (c, i) { if (c.n === q.ansN) q.ans = i; });
+    q.prompt = '다음에 이어질 코드는?';
+    q.sub = def.sub;
+    q.explain = def.explain;
+    return q;
+  }
+  function v941ResolvePlay(q, withAns) {
+    var c = actx(); if (!c) return false;
+    var seq = (q.prog || []).slice();
+    if (withAns && q.options && q.options[q.ans]) {
+      var ao = q.options[q.ans];
+      seq.push({ root: ao.root, k: ao.ctype, n: ao.label });
+    }
+    if (!seq.length) return false;
+    var t = c.currentTime + 0.08;
+    seq.forEach(function (ch, i) {
+      var notes = chordNotes(ch.root, ch.k);
+      var last = (i === seq.length - 1);
+      var dur = last ? 1.55 : 0.95;
+      var g = 0.95 / Math.max(1, Math.sqrt(notes.length));
+      notes.forEach(function (m) { tone(m, dur, t, g); });
+      tone(ch.root - 12, dur, t, 0.45);
+      t += dur + 0.07;
+    });
+    q.__resPlan = { n: seq.length, dur: 0.95, last: 1.55, withAns: !!withAns };
+    return true;
+  }
+
+  /* ---- Q5 — 내 목으로 3음·7음 꺼내기 (2초 허밍 · 대선 맛보기) ---- */
+  var V941_HUM_POOL = {
+    1: ['maj', 'min'], 2: ['maj7', 'min7', 'dom7'],
+    3: ['maj', 'min', 'maj7', 'min7', 'dom7'], 4: ['maj7', 'min7', 'dom7', 'maj9', 'min9', 'dom9']
+  };
+  function v941HumExplain(type_, root, idx, target) {
+    var role = toneLab(type_, idx);
+    var iv = (CH[type_] || [])[idx];
+    var ivTx = idx === 1 ? (iv === 4 ? '장3도(4반음)' : '단3도(3반음)')
+      : (iv === 11 ? '장7도(11반음)' : '단7도(10반음)');
+    return chordName(root, type_) + '의 ' + role + '은 <b>' + nameOf(target) + '</b> — 근음 ' + KO[pc(root)] + '에서 ' + ivTx + ' 위예요.';
+  }
+  function v941BuildHumQ(lv, rnd, force) {
+    var lv0 = Math.max(1, Math.min(4, Math.round(+lv || 1)));
+    var pool = V941_HUM_POOL[lv0] || V941_HUM_POOL[2];
+    var type_ = (force && force.quality && CH[force.quality]) ? force.quality : pool[Math.floor(rnd() * pool.length)];
+    var root = (force && force.root != null && !isNaN(+force.root)) ? Math.round(+force.root) : 60;
+    var notes = chordNotes(root, type_);
+    var idx = 1;
+    if (CH[type_].length >= 4) {
+      if (force && (force.idx === 3 || force.idx === 1)) idx = +force.idx;
+      else if (rnd() < 0.5) idx = 3;
+    }
+    var target = notes[idx];
+    while (target > 69) target -= 12;
+    while (target < 55) target += 12;
+    var role = toneLab(type_, idx);
+    var isChoice = !!(force && force.type === 'humchoice');
+    var q = { axis: 'chord', type: isChoice ? 'humchoice' : 'hum', diff: lv0, root: root, ctype: type_,
+      chord: notes, idx: idx, midi: target, seq: [target], inv: false, role: role, noHint: true,
+      tries: 0, relisten: false, plays: 0, score: 0,
+      sublabel: isChoice ? '귀로 1음 고르기' : '3음·7음 꺼내기' };
+    q.explain = v941HumExplain(type_, root, idx, target);
+    if (!isChoice) {
+      q.prompt = '코드를 듣고 <b>' + role + '</b>을 내 목으로 꺼내 보세요';
+      q.sub = chordName(root, type_) + ' · 코드가 울린 뒤, 그 코드의 ' + role + '을 ‘아—’로 2초 불러 보세요';
+    } else {
+      var rnd2 = mulberry32(seedOf('vhc|' + root + '|' + type_ + '|' + idx + '|' + todayKey()));
+      var cands = [target];
+      [target + 1, target - 1, target + 2, target - 2, target + 3, target - 3, target + 4, target - 4, target + 5, target - 5].forEach(function (m) {
+        if (cands.length >= 4 || m < 52 || m > 76) return;
+        for (var i = 0; i < cands.length; i++) if (pc(cands[i]) === pc(m)) return;
+        cands.push(m);
+      });
+      var arr = shuffled(cands, rnd2);
+      q.options = arr.map(function (m) {
+        return { label: KO[pc(m)], sub: ENN[pc(m)] + (Math.floor(m / 12) - 1), midi: m };
+      });
+      q.ans = arr.indexOf(target);
+      q.prompt = '코드를 듣고 <b>' + role + '</b>이 어떤 음인지 골라요';
+      q.sub = chordName(root, type_) + ' · 마이크 대신 — 귀로 1음 고르기';
+    }
+    return q;
+  }
+  function v941HumToChoice(q) {
+    return v941BuildHumQ((q && q.diff) || 1, Math.random, { type: 'humchoice', quality: q && q.ctype, root: q && q.root, idx: q && q.idx });
+  }
+  function v941HumHtml(q) {
+    var role = q.role || toneLab(q.ctype, q.idx || 1);
+    return '<div class="qz qz-sing-wrap v941-hum">' +
+      qKick('🎤 코드 듣고 ' + role + ' 꺼내기', '‘아—’ 2초 허밍') +
+      '<h2 class="qz-q">' + q.prompt + '<small>' + q.sub + '</small></h2>' +
+      '<div class="qz-listen">' +
+        '<button class="qz-play" id="qzPlay" type="button">🔊 코드 듣기</button>' +
+        '<span class="qz-note" id="qzNote">1타 블록 → 2타 → 아르페지오</span>' +
+      '</div>' +
+      '<div class="qz-mic">' +
+        '<button class="qz-sing" id="qzSing" type="button" aria-label="마이크로 ' + role + ' 꺼내기 (2초)">' +
+          '<span class="qs-mic">🎤</span><b>내 목으로</b><small>2초</small></button>' +
+        '<div class="qz-meter" id="qzMeter"><b></b><i id="qzNeedle"></i></div>' +
+        '<span class="qz-ch" id="qzCh" hidden></span>' +
+        '<span class="qz-hint" id="qzHint">누르고 <b>‘아—’</b> 하고 2초만 유지해 주세요. ±50센트 안이면 정답.</span>' +
+        '<div class="qz-tips"><span>🎤 입에서 한 뼘</span><span>⏱ 2초 유지</span><span>🎵 코드 위에 ' + role + '</span></div>' +
+      '</div>' +
+      '<button class="qz-alt" id="qzNoMic" type="button">🎹 마이크 없이 — 보기로 직접 맞히기</button>' +
+      '</div>';
+  }
+
+  /* ---- 세션 — 하루 5문제 고정 (Q1·Q2 색깔 → Q3 흐름 → Q4 해결 → Q5 꺼내기) ---- */
+  function v941ChordSession(lv) {
+    var lv0 = Math.max(1, Math.min(4, Math.round(+lv || 1)));
+    var rnd = mulberry32(seedOf(todayKey() + '|chord|' + lv0));
+    var out = [];
+    var picks = v941ColorPicks(lv0, rnd);
+    for (var i = 0; i < 2; i++) {
+      var cq = v941ColorQ(lv0, rnd, picks[i]);
+      cq.__slot = 'C' + (i + 1);
+      out.push(cq);
+    }
+    /* Q3 — 오늘의 4코드 진행 (날짜 + 레벨로 고르게 돌아간다) */
+    var BANK = v941FlowBank();
+    var fq = null;
+    if (BANK && BANK.length) {
+      var dayN = Math.floor((parseD(todayKey()) - parseD('2026-12-01')) / 86400000);
+      var qi = Math.abs(dayN * 3 + lv0) % BANK.length;
+      fq = v941FlowQ(lv0, rnd, qi);
+    }
+    if (!fq) fq = v941ResolveQ(lv0, rnd);       /* 은행을 못 읽는 예외 때만 */
+    fq.__slot = 'C3';
+    out.push(fq);
+    var rq = v941ResolveQ(lv0, rnd);
+    rq.__slot = 'C4';
+    out.push(rq);
+    var hq = v941BuildHumQ(lv0, rnd);
+    hq.__slot = 'C5';
+    out.push(hq);
+    return out.slice(0, 5);
+  }
+  /* v9.41 — 복습 되살리기 (새 종류도 오답 노트에서 그대로) */
+  function v941RebuildChordQ(sp, lv, rnd) {
+    if (!sp) return null;
+    if (sp.type === 'flow') return v941FlowQ(lv, rnd, sp.flowQi, sp.order);
+    if (sp.type === 'resolve') return v941ResolveQ(lv, rnd, sp.resId);
+    if (sp.type === 'hum' || sp.type === 'humchoice') {
+      return v941BuildHumQ(lv, rnd, { type: sp.type, quality: sp.quality, root: sp.root, idx: sp.idx });
+    }
+    if (sp.type === 'quality' && sp.quality) return v941ColorQ(lv, rnd, sp.quality);
+    return null;
+  }
+  function v885ChordSession(lv) { return v941ChordSession(lv); }
   /* 🎹 다른 화음 들어보기 — 터치패드 팝업 */
   function v885PadOpen(q) {
     var box = $('#v885Pad');
@@ -31563,6 +32019,31 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       $('#dlV9Body').innerHTML = theoryFor('rhythm');
       wireTheory('rhythm');
       paintAxes();
+    }
+    if (id === 'chord') {
+      /* v9.41 — 하루 5문제 고정(1~2 색깔 · 3 흐름 · 4 해결 · 5 꺼내기).
+         복습은 ‘같은 종류 자리’를 대신한다 — 문제 수는 그대로 5문제. */
+      var slotsC = v941ChordSession(axisLv('chord')).slice(0, 5);
+      var revsC = (Q.queue || []).filter(function (q) { return !!q.__rev; });
+      var placedC = 0;
+      revsC.forEach(function (rq) {
+        if (placedC >= 3) return;
+        var want = (rq.type === 'quality') ? ['C1', 'C2']
+          : (rq.type === 'flow' ? ['C3']
+            : (rq.type === 'resolve' ? ['C4']
+              : ((rq.type === 'hum' || rq.type === 'humchoice') ? ['C5'] : [])));
+        for (var i = 0; i < slotsC.length; i++) {
+          var s = slotsC[i];
+          if (!s || s.__rev) continue;
+          if (want.indexOf(s.__slot) >= 0) {
+            rq.__slot = s.__slot; rq.takes = s.takes;
+            slotsC[i] = rq; placedC++; rq.__placed = 1;
+            break;
+          }
+        }
+      });
+      if (placedC) Q.queue = slotsC;
+      Q.revN = placedC;
     }
     if (id === 'pitch') {
       /* 이론 카드(한 음에서 멜로디로) 없이 곧바로 1번 문제로 */
@@ -32502,6 +32983,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       h = h.replace(/듣기는 하이햇 빼고 킥·스네어만/g, '듣기는 하이햇 포함 풀비트');
       h = h.replace(/마지막 한 문제는 훈련소 응용 패턴이에요/g, '마지막 두 문제는 훈련소 패턴 그대로예요');
     }
+    /* v9.41 — 화음 이론 카드 안내: 오늘 5문제 구성 (색깔 2 → 흐름 1 → 해결 1 → 꺼내기 1) */
+    if (id === 'chord' && h && h.indexOf('v941ChordGuide') < 0) {
+      var g941 = '<div class="th-eg wq-tip v941-guide" id="v941ChordGuide">🎶 <b>오늘 화음 5문제</b> — 1~2번 코드 색깔 듣기(1타→2타→아르페지오 · Lv1~2 C·Cm·C7·CM7·Csus4, Lv3~ Cadd9·C9·Cm9·CM9)<br>3번 진행 속 반음 오답 찾기 → 4번 다음에 해결되는 코드 → 5번 3음·7음 내 목으로 꺼내기</div>';
+      if (h.indexOf('<button class="th-go" id="dlV9TheoryGo"') >= 0) h = h.replace('<button class="th-go" id="dlV9TheoryGo"', g941 + '<button class="th-go" id="dlV9TheoryGo"');
+      else h += g941;
+    }
     return h;
   };
 
@@ -33008,6 +33495,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         lanes: q.pat ? tapLanes(q) : [], expect: TAP.expect ? TAP.expect.length : 0 };
     },
     curMeta: function () { var q = Q.cur || {}; return { type: q.type, rapId: q.rapId || '', rapName: q.rapName || '', bars: q.pat && q.pat.bars, prompt: (q.prompt || '').slice(0, 80) }; },
+    /* v9.41 검증용 — 화음 5문제(색깔·흐름·해결·꺼내기) 현재 문제 정보 */
+    v941Info: function () {
+      var q = Q.cur; if (!q) return null;
+      return { type: q.type, ctype: q.ctype || '', root: q.root, idx: q.idx == null ? -1 : q.idx, midi: q.midi == null ? -1 : q.midi,
+        role: q.role || '', labels: (q.options || []).map(function (o) { return o.label + (o.sub ? ' (' + o.sub + ')' : ''); }),
+        ans: q.ans, ansLabel: (q.options && q.options[q.ans]) ? q.options[q.ans].label : '',
+        flowQi: q.flowQi == null ? -1 : q.flowQi, order: (q.order || []).slice(), badIdx: q.bank ? q.bank.badIdx : -1,
+        prog: (q.prog || []).map(function (c) { return c.n; }).join(' - '),
+        tapPlan: q.__tapPlan || null, resPlan: q.__resPlan || null,
+        explain: (q.explain || '').replace(/<[^>]+>/g, ''), sub: (q.sub || '').replace(/<[^>]+>/g, ''),
+        hint: !!document.getElementById('qzHintBtn'), flowRows: document.querySelectorAll('#dlV9Body .v941-flowrow').length };
+    },
     buildRap: function (lv) { var q = buildRapTapQ(lv || 2, Math.random, {}); return q ? { rapId: q.rapId, rapName: q.rapName, bars: q.pat.bars, k: q.pat.k, s: q.pat.s } : null; },
     tapSim: function (jitterMs) {
       /* 예정 타점에 지터를 섞어 '완벽한 사람'의 탭을 만들어 채점기만 검증한다 */
@@ -34957,6 +35456,35 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 .nb-spot.hat{left:80%; top:44%; width:28vw; max-width:124px; height:15%}
 .nb-spot.snare{left:46%; top:63%; width:26vw; max-width:116px; height:15%}
 .nb-spot.kick{left:41%; top:91%; width:32vw; max-width:142px; height:25%}
+
+/* ===== v9.41 · 데일리 화음 5문제 — 흐름 속 오답 찾기 · 해결 코드 · 3음/7음 꺼내기 ===== */
+.v941-progcard{margin-top:12px; padding:11px 12px 9px; border-radius:16px;
+  border:1px solid var(--v9-line2); background:rgba(244,214,143,.06);
+  display:flex; flex-direction:column; align-items:center; gap:4px}
+.v941-prog{display:flex; align-items:center; gap:7px; font-size:20px; font-weight:900; letter-spacing:-.03em; color:var(--v9-ink)}
+.v941-prog b{font-weight:900}
+.v941-prog i{font-style:normal; color:var(--v9-mut); font-weight:800}
+.v941-proginfo{font-size:9.5px; font-weight:800; color:var(--v9-mut)}
+.v941-basebtn{flex:none; padding:12px 12px; border-radius:14px; cursor:pointer; font-family:inherit;
+  font-size:12.5px; font-weight:900; color:var(--v9-gold);
+  background:rgba(244,214,143,.10); border:1px solid rgba(244,214,143,.42)}
+.v941-basebtn:active{transform:scale(.985)}
+.v941-flowopts{margin-top:12px; display:flex; flex-direction:column; gap:8px}
+.v941-flowrow{display:flex; align-items:stretch; gap:8px}
+.v941-flisten{flex:none; width:78px; border-radius:14px; cursor:pointer; font-family:inherit;
+  font-size:12.5px; font-weight:900; color:var(--v9-gold);
+  background:rgba(244,214,143,.10); border:1px solid rgba(244,214,143,.42)}
+.v941-flisten:active{transform:scale(.985)}
+.v941-flowrow.on .v941-flisten{background:linear-gradient(150deg,#fbe9b8,#e2bf6a); color:#2a1d05; border-color:#e0bd63}
+.v941-flowrow.on .v941-flowopt{border-color:var(--v9-gold); box-shadow:0 0 0 2px rgba(244,214,143,.22)}
+.v941-flowopt{flex:1 1 auto; min-height:54px; display:flex; align-items:center; justify-content:center; gap:8px; padding:8px 10px}
+.v941-flowopt b{font-size:21px; line-height:1}
+.v941-flowopt em{font-style:normal; font-size:11.5px; font-weight:900; color:var(--v9-mut); margin-top:0}
+.v941-flowrow.on .v941-flowopt em{color:var(--v9-gold)}
+.v941-guide{margin-top:9px}
+.v941-hum .qz-tips span{white-space:nowrap}
+html[data-theme="light"] .v941-basebtn,html[data-theme="light"] .v941-flisten{color:#8a5a12; background:#fffaf0; border-color:#d9b96a}
+html[data-theme="light"] .v941-progcard{background:#fffaf0; border-color:#e6d3a6}
 
 </style>
 
@@ -46078,7 +46606,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v893.js?v=928a"></script>
 <!-- v8.94 — 🎶 화음 이론 1장 위→아래 개편(8화음 외우기 → 터치패드 → 퀴즈) · 한자어 → 영어 표기 · 중복 버튼 3개 제거 · 터치패드 5개 무음 버그 수정 · 터치패드 '뾱' 제거 -->
 <link rel="stylesheet" href="css/v894.css?v=894a">
-<script src="js/v894.js?v=894a"></script>
+<script src="js/v894.js?v=941a"></script>
 <!-- v8.95 — C코드 통일(Lv1~3) · 화음 답지 구성 원리 설명 · 전위/기본 전환 스위치 · 듀엣 완료 캐릭터 잘림 0건 · 「Two voices, one chord.」 음원(2번 스트링 패드) · 정확도 100% 오표시 수정 · 엔딩 뒤 옛 요약 제거 · 비밀 연구실 v8.53 동기화 · 데일리 상단 정리 · 코드 버튼 꾹 즐겨찾기 -->
 <link rel="stylesheet" href="css/v895.css?v=895a">
 <link rel="stylesheet" href="css/v896.css?v=896a">
