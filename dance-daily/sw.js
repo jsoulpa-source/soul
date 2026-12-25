@@ -1,5 +1,5 @@
 /* 하루 1~5분 무대 기본기·쇼츠 댄스 따라 하기 — service worker */
-const CACHE = 'dance-daily-v16-twostep-orig';
+const CACHE = 'dance-daily-v17-bounce-rename';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './videos/twostep-sunja.mp4', './videos/twostep-pose.json', './videos/neon-pose.json', './videos/neon-sunja-v2.mp4', './videos/neon-sunja-v2-pose.json', './videos/slickback-sunja.mp4', './videos/slickback-pose.json'];
 
 self.addEventListener('install', (event) => {
