@@ -11,7 +11,7 @@
 <!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v9.39-2026-12-25-next-advance-count-tapanywhere">
+<meta name="build" content="v9.40-2026-12-25-daily-3genre-2rap">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <!-- v9.29 — 첫 페인트: 홈과 같은 미드나잇 인디고(#151029) 단색.
@@ -26728,7 +26728,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       return shuffled(out, rnd);
     }
     if (axis === 'rhythm') {
-      /* v9.39 — 장르 듣기 6 + 랩 1 (킥·스네어 따라 치기 2문제 제거) */
+      /* v9.40 — 장르 듣기 3 + 랩 2 (킥·스네어 따라 치기 2문제 제거) */
       return v885RhythmSession(lv);
     }
     if (axis === 'voice') {
@@ -26915,7 +26915,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function v910DoneN() { return Math.max((Q && Q.answered) || 0, (Q && Q.solved) || 0); }
   function setDots() {
     var host = $('#dlV9Dots'); if (!host) return;
-    var tot = (Q.axis === 'rhythm') ? Math.max(7, (Q.queue ? Q.queue.length : 0) + Q.solved + (Q.cur ? 0 : 1)) : 5;
+    var tot = (Q.axis === 'rhythm') ? Math.max(5, (Q.queue ? Q.queue.length : 0) + Q.solved + (Q.cur ? 1 : 0)) : 5;
     if (tot < 5) tot = 5;
     var html = '';
     var dn = (typeof v910DoneN === 'function') ? v910DoneN() : Q.solved;
@@ -29732,7 +29732,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var wi = queue.indexOf(fresh[0]);
       if (wi > 0) { queue.splice(wi, 1); queue.unshift(fresh[0]); }
     }
-    /* v8.79 — 리듬 축은 7문제 풀코스(복습은 그 앞에 더해진다) */
+    /* v8.79 — 리듬 축은 풀코스 한 판(복습은 그 앞에 더해진다) · v9.40 부터 5문제(장르 3 + 랩 2) */
     var qn = 5;
     if (id === 'rhythm') {
       qn = 7;
@@ -31161,7 +31161,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
        ① 발성 — 앱 안의 4동굴 순수/믹스 소리만 듣고 따라 부르기
        ② 음정 — 이론 카드 없이 1번 문제로 바로
        ③ 화음 — 코드의 성질/색깔만 · 약한 화음 집중 · 🎹 다른 화음 들어보기
-       ④ 리듬 — 7문제 고정(v9.39: 1~6 장르 듣기 / 7 랩 훈련소 패턴 · 킥·스네어 따라 치기 제거) · 무대 대개편
+       ④ 리듬 — 5문제 고정(v9.40: 1~3 장르 듣기 / 4~5 랩 훈련소 패턴 2개 · 킥·스네어 따라 치기 제거) · 무대 대개편
        ⑤ 📒 오답 노트 — 6번째 선택 챕터 · 원형 게이지
      ===================================================================== */
 
@@ -31489,26 +31489,25 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   function v885PadClose() { var b = $('#v885Pad'); if (b) b.hidden = true; v885Stop(); }
 
-  /* ---------------- ④ 리듬 · 7문제 고정 (v9.39 — 장르 듣기 6 + 랩 1 · 킥·스네어 따라 치기 제거) ---------------- */
+  /* ---------------- ④ 리듬 · 5문제 고정 (v9.40 — 장르 듣기 3 + 랩 2 · 킥·스네어 따라 치기 제거) ---------------- */
   /* v9.38 — 정현호 님: “이게 무슨 리듬이에요 퀴즈를 더 많이”
      v9.39 — 정현호 님: “킥이랑 스네어 치는 거 없애 달라는 거 아직도 걔들이 남아 있어”
-     · 2·4번에 남아 있던 «위에서 떨어지는 노트를 킥·스네어 패드로 따라 치기»(🥁 리듬 찍기) 두 문제를 없앴다.
-     · 그 자리는 듣고 맞히는 장르 퀴즈로 채운다:
-       1~6번 = 6장르를 하나씩 듣고 맞히기 (v9.36 음색·스윙 그대로 · 레벨에 맞는 쉬운 장르가 앞)
-       7번 = 랩 박자 훈련소 패턴 1개 (v9.38 부채꼴 → 중앙 원 착지 탭 · 페이지 이동 없음) */
+     v9.40 — 정현호 님: “장르 3문제 + 랩 2문제, 총 5문제” (하루 몫을 다른 축처럼 5문제로 맞춘다)
+     · 1~3번 = 장르를 하나씩 듣고 맞히기 (레벨 풀 우선 셔플 · 중복 없음 · v9.36 음색·스윙 그대로)
+     · 4~5번 = 랩 박자 훈련소 패턴 서로 다른 2개 (v9.38 부채꼴 → 중앙 원 착지 탭 · 페이지 이동 없음) */
   function v885RhythmSession(lv) {
     var rnd = mulberry32(seedOf(todayKey() + '|rhythm|' + lv));
     var pool = rhyPool(lv).map(function (g) { return g.id; });
     var restG = shuffled(RHY_PACKS.map(function (g) { return g.id; }).filter(function (id) { return pool.indexOf(id) < 0; }), rnd);
     var order = shuffled(pool, rnd).concat(restG);
     var out = [];
-    for (var gi = 0; gi < 6; gi++) {
+    for (var gi = 0; gi < 3; gi++) {
       var gq = buildRhythmQ('genre', lv, rnd, { genreId: order[gi % order.length] });
       gq.__slot = 'G' + (gi + 1);
       out.push(gq);
     }
     var used = {}, n = 0, guard = 0;
-    while (n < 1 && guard++ < 12) {
+    while (n < 2 && guard++ < 12) {
       var rq = buildRapTapQ(lv, rnd, used);
       if (!rq) break;
       used[rq.rapId] = 1; n++;
@@ -31516,24 +31515,24 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       rq.__slot = 'R' + n;
       out.push(rq);
     }
-    /* 훈련소 데이터를 못 읽는 예외 상황에서만 자리를 채운다 (정상이면 7번은 늘 훈련소 패턴) */
-    while (out.length < 7) {
+    /* 훈련소 데이터를 못 읽는 예외 상황에서만 자리를 채운다 (정상이면 4~5번은 늘 훈련소 패턴) */
+    while (out.length < 5) {
       var fq = buildRhythmQ('genre', lv, rnd, { genreId: order[out.length % order.length] });
       fq.__slot = 'G' + out.length;
       out.push(fq);
     }
-    return out.slice(0, 7);
+    return out.slice(0, 5);
   }
   /* 세션 시작 — 복습이 있어도 ‘슬롯을 대체’할 뿐 9·10문제로 늘리지 않는다 */
   var _v885StartAxis = startAxis;
   startAxis = function (id) {
-    Q.__wrong = []; Q.__pass2 = false; Q.cap = (id === 'rhythm' ? 14 : 10);
+    Q.__wrong = []; Q.__pass2 = false; Q.cap = 10;
     _v885StartAxis(id);
     if (id === 'rhythm') {
       var fresh = (Q.queue || []).filter(function (q) { return !q.__rev; });
       var revs = (Q.queue || []).filter(function (q) { return !!q.__rev; });
       if (!fresh.length) fresh = v885RhythmSession(axisLv('rhythm'));
-      var slots = fresh.slice(0, 7);
+      var slots = fresh.slice(0, 5);
       /* 복습은 같은 종류 자리를 대신한다 — 장르 복습은 장르 자리, 찍기 복습은 찍기 자리 */
       var placed = 0;
       revs.forEach(function (rq) {
@@ -31548,7 +31547,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
             rq = conv;
           } catch (e) { return; }
         }
-        var want = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6'];
+        var want = ['G1', 'G2', 'G3'];
         for (var i = 0; i < slots.length; i++) {
           var s = slots[i];
           if (!s || s.__rev) continue;
@@ -32494,14 +32493,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
     if (q) v885NoteTouch(q, ok);
   };
-  /* 이론 카드 문구 — 리듬은 7문제 구성 그대로 */
+  /* 이론 카드 문구 — 리듬은 5문제 구성 그대로 (v9.40 — 장르 3 + 랩 2) */
   var _v885TheoryFor = theoryFor;
   theoryFor = function (id) {
     var h = _v885TheoryFor(id);
     if (id === 'rhythm') {
-      h = h.replace(/🥁 <b>오늘 리듬 5분 코스<\/b>[^<]*(<b>[^<]*<\/b>)?[^<]*/, '🥁 <b>오늘 리듬 7문제</b> — 1~6번 6장르 듣고 맞히기 → 7번 랩 박자 훈련소 패턴');
+      h = h.replace(/🥁 <b>오늘 리듬 5분 코스<\/b>[^<]*(<b>[^<]*<\/b>)?[^<]*/, '🥁 <b>오늘 리듬 5문제</b> — 1~3번 장르 듣고 맞히기 → 4~5번 랩 박자 훈련소 패턴');
       h = h.replace(/듣기는 하이햇 빼고 킥·스네어만/g, '듣기는 하이햇 포함 풀비트');
-      h = h.replace(/마지막 한 문제는 훈련소 응용 패턴이에요/g, '마지막 한 문제는 훈련소 패턴 그대로예요');
+      h = h.replace(/마지막 한 문제는 훈련소 응용 패턴이에요/g, '마지막 두 문제는 훈련소 패턴 그대로예요');
     }
     return h;
   };
