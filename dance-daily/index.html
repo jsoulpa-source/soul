@@ -1338,7 +1338,7 @@ var MOVES = {
 
 var ROUTINES = [
   { id:'slickback', num:'01', title:'슬릭백 스텝 챌린지', sub:'슬릭백 → 크로스 → 포인트 킥', bpm:110, moves:['slick','slick','cross','kickPoint'], video:'./videos/slickback-sunja.mp4', pose:'./videos/slickback-pose.json' },
-  { id:'twostep',   num:'02', title:'투스텝 그루브 포인트', sub:'투 스텝 → 업 포인트 → 바운스 포인트', bpm:96,  moves:['twostep','point','bouncePoint','point'], video:'./videos/twostep-sunja.mp4', pose:'./videos/twostep-pose.json' },
+  { id:'twostep',   num:'02', title:'투스텝 그루브 포인트', sub:'투 스텝 → 업 포인트 → 바운스 포인트', bpm:96,  moves:['twostep','point','bouncePoint','point'], video:'./videos/twostep-sunja.mp4', pose:'./videos/twostep-pose.json', videoLead:0.08 },
   { id:'neonmood',  num:'03', title:'NEON 무드 포인트 댄스', sub:'와이드 바운스 → 양팔 V → 사이드 바운스 → 어깨 털기', bpm:130, moves:['neonMoodWide','neonMoodV','neonMoodBounce','neonMoodShimmy'], video:'./videos/neon-sunja-v2.mp4', pose:'./videos/neon-sunja-v2-pose.json' },
   { id:'neon', num:'04', weekly:true, title:'NEON 챌린지 · 제이블랙 x 리정', sub:'바운스→양팔 V→스윙→펌핑→점프→마무리', bpm:130, moves:['neonWide','neonArmUp','neonSide','neonKick','neonSquat','neonLean'], pose:'./videos/neon-pose.json',
     refTitle:"A2O LITE 「NEON」 원본 참고",
@@ -3061,9 +3061,13 @@ function syncV02Vars(){
 function drawGuide(){
   if(!S.routine) return;
   // 카운트·동작 표시는 캔버스가 숨겨진 「순자만」 모드에서도 항상 갱신
-  var cnt = (Math.floor(S.beatPos + 1e-6) % 8) + 1;
+  // v15 — 영상 오디오를 videoLead(초)만큼 늦춰 보정한 루틴은 카운트·동작 라벨도 그 비트에 맞춘다
+  // (관절 샘플링 vt 는 아래에서 S.beatPos = 영상 시계 그대로 → 0px 싱크 유지)
+  var leadBeats = (S.routine.videoLead) ? (S.routine.videoLead * S.routine.bpm / 60) : 0;
+  var cuePos = S.beatPos - leadBeats; if(cuePos < 0) cuePos = 0;
+  var cnt = (Math.floor(cuePos + 1e-6) % 8) + 1;
   if(cnt !== S.curCount){ S.curCount = cnt; updateCountUI(cnt); }
-  var mi = Math.floor(S.beatPos / BEATS_PER_MOVE) % S.routine.moves.length;
+  var mi = Math.floor(cuePos / BEATS_PER_MOVE) % S.routine.moves.length;
   if(mi !== S.curMoveIdx){ S.curMoveIdx = mi; updateMoveUI(mi); }
   var nxtMi = -1;
   if(cnt >= 7 && S.routine.moves.length > 1) nxtMi = (mi + 1) % S.routine.moves.length;
