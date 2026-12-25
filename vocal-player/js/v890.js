@@ -2319,7 +2319,36 @@
     return n;
   }
 
+  /* v9.38 — 🎼 노래방식 부채꼴 리듬 탭(v938-fan-rhythm.js)이 읽는 스냅샷 — 상태는 건드리지 않는다 */
+  function fanState() {
+    if (!G.open || !G.show) return null;
+    var slots = slotsOf(G.show).map(function (sl) {
+      return {
+        id: sl.pat.id, ko: sl.pat.ko, no: sl.pat.no || 1, idx: sl.idx,
+        notes: ((sl.pat && sl.pat.byBar && sl.pat.byBar[sl.idx]) || []).map(function (it) {
+          return { p: it.pInBar, acc: it.note ? it.note.acc : 0.7, o: it.note ? (it.note.o || 0) : 0 };
+        })
+      };
+    });
+    var nx = nextBeatNotes();
+    return {
+      open: G.open, phase: G.phase, mode: G.mode, id: G.show.id, kind: G.show.kind,
+      title: G.show.title, lv: G.show.lv, bpm: G.show.bpm, spb: G.spb, bars: G.bars,
+      dispBar: G.dispBar, now: nowA(),
+      listenStart: G.listenStart, tapStart: G.tapStart, endTime: G.endTime,
+      countStart: G.countStart, clickStart: G.clickStart,
+      slots: slots,
+      next: nx ? {
+        label: nx.label, inShow: (G.dispBar + 1 < G.bars),
+        notes: (nx.items || []).map(function (it) { return { p: it.pInBar, acc: it.note ? it.note.acc : 0.7, o: it.note ? (it.note.o || 0) : 0 }; })
+      } : null,
+      onsets: G.onsets.map(function (o) { return { bar: o.bar, p: o.p, acc: o.acc, o: o.o, t: o.t, grade: o.grade, d: o.d }; }),
+      guides: G.guides.map(function (g) { return { t: g.t, acc: g.acc }; })
+    };
+  }
+
   window.YH890 = {
+    fan: fanState,
     skip: skipDemo,
     preview: function () { return { hidden: $('#g90Prev') ? $('#g90Prev').hidden : null, label: ($('#g90PrevLb') || {}).textContent || '', skipShown: $('#g90Skip') ? !$('#g90Skip').hidden : null }; },
     open: function (id, opts) {
