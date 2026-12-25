@@ -598,6 +598,7 @@ body.stage-full #stage .pause-veil{ display:none !important; }
 .b-meta{ display:flex; gap:4px; margin-top:3px; flex-wrap:wrap; }
 .b-chip{ font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
 .b-chip.warm{ color:var(--gold-hi); border-color:rgba(216,185,124,.35); background:rgba(216,185,124,.08); }
+.b-chip.sunja{ color:#1a1407; font-weight:800; border-color:transparent; background:linear-gradient(145deg, #f3dcae, #c9a866); box-shadow:0 3px 10px rgba(216,185,124,.28); }
 @media (max-width:335px){ .b-grid{ grid-template-columns:1fr; } }
 
 /* 시간 카드 — 4분(자동 가속) · 5번째(직접 설정) */
@@ -1390,7 +1391,7 @@ var BASIC_CATS = [
 ];
 
 var BASICS = [
-  { id:'b_palm',   cat:'arms',   ico:'🖐️', title:'열린 손바닥', sub:'가사 열기 · 후렴에서 활짝', bpm:72, moves:['palmOpen','palmHold','palmWide','palmLower'], seated:true, wide:true, basics:true, previewT:2.7, tag:'상체 중심' },
+  { id:'b_palm',   cat:'arms',   ico:'🖐️', title:'열린 손바닥', sub:'가사 열기 · 후렴에서 활짝', bpm:72, moves:['palmOpen','palmHold','palmWide','palmLower'], seated:true, wide:true, basics:true, previewT:2.7, tag:'상체 중심', video:'./videos/b-palm-sunja.mp4', pose:'./videos/b-palm-pose.json' },
   { id:'b_heart',  cat:'arms',   ico:'🤲', title:'가슴·앞으로', sub:'진심 전달 · 가슴에서 앞으로', bpm:74, moves:['chestOn','chestHold','reachOut','drawBack'], seated:true, wide:true, basics:true, previewT:3.6, tag:'상체 중심' },
   { id:'b_elbow',  cat:'arms',   ico:'🎵', title:'리듬 다운 바운스', sub:'팔 릴렉스 · 2·4박에 툭', bpm:88, moves:['elbowDown','elbowRight','elbowLeft','elbowRebound'], seated:true, wide:true, basics:true, previewT:1.0, tag:'상체 중심' },
   { id:'b_high',   cat:'arms',   ico:'🙌', title:'하이 포인트', sub:'클라이맥스 · 위로 부드럽게', bpm:78, moves:['highReach','highHold','highBig','highDown'], seated:true, basics:true, previewT:3.4, tag:'상체 중심' },
@@ -2245,7 +2246,7 @@ function basicsCardHTML(r){
       '<span class="b-ctop"><span class="b-ic" aria-hidden="true">' + r.ico + '</span><span class="b-title">' + r.title + '</span>' +
         (r.seated ? '<span class="b-badge">앉아서도 OK</span>' : '') + '</span>' +
       '<span class="b-sub">' + r.sub + '</span>' +
-      '<span class="b-meta"><span class="b-chip">' + r.bpm + ' BPM</span><span class="b-chip warm">' + r.tag + '</span></span>' +
+      '<span class="b-meta"><span class="b-chip">' + r.bpm + ' BPM</span><span class="b-chip warm">' + r.tag + '</span>' + (r.video ? '<span class="b-chip sunja">실사 순자</span>' : '') + '</span>' +
     '</button>' +
     doneBtnHTML(r.id, r.title, true) +
   '</div>';
@@ -3098,7 +3099,7 @@ function drawGuide(){
         ctx.beginPath(); ctx.arc(0, 0, vdh * 0.16, 0, TAU); ctx.fill();
         ctx.restore();
       }
-      drawTrackedFigure(ctx, track, { ox: vox, oy: voy, dw: vdw, dh: vdh }, { mascot: !overlay, overlay: overlay, part: settings.bodyPart02 });
+      drawTrackedFigure(ctx, track, { ox: vox, oy: voy, dw: vdw, dh: vdh }, { mascot: !overlay, overlay: overlay, part: curPart() });
       ctx.restore();
       return;
     }
@@ -3505,7 +3506,19 @@ function startVideo02(r){
     if('preservesPitch' in sunjaVideo) sunjaVideo.preservesPitch = true;
     try{ sunjaVideo.currentTime = 0; }catch(e){}
     // 준비 상태: 첫 프레임만 보여 주고 재생은 플레이 버튼(→ 전체 화면)에서 시작
-    var seekFirst = function(){ try{ if(!S.running) sunjaVideo.currentTime = 0.001; }catch(e){} };
+    var seekFirst = function(){
+      try{
+        if(!S.running){
+          var t0 = 0.001;
+          if(r.basics && r.previewT !== undefined && r.previewT !== null && r.bpm){
+            var dur = (isFinite(sunjaVideo.duration) && sunjaVideo.duration > 0) ? sunjaVideo.duration : 0;
+            t0 = r.previewT * 60 / r.bpm;
+            if(dur > 0) t0 = t0 % dur;
+          }
+          sunjaVideo.currentTime = t0;
+        }
+      }catch(e){}
+    };
     if(sunjaVideo.readyState >= 1) seekFirst();
     else sunjaVideo.addEventListener('loadedmetadata', function once(){ sunjaVideo.removeEventListener('loadedmetadata', once); seekFirst(); });
   }catch(e){}
@@ -3561,7 +3574,7 @@ function startBuiltin(id, durSec){
   var dtag = S.duration === 240 ? ' · 자동 가속' : (S.duration >= 300 ? ' · 정속도' : '');
   if(r.basics){
     var cat = basicCat(r.cat);
-    pracMode.textContent = '무대 기본기 · ' + (cat ? cat.name : '') + (r.seated ? ' · 앉아서도 OK' : '') + ' · ' + durationLabel(S.duration) + dtag;
+    pracMode.textContent = '무대 기본기 · ' + (cat ? cat.name : '') + (r.seated ? ' · 앉아서도 OK' : '') + ' · ' + durationLabel(S.duration) + dtag + (r.video ? ' · 실사 순자 ' + r.bpm + ' BPM' : '');
   } else {
     pracMode.textContent = '쇼츠 댄스 · ' + durationLabel(S.duration) + dtag + (r.video ? ' · 실사 순자 ' + r.bpm + ' BPM' : '') + (r.weekly ? ' · 이번 주 릴스 · ' + r.bpm + ' BPM' : '');
   }
@@ -3637,6 +3650,7 @@ function beginSession(){
   var preCfg = lastDrawnCfg;
   ensureAudio();
   S.running = true; S.paused = false; S.elapsed = 0; S.beatPos = 0; S.nextBeat = 0;
+  if(S.routine && S.routine.basics && video02Active()){ try{ sunjaVideo.currentTime = 0; }catch(e){} }
   if(preCfg) startJumpBlend(preCfg, 280);   // 미리보기 자세 → 첫 동작으로 부드럽게
   S.lastTs = 0; S._progAt = 0;
   var am = autoModeFor(S.duration);
