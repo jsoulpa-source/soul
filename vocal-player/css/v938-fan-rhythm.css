@@ -230,11 +230,9 @@
 #rflPlay.v938-on #rflCountDown,
 #rflPlay.v938-on #rflCountNum{ display:none !important }
 #rflPlay.v938-on .rfl-jline{ display:none }
-/* 아래 톡톡 패드 — 88px → 56px (약 36% 슬림) */
-#rflPlay.v938-on .rfl-pad{ height:56px; margin-top:5px; border-radius:18px; gap:0 }
-#rflPlay.v938-on .rfl-pad > span:not(.rfl-judge){ display:none }
-#rflPlay.v938-on .rfl-pad .rfl-judge{ display:none }
-#rflPlay.v938-on .rfl-retry{ bottom:70px }
+/* 아래 톡톡 패드 — v9.39: 인라인도 중앙 원 하나로 통합(킥·스네어 패드 잔재 숨김) */
+#rflPlay.v938-on .rfl-pad{ display:none !important }
+#rflPlay.v938-on .rfl-retry{ bottom:14px }
 
 .v938-rfl{ position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:stretch;
   padding:6px 4px 0; box-sizing:border-box; overflow:hidden }
@@ -318,6 +316,41 @@
 .v938-rfl-judge.g-miss{ color:#be123c; font-size:18px } .v938-rfl-judge.extra{ color:#be123c; font-size:13px }
 
 /* 좁은 화면(가로 360 이하) */
+
+
+/* ======================================================================
+   v9.39 — 예고 마디 «같은 마디 반복» 배지 · 4·3·2·1 카운트 맨 앞 · GO! 배너 정리
+   ====================================================================== */
+.v938-nextpaper .v938-np-hd em.same,
+.v938-rfl-hd em.same{ background:#0e7490; border-color:#155e75 }
+
+/* v9.39 — 4·3·2·1 카운트가 LP판·부채꼴 가이드 뒤에 가려지던 것:
+   #g90Play > *(position:relative; z-index:1 · id 우선순위)에 밀려 z-index 가 1 이 되던 문제 */
+#g90Play.v938-on > .g90-countpop{ position:absolute; inset:0; z-index:30; pointer-events:none }
+
+/* v9.39 — GO! 배너: 부채꼴 가이드 레이어(z 9)보다 위 + 예고 마디 바로 아래 슬림 알약
+   (예전엔 stage 안 z 1 이라 금빛 부채꼴 선이 토스트 위를 그어 지나갔다) */
+#g90Play.v938-on > .g90-go{
+  position:absolute; left:50%; top:230px; transform:translateX(-50%);
+  flex-direction:row; align-items:center; gap:6px;
+  padding:4px 13px 5px; border-radius:999px; z-index:14;
+  background:#7c1622 !important; border-width:1.5px;
+  box-shadow:0 10px 22px -12px rgba(0,0,0,.95);
+}
+#g90Play.v938-on > .g90-go b{ font-size:15px; line-height:1.15 }
+#g90Play.v938-on > .g90-go span{ font-size:10px }
+#g90Play.v938-on > .g90-go.on{ opacity:1; animation:v938GoPop .34s cubic-bezier(.16,1.6,.4,1) both }
+#g90Play.v938-on > .g90-go.go{
+  background:linear-gradient(145deg,#fff6d6,#fde68a 42%,#f5c34a 74%,#e0a832) !important;
+  color:#20160a; border-color:rgba(255,255,255,.95);
+  box-shadow:0 0 0 3px rgba(8,5,14,.6), 0 0 26px -6px rgba(250,204,21,.9), 0 12px 22px -12px rgba(0,0,0,1);
+}
+@keyframes v938GoPop{
+  0%{ transform:translateX(-50%) scale(.86); opacity:0 }
+  55%{ transform:translateX(-50%) scale(1.05); opacity:1 }
+  100%{ transform:translateX(-50%) scale(1); opacity:1 }
+}
+
 @media (max-width:360px){
   .v938-core{ width:116px; height:116px; margin-left:-58px }
   .v938-core b{ font-size:17px }

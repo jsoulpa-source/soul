@@ -1689,22 +1689,39 @@
     return true;
   }
 
+  /* v9.39 — 두 마디의 음표가 완전히 같은지 (재도전 «같은 리듬 두 마디»처럼 같은 마디가 한 번 더 나오는 경우) */
+  function sameBarNotes(a, b) {
+    if (!a || !b || a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (Math.abs((a[i].pInBar || 0) - (b[i].pInBar || 0)) > 1e-3) return false;
+      var aa = a[i].note ? (a[i].note.acc == null ? 0.7 : a[i].note.acc) : 0.7;
+      var ba = b[i].note ? (b[i].note.acc == null ? 0.7 : b[i].note.acc) : 0.7;
+      if (Math.abs(aa - ba) > 1e-3) return false;
+      if (((a[i].note && a[i].note.o) || 0) !== ((b[i].note && b[i].note.o) || 0)) return false;
+    }
+    return true;
+  }
   function nextBeatNotes() {
     if (!G.show) return null;
     var slots = slotsOf(G.show);
     if (!slots.length) return null;
     var bar = Math.max(0, G.dispBar | 0);
     if (bar + 1 < slots.length) {
-      var sl = slots[bar + 1];
+      var cur = slots[bar], sl = slots[bar + 1];
+      var curItems = (cur.pat && cur.pat.byBar && cur.pat.byBar[cur.idx]) || [];
+      var nxItems = (sl.pat && sl.pat.byBar && sl.pat.byBar[sl.idx]) || [];
+      /* «같은 마디 반복» 은 재도전 «같은 리듬 두 마디»(twoBar)일 때만 — 진짜 2마디 패턴(p14 처럼 두 마디 음표가 같아도)은 「다음 2/2마디」 */
+      var same = !!G.show.twoBar && sameBarNotes(curItems, nxItems);
       return {
-        label: '다음 ' + (bar + 2) + '/' + slots.length + '마디',
-        items: (sl.pat && sl.pat.byBar && sl.pat.byBar[sl.idx]) || []
+        label: '다음 ' + (bar + 2) + '/' + slots.length + '마디' + (same ? ' · 같은 마디 반복' : ''),
+        same: same, inShow: true,
+        items: nxItems
       };
     }
     if (G.mode === 'train' && G.show.kind === 'pattern') {
       var nx = nextPattern();
       if (nx && nx.byBar && nx.byBar[0]) {
-        return { label: '다음 리듬 · ' + (nx.ko || ''), items: nx.byBar[0] };
+        return { label: '다음 리듬 · ' + (nx.ko || ''), items: nx.byBar[0], nextPat: true };
       }
     }
     return null;
@@ -2181,6 +2198,9 @@
     if (!nx) { back(); return; }
     var show = showFromPat(nx, G.show ? G.show.bpm : null);
     G.show = show;
+    /* v9.39 — «다음 리듬»을 눌러도 시작 시도가 G.baseShow(원래 패턴)로 되돌려버려
+       예고 마디가 약속한 다음 리듬이 영영 안 나오던 버그. 새 패턴을 기준으로 갈아 끼운다. */
+    G.baseShow = show;
     paintHead();
     pickDisc();
     startAttempt(false);
@@ -2190,6 +2210,10 @@
      7. 입력
      ====================================================================== */
   function tapNow(ev) {
+    /* v9.39 — 같은 터치가 pointerdown→ click(또는 키보드 중복)으로 두 번 들어와도 한 번만 판정 */
+    var pn = (window.performance && performance.now) ? performance.now() : Date.now();
+    if (G.tapStamp && pn - G.tapStamp < 45) return;
+    G.tapStamp = pn;
     /* v8.91 — 손가락이 닿은 '그 순간'의 오디오 시계를 먼저 찍는다 (터치 지연 보정) */
     var tStamp = A.ctx ? A.ctx.currentTime : 0;
     try { if (A.ctx && A.ctx.state !== 'running') unlockAudio(); } catch (e) { /* noop */ }
@@ -2276,6 +2300,19 @@
         e.preventDefault(); tapNow(e);
       }, { passive: false });
     }
+    /* v9.39 — 정현호 님: 「LP판 말고 화면 아무 데나 눌러도 되게 해 줘」
+       따라 치기(phase=tap) 중에는 상단 제어 버튼·시트·결과 카드·GO 배너만 빼고 화면 어디를 눌러도
+       LP 중앙 착지 탭과 똑같이 판정한다 (LP 자체는 위의 LP 핸들러가 받는다). */
+    root.addEventListener('pointerdown', function (e) {
+      if (e.button != null && e.button !== 0) return;
+      if (!G.open || G.phase !== 'tap') return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#g90LP')) return;
+      if (t.closest('button, a, input, select, textarea, [data-g90], #g90Genres, #g90Res, #g90CountPop, #g90Go')) return;
+      e.preventDefault();
+      tapNow(e);
+    }, { passive: false });
     document.addEventListener('keydown', function (e) {
       if (!G.open) return;
       if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); tapNow(e); }
@@ -2339,7 +2376,8 @@
       countStart: G.countStart, clickStart: G.clickStart,
       slots: slots,
       next: nx ? {
-        label: nx.label, inShow: (G.dispBar + 1 < G.bars),
+        label: nx.label, inShow: (nx.inShow != null ? nx.inShow : (G.dispBar + 1 < G.bars)),
+        same: !!nx.same, nextPat: !!nx.nextPat,
         notes: (nx.items || []).map(function (it) { return { p: it.pInBar, acc: it.note ? it.note.acc : 0.7, o: it.note ? (it.note.o || 0) : 0 }; })
       } : null,
       onsets: G.onsets.map(function (o) { return { bar: o.bar, p: o.p, acc: o.acc, o: o.o, t: o.t, grade: o.grade, d: o.d }; }),

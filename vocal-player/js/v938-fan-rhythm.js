@@ -269,6 +269,10 @@
     var jd = mk('div', 'v938-judge'); jd.id = 'v938G90Judge';
     layer.appendChild(jd);
     host.appendChild(layer);
+    /* v9.39 — GO! 배너를 부채꼴 레이어보다 위(호스트 직속)로 올려 가이드 선·LP 에 가리지 않게 */
+    var goEl = document.getElementById('g90Go');
+    if (goEl && goEl.parentNode !== host) host.appendChild(goEl);
+    G.goEl = goEl || null;
     G.layer = layer; G.svg = svg; G.beadsG = beadsG; G.anchorsG = anchorsG;
     G.targetEl = target; G.pulseEl = pulse; G.judgeEl = jd; G.built = true;
     /* 기존 판정 배지(#g90Judge)가 show 될 때 → 가운데 큰 판정 + 원 파동 */
@@ -302,19 +306,30 @@
     var np = G.nextPaper; if (!np) return;
     var lb = document.getElementById('v938NextLb'), badge = document.getElementById('v938NextBadge'), staffBox = document.getElementById('v938NextStaff');
     var next = st.next;
-    var notes = null, label = '', last = false;
+    var notes = null, label = '', badgeTx = '다음', last = false, same = false;
     if (next && next.notes && next.notes.length) {
       notes = next.notes; label = next.label || '';
-      last = !next.inShow;
+      same = !!next.same;
+      /* v9.39 — 진짜 «다음»(다음 마디 · 다음 리듬 · 같은 마디 반복)이면 「마지막 마디」 배지를 달지 않는다.
+         실제로 그 다음에 울릴 마디의 음표(위치·개수 그대로)를 그린다. */
+      badgeTx = same ? '같은 마디 반복' : '다음';
+      last = false;
     } else if (st.slots && st.slots[st.dispBar]) {
-      notes = st.slots[st.dispBar].notes; label = '마지막 마디'; last = true;
+      /* v9.39 — 다음 마디·다음 리듬이 정해져 있지 않은 마지막 마디: 가짜 음표 대신 지금 마디의
+         실제 음표를 그대로 보여 준다. 한 마디짜리 리듬은 다시 하면 «같은 마디»가 한 번 더 나온다. */
+      notes = st.slots[st.dispBar].notes;
+      var oneBar = (st.bars || 1) <= 1;
+      same = oneBar;
+      label = oneBar ? '같은 마디 반복' : '마지막 마디';
+      badgeTx = same ? '같은 마디 반복' : '마지막 마디';
+      last = true;
     }
     np.classList.toggle('dim', last);
-    var key = (notes ? notes.map(function (n) { return n.p + ':' + (n.acc || 0); }).join(',') : '') + '|' + label + '|' + last;
+    var key = (notes ? notes.map(function (n) { return n.p + ':' + (n.acc || 0); }).join(',') : '') + '|' + label + '|' + badgeTx + '|' + last;
     if (key !== G.nextKey) {
       G.nextKey = key;
       if (lb) lb.textContent = label;
-      if (badge) { badge.textContent = last ? '마지막 마디' : '다음'; badge.className = last ? 'last' : ''; }
+      if (badge) { badge.textContent = badgeTx; badge.className = badgeTx === '마지막 마디' ? 'last' : (same ? 'same' : ''); }
       if (staffBox) {
         staffBox.innerHTML = '';
         if (notes && notes.length) {
@@ -374,6 +389,14 @@
     G.pulseEl.setAttribute('cx', cx.toFixed(1)); G.pulseEl.setAttribute('cy', cy.toFixed(1)); G.pulseEl.setAttribute('r', (lpRad * 0.86).toFixed(1));
     /* 판정 글씨 위치: 원 중심 위쪽 */
     G.judgeEl.style.left = cx + 'px'; G.judgeEl.style.top = (cy - tr - 30) + 'px';
+    /* v9.39 — GO! 배너 자리: 예고 마디 카드 바로 아래 (부채꼴 선·중앙 원 착지와 겹치지 않게) */
+    if (G.goEl) {
+      var npEl = G.nextPaper || document.getElementById('v938NextPaper');
+      if (npEl) {
+        var npR = npEl.getBoundingClientRect();
+        if (npR.height) G.goEl.style.top = Math.round(npR.bottom - hostR.top + 6) + 'px';
+      }
+    }
 
     var phase = st.phase, spb = st.spb, now = st.now;
     var bars = st.bars, bar = clamp(st.dispBar | 0, 0, Math.max(0, bars - 1));
@@ -647,9 +670,18 @@
       nbox.appendChild(nvb.svg);
       R.svgNext = nvb.svg; R.vbNext = nvb;
       var nnm = document.getElementById('v938RflNextNm');
-      if (nnm) nnm.textContent = lastBar ? ('마무리 · ' + (nsDef.ko || '')) : ((ns + 1) + '/' + n + ' · ' + (nsDef.ko || ''));
       var nbd = document.getElementById('v938RflNextBadge');
-      if (nbd) { nbd.textContent = lastBar ? '마지막 마디' : '다음'; nbd.className = lastBar ? 'last' : ''; }
+      if (n === 1) {
+        /* v9.39 — 한 마디짜리 반복: 다음에 울릴 것은 «같은 마디» */
+        if (nnm) nnm.textContent = '같은 마디 반복 · ' + (nsDef.ko || '');
+        if (nbd) { nbd.textContent = '같은 마디 반복'; nbd.className = 'same'; }
+      } else if (lastBar) {
+        if (nnm) nnm.textContent = '처음 마디로 · ' + (nsDef.ko || '');
+        if (nbd) { nbd.textContent = '처음으로'; nbd.className = 'last'; }
+      } else {
+        if (nnm) nnm.textContent = (ns + 1) + '/' + n + ' · ' + (nsDef.ko || '');
+        if (nbd) { nbd.textContent = '다음'; nbd.className = ''; }
+      }
     }
 
     /* ---- 기준 시각 (bar 단위) ---- */
