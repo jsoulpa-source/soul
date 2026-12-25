@@ -378,6 +378,16 @@
     var phase = st.phase, spb = st.spb, now = st.now;
     var bars = st.bars, bar = clamp(st.dispBar | 0, 0, Math.max(0, bars - 1));
     if (phase === 'count') bar = 0;
+    /* v9.38 — 마디 전환 플래시 (예고 마디 → 지금 마디 자동 승격) */
+    if (G.bar >= 0 && G.bar !== bar && (phase === 'listen' || phase === 'tap')) {
+      var fp = document.getElementById('g90Paper'), fn = document.getElementById('v938NextPaper');
+      [fp, fn].forEach(function (el) {
+        if (!el) return;
+        el.classList.remove('v938-flash'); void el.offsetWidth; el.classList.add('v938-flash');
+        setTimeout(function () { el.classList.remove('v938-flash'); }, 560);
+      });
+    }
+    G.bar = bar;
     var slots = st.slots || [];
     var slot = slots[bar]; if (!slot) return;
 
