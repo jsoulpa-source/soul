@@ -11,7 +11,7 @@
 <!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v9.37-2026-12-25-chord-flow-odd">
+<meta name="build" content="v9.38-2026-12-25-fan-rhythm-genre-quiz">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <!-- v9.29 — 첫 페인트: 홈과 같은 미드나잇 인디고(#151029) 단색.
@@ -9271,6 +9271,14 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
     <div class="rt-ttl"><b>🥁 리듬 연습</b><span>장르별 3단계 코스</span></div>
     <button class="rt-pill" id="rtVocalBtn" type="button">🎵 플레이어</button>
   </div>
+
+  <!-- v9.38 — 🎧 듣고 맞히는 리듬 장르 퀴즈 강조 배너 (6장르 · 귀에 1초 음색 분리) -->
+  <button class="v938-gq-hero" id="v938GqHero" type="button" aria-label="듣고 맞히는 리듬 장르 퀴즈 열기">
+    <span class="em" aria-hidden="true">🎧</span>
+    <span class="tx"><b>듣고 맞히는 리듬 장르 퀴즈</b><span>6장르 · 귀에 1초 — 소리만 듣고 장르 맞히기 (2마디 풀비트)</span></span>
+    <span class="go">시작 →</span>
+    <em class="badge">NEW</em>
+  </button>
 
   <div class="rt-book" id="rtHub">
     <div class="rt-pg on" id="rtP1" data-pg="1">
@@ -26720,25 +26728,30 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       return shuffled(out, rnd);
     }
     if (axis === 'rhythm') {
-      /* v8.79 — 데일리 리듬 7문제 풀코스 (훈련소 페이지로 나가지 않는다)
-           ① 장르1 듣기(풀비트) → ② 그 리듬 따라치기(2테이크)
-           ③ 장르2 듣기(풀비트) → ④ 그 리듬 따라치기(2테이크)
-           ⑤⑥⑦ 랩 박자 훈련소 패턴 3개 — 데일리 화면 안에서 그대로 치고 넘어간다 */
+      /* v9.38 — 🎧 듣고 맞히는 장르 퀴즈 비중 확대 (정현호 님: “이게 무슨 리듬이에요 퀴즈를 더 많이”)
+           아침 7문제 = 장르 듣기 4문제(서로 다른 4장르) + 그 리듬 따라치기 2문제 + 랩 패턴 1문제.
+           이전(v8.79~v9.37)은 장르 2 · 따라치기 2 · 랩 패턴 3이었다. */
       var two = rhyTwoGenres(lv, rnd);
       var g1 = buildRhythmQ('genre', lv, rnd, { genreId: two[0] });
       var t1 = buildRhythmQ('tap', lv, rnd, { pat: g1.pat });
       var g2 = buildRhythmQ('genre', lv, rnd, { genreId: two[1] });
       var t2 = buildRhythmQ('tap', lv, rnd, { pat: g2.pat });
       t1.takes = 2; t2.takes = 2;
-      out.push(g1, t1, g2, t2);
+      /* 장르 3·4번째 — 앞의 두 장르를 뺀 나머지 6장르 중에서 (레벨과 무관하게 귀를 넓힌다) */
+      var usedG = {}; usedG[two[0]] = 1; usedG[two[1]] = 1;
+      var restG = shuffled(RHY_PACKS.filter(function (gg) { return !usedG[gg.id]; }).map(function (gg) { return gg.id; }), rnd);
+      var g3 = buildRhythmQ('genre', lv, rnd, { genreId: restG[0] || two[0] });
+      var g4 = buildRhythmQ('genre', lv, rnd, { genreId: restG[1] || two[1] });
+      out.push(g1, t1, g2, t2, g3, g4);
       var used = {}, rapN = 0, guard = 0;
-      while (rapN < 3 && guard++ < 10) {
+      while (rapN < 1 && guard++ < 10) {
         var rq = buildRapTapQ(lv, rnd, used);
         if (!rq) break;
         used[rq.rapId] = 1; rapN++;
         out.push(rq);
       }
-      while (out.length < 7) out.push(buildRhythmQ('tap', lv, rnd, { pat: (out.length % 2 ? g2.pat : g1.pat) }));
+      var extraG = [g3, g4, g1, g2]; var egN = 0;
+      while (out.length < 7) out.push(buildRhythmQ('genre', lv, rnd, { genreId: (extraG[egN++ % extraG.length] || g1).pat.genre.id }));
       return out.slice(0, 7);
     }
     if (axis === 'voice') {
@@ -27190,7 +27203,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }).join('');
     var paras = T.paras.map(function (p) { return '<p class="th-p">' + p + '</p>'; }).join('');
     var nowLv = axisLv(id);
-    var rhyNote = (id === 'rhythm') ? '<div class="th-eg wq-tip">🥁 <b>오늘 리듬 5분 코스</b> — 장르 두 개를 듣고 맞힌 뒤(듣기는 하이햇 빼고 킥·스네어만), 같은 리듬을 킥·스네어로 찍어요. 마지막 한 문제는 훈련소 응용 패턴이에요.</div>' : '';
+    var rhyNote = (id === 'rhythm') ? '<div class="th-eg wq-tip">🥁 <b>오늘 리듬 5분 코스</b> — 장르 네 개를 듣고 맞힌 뒤(듣기는 풀비트), 그 리듬을 킥·스네어로 찍어요. 마지막 한 문제는 훈련소 응용 패턴이에요.</div>' : '';
     var lvNote = (id === 'pitch') ? '<div class="th-eg wq-tip">🎯 오늘 음정 Lv.' + nowLv + ' ' + lvName(id, nowLv) + ' — ' +
       (nowLv <= 1 ? '한 음을 듣고 같은 높이로 내는 연습만 나와요.'
         : (nowLv === 2 ? '한 음 위주, 마지막 한 문제만 쉬운 2음 멜로디예요.'
@@ -31499,9 +31512,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   function v885PadClose() { var b = $('#v885Pad'); if (b) b.hidden = true; v885Stop(); }
 
-  /* ---------------- ④ 리듬 · 7문제 고정 ---------------- */
-  /* 1~4번: 장르 듣기 → 그 리듬 찍기 (2세트)
-     5~7번: 랩 박자 훈련소 패턴 3개 (크림 악보 · 톡톡 화면 그대로, 페이지 이동 없음) */
+  /* ---------------- ④ 리듬 · 7문제 고정 (v9.38 — 장르 듣기 4 + 따라치기 2 + 랩 1) ---------------- */
+  /* v9.38 — 정현호 님: “이게 무슨 리듬이에요 퀴즈를 더 많이”
+     1·3·5·6번: 서로 다른 6장르 중 4장르 듣고 맞히기 (v9.36 음색·스윙 그대로)
+     2·4번: 그 리듬을 킥·스네어로 따라 치기 (2테이크)
+     7번: 랩 박자 훈련소 패턴 1개 (크림 악보 · 톡톡 화면 그대로, 페이지 이동 없음) */
   function v885RhythmSession(lv) {
     var rnd = mulberry32(seedOf(todayKey() + '|rhythm|' + lv));
     var two = rhyTwoGenres(lv, rnd);
@@ -31511,9 +31526,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var t2 = buildRhythmQ('tap', lv, rnd, { pat: g2.pat });
     t1.takes = 2; t2.takes = 2;
     g1.__slot = 'G1'; t1.__slot = 'T1'; g2.__slot = 'G2'; t2.__slot = 'T2';
-    var out = [g1, t1, g2, t2];
+    /* v9.38 — 장르 3·4번째: 앞 두 장르를 뺀 나머지 6장르에서 (매일 같은 날 = 같은 순서) */
+    var usedG = {}; usedG[two[0]] = 1; usedG[two[1]] = 1;
+    var restG = shuffled(RHY_PACKS.filter(function (gg) { return !usedG[gg.id]; }).map(function (gg) { return gg.id; }), rnd);
+    var g3 = buildRhythmQ('genre', lv, rnd, { genreId: restG[0] || two[0] });
+    var g4 = buildRhythmQ('genre', lv, rnd, { genreId: restG[1] || two[1] });
+    g3.__slot = 'G3'; g4.__slot = 'G4';
+    var out = [g1, t1, g2, t2, g3, g4];
     var used = {}, n = 0, guard = 0;
-    while (n < 3 && guard++ < 12) {
+    while (n < 1 && guard++ < 12) {
       var rq = buildRapTapQ(lv, rnd, used);
       if (!rq) break;
       used[rq.rapId] = 1; n++;
@@ -31521,10 +31542,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       rq.__slot = 'R' + n;
       out.push(rq);
     }
-    /* 훈련소 데이터를 못 읽는 예외 상황에서만 자리를 채운다 (정상이면 5~7번은 늘 훈련소 패턴) */
+    /* 훈련소 데이터를 못 읽는 예외 상황에서만 자리를 채운다 (정상이면 7번은 늘 훈련소 패턴) */
+    var fill = [g3, g4, g1, g2];
     while (out.length < 7) {
-      var fq = buildRhythmQ('tap', lv, rnd, { pat: (out.length % 2 ? t2.pat : t1.pat) });
-      fq.__slot = 'T' + out.length;
+      var fq = buildRhythmQ('genre', lv, rnd, { genreId: (fill[out.length % fill.length] || g1).pat.genre.id });
+      fq.__slot = 'G' + out.length;
       out.push(fq);
     }
     return out.slice(0, 7);
@@ -31543,7 +31565,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       var placed = 0;
       revs.forEach(function (rq) {
         if (placed >= 3) return;
-        var want = (rq.type === 'genre') ? ['G1', 'G2'] : ['T1', 'T2'];
+        var want = (rq.type === 'genre') ? ['G1', 'G2', 'G3', 'G4'] : ['T1', 'T2'];
         for (var i = 0; i < slots.length; i++) {
           var s = slots[i];
           if (!s || s.__rev) continue;
@@ -32495,9 +32517,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   theoryFor = function (id) {
     var h = _v885TheoryFor(id);
     if (id === 'rhythm') {
-      h = h.replace(/🥁 <b>오늘 리듬 5분 코스<\/b>[^<]*(<b>[^<]*<\/b>)?[^<]*/, '🥁 <b>오늘 리듬 7문제</b> — 1·3번 장르 듣기 → 2·4번 그 리듬 킥·스네어로 찍기 → 5~7번 랩 박자 훈련소 패턴');
+      h = h.replace(/🥁 <b>오늘 리듬 5분 코스<\/b>[^<]*(<b>[^<]*<\/b>)?[^<]*/, '🥁 <b>오늘 리듬 7문제</b> — 1·3·5·6번 장르 듣기 → 2·4번 그 리듬 킥·스네어로 찍기 → 7번 랩 박자 훈련소 패턴');
       h = h.replace(/듣기는 하이햇 빼고 킥·스네어만/g, '듣기는 하이햇 포함 풀비트');
-      h = h.replace(/마지막 한 문제는 훈련소 응용 패턴이에요/g, '마지막 세 문제는 훈련소 패턴 그대로예요');
+      h = h.replace(/마지막 한 문제는 훈련소 응용 패턴이에요/g, '마지막 한 문제는 훈련소 패턴 그대로예요');
     }
     return h;
   };
@@ -32800,6 +32822,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   /* ------------------------------------------------------------------ 검증용 */
   try { migrateLog(); } catch (e) { /* noop */ }
+
+  /* v9.38 — 🎧 듣고 맞히는 리듬 장르 퀴즈(v938-fan-rhythm.js)용 — 6장르 그루브 2마디 듣기 (v9.36 음색·스윙 그대로) */
+  window.YH938Rhy = {
+    packs: RHY_PACKS.map(function (p) { return { id: p.id, name: p.name, lv: p.lv, bpm: p.bpm, tip: p.tip, d: p.d }; }),
+    play: function (id, bars) {
+      var g = rhyPackById(id);
+      patPlay({ pat: { genre: g, bpm: g.bpm, k: g.k.slice(), s: g.s.slice(), h: g.h.slice() } }, 'all', bars || 2);
+      return true;
+    },
+    stop: function () { try { patStop(); } catch (e) { /* noop */ } }
+  };
 
   window.__DLV9 = {
     state: function () {
@@ -38315,6 +38348,27 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   window.VP.rap = {
     open: openRap,
     close: closeRap,
+    /* v9.38 — 🎼 노래방식 부채꼴 리듬 탭(v938-fan-rhythm.js)이 읽는 스냅샷 · 중앙 원 탭 전달 */
+    fan: function () {
+      if (!S.show) return null;
+      var bs = E.barSec(), cyc = S.cycle;
+      return {
+        playing: S.playing, view: curView(), phase: S.phase, now: E.nowBar(), barSec: bs, bpm: E.bpm,
+        callStart: cyc ? cyc.callStart : 0, respStart: cyc ? cyc.respStart : 0, endBar: cyc ? cyc.endBar : 0,
+        n: S.show.slots.length, slotIdx: S.slotIdx, retries: S.retries || 0,
+        slots: S.show.slots.map(function (sl) {
+          return { id: sl.pat.id, ko: sl.pat.ko, no: sl.pat.no || 1, idx: sl.idx,
+            notes: (sl.pat.byBar[sl.idx] || []).map(function (it) {
+              return { p: it.pInBar, acc: it.note ? it.note.acc : 0.7, o: it.note ? (it.note.o || 0) : 0 };
+            }) };
+        }),
+        targets: cyc ? E.targetsFor(cyc).map(function (tg) {
+          return { slot: tg.slot, noteIdx: tg.noteIdx, pInBar: tg.pInBar, tb: (tg.t - E.t0) / bs,
+            grade: tg.grade, d: tg.d, acc: tg.acc };
+        }) : []
+      };
+    },
+    tapAt: function (x, y, ev) { tap(x, y, ev); },
     home: function () { stopAll(); renderHome(); showView('home'); },
     test: openTest,
     stage: function (n2) { var k = clamp(n2 | 0, 1, P.length); if (P[k - 1]) openPattern(P[k - 1].id); },
@@ -46031,7 +46085,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <script src="js/v889.js?v=928a"></script>
 <!-- v8.90 — 💿 랩 박자 훈련소 «그래피티 LP» (신문지 악보 · 회전 LP·바늘 · 음표 밑 마커 · 2연속 성공 · 비트 ON/OFF · 스크래치 타격음) -->
 <link rel="stylesheet" href="css/v890.css?v=890c">
-<script src="js/v890.js?v=933a"></script><!-- v8.99 — 🎶 94개 리듬 악보 «두툼 손그림 코믹» 음표·쉼표 (민정 님 승인 v2 시안 · notes.py 파라메트릭 생성기 이식) -->
+<script src="js/v890.js?v=938a"></script><!-- v8.99 — 🎶 94개 리듬 악보 «두툼 손그림 코믹» 음표·쉼표 (민정 님 승인 v2 시안 · notes.py 파라메트릭 생성기 이식) -->
 <!-- v8.91 — 🎤 리듬 완료 에이스 «Nailed the pocket!» 풀 화면 엔딩(「오늘도 끝!」음성·폭죽은 리듬에서 제외) · 🥁 LP 회전 눈금선 ON/OFF · 📚 데일리 상단 중복 줄 제거·무대 확대 · 🎥 카메라 「가까이·무대 전체」만 · 🎛️ 자유 연습실 「랩 박자→박자」 -->
 <link rel="stylesheet" href="css/v891.css?v=895a">
 <script src="js/v891.js?v=907"></script>
@@ -46355,6 +46409,9 @@ html[data-grf="1"] #quickPlayer::after{display:none !important}
 <!-- v9.37 — 🎯 흐름 속 오답 찾기: 4코드 진행(8가지 조성) 위 대선율 보기 4개 중 반음이 부딪히는 오답 1개 찾기 · 해설·비교 듣기 · 입구(화음 이론 카드 아래·화음 및 기교 탭 아래) -->
 <link rel="stylesheet" href="css/v937-flow.css?v=937a">
 <script src="js/v937-flow.js?v=937a" defer></script>
+<!-- v9.38 — 🥁 노래방식 2줄 예고 악보 + 부채꼴 가이드 선 → 중앙 원 착지 탭 · 🎧 듣고 맞히는 리듬 장르 퀴즈 강조 -->
+<link rel="stylesheet" href="css/v938-fan-rhythm.css?v=938a">
+<script src="js/v938-fan-rhythm.js?v=938a" defer></script>
 <script id="v925js">
 /* =========================================================================
    v9.25 · 첫 화면 단순화 + 🦭 캐릭터 하나로 통일

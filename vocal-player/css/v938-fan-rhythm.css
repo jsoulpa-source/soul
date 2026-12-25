@@ -1,0 +1,325 @@
+/* =========================================================================
+   연호 스튜디오 v9.38 — 🥁 노래방식 2줄 예고 악보 + 부채꼴 가이드 선 → 중앙 원 착지 탭
+   -------------------------------------------------------------------------
+   · 정현호 님 손그림(vid_31168 f_05·f_06) 그대로:
+     위 오선지에 음표가 먼저 제시되고 → 음표 머리에서 부채꼴 직선 궤도가
+     아래 큰 원의 정중앙으로 뻗고 → 빛 구슬이 그 직선을 타고 내려와
+     중앙에 딱 닿는 순간(= targetTime)을 누른다.
+   · 노래방 2줄 예고: 「지금 마디」 아래에 「예고 마디(다음 마디)」가
+     늘 반투명 서브 톤으로 떠 있다 → 2·3마디 연속에서도 첫 박을 놓치지 않는다.
+   · 아래 턴테이블(LP)·톡톡 패드는 30~35% 슬림하게.
+   · 기존 탭·오디오·채점·AudioContext 타이밍 엔진은 그대로 두고 시각만 감싼다.
+   ========================================================================= */
+
+/* ======================================================================
+   1. 리듬 탭 상단 — 🎧 듣고 맞히는 리듬 장르 퀴즈 강조 배너 (v9.38)
+   ====================================================================== */
+.v938-gq-hero{
+  position:relative; display:flex; align-items:center; gap:10px;
+  width:calc(100% - 24px); max-width:736px; margin:2px auto 8px; flex:none;
+  text-align:left; padding:10px 12px; border-radius:18px; cursor:pointer;
+  color:#fff; font-family:inherit;
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(253,230,138,.28), rgba(253,230,138,0) 58%),
+    linear-gradient(135deg,#3b1d7a 0%,#5b21b6 52%,#7c3aed 100%);
+  border:1.5px solid #fde68a;
+  box-shadow:0 14px 28px -18px rgba(76,29,149,.95), inset 0 1px 0 rgba(255,255,255,.22);
+  -webkit-tap-highlight-color:transparent;
+}
+.v938-gq-hero:active{transform:scale(.985)}
+.v938-gq-hero .em{
+  flex:none; width:44px; height:44px; border-radius:15px; display:grid; place-items:center;
+  font-size:23px; background:rgba(253,230,138,.16); border:1px solid rgba(253,230,138,.55)}
+.v938-gq-hero .tx{flex:1; min-width:0}
+.v938-gq-hero .tx b{display:block; font-size:14px; font-weight:900; letter-spacing:-.03em; color:#fff}
+.v938-gq-hero .tx span{display:block; margin-top:2px; font-size:10px; font-weight:800; color:#e9d5ff; line-height:1.35; word-break:keep-all}
+.v938-gq-hero .go{
+  flex:none; font-size:11.5px; font-weight:900; color:#3d2a00; background:linear-gradient(120deg,#fde68a,#fbbf24);
+  border-radius:999px; padding:7px 11px; white-space:nowrap}
+.v938-gq-hero .badge{
+  position:absolute; left:56px; top:-7px; font-style:normal; font-size:7.5px; font-weight:900; letter-spacing:.08em;
+  color:#3d2a00; background:#fde68a; border-radius:999px; padding:2px 6px; border:1px solid #b45309}
+
+/* ======================================================================
+   2. 🎧 듣고 맞히는 리듬 장르 퀴즈 (v9.38) — 전체 화면 시트
+   ====================================================================== */
+.v938-gq{position:fixed; inset:0; z-index:9390; display:flex; align-items:stretch; justify-content:center;
+  background:rgba(8,5,16,.72); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); padding:0}
+.v938-gq[hidden]{display:none !important}
+.v938-gq-card{position:relative; width:100%; max-width:520px; display:flex; flex-direction:column; overflow:hidden;
+  background:linear-gradient(180deg,#150c2b 0%,#0e0820 55%,#0a0616 100%); color:#fff}
+.v938-gq-top{flex:none; display:flex; align-items:center; gap:8px; padding:calc(10px + env(safe-area-inset-top)) 12px 8px}
+.v938-gq-top .x{flex:none; width:34px; height:34px; border-radius:11px; border:1px solid rgba(255,255,255,.24);
+  background:rgba(18,12,26,.66); color:#fff; font-size:14px; font-weight:900}
+.v938-gq-top b{flex:1; min-width:0; font-size:13px; font-weight:900; letter-spacing:-.02em; color:#fde68a;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.v938-gq-top .pg{flex:none; font-size:10.5px; font-weight:900; color:#e9d5ff; background:rgba(124,58,237,.32);
+  border:1px solid rgba(167,139,250,.5); border-radius:999px; padding:4px 9px; white-space:nowrap}
+.v938-gq-body{flex:1; min-height:0; overflow-y:auto; padding:6px 12px calc(14px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:10px}
+
+.v938-gq-intro{padding:10px 2px 4px; text-align:center}
+.v938-gq-intro .k{display:inline-block; font-size:9.5px; font-weight:900; letter-spacing:.12em; color:#c4b5fd}
+.v938-gq-intro h2{margin:6px 0 0; font-size:21px; font-weight:900; letter-spacing:-.03em; line-height:1.25}
+.v938-gq-intro p{margin:8px auto 0; max-width:320px; font-size:11.5px; font-weight:700; color:#c9bde6; line-height:1.55; word-break:keep-all}
+.v938-gq-genres{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px}
+.v938-gq-genres span{padding:8px 4px; border-radius:12px; font-size:10px; font-weight:900; color:#fef3c7;
+  background:rgba(253,230,138,.08); border:1px solid rgba(253,230,138,.28)}
+.v938-gq-acts{display:grid; gap:8px; margin-top:14px}
+.v938-gq-acts button{height:48px; border-radius:14px; border:0; font-family:inherit; font-size:13.5px; font-weight:900; letter-spacing:-.02em}
+.v938-gq-acts .big{background:linear-gradient(120deg,#fde68a,#f59e0b); color:#3d2a00; box-shadow:0 12px 24px -14px rgba(250,204,21,.9)}
+.v938-gq-acts .sub{background:rgba(255,255,255,.08); color:#e9d5ff; border:1px solid rgba(255,255,255,.18)}
+.v938-gq-acts button:active{transform:scale(.985)}
+
+.v938-gq-q{padding:8px 2px 0; text-align:center}
+.v938-gq-q .kick{display:inline-flex; align-items:center; gap:5px; font-size:9.5px; font-weight:900; letter-spacing:.08em; color:#fca5a5}
+.v938-gq-q h2{margin:6px 0 0; font-size:19px; font-weight:900; letter-spacing:-.03em; line-height:1.3}
+.v938-gq-q small{display:block; margin-top:4px; font-size:10.5px; font-weight:700; color:#b9aecb}
+.v938-gq-listen{margin-top:12px; display:flex; align-items:center; justify-content:center; gap:8px}
+.v938-gq-play{display:inline-flex; align-items:center; gap:7px; height:56px; padding:0 22px; border-radius:18px; border:0;
+  font-family:inherit; font-size:14.5px; font-weight:900; letter-spacing:-.02em; color:#3d2a00;
+  background:linear-gradient(120deg,#fde68a,#fbbf24 60%,#f59e0b); box-shadow:0 14px 26px -16px rgba(250,204,21,.95)}
+.v938-gq-play.on{background:linear-gradient(120deg,#86efac,#22c55e); color:#04301a}
+.v938-gq-play:active{transform:scale(.98)}
+.v938-gq-wave{display:flex; align-items:flex-end; gap:3px; height:22px}
+.v938-gq-wave i{display:block; width:3.5px; height:6px; border-radius:2px; background:rgba(253,230,138,.4)}
+.v938-gq-wave.on i{animation:v938Wave .7s ease-in-out infinite}
+.v938-gq-wave.on i:nth-child(2){animation-delay:.1s}.v938-gq-wave.on i:nth-child(3){animation-delay:.2s}
+.v938-gq-wave.on i:nth-child(4){animation-delay:.3s}.v938-gq-wave.on i:nth-child(5){animation-delay:.15s}
+@keyframes v938Wave{0%,100%{height:6px} 50%{height:20px}}
+.v938-gq-opts{display:grid; gap:7px; margin-top:12px}
+.v938-gq-opt{display:flex; align-items:center; gap:8px; width:100%; text-align:left; min-height:46px; padding:8px 12px;
+  border-radius:13px; font-family:inherit; font-size:13px; font-weight:900; letter-spacing:-.02em; color:#f4f0ff;
+  background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.16)}
+.v938-gq-opt .no{flex:none; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:10px;
+  color:#3d2a00; background:#fde68a; font-weight:900}
+.v938-gq-opt:active{transform:scale(.99)}
+.v938-gq-opt.ok{background:rgba(34,197,94,.22); border-color:#4ade80; color:#dcfce7}
+.v938-gq-opt.ok .no{background:#4ade80; color:#04301a}
+.v938-gq-opt.no{background:rgba(244,63,94,.2); border-color:#fb7185; color:#fecdd3}
+.v938-gq-opt.no .no{background:#fb7185; color:#3d0a12}
+.v938-gq-opt[disabled]{opacity:.9}
+.v938-gq-fb{margin-top:4px; padding:10px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.05); font-size:11.5px; font-weight:800; line-height:1.55; color:#e9e2f7; word-break:keep-all}
+.v938-gq-fb b{color:#fde68a}
+.v938-gq-fb .ok{color:#86efac}
+.v938-gq-fb .no{color:#fda4af}
+.v938-gq-fb small{display:block; margin-top:5px; font-size:10.5px; font-weight:700; color:#b9aecb}
+.v938-gq-next{margin-top:6px; height:46px; border-radius:14px; border:0; font-family:inherit; font-size:13px; font-weight:900;
+  color:#fff; background:linear-gradient(120deg,#a855f7,#7c3aed)}
+.v938-gq-next:active{transform:scale(.985)}
+.v938-gq-score{margin-top:8px; text-align:center}
+.v938-gq-score .ring{display:inline-grid; place-items:center; width:104px; height:104px; border-radius:50%;
+  background:radial-gradient(circle at 34% 26%, rgba(253,230,138,.3), rgba(253,230,138,.04) 64%), #150c2b;
+  border:2px solid #fde68a; font-size:32px; font-weight:900; color:#fde68a; letter-spacing:-.04em}
+.v938-gq-score .ring small{font-size:12px; color:#c4b5fd}
+.v938-gq-score h3{margin:10px 0 0; font-size:17px; font-weight:900; letter-spacing:-.03em}
+.v938-gq-score p{margin:5px 0 0; font-size:11px; font-weight:700; color:#c9bde6; line-height:1.5; word-break:keep-all}
+.v938-gq-list{margin-top:10px; display:grid; gap:5px}
+.v938-gq-list div{display:flex; align-items:center; gap:7px; padding:7px 9px; border-radius:11px; font-size:10.5px; font-weight:800;
+  color:#e9e2f7; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); text-align:left}
+.v938-gq-list div i{font-style:normal; flex:none; width:16px; text-align:center}
+.v938-gq-list div b{flex:none; color:#fde68a}
+.v938-gq-list div span{flex:1; min-width:0; color:#b9aecb; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.v938-gq-list div em{font-style:normal; flex:none; font-weight:900}
+.v938-gq-list div.em-ok em{color:#86efac}.v938-gq-list div.em-no em{color:#fda4af}
+
+/* ======================================================================
+   3. 🥁 g90 그래피티 LP 화면 — 2줄 예고 악보 · 부채꼴 가이드 · 축소 턴테이블
+   ====================================================================== */
+#g90Play.v938-on .g90-stage{ --lp: min(61vw, 252px, calc(100dvh - 486px)); margin-top:0 }
+#g90Play.v938-on .g90-prev{ display:none !important }
+#g90Play.v938-on .g90-paper{ margin-top:6px }
+#g90Play.v938-on .g90-cap{ margin-top:6px; font-size:11px }
+#g90Play.v938-on .g90-cap span{ font-size:8.5px }
+#g90Play.v938-on .g90-judge{ display:none !important }
+#g90Play.v938-on .g90-paper .g90-pin{ display:none }
+#g90Play.v938-on .g90-paper .v938-nowchip{ top:5px }
+
+/* 지금 마디 칩 (활성 악보 위) */
+#g90Play .v938-nowchip{
+  position:absolute; left:50%; top:4px; transform:translateX(-50%); z-index:4;
+  display:inline-flex; align-items:center; gap:4px; padding:1px 8px; border-radius:999px;
+  font-size:8px; font-weight:900; letter-spacing:.02em; white-space:nowrap;
+  color:#3d2a00; background:linear-gradient(120deg,#fde68a,#fbbf24); border:1px solid #b45309;
+  box-shadow:0 4px 10px -6px rgba(0,0,0,.8);
+}
+
+/* 예고 마디 — 슬림한 반투명 서브 톤 오선지 카드 */
+.v938-nextpaper{
+  position:relative; flex:none; margin:5px auto 0; width:100%; max-width:520px;
+  border-radius:12px; overflow:hidden; opacity:.92;
+  background:#EFE7D6; border:2px solid #1b1206;
+  box-shadow:0 0 0 3px #d7a02e, 0 0 0 4.5px #7d5210, 4px 5px 0 4px rgba(0,0,0,.5);
+  transition:opacity .18s ease, transform .18s ease;
+}
+.v938-nextpaper.dim{ opacity:.7 }
+.v938-nextpaper .v938-np-hd{
+  display:flex; align-items:center; gap:6px; padding:3px 8px 0; line-height:1.3;
+  font-size:8px; font-weight:900; letter-spacing:.02em; color:#8b7a5b;
+}
+.v938-nextpaper .v938-np-hd b{ font-size:9px; font-weight:900; color:#4b3b1c }
+.v938-nextpaper .v938-np-hd .lb{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.v938-nextpaper .v938-np-hd em{
+  flex:none; font-style:normal; padding:1px 6px; border-radius:999px; font-size:7.5px; font-weight:900;
+  color:#fff; background:#7c3aed; border:1px solid #5b21b6;
+}
+.v938-nextpaper .v938-np-hd em.last{ background:#b45309; border-color:#7c2d12 }
+.v938-nextpaper svg{ display:block; width:100%; height:auto }
+.v938-nextpaper .vp-stf{ stroke:#b9a98a; stroke-width:1.1; opacity:.85 }
+.v938-nextpaper .vp-tick{ stroke:#c8b795; stroke-width:.8; stroke-dasharray:2 4; opacity:.5 }
+.v938-nextpaper .vp-nt{ fill:#8b6fd0; opacity:.62 }
+.v938-nextpaper .vp-nt.acc{ fill:#6d28d9; opacity:.72 }
+.v938-nextpaper .vp-stem{ stroke:#8b6fd0; stroke-width:1.5; opacity:.55; stroke-linecap:round }
+.v938-nextpaper .vp-bn{ fill:#b3a8cc; font-size:6.5px; font-weight:700 }
+
+/* 부채꼴 가이드 + 빛 구슬 + 판정 (전 화면 위) */
+#g90Play > .v938-fan-layer, .v938-fan-layer{ position:absolute; inset:0; z-index:9; pointer-events:none; overflow:visible; height:auto }
+#g90Play > .v938-fan-layer svg, .v938-fan-layer svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.v938-guide{ stroke:rgba(253,230,138,.52); stroke-width:1.9; stroke-linecap:round; fill:none; transition:stroke .12s }
+.v938-guide.hot{ stroke:rgba(253,230,138,.98); stroke-width:2.8; filter:drop-shadow(0 0 5px rgba(253,230,138,.85)) }
+.v938-guide.dim{ stroke:rgba(253,230,138,.24) }
+.v938-guide.g-perfect{ stroke:rgba(250,204,21,.9) }
+.v938-guide.g-good{ stroke:rgba(74,222,128,.85) }
+.v938-guide.g-fast{ stroke:rgba(251,146,60,.85) }
+.v938-guide.g-slow{ stroke:rgba(129,140,248,.85) }
+.v938-guide.g-miss{ stroke:rgba(244,63,94,.55) }
+.v938-anchor{ fill:rgba(253,230,138,.95); filter:drop-shadow(0 0 6px rgba(253,230,138,.95)) }
+.v938-anchor.pulse{ animation:v938Anchor .32s ease-out }
+@keyframes v938Anchor{0%{r:5}100%{r:12}}
+.v938-grade{ font-size:12px; font-weight:900; text-anchor:middle; letter-spacing:-.2px; fill:#fde68a; stroke:rgba(0,0,0,.55); stroke-width:.8; paint-order:stroke }
+.v938-grade:empty{ display:none }
+.v938-bead .halo{ fill:rgba(253,230,138,.3) }
+.v938-bead .core{ fill:#fde68a; stroke:#fff; stroke-width:1.5; filter:drop-shadow(0 0 7px rgba(253,230,138,.95)) }
+.v938-bead.acc .core{ fill:#fff3c4 }
+.v938-bead.preview .halo{ fill:rgba(233,213,255,.2) }
+.v938-bead.preview .core{ fill:#e9d5ff; stroke:#fff; stroke-width:1.2; filter:drop-shadow(0 0 5px rgba(196,181,253,.85)) }
+.v938-target{ fill:none; stroke:rgba(253,230,138,.62); stroke-width:2; stroke-dasharray:5 5 }
+.v938-target.hot{ stroke:rgba(253,230,138,.98); stroke-dasharray:none; filter:drop-shadow(0 0 6px rgba(253,230,138,.8)) }
+.v938-pulse{ fill:none; stroke:rgba(253,230,138,.8); stroke-width:2.6; opacity:0; transform-box:fill-box; transform-origin:center }
+.v938-pulse.go{ animation:v938Pulse .46s ease-out }
+@keyframes v938Pulse{0%{opacity:.9; transform:scale(.72)}100%{opacity:0; transform:scale(1.22)}}
+.v938-pulse.g-good{ stroke:#4ade80 } .v938-pulse.g-fast{ stroke:#fb923c }
+.v938-pulse.g-slow{ stroke:#818cf8 } .v938-pulse.g-perfect{ stroke:#fde68a }
+
+/* 중앙 판정 큰 글씨 */
+.v938-judge{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(.86);
+  display:flex; align-items:baseline; gap:6px; white-space:nowrap;
+  font-size:26px; font-weight:900; letter-spacing:-.03em; color:#fde68a;
+  text-shadow:0 3px 14px rgba(0,0,0,.9), 0 0 22px rgba(253,230,138,.35);
+  opacity:0; transition:opacity .1s ease, transform .1s ease;
+}
+.v938-judge.show{ opacity:1; transform:translate(-50%,-50%) scale(1) }
+.v938-judge small{ font-size:12px; font-weight:900; opacity:.9 }
+.v938-judge.g-good{ color:#86efac } .v938-judge.g-fast{ color:#fdba74 }
+.v938-judge.g-slow{ color:#a5b4fc } .v938-judge.g-miss{ color:#fda4af; font-size:20px }
+.v938-judge.extra{ color:#fda4af; font-size:14px }
+.v938-judge b{ font-weight:900 }
+
+/* ======================================================================
+   4. 🎼 인라인 랩 박자 훈련소(rflLane) — 같은 2줄 예고 악보 + 부채꼴 + 중앙 원
+   ====================================================================== */
+#rflPlay.v938-on #rflStaffHead,
+#rflPlay.v938-on #rflNotation{ display:none !important }
+#rflPlay.v938-on #rflLane .rfl-p4,
+#rflPlay.v938-on #rflLane .rfl-lmsg,
+#rflPlay.v938-on #rflLane .rfl-p4cap,
+#rflPlay.v938-on #rflCountDown,
+#rflPlay.v938-on #rflCountNum{ display:none !important }
+#rflPlay.v938-on .rfl-jline{ display:none }
+/* 아래 톡톡 패드 — 88px → 56px (약 36% 슬림) */
+#rflPlay.v938-on .rfl-pad{ height:56px; margin-top:5px; border-radius:18px; gap:0 }
+#rflPlay.v938-on .rfl-pad > span:not(.rfl-judge){ display:none }
+#rflPlay.v938-on .rfl-pad .rfl-judge{ display:none }
+#rflPlay.v938-on .rfl-retry{ bottom:70px }
+
+.v938-rfl{ position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:stretch;
+  padding:6px 4px 0; box-sizing:border-box; overflow:hidden }
+.v938-rfl-cards{ flex:none; display:flex; flex-direction:column; gap:5px }
+.v938-rfl-line{
+  position:relative; border-radius:13px; overflow:hidden;
+  background:#EFE7D6; border:2px solid #1b1206;
+  box-shadow:0 0 0 2.5px #d7a02e, 0 0 0 3.5px #7d5210, 3px 4px 0 3.5px rgba(0,0,0,.45);
+  transition:transform .16s ease, opacity .16s ease;
+}
+.v938-rfl-line.next{ opacity:.78; transform:scale(.985) }
+.v938-rfl-line.flash{ animation:v938LineFlash .42s ease-out }
+@keyframes v938LineFlash{0%{box-shadow:0 0 0 4px #fde68a, 0 0 26px 6px rgba(253,230,138,.75)}100%{box-shadow:0 0 0 2.5px #d7a02e, 0 0 0 3.5px #7d5210, 3px 4px 0 3.5px rgba(0,0,0,.45)}}
+.v938-rfl-hd{ display:flex; align-items:center; gap:5px; padding:3px 8px 0; font-size:8px; font-weight:900; color:#8b7a5b; line-height:1.3 }
+.v938-rfl-hd b{ font-size:9px; font-weight:900; color:#3b2a10; white-space:nowrap }
+.v938-rfl-hd .nm{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.v938-rfl-hd em{ flex:none; font-style:normal; padding:1px 6px; border-radius:999px; font-size:7.5px; font-weight:900; color:#fff; background:#7c3aed; border:1px solid #5b21b6 }
+.v938-rfl-hd em.last{ background:#b45309; border-color:#7c2d12 }
+.v938-rfl-line svg{ display:block; width:100%; height:auto }
+.v938-rfl-line .vp-stf{ stroke:#b9a98a; stroke-width:1.15; opacity:.9 }
+.v938-rfl-line .vp-tick{ stroke:#c8b795; stroke-width:.9; stroke-dasharray:2 4; opacity:.55 }
+.v938-rfl-line .vp-nt{ fill:#7b5cd6 }
+.v938-rfl-line .vp-nt.acc{ fill:#5b21b6 }
+.v938-rfl-line .vp-stem{ stroke:#7b5cd6; stroke-width:1.8; stroke-linecap:round }
+.v938-rfl-line.now .vp-nt.g-perfect{ fill:#d9a92c } .v938-rfl-line.now .vp-stem.g-perfect{ stroke:#d9a92c }
+.v938-rfl-line.now .vp-nt.g-good{ fill:#2e8f5b } .v938-rfl-line.now .vp-stem.g-good{ stroke:#2e8f5b }
+.v938-rfl-line.now .vp-nt.g-fast{ fill:#c47f1c } .v938-rfl-line.now .vp-stem.g-fast{ stroke:#c47f1c }
+.v938-rfl-line.now .vp-nt.g-slow{ fill:#33449b } .v938-rfl-line.now .vp-stem.g-slow{ stroke:#33449b }
+.v938-rfl-line.now .vp-nt.g-miss{ fill:#d0567c } .v938-rfl-line.now .vp-stem.g-miss{ stroke:#d0567c }
+.v938-rfl-line .vp-hitring{ fill:none; stroke-width:2 }
+.v938-rfl-line .vp-hitring.g-perfect{ stroke:#f59e0b } .v938-rfl-line .vp-hitring.g-good{ stroke:#22c55e }
+.v938-rfl-line .vp-hitring.g-fast{ stroke:#f97316 } .v938-rfl-line .vp-hitring.g-slow{ stroke:#6366f1 }
+.v938-rfl-line .vp-hitring.g-miss{ stroke:#f43f5e }
+.v938-rfl-line.next .vp-nt{ fill:#8b6fd0; opacity:.62 }
+.v938-rfl-line.next .vp-stem{ stroke:#8b6fd0; opacity:.55 }
+.v938-rfl-line.next .vp-nt.acc{ fill:#6d28d9; opacity:.72 }
+
+.v938-rfl-fan{ position:absolute; inset:0; pointer-events:none }
+.v938-rfl-fan svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.v938-rfl-fan .v938-guide{ stroke:rgba(253,230,138,.6); stroke-width:1.9 }
+.v938-rfl-fan .v938-guide.hot{ stroke:rgba(253,230,138,.98); stroke-width:2.6; filter:drop-shadow(0 0 5px rgba(253,230,138,.8)) }
+.v938-rfl-fan .v938-guide.dim{ stroke:rgba(253,230,138,.3) }
+.v938-rfl-fan .v938-guide.g-perfect{ stroke:rgba(217,169,44,.95) } .v938-rfl-fan .v938-guide.g-good{ stroke:rgba(34,197,94,.9) }
+.v938-rfl-fan .v938-guide.g-fast{ stroke:rgba(234,88,12,.9) } .v938-rfl-fan .v938-guide.g-slow{ stroke:rgba(79,70,229,.85) }
+.v938-rfl-fan .v938-guide.g-miss{ stroke:rgba(225,29,72,.6) }
+.v938-rfl-fan .v938-bead .halo{ fill:rgba(124,58,237,.2) }
+.v938-rfl-fan .v938-bead .core{ fill:#fbbf24; stroke:#fff; stroke-width:1.4; filter:drop-shadow(0 0 7px rgba(245,158,11,.95)) }
+.v938-rfl-fan .v938-target{ stroke:rgba(124,58,237,.6) }
+.v938-rfl-fan .v938-pulse{ stroke:rgba(124,58,237,.85) }
+.v938-rfl-fan .v938-anchor{ fill:#7c3aed }
+.v938-rfl-fan .v938-grade{ fill:#2c2444; font-size:10.5px }
+.v938-rfl-fan .v938-guide.g-perfect{ stroke:rgba(217,169,44,.9) } .v938-rfl-fan .v938-guide.g-good{ stroke:rgba(46,143,91,.85) }
+.v938-rfl-fan .v938-guide.g-fast{ stroke:rgba(196,127,28,.85) } .v938-rfl-fan .v938-guide.g-slow{ stroke:rgba(51,68,155,.8) }
+.v938-rfl-fan .v938-guide.g-miss{ stroke:rgba(208,86,124,.55) }
+.v938-rfl-fan .v938-pulse.g-perfect{ stroke:#d9a92c } .v938-rfl-fan .v938-pulse.g-good{ stroke:#22c55e }
+.v938-rfl-fan .v938-pulse.g-fast{ stroke:#f97316 } .v938-rfl-fan .v938-pulse.g-slow{ stroke:#6366f1 }
+.v938-rfl-fan .v938-pulse.g-miss{ stroke:#f43f5e }
+
+/* 중앙 원 — 착지 탭 버튼 */
+.v938-core{
+  position:absolute; left:50%; width:132px; height:132px; margin-left:-66px; border-radius:50%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  color:#fff; text-align:center; user-select:none; -webkit-user-select:none; cursor:pointer; pointer-events:auto;
+  background:radial-gradient(circle at 36% 26%, #a78bfa 0%, #7c3aed 42%, #4c1d95 100%);
+  border:3px solid #fde68a;
+  box-shadow:0 0 0 6px rgba(253,230,138,.16), 0 16px 34px -12px rgba(48,20,110,.9), inset 0 2px 10px rgba(255,255,255,.28);
+  transition:transform .07s ease, filter .1s ease;
+}
+.v938-core b{ font-size:20px; font-weight:900; letter-spacing:-.03em; line-height:1.05; text-shadow:0 2px 8px rgba(0,0,0,.45) }
+.v938-core em{ font-style:normal; font-size:9px; font-weight:800; color:rgba(255,255,255,.82); letter-spacing:-.01em }
+.v938-core i{ position:absolute; inset:10px; border-radius:50%; border:1.5px dashed rgba(253,230,138,.55); pointer-events:none }
+.v938-core.hit{ transform:scale(.955); filter:brightness(1.12) }
+.v938-core.call{ background:radial-gradient(circle at 36% 26%, #7dd3fc 0%, #0ea5e9 42%, #075985 100%); border-color:#bae6fd }
+.v938-core .cd{ position:absolute; inset:0; display:none; place-items:center; border-radius:50%; background:rgba(12,8,28,.86); font-size:54px; font-weight:900; color:#fde68a }
+.v938-core.counting .cd{ display:grid }
+.v938-core .cd small{ position:absolute; bottom:14px; left:0; right:0; font-size:9px; font-weight:900; letter-spacing:.06em; color:#e9d5ff }
+
+.v938-rfl-judge{ font-size:22px; color:#2c2444; text-shadow:0 2px 0 rgba(255,255,255,.85), 0 0 18px rgba(255,255,255,.9) }
+.v938-rfl-judge.g-perfect{ color:#a16207 } .v938-rfl-judge.g-good{ color:#15803d }
+.v938-rfl-judge.g-fast{ color:#c2410c } .v938-rfl-judge.g-slow{ color:#3730a3 }
+.v938-rfl-judge.g-miss{ color:#be123c; font-size:18px } .v938-rfl-judge.extra{ color:#be123c; font-size:13px }
+
+/* 좁은 화면(가로 360 이하) */
+@media (max-width:360px){
+  .v938-core{ width:116px; height:116px; margin-left:-58px }
+  .v938-core b{ font-size:17px }
+  .v938-rfl-hd{ font-size:7.5px }
+}
+@media (prefers-reduced-motion:reduce){
+  .v938-bead .core,.v938-anchor{ filter:none }
+}
