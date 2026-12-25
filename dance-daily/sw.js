@@ -1,5 +1,5 @@
 /* 하루 1~5분 무대 기본기·쇼츠 댄스 따라 하기 — service worker */
-const CACHE = 'dance-daily-v9-ep01';
+const CACHE = 'dance-daily-v9-ep01b';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './videos/twostep-sunja.mp4', './videos/twostep-pose.json', './videos/slickback-sunja.mp4', './videos/slickback-pose.json'];
 
 self.addEventListener('install', (event) => {
