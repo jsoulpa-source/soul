@@ -649,6 +649,122 @@ body.stage-full .toast{ bottom:calc(136px + var(--safe-bot)); }
   .tp-wheel-wrap{ width:250px; }
 }
 
+
+/* ================= v7: 완료 체크 · 한 거 접기 ================= */
+/* 전체 진행 + 한 거 접기 토글 */
+.fold-bar{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:-2px 2px 10px; }
+.fold-progress{ font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:-.1px; }
+.fold-progress b{ color:var(--gold-hi); font-weight:900; }
+.fold-toggle{
+  display:inline-flex; align-items:center; gap:6px; flex:0 0 auto;
+  padding:6px 11px 6px 7px; border-radius:999px; cursor:pointer;
+  font-size:12px; font-weight:800; letter-spacing:-.1px; color:var(--muted);
+  background:rgba(255,255,255,.05); border:1px solid var(--line2);
+  transition:background .15s, border-color .15s, color .15s, transform .12s; touch-action:manipulation;
+}
+.fold-toggle:active{ transform:scale(.96); }
+.fold-toggle .ft-box{
+  width:17px; height:17px; border-radius:50%; display:grid; place-items:center;
+  font-size:10px; font-weight:900; line-height:1; color:transparent;
+  border:1.5px solid rgba(255,255,255,.25); background:rgba(255,255,255,.03);
+  transition:background .15s, border-color .15s, color .15s;
+}
+.fold-toggle[aria-pressed="true"]{
+  color:var(--gold-hi); border-color:rgba(216,185,124,.6); background:rgba(216,185,124,.13);
+}
+.fold-toggle[aria-pressed="true"] .ft-box{
+  color:#1a1407; border-color:transparent;
+  background:linear-gradient(145deg, var(--gold-hi), var(--gold-deep));
+}
+
+/* 공통 체크 원 버튼 */
+.done-btn{
+  position:absolute; z-index:2; width:28px; height:28px; border-radius:50%; padding:0;
+  display:grid; place-items:center; cursor:pointer; touch-action:manipulation;
+  font-size:13px; font-weight:900; line-height:1; letter-spacing:0;
+  color:rgba(216,185,124,.55);
+  background:rgba(255,255,255,.045); border:1.5px solid rgba(216,185,124,.36);
+  transition:transform .12s ease, background .15s, border-color .15s, color .15s, box-shadow .15s;
+}
+.done-btn:active{ transform:scale(.9); }
+.done-btn[aria-pressed="true"]{
+  color:#1a1407; border-color:transparent;
+  background:linear-gradient(145deg, var(--gold-hi), var(--gold-deep));
+  box-shadow:0 3px 10px rgba(216,185,124,.42);
+}
+.done-btn:focus-visible, .fold-toggle:focus-visible, .b-cat-head:focus-visible, .fold-head:focus-visible, .done-strip:focus-visible{
+  outline:2px solid var(--gold-hi); outline-offset:2px;
+}
+
+/* 카드 + 체크 버튼 (기본기: 2열 셀, 루틴: 한 줄) */
+.b-cell{ position:relative; display:flex; min-width:0; }
+.b-cell .b-card{ flex:1 1 auto; width:100%; }
+.b-cell .done-btn{ right:9px; bottom:9px; }
+.b-cell .b-meta{ padding-right:30px; }
+.b-card.is-done{ border-color:rgba(216,185,124,.42); background:linear-gradient(140deg, rgba(216,185,124,.10) 0%, #11141e 72%); }
+.b-card.arms.is-done{ background:linear-gradient(140deg, rgba(127,214,164,.08) 0%, rgba(216,185,124,.07) 60%, #11141e 100%); }
+.b-card.is-done .b-title{ color:var(--gold-hi); }
+
+.routine-item{ position:relative; }
+.routine-item .routine-card{ width:100%; padding-right:76px; }
+.routine-item .r-go{ position:absolute; right:15px; top:50%; transform:translateY(-50%); pointer-events:none; }
+.routine-item .done-btn{ right:42px; top:50%; transform:translateY(-50%); width:30px; height:30px; }
+.routine-item .done-btn:active{ transform:translateY(-50%) scale(.9); }
+.routine-card.is-done{ border-color:rgba(216,185,124,.42); background:linear-gradient(135deg, rgba(216,185,124,.09) 0%, #151928 100%); }
+.routine-card.is-done .r-title{ color:var(--gold-hi); }
+
+/* 구분 헤더(접기/펼치기) + 완료 카운트 */
+.b-cat-head{
+  width:100%; background:none; border:0; padding:4px 2px; cursor:pointer; text-align:left;
+  display:flex; align-items:center; gap:6px; margin:0 0 7px; font-family:inherit; touch-action:manipulation;
+}
+.b-cat-head:active{ opacity:.82; }
+.fold-chev{ flex:0 0 auto; width:14px; text-align:center; font-size:11px; color:var(--gold); line-height:1; transition:transform .15s ease; }
+.b-cat-head .b-cat-note{ flex:1 1 auto; min-width:0; }
+.b-cat-count, .sec-count{
+  flex:0 0 auto; font-size:10.5px; font-weight:800; letter-spacing:-.2px; white-space:nowrap;
+  padding:3px 8px; border-radius:999px; color:var(--gold-hi);
+  background:rgba(216,185,124,.10); border:1px solid rgba(216,185,124,.28);
+}
+.b-cat-count.all, .sec-count.all{
+  color:#1a1407; border-color:transparent; background:linear-gradient(145deg, var(--gold-hi), var(--gold-deep));
+  box-shadow:0 3px 10px rgba(216,185,124,.3);
+}
+.b-cat-head[aria-expanded="false"] .fold-chev, .fold-head[aria-expanded="false"] .fold-chev{ transform:rotate(-90deg); }
+.b-cat.collapsed .b-grid, .b-cat.collapsed .done-strip, .b-cat.collapsed .b-empty{ display:none; }
+
+.fold-head{
+  width:100%; background:none; border:0; padding:0 2px; cursor:pointer; font-family:inherit; text-align:left;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  margin:20px 0 10px; touch-action:manipulation;
+}
+.fold-head:active{ opacity:.85; }
+.bh-h2{ font-size:16px; font-weight:800; letter-spacing:-.2px; color:var(--txt); }
+.fold-head-r{ display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+.fold-head .fold-chev{ font-size:12px; }
+#routinesBlock.collapsed .routine-list, #routinesBlock.collapsed .done-strip{ display:none; }
+
+/* 한 거 접기 ON — 완료한 동작 접힘 스트립 */
+.done-strip{
+  width:100%; margin-top:8px; padding:9px 12px; border-radius:14px; cursor:pointer;
+  display:flex; align-items:center; gap:7px; text-align:left; font-family:inherit; touch-action:manipulation;
+  font-size:12px; font-weight:800; letter-spacing:-.1px; color:var(--gold-hi);
+  background:rgba(216,185,124,.07); border:1px dashed rgba(216,185,124,.36);
+}
+.done-strip:active{ transform:scale(.99); }
+.done-strip .ds-check{
+  flex:0 0 auto; width:18px; height:18px; border-radius:50%; display:grid; place-items:center;
+  font-size:10px; font-weight:900; color:#1a1407; background:linear-gradient(145deg, var(--gold-hi), var(--gold-deep));
+}
+.done-strip .ds-txt{ flex:1 1 auto; min-width:0; }
+.done-strip .ds-chev{ flex:0 0 auto; font-size:11px; color:var(--gold); }
+.b-empty{
+  margin-top:2px; padding:14px 12px; border-radius:14px; text-align:center;
+  font-size:12px; font-weight:700; color:var(--muted);
+  border:1px dashed var(--line2); background:rgba(255,255,255,.02);
+}
+.b-empty b{ color:var(--gold-hi); }
+
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration:.001s !important; transition-duration:.001s !important; }
 }
@@ -708,12 +824,20 @@ body.stage-full .toast{ bottom:calc(136px + var(--safe-bot)); }
 
     <section class="block" id="basicsBlock">
       <div class="block-head"><h2>무대 기본기<span class="bh-tag">왕초보 먼저</span></h2><span class="hint">노래하며 바로 쓰는 8동작</span></div>
+      <div class="fold-bar">
+        <span class="fold-progress" id="basicsProgress"><b>0</b> / 8 완료</span>
+        <button class="fold-toggle" id="btnFoldDone" type="button" aria-pressed="false"><span class="ft-box" aria-hidden="true">✓</span>한 거 접기</button>
+      </div>
       <div class="basics-list" id="basicsList"></div>
     </section>
 
-    <section class="block">
-      <div class="block-head"><h2>쇼츠 댄스 챌린지</h2><span class="hint">골라서 바로 시작</span></div>
+    <section class="block" id="routinesBlock">
+      <button class="fold-head" id="routineHead" type="button" aria-expanded="true" aria-controls="routineList">
+        <span class="bh-h2">쇼츠 댄스 챌린지</span>
+        <span class="fold-head-r"><span class="sec-count" id="routineCount">0 / 5 완료</span><span class="fold-chev" aria-hidden="true">▾</span></span>
+      </button>
       <div class="routine-list" id="routineList"></div>
+      <button class="done-strip" id="routineStrip" type="button" hidden><span class="ds-check" aria-hidden="true">✓</span><span class="ds-txt" id="routineStripTxt">완료한 루틴 0개 · 펼치기</span><span class="ds-chev" id="routineStripChev" aria-hidden="true">▸</span></button>
     </section>
 
     <section class="block">
@@ -953,6 +1077,8 @@ body.stage-full .toast{ bottom:calc(136px + var(--safe-bot)); }
 var LS_STATS = 'danceDaily.stats.v1';
 var LS_SET   = 'danceDaily.settings.v1';
 var LS_RECENT= 'danceDaily.recent.v1';
+var LS_DONE  = 'danceDaily.done.v1';
+var LS_FOLD  = 'danceDaily.fold.v1';
 var STAMP_SEC = 30;
 
 function todayStr(d){ d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
@@ -982,9 +1108,34 @@ function selectedDurSec(){ return selectedMinutes() * 60; }
 var recent = loadJSON(LS_RECENT, []);
 if(!Array.isArray(recent)) recent = [];
 
+/* v7 — 완료 체크(✓) · 접기 상태 */
+var doneIds = loadJSON(LS_DONE, []);
+if(!Array.isArray(doneIds)) doneIds = [];
+doneIds = doneIds.filter(function(x){ return typeof x === 'string'; });
+var foldState = Object.assign({ hideDone:false, closed:{} }, loadJSON(LS_FOLD, {}));
+if(!foldState.closed || typeof foldState.closed !== 'object') foldState.closed = {};
+foldState.hideDone = !!foldState.hideDone;
+var doneReveal = {};   // 한 거 접기 ON일 때 구분별로 잠깐 펼쳐 본 상태(저장 안 함)
+
 function saveStats(){ saveJSON(LS_STATS, stats); }
 function saveSettings(){ saveJSON(LS_SET, settings); }
 function saveRecent(){ saveJSON(LS_RECENT, recent); }
+function saveDone(){ saveJSON(LS_DONE, doneIds); }
+function saveFold(){ saveJSON(LS_FOLD, { hideDone: foldState.hideDone, closed: foldState.closed }); }
+function isDone(id){ return doneIds.indexOf(id) >= 0; }
+function setDone(id, on){
+  var i = doneIds.indexOf(id);
+  if(on){ if(i < 0) doneIds.push(id); }
+  else if(i >= 0){ doneIds.splice(i, 1); }
+  saveDone();
+}
+function doneCount(ids){ var n = 0; for(var i = 0; i < ids.length; i++) if(isDone(ids[i])) n++; return n; }
+function isClosed(key){ return !!foldState.closed[key]; }
+function toggleClosed(key){ foldState.closed[key] = !foldState.closed[key]; saveFold(); }
+function toggleDone(id){
+  setDone(id, !isDone(id));
+  renderBasics(); renderRoutines();
+}
 
 function commitPractice(sec){
   var s = Math.floor(sec);
@@ -1286,6 +1437,93 @@ var POSE = {
     return o;
   }
 };
+
+
+/* ============================================================
+   v7 — 동작 사이 부드러운 연결 (move-to-move crossfade)
+   경계(8박) 앞 ~0.4박 + 뒤 ~0.6박을 ease-in-out(smooth)으로 섞어
+   로봇처럼 뚝 바뀌지 않고 무게중심이 옮겨 가듯 몸이 이어지게 한다.
+   두 동작의 차이가 클수록 창을 0.8→1.2박으로 넓힌다.
+============================================================ */
+var BLEND_PRE = 0.4, BLEND_POST = 0.6;            // 총 1.0박 (0.8~1.2박 적응형)
+var POSE_BLEND = { wins: {} };
+var jumpBlend = null, lastDrawnCfg = null;
+function nowMs(){ try{ return (window.performance && performance.now) ? performance.now() : Date.now(); }catch(e){ return Date.now(); } }
+function startJumpBlend(cfg, dur){ if(!cfg) return; jumpBlend = { from: cfg, t0: nowMs(), dur: dur || 280 }; }
+function lerpCfg(a, b, w){
+  if(!a) return b;
+  if(!b) return a;
+  if(w <= 0) return a;
+  if(w >= 1) return b;
+  var o = {};
+  for(var k in a){
+    var av = a[k], bv = (k in b) ? b[k] : av;
+    if(typeof av === 'number' && typeof bv === 'number'){ o[k] = av + (bv - av) * w; }
+    else if(av && typeof av === 'object' && bv && typeof bv === 'object'){
+      var sub = {};
+      for(var j in av){
+        var x = av[j], y = bv[j];
+        sub[j] = (typeof x === 'number' && typeof y === 'number') ? x + (y - x) * w : x;
+      }
+      o[k] = sub;
+    } else o[k] = av;
+  }
+  return o;
+}
+function cfgDiff(a, b){
+  if(!a || !b) return 0;
+  var d = 0, i, k, av, bv;
+  var keys = ['dip','rootX','shUpL','shUpR','headDx','headDy'];
+  for(i = 0; i < keys.length; i++){
+    av = a[keys[i]]; bv = b[keys[i]];
+    if(typeof av === 'number' && typeof bv === 'number') d = Math.max(d, Math.abs(av - bv));
+  }
+  d = Math.max(d, Math.abs((a.lean || 0) - (b.lean || 0)) * 120, Math.abs((a.headTilt || 0) - (b.headTilt || 0)) * 120);
+  var arms = ['armL','armR'], feet = ['footL','footR'];
+  for(i = 0; i < arms.length; i++){
+    av = a[arms[i]]; bv = b[arms[i]];
+    if(av && bv){ d = Math.max(d, Math.abs(av.a - bv.a), Math.abs(av.af - bv.af)); }
+  }
+  for(i = 0; i < feet.length; i++){
+    av = a[feet[i]]; bv = b[feet[i]];
+    if(av && bv){ d = Math.max(d, Math.abs((av.x || 0) - (bv.x || 0)) * 2, Math.abs((av.lift || 0) - (bv.lift || 0)) * 2); }
+  }
+  return d;
+}
+function blendWinFor(bIdx, fnA, fnB, tBoundary){
+  if(POSE_BLEND.wins[bIdx] !== undefined) return POSE_BLEND.wins[bIdx];
+  var d = 0;
+  try{ d = cfgDiff(fnA(tBoundary), fnB(tBoundary)); }catch(e){}
+  var w = 0.8 + 0.4 * Math.max(0, Math.min(1, (d - 25) / 75));   // 0.8 ~ 1.2 박
+  POSE_BLEND.wins[bIdx] = w;
+  return w;
+}
+function poseCfgAt(t, moves){
+  var n = moves.length;
+  if(n <= 1) return (POSE[moves[0]] || POSE.slick)(t);
+  var x = t / BEATS_PER_MOVE;
+  var cyc = Math.floor(x);
+  var lb = (x - cyc) * BEATS_PER_MOVE;                 // 이번 동작 안에서 0..8박
+  var k = ((cyc % n) + n) % n;
+  var fnK = POSE[moves[k]] || POSE.slick;
+  var fnP = POSE[moves[(k - 1 + n) % n]] || POSE.slick;
+  var fnN = POSE[moves[(k + 1) % n]] || POSE.slick;
+  // 경계 직후: 직전 동작(fnP) → 이번 동작(fnK)
+  var wIn = blendWinFor(cyc, fnP, fnK, cyc * BEATS_PER_MOVE);
+  var preIn = wIn * BLEND_PRE, postIn = wIn * BLEND_POST;
+  if(cyc > 0 && lb < postIn){
+    var uIn = (lb + preIn) / (preIn + postIn);
+    return lerpCfg(fnP(t), fnK(t), smooth(uIn));
+  }
+  // 경계 직전: 이번 동작(fnK) → 다음 동작(fnN)
+  var wOut = blendWinFor(cyc + 1, fnK, fnN, (cyc + 1) * BEATS_PER_MOVE);
+  var preOut = wOut * BLEND_PRE, postOut = wOut * BLEND_POST;
+  if(lb > BEATS_PER_MOVE - preOut){
+    var uOut = (lb - BEATS_PER_MOVE + preOut) / (preOut + postOut);
+    return lerpCfg(fnK(t), fnN(t), smooth(uOut));
+  }
+  return fnK(t);
+}
 
 /* ============================================================
    skeleton solver
@@ -1782,6 +2020,9 @@ var streakPill = $('streakPill'), greetingEl = $('greeting'), heroSub = $('heroS
 var weekStripEl = $('weekStrip'), weekCountEl = $('weekCount'), todayHint = $('todayHint');
 var timeGrid = $('timeGrid'), routineList = $('routineList');
 var basicsList = $('basicsList');
+var btnFoldDone = $('btnFoldDone'), basicsProgress = $('basicsProgress');
+var routineHead = $('routineHead'), routineCount = $('routineCount'), routineStrip = $('routineStrip');
+var routineStripTxt = $('routineStripTxt'), routineStripChev = $('routineStripChev'), routinesBlock = $('routinesBlock');
 var ytUrl = $('ytUrl'), btnYtGo = $('btnYtGo'), ytMsg = $('ytMsg'), recentWrap = $('recentWrap'), recentChips = $('recentChips');
 var btnExit = $('btnExit'), btnMute = $('btnMute'), pracTitle = $('pracTitle'), pracMode = $('pracMode');
 var stage = $('stage'), guideWrap = $('guideWrap'), ytWrap = $('ytWrap'), ytPlayerBox = $('ytPlayer'), ytFallback = $('ytFallback'), ytFbText = $('ytFbText'), ytFbLink = $('ytFbLink'), ytThumb = $('ytThumb');
@@ -1844,9 +2085,28 @@ function renderWeekStrip(el){
   el.innerHTML = html;
   return count;
 }
-function renderRoutines(){
-  routineList.innerHTML = ROUTINES.map(function(r){
-    return '<button class="routine-card" type="button" data-id="' + r.id + '">' +
+function doneBtnHTML(id, label, pressed){
+  var on = isDone(id);
+  var state = pressed ? ' aria-pressed="' + (on ? 'true' : 'false') + '"' : '';
+  return '<button class="done-btn" type="button" data-done-id="' + id + '"' + state +
+    ' aria-label="' + label + (on ? ' 완료 취소' : ' 완료 체크') + '" title="' + (on ? '완료 취소' : '완료 체크') + '">✓</button>';
+}
+function basicsCardHTML(r){
+  var on = isDone(r.id);
+  return '<div class="b-cell">' +
+    '<button class="b-card' + (r.seated ? ' arms' : '') + (on ? ' is-done' : '') + '" type="button" data-id="' + r.id + '">' +
+      '<span class="b-ctop"><span class="b-ic" aria-hidden="true">' + r.ico + '</span><span class="b-title">' + r.title + '</span>' +
+        (r.seated ? '<span class="b-badge">앉아서도 OK</span>' : '') + '</span>' +
+      '<span class="b-sub">' + r.sub + '</span>' +
+      '<span class="b-meta"><span class="b-chip">' + r.bpm + ' BPM</span><span class="b-chip warm">' + r.tag + '</span></span>' +
+    '</button>' +
+    doneBtnHTML(r.id, r.title, true) +
+  '</div>';
+}
+function routineCardHTML(r){
+  var on = isDone(r.id);
+  return '<div class="routine-item">' +
+    '<button class="routine-card' + (on ? ' is-done' : '') + '" type="button" data-id="' + r.id + '">' +
       '<span class="r-num">' + r.num + '</span>' +
       '<span class="r-body">' +
         '<span class="r-title">' + r.title + '</span>' +
@@ -1854,8 +2114,40 @@ function renderRoutines(){
         '<span class="r-meta"><span class="r-chip">' + r.bpm + ' BPM</span><span class="r-chip">8카운트 × ' + r.moves.length + '</span>' + (r.video ? '<span class="r-chip hot">실사 순자</span>' : '') + '</span>' +
       '</span>' +
       '<span class="r-go" aria-hidden="true">›</span>' +
-    '</button>';
-  }).join('');
+    '</button>' +
+    doneBtnHTML(r.id, r.title, true) +
+  '</div>';
+}
+function doneStripHTML(key, doneN, kind){
+  var open = !!doneReveal[key];
+  return '<button class="done-strip" type="button" data-strip="' + key + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+    '<span class="ds-check" aria-hidden="true">✓</span>' +
+    '<span class="ds-txt">완료한 ' + kind + ' ' + doneN + '개 · ' + (open ? '접기' : '펼치기') + '</span>' +
+    '<span class="ds-chev" aria-hidden="true">' + (open ? '▾' : '▸') + '</span></button>';
+}
+function renderRoutines(){
+  if(!routineList) return;
+  var ids = ROUTINES.map(function(r){ return r.id; });
+  var dn = doneCount(ids);
+  var hide = foldState.hideDone && !doneReveal.routines;
+  var vis = hide ? ROUTINES.filter(function(r){ return !isDone(r.id); }) : ROUTINES;
+  var hiddenN = foldState.hideDone ? dn : 0;
+  routineList.innerHTML = vis.length ? vis.map(routineCardHTML).join('')
+    : '<div class="b-empty">쇼츠 댄스 챌린지도 <b>다 했어요!</b> 수고했어요 ✨</div>';
+  if(routineCount){
+    routineCount.textContent = dn + ' / ' + ROUTINES.length + ' 완료';
+    routineCount.classList.toggle('all', dn >= ROUTINES.length && ROUTINES.length > 0);
+  }
+  if(routineStrip){
+    routineStrip.hidden = !(hiddenN > 0);
+    if(hiddenN > 0){
+      routineStripTxt.textContent = '완료한 루틴 ' + hiddenN + '개 · ' + (doneReveal.routines ? '접기' : '펼치기');
+      routineStripChev.textContent = doneReveal.routines ? '▾' : '▸';
+    }
+  }
+  var closed = isClosed('routines');
+  if(routinesBlock) routinesBlock.classList.toggle('collapsed', closed);
+  if(routineHead) routineHead.setAttribute('aria-expanded', closed ? 'false' : 'true');
 }
 function renderBasics(){
   if(!basicsList) return;
@@ -1863,20 +2155,29 @@ function renderBasics(){
   BASIC_CATS.forEach(function(cat){
     var items = [];
     for(var i = 0; i < BASICS.length; i++) if(BASICS[i].cat === cat.id) items.push(BASICS[i]);
-    html += '<div class="b-cat ' + cat.id + '">' +
-      '<div class="b-cat-head"><span class="b-cat-ico" aria-hidden="true">' + cat.ico + '</span>' +
+    var ids = items.map(function(x){ return x.id; });
+    var dn = doneCount(ids);
+    var closed = isClosed(cat.id);
+    var hide = foldState.hideDone && !doneReveal[cat.id];
+    var vis = hide ? items.filter(function(x){ return !isDone(x.id); }) : items;
+    var hiddenN = foldState.hideDone ? dn : 0;
+    html += '<div class="b-cat ' + cat.id + (closed ? ' collapsed' : '') + '" data-cat="' + cat.id + '">' +
+      '<button class="b-cat-head" type="button" data-cat-toggle="' + cat.id + '" aria-expanded="' + (closed ? 'false' : 'true') + '" aria-controls="bgrid-' + cat.id + '">' +
+        '<span class="fold-chev" aria-hidden="true">▾</span>' +
+        '<span class="b-cat-ico" aria-hidden="true">' + cat.ico + '</span>' +
         '<span class="b-cat-name">' + cat.name + '</span>' +
-        '<span class="b-cat-note">' + cat.note + '</span></div>' +
-      '<div class="b-grid">' + items.map(function(r){
-        return '<button class="b-card' + (r.seated ? ' arms' : '') + '" type="button" data-id="' + r.id + '">' +
-          '<span class="b-ctop"><span class="b-ic" aria-hidden="true">' + r.ico + '</span><span class="b-title">' + r.title + '</span>' +
-            (r.seated ? '<span class="b-badge">앉아서도 OK</span>' : '') + '</span>' +
-          '<span class="b-sub">' + r.sub + '</span>' +
-          '<span class="b-meta"><span class="b-chip">' + r.bpm + ' BPM</span><span class="b-chip warm">' + r.tag + '</span></span>' +
-        '</button>';
-      }).join('') + '</div></div>';
+        '<span class="b-cat-note">' + cat.note + '</span>' +
+        '<span class="b-cat-count' + (dn >= items.length && items.length ? ' all' : '') + '">' + dn + ' / ' + items.length + ' 완료</span>' +
+      '</button>' +
+      (vis.length ? '<div class="b-grid" id="bgrid-' + cat.id + '">' + vis.map(basicsCardHTML).join('') + '</div>'
+                  : (hiddenN ? '<div class="b-empty">이 구분은 <b>다 했어요!</b> 수고했어요 ✨</div>' : '')) +
+      (hiddenN > 0 ? doneStripHTML(cat.id, hiddenN, '동작') : '') +
+    '</div>';
   });
   basicsList.innerHTML = html;
+  var allIds = BASICS.map(function(x){ return x.id; });
+  if(basicsProgress) basicsProgress.innerHTML = '<b>' + doneCount(allIds) + '</b> / ' + BASICS.length + ' 완료';
+  if(btnFoldDone) btnFoldDone.setAttribute('aria-pressed', foldState.hideDone ? 'true' : 'false');
 }
 function renderRecent(){
   if(!recent.length){ recentWrap.hidden = true; return; }
@@ -1904,6 +2205,8 @@ function renderHome(){
     var cbtn = $('btnCustomTime');
     if(cbtn) cbtn.classList.toggle('two', settings.customMin >= 10);
   }
+  renderRoutines();
+  renderBasics();
   renderRecent();
   applyMirror();
   applySpeedChips();
@@ -2353,8 +2656,14 @@ function drawGuide(){
     groundY = ofr.oy + ofr.dh * 0.851;
     sc = Math.min(ofr.dh * 0.752 / 413, W * 0.45 / 115);
   }
-  var poseFn = POSE[S.routine.moves[mi]] || POSE.slick;
-  var cfg = poseFn(t);
+  // v7 — 동작 경계에서 뚝 끊기지 않게 poseCfgAt 이 앞뒤 동작을 ease-in-out 으로 섞는다
+  var cfg = poseCfgAt(t, S.routine.moves);
+  if(jumpBlend){
+    var jk = (nowMs() - jumpBlend.t0) / jumpBlend.dur;
+    if(jk >= 1) jumpBlend = null;
+    else cfg = lerpCfg(jumpBlend.from, cfg, smooth(jk));
+  }
+  lastDrawnCfg = cfg;
   var pose = isBasic ? buildStagePose(cfg) : buildPose(cfg);
 
   ctx.save();
@@ -2740,6 +3049,7 @@ function destroyYtPlayer(){
 
 function startBuiltin(id, durSec){
   cleanupMedia();
+  POSE_BLEND.wins = {}; jumpBlend = null; lastDrawnCfg = null;
   var r = findRoutine(id);
   if(!r) r = ROUTINES[0];
   S.mode = 'canvas'; S.routineId = r.id; S.routine = r; S.ytId = null;
@@ -2819,8 +3129,10 @@ function prepareSession(){
   syncFsUI();
 }
 function beginSession(){
+  var preCfg = lastDrawnCfg;
   ensureAudio();
   S.running = true; S.paused = false; S.elapsed = 0; S.beatPos = 0; S.nextBeat = 0;
+  if(preCfg) startJumpBlend(preCfg, 280);   // 미리보기 자세 → 첫 동작으로 부드럽게
   S.lastTs = 0; S._progAt = 0;
   var am = autoModeFor(S.duration);
   if(S.manualSpeed){
@@ -2875,8 +3187,10 @@ function togglePause(){
 }
 function skipMove(){
   if(S.mode !== 'canvas' || !S.running) return;
+  var fromCfg = lastDrawnCfg;
   S.beatPos = (Math.floor(S.beatPos / BEATS_PER_MOVE) + 1) * BEATS_PER_MOVE;
   S.nextBeat = Math.ceil(S.beatPos);
+  if(fromCfg) startJumpBlend(fromCfg, 280);   // 「다음 동작」 — 뚝 끊기지 않고 0.28초 이어서
   if(videoClockActive()){
     var nextMi = Math.floor(S.beatPos / BEATS_PER_MOVE) % S.routine.moves.length;
     try{ sunjaVideo.currentTime = nextMi * (BEATS_PER_MOVE * 60 / S.routine.bpm); }catch(e){}
@@ -2891,6 +3205,7 @@ function finishSession(){
   try{ if(sunjaVideo) sunjaVideo.pause(); }catch(e){}
   stopCamera();
   commitPractice(sec);
+  if(S.mode === 'canvas' && S.routineId && findRoutine(S.routineId)) setDone(S.routineId, true);   // v7 — 끝까지 하면 자동 완료 체크
   renderDone(sec);
   exitFullscreenUI();
   navFlushToGuard(function(){
@@ -2971,7 +3286,7 @@ function renderDone(sec){
   statStreak.textContent = streak + '일';
   statWeek.textContent = wc + ' / 7';
   var title = (S.mode === 'canvas' && S.routine) ? S.routine.title : '내 쇼츠·릴스';
-  doneSub.textContent = title + ' · ' + fmtKorean(sec) + ' 완료';
+  doneSub.textContent = title + ' · ' + fmtKorean(sec) + ' 완료' + ((S.mode === 'canvas' && S.routineId && findRoutine(S.routineId)) ? ' · ✓ 완료 체크' : '');
   stamp.classList.remove('in');
   void stamp.offsetWidth;
   stamp.classList.add('in');
@@ -3608,16 +3923,38 @@ timeGrid.addEventListener('click', function(e){
 });
 if(basicsList){
   basicsList.addEventListener('click', function(e){
+    var db = e.target.closest ? e.target.closest('.done-btn') : null;
+    if(db){ e.stopPropagation(); toggleDone(db.dataset.doneId); return; }
+    var ch = e.target.closest ? e.target.closest('.b-cat-head') : null;
+    if(ch){ toggleClosed(ch.dataset.catToggle); renderBasics(); return; }
+    var st = e.target.closest ? e.target.closest('.done-strip') : null;
+    if(st){ doneReveal[st.dataset.strip] = !doneReveal[st.dataset.strip]; renderBasics(); return; }
     var b = e.target.closest ? e.target.closest('.b-card') : null;
     if(!b) return;
     startBuiltin(b.dataset.id, selectedDurSec());
   });
 }
 routineList.addEventListener('click', function(e){
+  var db = e.target.closest ? e.target.closest('.done-btn') : null;
+  if(db){ e.stopPropagation(); toggleDone(db.dataset.doneId); return; }
   var b = e.target.closest ? e.target.closest('.routine-card') : null;
   if(!b) return;
   startBuiltin(b.dataset.id, selectedDurSec());
 });
+if(btnFoldDone){
+  btnFoldDone.addEventListener('click', function(){
+    foldState.hideDone = !foldState.hideDone;
+    doneReveal = {};
+    saveFold();
+    renderBasics(); renderRoutines();
+  });
+}
+if(routineHead){
+  routineHead.addEventListener('click', function(){ toggleClosed('routines'); renderRoutines(); });
+}
+if(routineStrip){
+  routineStrip.addEventListener('click', function(){ doneReveal.routines = !doneReveal.routines; renderRoutines(); });
+}
 btnYtGo.addEventListener('click', handleYtGo);
 ytUrl.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); handleYtGo(); } });
 recentChips.addEventListener('click', function(e){
@@ -3717,10 +4054,27 @@ window.__dd = {
     return { screen:S.screen, running:S.running, paused:S.paused, elapsed:+S.elapsed.toFixed(2), duration:S.duration, speed:S.speed,
       autoRamp:S.autoRamp, manualSpeed:!!S.manualSpeed, part:S.part, beatPos:+S.beatPos.toFixed(2), routineId:S.routineId, mode:S.mode,
       view: guideWrap.dataset.view, customMin:settings.customMin, timeSlot:settings.timeSlot, durationMin:settings.durationMin,
-      bodyPart02:settings.bodyPart02, tpOpen:tpOpen, tpSel:tpSel, fsActive:fsActive };
+      bodyPart02:settings.bodyPart02, tpOpen:tpOpen, tpSel:tpSel, fsActive:fsActive,
+      done: doneIds.slice(), hideDone: foldState.hideDone, closed: foldState.closed, reveal: doneReveal,
+      jumpBlend: !!jumpBlend };
   },
   skip: function(sec){ S.elapsed = Math.max(0, Math.min(S.duration, +sec || 0)); S.lastTs = 0; },
-  beat: function(b){ S.beatPos = Math.max(0, +b || 0); S.curCount = -1; S.curMoveIdx = -1; }
+  beat: function(b){ S.beatPos = Math.max(0, +b || 0); S.curCount = -1; S.curMoveIdx = -1; },
+  toggleDone: function(id){ toggleDone(id); },
+  poseAt: function(t, id){
+    var r = id ? findRoutine(id) : S.routine;
+    if(!r) return null;
+    var cfg = poseCfgAt(+t, r.moves);
+    return { cfg: cfg, pose: r.basics ? buildStagePose(cfg) : buildPose(cfg) };
+  },
+  poseRaw: function(t, mi, id){
+    var r = id ? findRoutine(id) : S.routine;
+    if(!r) return null;
+    var fn = POSE[r.moves[((mi % r.moves.length) + r.moves.length) % r.moves.length]] || POSE.slick;
+    var cfg = fn(+t);
+    return { cfg: cfg, pose: r.basics ? buildStagePose(cfg) : buildPose(cfg) };
+  },
+  blendInfo: function(){ return { wins: POSE_BLEND.wins, jump: !!jumpBlend }; }
 };
 
 if('serviceWorker' in navigator){
