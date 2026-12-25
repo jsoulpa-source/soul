@@ -414,6 +414,11 @@ body.stage-full .mirror-on #sunjaVideo{ transform:translateY(var(--v02-ty, 0px))
 .sub-label{ font-size:11.5px; font-weight:800; color:var(--muted); padding-left:4px; white-space:nowrap; }
 .sub-row .seg{ flex:1 1 auto; justify-content:space-between; height:42px; }
 .sub-row .seg .seg-btn{ flex:1 1 0; padding:0 4px; }
+/* 🎵 내 음악 — 이 폰의 MP3만 골라 재생(서버 전송 없음) */
+.music-block{ flex:0 0 auto; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.music-name{ flex:1 1 auto; min-width:0; height:42px; display:flex; align-items:center; padding:0 10px; border-radius:14px; background:var(--card); border:1px solid var(--line); font-size:11.5px; font-weight:700; color:var(--gold-hi); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.music-off-val{ flex:0 0 auto; min-width:46px; text-align:center; font-size:11.5px; font-weight:800; color:var(--gold-hi); }
+#btnMusicOffZero{ flex:0 0 auto; }
 #ytLoopChips .seg-btn{ font-size:12px; }
 
 .controls{ flex:0 0 auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; justify-items:center; padding-top:2px; }
@@ -1097,6 +1102,23 @@ body.stage-full .toast{ bottom:calc(136px + var(--safe-bot)); }
           <button class="tog-btn" id="btnCam" type="button" aria-pressed="false"><span class="tog-ico">📷</span>내 모습</button>
         </div>
 
+        <div class="music-block" id="musicBlock">
+          <div class="toggle-row">
+            <button class="tog-btn" id="btnLocalMusic" type="button" aria-label="내 MP3 음악 고르기 (이 폰에서만 재생)"><span class="tog-ico">🎵</span>내 음악</button>
+            <input id="localMusicInput" type="file" accept="audio/*" hidden />
+            <span class="music-name" id="localMusicName" hidden></span>
+          </div>
+          <div class="toggle-row sub-row" id="musicOffRow" hidden>
+            <span class="sub-label">시작 위치</span>
+            <div class="seg" role="group" aria-label="내 음악 시작 위치 조정">
+              <button class="seg-btn" type="button" id="btnMusicOffMinus">−0.5s</button>
+              <span class="music-off-val" id="musicOffVal">0.0s</span>
+              <button class="seg-btn" type="button" id="btnMusicOffPlus">+0.5s</button>
+              <button class="seg-btn" type="button" id="btnMusicOffZero">현재=0초</button>
+            </div>
+          </div>
+        </div>
+
         <div class="toggle-row sub-row" id="layoutRow" hidden>
           <span class="sub-label">화면 배치</span>
           <div class="seg" id="layoutChips" role="group" aria-label="화면 배치">
@@ -1295,15 +1317,17 @@ var MOVES = {
   armRoll:     { name:'암 롤', cue:'팔을 둥글게 굴리며— 리듬에 실어요' },
   headRoll:    { name:'넥 롤', cue:'고개를 천천히 돌리며— 여유롭게' },
 
-  /* ---- A2O LITE 「NEON」 포인트 안무 (시리·아이찡 2인 인트로를 1인용으로) ---- */
-  neonV:        { name:'V 스윙', cue:'발은 고정! 양팔로 V— 활짝 벌렸다가, 손 허리에 얹고 앞으로 툭!' },
-  neonPoint:    { name:'뻗어 포인트', cue:'대각선으로 쭉— 위로 쫙! 고개는 콱, 양손은 카메라로 콕!' },
-  neonBounce:   { name:'로우 바운스 & 사이드 킥', cue:'무릎 톡톡 깊게 앉아— 엉덩이 슥, 옆으로 발차기!' },
-  neonShoulder: { name:'어깨 털기 & 양팔 업', cue:'어깨로 부르릉— 털어내고, 양팔 만세! 활짝 벌려 마무리!' }
+  /* ---- A2O LITE 「NEON」 제이블랙 x 리정 챌린지 — 실제 리정 춤(8카운트 × 6 = 48박 · 130 BPM · 22.15초)을 영상에서 그대로 추적 ---- */
+  neonWide:  { name:'와이드 바운스 & 백턴', cue:'두 발 넓게! 무릎 톡톡 앉았다 — 팔 휘둘러 뒤로 한 바퀴' },
+  neonArmUp: { name:'팔 올려 턴 & 양팔 V', cue:'등 돌린 채 팔 위로 — 돌아서며 양팔 V! 발은 고정' },
+  neonSide:  { name:'사이드 바운스 & 숙여 스윙', cue:'옆으로 톡톡 밟다가 — 허리 숙여 팔 크게 휘둘러요' },
+  neonKick:  { name:'옆차기 & 펌핑 스텝', cue:'옆으로 발차기 한 번! 돌아서 양팔 펌핑 — 넓게 서서 스텝' },
+  neonSquat: { name:'쪼그려 앉아 점프', cue:'잔발 스텝 → 쪼그려 앉았다가 — 두 팔 위로 점프!' },
+  neonLean:  { name:'턴 스텝 & 앞숙여 마무리', cue:'넓게 바운스 → 턴하며 무릎 들기 — 앞으로 숙여 양팔 활짝!' }
 };
 
 var ROUTINES = [
-  { id:'neon', num:'NEW', weekly:true, title:'NEON 포인트 안무', sub:'V 스윙 → 포인트 → 바운스 → 어깨 털기', bpm:130, moves:['neonV','neonPoint','neonBounce','neonShoulder'], video:'./videos/neon-sunja.mp4',
+  { id:'neon', num:'NEW', weekly:true, title:'NEON 챌린지 · 제이블랙 x 리정', sub:'바운스→양팔 V→스윙→펌핑→점프→마무리', bpm:130, moves:['neonWide','neonArmUp','neonSide','neonKick','neonSquat','neonLean'], pose:'./videos/neon-pose.json',
     refTitle:"A2O LITE 「NEON」 원본 참고",
     refs:[
       { yt:'D968qfUZMUE', url:'https://www.youtube.com/watch?v=D968qfUZMUE', label:'원본 MV', short:'A2O LITE 「NEON」 Official Video' },
@@ -2119,107 +2143,8 @@ POSE.sideGroove = mkStage({
   armR: beatsA(function(lb){ var s = Math.sin(TAU*lb/4); return { a: 18 - 8*s, af: -5 - 5*s }; }),
   handL: [[0,0.2],[8,0.2]], handR: [[0,0.2],[8,0.2]]
 });
-
-/* ============================================================
-   A2O LITE 「NEON」 포인트 안무 — 130 BPM 4동작 × 8카운트
-   시리·아이찡 2인 인트로(제이블랙 안무)의 포인트를 1인 천재맨용으로:
-   ① 발 고정 V 스윙 → 앞으로 숙여 손 허리
-   ② 대각선 뻗어 손 → 위로 → 고개 콱 → 카메라 콕
-   ③ 로우 바운스 → 엉덩이 슥 → 사이드 킥
-   ④ 어깨 털기(쉬미) → 고개 숙여 → 양팔 만세 → W 열기
-============================================================ */
-POSE.neonV = mkStage({
-  footLx: [[0,-13],[8,-13]], footRx: [[0,13],[8,13]],
-  rootX:  [[0,0],[1.6,-15],[2.4,-15],[3.4,15],[4.2,15],[5.2,0],[7.0,0],[8,0]],
-  lean:   [[0,0],[1.6,-0.15],[2.4,-0.15],[3.4,0.15],[4.2,0.15],[5.2,0.05],[7.0,0.05],[8,0]],
-  dip:    [[0,8],[1.4,4],[2.4,4],[3.4,4],[4.6,22],[5.4,19],[6.2,24],[7.0,19],[8,8]],
-  headTilt: [[0,0.02],[1.6,0.07],[3.4,-0.07],[5.2,-0.03],[7.0,-0.03],[8,0.02]],
-  headDy: [[0,4],[1.4,0],[4.6,7],[7.0,6],[8,4]],
-  headDx: [[0,0],[0.9,8],[1.6,0],[8,0]],
-  shUpL:  [[0,0],[1.8,5],[4.2,5],[5.0,-2],[7.0,-2],[8,0]],
-  shUpR:  [[0,0],[1.8,5],[4.2,5],[5.0,-2],[7.0,-2],[8,0]],
-  armL:   [[0,{a:26,af:-120}],[1.0,{a:44,af:-58}],[1.8,{a:118,af:140}],[2.4,{a:118,af:140}],[3.4,{a:128,af:146}],[4.2,{a:118,af:140}],[5.0,{a:52,af:-40}],[7.0,{a:52,af:-40}],[7.6,{a:40,af:-84}],[8,{a:26,af:-120}]],
-  armR:   [[0,{a:26,af:-120}],[1.0,{a:44,af:-58}],[1.8,{a:118,af:140}],[2.4,{a:118,af:140}],[3.4,{a:128,af:146}],[4.2,{a:118,af:140}],[5.0,{a:52,af:-40}],[7.0,{a:52,af:-40}],[7.6,{a:40,af:-84}],[8,{a:26,af:-120}]],
-  handL:  [[0,.4],[1.8,1],[4.2,1],[5.0,.2],[8,.4]],
-  handR:  [[0,.4],[1.8,1],[4.2,1],[5.0,.2],[8,.4]]
-});
-
-POSE.neonPoint = mkStage({
-  footLx: [[0,-18],[8,-18]],
-  footRx: [[0,18],[1.4,8],[2.2,8],[3.0,16],[4.6,16],[6.4,15],[8,18]],
-  footRlift: [[0,0],[0.7,8],[1.4,0],[8,0]],
-  rootX:  [[0,0],[1.4,-8],[2.2,-6],[3.0,0],[8,0]],
-  lean:   [[0,0],[1.4,-0.09],[2.2,-0.05],[3.0,0],[6.4,0],[7.5,0.02],[8,0]],
-  dip:    [[0,8],[1.4,5],[3.0,2],[4.6,3],[5.2,6],[6.4,9],[7.5,8],[8,8]],
-  headTilt: [[0,0],[1.4,0.07],[3.0,0],[3.4,0.09],[4.0,-0.09],[4.6,0.06],[5.2,0],[8,0]],
-  headDx: [[0,0],[1.4,-6],[3.0,0],[3.4,-10],[4.0,10],[4.6,-8],[5.2,0],[8,0]],
-  headDy: [[0,3],[3.0,-2],[5.2,4],[6.4,5],[8,3]],
-  shUpR:  [[0,0],[1.4,4],[3.0,7],[4.6,7],[5.2,2],[6.4,4],[8,0]],
-  shUpL:  [[0,0],[3.0,1],[6.4,3],[8,0]],
-  armR:   [[0,{a:22,af:-10}],[1.4,{a:122,af:134}],[2.2,{a:124,af:136}],[3.0,{a:165,af:176}],[4.6,{a:165,af:176}],[5.0,{a:52,af:-140}],[6.0,{a:52,af:-140}],[6.6,{a:96,af:-58}],[7.6,{a:96,af:-58}],[8,{a:22,af:-10}]],
-  armL:   [[0,{a:22,af:-10}],[1.4,{a:26,af:-112}],[4.6,{a:26,af:-112}],[5.0,{a:40,af:-96}],[6.0,{a:40,af:-96}],[6.6,{a:96,af:-58}],[7.6,{a:96,af:-58}],[8,{a:22,af:-10}]],
-  handR:  [[0,.25],[1.4,1],[4.6,1],[5.0,.3],[6.6,.6],[7.6,.6],[8,.25]],
-  handL:  [[0,.25],[5.0,.3],[6.6,.6],[7.6,.6],[8,.25]]
-});
-
-POSE.neonBounce = mkStage({
-  footLx: [[0,-18],[8,-18]],
-  footRx: beatsN(function(lb){ return seqN(lb, [[0,18],[6.1,18],[6.8,74],[7.25,74],[7.95,18],[8,18]]); }),
-  footRlift: beatsN(function(lb){ return seqN(lb, [[0,0],[6.1,0],[6.8,48],[7.25,48],[7.95,0],[8,0]]); }),
-  rootX:  [[0,0],[2.4,0],[3.4,-6],[4.4,-6],[5.2,20],[6.0,22],[6.6,2],[7.0,-8],[7.8,-8],[8,0]],
-  lean:   [[0,0],[1.4,0],[2.6,0.11],[4.2,0.11],[5.0,-0.10],[6.2,-0.08],[6.7,0.08],[7.6,-0.10],[8,0]],
-  headTilt: [[0,0],[2.6,0.04],[4.2,0.04],[5.2,-0.06],[6.2,-0.04],[6.8,0.06],[7.5,0.05],[8,0]],
-  dip: beatsN(function(lb){
-    var low = seqN(lb, [[0,0],[1.5,0],[2.5,1],[4.4,1],[5.0,0.85],[6.4,0.85],[7.0,0.95],[7.9,0.9],[8,0]]);
-    return 6 + 8*beP(lb) + 24*low;
-  }),
-  headDy: beatsN(function(lb){
-    var low = seqN(lb, [[0,0],[1.6,0],[2.8,1],[4.4,1],[5.2,0.6],[6.4,0.6],[7.4,0.8],[8,0]]);
-    return 2 + 3*low + 2*beP(lb);
-  }),
-  shUpL: beatsN(function(lb){ return 2*beP(lb) + 3*seqN(lb, [[0,0],[2.6,0],[3.4,1],[4.2,1],[5.0,0],[8,0]]); }),
-  shUpR: beatsN(function(lb){ return 2*beP(lb) + 3*seqN(lb, [[0,0],[2.6,0],[3.4,1],[4.2,1],[5.0,0],[8,0]]); }),
-  armL:   [[0,{a:22,af:-10}],[0.8,{a:32,af:22}],[1.6,{a:22,af:-10}],[2.4,{a:30,af:10}],[3.4,{a:42,af:36}],[4.4,{a:42,af:36}],[5.2,{a:86,af:104}],[6.1,{a:86,af:104}],[6.6,{a:74,af:84}],[7.0,{a:88,af:96}],[7.8,{a:88,af:96}],[8,{a:22,af:-10}]],
-  armR:   [[0,{a:22,af:-10}],[0.8,{a:32,af:22}],[1.6,{a:22,af:-10}],[2.4,{a:30,af:10}],[3.4,{a:42,af:36}],[4.4,{a:42,af:36}],[5.2,{a:30,af:-128}],[6.1,{a:30,af:-128}],[6.6,{a:64,af:40}],[7.0,{a:88,af:96}],[7.8,{a:88,af:96}],[8,{a:22,af:-10}]],
-  handL:  [[0,.2],[2.4,.7],[4.4,.7],[5.2,.9],[6.1,.9],[7.0,1],[7.8,1],[8,.2]],
-  handR:  [[0,.2],[2.4,.7],[4.4,.7],[5.2,.3],[6.1,.3],[7.0,1],[7.8,1],[8,.2]]
-});
-
-POSE.neonShoulder = mkStage({
-  footLx: [[0,-24],[8,-24]], footRx: [[0,24],[8,24]],
-  rootX: beatsN(function(lb){
-    var env = seqN(lb, [[0,1],[2.0,1],[2.6,0],[5.4,0],[5.9,1],[6.8,1],[7.2,0],[8,0]]);
-    return 5*Math.sin(TAU*lb)*env + seqN(lb, [[5.4,0],[5.9,16],[6.7,16],[7.2,0],[8,0]]);
-  }),
-  lean: beatsN(function(lb){
-    var env = seqN(lb, [[0,1],[2.0,1],[2.6,0],[8,0]]);
-    return 0.045*Math.sin(TAU*lb)*env + seqN(lb, [[5.4,0],[5.9,0.07],[6.7,0.07],[7.2,0],[8,0]]);
-  }),
-  headTilt: beatsN(function(lb){
-    var shim = seqN(lb, [[0,1],[2.0,1],[2.6,0],[8,0]]);
-    var sideTurn = seqN(lb, [[5.4,0],[5.9,-0.05],[6.7,-0.05],[7.2,0],[8,0]]);
-    return -0.045*Math.sin(TAU*lb)*shim + seqN(lb, [[3.1,0],[3.7,-0.11],[4.4,-0.11],[4.9,0.02],[5.4,0],[8,0]]) + sideTurn;
-  }),
-  headDx: beatsN(function(lb){
-    return seqN(lb, [[3.0,0],[3.6,9],[4.4,9],[4.9,0],[8,0]]);
-  }),
-  headDy: beatsN(function(lb){
-    return 1 + 2*beP(lb)*seqN(lb, [[0,1],[2.2,1],[2.8,0],[8,0]]) + seqN(lb, [[2.2,0],[2.8,12],[3.2,12],[3.7,-2],[4.6,-2],[5.2,1],[8,1]]);
-  }),
-  dip: beatsN(function(lb){
-    return 4 + 7*beP(lb)*seqN(lb, [[0,1],[2.2,1],[2.8,0],[8,0]]) + seqN(lb, [[2.2,0],[2.8,17],[3.3,17],[3.8,2],[5.6,2],[6.2,8],[8,4]]);
-  }),
-  shUpL: beatsN(function(lb){
-    return 7*Math.sin(TAU*lb)*seqN(lb, [[0,0.3],[0.4,1],[2.1,1],[2.6,0],[8,0]]) - 4*seqN(lb, [[2.3,0],[2.9,1],[3.3,1],[3.8,0],[8,0]]) + 7*seqN(lb, [[3.2,0],[3.8,1],[5.4,1],[6.0,0],[8,0]]);
-  }),
-  shUpR: beatsN(function(lb){
-    return -7*Math.sin(TAU*lb)*seqN(lb, [[0,0.3],[0.4,1],[2.1,1],[2.6,0],[8,0]]) - 4*seqN(lb, [[2.3,0],[2.9,1],[3.3,1],[3.8,0],[8,0]]) + 7*seqN(lb, [[3.2,0],[3.8,1],[5.4,1],[6.0,0],[8,0]]);
-  }),
-  armL: [[0,{a:34,af:-88}],[0.5,{a:34,af:-98}],[1.1,{a:34,af:-88}],[1.7,{a:34,af:-98}],[2.2,{a:34,af:-88}],[2.8,{a:30,af:-46}],[3.3,{a:30,af:-46}],[3.9,{a:164,af:176}],[5.4,{a:164,af:176}],[6.0,{a:94,af:148}],[6.9,{a:94,af:148}],[7.5,{a:44,af:-40}],[8,{a:34,af:-88}]],
-  armR: [[0,{a:34,af:-88}],[0.5,{a:34,af:-98}],[1.1,{a:34,af:-88}],[1.7,{a:34,af:-98}],[2.2,{a:34,af:-88}],[2.8,{a:30,af:-46}],[3.3,{a:30,af:-46}],[3.9,{a:164,af:176}],[5.4,{a:164,af:176}],[6.0,{a:94,af:148}],[6.9,{a:94,af:148}],[7.5,{a:44,af:-40}],[8,{a:34,af:-88}]],
-  handL: [[0,.8],[2.2,.8],[2.8,.3],[3.3,.3],[3.9,1],[5.4,1],[6.0,.9],[6.9,.9],[7.5,.4],[8,.8]],
-  handR: [[0,.8],[2.2,.8],[2.8,.3],[3.3,.3],[3.9,1],[5.4,1],[6.0,.9],[6.9,.9],[7.5,.4],[8,.8]]
-});
+/* A2O LITE 「NEON」 제이블랙 x 리정 챌린지 — 예전 절차형 가짜 안무(POSE.neonV 등)는 삭제.
+   NEON 은 실제 리정 춤에서 뽑은 관절(videos/neon-pose.json · 8카운트×6 · 130 BPM)로 천재맨을 그린다. */
 
 /* ============================================================
    app state
@@ -2266,6 +2191,8 @@ var speedChips = $('speedChips'), btnMirror = $('btnMirror'), btnCam = $('btnCam
 var layoutRow = $('layoutRow'), layoutChips = $('layoutChips');
 var ytLoopRow = $('ytLoopRow'), btnSetA = $('btnSetA'), btnSetB = $('btnSetB'), btnLoop = $('btnLoop'), btnLoopClear = $('btnLoopClear');
 var btnSkip = $('btnSkip'), btnPause = $('btnPause'), btnStop = $('btnStop');
+var btnLocalMusic = $('btnLocalMusic'), localMusicInput = $('localMusicInput'), localMusicName = $('localMusicName');
+var musicOffRow = $('musicOffRow'), musicOffVal = $('musicOffVal'), btnMusicOffMinus = $('btnMusicOffMinus'), btnMusicOffPlus = $('btnMusicOffPlus'), btnMusicOffZero = $('btnMusicOffZero');
 var stamp = $('stamp'), doneSub = $('doneSub'), statToday = $('statToday'), statStreak = $('statStreak'), statWeek = $('statWeek'), weekStripDone = $('weekStripDone');
 var btnAgain = $('btnAgain'), btnHome = $('btnHome');
 var refTray = $('refTray'), refTitle = $('refTitle'), refMain = $('refMain'), refMore = $('refMore');
@@ -2352,7 +2279,7 @@ function routineCardHTML(r){
         '<span class="r-body">' +
           '<span class="r-title">' + r.title + '</span>' +
           '<span class="r-sub">' + r.sub + '</span>' +
-          '<span class="r-meta">' + (r.weekly ? '<span class="r-chip hot">이번 주 릴스</span>' : '') + '<span class="r-chip">' + r.bpm + ' BPM</span><span class="r-chip">8카운트 × ' + r.moves.length + '</span>' + (r.video ? '<span class="r-chip hot">실사 순자</span>' : '') + '</span>' +
+          '<span class="r-meta">' + (r.weekly ? '<span class="r-chip hot">이번 주 릴스</span>' : '') + '<span class="r-chip">' + r.bpm + ' BPM</span><span class="r-chip">8카운트 × ' + r.moves.length + '</span>' + (r.video ? '<span class="r-chip hot">실사 순자</span>' : (r.pose ? '<span class="r-chip hot">실제 관절</span>' : '')) + '</span>' +
         '</span>' +
         '<span class="r-go" aria-hidden="true">›</span>' +
       '</button>' +
@@ -2554,6 +2481,7 @@ function playBeat(b, when){
 function scheduleAudio(){
   if(S.mode !== 'canvas' || !actx || !master || muted) return;
   if(video02Active()) return;   // 실사 순자 영상 모드에서는 영상에 담긴 루틴 BPM 비트가 소리를 맡는다
+  if(localMusicActive()) return; // 🎵 내 음악을 고르면 자체 비트(메트로놈)는 꺼지고 내 음악이 우선
   if(actx.state !== 'running'){ S.nextBeat = Math.max(S.nextBeat, Math.ceil(S.beatPos)); return; }
   var bps = curBpm() / 60;
   if(S.nextBeat < Math.floor(S.beatPos) - 1) S.nextBeat = Math.ceil(S.beatPos);
@@ -2565,6 +2493,103 @@ function scheduleAudio(){
     playBeat(S.nextBeat, when);
     S.nextBeat++;
   }
+}
+
+/* ============================================================
+   🎵 내 음악 — 폰에 이미 받아 둔 MP3를 고르면 그 자리에서만 재생
+   · 서버·GitHub로 올리지 않는다 · URL.createObjectURL 로만 재생(교체 시 이전 URL 해제)
+   · 재생/일시정지/그만/다음 동작/배속(0.5x·0.75x·1.0x)이 천재맨 비트 시계와 함께 움직임
+   · 루틴 한 사이클(8카운트×동작 수)마다 같은 자리로 돌아오고, 시작 위치는 0.5초씩 미세조정
+============================================================ */
+var localMusic = { el:null, url:'', name:'', offset:0, ready:false };
+function localMusicActive(){ return !!(localMusic.el && localMusic.url); }
+function localMusicCycleBeats(){ return S.routine ? (S.routine.moves.length * BEATS_PER_MOVE) : 0; }
+function localMusicTimeAt(pos){
+  var cyc = localMusicCycleBeats();
+  if(!cyc || !S.routine) return localMusic.offset;
+  var b = pos - Math.floor(pos / cyc) * cyc;
+  return Math.max(0, localMusic.offset + b * 60 / S.routine.bpm);
+}
+function localMusicSeek(beatPos){
+  if(!localMusicActive()) return;
+  try{
+    var el = localMusic.el, t = localMusicTimeAt(beatPos == null ? S.beatPos : beatPos);
+    if(isFinite(el.duration) && el.duration > 0) t = Math.min(t, Math.max(0, el.duration - 0.05));
+    el.currentTime = t;
+  }catch(e){}
+}
+function localMusicPlayFromBeat(){
+  if(!localMusicActive()) return;
+  var el = localMusic.el;
+  try{ el.playbackRate = S.speed || 1; }catch(e){}
+  localMusicSeek();
+  try{ var pr = el.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(e){}
+}
+function localMusicPause(){ if(localMusicActive()){ try{ localMusic.el.pause(); }catch(e){} } }
+function localMusicSync(){
+  // 재생 중 매 프레임 — 천재맨 비트 시계와 내 음악 시각이 0.25초 넘게 벌어지면 그 자리로 맞춘다
+  if(!localMusicActive() || !S.running || S.paused) return;
+  var el = localMusic.el;
+  try{
+    var want = localMusicTimeAt(S.beatPos);
+    if(Math.abs(el.currentTime - want) > 0.25) el.currentTime = want;
+    if(el.paused && !el.ended){ var pr = el.play(); if(pr && pr.catch) pr.catch(function(){}); }
+    if(Math.abs(el.playbackRate - (S.speed || 1)) > 0.001) el.playbackRate = S.speed || 1;
+  }catch(e){}
+}
+function setLocalMusicFile(file){
+  if(!file) return;
+  try{
+    if(localMusic.url){ try{ URL.revokeObjectURL(localMusic.url); }catch(e){} }   // 이전 파일 URL 해제
+    localMusic.url = URL.createObjectURL(file);
+    localMusic.name = file.name || '내 음악';
+    localMusic.offset = 0;
+    localMusic.ready = false;
+    var el = localMusic.el;
+    if(!el){
+      el = new Audio(); el.preload = 'auto'; localMusic.el = el;
+      el.addEventListener('loadedmetadata', function(){
+        localMusic.ready = true;
+        if(S.running && !S.paused) localMusicPlayFromBeat(); else localMusicSeek(S.beatPos);
+        applyLocalMusicUI();
+      });
+      el.addEventListener('error', function(){ toast('이 파일은 재생할 수 없어요 — 다른 음악 파일을 골라 주세요'); });
+    }
+    el.src = localMusic.url;
+    try{ el.muted = !!muted; }catch(e){}
+    el.load();
+    applyLocalMusicUI();
+    toast('🎵 내 음악 준비 완료 · 자체 비트는 꺼요 (이 폰에서만 재생돼요)');
+  }catch(e){}
+}
+function setLocalMusicOffset(delta){
+  localMusic.offset = Math.max(0, Math.round((localMusic.offset + delta) * 10) / 10);
+  localMusicSeek(); applyLocalMusicUI();
+}
+function setLocalMusicZeroHere(){
+  if(!localMusicActive()) return;
+  var el = localMusic.el, cyc = localMusicCycleBeats();
+  var inCycle = (cyc && S.routine) ? ((S.beatPos - Math.floor(S.beatPos / cyc) * cyc) * 60 / S.routine.bpm) : 0;
+  localMusic.offset = Math.max(0, Math.round((el.currentTime - inCycle) * 10) / 10);
+  localMusicSeek(); applyLocalMusicUI();
+}
+function clearLocalMusic(){
+  localMusicPause();
+  if(localMusic.url){ try{ URL.revokeObjectURL(localMusic.url); }catch(e){} }
+  localMusic.url = ''; localMusic.name = ''; localMusic.offset = 0; localMusic.ready = false;
+  if(localMusic.el){ try{ localMusic.el.removeAttribute('src'); localMusic.el.load(); }catch(e){} }
+  applyLocalMusicUI();
+}
+function applyLocalMusicUI(){
+  var on = localMusicActive();
+  if(localMusicName){
+    localMusicName.hidden = !on;
+    if(on){ localMusicName.textContent = '🎵 ' + localMusic.name; localMusicName.title = localMusic.name; }
+  }
+  if(musicOffRow) musicOffRow.hidden = !on;
+  if(musicOffVal) musicOffVal.textContent = (localMusic.offset > 0 ? '+' : '') + localMusic.offset.toFixed(1) + 's';
+  if(btnLocalMusic) btnLocalMusic.classList.toggle('active', on);
+  if(sunjaVideo){ try{ sunjaVideo.muted = !!muted || on; }catch(e){} }
 }
 
 /* ============================================================
@@ -2616,7 +2641,7 @@ var POSE02_N = 17;
 var pose02 = null, pose02State = 'idle'; // idle | loading | ready | failed
 // v8 — 실사 순자 영상이 있는 루틴(01 슬릭백 · 02 투스텝)이 루틴별 관절 JSON을 각자 쓴다
 var poseUrls = {};   // url -> { state:'idle'|'loading'|'ready'|'failed', data:null }
-function poseUrlFor(r){ return (r && r.video && r.pose) ? r.pose : null; } // 관절 JSON 없는 실사 루틴(NEON)은 null → 절차형 천재맨으로 그린다
+function poseUrlFor(r){ return (r && r.pose) ? r.pose : null; } // 실제 관절 JSON이 있으면 영상이 없어도(리정 NEON) 그 관절로 천재맨을 그린다
 function syncPose02(){
   var key = poseUrlFor(S.routine);
   if(!key){ pose02 = null; pose02State = 'none'; return; }
@@ -2875,7 +2900,7 @@ function drawGuide(){
   if(isBasic && !S.running && S.routine.previewT !== undefined && S.routine.previewT !== null) t = S.routine.previewT;
 
   /* routine 02 — 순자 영상의 실제 추적 관절로 그린다 (실패 시 아래 기하 꿔라맨으로 폴백) */
-  if(S.routine.video && pose02 && pose02State === 'ready'){
+  if(pose02 && pose02State === 'ready'){
     var fr = v02FrameRect(W, H), vdw = fr.dw, vdh = fr.dh, vox = fr.ox, voy = fr.oy;
     var vt = t * 60 / S.routine.bpm;
     var vdur = (pose02.n && pose02.fps) ? (pose02.n / pose02.fps) : 20; // v8 — 관절 데이터 길이(초): 02=20.0초 · 01=17.458초
@@ -3223,15 +3248,16 @@ function syncFsUI(){
   if(!fsHud) return;
   var hasV02 = (S.mode === 'canvas' && !!(S.routine && S.routine.video) && !v02Fallback);
   var isBasics = (S.mode === 'canvas' && !!(S.routine && S.routine.basics));
+  var poseOnly = (S.mode === 'canvas' && !!(S.routine && S.routine.pose && !S.routine.video));
   if(fsViewChips){
     fsViewChips.hidden = !hasV02;
     [].forEach.call(fsViewChips.querySelectorAll('.seg-btn'), function(b){ b.classList.toggle('active', hasV02 && b.dataset.view === view02); });
   }
   if(fsPartChips){
-    fsPartChips.hidden = !(isBasics || (hasV02 && view02 !== 'video'));
+    fsPartChips.hidden = !(isBasics || (hasV02 && view02 !== 'video') || poseOnly);
     [].forEach.call(fsPartChips.querySelectorAll('.seg-btn'), function(b){ b.classList.toggle('active', b.dataset.part === curPart()); });
   }
-  if(fsChips) fsChips.hidden = !(hasV02 || isBasics);
+  if(fsChips) fsChips.hidden = !(hasV02 || isBasics || poseOnly);
   if(fsCnt) fsCnt.hidden = (S.mode !== 'canvas');
   if(fsSkip) fsSkip.hidden = (S.mode !== 'canvas');
   if(fsSpeed) fsSpeed.textContent = fmtSpeed((S.screen === 'practice') ? S.speed : settings.speed);
@@ -3249,6 +3275,7 @@ function cleanupMedia(){
   exitFullscreenUI();
   try{ if(actx && actx.state === 'running') actx.suspend().catch(function(){}); }catch(e){}
   try{ if(sunjaVideo){ sunjaVideo.pause(); } }catch(e){}
+  localMusicPause();
   destroyYtPlayer();
   stopCamera();
   updatePauseUI();
@@ -3275,6 +3302,7 @@ function setBodyPart(v){
 function applyView02(){
   var on = (S.mode === 'canvas' && !!(S.routine && S.routine.video));
   var isBasics = (S.mode === 'canvas' && !!(S.routine && S.routine.basics));
+  var poseOnly = (S.mode === 'canvas' && !!(S.routine && S.routine.pose && !S.routine.video)); // NEON — 영상 없이 실제 관절만
   guideWrap.classList.toggle('v02', on);
   viewPill.hidden = !on;
   guideWrap.dataset.view = (on && !v02Fallback) ? view02 : 'canvas';
@@ -3283,7 +3311,7 @@ function applyView02(){
   });
   // 부위별 연습 pill — 실사 겹쳐보기·천재맨이 보일 때, 그리고 무대 기본기 전체
   if(partPill){
-    partPill.hidden = !((on && !v02Fallback && view02 !== 'video') || isBasics);
+    partPill.hidden = !((on && !v02Fallback && view02 !== 'video') || isBasics || poseOnly);
     [].forEach.call(partPill.querySelectorAll('.vp-btn'), function(b){
       b.classList.toggle('active', b.dataset.part === curPart());
     });
@@ -3303,7 +3331,7 @@ function startVideo02(r){
   try{
     sunjaVideo.pause();
     sunjaVideo.loop = true;
-    sunjaVideo.muted = !!muted;
+    sunjaVideo.muted = !!muted || localMusicActive();
     sunjaVideo.playbackRate = S.speed;
     if('preservesPitch' in sunjaVideo) sunjaVideo.preservesPitch = true;
     try{ sunjaVideo.currentTime = 0; }catch(e){}
@@ -3368,7 +3396,8 @@ function startBuiltin(id, durSec){
   enterPracticeHistory();
   showScreen('practice');
   prepareSession();
-  if(r.video){ startVideo02(r); loadPose02(true); } else v02Fallback = false;
+  if(r.video) startVideo02(r); else v02Fallback = false;
+  loadPose02(true); // 관절 JSON이 있는 루틴(슬릭백·투스텝·NEON)은 실제 관절을 받아 온다 — 없으면 none
   applyView02();
   renderRefTray();
 }
@@ -3417,6 +3446,7 @@ function prepareSession(){
   S.autoRamp = (am === 'ramp');
   S.speed = (am === 'ramp') ? 0.5 : (am === 'steady' ? 1 : (+settings.speed || 1));
   if(S.speed !== 0.5 && S.speed !== 0.75 && S.speed !== 1) S.speed = 1;
+  if(localMusicActive()) localMusicSeek(0);
   if(video02Active()){ try{ sunjaVideo.playbackRate = S.speed; if('preservesPitch' in sunjaVideo) sunjaVideo.preservesPitch = true; }catch(e){} }
   if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.setPlaybackRate(S.speed); }catch(e){} }
   updatePauseUI();
@@ -3450,6 +3480,7 @@ function beginSession(){
 function startMediaPlayback(){
   if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.playVideo(); }catch(e){} }
   if(video02Active()){ try{ var vp = sunjaVideo.play(); if(vp && vp.catch) vp.catch(function(){}); }catch(e){} }
+  if(S.mode === 'canvas' && localMusicActive()) localMusicPlayFromBeat();
 }
 function pauseSession(){
   if(!S.running || S.paused) return;
@@ -3457,6 +3488,7 @@ function pauseSession(){
   try{ if(actx && actx.state === 'running') actx.suspend().catch(function(){}); }catch(e){}
   if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.pauseVideo(); }catch(e){} }
   if(video02Active()){ try{ sunjaVideo.pause(); }catch(e){} }
+  localMusicPause();
   updatePauseUI();
 }
 function resumeSession(){
@@ -3492,6 +3524,7 @@ function skipMove(){
     var nextMi = Math.floor(S.beatPos / BEATS_PER_MOVE) % S.routine.moves.length;
     try{ sunjaVideo.currentTime = nextMi * (BEATS_PER_MOVE * 60 / S.routine.bpm); }catch(e){}
   }
+  if(localMusicActive()) localMusicSeek();
 }
 function finishSession(){
   if(!S.running) return;
@@ -3500,6 +3533,7 @@ function finishSession(){
   try{ if(actx && actx.state === 'running') actx.suspend().catch(function(){}); }catch(e){}
   if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.pauseVideo(); }catch(e){} }
   try{ if(sunjaVideo) sunjaVideo.pause(); }catch(e){}
+  localMusicPause();
   stopCamera();
   commitPractice(sec);
   if(S.mode === 'canvas' && S.routineId && findRoutine(S.routineId)) setDone(S.routineId, true);   // v7 — 끝까지 하면 자동 완료 체크
@@ -3556,6 +3590,7 @@ function drawLoop(ts){
         S.beatPos += dt * (curBpm() / 60);
         scheduleAudio();
       }
+      if(localMusicActive()) localMusicSync();
     }
     if(S.elapsed >= S.duration){
       S.elapsed = S.duration;
@@ -3622,6 +3657,7 @@ function applyRate(rate){
   S.speed = rate;
   if(S.mode === 'yt' && ytPlayer && ytState.ready){ try{ ytPlayer.setPlaybackRate(rate); }catch(e){} }
   if(video02Active()){ try{ sunjaVideo.playbackRate = rate; if('preservesPitch' in sunjaVideo) sunjaVideo.preservesPitch = true; }catch(e){} }
+  if(localMusicActive()){ try{ localMusic.el.playbackRate = rate; }catch(e){} }
   applySpeedChips();
   updateAutoUI();
 }
@@ -3655,7 +3691,8 @@ function toggleMute(){
   muted = !!settings.muted;
   if(master){ try{ master.gain.value = muted ? 0 : 0.55; }catch(e){} }
   if(ytPlayer && ytState.ready){ try{ muted ? ytPlayer.mute() : ytPlayer.unMute(); }catch(e){} }
-  if(sunjaVideo){ try{ sunjaVideo.muted = muted; }catch(e){} }
+  if(sunjaVideo){ try{ sunjaVideo.muted = muted || localMusicActive(); }catch(e){} }
+  if(localMusicActive()){ try{ localMusic.el.muted = muted; }catch(e){} }
   applyMuteUI();
 }
 
@@ -4296,6 +4333,11 @@ btnSkip.addEventListener('click', skipMove);
 btnMute.addEventListener('click', toggleMute);
 btnMirror.addEventListener('click', toggleMirror);
 btnCam.addEventListener('click', toggleCamera);
+if(btnLocalMusic) btnLocalMusic.addEventListener('click', function(){ localMusicInput.click(); });
+if(localMusicInput) localMusicInput.addEventListener('change', function(){ setLocalMusicFile(this.files && this.files[0]); this.value = ''; });
+if(btnMusicOffMinus) btnMusicOffMinus.addEventListener('click', function(){ setLocalMusicOffset(-0.5); });
+if(btnMusicOffPlus) btnMusicOffPlus.addEventListener('click', function(){ setLocalMusicOffset(0.5); });
+if(btnMusicOffZero) btnMusicOffZero.addEventListener('click', function(){ setLocalMusicZeroHere(); });
 ytWrap.addEventListener('click', function(){ if(S.mode === 'yt') togglePause(); });
 
 speedChips.addEventListener('click', function(e){
@@ -4371,6 +4413,7 @@ renderHome();
 setLayout('stack', false);
 updatePauseUI();
 applyView02();
+applyLocalMusicUI();
 loadPose02(); // routine 02 관절 데이터 미리 받아 둔다
 requestAnimationFrame(drawLoop);
 
@@ -4382,7 +4425,15 @@ window.__dd = {
       view: guideWrap.dataset.view, customMin:settings.customMin, timeSlot:settings.timeSlot, durationMin:settings.durationMin,
       bodyPart02:settings.bodyPart02, tpOpen:tpOpen, tpSel:tpSel, fsActive:fsActive,
       done: doneIds.slice(), hideDone: foldState.hideDone, closed: foldState.closed, reveal: doneReveal,
+      pose02State: pose02State, poseN: (pose02 && pose02.n) || 0, poseFps: (pose02 && pose02.fps) || 0,
       jumpBlend: !!jumpBlend };
+  },
+  music: function(){
+    return { active: localMusicActive(), name: localMusic.name, offset: localMusic.offset, ready: localMusic.ready,
+      cur: localMusic.el ? +localMusic.el.currentTime.toFixed(2) : 0, rate: localMusic.el ? localMusic.el.playbackRate : 0,
+      paused: localMusic.el ? localMusic.el.paused : null, muted: localMusic.el ? localMusic.el.muted : null,
+      dur: (localMusic.el && isFinite(localMusic.el.duration)) ? +localMusic.el.duration.toFixed(2) : 0,
+      want: +localMusicTimeAt(S.beatPos).toFixed(2), urlIsBlob: !!(localMusic.url && localMusic.url.indexOf('blob:') === 0) };
   },
   skip: function(sec){ S.elapsed = Math.max(0, Math.min(S.duration, +sec || 0)); S.lastTs = 0; },
   beat: function(b){ S.beatPos = Math.max(0, +b || 0); S.curCount = -1; S.curMoveIdx = -1; },
