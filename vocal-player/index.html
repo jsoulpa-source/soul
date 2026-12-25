@@ -27494,7 +27494,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       q.listen = true;
       return optHtml(q, '🎧 멜로디 듣고 고르기', '기준음 + ' + (q.n || []).length + '음', '기준음(2옥 도) → 멜로디 · 한 번 듣고 맞히면 100점');
     }
-    if (q.type === 'quality') return optHtml(q, '🎶 듣고 화음 이름 맞히기', '장3 · 단3 · 세븐스(7th)', q.twoTap ? '1타 블록 → 2타 → 아르페지오로 세 번 들려줘요' : '화음이 하나씩 쌓여 울려요');
+    if (q.type === 'quality') return optHtml(q, '🎶 듣고 화음 이름 맞히기', '장3 · 단3 · 세븐스(7th)', q.twoTap ? '한 번 듣고 맞히면 100점 · 들을수록 5점씩' : '화음이 하나씩 쌓여 울려요');
     /* v9.41 — 데일리 화음 5문제: 흐름 속 오답 · 해결 코드 · 3음/7음 꺼내기(허밍 · 보기) */
     if (q.type === 'flow') return v941FlowHtml(q);
     if (q.type === 'resolve') return optHtml(q, '🎵 다음에 이어질 코드', '진행의 역할', '');
