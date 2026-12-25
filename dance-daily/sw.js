@@ -1,5 +1,5 @@
 /* 하루 1~5분 무대 기본기·쇼츠 댄스 따라 하기 — service worker */
-const CACHE = 'dance-daily-v7';
+const CACHE = 'dance-daily-v8-neon';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './videos/twostep-sunja.mp4', './videos/twostep-pose.json'];
 
 self.addEventListener('install', (event) => {

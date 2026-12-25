@@ -768,6 +768,78 @@ body.stage-full .toast{ bottom:calc(136px + var(--safe-bot)); }
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration:.001s !important; transition-duration:.001s !important; }
 }
+/* ================= v8: NEON 포인트 안무 (이번 주 릴스) ================= */
+.routine-card.weekly{
+  border-color:rgba(216,185,124,.55);
+  background:linear-gradient(135deg, rgba(216,185,124,.16) 0%, #171b2a 58%);
+  box-shadow:0 6px 22px rgba(216,185,124,.12);
+}
+.routine-card.weekly .r-num{
+  font-size:10.5px; letter-spacing:.03em;
+  background:linear-gradient(145deg, #f3dcae, #c9a866); border-color:transparent; color:#1a1407;
+  box-shadow:0 4px 12px rgba(216,185,124,.32);
+}
+.routine-card.weekly .r-title{ color:var(--gold-hi); }
+.routine-card.weekly.is-done{ border-color:rgba(216,185,124,.62); }
+/* v7 루틴 카드 회전(✓·›)이 참고 링크 스트립 높이에 끌려가지 않게 카드 줄만 기준으로 */
+.routine-row{ position:relative; }
+
+/* 카드 바로 아래 — 원본 참고 링크 (원본 보기 · 원본 음악으로 연습) */
+.routine-refs{
+  display:flex; flex-direction:column; gap:6px;
+  margin:6px 4px 0; padding:8px 9px 9px; border-radius:16px;
+  background:linear-gradient(140deg, rgba(140,122,230,.16) 0%, rgba(17,20,30,.92) 72%);
+  border:1px solid rgba(140,122,230,.34);
+}
+.routine-refs .rr-head{ display:flex; align-items:center; gap:5px; min-width:0; }
+.routine-refs .rr-ico{ flex:0 0 auto; font-size:11px; line-height:1; }
+.routine-refs .rr-title{ font-size:11px; font-weight:800; color:var(--gold-hi); letter-spacing:-.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.routine-refs .rr-main{ display:flex; gap:6px; }
+.routine-ref-btn{
+  flex:1 1 0; min-width:0; height:38px; padding:0 6px; border-radius:12px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  font-size:12px; font-weight:800; letter-spacing:-.2px; white-space:nowrap; text-decoration:none;
+  font-family:inherit; touch-action:manipulation;
+  transition:transform .12s ease, background .15s, border-color .15s;
+}
+.routine-ref-btn:active{ transform:scale(.97); }
+.routine-ref-btn.ext{ color:var(--gold-hi); background:rgba(216,185,124,.10); border:1px solid rgba(216,185,124,.46); }
+.routine-ref-btn.live{ color:#1a1407; border:none; background:linear-gradient(145deg, #f3dcae, #c9a866); box-shadow:0 4px 12px rgba(216,185,124,.28); }
+.routine-refs .rr-more{ display:flex; gap:5px; flex-wrap:wrap; }
+.rr-mini{
+  display:inline-flex; align-items:center; gap:3px; height:28px; padding:0 9px; border-radius:999px;
+  font-size:10.5px; font-weight:700; color:var(--muted); text-decoration:none; white-space:nowrap;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); touch-action:manipulation;
+}
+
+/* 연습 화면 — 원본 영상·챌린지 참고 링크 */
+.ref-tray{
+  flex:0 0 auto; display:flex; flex-direction:column; gap:6px;
+  padding:8px 10px 9px; border-radius:16px;
+  background:linear-gradient(140deg, rgba(140,122,230,.16) 0%, rgba(17,20,30,.94) 72%);
+  border:1px solid rgba(140,122,230,.36);
+}
+.ref-head{ display:flex; align-items:center; gap:5px; min-width:0; }
+.ref-ico{ flex:0 0 auto; font-size:11.5px; line-height:1; }
+.ref-title{ font-size:11.5px; font-weight:800; color:var(--gold-hi); letter-spacing:-.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ref-main{ display:flex; gap:6px; }
+.ref-pill{
+  flex:1 1 0; min-width:0; height:38px; padding:0 6px; border-radius:12px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  font-size:12px; font-weight:800; letter-spacing:-.2px; white-space:nowrap; text-decoration:none;
+  font-family:inherit; touch-action:manipulation;
+  transition:transform .12s ease, background .15s;
+}
+.ref-pill:active{ transform:scale(.97); }
+.ref-pill.ext{ color:var(--gold-hi); background:rgba(216,185,124,.10); border:1px solid rgba(216,185,124,.46); }
+.ref-pill.live{ color:#1a1407; border:none; background:linear-gradient(145deg, #f3dcae, #c9a866); box-shadow:0 4px 12px rgba(216,185,124,.28); }
+.ref-more{ display:flex; gap:5px; flex-wrap:wrap; }
+.ref-mini{
+  display:inline-flex; align-items:center; gap:3px; height:28px; padding:0 9px; border-radius:999px;
+  font-size:10.5px; font-weight:700; color:var(--muted); text-decoration:none; white-space:nowrap;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); touch-action:manipulation;
+}
+
 </style>
 </head>
 <body data-screen="home">
@@ -979,6 +1051,15 @@ body.stage-full .toast{ bottom:calc(136px + var(--safe-bot)); }
           <span class="time-left" id="timeLeft">01:00</span>
         </div>
 
+        <div class="ref-tray" id="refTray" hidden aria-label="원본 영상·챌린지 참고 링크">
+          <div class="ref-head">
+            <span class="ref-ico" aria-hidden="true">🔗</span>
+            <span class="ref-title" id="refTitle">A2O LITE 「NEON」 원본 참고</span>
+          </div>
+          <div class="ref-main" id="refMain"></div>
+          <div class="ref-more" id="refMore"></div>
+        </div>
+
         <div class="toggle-row">
           <div class="seg speed-seg" id="speedChips" role="group" aria-label="속도 조절">
             <button class="seg-btn" type="button" data-speed="0.5">0.5x</button>
@@ -1185,10 +1266,23 @@ var MOVES = {
   outroPose:   { name:'아웃트로 포즈', cue:"옆으로 스텝— 양손으로 '짠!'" },
   rnbSway:     { name:'R&B 바운스', cue:'무릎은 천천히, 허리는 살랑~ 여유롭게!' },
   armRoll:     { name:'암 롤', cue:'팔을 둥글게 굴리며— 리듬에 실어요' },
-  headRoll:    { name:'넥 롤', cue:'고개를 천천히 돌리며— 여유롭게' }
+  headRoll:    { name:'넥 롤', cue:'고개를 천천히 돌리며— 여유롭게' },
+
+  /* ---- A2O LITE 「NEON」 포인트 안무 (시리·아이찡 2인 인트로를 1인용으로) ---- */
+  neonV:        { name:'V 스윙', cue:'발은 고정! 양팔로 V— 활짝 벌렸다가, 손 허리에 얹고 앞으로 툭!' },
+  neonPoint:    { name:'뻗어 포인트', cue:'대각선으로 쭉— 위로 쫙! 고개는 콱, 양손은 카메라로 콕!' },
+  neonBounce:   { name:'로우 바운스 & 사이드 킥', cue:'무릎 톡톡 깊게 앉아— 엉덩이 슥, 옆으로 발차기!' },
+  neonShoulder: { name:'어깨 털기 & 양팔 업', cue:'어깨로 부르릉— 털어내고, 양팔 만세! 활짝 벌려 마무리!' }
 };
 
 var ROUTINES = [
+  { id:'neon', num:'NEW', weekly:true, title:'NEON 포인트 안무', sub:'V 스윙 → 포인트 → 바운스 → 어깨 털기', bpm:130, moves:['neonV','neonPoint','neonBounce','neonShoulder'],
+    refTitle:"A2O LITE 「NEON」 원본 참고",
+    refs:[
+      { yt:'D968qfUZMUE', url:'https://www.youtube.com/watch?v=D968qfUZMUE', label:'원본 MV', short:'A2O LITE 「NEON」 Official Video' },
+      { yt:'ZNjYBuQoSRg', url:'https://www.youtube.com/shorts/ZNjYBuQoSRg', label:'릴댄 킬링파트', short:'M2 릴레이댄스 킬링파트 (1:04)' },
+      { yt:'4WDh7zquL_k', url:'https://www.youtube.com/watch?v=4WDh7zquL_k', label:'거울모드 튜토리얼', short:'댄싱꽥꽥 5분마스터 거울모드' }
+    ] },
   { id:'slickback', num:'01', title:'슬릭백 스텝 챌린지', sub:'슬릭백 → 크로스 → 포인트 킥', bpm:110, moves:['slick','slick','cross','kickPoint'] },
   { id:'twostep',   num:'02', title:'투스텝 그루브 포인트', sub:'투 스텝 → 업 포인트 → 바운스 포인트', bpm:96,  moves:['twostep','point','bouncePoint','point'], video:'./videos/twostep-sunja.mp4' },
   { id:'finger',    num:'03', title:'손가락·어깨 히트 훅', sub:'손가락 히트 → 어깨 히트 → 히트 포즈', bpm:100, moves:['fingerHit','shoulderPop','fingerHit','hit'] },
@@ -2000,12 +2094,113 @@ POSE.sideGroove = mkStage({
 });
 
 /* ============================================================
+   A2O LITE 「NEON」 포인트 안무 — 130 BPM 4동작 × 8카운트
+   시리·아이찡 2인 인트로(제이블랙 안무)의 포인트를 1인 천재맨용으로:
+   ① 발 고정 V 스윙 → 앞으로 숙여 손 허리
+   ② 대각선 뻗어 손 → 위로 → 고개 콱 → 카메라 콕
+   ③ 로우 바운스 → 엉덩이 슥 → 사이드 킥
+   ④ 어깨 털기(쉬미) → 고개 숙여 → 양팔 만세 → W 열기
+============================================================ */
+POSE.neonV = mkStage({
+  footLx: [[0,-13],[8,-13]], footRx: [[0,13],[8,13]],
+  rootX:  [[0,0],[1.6,-15],[2.4,-15],[3.4,15],[4.2,15],[5.2,0],[7.0,0],[8,0]],
+  lean:   [[0,0],[1.6,-0.15],[2.4,-0.15],[3.4,0.15],[4.2,0.15],[5.2,0.05],[7.0,0.05],[8,0]],
+  dip:    [[0,8],[1.4,4],[2.4,4],[3.4,4],[4.6,22],[5.4,19],[6.2,24],[7.0,19],[8,8]],
+  headTilt: [[0,0.02],[1.6,0.07],[3.4,-0.07],[5.2,-0.03],[7.0,-0.03],[8,0.02]],
+  headDy: [[0,4],[1.4,0],[4.6,7],[7.0,6],[8,4]],
+  headDx: [[0,0],[0.9,8],[1.6,0],[8,0]],
+  shUpL:  [[0,0],[1.8,5],[4.2,5],[5.0,-2],[7.0,-2],[8,0]],
+  shUpR:  [[0,0],[1.8,5],[4.2,5],[5.0,-2],[7.0,-2],[8,0]],
+  armL:   [[0,{a:26,af:-120}],[1.0,{a:44,af:-58}],[1.8,{a:118,af:140}],[2.4,{a:118,af:140}],[3.4,{a:128,af:146}],[4.2,{a:118,af:140}],[5.0,{a:52,af:-40}],[7.0,{a:52,af:-40}],[7.6,{a:40,af:-84}],[8,{a:26,af:-120}]],
+  armR:   [[0,{a:26,af:-120}],[1.0,{a:44,af:-58}],[1.8,{a:118,af:140}],[2.4,{a:118,af:140}],[3.4,{a:128,af:146}],[4.2,{a:118,af:140}],[5.0,{a:52,af:-40}],[7.0,{a:52,af:-40}],[7.6,{a:40,af:-84}],[8,{a:26,af:-120}]],
+  handL:  [[0,.4],[1.8,1],[4.2,1],[5.0,.2],[8,.4]],
+  handR:  [[0,.4],[1.8,1],[4.2,1],[5.0,.2],[8,.4]]
+});
+
+POSE.neonPoint = mkStage({
+  footLx: [[0,-18],[8,-18]],
+  footRx: [[0,18],[1.4,8],[2.2,8],[3.0,16],[4.6,16],[6.4,15],[8,18]],
+  footRlift: [[0,0],[0.7,8],[1.4,0],[8,0]],
+  rootX:  [[0,0],[1.4,-8],[2.2,-6],[3.0,0],[8,0]],
+  lean:   [[0,0],[1.4,-0.09],[2.2,-0.05],[3.0,0],[6.4,0],[7.5,0.02],[8,0]],
+  dip:    [[0,8],[1.4,5],[3.0,2],[4.6,3],[5.2,6],[6.4,9],[7.5,8],[8,8]],
+  headTilt: [[0,0],[1.4,0.07],[3.0,0],[3.4,0.09],[4.0,-0.09],[4.6,0.06],[5.2,0],[8,0]],
+  headDx: [[0,0],[1.4,-6],[3.0,0],[3.4,-10],[4.0,10],[4.6,-8],[5.2,0],[8,0]],
+  headDy: [[0,3],[3.0,-2],[5.2,4],[6.4,5],[8,3]],
+  shUpR:  [[0,0],[1.4,4],[3.0,7],[4.6,7],[5.2,2],[6.4,4],[8,0]],
+  shUpL:  [[0,0],[3.0,1],[6.4,3],[8,0]],
+  armR:   [[0,{a:22,af:-10}],[1.4,{a:122,af:134}],[2.2,{a:124,af:136}],[3.0,{a:165,af:176}],[4.6,{a:165,af:176}],[5.0,{a:52,af:-140}],[6.0,{a:52,af:-140}],[6.6,{a:96,af:-58}],[7.6,{a:96,af:-58}],[8,{a:22,af:-10}]],
+  armL:   [[0,{a:22,af:-10}],[1.4,{a:26,af:-112}],[4.6,{a:26,af:-112}],[5.0,{a:40,af:-96}],[6.0,{a:40,af:-96}],[6.6,{a:96,af:-58}],[7.6,{a:96,af:-58}],[8,{a:22,af:-10}]],
+  handR:  [[0,.25],[1.4,1],[4.6,1],[5.0,.3],[6.6,.6],[7.6,.6],[8,.25]],
+  handL:  [[0,.25],[5.0,.3],[6.6,.6],[7.6,.6],[8,.25]]
+});
+
+POSE.neonBounce = mkStage({
+  footLx: [[0,-18],[8,-18]],
+  footRx: beatsN(function(lb){ return seqN(lb, [[0,18],[6.1,18],[6.8,74],[7.25,74],[7.95,18],[8,18]]); }),
+  footRlift: beatsN(function(lb){ return seqN(lb, [[0,0],[6.1,0],[6.8,48],[7.25,48],[7.95,0],[8,0]]); }),
+  rootX:  [[0,0],[2.4,0],[3.4,-6],[4.4,-6],[5.2,20],[6.0,22],[6.6,2],[7.0,-8],[7.8,-8],[8,0]],
+  lean:   [[0,0],[1.4,0],[2.6,0.11],[4.2,0.11],[5.0,-0.10],[6.2,-0.08],[6.7,0.08],[7.6,-0.10],[8,0]],
+  headTilt: [[0,0],[2.6,0.04],[4.2,0.04],[5.2,-0.06],[6.2,-0.04],[6.8,0.06],[7.5,0.05],[8,0]],
+  dip: beatsN(function(lb){
+    var low = seqN(lb, [[0,0],[1.5,0],[2.5,1],[4.4,1],[5.0,0.85],[6.4,0.85],[7.0,0.95],[7.9,0.9],[8,0]]);
+    return 6 + 8*beP(lb) + 24*low;
+  }),
+  headDy: beatsN(function(lb){
+    var low = seqN(lb, [[0,0],[1.6,0],[2.8,1],[4.4,1],[5.2,0.6],[6.4,0.6],[7.4,0.8],[8,0]]);
+    return 2 + 3*low + 2*beP(lb);
+  }),
+  shUpL: beatsN(function(lb){ return 2*beP(lb) + 3*seqN(lb, [[0,0],[2.6,0],[3.4,1],[4.2,1],[5.0,0],[8,0]]); }),
+  shUpR: beatsN(function(lb){ return 2*beP(lb) + 3*seqN(lb, [[0,0],[2.6,0],[3.4,1],[4.2,1],[5.0,0],[8,0]]); }),
+  armL:   [[0,{a:22,af:-10}],[0.8,{a:32,af:22}],[1.6,{a:22,af:-10}],[2.4,{a:30,af:10}],[3.4,{a:42,af:36}],[4.4,{a:42,af:36}],[5.2,{a:86,af:104}],[6.1,{a:86,af:104}],[6.6,{a:74,af:84}],[7.0,{a:88,af:96}],[7.8,{a:88,af:96}],[8,{a:22,af:-10}]],
+  armR:   [[0,{a:22,af:-10}],[0.8,{a:32,af:22}],[1.6,{a:22,af:-10}],[2.4,{a:30,af:10}],[3.4,{a:42,af:36}],[4.4,{a:42,af:36}],[5.2,{a:30,af:-128}],[6.1,{a:30,af:-128}],[6.6,{a:64,af:40}],[7.0,{a:88,af:96}],[7.8,{a:88,af:96}],[8,{a:22,af:-10}]],
+  handL:  [[0,.2],[2.4,.7],[4.4,.7],[5.2,.9],[6.1,.9],[7.0,1],[7.8,1],[8,.2]],
+  handR:  [[0,.2],[2.4,.7],[4.4,.7],[5.2,.3],[6.1,.3],[7.0,1],[7.8,1],[8,.2]]
+});
+
+POSE.neonShoulder = mkStage({
+  footLx: [[0,-24],[8,-24]], footRx: [[0,24],[8,24]],
+  rootX: beatsN(function(lb){
+    var env = seqN(lb, [[0,1],[2.0,1],[2.6,0],[5.4,0],[5.9,1],[6.8,1],[7.2,0],[8,0]]);
+    return 5*Math.sin(TAU*lb)*env + seqN(lb, [[5.4,0],[5.9,16],[6.7,16],[7.2,0],[8,0]]);
+  }),
+  lean: beatsN(function(lb){
+    var env = seqN(lb, [[0,1],[2.0,1],[2.6,0],[8,0]]);
+    return 0.045*Math.sin(TAU*lb)*env + seqN(lb, [[5.4,0],[5.9,0.07],[6.7,0.07],[7.2,0],[8,0]]);
+  }),
+  headTilt: beatsN(function(lb){
+    var shim = seqN(lb, [[0,1],[2.0,1],[2.6,0],[8,0]]);
+    var sideTurn = seqN(lb, [[5.4,0],[5.9,-0.05],[6.7,-0.05],[7.2,0],[8,0]]);
+    return -0.045*Math.sin(TAU*lb)*shim + seqN(lb, [[3.1,0],[3.7,-0.11],[4.4,-0.11],[4.9,0.02],[5.4,0],[8,0]]) + sideTurn;
+  }),
+  headDx: beatsN(function(lb){
+    return seqN(lb, [[3.0,0],[3.6,9],[4.4,9],[4.9,0],[8,0]]);
+  }),
+  headDy: beatsN(function(lb){
+    return 1 + 2*beP(lb)*seqN(lb, [[0,1],[2.2,1],[2.8,0],[8,0]]) + seqN(lb, [[2.2,0],[2.8,12],[3.2,12],[3.7,-2],[4.6,-2],[5.2,1],[8,1]]);
+  }),
+  dip: beatsN(function(lb){
+    return 4 + 7*beP(lb)*seqN(lb, [[0,1],[2.2,1],[2.8,0],[8,0]]) + seqN(lb, [[2.2,0],[2.8,17],[3.3,17],[3.8,2],[5.6,2],[6.2,8],[8,4]]);
+  }),
+  shUpL: beatsN(function(lb){
+    return 7*Math.sin(TAU*lb)*seqN(lb, [[0,0.3],[0.4,1],[2.1,1],[2.6,0],[8,0]]) - 4*seqN(lb, [[2.3,0],[2.9,1],[3.3,1],[3.8,0],[8,0]]) + 7*seqN(lb, [[3.2,0],[3.8,1],[5.4,1],[6.0,0],[8,0]]);
+  }),
+  shUpR: beatsN(function(lb){
+    return -7*Math.sin(TAU*lb)*seqN(lb, [[0,0.3],[0.4,1],[2.1,1],[2.6,0],[8,0]]) - 4*seqN(lb, [[2.3,0],[2.9,1],[3.3,1],[3.8,0],[8,0]]) + 7*seqN(lb, [[3.2,0],[3.8,1],[5.4,1],[6.0,0],[8,0]]);
+  }),
+  armL: [[0,{a:34,af:-88}],[0.5,{a:34,af:-98}],[1.1,{a:34,af:-88}],[1.7,{a:34,af:-98}],[2.2,{a:34,af:-88}],[2.8,{a:30,af:-46}],[3.3,{a:30,af:-46}],[3.9,{a:164,af:176}],[5.4,{a:164,af:176}],[6.0,{a:94,af:148}],[6.9,{a:94,af:148}],[7.5,{a:44,af:-40}],[8,{a:34,af:-88}]],
+  armR: [[0,{a:34,af:-88}],[0.5,{a:34,af:-98}],[1.1,{a:34,af:-88}],[1.7,{a:34,af:-98}],[2.2,{a:34,af:-88}],[2.8,{a:30,af:-46}],[3.3,{a:30,af:-46}],[3.9,{a:164,af:176}],[5.4,{a:164,af:176}],[6.0,{a:94,af:148}],[6.9,{a:94,af:148}],[7.5,{a:44,af:-40}],[8,{a:34,af:-88}]],
+  handL: [[0,.8],[2.2,.8],[2.8,.3],[3.3,.3],[3.9,1],[5.4,1],[6.0,.9],[6.9,.9],[7.5,.4],[8,.8]],
+  handR: [[0,.8],[2.2,.8],[2.8,.3],[3.3,.3],[3.9,1],[5.4,1],[6.0,.9],[6.9,.9],[7.5,.4],[8,.8]]
+});
+
+/* ============================================================
    app state
 ============================================================ */
 var S = {
   screen: 'home', mode: 'canvas', running: false, paused: false,
   elapsed: 0, beatPos: 0, nextBeat: 0, duration: 60, speed: 1,
-  routineId: null, routine: null, ytId: null,
+  routineId: null, routine: null, ytId: null, ytTitle: '', ytLabel: '',
   lastTs: 0, curCount: -1, curMoveIdx: -1, ytPoll: 0, layout: 'stack',
   part: 'all', autoRamp: false, manualSpeed: false
 };
@@ -2045,6 +2240,7 @@ var ytLoopRow = $('ytLoopRow'), btnSetA = $('btnSetA'), btnSetB = $('btnSetB'), 
 var btnSkip = $('btnSkip'), btnPause = $('btnPause'), btnStop = $('btnStop');
 var stamp = $('stamp'), doneSub = $('doneSub'), statToday = $('statToday'), statStreak = $('statStreak'), statWeek = $('statWeek'), weekStripDone = $('weekStripDone');
 var btnAgain = $('btnAgain'), btnHome = $('btnHome');
+var refTray = $('refTray'), refTitle = $('refTitle'), refMain = $('refMain'), refMore = $('refMore');
 var toastEl = $('toast');
 
 /* toast */
@@ -2103,19 +2299,38 @@ function basicsCardHTML(r){
     doneBtnHTML(r.id, r.title, true) +
   '</div>';
 }
+function refsStripHTML(r){
+  var refs = r.refs || [];
+  if(!refs.length) return '';
+  var main = refs[0];
+  var more = refs.slice(1);
+  return '<div class="routine-refs" aria-label="원본 영상·챌린지 참고 링크">' +
+    '<div class="rr-head"><span class="rr-ico" aria-hidden="true">🔗</span><span class="rr-title">' + r.title + ' — ' + (r.refTitle || '원본 참고') + '</span></div>' +
+    '<div class="rr-main">' +
+      '<a class="routine-ref-btn ext" data-ref-watch="' + main.yt + '" href="' + main.url + '" target="_blank" rel="noopener noreferrer">▶ 원본 영상 보기</a>' +
+      '<button class="routine-ref-btn live" type="button" data-ref-yt="' + main.yt + '" data-ref-short="' + main.short + '">▶ 원본 음악으로 연습</button>' +
+    '</div>' +
+    (more.length ? '<div class="rr-more">' + more.map(function(x){
+      return '<a class="rr-mini" href="' + x.url + '" target="_blank" rel="noopener noreferrer">' + x.label + ' ↗</a>';
+    }).join('') + '</div>' : '') +
+  '</div>';
+}
 function routineCardHTML(r){
   var on = isDone(r.id);
-  return '<div class="routine-item">' +
-    '<button class="routine-card' + (on ? ' is-done' : '') + '" type="button" data-id="' + r.id + '">' +
-      '<span class="r-num">' + r.num + '</span>' +
-      '<span class="r-body">' +
-        '<span class="r-title">' + r.title + '</span>' +
-        '<span class="r-sub">' + r.sub + '</span>' +
-        '<span class="r-meta"><span class="r-chip">' + r.bpm + ' BPM</span><span class="r-chip">8카운트 × ' + r.moves.length + '</span>' + (r.video ? '<span class="r-chip hot">실사 순자</span>' : '') + '</span>' +
-      '</span>' +
-      '<span class="r-go" aria-hidden="true">›</span>' +
-    '</button>' +
-    doneBtnHTML(r.id, r.title, true) +
+  return '<div class="routine-item' + (r.refs && r.refs.length ? ' has-refs' : '') + '">' +
+    '<div class="routine-row">' +
+      '<button class="routine-card' + (on ? ' is-done' : '') + (r.weekly ? ' weekly' : '') + '" type="button" data-id="' + r.id + '">' +
+        '<span class="r-num">' + r.num + '</span>' +
+        '<span class="r-body">' +
+          '<span class="r-title">' + r.title + '</span>' +
+          '<span class="r-sub">' + r.sub + '</span>' +
+          '<span class="r-meta">' + (r.weekly ? '<span class="r-chip hot">이번 주 릴스</span>' : '') + '<span class="r-chip">' + r.bpm + ' BPM</span><span class="r-chip">8카운트 × ' + r.moves.length + '</span>' + (r.video ? '<span class="r-chip hot">실사 순자</span>' : '') + '</span>' +
+        '</span>' +
+        '<span class="r-go" aria-hidden="true">›</span>' +
+      '</button>' +
+      doneBtnHTML(r.id, r.title, true) +
+    '</div>' +
+    refsStripHTML(r) +
   '</div>';
 }
 function doneStripHTML(key, doneN, kind){
@@ -2966,7 +3181,7 @@ function syncFsUI(){
   if(fsMirror){ fsMirror.classList.toggle('active', !!settings.mirror); fsMirror.setAttribute('aria-pressed', settings.mirror ? 'true' : 'false'); }
   if(fsMute){ fsMute.textContent = settings.muted ? '🔇' : '🔊'; }
   if(fsSeat) fsSeat.hidden = !(isBasics && S.routine && S.routine.seated);
-  if(S.mode === 'yt' && !S.routine && fsMove) fsMove.textContent = '내 쇼츠·릴스';
+  if(S.mode === 'yt' && !S.routine && fsMove) fsMove.textContent = S.ytLabel || '내 쇼츠·릴스';
   updateAutoUI();
 }
 
@@ -3047,12 +3262,30 @@ function destroyYtPlayer(){
   ytWrap.classList.remove('failed');
 }
 
+function renderRefTray(){
+  if(!refTray) return;
+  var r = (S.mode === 'canvas' && S.routine && S.routine.refs && S.routine.refs.length) ? S.routine : null;
+  if(!r){ refTray.hidden = true; if(refMain) refMain.innerHTML = ''; if(refMore) refMore.innerHTML = ''; return; }
+  var refs = r.refs, main = refs[0], more = refs.slice(1);
+  refTray.hidden = false;
+  if(refTitle) refTitle.textContent = r.refTitle || '원본 영상·챌린지 참고';
+  if(refMain){
+    refMain.innerHTML = '<a class="ref-pill ext" id="refWatch" data-ref-watch="' + main.yt + '" href="' + main.url + '" target="_blank" rel="noopener noreferrer">▶ 원본 영상 보기</a>' +
+      '<button class="ref-pill live" id="refPractice" type="button" data-ref-yt="' + main.yt + '" data-ref-short="' + main.short + '">▶ 원본 음악으로 연습</button>';
+  }
+  if(refMore){
+    refMore.innerHTML = more.map(function(x){
+      return '<a class="ref-mini" href="' + x.url + '" target="_blank" rel="noopener noreferrer">' + x.label + ' ↗</a>';
+    }).join('');
+  }
+}
+
 function startBuiltin(id, durSec){
   cleanupMedia();
   POSE_BLEND.wins = {}; jumpBlend = null; lastDrawnCfg = null;
   var r = findRoutine(id);
   if(!r) r = ROUTINES[0];
-  S.mode = 'canvas'; S.routineId = r.id; S.routine = r; S.ytId = null;
+  S.mode = 'canvas'; S.routineId = r.id; S.routine = r; S.ytId = null; S.ytTitle = ''; S.ytLabel = '';
   S.duration = durSec || selectedDurSec();
   settings.lastRoutine = r.id; saveSettings();
   if(r.basics){
@@ -3067,7 +3300,7 @@ function startBuiltin(id, durSec){
     var cat = basicCat(r.cat);
     pracMode.textContent = '무대 기본기 · ' + (cat ? cat.name : '') + (r.seated ? ' · 앉아서도 OK' : '') + ' · ' + durationLabel(S.duration) + dtag;
   } else {
-    pracMode.textContent = '쇼츠 댄스 · ' + durationLabel(S.duration) + dtag + (r.video ? ' · 실사 순자 96 BPM' : '');
+    pracMode.textContent = '쇼츠 댄스 · ' + durationLabel(S.duration) + dtag + (r.video ? ' · 실사 순자 96 BPM' : '') + (r.weekly ? ' · 이번 주 릴스 · ' + r.bpm + ' BPM' : '');
   }
   btnSkip.style.visibility = 'visible';
   S.curCount = -1; S.curMoveIdx = -1;
@@ -3079,20 +3312,25 @@ function startBuiltin(id, durSec){
   prepareSession();
   if(r.video){ startVideo02(r); loadPose02(true); } else v02Fallback = false;
   applyView02();
+  renderRefTray();
 }
 
-function startYt(id, durSec){
+function startYt(id, durSec, opt){
   cleanupMedia();
+  opt = opt || {};
   S.mode = 'yt'; S.ytId = id; S.routine = null; S.routineId = null;
+  S.ytTitle = opt.title || ''; S.ytLabel = opt.label || '';
   S.duration = durSec || selectedDurSec();
   applyView02();
+  renderRefTray();
   guideWrap.hidden = true; ytWrap.hidden = false; countCluster.hidden = true; ytLoopRow.hidden = false;
-  pracTitle.textContent = '내 쇼츠·릴스';
-  pracMode.textContent = 'YouTube · ' + durationLabel(S.duration) + (S.duration === 240 ? ' · 자동 가속' : (S.duration >= 300 ? ' · 정속도' : ''));
+  pracTitle.textContent = opt.title ? opt.title : '내 쇼츠·릴스';
+  pracMode.textContent = (opt.title ? '참고 영상' : 'YouTube') + ' · ' + durationLabel(S.duration) + (S.duration === 240 ? ' · 자동 가속' : (S.duration >= 300 ? ' · 정속도' : ''));
   btnSkip.style.visibility = 'hidden';
-  moveStep.textContent = 'YouTube 쇼츠·릴스';
+  moveStep.textContent = opt.label ? ('참고 영상 · ' + opt.label) : 'YouTube 쇼츠·릴스';
   moveDots.innerHTML = '';
-  moveName.textContent = '내 영상으로 연습';
+  moveName.textContent = opt.short || '내 영상으로 연습';
+  if(opt.title) cueText.textContent = '인트로(앞부분)를 A 시작·B 끝으로 잡아 반복! 속도 0.5x/0.75x/1.0x · 거울 모드로 실전 연습';
   ytPlayerBox.innerHTML = '';
   ytFallback.hidden = true;
   ytWrap.classList.remove('failed');
@@ -3101,7 +3339,7 @@ function startYt(id, durSec){
   enterPracticeHistory();
   showScreen('practice');
   prepareSession();
-  if(fsMove) fsMove.textContent = '내 쇼츠·릴스';
+  if(fsMove) fsMove.textContent = S.ytLabel || '내 쇼츠·릴스';
   loadYTApi().then(function(){
     if(S.screen !== 'practice' || S.mode !== 'yt' || S.ytId !== id) return;
     createYtPlayer(id);
@@ -3285,7 +3523,7 @@ function renderDone(sec){
   statToday.textContent = fmtMMSS(todayTotal);
   statStreak.textContent = streak + '일';
   statWeek.textContent = wc + ' / 7';
-  var title = (S.mode === 'canvas' && S.routine) ? S.routine.title : '내 쇼츠·릴스';
+  var title = (S.mode === 'canvas' && S.routine) ? S.routine.title : (S.ytTitle || '내 쇼츠·릴스');
   doneSub.textContent = title + ' · ' + fmtKorean(sec) + ' 완료' + ((S.mode === 'canvas' && S.routineId && findRoutine(S.routineId)) ? ' · ✓ 완료 체크' : '');
   stamp.classList.remove('in');
   void stamp.offsetWidth;
@@ -3567,7 +3805,7 @@ function updateYtLoopUI(){
     } else if(ytState.loop && a !== null && a !== undefined && b !== null && b !== undefined){
       cueText.textContent = '반복 구간 ' + fmtMMSS(a) + ' – ' + fmtMMSS(b) + ' · 속도를 바꿔가며 따라 해보세요';
     } else if(ytState.loop){
-      cueText.textContent = '전체 반복 중 · A 시작 / B 끝으로 원하는 구간을 잡아보세요';
+      cueText.textContent = S.ytTitle ? '인트로(앞부분)를 A 시작·B 끝으로 잡아 반복! 0.5x/0.75x/1.0x · 거울 모드로 실전 연습' : '전체 반복 중 · A 시작 / B 끝으로 원하는 구간을 잡아보세요';
     } else {
       cueText.textContent = '구간 반복 꺼짐 · 영상이 끝나면 멈춰요';
     }
@@ -3937,6 +4175,18 @@ if(basicsList){
 routineList.addEventListener('click', function(e){
   var db = e.target.closest ? e.target.closest('.done-btn') : null;
   if(db){ e.stopPropagation(); toggleDone(db.dataset.doneId); return; }
+  var rb = e.target.closest ? e.target.closest('.routine-ref-btn[data-ref-yt]') : null;
+  if(rb){
+    var vid = rb.dataset.refYt;
+    addRecent(vid);
+    try{ if(ytUrl) ytUrl.value = 'https://www.youtube.com/watch?v=' + vid; }catch(err){}
+    startYt(vid, selectedDurSec(), {
+      title: 'NEON 포인트 안무 · 원본 음악으로 연습',
+      label: 'NEON 포인트 안무 · 원본 음악으로 연습',
+      short: rb.dataset.refShort || 'A2O LITE 「NEON」 Official Video'
+    });
+    return;
+  }
   var b = e.target.closest ? e.target.closest('.routine-card') : null;
   if(!b) return;
   startBuiltin(b.dataset.id, selectedDurSec());
@@ -3962,6 +4212,23 @@ recentChips.addEventListener('click', function(e){
   if(!b) return;
   startYt(b.dataset.id, selectedDurSec());
 });
+if(refMain){
+  refMain.addEventListener('click', function(e){
+    var w = e.target.closest ? e.target.closest('[data-ref-watch]') : null;
+    if(w) addRecent(w.dataset.refWatch);
+    var b = e.target.closest ? e.target.closest('[data-ref-yt]') : null;
+    if(!b) return;
+    var vid = b.dataset.refYt;
+    var cur = (S.routine && S.routine.id) ? findRoutine(S.routine.id) : null;
+    addRecent(vid);
+    try{ if(ytUrl) ytUrl.value = 'https://www.youtube.com/watch?v=' + vid; }catch(err){}
+    startYt(vid, selectedDurSec(), {
+      title: (cur ? cur.title + ' · ' : '') + '원본 음악으로 연습',
+      label: (cur ? cur.title : '내 쇼츠·릴스') + ' · 원본 음악으로 연습',
+      short: b.dataset.refShort || '원본 영상'
+    });
+  });
+}
 
 btnExit.addEventListener('click', stopSession);
 btnStop.addEventListener('click', stopSession);
@@ -4074,7 +4341,10 @@ window.__dd = {
     var cfg = fn(+t);
     return { cfg: cfg, pose: r.basics ? buildStagePose(cfg) : buildPose(cfg) };
   },
-  blendInfo: function(){ return { wins: POSE_BLEND.wins, jump: !!jumpBlend }; }
+  blendInfo: function(){ return { wins: POSE_BLEND.wins, jump: !!jumpBlend }; },
+  refInfo: function(){ return { hidden: refTray ? refTray.hidden : null, title: refTitle ? refTitle.textContent : '',
+    main: refMain ? [].map.call(refMain.children, function(b){ return { tag: b.tagName, yt: b.dataset.refYt || b.dataset.refWatch || '', text: b.textContent, href: b.getAttribute('href') || '' }; }) : [],
+    more: refMore ? [].map.call(refMore.children, function(b){ return { text: b.textContent, href: b.getAttribute('href') }; }) : [] }; }
 };
 
 if('serviceWorker' in navigator){
