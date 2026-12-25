@@ -1310,7 +1310,7 @@ var ROUTINES = [
       { yt:'ZNjYBuQoSRg', url:'https://www.youtube.com/shorts/ZNjYBuQoSRg', label:'릴댄 킬링파트', short:'M2 릴레이댄스 킬링파트 (1:04)' },
       { yt:'4WDh7zquL_k', url:'https://www.youtube.com/watch?v=4WDh7zquL_k', label:'거울모드 튜토리얼', short:'댄싱꽥꽥 5분마스터 거울모드' }
     ] },
-  { id:'slickback', num:'01', title:'슬릭백 스텝 챌린지', sub:'슬릭백 → 크로스 → 포인트 킥', bpm:110, moves:['slick','slick','cross','kickPoint'] },
+  { id:'slickback', num:'01', title:'슬릭백 스텝 챌린지', sub:'슬릭백 → 크로스 → 포인트 킥', bpm:110, moves:['slick','slick','cross','kickPoint'], video:'./videos/slickback-sunja.mp4', pose:'./videos/slickback-pose.json' },
   { id:'twostep',   num:'02', title:'투스텝 그루브 포인트', sub:'투 스텝 → 업 포인트 → 바운스 포인트', bpm:96,  moves:['twostep','point','bouncePoint','point'], video:'./videos/twostep-sunja.mp4' },
   { id:'finger',    num:'03', title:'손가락·어깨 히트 훅', sub:'손가락 히트 → 어깨 히트 → 히트 포즈', bpm:100, moves:['fingerHit','shoulderPop','fingerHit','hit'] },
   { id:'popoutro',  num:'04', title:'팝·펑크 아웃트로 콤보', sub:'로봇 팝 → 히트 포즈 → 아웃트로 포즈', bpm:105, moves:['pop','pop','hit','outroPose'] },
@@ -2553,7 +2553,7 @@ function playBeat(b, when){
 }
 function scheduleAudio(){
   if(S.mode !== 'canvas' || !actx || !master || muted) return;
-  if(video02Active()) return;   // 실사 순자 영상 모드에서는 영상에 담긴 96 BPM 비트가 소리를 맡는다
+  if(video02Active()) return;   // 실사 순자 영상 모드에서는 영상에 담긴 루틴 BPM 비트가 소리를 맡는다
   if(actx.state !== 'running'){ S.nextBeat = Math.max(S.nextBeat, Math.ceil(S.beatPos)); return; }
   var bps = curBpm() / 60;
   if(S.nextBeat < Math.floor(S.beatPos) - 1) S.nextBeat = Math.ceil(S.beatPos);
@@ -2614,20 +2614,30 @@ function resetNextCue(){
 var POSE02_URL = './videos/twostep-pose.json';
 var POSE02_N = 17;
 var pose02 = null, pose02State = 'idle'; // idle | loading | ready | failed
-
+// v8 — 실사 순자 영상이 있는 루틴(01 슬릭백 · 02 투스텝)이 루틴별 관절 JSON을 각자 쓴다
+var poseUrls = {};   // url -> { state:'idle'|'loading'|'ready'|'failed', data:null }
+function poseUrlFor(r){ return (r && r.video && r.pose) ? r.pose : POSE02_URL; }
+function syncPose02(){
+  var key = poseUrlFor(S.routine);
+  var slot = poseUrls[key] || (poseUrls[key] = { state:'idle', data:null });
+  pose02 = (slot.state === 'ready') ? slot.data : null;
+  pose02State = slot.state;
+}
 function loadPose02(force){
-  if(pose02State === 'loading' || pose02State === 'ready') return;
-  if(pose02State === 'failed' && !force) return;
-  pose02State = 'loading';
+  var key = poseUrlFor(S.routine);
+  var slot = poseUrls[key] || (poseUrls[key] = { state:'idle', data:null });
+  if(slot.state === 'loading' || slot.state === 'ready'){ syncPose02(); return; }
+  if(slot.state === 'failed' && !force){ syncPose02(); return; }
+  slot.state = 'loading'; syncPose02();
   try{
-    fetch(POSE02_URL).then(function(r){
+    fetch(key).then(function(r){
       if(!r.ok) throw new Error('http ' + r.status);
       return r.json();
     }).then(function(j){
       if(!j || !j.xy || !j.xy.length || !j.joints || j.joints.length !== POSE02_N) throw new Error('bad pose data');
-      pose02 = j; pose02State = 'ready';
-    }).catch(function(){ pose02State = 'failed'; });
-  }catch(e){ pose02State = 'failed'; }
+      slot.data = j; slot.state = 'ready'; syncPose02();
+    }).catch(function(){ slot.state = 'failed'; syncPose02(); });
+  }catch(e){ slot.state = 'failed'; syncPose02(); }
 }
 function pose02IsCut(idx){
   var c = (pose02 && pose02.cuts) || [];
@@ -2866,7 +2876,8 @@ function drawGuide(){
   if(S.routine.video && pose02 && pose02State === 'ready'){
     var fr = v02FrameRect(W, H), vdw = fr.dw, vdh = fr.dh, vox = fr.ox, voy = fr.oy;
     var vt = t * 60 / S.routine.bpm;
-    vt = vt - Math.floor(vt / 20) * 20; // 20초 루프
+    var vdur = (pose02.n && pose02.fps) ? (pose02.n / pose02.fps) : 20; // v8 — 관절 데이터 길이(초): 02=20.0초 · 01=17.458초
+    vt = vt - Math.floor(vt / vdur) * vdur;
     var track = samplePose02(vt);
     if(track){
       ctx.save();
@@ -3345,7 +3356,7 @@ function startBuiltin(id, durSec){
     var cat = basicCat(r.cat);
     pracMode.textContent = '무대 기본기 · ' + (cat ? cat.name : '') + (r.seated ? ' · 앉아서도 OK' : '') + ' · ' + durationLabel(S.duration) + dtag;
   } else {
-    pracMode.textContent = '쇼츠 댄스 · ' + durationLabel(S.duration) + dtag + (r.video ? ' · 실사 순자 96 BPM' : '') + (r.weekly ? ' · 이번 주 릴스 · ' + r.bpm + ' BPM' : '');
+    pracMode.textContent = '쇼츠 댄스 · ' + durationLabel(S.duration) + dtag + (r.video ? ' · 실사 순자 ' + r.bpm + ' BPM' : '') + (r.weekly ? ' · 이번 주 릴스 · ' + r.bpm + ' BPM' : '');
   }
   btnSkip.style.visibility = 'visible';
   S.curCount = -1; S.curMoveIdx = -1;
