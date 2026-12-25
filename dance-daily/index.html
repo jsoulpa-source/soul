@@ -1303,7 +1303,7 @@ var MOVES = {
 };
 
 var ROUTINES = [
-  { id:'neon', num:'NEW', weekly:true, title:'NEON 포인트 안무', sub:'V 스윙 → 포인트 → 바운스 → 어깨 털기', bpm:130, moves:['neonV','neonPoint','neonBounce','neonShoulder'],
+  { id:'neon', num:'NEW', weekly:true, title:'NEON 포인트 안무', sub:'V 스윙 → 포인트 → 바운스 → 어깨 털기', bpm:130, moves:['neonV','neonPoint','neonBounce','neonShoulder'], video:'./videos/neon-sunja.mp4',
     refTitle:"A2O LITE 「NEON」 원본 참고",
     refs:[
       { yt:'D968qfUZMUE', url:'https://www.youtube.com/watch?v=D968qfUZMUE', label:'원본 MV', short:'A2O LITE 「NEON」 Official Video' },
@@ -1311,7 +1311,7 @@ var ROUTINES = [
       { yt:'4WDh7zquL_k', url:'https://www.youtube.com/watch?v=4WDh7zquL_k', label:'거울모드 튜토리얼', short:'댄싱꽥꽥 5분마스터 거울모드' }
     ] },
   { id:'slickback', num:'01', title:'슬릭백 스텝 챌린지', sub:'슬릭백 → 크로스 → 포인트 킥', bpm:110, moves:['slick','slick','cross','kickPoint'], video:'./videos/slickback-sunja.mp4', pose:'./videos/slickback-pose.json' },
-  { id:'twostep',   num:'02', title:'투스텝 그루브 포인트', sub:'투 스텝 → 업 포인트 → 바운스 포인트', bpm:96,  moves:['twostep','point','bouncePoint','point'], video:'./videos/twostep-sunja.mp4' },
+  { id:'twostep',   num:'02', title:'투스텝 그루브 포인트', sub:'투 스텝 → 업 포인트 → 바운스 포인트', bpm:96,  moves:['twostep','point','bouncePoint','point'], video:'./videos/twostep-sunja.mp4', pose:'./videos/twostep-pose.json' },
   { id:'finger',    num:'03', title:'손가락·어깨 히트 훅', sub:'손가락 히트 → 어깨 히트 → 히트 포즈', bpm:100, moves:['fingerHit','shoulderPop','fingerHit','hit'] },
   { id:'popoutro',  num:'04', title:'팝·펑크 아웃트로 콤보', sub:'로봇 팝 → 히트 포즈 → 아웃트로 포즈', bpm:105, moves:['pop','pop','hit','outroPose'] },
   { id:'rnb',       num:'05', title:'느긋한 R&B 바운스 릴스', sub:'R&B 바운스 → 암 롤 → 넥 롤', bpm:80,  moves:['rnbSway','armRoll','rnbSway','headRoll'] }
@@ -2616,15 +2616,17 @@ var POSE02_N = 17;
 var pose02 = null, pose02State = 'idle'; // idle | loading | ready | failed
 // v8 — 실사 순자 영상이 있는 루틴(01 슬릭백 · 02 투스텝)이 루틴별 관절 JSON을 각자 쓴다
 var poseUrls = {};   // url -> { state:'idle'|'loading'|'ready'|'failed', data:null }
-function poseUrlFor(r){ return (r && r.video && r.pose) ? r.pose : POSE02_URL; }
+function poseUrlFor(r){ return (r && r.video && r.pose) ? r.pose : null; } // 관절 JSON 없는 실사 루틴(NEON)은 null → 절차형 천재맨으로 그린다
 function syncPose02(){
   var key = poseUrlFor(S.routine);
+  if(!key){ pose02 = null; pose02State = 'none'; return; }
   var slot = poseUrls[key] || (poseUrls[key] = { state:'idle', data:null });
   pose02 = (slot.state === 'ready') ? slot.data : null;
   pose02State = slot.state;
 }
 function loadPose02(force){
   var key = poseUrlFor(S.routine);
+  if(!key){ pose02 = null; pose02State = 'none'; return; }
   var slot = poseUrls[key] || (poseUrls[key] = { state:'idle', data:null });
   if(slot.state === 'loading' || slot.state === 'ready'){ syncPose02(); return; }
   if(slot.state === 'failed' && !force){ syncPose02(); return; }
