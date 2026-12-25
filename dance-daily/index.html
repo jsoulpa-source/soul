@@ -193,17 +193,8 @@ h1,h2,h3,p{ margin:0; }
 }
 .recent-chip:active{ transform:scale(.97); }
 .recent-chip i{ font-style:normal; color:var(--gold); }
-.yt-hint{ margin-top:11px; font-size:11px; color:var(--dim); line-height:1.5; }
 .shake{ animation:shake .38s ease; }
 @keyframes shake{ 0%,100%{ transform:translateX(0);} 25%{ transform:translateX(-5px);} 50%{ transform:translateX(5px);} 75%{ transform:translateX(-3px);} }
-
-.home-foot{ margin-top:22px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
-.precision-link{
-  font-size:12px; font-weight:700; color:var(--gold); text-decoration:none;
-  padding:9px 14px; border-radius:999px; border:1px solid rgba(216,185,124,.28);
-  background:rgba(216,185,124,.06);
-}
-.foot-note{ font-size:11px; color:var(--dim); line-height:1.55; }
 
 /* ================= PRACTICE ================= */
 .screen-practice{
@@ -964,14 +955,8 @@ body.stage-full .toast{ bottom:calc(136px + var(--safe-bot)); }
           <span class="recent-label">최근 링크</span>
           <div class="recent-chips" id="recentChips"></div>
         </div>
-        <p class="yt-hint">유튜브 앱 → 공유 → ‘링크 복사’ → 여기에 붙여넣기<br>속도 0.5x / 0.75x / 1.0x · 거울 모드 · A-B 구간 반복 · 1~5분 타이머</p>
       </div>
     </section>
-
-    <footer class="home-foot">
-      <a class="precision-link" href="../dance/">🎥 어깨 아이솔레이션 정밀 카메라 (각도 피드백) →</a>
-      <p class="foot-note">자세 채점 AI는 없어요. 카메라 거울을 켜고 내 눈으로 직접 체크!<br>하루 1~5분, 가볍게 매일.</p>
-    </footer>
   </section>
 
   <!-- ================= PRACTICE ================= -->
@@ -1321,11 +1306,11 @@ var MOVES = {
   armRoll:     { name:'암 롤', cue:'팔을 둥글게 굴리며— 리듬에 실어요' },
   headRoll:    { name:'넥 롤', cue:'고개를 천천히 돌리며— 여유롭게' },
 
-  /* ---- 03 NEON 무드 포인트 댄스 — 실사 순자 영상(8카운트 × 4 = 32박 · 130 BPM · 14.77초) + MediaPipe 17관절 추적 ---- */
-  neonMoodWide:  { name:'와이드 바운스 & 팔 휘두르기', cue:'두 발 넓게! 무릎 톡톡 — 양팔 휘둘러 리듬 타요' },
-  neonMoodV:     { name:'양팔 V & 대각선 포인트', cue:'양팔 활짝 V! 한 손은 위로 대각선 포인트' },
-  neonMoodBounce:{ name:'사이드 바운스 & 골반 톡톡', cue:'좌우로 톡톡 — 골반 살짝, 주먹은 어깨 옆에' },
-  neonMoodShimmy:{ name:'어깨 털기 & 양팔 위로', cue:'어깨 쉬미 — 양팔 위로 활짝! 미소로 마무리' },
+  /* ---- 03 130 BPM 바운스 루틴 — 실사 순자 창작 영상(8카운트 × 4 = 32박 · 130 BPM · 14.77초) + MediaPipe 17관절 추적 ---- */
+  neonMoodWide:  { name:'손 툭툭 바운스', cue:'두 발 넓게! 손바닥 번갈아 툭툭 — 무릎 톡톡' },
+  neonMoodV:     { name:'양팔 번쩍 & 검지 포인트', cue:'양팔 번쩍! 한 손 검지로 위 — 다른 손은 허리에' },
+  neonMoodBounce:{ name:'주먹 들고 좌우 톡톡', cue:'주먹을 어깨 높이로 — 좌우로 톡톡!' },
+  neonMoodShimmy:{ name:'양팔 활짝 & 검지 마무리', cue:'양손 머리 옆으로 → 양팔 활짝! 한 손 검지로 마무리' },
 
   /* ---- 04 A2O LITE 「NEON」 제이블랙 x 리정 챌린지 — 실제 리정 춤(8카운트 × 6 = 48박 · 130 BPM · 22.15초)을 영상에서 그대로 추적 ---- */
   neonWide:  { name:'와이드 바운스 & 백턴', cue:'두 발 넓게! 무릎 톡톡 앉았다 — 팔 휘둘러 뒤로 한 바퀴' },
@@ -1339,7 +1324,7 @@ var MOVES = {
 var ROUTINES = [
   { id:'slickback', num:'01', title:'슬릭백 스텝 챌린지', sub:'슬릭백 → 크로스 → 포인트 킥', bpm:110, moves:['slick','slick','cross','kickPoint'], video:'./videos/slickback-sunja.mp4', pose:'./videos/slickback-pose.json' },
   { id:'twostep',   num:'02', title:'투스텝 그루브 포인트', sub:'투 스텝 → 업 포인트 → 바운스 포인트', bpm:96,  moves:['twostep','point','bouncePoint','point'], video:'./videos/twostep-sunja.mp4', pose:'./videos/twostep-pose.json' },
-  { id:'neonmood',  num:'03', title:'NEON 무드 포인트 댄스', sub:'와이드 바운스 → 양팔 V → 사이드 바운스 → 어깨 털기', bpm:130, moves:['neonMoodWide','neonMoodV','neonMoodBounce','neonMoodShimmy'], video:'./videos/neon-sunja-v2.mp4', pose:'./videos/neon-sunja-v2-pose.json' },
+  { id:'neonmood',  num:'03', title:'130 BPM 바운스 루틴', sub:'손 툭툭→양팔 번쩍→주먹 톡톡→양팔 활짝', bpm:130, moves:['neonMoodWide','neonMoodV','neonMoodBounce','neonMoodShimmy'], video:'./videos/neon-sunja-v2.mp4', pose:'./videos/neon-sunja-v2-pose.json' },
   { id:'neon', num:'04', weekly:true, title:'NEON 챌린지 · 제이블랙 x 리정', sub:'바운스→양팔 V→스윙→펌핑→점프→마무리', bpm:130, moves:['neonWide','neonArmUp','neonSide','neonKick','neonSquat','neonLean'], pose:'./videos/neon-pose.json',
     refTitle:"A2O LITE 「NEON」 원본 참고",
     refs:[
