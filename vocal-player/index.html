@@ -11,7 +11,7 @@
 <!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v9.35-2026-12-22-stage-floor-clean">
+<meta name="build" content="v9.36-2026-12-25-rhythm-6genre-tone">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <!-- v9.29 — 첫 페인트: 홈과 같은 미드나잇 인디고(#151029) 단색.
@@ -25455,53 +25455,251 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* ---------------- 드럼 신스 (쿵 · 짝 · 치 · 충 · 착 · 쾅) ---------------- */
   /* v9.19 — 패턴 답지에서 «정지»가 즉시 먹도록, 재생 중에만 드럼을 패턴 버스로 보낸다 */
   var DRUM_DEST = null;
-  function drumHit(kind, at, vel) {
+  /* v9.36 — 리듬 퀴즈 6장르 «귀에 1초» 음색 분리 (2026-12-25)
+     팝·발라드 맑은 어쿠스틱 / 댄스·하우스 4박 펀치+클랩+오픈 햇 / 힙합·붐뱁 두꺼운 boom+짧은 bap+거친 햇+57% 스윙
+     록·밴드 드라이브 킥+긴 록 스네어+오픈·크래시 햇 / R&B·펑크 통통 킥+림샷+16분+54% 스윙 / 로파이·트랩 긴 808+얇은 스네어+따뜻한 햇 롤
+     drumHit(kind, at, vel, genreId) — genreId 가 없으면 팝·발라드 결. */
+  var RHY_SW = { pop: 0.5, house: 0.5, boom: 0.57, rock: 0.5, funk: 0.54, trap: 0.5 };
+  function rhySwingOf(genre) {
+    var q = genre ? (typeof genre === 'string' ? RHY_SW[genre] : (+genre.sw || RHY_SW[genre.id])) : 0.5;
+    return (q > 0.5 && q < 0.75) ? q : 0.5;
+  }
+  /* 16분 칸 → 스윙이 적용된 시간(초). 0.5 = 곧게 · 0.57 = 홀수 16분을 14% 뒤로 민 57% 셔플 */
+  function rhyPos(st, stepDur, swing) {
+    var q = (swing > 0.5 && swing < 0.75) ? swing : 0.5;
+    var s = +st, b = Math.floor(s / 2) * 2, f = s - b;
+    if (f === 1) f = 2 * q;
+    return (b + f) * stepDur;
+  }
+  function drumHit(kind, at, vel, gid) {
     var c = actx(); if (!c) return;
     var t = (at == null ? c.currentTime + 0.02 : at);
     var v = (vel == null ? 1 : vel);
-    function kick(tt, vv) {
-      /* v9.19 — 정현호 님 ④: 155→46Hz 스윕 + 6ms 어택이 «뾱» 클릭으로 들렸다.
-         저역 사인 + 로우패스(180Hz) + 8ms 어택으로 «쿵» 만 남긴다. */
-      var o = c.createOscillator(), g = c.createGain();
-      var lp = c.createBiquadFilter(), lp2b = c.createBiquadFilter();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(98, tt);
-      o.frequency.exponentialRampToValueAtTime(54, tt + 0.09);
-      lp.type = 'lowpass'; lp.frequency.value = 170; lp.Q.value = 0.5;
-      lp2b.type = 'lowpass'; lp2b.frequency.value = 170; lp2b.Q.value = 0.5;
+    var G = gid || 'pop';
+    var DEST = DRUM_DEST || c.destination;
+    function mkGain(peak, tt, atk, dec) {
+      var g = c.createGain();
       g.gain.setValueAtTime(0.0001, tt);
-      g.gain.exponentialRampToValueAtTime(0.78 * vv, tt + 0.010);
-      g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.24);
-      o.connect(g); g.connect(lp); lp.connect(lp2b); lp2b.connect(DRUM_DEST || c.destination);
-      try { o.start(tt); o.stop(tt + 0.26); } catch (e) { /* noop */ }
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0004, peak), tt + Math.max(0.001, atk));
+      g.gain.exponentialRampToValueAtTime(0.0001, tt + Math.max(atk + 0.002, dec));
+      return g;
+    }
+    function filt(type, freq, q) {
+      var f = c.createBiquadFilter();
+      f.type = type; f.frequency.value = freq; if (q != null) f.Q.value = q;
+      return f;
+    }
+    function noise(tt, dur) {
+      var len = Math.max(1, Math.floor(c.sampleRate * dur)), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+      var fade = Math.max(1, Math.floor(c.sampleRate * 0.004));
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.min(1, (len - i) / fade);
+      var s = c.createBufferSource(); s.buffer = b;
+      try { s.start(tt); } catch (e) { /* noop */ }
+      return s;
+    }
+    function nz(tt, dur, atk, dec, peak, type, freq, q) {
+      var s = noise(tt, dur), f = filt(type || 'bandpass', freq || 1800, q == null ? 0.7 : q), g = mkGain(peak, tt, atk || 0.001, dec);
+      s.connect(f); f.connect(g); g.connect(DEST);
+      return g;
+    }
+    function tanh1(x) { var e = Math.exp(2 * x); return (e - 1) / (e + 1); }
+    function drive(amount) {
+      var n = 512, curve = new Float32Array(n), k = amount;
+      for (var i = 0; i < n; i++) { var x = (i / (n - 1)) * 2 - 1; curve[i] = tanh1(x * k) / tanh1(k); }
+      var ws = c.createWaveShaper(); ws.curve = curve; ws.oversample = '2x';
+      return ws;
+    }
+    function tone1(tt, type, f0, f1, drop, peak, atk, dec, lp, dAmt) {
+      var o = c.createOscillator(), g = mkGain(peak, tt, atk, dec);
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(f0, tt);
+      if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, tt + drop);
+      if (dAmt) { var ws = drive(dAmt); o.connect(g); g.connect(ws); ws.connect(DEST); }
+      else if (lp) { var lf = filt('lowpass', lp, 0.5); o.connect(g); g.connect(lf); lf.connect(DEST); }
+      else { o.connect(g); g.connect(DEST); }
+      try { o.start(tt); o.stop(tt + dec + 0.02); } catch (e) { /* noop */ }
+      return g;
+    }
+    function clk(tt, vv, freq, dur, gain) {
+      var s = noise(tt, dur || 0.012), hp = filt('highpass', freq || 1800, 0.6), g = mkGain((gain || 0.12) * vv, tt, 0.0008, dur || 0.012);
+      s.connect(hp); hp.connect(g); g.connect(DEST);
+    }
+    function kick(tt, vv) {
+      if (G === 'boom') {
+        /* 힙합·붐뱁 — 두껍고 묵직한 «boom»: 122→46Hz 긴 스윕 + 미세 드라이브 + 서브 */
+        var o = c.createOscillator(), g = mkGain(0.43 * vv, tt, 0.008, 0.40);
+        o.type = 'sine';
+        o.frequency.setValueAtTime(122, tt);
+        o.frequency.exponentialRampToValueAtTime(46, tt + 0.11);
+        var ws = drive(1.7), lp = filt('lowpass', 420, 0.7), lp2 = filt('lowpass', 150, 0.5);
+        o.connect(g); g.connect(ws); ws.connect(lp); lp.connect(lp2); lp2.connect(DEST);
+        try { o.start(tt); o.stop(tt + 0.44); } catch (e) { /* noop */ }
+        var s2 = c.createOscillator(), g2 = mkGain(0.11 * vv, tt + 0.004, 0.02, 0.36);
+        s2.type = 'sine';
+        s2.frequency.setValueAtTime(52, tt);
+        s2.frequency.exponentialRampToValueAtTime(42, tt + 0.24);
+        s2.connect(g2); g2.connect(DEST);
+        try { s2.start(tt); s2.stop(tt + 0.42); } catch (e) { /* noop */ }
+        clk(tt, vv, 1100, 0.014, 0.05);
+        return;
+      }
+      if (G === 'house') {
+        /* 댄스·하우스 — 1·2·3·4박에 꽂히는 펀치 킥 */
+        tone1(tt, 'sine', 150, 52, 0.055, 0.95 * vv, 0.006, 0.21, 260, 0);
+        clk(tt, vv, 2600, 0.010, 0.16);
+        return;
+      }
+      if (G === 'rock') {
+        /* 록·밴드 — 드라이브를 걸어 거칠게 때리는 밴드 킥 */
+        var o3 = c.createOscillator(), g3 = mkGain(0.40 * vv, tt, 0.005, 0.23);
+        o3.type = 'triangle';
+        o3.frequency.setValueAtTime(165, tt);
+        o3.frequency.exponentialRampToValueAtTime(52, tt + 0.05);
+        var ws3 = drive(2.4), lp3 = filt('lowpass', 520, 0.7);
+        o3.connect(g3); g3.connect(ws3); ws3.connect(lp3); lp3.connect(DEST);
+        try { o3.start(tt); o3.stop(tt + 0.26); } catch (e) { /* noop */ }
+        var s3 = c.createOscillator(), gs3 = mkGain(0.15 * vv, tt, 0.005, 0.20);
+        s3.type = 'sine';
+        s3.frequency.setValueAtTime(110, tt);
+        s3.frequency.exponentialRampToValueAtTime(48, tt + 0.06);
+        s3.connect(gs3); gs3.connect(DEST);
+        try { s3.start(tt); s3.stop(tt + 0.24); } catch (e) { /* noop */ }
+        clk(tt, vv, 1900, 0.014, 0.10);
+        return;
+      }
+      if (G === 'funk') {
+        /* R&B·펑크 — 탄력 있고 통통 튀는 킥 (짧고 동그란 점프) */
+        tone1(tt, 'sine', 140, 62, 0.042, 0.94 * vv, 0.006, 0.145, 240, 0);
+        var o4 = c.createOscillator(), g4 = mkGain(0.18 * vv, tt, 0.004, 0.06);
+        o4.type = 'triangle';
+        o4.frequency.setValueAtTime(230, tt);
+        o4.frequency.exponentialRampToValueAtTime(120, tt + 0.04);
+        o4.connect(g4); g4.connect(DEST);
+        try { o4.start(tt); o4.stop(tt + 0.08); } catch (e) { /* noop */ }
+        clk(tt, vv, 2300, 0.008, 0.10);
+        return;
+      }
+      if (G === 'trap') {
+        /* 로파이·트랩 — 깊고 길게 울리는 808 서브 킥 (0.62초) */
+        var o5 = c.createOscillator(), g5 = mkGain(0.64 * vv, tt, 0.010, 0.56);
+        o5.type = 'sine';
+        o5.frequency.setValueAtTime(104, tt);
+        o5.frequency.exponentialRampToValueAtTime(40, tt + 0.12);
+        var ws5 = drive(1.5), lp5 = filt('lowpass', 140, 0.6);
+        o5.connect(g5); g5.connect(ws5); ws5.connect(lp5); lp5.connect(DEST);
+        try { o5.start(tt); o5.stop(tt + 0.60); } catch (e) { /* noop */ }
+        return;
+      }
+      /* 팝·발라드(기본) — 맑고 둥근 어쿠스틱 킥 (v9.19 저역 사인 + 로우패스 2단 · 10ms 어택) */
+      var op = c.createOscillator(), gp = mkGain(0.78 * vv, tt, 0.010, 0.24);
+      var lpp = filt('lowpass', 170, 0.5), lp2p = filt('lowpass', 170, 0.5);
+      op.type = 'sine';
+      op.frequency.setValueAtTime(98, tt);
+      op.frequency.exponentialRampToValueAtTime(54, tt + 0.09);
+      op.connect(gp); gp.connect(lpp); lpp.connect(lp2p); lp2p.connect(DEST);
+      try { op.start(tt); op.stop(tt + 0.26); } catch (e) { /* noop */ }
+      clk(tt, vv, 1400, 0.010, 0.05);
     }
     function snare(tt, vv) {
-      var len = Math.floor(c.sampleRate * 0.17), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-      var s = c.createBufferSource(); s.buffer = b;
-      var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = 0.7;
-      var g = c.createGain(); g.gain.value = 0.48 * vv;
-      s.connect(bp); bp.connect(g); g.connect(DRUM_DEST || c.destination);
-      try { s.start(tt); } catch (e) { /* noop */ }
-      var o = c.createOscillator(), og = c.createGain();
-      o.type = 'triangle'; o.frequency.setValueAtTime(195, tt);
-      og.gain.setValueAtTime(0.16 * vv, tt);
-      og.gain.exponentialRampToValueAtTime(0.0001, tt + 0.12);
-      o.connect(og); og.connect(DRUM_DEST || c.destination);
-      try { o.start(tt); o.stop(tt + 0.14); } catch (e) { /* noop */ }
+      if (G === 'boom') {
+        /* 힙합·붐뱁 — 짧고 건조한 «bap» (타이트한 0.085초 디케이) */
+        nz(tt, 0.09, 0.001, 0.085, 0.58 * vv, 'bandpass', 2300, 0.9);
+        clk(tt, vv, 3400, 0.008, 0.10);
+        var ob = c.createOscillator(), gb = mkGain(0.20 * vv, tt, 0.002, 0.07);
+        ob.type = 'triangle'; ob.frequency.setValueAtTime(185, tt);
+        ob.connect(gb); gb.connect(DEST);
+        try { ob.start(tt); ob.stop(tt + 0.09); } catch (e) { /* noop */ }
+        return;
+      }
+      if (G === 'house') {
+        /* 댄스·하우스 — 날렵한 클랩 (손뼉 네 번이 살짝 어긋나 겹치는 소리) */
+        for (var i = 0; i < 4; i++) {
+          var bt = tt + i * 0.011;
+          if (i < 3) nz(bt, 0.035, 0.001, 0.035, 0.44 * vv, 'bandpass', 1250, 1.1);
+          else nz(bt, 0.26, 0.001, 0.26, 0.72 * vv, 'bandpass', 1250, 1.1);
+        }
+        nz(tt + 0.033, 0.30, 0.004, 0.30, 0.14 * vv, 'bandpass', 1650, 0.8);
+        tone1(tt + 0.03, 'triangle', 190, 180, 0.05, 0.12 * vv, 0.002, 0.08, 0, 0);
+        return;
+      }
+      if (G === 'rock') {
+        /* 록·밴드 — 강하고 긴 파워풀한 록 스네어 (0.30초) */
+        nz(tt, 0.40, 0.001, 0.40, 0.58 * vv, 'bandpass', 1500, 0.5);
+        nz(tt, 0.28, 0.001, 0.28, 0.28 * vv, 'highpass', 3200, 0.7);
+        var or = c.createOscillator(), gr = mkGain(0.26 * vv, tt, 0.002, 0.18);
+        or.type = 'triangle';
+        or.frequency.setValueAtTime(185, tt);
+        or.frequency.exponentialRampToValueAtTime(160, tt + 0.08);
+        var wsr = drive(2.0), lpr = filt('lowpass', 5500, 0.6);
+        or.connect(gr); gr.connect(wsr); wsr.connect(lpr); lpr.connect(DEST);
+        try { or.start(tt); or.stop(tt + 0.2); } catch (e) { /* noop */ }
+        clk(tt, vv, 2400, 0.014, 0.18);
+        return;
+      }
+      if (G === 'funk') {
+        /* R&B·펑크 — 스냅감 있는 림샷 («탁—삿») */
+        nz(tt, 0.04, 0.001, 0.035, 0.52 * vv, 'bandpass', 2900, 4.5);
+        nz(tt, 0.065, 0.001, 0.06, 0.30 * vv, 'highpass', 3600, 0.8);
+        tone1(tt, 'triangle', 240, 220, 0.03, 0.14 * vv, 0.002, 0.05, 0, 0);
+        return;
+      }
+      if (G === 'trap') {
+        /* 로파이·트랩 — 날카롭고 얇은 트랩 스네어/림 */
+        nz(tt, 0.065, 0.001, 0.06, 0.56 * vv, 'highpass', 3600, 0.8);
+        nz(tt, 0.055, 0.001, 0.055, 0.40 * vv, 'bandpass', 3200, 1.4);
+        tone1(tt, 'triangle', 260, 250, 0.03, 0.08 * vv, 0.001, 0.04, 0, 0);
+        return;
+      }
+      /* 팝·발라드(기본) — 자연스러운 룸 스네어 */
+      nz(tt, 0.42, 0.001, 0.42, 0.52 * vv, 'bandpass', 1900, 0.7);
+      nz(tt, 0.50, 0.012, 0.50, 0.10 * vv, 'lowpass', 1200, 0.5);   /* 방 공기(룸) */
+      var op2 = c.createOscillator(), og2 = mkGain(0.16 * vv, tt, 0.001, 0.12);
+      op2.type = 'triangle'; op2.frequency.setValueAtTime(195, tt);
+      op2.connect(og2); og2.connect(DEST);
+      try { op2.start(tt); op2.stop(tt + 0.14); } catch (e) { /* noop */ }
     }
     function hat(tt, vv) {
-      var len = Math.floor(c.sampleRate * 0.05), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-      var s = c.createBufferSource(); s.buffer = b;
-      var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7200;
-      var g = c.createGain(); g.gain.value = 0.26 * vv;
-      s.connect(hp); hp.connect(g); g.connect(DRUM_DEST || c.destination);
-      try { s.start(tt); } catch (e) { /* noop */ }
+      if (G === 'house') {
+        /* 댄스·하우스 — 엇박 오픈 하이햇 «치—쓰» (0.19초) */
+        nz(tt, 0.26, 0.001, 0.26, 0.26 * vv, 'highpass', 6000, 0.7);
+        nz(tt, 0.22, 0.001, 0.22, 0.14 * vv, 'bandpass', 9000, 1.2);
+        return;
+      }
+      if (G === 'boom') {
+        /* 힙합·붐뱁 — 거칠고 짧게 끊는 컷 (0.028초) */
+        nz(tt, 0.03, 0.001, 0.028, 0.28 * vv, 'highpass', 4800, 0.8);
+        nz(tt, 0.026, 0.001, 0.026, 0.14 * vv, 'bandpass', 2600, 1.0);
+        return;
+      }
+      if (G === 'rock') {
+        /* 록·밴드 — 오픈/크래시 질감의 시원한 하이햇 (0.14초) */
+        nz(tt, 0.16, 0.001, 0.16, 0.34 * vv, 'highpass', 5000, 0.7);
+        nz(tt, 0.14, 0.001, 0.14, 0.18 * vv, 'bandpass', 7800, 1.0);
+        return;
+      }
+      if (G === 'funk') {
+        /* R&B·펑크 — 촘촘한 16분을 받치는 짧고 또렷한 햇 (0.024초) */
+        nz(tt, 0.026, 0.001, 0.024, 0.28 * vv, 'highpass', 8200, 0.7);
+        return;
+      }
+      if (G === 'trap') {
+        /* 로파이·트랩 — 따뜻한 로파이 필터를 씌운 얇은 햇 (16분·롤 «트르륵») */
+        var s = noise(tt, 0.055), hp = filt('highpass', 4200, 0.7), lp = filt('lowpass', 8800, 0.6), g = mkGain(0.26 * vv, tt, 0.001, 0.042);
+        s.connect(hp); hp.connect(lp); lp.connect(g); g.connect(DEST);
+        return;
+      }
+      /* 팝·발라드(기본) — 규칙적이고 밝은 닫힌 하이햇 */
+      nz(tt, 0.10, 0.001, 0.09, 0.26 * vv, 'highpass', 7800, 0.7);
+    }
+    function crash(tt, vv) {
+      /* 록·밴드 — 마디 첫 박 하이햇에 겹쳐 얹는 크래시 심벌 (그리드상 같은 자리) */
+      nz(tt, 0.90, 0.002, 0.90, 0.11 * vv, 'highpass', 3800, 0.6);
+      nz(tt, 0.70, 0.002, 0.70, 0.06 * vv, 'bandpass', 6200, 0.8);
     }
     if (kind === 'kick') { kick(t, v); }
     else if (kind === 'snare') { snare(t, v); }
     else if (kind === 'hat') { hat(t, v); }
+    else if (kind === 'crash') { crash(t, v); }
     else if (kind === 'chung') { kick(t, v); hat(t, v); }
     else if (kind === 'chak') { snare(t, v); hat(t, v); }
     else if (kind === 'kwang') { kick(t, v); snare(t, v); hat(t, v); }
@@ -25512,15 +25710,21 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
             ② 3·4·5번 = 랩 박자 훈련소 27개 패턴 중 아직 안 깬 것을 순서대로.
      손가락은 두 개(킥·스네어)만 — 하이햇은 소리로만 깔아 박자를 잡아 준다. */
   var RHY_PACKS = [
-    { id: 'pop',   name: '팝 · 발라드', lv: 1, k: [0, 8],       s: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], bpm: 84,  tip: '쿵—짝—쿵—짝' },
-    { id: 'house', name: '댄스 · 하우스', lv: 1, k: [0, 4, 8, 12], s: [4, 12], h: [2, 6, 10, 14], bpm: 112, tip: '네 번 꽂히는 킥' },
-    { id: 'boom',  name: '힙합 · 붐뱁', lv: 2, k: [0, 7, 10],   s: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], bpm: 90,  tip: '살짝 늦게 툭, 엇박 킥' },
-    { id: 'rock',  name: '록 · 밴드', lv: 2, k: [0, 6, 8, 14], s: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], bpm: 120, tip: '앞으로 달리는 8비트' },
-    { id: 'funk',  name: 'R&B · 펑크', lv: 3, k: [0, 7, 10, 13], s: [4, 12], h: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bpm: 104, tip: '촘촘한 16비트 그루브' },
+    /* v9.36 — 6장르마다 드럼 음색·질감·스윙을 따로 (d = 귀에 들리는 결 설명 · sw = 16분 스윙 비율) */
+    { id: 'pop',   name: '팝 · 발라드', lv: 1, k: [0, 8],       s: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], bpm: 84,  sw: 0.5,
+      tip: '쿵—짝—쿵—짝', d: '맑고 깨끗한 어쿠스틱 결 — 둥근 킥 · 룸 감 도는 자연스러운 스네어 · 밝고 고른 하이햇' },
+    { id: 'house', name: '댄스 · 하우스', lv: 1, k: [0, 4, 8, 12], s: [4, 12], h: [2, 6, 10, 14], bpm: 112, sw: 0.5,
+      tip: '네 번 꽂히는 킥', d: '클럽 결 — 1·2·3·4박을 꽂는 펀치 킥 · 날렵한 클랩 · 엇박 오픈 하이햇 «치—쓰»' },
+    { id: 'boom',  name: '힙합 · 붐뱁', lv: 2, k: [0, 7, 10],   s: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], bpm: 90,  sw: 0.57,
+      tip: '살짝 늦게 툭, 엇박 킥', d: '두툼하고 묵직한 «boom» 킥 · 짧고 건조한 «bap» 스네어 · 거친 하이햇 · 57% 스윙' },
+    { id: 'rock',  name: '록 · 밴드', lv: 2, k: [0, 6, 8, 14], s: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], bpm: 120, sw: 0.5,
+      tip: '앞으로 달리는 8비트', d: '드라이브 걸린 밴드 킥 · 길고 센 록 스네어 · 오픈·크래시 질감의 시원한 하이햇' },
+    { id: 'funk',  name: 'R&B · 펑크', lv: 3, k: [0, 7, 10, 13], s: [4, 12], h: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bpm: 104, sw: 0.54,
+      tip: '촘촘한 16비트 그루브', d: '통통 튀는 킥 · 스냅감 있는 림샷 · 촘촘한 16분 하이햇 · 54% 미세 스윙' },
     /* v8.79 — 실제 트랩: 느긋한 킥 · 3박 스네어 · 16분/롤 하이햇 */
     { id: 'trap',  name: '로파이 · 트랩', lv: 3, k: [0, 3, 10],  s: [8],
-      h: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 14.5, 15, 15.5], bpm: 88,
-      tip: '킥 1·3박 · 스네어 3박 · 하이햇 16분과 롤' }
+      h: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 14.5, 15, 15.5], bpm: 88, sw: 0.5,
+      tip: '킥 1·3박 · 스네어 3박 · 하이햇 16분과 롤', d: '깊고 긴 808 서브 킥 · 날카롭고 얇은 트랩 스네어 · 따뜻한 로파이 하이햇 16분·롤 «트르륵»' }
   ];
   function rhyPackById(id) { for (var i = 0; i < RHY_PACKS.length; i++) if (RHY_PACKS[i].id === id) return RHY_PACKS[i]; return RHY_PACKS[0]; }
   function rhyPool(lv) {
@@ -26224,7 +26428,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       q.prompt = '이 리듬은 어떤 장르일까요?';
       q.sub = '킥 · 스네어 · 하이햇 <b>풀비트</b>로 ' + pat.bars + '마디 — 패턴 전체 듣기와 같은 소리';
       q.explain = '정답은 <b>' + pat.genre.name + '</b>. ' + pat.bpm + ' BPM — 킥 ' + rhyBeatWords(pat.k) +
-        ' · 스네어 ' + rhyBeatWords(pat.s) + ', 하이햇은 ' + v910HatWords(pat.h) + '로 깔려요.';
+        ' · 스네어 ' + rhyBeatWords(pat.s) + ', 하이햇은 ' + v910HatWords(pat.h) + '로 깔려요.' +
+        (pat.genre.d ? '<br><b>귀에 들리는 결</b> — ' + pat.genre.d + '.' : '');
     } else {
       q.prompt = '방금 그 리듬, 킥·스네어로 그대로 찍어 보세요';
       q.sub = pat.genre.name + ' · 카운트 4박 → 같은 리듬 ' + pat.bars + '마디 — 킥·스네어 자리만 손으로 찍어요';
@@ -27140,12 +27345,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   }
   function tapNotes(q, bars) {
     var lanes = tapLanes(q), step = 60 / q.pat.bpm / 4, out = [];
+    var sw = rhySwingOf(q.pat.genre);   /* v9.36 — 소리와 같은 스윙으로 낙하·판정 시각도 맞춘다 */
     for (var b = 0; b < (bars || 2); b++) {
       var base = (16 + b * 16) * step;
       lanes.forEach(function (ln) {
         var arr = ln === 'kick' ? q.pat.k : (ln === 'snare' ? q.pat.s : q.pat.h);
         if (ln === 'hat') arr = arr.filter(function (v) { return v % 2 === 0; });
-        arr.forEach(function (st) { out.push({ t: +(base + st * step).toFixed(4), lane: ln }); });
+        arr.forEach(function (st) { out.push({ t: +(base + rhyPos(st, step, sw)).toFixed(4), lane: ln }); });
       });
     }
     return out.sort(function (a, b) { return a.t - b.t; });
@@ -27392,18 +27598,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var c = actx(); if (!c) return;
     var stepDur = 60 / pat.bpm / 4;
     var t0 = c.currentTime + 0.12;
+    /* v9.36 — 장르마다 다른 드럼 결(drumHit 4번째 인자) + 스윙(rhyPos) */
+    var gid = (pat.genre && pat.genre.id) || 'pop';
+    var sw = rhySwingOf(pat.genre);
     /* v9.19 — 정현호 님 ②: 소리 마디 수 = 화면(답지 그림) 마디 수.
        예전엔 «한 마디 하이햇 + max(2, pat.bars)마디 패턴» 이라 그림(두 마디)과 어긋났다.
        이제 네 박 카운트 뒤에 정확히 «두 마디»(twoBars=false 면 한 마디)를 튼다. */
     var bars = twoBars ? 2 : 1;
     var beat = stepDur * 4;
-    for (var i = 0; i < 4; i++) drumHit('hat', t0 + i * beat, dry ? 0.18 : 0.4);
+    for (var i = 0; i < 4; i++) drumHit('hat', t0 + i * beat, dry ? 0.18 : 0.4, gid);
     var t1 = t0 + 4 * beat + 0.02;
     for (var b = 0; b < bars; b++) {
       var barT = t1 + (b * 16) * stepDur;
-      (pat.k || []).forEach(function (s) { drumHit('kick', barT + s * stepDur, 0.95); });
-      (pat.s || []).forEach(function (s) { drumHit('snare', barT + s * stepDur, 0.9); });
-      if (!dry) (pat.h || []).forEach(function (s) { drumHit('hat', barT + s * stepDur, 0.6); });
+      (pat.k || []).forEach(function (s) { drumHit('kick', barT + rhyPos(s, stepDur, sw), 0.95, gid); });
+      (pat.s || []).forEach(function (s) { drumHit('snare', barT + rhyPos(s, stepDur, sw), 0.9, gid); });
+      if (!dry) (pat.h || []).forEach(function (s) { drumHit('hat', barT + rhyPos(s, stepDur, sw), 0.6, gid); });
+      if (!dry && gid === 'rock') drumHit('crash', barT, 0.85, gid);   /* 록: 마디 첫 박 하이햇에 크래시 질감 */
     }
   }
 
@@ -27471,14 +27681,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     TAP.t0 = tA;
     TAP.off = c.currentTime - performance.now() / 1000;
     TAP.lat = (c.outputLatency || c.baseLatency || 0.02) + 0.015;
+    var gid = (q.pat.genre && q.pat.genre.id) || 'pop';   /* v9.36 — 장르 결 + 스윙 */
+    var sw = rhySwingOf(q.pat.genre);
 
-    for (var b0 = 0; b0 < 4; b0++) drumHit('hat', tA - (4 - b0) * beat, demo ? 0.45 : 0.55);
+    for (var b0 = 0; b0 < 4; b0++) drumHit('hat', tA - (4 - b0) * beat, demo ? 0.45 : 0.55, gid);
 
     for (var b = 0; b < (demo ? 1 : runBars); b++) {
       var barT = tA + (16 + b * 16) * TAP.step;
-      q.pat.k.forEach(function (s) { drumHit('kick', barT + s * TAP.step, 0.95); });
-      q.pat.s.forEach(function (s) { drumHit('snare', barT + s * TAP.step, 0.9); });
-      q.pat.h.forEach(function (s) { drumHit('hat', barT + s * TAP.step, 0.5); });
+      q.pat.k.forEach(function (s) { drumHit('kick', barT + rhyPos(s, TAP.step, sw), 0.95, gid); });
+      q.pat.s.forEach(function (s) { drumHit('snare', barT + rhyPos(s, TAP.step, sw), 0.9, gid); });
+      q.pat.h.forEach(function (s) { drumHit('hat', barT + rhyPos(s, TAP.step, sw), 0.5, gid); });
+      if (gid === 'rock') drumHit('crash', barT, 0.8, gid);
     }
 
     TAP.expect = tapNotes(q, demo ? 1 : runBars);   /* 예시는 한 마디, 본 채점은 3~4마디 반복 */
@@ -28313,7 +28526,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
     /* v9.10 — 하이햇 설명을 실제 자리에서 (하우스 엇박 8분을 «4분»이라 적던 것) */
     var hb = v910HatWords(q.pat.h);
-    return (g.name || '패턴') + ' — 킥 ' + beatsOf(q.pat.k) + '박, 스네어 ' + beatsOf(q.pat.s) + '박, 하이햇 ' + hb;
+    var sw = rhySwingOf(g);
+    var swTxt = sw > 0.5 ? ', 스윙 ' + Math.round(sw * 100) + '%' : '';
+    return (g.name || '패턴') + ' — 킥 ' + beatsOf(q.pat.k) + '박, 스네어 ' + beatsOf(q.pat.s) + '박, 하이햇 ' + hb + swTxt +
+      (g.d ? '. ' + g.d : '');
   }
   function patFigure(q) {
     var pat = q.pat;
@@ -28440,12 +28656,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     PAT_SCAN.bus = bus;
     DRUM_DEST = bus;
     PAT_SCAN.key = who;
+    var gid = (q.pat.genre && q.pat.genre.id) || 'pop';   /* v9.36 — 장르 결 + 스윙 */
+    var sw = rhySwingOf(q.pat.genre);
     for (var b = 0; b < nb; b++) {
       var barT = t0 + (b * 16) * step;
       ['kick', 'snare', 'hat'].forEach(function (id) {
         if (who !== 'all' && who !== id) return;
         var arr = id === 'kick' ? q.pat.k : (id === 'snare' ? q.pat.s : q.pat.h);
-        (arr || []).forEach(function (s) { drumHit(id, barT + s * step, id === 'hat' ? 0.7 : 0.95); });
+        (arr || []).forEach(function (s) {
+          drumHit(id, barT + rhyPos(s, step, sw), id === 'hat' ? 0.7 : 0.95, gid);
+          if (id === 'hat' && gid === 'rock' && s === 0) drumHit('crash', barT, 0.85, gid);
+        });
       });
     }
     try { patScanRun(c, t0, step * 16 * nb); } catch (e) { /* noop */ }
@@ -28653,11 +28874,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function playPatOnce(pat, when) {
     var c = actx(); if (!c) return 0;
     var step = 60 / (pat.bpm || 90) / 4, t0 = when == null ? c.currentTime + 0.08 : when;
+    var gid = (pat.genre && pat.genre.id) || 'pop';   /* v9.36 — 장르 결 + 스윙 */
+    var sw = rhySwingOf(pat.genre);
     for (var b = 0; b < 2; b++) {
       var barT = t0 + b * 16 * step;
-      (pat.k || []).forEach(function (s) { drumHit('kick', barT + s * step, 0.95); });
-      (pat.s || []).forEach(function (s) { drumHit('snare', barT + s * step, 0.9); });
-      (pat.h || []).forEach(function (s) { drumHit('hat', barT + s * step, 0.55); });
+      (pat.k || []).forEach(function (s) { drumHit('kick', barT + rhyPos(s, step, sw), 0.95, gid); });
+      (pat.s || []).forEach(function (s) { drumHit('snare', barT + rhyPos(s, step, sw), 0.9, gid); });
+      (pat.h || []).forEach(function (s) { drumHit('hat', barT + rhyPos(s, step, sw), 0.55, gid); });
+      if (gid === 'rock') drumHit('crash', barT, 0.8, gid);
     }
     return 32 * step;
   }
@@ -31436,7 +31660,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
            폰 스피커에서는 그 스윕 꼬리가 «뾱» 하고 튀어 들린다 → 패드용은 짧고 단단한 킥으로. */
         if (lane0 === 'kick') v919PadKick(1.0);
         else if (window.VP && VP.rhythm && VP.rhythm.tapHit) VP.rhythm.tapHit(lane0, 1.2);
-        else { actx(); drumHit(lane0, null, 1.0); }
+        else { actx(); drumHit(lane0, null, 1.0, (TAP.q && TAP.q.pat && TAP.q.pat.genre && TAP.q.pat.genre.id) || 'pop'); }
       } catch (e) { /* noop */ }
     }
     /* 첫 타점부터는 YOUR TURN! 대신 그 곡의 장르를 크게 */
@@ -31738,7 +31962,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     function paint(id) {
       var p = rhyPackById(id);
       if (memo) memo.innerHTML = '<b>' + v885H(p.name) + '</b><span>' + p.bpm + ' BPM · 구음 ' +
-        v885H(v885GuEum(p)) + ' · ' + v885H(v885Songs({ pat: { genre: { id: p.id, name: p.name } } })) + '</span>';
+        v885H(v885GuEum(p)) + ' · ' + v885H(v885Songs({ pat: { genre: { id: p.id, name: p.name } } })) + '</span>' +
+        (p.d ? '<span>' + v885H(p.d) + '</span>' : '');
     }
     paint(curId || 'pop');
     box.querySelector('.v885-pad-x').addEventListener('click', function () { stopTapRun(); box.hidden = true; });
@@ -31768,6 +31993,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         '<div class="v885-lex"><b>구음</b><span>' + v885H(gu || '—') + '</span></div>' +
         '<div class="v885-lex small"><b>킥</b><span>' + v885H((q.pat.k || []).map(function (v) { return Math.floor(v / 4) + 1; }).join('·')) + '박</span>' +
           '<b>스네어</b><span>' + v885H((q.pat.s || []).map(function (v) { return Math.floor(v / 4) + 1; }).join('·')) + '박</span></div>' +
+        (g.d ? '<div class="v885-lex small"><b>결</b><span>' + v885H(g.d) + '</span></div>' : '') +
         '<div class="v885-lex small"><b>대표 곡</b><span>' + v885H(v885Songs(q)) + '</span></div>' +
         '<div class="th-eg"><button type="button" data-v885rhy="1">🎧 이 리듬 듣기</button></div>' +
         '</div>';
