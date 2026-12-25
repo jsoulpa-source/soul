@@ -548,6 +548,32 @@ body.stage-full #stage .pause-veil{ display:none !important; }
   .top-hud{ top:10px; left:12px; right:12px; }
 }
 
+/* ================= v9: 다음 동작 예고 (마지막 2박 · 7·8카운트) ================= */
+.mi-name-row{ display:flex; align-items:center; gap:8px; min-width:0; }
+.next-cue{
+  margin-left:auto; flex:0 0 auto; display:inline-flex; align-items:center; gap:4px;
+  padding:4px 10px; border-radius:999px; color:var(--gold-hi);
+  background:rgba(216,185,124,.14); border:1px solid rgba(216,185,124,.5);
+  font-size:11.5px; font-weight:800; letter-spacing:-.15px; white-space:nowrap;
+  opacity:0; transform:translateY(3px); transition:opacity .24s ease, transform .24s ease; pointer-events:none;
+}
+.next-cue.show{ opacity:1; transform:translateY(0); }
+.next-cue .nc-k{ font-size:10px; font-weight:800; color:var(--muted); }
+.next-cue .nc-arrow{ font-style:normal; font-size:10px; color:var(--gold); }
+.next-cue .nc-bang{ font-style:normal; }
+.fs-next{
+  position:absolute; left:50%; bottom:calc(var(--fs-bot-h, 132px) + 12px);
+  transform:translateX(-50%) translateY(4px); z-index:41;
+  display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border-radius:999px;
+  background:rgba(8,10,16,.62); border:1px solid rgba(216,185,124,.52); color:var(--gold-hi);
+  font-size:12px; font-weight:800; letter-spacing:-.15px; backdrop-filter:blur(8px); white-space:nowrap;
+  opacity:0; transition:opacity .24s ease, transform .24s ease; pointer-events:none;
+}
+.fs-next.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+.fs-next .nc-k{ font-size:10px; color:var(--muted); }
+.fs-next .nc-arrow{ font-style:normal; font-size:10px; color:var(--gold); }
+.fs-next .nc-bang{ font-style:normal; }
+
 /* ================= v6: 무대 기본기 ================= */
 .bh-tag{ display:inline-block; margin-left:7px; padding:2px 8px; border-radius:999px; font-size:10px; font-weight:900; color:#1a1407; background:linear-gradient(145deg,#f3dcae,#c9a866); vertical-align:2px; letter-spacing:-.1px; }
 .basics-list{ display:flex; flex-direction:column; gap:13px; }
@@ -1012,6 +1038,7 @@ body.stage-full .toast{ bottom:calc(136px + var(--safe-bot)); }
               </div>
               <button class="fs-exit" id="fsExit" type="button" aria-label="전체 화면 닫기" title="전체 화면 닫기">✕ 축소</button>
             </div>
+            <div class="fs-next" id="fsNext"><span class="nc-k">다음</span><i class="nc-arrow" aria-hidden="true">→</i><span class="nc-nm"><b id="fsNextName">업 포인트</b><i class="nc-bang" aria-hidden="true">!</i></span></div>
             <div class="fs-bottom" id="fsBottom">
               <span class="fs-auto" id="fsAuto" hidden>자동 · 0.5x</span>
               <div class="fs-chips" id="fsChips" hidden>
@@ -1042,7 +1069,7 @@ body.stage-full .toast{ bottom:calc(136px + var(--safe-bot)); }
 
         <div class="move-info" id="moveInfo">
           <div class="mi-top"><span class="mi-step" id="moveStep">동작 1 / 4 · 8카운트</span><span class="auto-pill" id="autoPill" hidden>자동 · 0.5x</span><div class="mi-dots" id="moveDots"></div></div>
-          <div class="mi-name" id="moveName">슬릭백 스텝</div>
+          <div class="mi-name-row"><div class="mi-name" id="moveName">슬릭백 스텝</div><span class="next-cue" id="nextCue"><span class="nc-k">다음</span><i class="nc-arrow" aria-hidden="true">→</i><span class="nc-nm"><b id="nextCueName">업 포인트</b><i class="nc-bang" aria-hidden="true">!</i></span></span></div>
           <div class="cue" id="cueText">발을 뒤로 슥— 슥! 팔은 자연스럽게 펌핑</div>
         </div>
 
@@ -2201,7 +2228,7 @@ var S = {
   screen: 'home', mode: 'canvas', running: false, paused: false,
   elapsed: 0, beatPos: 0, nextBeat: 0, duration: 60, speed: 1,
   routineId: null, routine: null, ytId: null, ytTitle: '', ytLabel: '',
-  lastTs: 0, curCount: -1, curMoveIdx: -1, ytPoll: 0, layout: 'stack',
+  lastTs: 0, curCount: -1, curMoveIdx: -1, nextCueIdx: -1, ytPoll: 0, layout: 'stack',
   part: 'all', autoRamp: false, manualSpeed: false
 };
 var ytState = { ready:false, failed:false, a:null, b:null, loop:true, duration:0, id:null };
@@ -2233,6 +2260,7 @@ var fsSpeed = $('fsSpeed'), fsMirror = $('fsMirror'), fsPause = $('fsPause'), fs
 var countCluster = $('countCluster'), cntBig = $('cntBig'), cntNums = $('cntNums');
 var guideCanvas = $('dancer'), guideCtx = guideCanvas.getContext('2d');
 var moveStep = $('moveStep'), moveName = $('moveName'), cueText = $('cueText'), moveDots = $('moveDots');
+var nextCueEl = $('nextCue'), nextCueNameEl = $('nextCueName'), fsNextEl = $('fsNext'), fsNextNameEl = $('fsNextName');
 var progressFill = $('progressFill'), timeLeft = $('timeLeft');
 var speedChips = $('speedChips'), btnMirror = $('btnMirror'), btnCam = $('btnCam');
 var layoutRow = $('layoutRow'), layoutChips = $('layoutChips');
@@ -2565,6 +2593,18 @@ function updateMoveUI(mi){
   for(var i = 0; i < r.moves.length; i++) html += '<span' + (i === mi ? ' class="on"' : '') + '></span>';
   moveDots.innerHTML = html;
 }
+/* v9 — 다음 동작 예고: 모든 동작의 마지막 2박(7·8카운트) 동안만 살짝 보여 줘서 미리 준비 */
+function updateNextCueUI(nxt){
+  var r = S.routine;
+  var on = !!(nxt >= 0 && r && r.moves && r.moves.length > 1);
+  var label = '';
+  if(on){ var mv = MOVES[r.moves[nxt]]; label = mv ? mv.name : ''; if(!label) on = false; }
+  if(nextCueEl){ nextCueEl.classList.toggle('show', on); if(on) nextCueNameEl.textContent = label; }
+  if(fsNextEl){ fsNextEl.classList.toggle('show', on); if(on) fsNextNameEl.textContent = label; }
+}
+function resetNextCue(){
+  if(S.nextCueIdx !== -1){ S.nextCueIdx = -1; updateNextCueUI(-1); }
+}
 
 /* ============================================================
    routine 02 — 실사 순자 실제 관절 (MediaPipe Pose, 24fps · 480프레임)
@@ -2785,6 +2825,7 @@ function measureFsPad(){
   var t = fsTop ? fsTop.offsetHeight : 0, b = fsBottom ? fsBottom.offsetHeight : 0;
   fsPad.top = (t || 50) + 8;
   fsPad.bot = (b || 114) + 8;
+  if(fsHud) fsHud.style.setProperty('--fs-bot-h', (b || 114) + 'px');
 }
 function syncV02Vars(){
   if(!guideWrap) return;
@@ -2803,6 +2844,9 @@ function drawGuide(){
   if(cnt !== S.curCount){ S.curCount = cnt; updateCountUI(cnt); }
   var mi = Math.floor(S.beatPos / BEATS_PER_MOVE) % S.routine.moves.length;
   if(mi !== S.curMoveIdx){ S.curMoveIdx = mi; updateMoveUI(mi); }
+  var nxtMi = -1;
+  if(cnt >= 7 && S.routine.moves.length > 1) nxtMi = (mi + 1) % S.routine.moves.length;
+  if(nxtMi !== S.nextCueIdx){ S.nextCueIdx = nxtMi; updateNextCueUI(nxtMi); }
 
   var W = guideCanvas.clientWidth, H = guideCanvas.clientHeight;
   if(!W || !H) return;
@@ -3188,6 +3232,7 @@ function syncFsUI(){
 function cleanupMedia(){
   S.running = false;
   S.paused = false;
+  resetNextCue();
   exitFullscreenUI();
   try{ if(actx && actx.state === 'running') actx.suspend().catch(function(){}); }catch(e){}
   try{ if(sunjaVideo){ sunjaVideo.pause(); } }catch(e){}
@@ -3353,6 +3398,7 @@ function prepareSession(){
   S.running = false; S.paused = false;
   S.elapsed = 0; S.beatPos = 0; S.nextBeat = 0; S.lastTs = 0; S._progAt = 0;
   S.curCount = -1; S.curMoveIdx = -1;
+  resetNextCue();
   S.manualSpeed = false;
   var am = autoModeFor(S.duration);
   S.autoRamp = (am === 'ramp');
