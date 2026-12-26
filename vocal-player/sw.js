@@ -1,4 +1,5 @@
-/* 연호 스튜디오 — 서비스워커 (v9.41 · 2026-12-26 — 🎶 데일리 화음 5문제: 코드 색깔 듣기(1타→2타→아르페지오) 2 + 흐름 속 오답 찾기 1 + 다음 해결 코드 1 + 내 목으로 3음·7음 꺼내기(2초 허밍 · 보기 폴백) 1 · js/v894.js?v=941a · 캐시 ...-v941chord5)
+/* 연호 스튜디오 — 서비스워커 (v9.42 · 2026-12-26 — 🔁 플레이어를 열면 직전에 연 곡(음원+LRC) 자동 복원: 홈 「플레이어」·#modeVocal 클릭(showVocal)과 ?go=player(openPlayerDirect) 모두 VP.autoRestoreLast() 로 IndexedDB 최근 곡을 바로 연다 · index.html 만 · 캐시 ...-v942restore)
+   서비스워커 (v9.41 · 2026-12-26 — 🎶 데일리 화음 5문제: 코드 색깔 듣기(1타→2타→아르페지오) 2 + 흐름 속 오답 찾기 1 + 다음 해결 코드 1 + 내 목으로 3음·7음 꺼내기(2초 허밍 · 보기 폴백) 1 · js/v894.js?v=941a · 캐시 ...-v941chord5)
    서비스워커 (v9.40 · 2026-12-25 — 🥁 데일리 리듬 5문제: 장르 3 + 랩 2 · 캐시 ...-v940daily)
    서비스워커 (v9.37 · 2026-12-25 — 🎯 흐름 속 오답 찾기(4코드 진행 실전 퀴즈) · css/v937-flow.css · js/v937-flow.js · 캐시 ...-flowodd)
    서비스워커 (v9.36 · 2026-12-25 — 리듬 퀴즈 6장르 드럼 음색·그루브 분리(팝·발라드/댄스·하우스/힙합·붐뱁/록·밴드/R&B·펑크/로파이·트랩) · 캐시 ...-rhy6tone)
@@ -116,7 +117,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.35-2026-12-22-stage-floor-clean-comic-ep16-chart25-oricon28-daily-1224-lab930-diet1-daily-1225-rhy6tone-flowodd-whitri-v938fan-whipct-v939next-v940daily-daily-1226-v941chord5';
+const CACHE = 'yh-studio-v9.35-2026-12-22-stage-floor-clean-comic-ep16-chart25-oricon28-daily-1224-lab930-diet1-daily-1225-rhy6tone-flowodd-whitri-v938fan-whipct-v939next-v940daily-daily-1226-v941chord5-v942restore';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [

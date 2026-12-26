@@ -11,7 +11,7 @@
 <!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v9.41-2026-12-26-daily-harmony-5q">
+<meta name="build" content="v9.42-2026-12-26-player-autorestore">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <!-- v9.29 — 첫 페인트: 홈과 같은 미드나잇 인디고(#151029) 단색.
@@ -13040,6 +13040,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     stopAndUnloadAudio();
     state.demoMode = false;
     saveGen++;
+    autoRestoreOff = true;        /* v9.42 — 🗑 로 직접 비웠으니 플레이어를 다시 열어도 되살리지 않는다 */
     state.songId = state.lrcText ? ('l:' + hashText(state.lrcText)) : '';
     state.title = LRC.lines.length ? '음원 없이 가사만' : '';
     if (LRC.lines.length) {
@@ -13073,6 +13074,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     state.lrcBackup = state.lrcText || '';
     state.lrcText = '';
     saveGen++;
+    autoRestoreOff = true;        /* v9.42 — 🗑 로 직접 비웠으니 플레이어를 다시 열어도 되살리지 않는다 */
     LRC = { lines: [], plain: false };
     renderLyrics();
     hideEnterCd();
@@ -13127,6 +13129,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     state.demoMode = false;
     state.abRanges = [];
     state.ab = { a: null, b: null, on: false };
+    autoRestoreOff = true;        /* v9.42 — 🗑 처음부터 다시 했으니 플레이어를 다시 열어도 되살리지 않는다 */
     LRC = { lines: [], plain: false };
     renderLyrics();
     setTrack('아직 곡이 없어요', '음원을 열거나 데모로 시작해 보세요', '대기', '');
@@ -13330,6 +13333,35 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     } finally {
       restoring = false;
       await refreshRecent();
+    }
+  }
+
+  /* =====================================================================
+     12c-3. 🔁 플레이어를 열면 직전에 연 곡 자동 복원 (v9.42)
+     · 예전에는 홈 「플레이어」가 ?go=player 로 페이지를 다시 열어 openPlayerDirect 가
+       최근 곡(IndexedDB: 음원 + LRC)을 열어 줬다.
+     · v9.25 부터 「플레이어」가 페이지를 다시 열지 않고 화면만 바꾸다 보니(showVocal)
+       그 복원이 건너뛰어져, 켤 때마다 음원과 LRC 를 다시 넣어야 했다.
+     · 이제 플레이어 화면이 열릴 때 이 함수가 스스로 가장 최근에 연 곡을 열어
+       연습 화면으로 들어간다. 이미 곡이 올라와 있는 세션이면 손대지 않는다.
+     · 이번 세션에서 🗑 로 직접 비운 직후에는 되살리지 않는다(autoRestoreOff).
+     ===================================================================== */
+  let autoRestoreBusy = false;
+  let autoRestoreOff = false;
+  async function autoRestoreLast() {
+    if (autoRestoreBusy || autoRestoreOff || restoring) return false;
+    if (state.demoMode) return false;
+    if (engine.buffer || LRC.lines.length || state.songId) return false;   /* 이미 곡이 올라와 있다 */
+    autoRestoreBusy = true;
+    try {
+      await refreshRecent();
+      if (!recentSongs.length) return false;
+      await openSaved(recentSongs[0].id);
+      return true;
+    } catch (e) {
+      return false;
+    } finally {
+      autoRestoreBusy = false;
     }
   }
 
@@ -14506,6 +14538,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     hush: hushAllAudio, stopSfx: stopAllSfx,
     speed: () => state.speed, key: () => state.key, offset: () => state.offset,
     saveSongNow, openSaved, deleteSaved, refreshRecent, recent: () => recentSongs.slice(),
+    autoRestoreLast,
     abCheck,
     dbAll, dbDel, DB_NAME, DB_STORE,
     updateEnterCd, firstLyricIndex,
@@ -15581,6 +15614,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const h = $('#homeScreen'); if (h) h.hidden = true;
     const r = $('#rhythmRoot'); if (r) r.hidden = true;
     window.dispatchEvent(new Event('resize'));
+    /* v9.42 — 플레이어를 열면 직전에 연 곡(음원 + LRC)을 바로 복원한다 (예전 ?go=player 와 같은 결) */
+    try {
+      if (window.VP && typeof VP.autoRestoreLast === 'function') {
+        setTimeout(function () { try { VP.autoRestoreLast(); } catch (e) { /* noop */ } }, 60);
+      }
+    } catch (e) { /* noop */ }
   }
   function hideLevelUp() {
     const b = $('#rtLevelUp');
@@ -23389,13 +23428,13 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     const d = $('#dailyRoot'); if (d) d.hidden = true;
     resetHomeView();
     const b = $('#modeVocal');
-    if (b) b.click();
+    if (b) b.click();                 /* showVocal → VP.autoRestoreLast() 가 최근 곡을 연습 화면으로 연다 */
     setTimeout(async () => {
       try {
-        await VP.refreshRecent();
-        const r = VP.recent ? VP.recent() : [];
-        if (r && r.length) await VP.openSaved(r[0].id);   // 최근 곡 → 연습 화면
-        else VP.setPage(0);
+        /* v9.42 — 자동 복원은 showVocal 이 맡는다. 그 경로가 막혔으면 여기서 한 번 더 시도하고,
+           열 곡이 없으면 예전처럼 곡 고르기 화면으로. */
+        if (window.VP && typeof VP.autoRestoreLast === 'function') await VP.autoRestoreLast();
+        if (!(VP.state && VP.state.songId)) VP.setPage(0);
       } catch (e) { /* noop */ }
     }, 420);
   }
