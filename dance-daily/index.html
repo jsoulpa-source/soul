@@ -920,6 +920,12 @@ body.stage-full .toast{ bottom:calc(136px + var(--safe-bot)); }
       </div>
     </section>
 
+    <section class="block" id="weeklyBlock">
+      <div class="block-head"><h2>이번 주 챌린지<span class="bh-tag">매주 바뀜</span></h2><span class="sec-count" id="weeklyCount">0 / 1 완료</span></div>
+      <div class="routine-list" id="weeklyList"></div>
+      <button class="done-strip" id="weeklyStrip" type="button" hidden><span class="ds-check" aria-hidden="true">✓</span><span class="ds-txt" id="weeklyStripTxt">완료한 챌린지 0개 · 펼치기</span><span class="ds-chev" id="weeklyStripChev" aria-hidden="true">▸</span></button>
+    </section>
+
     <section class="block" id="basicsBlock">
       <div class="block-head"><h2>무대 기본기<span class="bh-tag">왕초보 먼저</span></h2><span class="hint">노래하며 바로 쓰는 8동작</span></div>
       <div class="fold-bar">
@@ -932,7 +938,7 @@ body.stage-full .toast{ bottom:calc(136px + var(--safe-bot)); }
     <section class="block" id="routinesBlock">
       <button class="fold-head" id="routineHead" type="button" aria-expanded="true" aria-controls="routineList">
         <span class="bh-h2">쇼츠 댄스 챌린지</span>
-        <span class="fold-head-r"><span class="sec-count" id="routineCount">0 / 5 완료</span><span class="fold-chev" aria-hidden="true">▾</span></span>
+        <span class="fold-head-r"><span class="sec-count" id="routineCount">0 / 6 완료</span><span class="fold-chev" aria-hidden="true">▾</span></span>
       </button>
       <div class="routine-list" id="routineList"></div>
       <button class="done-strip" id="routineStrip" type="button" hidden><span class="ds-check" aria-hidden="true">✓</span><span class="ds-txt" id="routineStripTxt">완료한 루틴 0개 · 펼치기</span><span class="ds-chev" id="routineStripChev" aria-hidden="true">▸</span></button>
@@ -2162,11 +2168,13 @@ function $(id){ return document.getElementById(id); }
 var screens = document.querySelectorAll('.screen');
 var streakPill = $('streakPill'), greetingEl = $('greeting'), heroSub = $('heroSub');
 var weekStripEl = $('weekStrip'), weekCountEl = $('weekCount'), todayHint = $('todayHint');
-var timeGrid = $('timeGrid'), routineList = $('routineList');
+var timeGrid = $('timeGrid'), routineList = $('routineList'), weeklyList = $('weeklyList');
 var basicsList = $('basicsList');
 var btnFoldDone = $('btnFoldDone'), basicsProgress = $('basicsProgress');
 var routineHead = $('routineHead'), routineCount = $('routineCount'), routineStrip = $('routineStrip');
 var routineStripTxt = $('routineStripTxt'), routineStripChev = $('routineStripChev'), routinesBlock = $('routinesBlock');
+var weeklyBlock = $('weeklyBlock'), weeklyCount = $('weeklyCount'), weeklyStrip = $('weeklyStrip');
+var weeklyStripTxt = $('weeklyStripTxt'), weeklyStripChev = $('weeklyStripChev');
 var ytUrl = $('ytUrl'), btnYtGo = $('btnYtGo'), ytMsg = $('ytMsg'), recentWrap = $('recentWrap'), recentChips = $('recentChips');
 var btnExit = $('btnExit'), btnMute = $('btnMute'), pracTitle = $('pracTitle'), pracMode = $('pracMode');
 var stage = $('stage'), guideWrap = $('guideWrap'), ytWrap = $('ytWrap'), ytPlayerBox = $('ytPlayer'), ytFallback = $('ytFallback'), ytFbText = $('ytFbText'), ytFbLink = $('ytFbLink'), ytThumb = $('ytThumb');
@@ -2292,26 +2300,40 @@ function doneStripHTML(key, doneN, kind){
     '<span class="ds-txt">완료한 ' + kind + ' ' + doneN + '개 · ' + (open ? '접기' : '펼치기') + '</span>' +
     '<span class="ds-chev" aria-hidden="true">' + (open ? '▾' : '▸') + '</span></button>';
 }
-function renderRoutines(){
-  if(!routineList) return;
-  var ids = ROUTINES.map(function(r){ return r.id; });
+function renderRoutineGroup(listEl, items, o){
+  if(!listEl) return;
+  var ids = items.map(function(r){ return r.id; });
   var dn = doneCount(ids);
-  var hide = foldState.hideDone && !doneReveal.routines;
-  var vis = hide ? ROUTINES.filter(function(r){ return !isDone(r.id); }) : ROUTINES;
+  var hide = foldState.hideDone && !doneReveal[o.key];
+  var vis = hide ? items.filter(function(r){ return !isDone(r.id); }) : items;
   var hiddenN = foldState.hideDone ? dn : 0;
-  routineList.innerHTML = vis.length ? vis.map(routineCardHTML).join('')
-    : '<div class="b-empty">쇼츠 댄스 챌린지도 <b>다 했어요!</b> 수고했어요 ✨</div>';
-  if(routineCount){
-    routineCount.textContent = dn + ' / ' + ROUTINES.length + ' 완료';
-    routineCount.classList.toggle('all', dn >= ROUTINES.length && ROUTINES.length > 0);
+  listEl.innerHTML = vis.length ? vis.map(routineCardHTML).join('')
+    : '<div class="b-empty">' + o.empty + '</div>';
+  if(o.count){
+    o.count.textContent = dn + ' / ' + items.length + ' 완료';
+    o.count.classList.toggle('all', dn >= items.length && items.length > 0);
   }
-  if(routineStrip){
-    routineStrip.hidden = !(hiddenN > 0);
+  if(o.strip){
+    o.strip.hidden = !(hiddenN > 0);
     if(hiddenN > 0){
-      routineStripTxt.textContent = '완료한 루틴 ' + hiddenN + '개 · ' + (doneReveal.routines ? '접기' : '펼치기');
-      routineStripChev.textContent = doneReveal.routines ? '▾' : '▸';
+      o.stripTxt.textContent = '완료한 ' + o.kind + ' ' + hiddenN + '개 · ' + (doneReveal[o.key] ? '접기' : '펼치기');
+      o.stripChev.textContent = doneReveal[o.key] ? '▾' : '▸';
     }
   }
+}
+function renderRoutines(){
+  if(!routineList) return;
+  var weeklyItems = ROUTINES.filter(function(r){ return !!r.weekly; });
+  var restItems = ROUTINES.filter(function(r){ return !r.weekly; });
+  if(weeklyBlock) weeklyBlock.hidden = !weeklyItems.length;
+  // v22-weeklytop — 이번 주 챌린지 (weekly:true = 04 NEON 챌린지) · 홈 맨 위 「오늘 몇 분?」 바로 아래
+  renderRoutineGroup(weeklyList, weeklyItems, { key:'weekly', count:weeklyCount, strip:weeklyStrip,
+    stripTxt:weeklyStripTxt, stripChev:weeklyStripChev, kind:'챌린지',
+    empty:'이번 주 챌린지는 <b>다 했어요!</b> 다음 주에 또 만나요 ✨' });
+  // 쇼츠 댄스 챌린지 — 이번 주 챌린지를 뺀 나머지 루틴 (01·02·03·05·06·07)
+  renderRoutineGroup(routineList, restItems, { key:'routines', count:routineCount, strip:routineStrip,
+    stripTxt:routineStripTxt, stripChev:routineStripChev, kind:'루틴',
+    empty:'쇼츠 댄스 챌린지도 <b>다 했어요!</b> 수고했어요 ✨' });
   var closed = isClosed('routines');
   if(routinesBlock) routinesBlock.classList.toggle('collapsed', closed);
   if(routineHead) routineHead.setAttribute('aria-expanded', closed ? 'false' : 'true');
@@ -4460,7 +4482,7 @@ if(basicsList){
     startBuiltin(b.dataset.id, selectedDurSec());
   });
 }
-routineList.addEventListener('click', function(e){
+function onRoutineListClick(e){
   var db = e.target.closest ? e.target.closest('.done-btn') : null;
   if(db){ e.stopPropagation(); toggleDone(db.dataset.doneId); return; }
   var rb = e.target.closest ? e.target.closest('.routine-ref-btn[data-ref-yt]') : null;
@@ -4478,7 +4500,9 @@ routineList.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('.routine-card') : null;
   if(!b) return;
   startBuiltin(b.dataset.id, selectedDurSec());
-});
+}
+routineList.addEventListener('click', onRoutineListClick);
+if(weeklyList) weeklyList.addEventListener('click', onRoutineListClick);
 if(btnFoldDone){
   btnFoldDone.addEventListener('click', function(){
     foldState.hideDone = !foldState.hideDone;
@@ -4492,6 +4516,9 @@ if(routineHead){
 }
 if(routineStrip){
   routineStrip.addEventListener('click', function(){ doneReveal.routines = !doneReveal.routines; renderRoutines(); });
+}
+if(weeklyStrip){
+  weeklyStrip.addEventListener('click', function(){ doneReveal.weekly = !doneReveal.weekly; renderRoutines(); });
 }
 btnYtGo.addEventListener('click', handleYtGo);
 ytUrl.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); handleYtGo(); } });
