@@ -2471,6 +2471,9 @@
       e.preventDefault();
       e.stopPropagation();
       if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      /* v9.43 — 리듬 훈련소 패턴(랩 94 + 심화 8)은 «연호 그루브 바운스» 엔진으로 연다.
+         중간 테스트(ttest)·데일리(openDaily)는 기존 LP 화면 그대로. */
+      if (kind === 'pat' && window.YHGB && YHGB.canPlay && YHGB.canPlay(id)) { YHGB.open(id); return; }
       var show = showFromPat(findPat(id));
       if (!show) return;
       open(show, { mode: 'train' });

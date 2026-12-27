@@ -1,0 +1,296 @@
+/* =========================================================================
+   연호 스튜디오 v9.43 — 🥁 랩 박자 훈련소 «연호 그루브 바운스» (본 앱 이식)
+   -------------------------------------------------------------------------
+   · work/rhythm-lab(연호 그루브 바운스 미니앱)의 검증된 엔진·디자인을
+     vocal-player 안으로 그대로 옮긴다. v890.css «그래피티 힙합 스튜디오» 톤
+     (딥 퍼플-블랙 #0a0713 + 바이올렛 글로우 + 민트/골드) 그대로.
+   · 모든 선택자는 #gbRoot 아래로 좁혀 본 앱 다른 화면(장르별 리듬 듣기·보컬
+     연습·캐릭터/포인트)의 스타일을 절대 덮지 않는다.
+   ========================================================================= */
+
+#gbRoot{
+  --bg:#0a0713;
+  --violet:#7c3aed;
+  --violet2:#a855f7;
+  --mint:#34d399;
+  --cyan:#22d3ee;
+  --gold:#facc15;
+  --amber:#f59e0b;
+  --good:#38bdf8;
+  --late:#fb923c;
+  --text:#f4efff;
+  --quiet:#a79cc4;
+  --line:rgba(255,255,255,.09);
+  --card:rgba(22,14,40,.78);
+  --edge:#1e1338;
+  --pad:146px;
+  --side:70px;
+  position:fixed; inset:0; z-index:300;
+  height:100dvh; max-height:100dvh; overflow:hidden;
+  background:var(--bg); color:var(--text);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  user-select:none; -webkit-user-select:none; touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#gbRoot[hidden]{display:none !important}
+#gbRoot, #gbRoot *{box-sizing:border-box}
+#gbRoot::before{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(95vw 62vh at 50% -12%, rgba(124,58,237,.34), transparent 62%),
+    radial-gradient(60vw 44vh at 10% 22%, rgba(34,211,238,.10), transparent 70%),
+    radial-gradient(56vw 42vh at 94% 34%, rgba(244,114,182,.11), transparent 70%),
+    radial-gradient(70vw 46vh at 50% 108%, rgba(250,204,21,.09), transparent 70%);
+}
+#gbRoot button{font:inherit; color:inherit; cursor:pointer}
+#gbRoot button:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+#gbRoot .app{
+  position:relative; z-index:1; max-width:560px; margin:0 auto;
+  height:100%; display:flex; flex-direction:column; gap:9px;
+  padding:max(8px,env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom));
+}
+
+/* ── header ─────────────────────────────── */
+#gbRoot header{display:flex; flex-direction:column; gap:7px; flex:none; order:0}
+#gbRoot .topline{display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px}
+#gbRoot .gbBack{
+  flex:none; display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 11px;
+  border-radius:999px; border:1.5px solid #2b1b52; background:var(--card); color:#cfc4e6;
+  font-size:12px; font-weight:800; letter-spacing:-.2px; box-shadow:0 3px 0 var(--edge); white-space:nowrap;
+}
+#gbRoot .gbBack:active{transform:translateY(2px); box-shadow:0 1px 0 var(--edge)}
+#gbRoot h1{margin:0; font-family:'Black Han Sans',Pretendard,sans-serif; font-size:18px; font-weight:400; letter-spacing:-.3px; color:#fff; white-space:nowrap;
+  text-shadow:0 2px 0 var(--edge), 0 0 18px rgba(124,58,237,.55)}
+#gbRoot h1 b{color:var(--gold); font-weight:400}
+#gbRoot .accBox{flex:none; display:flex; align-items:baseline; gap:6px; background:var(--card); border:1.5px solid #2b1b52; padding:4px 10px; border-radius:999px; box-shadow:0 3px 0 var(--edge)}
+#gbRoot .accLab{font-size:11px; font-weight:800; color:var(--quiet)}
+#gbRoot .accBox b{font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:20px; font-weight:700; color:#fff; min-width:40px; text-align:right; line-height:1}
+#gbRoot .accBox b.good{color:var(--mint)} #gbRoot .accBox b.mid{color:var(--gold)} #gbRoot .accBox b.low{color:var(--late)}
+#gbRoot #gbBest{font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:11px; font-weight:600; color:var(--quiet); letter-spacing:.3px; white-space:nowrap}
+
+/* 패턴 바 (이전/다음 · 이름 · 메타) */
+#gbRoot .patbar{display:flex; align-items:center; gap:6px; min-width:0}
+#gbRoot .gbNav{
+  flex:none; width:38px; height:44px; border-radius:12px; border:1.5px solid rgba(255,255,255,.10);
+  background:var(--card); color:#cfc4e6; font-size:19px; font-weight:800; line-height:1;
+  box-shadow:0 3px 0 var(--edge); padding:0;
+}
+#gbRoot .gbNav:active{transform:translateY(2px); box-shadow:0 1px 0 var(--edge)}
+#gbRoot .gbNav:disabled{opacity:.35; cursor:default}
+#gbRoot .patTx{flex:1; min-width:0; display:flex; align-items:center; gap:8px; height:44px; padding:0 11px; border-radius:12px;
+  background:var(--card); border:1.5px solid #2b1b52; box-shadow:0 3px 0 var(--edge); overflow:hidden}
+#gbRoot .patTx b{flex:none; max-width:62%; font-size:13px; font-weight:900; color:#fff; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#gbRoot .patTx span{flex:1; min-width:0; font-size:11px; font-weight:700; color:var(--quiet); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:right}
+#gbRoot .patTx em{flex:none; font-style:normal; font-size:11px; font-weight:900; color:#fde68a; white-space:nowrap}
+
+#gbRoot .controls{display:flex; align-items:center; gap:7px}
+#gbRoot .bpmPill{flex:1; min-width:0; display:flex; align-items:center; justify-content:space-between; height:44px; border-radius:14px; background:var(--card); border:1.5px solid #2b1b52; box-shadow:0 3px 0 var(--edge); padding:0}
+#gbRoot .bpmPill button{width:42px; height:40px; border:0; background:transparent; color:var(--cyan); font-size:22px; font-weight:700; cursor:pointer; border-radius:12px; line-height:1; padding:0}
+#gbRoot .bpmPill button:active{background:rgba(34,211,238,.14)}
+#gbRoot .bpmPill button:disabled{opacity:.3; cursor:default}
+#gbRoot .bpmText{display:flex; flex-direction:column; align-items:center; line-height:1; min-width:42px}
+#gbRoot .bpmText small{font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:1.3px; color:var(--quiet)}
+#gbRoot .bpmText b{font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:700; color:#fff; margin-top:2px}
+#gbRoot .lyricsBtn{flex:none; display:inline-flex; align-items:center; gap:4px; height:44px; padding:0 10px; border-radius:14px; border:1.5px solid rgba(255,255,255,.12);
+  background:var(--card); color:#cfc4e6; font-size:11.5px; font-weight:800; letter-spacing:-.2px; cursor:pointer; white-space:nowrap; box-shadow:0 3px 0 var(--edge)}
+#gbRoot .lyricsBtn .mic{font-size:13px; line-height:1}
+#gbRoot .lyricsBtn.on{border-color:rgba(250,204,21,.66); background:rgba(250,204,21,.13); color:#fde68a}
+#gbRoot .lyricsBtn:active{transform:translateY(2px); box-shadow:0 1px 0 var(--edge)}
+/* 상단 ■ STOP: 재생 중에만 나타난다. 정지 중엔 하단 ▶ START가 유일한 시작 버튼 */
+#gbRoot .play{flex:none; display:none; align-items:center; justify-content:center; gap:6px; height:44px; min-width:86px; padding:0 12px; border-radius:14px; border:1.5px solid rgba(0,0,0,.5);
+  background:linear-gradient(120deg,#f97316,#ec4899 62%,#db2777); color:#fff;
+  font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:16px; font-weight:800; letter-spacing:.9px; cursor:pointer;
+  box-shadow:0 3px 0 var(--edge), 0 8px 18px -10px rgba(236,72,153,.85)}
+#gbRoot .play.show{display:flex}
+#gbRoot .play:active{filter:brightness(1.08); transform:translateY(2px); box-shadow:0 1px 0 var(--edge)}
+#gbRoot .play .pi{font-size:12px}
+
+/* ── stage ──────────────────────────────── */
+#gbRoot .stage{position:relative; flex:1; min-height:0; display:flex; flex-direction:column; gap:6px; order:0; border-radius:20px; border:2px solid #2a1a4d;
+  background:
+    radial-gradient(60% 40% at 12% 0%, rgba(34,211,238,.10), transparent 70%),
+    radial-gradient(55% 38% at 92% 8%, rgba(244,114,182,.10), transparent 70%),
+    radial-gradient(50% 34% at 50% 104%, rgba(250,204,21,.07), transparent 70%),
+    linear-gradient(180deg,rgba(30,18,56,.95),rgba(13,8,24,.97));
+  padding:9px 12px 8px; box-shadow:0 4px 0 var(--edge), 0 18px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05)}
+#gbRoot .stageTop{flex:none; display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:24px}
+#gbRoot .pill{font-family:'Pretendard',sans-serif; font-size:12px; font-weight:800; letter-spacing:-.1px; padding:4px 11px; border-radius:999px;
+  background:rgba(250,204,21,.13); color:#fde68a; border:1.5px solid rgba(250,204,21,.42); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; min-width:0; flex:0 1 auto}
+#gbRoot .pill.phase{flex:0 0 auto; font-size:11.5px; padding:4px 10px; background:rgba(22,14,40,.8); color:#cfc4e6; border-color:rgba(255,255,255,.14); transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+#gbRoot .pill.phase.demo{background:rgba(34,211,238,.16); color:#a5f3fc; border-color:rgba(34,211,238,.55)}
+#gbRoot .pill.phase.turn{background:linear-gradient(120deg,rgba(250,204,21,.30),rgba(245,158,11,.22)); color:#fde68a; border-color:rgba(250,204,21,.78); box-shadow:0 2px 0 var(--edge)}
+#gbRoot .viewport{position:relative; flex:1; min-height:0; overflow:hidden}
+#gbRoot #gbGrooveCv{position:absolute; inset:0; width:100%; height:100%; display:block}
+#gbRoot .ready{position:absolute; inset:0; display:none; align-items:center; justify-content:center; pointer-events:none;
+  font-family:'Barlow Condensed',sans-serif; font-size:96px; font-weight:800; color:var(--cyan); text-shadow:0 0 36px rgba(34,211,238,.6); z-index:3}
+#gbRoot .ready.show{display:flex; animation:gbReadyIn .3s ease-out}
+#gbRoot .judgePop{position:absolute; left:50%; bottom:6px; transform:translateX(-50%); display:flex; align-items:baseline; gap:8px;
+  padding:5px 14px 6px; border-radius:999px; background:rgba(10,7,20,.9); border:1.5px solid rgba(255,255,255,.15); backdrop-filter:blur(6px);
+  opacity:0; transition:opacity .3s; pointer-events:none; white-space:nowrap; z-index:4}
+#gbRoot .judgePop.show{opacity:1}
+#gbRoot .judgePop b{font-family:'Barlow Condensed',sans-serif; font-size:21px; font-weight:800; letter-spacing:1.2px; color:#fff; line-height:1}
+#gbRoot .judgePop span{font-size:12px; font-weight:700; color:#c9bfe0}
+#gbRoot .judgePop.perfect b{color:var(--mint)} #gbRoot .judgePop.good b{color:var(--good)}
+#gbRoot .judgePop.miss b{color:#fb7185; font-size:17px}
+#gbRoot .judgePop.pop{animation:gbJp .34s ease-out}
+
+/* rail */
+#gbRoot .rail{position:relative; flex:none; height:15px; border-radius:8px; background:rgba(255,255,255,.04); overflow:hidden}
+#gbRoot .rail::before{content:""; position:absolute; left:4px; right:4px; top:50%; height:1px; background:rgba(255,255,255,.08)}
+#gbRoot .rail .rmark{position:absolute; top:50%; width:2px; height:9px; transform:translate(-50%,-50%); border-radius:1px; background:rgba(250,204,21,.55)}
+#gbRoot .rail .rmark.minor{width:1px; height:5px; background:rgba(255,255,255,.22)}
+#gbRoot .ticks{position:absolute; inset:0}
+#gbRoot .tick{position:absolute; top:50%; transform:translate(-50%,-50%); border-radius:2px; animation:gbTickIn .18s ease-out}
+#gbRoot .tick.perfect{height:14px; width:3px; background:var(--mint); box-shadow:0 0 8px rgba(52,211,153,.75)}
+#gbRoot .tick.good{height:11px; width:3px; background:var(--good); box-shadow:0 0 7px rgba(56,189,248,.7)}
+#gbRoot .tick.miss{height:7px; width:2px; background:rgba(251,113,133,.65)}
+#gbRoot .legend{flex:none; display:flex; justify-content:space-between; align-items:center; padding:0 4px;
+  font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:12.5px; font-weight:600; letter-spacing:.7px; color:var(--quiet)}
+#gbRoot .lg{display:flex; align-items:center; gap:5px}
+#gbRoot .lg i{width:8px; height:8px; border-radius:50%; display:inline-block}
+#gbRoot .lg.perfect i{background:var(--mint); box-shadow:0 0 8px rgba(52,211,153,.65)}
+#gbRoot .lg.good i{background:var(--good); box-shadow:0 0 8px rgba(56,189,248,.65)}
+#gbRoot .lg.miss i{background:#6b6485}
+#gbRoot .lg b{color:var(--text); font-size:14px; font-weight:700; margin-left:1px; min-width:12px; text-align:left}
+
+/* ── result overlay — 그래피티 LP 신문지 카드 ── */
+#gbRoot .result{position:absolute; inset:0; z-index:8; display:none; align-items:center; justify-content:center; padding:10px; border-radius:20px;
+  background:radial-gradient(120% 120% at 50% 0%,rgba(20,12,38,.92),rgba(6,4,12,.96)); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+#gbRoot .result.show{display:flex; animation:gbResIn .26s ease-out}
+#gbRoot .resCard{width:100%; max-width:410px; display:flex; flex-direction:column; align-items:center; gap:7px; text-align:center;
+  padding:14px 14px 14px; border-radius:16px; background:#EFE7D6; color:#2a2013; border:3px solid #0d0a12;
+  box-shadow:5px 6px 0 0 rgba(124,58,237,.95), 0 24px 44px -20px rgba(0,0,0,.95)}
+#gbRoot .result.allperfect .resCard{box-shadow:5px 6px 0 0 #f59e0b, 0 24px 44px -20px rgba(0,0,0,.95)}
+#gbRoot .result.pass .resCard{box-shadow:5px 6px 0 0 #7c3aed, 0 24px 44px -20px rgba(0,0,0,.95)}
+#gbRoot .result.retry .resCard{box-shadow:5px 6px 0 0 #db2777, 0 24px 44px -20px rgba(0,0,0,.95)}
+#gbRoot .resPat{font-size:11.5px; font-weight:800; color:#6b5a3a; letter-spacing:-.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+#gbRoot .resBadge{font-family:'Black Han Sans',Pretendard,sans-serif; font-weight:400; font-size:22px; letter-spacing:-.3px; line-height:1.2; white-space:nowrap; max-width:100%}
+#gbRoot .result.allperfect .resBadge{color:#92400e}
+#gbRoot .result.pass .resBadge{color:#047857}
+#gbRoot .result.retry .resBadge{color:#9f1239; font-size:19px}
+#gbRoot .resAccRow{display:flex; align-items:baseline; justify-content:center; gap:3px; line-height:1}
+#gbRoot .resAccRow small{font-size:11px; font-weight:800; color:#8a7550; margin-right:4px}
+#gbRoot .resAccRow b{font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:40px; font-weight:700; color:#241a0c; line-height:1}
+#gbRoot .resAccRow span{font-family:'Barlow Condensed',sans-serif; font-size:17px; font-weight:700; color:#8a7550}
+#gbRoot .resSum{display:flex; align-items:center; justify-content:center; gap:5px; flex-wrap:wrap}
+#gbRoot .resSum span{font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:12px; font-weight:700; letter-spacing:.6px; color:#5c4a2c;
+  padding:3px 9px; border-radius:999px; border:1px solid rgba(120,96,58,.32); background:rgba(255,255,255,.62); white-space:nowrap}
+#gbRoot .resSum span b{font-size:14.5px; font-weight:800; margin-left:3px; color:#241a0c}
+#gbRoot .resSum .rs-perfect b{color:#15803d} #gbRoot .resSum .rs-good b{color:#0e7490} #gbRoot .resSum .rs-miss b{color:#be123c}
+#gbRoot .resReward{font-size:11.5px; font-weight:900; color:#5c4a2c; line-height:1.35; word-break:keep-all}
+#gbRoot .resBtns{display:flex; gap:7px; width:100%; margin-top:3px}
+#gbRoot .resBtn{flex:1; min-width:0; height:46px; border-radius:13px; border:0; cursor:pointer; font-size:14px; font-weight:900; letter-spacing:-.3px;
+  display:flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; padding:0 8px; transition:transform .07s,filter .1s}
+#gbRoot .resBtn:active{transform:translateY(2px); filter:brightness(1.06)}
+#gbRoot .resBtn.primary{background:linear-gradient(120deg,#a855f7,#7c3aed); color:#fff; box-shadow:0 3px 0 #3b1d78}
+#gbRoot .result.allperfect .resBtn.primary{background:linear-gradient(120deg,#fbbf24,#f59e0b); color:#2a1600; box-shadow:0 3px 0 #92500a}
+#gbRoot .result.retry .resBtn.primary{background:linear-gradient(120deg,#fb7185,#db2777); color:#fff; box-shadow:0 3px 0 #831843}
+#gbRoot .resBtn.ghost{flex:0 0 auto; padding:0 13px; background:rgba(255,255,255,.7); color:#4b3a1e; border:2px solid rgba(60,45,25,.3)}
+
+/* ── pad (footer) ───────────────────────── */
+#gbRoot .pad{flex:none; display:flex; flex-direction:column; align-items:center; gap:6px; order:0}
+#gbRoot .padStage{width:100%; min-height:var(--pad); display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:0 clamp(0px,1.6vw,10px)}
+#gbRoot .padMain{width:var(--pad); height:var(--pad); border-radius:50%; border:3px solid #071018; cursor:pointer; flex:none;
+  display:flex; align-items:center; justify-content:center; gap:6px; padding:0;
+  font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:calc(var(--pad) * .205); font-weight:800; letter-spacing:1.8px;
+  touch-action:manipulation; user-select:none; -webkit-user-select:none; transition:transform .06s,filter .06s,box-shadow .06s;
+  background:radial-gradient(circle at 34% 26%, #a7f3d0 0%, #34d399 46%, #22d3ee 100%); color:#04201c;
+  box-shadow:0 5px 0 #0b6b66, 0 14px 26px -10px rgba(34,211,238,.65), inset 0 -6px 14px rgba(0,0,0,.18)}
+#gbRoot .padMain .pmIco{font-size:.62em; letter-spacing:0; transform:translateY(-1px)}
+#gbRoot .padMain:active,#gbRoot .padMain.down{transform:translateY(3px) scale(.985); box-shadow:0 2px 0 #0b6b66, 0 10px 20px -12px rgba(34,211,238,.6), inset 0 -4px 12px rgba(0,0,0,.22)}
+/* 재생 중: 같은 자리 중앙 버튼 하나가 골드 BOUNCE로 바뀐다 (▶ START 아이콘은 숨김) */
+#gbRoot .pad.playing .padMain{background:radial-gradient(circle at 34% 26%, #fef3c7 0%, #facc15 46%, #f59e0b 100%); color:#2a1600;
+  box-shadow:0 5px 0 #92500a, 0 14px 26px -10px rgba(250,204,21,.6), inset 0 -6px 14px rgba(0,0,0,.18)}
+#gbRoot .pad.playing .padMain:active,#gbRoot .pad.playing .padMain.down{box-shadow:0 2px 0 #6b3a06, 0 10px 20px -12px rgba(250,204,21,.6), inset 0 -4px 12px rgba(0,0,0,.22)}
+#gbRoot .pad.playing .padMain .pmIco{display:none}
+#gbRoot .pad.turn .padMain{box-shadow:0 5px 0 #92500a, 0 0 0 3px rgba(253,224,71,.34), 0 16px 34px -8px rgba(250,204,21,.92), inset 0 -6px 14px rgba(0,0,0,.18); animation:gbBounceGlow 1s ease-in-out infinite}
+#gbRoot .padMain.ok{filter:brightness(1.32) saturate(1.15)}
+#gbRoot .padMain.bad{filter:grayscale(.55) brightness(.82); animation:gbHitBad .24s ease-out}
+/* 양옆 원형 보조 버튼: 왼쪽 ♪ 배경음 ON/OFF · 오른쪽 ↺ 처음 */
+#gbRoot .sideBtn{flex:none; width:var(--side); height:var(--side); border-radius:50%; border:3px solid #071018; cursor:pointer; padding:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; line-height:1.04; letter-spacing:-.2px;
+  font-size:calc(var(--side) * .158); font-weight:800; white-space:nowrap;
+  touch-action:manipulation; user-select:none; -webkit-user-select:none; transition:transform .06s,filter .06s,box-shadow .06s}
+#gbRoot .sideBtn b{font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:calc(var(--side) * .34); line-height:1; letter-spacing:0}
+#gbRoot .sideBtn.bg{color:#032420; background:radial-gradient(circle at 34% 26%, #99f6e4 0%, #2dd4bf 50%, #0d9488 100%);
+  box-shadow:0 4px 0 #0b5e56, 0 10px 22px -10px rgba(45,212,191,.6), inset 0 -4px 10px rgba(0,0,0,.16)}
+#gbRoot .sideBtn.reset{color:#2a1600; background:radial-gradient(circle at 34% 26%, #fde68a 0%, #fbbf24 50%, #f59e0b 100%);
+  box-shadow:0 4px 0 #92500a, 0 10px 22px -10px rgba(250,204,21,.6), inset 0 -4px 10px rgba(0,0,0,.16)}
+#gbRoot .sideBtn.bgoff{color:#a79cc4; background:radial-gradient(circle at 34% 26%, #4a4263 0%, #322a49 60%, #221a36 100%); box-shadow:0 4px 0 #120c24}
+#gbRoot .sideBtn:active{transform:translateY(3px) scale(.97)}
+#gbRoot .sideBtn.bg:active{box-shadow:0 1px 0 #0b5e56}
+#gbRoot .sideBtn.reset:active{box-shadow:0 1px 0 #92500a}
+#gbRoot .padCap{font-size:11px; font-weight:700; color:#b7aad6; white-space:nowrap; letter-spacing:-.1px; text-align:center}
+
+@keyframes gbTickIn{from{transform:translate(-50%,-50%) scaleY(.15); opacity:.4}to{transform:translate(-50%,-50%) scaleY(1); opacity:1}}
+@keyframes gbReadyIn{0%{transform:scale(1.35); opacity:0}100%{transform:scale(1); opacity:1}}
+@keyframes gbJp{0%{transform:translateX(-50%) translateY(6px) scale(.92); opacity:.3}100%{transform:translateX(-50%) translateY(0) scale(1); opacity:1}}
+@keyframes gbHitBad{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes gbBounceGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+@media (prefers-reduced-motion:reduce){
+  #gbRoot .ready,#gbRoot .tick,#gbRoot .judgePop.pop,#gbRoot .result.show,#gbRoot .padMain.bad,#gbRoot .pad.turn .padMain{animation:none}
+}
+
+@media (max-width:400px){
+  #gbRoot .stageTop{gap:4px}
+  #gbRoot .pill{font-size:11px; padding:4px 8px}
+  #gbRoot .pill.phase{font-size:10.5px; padding:4px 8px}
+  #gbRoot h1{font-size:16px}
+  #gbRoot .patTx b{font-size:12px}
+  #gbRoot .patTx span{font-size:10.5px}
+  /* v9.43 — 360px 폭에서 '정확도 100% 최고 100%' 가 헤더 밖으로 넘치지 않게 */
+  #gbRoot .topline{gap:6px; min-width:0}
+  #gbRoot .topline h1{min-width:0; overflow:hidden; text-overflow:ellipsis}
+  #gbRoot .gbBack{padding:0 9px; font-size:11px; gap:3px}
+  #gbRoot .accBox{padding:3px 8px; gap:4px; min-width:0; flex:0 1 auto; overflow:hidden}
+  #gbRoot .accLab{font-size:10px; flex:none}
+  #gbRoot .accBox b{font-size:17px; min-width:30px}
+  #gbRoot #gbBest{font-size:9.5px; overflow:hidden; text-overflow:ellipsis; min-width:0}
+  #gbRoot .patTx{gap:5px; padding:0 9px}
+  #gbRoot .patTx em{font-size:10px}
+}
+@media (max-width:352px){
+  #gbRoot .app{padding-left:10px; padding-right:10px; gap:8px}
+  #gbRoot .topline h1{font-size:15px}
+  #gbRoot .accBox{padding:3px 8px}
+  #gbRoot .accBox b{font-size:17px; min-width:34px}
+  #gbRoot .gbNav{width:34px}
+  #gbRoot .controls{gap:5px}
+  #gbRoot .bpmPill button{width:36px; height:40px; font-size:19px}
+  #gbRoot .bpmText{min-width:34px}
+  #gbRoot .bpmText b{font-size:17px}
+  #gbRoot .lyricsBtn{padding:0 8px; font-size:11px}
+  #gbRoot .play{padding:0 10px; gap:4px; font-size:14px; min-width:74px}
+  #gbRoot{--pad:108px; --side:58px}
+  #gbRoot .padCap{font-size:10px}
+}
+@media (max-height:690px){
+  #gbRoot{--pad:114px; --side:60px}
+  #gbRoot .app{gap:7px}
+  #gbRoot header{gap:6px}
+  #gbRoot .pad{gap:4px}
+  #gbRoot .padCap{font-size:10.5px}
+  #gbRoot .patTx, #gbRoot .gbNav, #gbRoot .bpmPill, #gbRoot .lyricsBtn, #gbRoot .play{height:38px}
+  #gbRoot .gbNav{height:38px}
+  #gbRoot .bpmPill button{height:34px}
+}
+@media (min-width:940px){
+  #gbRoot{--pad:150px; --side:76px}
+  #gbRoot .app{max-width:1060px; height:100dvh; display:grid; grid-template-columns:minmax(0,1fr) 350px;
+    grid-template-rows:auto minmax(0,1fr); grid-template-areas:"head head" "stage pad"; column-gap:22px; row-gap:12px}
+  #gbRoot header{grid-area:head; display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"title patbar controls"; align-items:center; gap:14px}
+  #gbRoot .topline{grid-area:title}
+  #gbRoot .patbar{grid-area:patbar}
+  #gbRoot .controls{grid-area:controls; min-width:300px}
+  #gbRoot .stage{grid-area:stage; min-height:0}
+  #gbRoot .pad{grid-area:pad; min-height:0; justify-content:center; align-self:center}
+  #gbRoot .padStage{gap:12px; padding:0}
+}
+
+/* 심화(리듬 연습 ⑥頁) 카드 안 — 그루브 바운스로 쳐 보기 버튼 */
+.yh35-adv-gb{width:100%; margin-top:7px; min-height:44px; border-radius:13px; border:0; cursor:pointer;
+  font-size:13px; font-weight:900; letter-spacing:-.2px;
+  background:linear-gradient(120deg,#a855f7,#7c3aed 64%,#6d28d9); color:#fff; box-shadow:0 3px 0 #3b1d78}
+.yh35-adv-gb:active{transform:translateY(2px); box-shadow:0 1px 0 #3b1d78}
