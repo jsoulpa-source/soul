@@ -16,6 +16,13 @@
        localStorage 'ys_character_growth_hidden' !== '0' → 숨김(기본)
        '0' 으로 바꾸면 원래 캐릭터 키우기 화면·버튼·성장 위젯이 그대로 돌아온다.
    · v943-groove-bounce 리듬 훈련소 코드는 건드리지 않는다.
+   · v9.44b (2026-12-29) 정현호 님 요청 3건
+       ① 앱을 열면 «첫 화면»이 바로 이 연습실 꾸미기 (?go=player · ?go=rap 직행 링크는 그 화면 그대로)
+       ② 정현호 님 테스트용 전 아이템 열림 — 주소에 ?unlock=all (별칭 ?test=all · ?owner=1)
+          한 번 열면 이 기기 localStorage 'ys_practice_room_owner' = '1' 로 유지되고 일반 학생 화면과 분리된다.
+          테스트 중에는 11슬롯 33개를 전부 무료로 장착할 수 있고, 실제 포인트·보유 목록(state)은 건드리지 않는다.
+          끄기: 헤더 🧪 버튼 두 번 탭 (또는 ?unlock=off)
+       ③ 소파 3종 크기 확대 + 오른쪽 벽 밀착 (shop_items.json 좌표)
    ========================================================================= */
 (function () {
   'use strict';
@@ -25,8 +32,10 @@
   try { window.CHARACTER_GROWTH_HIDDEN = CHARACTER_GROWTH_HIDDEN; } catch (e) { /* noop */ }
 
   var STORE_KEY = 'ys_practice_room_v1';
+  var OWNER_KEY = 'ys_practice_room_owner';   /* 정현호 님 테스트 모드(전 아이템 열림) — 이 기기 localStorage 에만 */
   var ROOM_DIR = 'practice-room/';
   var ASSET_V = 'v=944a';
+  var DATA_V = 'v=944b';                       /* shop_items.json 전용 (v9.44b 소파 좌표 갱신) */
   var WELCOME_POINTS = 500;
   var SLOT_IDS = ['mic', 'keyboard', 'guitar', 'sofa', 'lp_wall', 'floor', 'carpet', 'plant', 'speaker', 'turntable', 'lamp'];
   var AXES = ['pitch', 'chord', 'rhythm', 'voice', 'world'];
@@ -42,10 +51,87 @@
   var loadPromise = null;
   var dom = null;
   var renderedOnce = false;
+  var ownerMode = false;
+  var ownerOffArmedAt = 0;
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function uniq(arr) { var seen = {}; return arr.filter(function (x) { if (!x || seen[x]) return false; seen[x] = 1; return true; }); }
+
+  /* =====================================================================
+     정현호 님 테스트 모드 — 전 아이템 열림 (?unlock=all)
+       · '?unlock=all' · '?test=all' · '?owner=1' 로 켜고, 켜면 주소창의 쿼리를 지운 뒤
+         이 기기 localStorage 'ys_practice_room_owner' = '1' 로 기억한다 (앱 다시 열어도 유지).
+       · 일반 학생은 아무 주소로 들어와도 이 플래그가 없으므로 기존 포인트 흐름 그대로.
+       · '?unlock=off' 또는 헤더 🧪 버튼 두 번 탭 → 해제.
+     ===================================================================== */
+  function readOwnerMode() {
+    try { return localStorage.getItem(OWNER_KEY) === '1'; } catch (e) { return false; }
+  }
+  function readOwnerQuery() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var u = String(q.get('unlock') || '').toLowerCase();
+      var t = String(q.get('test') || '').toLowerCase();
+      var o = String(q.get('owner') || '').toLowerCase();
+      if (u === 'all' || t === 'all' || o === '1' || o === 'true' || o === 'all') return { on: true };
+      if (u === 'off' || u === 'none' || t === 'off' || o === '0' || o === 'false') return { on: false };
+    } catch (e) { /* noop */ }
+    return null;
+  }
+  function applyOwnerQuery() {
+    var r = readOwnerQuery();
+    if (!r) return;
+    try { if (r.on) localStorage.setItem(OWNER_KEY, '1'); else localStorage.removeItem(OWNER_KEY); } catch (e) { /* noop */ }
+    /* 주소창의 테스트 쿼리는 지워 다음에도 localStorage 플래그로만 동작하게 (?go= 같은 다른 값은 유지) */
+    try {
+      if (window.history && history.replaceState) {
+        var q = new URLSearchParams(location.search);
+        ['unlock', 'test', 'owner'].forEach(function (k) { q.delete(k); });
+        var qs = q.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      }
+    } catch (e2) { /* noop */ }
+  }
+  function isOwned(id) { return ownerMode || state.owned.indexOf(id) >= 0; }
+  function setOwnerMode(on) {
+    on = !!on;
+    ownerMode = on;
+    ownerOffArmedAt = 0;
+    try { if (on) localStorage.setItem(OWNER_KEY, '1'); else localStorage.removeItem(OWNER_KEY); } catch (e) { /* noop */ }
+    ensureState();
+    if (!on) {
+      /* 테스트로 끼워 본 아이템 중 실제로 보유하지 않은 것은 그 자리 기본(T1)으로 되돌린다 */
+      SLOT_IDS.forEach(function (sid) {
+        var id = state.equipped[sid];
+        if (id && state.owned.indexOf(id) < 0) state.equipped[sid] = sid + '_1';
+      });
+      saveState();
+    }
+    if (dom) { renderHeader(); renderRoom(); renderChips(); renderCards(); }
+  }
+  function onOwnerTap() {
+    if (!ownerMode) return;
+    var now = Date.now();
+    if (now - ownerOffArmedAt > 2400) {
+      ownerOffArmedAt = now;
+      showToast('🧪 테스트 모드 (전 33개 열림) · 한 번 더 누르면 해제', true);
+      return;
+    }
+    setOwnerMode(false);
+    showToast('테스트 모드를 껐어요 · 일반 포인트 모드로 돌아갔어요', true);
+  }
+  /* 앱 첫 화면 = 「내 연습실 꾸미기」 — ?go=player · ?go=rap 같은 직행 링크만 예외 */
+  function autoOpenFirstScreen() {
+    try {
+      var go = '';
+      try { go = String(new URLSearchParams(location.search).get('go') || '').toLowerCase(); } catch (e0) { go = ''; }
+      if (go) return;
+      if (isOpen()) return;
+      if (document.hidden) return;
+      open();
+    } catch (e) { /* noop */ }
+  }
 
   /* =====================================================================
      Web Audio — 잔잔하고 고급스러운 슬롯 탭 사운드 (합성 · 외부 라이브러리 0)
@@ -436,6 +522,7 @@
             '<div><h1>내 연습실 꾸미기</h1><small>YEONHO STUDIO</small></div>' +
           '</div>' +
           '<div class="pr-hgroup">' +
+            '<button id="prOwnerBtn" class="pr-icon pr-owner" type="button" hidden title="테스트 모드 — 전 아이템 열림 · 두 번 누르면 해제" aria-label="테스트 모드 — 전 아이템 열림 · 두 번 누르면 해제" aria-pressed="false">🧪</button>' +
             '<button id="prMuteBtn" class="pr-icon" type="button" title="사운드 끄기" aria-label="사운드 끄기" aria-pressed="false">🔊</button>' +
             '<button id="prPtsPill" class="pr-pts" type="button" aria-label="연습 포인트 잔액과 적립 안내" title="연습 포인트 적립 안내"><b id="prPtsVal">500</b><span>P</span></button>' +
           '</div>' +
@@ -461,6 +548,7 @@
     dom = {
       root: root,
       homeBtn: root.querySelector('#prHomeBtn'),
+      ownerBtn: root.querySelector('#prOwnerBtn'),
       muteBtn: root.querySelector('#prMuteBtn'),
       ptsPill: root.querySelector('#prPtsPill'),
       ptsVal: root.querySelector('#prPtsVal'),
@@ -477,6 +565,7 @@
     };
 
     dom.homeBtn.addEventListener('click', function () { close(); });
+    dom.ownerBtn.addEventListener('click', onOwnerTap);
     dom.muteBtn.addEventListener('click', onMuteTap);
     dom.ptsPill.addEventListener('click', function () {
       showToast('연습 포인트 적립 — 데일리 레슨 완료 +15P · 리듬 완주 +20P(하루 3회) · 7일 연속 출석 +50P', true);
@@ -530,7 +619,7 @@
 
   function loadPack() {
     if (loadPromise) return loadPromise;
-    loadPromise = fetch(ROOM_DIR + 'shop_items.json?' + ASSET_V, { cache: 'no-cache' })
+    loadPromise = fetch(ROOM_DIR + 'shop_items.json?' + DATA_V, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('shop_items HTTP ' + r.status); return r.json(); })
       .then(function (j) { PACK = j; applyPack(); return PACK; });
     loadPromise.catch(function () { loadPromise = null; });
@@ -566,6 +655,11 @@
     if (!dom) return;
     ensureState();
     dom.ptsVal.textContent = state.points;
+    if (dom.ownerBtn) {
+      dom.ownerBtn.hidden = !ownerMode;
+      dom.ownerBtn.classList.toggle('on', ownerMode);
+      dom.ownerBtn.setAttribute('aria-pressed', ownerMode ? 'true' : 'false');
+    }
     if (state.sound) {
       dom.muteBtn.textContent = '🔊'; dom.muteBtn.classList.remove('off');
       dom.muteBtn.setAttribute('aria-pressed', 'false'); dom.muteBtn.setAttribute('aria-label', '사운드 끄기'); dom.muteBtn.title = '사운드 끄기';
@@ -659,9 +753,10 @@
     if (!sl) return;
     var items = (PACK.items || []).filter(function (i) { return i.slot === sl.id; }).sort(function (a, b) { return a.tier - b.tier; });
     dom.shopTitle.textContent = sl.icon + ' ' + sl.label + ' · 교체 아이템';
+    if (dom.shopHint) dom.shopHint.textContent = ownerMode ? '🧪 테스트 모드 · 33개 전부 열림' : '탭 한 번 장착 · 장착 중 다시 탭하면 해제';
     dom.cards.innerHTML = '';
     items.forEach(function (it) {
-      var owned = state.owned.indexOf(it.id) >= 0;
+      var owned = isOwned(it.id);
       var equipped = state.equipped[sl.id] === it.id;
       var card = document.createElement('button');
       card.type = 'button';
@@ -673,7 +768,7 @@
       if (equipped) { stateLabel = '장착 중'; stateCls += ' on'; }
       else if (owned) { stateLabel = '장착'; stateCls += ' try'; }
       else { stateLabel = '구매'; }
-      var priceHtml = it.costPoints === 0 ? '<span class="price free">기본 지급</span>' : '<span class="price">' + it.costPoints + 'P</span>';
+      var priceHtml = ownerMode ? '<span class="price free">테스트 무료</span>' : (it.costPoints === 0 ? '<span class="price free">기본 지급</span>' : '<span class="price">' + it.costPoints + 'P</span>');
       var isSwatch = (it.slot === 'floor');
       card.innerHTML =
         '<span class="badge">✓ 장착 중</span>' +
@@ -714,7 +809,7 @@
       delete state.equipped[sl];
       AudioFX.play(sl);
       showToast('‘' + it.name + '’ 해제했어요');
-    } else if (state.owned.indexOf(it.id) >= 0) {
+    } else if (isOwned(it.id)) {
       state.equipped[sl] = it.id;
       AudioFX.play(sl);
       showToast(it.name + ' 장착 완료');
@@ -783,6 +878,8 @@
      시작
      ===================================================================== */
   function boot() {
+    applyOwnerQuery();
+    ownerMode = readOwnerMode();
     try { document.documentElement.classList.toggle('ys-char-hidden', !!CHARACTER_GROWTH_HIDDEN); } catch (e) { /* noop */ }
     ensureState();
     injectEntryButton();
@@ -796,6 +893,8 @@
     /* lite 상태를 바로 써 두어 첫 입장 보너스가 저장되게 */
     if (stateWasFresh) saveState();
     evaluateDaily();
+    /* v9.44b — 앱을 열면 첫 화면이 바로 「내 연습실 꾸미기」 (YHNav 가드가 자리 잡은 뒤에) */
+    setTimeout(autoOpenFirstScreen, 40);
   }
 
   function addRoomPointsPublic(points, ruleId) { return addRoomPoints(points, ruleId); }
@@ -811,7 +910,10 @@
     getPack: function () { return PACK; },
     audio: AudioFX,
     CHARACTER_GROWTH_HIDDEN: CHARACTER_GROWTH_HIDDEN,
-    rules: RULE_LIMITS
+    rules: RULE_LIMITS,
+    OWNER_KEY: OWNER_KEY,
+    isOwnerMode: function () { return ownerMode; },
+    setOwnerMode: setOwnerMode
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
