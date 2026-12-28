@@ -103,6 +103,14 @@ html:not(.ys-char-hidden) .home .hm-prof#hmRoomBtn{ bottom:34px; }
 }
 #roomRoot .pr-icon:active{ transform:scale(.93); }
 #roomRoot .pr-icon.off{ color:#7d7768; border-color:rgba(217,181,109,.14); }
+/* v9.44b — 정현호 님 테스트 모드(전 아이템 열림) 표시 · 두 번 탭하면 해제 */
+#roomRoot .pr-icon.pr-owner{
+  border-color:rgba(242,219,160,.55);
+  background:linear-gradient(180deg,rgba(242,219,160,.26),rgba(242,219,160,.08));
+  box-shadow:0 0 0 1px rgba(242,219,160,.20), inset 0 1px 0 rgba(255,240,200,.22);
+}
+#roomRoot .pr-icon.pr-owner[hidden]{ display:none !important; }
+#roomRoot .pr-icon.pr-owner.on{ color:#fff1c9; }
 #roomRoot .pr-pts{
   display:flex; align-items:center; gap:3px; height:32px; padding:0 10px; border-radius:999px;
   background:linear-gradient(180deg,rgba(217,181,109,.20),rgba(217,181,109,.06));
