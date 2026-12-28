@@ -8,8 +8,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="코드터치박스">
-<title>Harmony Touchbox · 백병동 화성학 코드 터치박스</title>
+<meta name="apple-mobile-web-app-title" content="코드 터치박스">
+<title>코드 터치박스</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1119'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23d8b77c'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -339,6 +339,50 @@ h1{margin:0; font:600 16px/1.1 var(--font-num); letter-spacing:.07em; color:var(
 }
 .toast.show{opacity:1; transform:translate(-50%, 0)}
 
+/* ---------- docked mini quick pad (비교·공통음 · 건반·4성부 · 스케치 하단) ---------- */
+.mini-deck{
+  margin-top:auto; flex:0 0 auto; min-width:0;
+  padding:8px 8px 9px; border-radius:18px;
+  background:linear-gradient(180deg, rgba(20,26,37,.9), rgba(12,16,24,.95));
+  border:1px solid var(--line);
+  box-shadow:0 10px 24px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.035);
+}
+.mini-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0 2px 6px; min-width:0}
+.mini-title{font:600 8.5px var(--font-num); letter-spacing:.2em; color:var(--gold); text-transform:uppercase; white-space:nowrap; flex:0 0 auto}
+.mini-now{font:500 10px var(--font-kr); color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; text-align:right}
+.mini-now b{font:600 11px var(--font-num); color:var(--gold-hi); margin-right:4px}
+.mini-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+.mini-pad{
+  position:relative; height:48px; min-width:0; padding:0 4px; border-radius:12px; cursor:pointer; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(155deg,#1c2434 0%,#131824 100%);
+  border:1px solid rgba(216,183,124,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035), 0 3px 8px rgba(0,0,0,.22);
+  transition:transform .08s ease, border-color .15s, box-shadow .15s, background .15s;
+}
+.mini-pad:active{transform:scale(.95)}
+.mini-pad.common{border-color:rgba(216,183,124,.55)}
+.mini-pad.ext{background:linear-gradient(155deg,#1a2130 0%,#111621 100%); border-style:dashed}
+.mini-pad.active{
+  background:linear-gradient(160deg,#f3ddb0 0%,#d8b273 55%,#b58c50 100%);
+  border-color:#f7e7c2; border-style:solid;
+  box-shadow:0 0 0 1.5px rgba(241,220,174,.22), 0 6px 16px rgba(216,183,124,.28);
+}
+.mp-deg{position:absolute; top:5px; left:7px; font:600 8px var(--font-num); letter-spacing:.05em; color:var(--gold); max-width:calc(100% - 40px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.2}
+.mp-sym{font:600 17px/1 var(--font-num); letter-spacing:-.01em; color:var(--ivory); white-space:nowrap; margin-top:7px; padding:0 2px}
+.mp-dots{position:absolute; top:5px; right:6px; display:flex; gap:2px}
+.mp-dot{width:4.5px; height:4.5px; border-radius:50%; background:var(--gold); box-shadow:0 0 4px rgba(216,183,124,.8)}
+.mini-pad.has-badge .mp-sym{margin-right:16px; margin-top:4px}
+.mp-badge{
+  position:absolute; bottom:4px; right:5px; font:600 7.5px/1.3 var(--font-num); letter-spacing:.02em;
+  padding:1px 4px; border-radius:999px; color:var(--gold-hi); border:1px solid rgba(216,183,124,.65); background:rgba(216,183,124,.14);
+}
+.mini-pad.active .mp-deg{color:#6a4c20}
+.mini-pad.active .mp-sym{color:#1b1308}
+.mini-pad.active .mp-dot{background:#3d2b10; box-shadow:none}
+.mini-pad.active .mp-badge{color:#3d2b10; border-color:rgba(61,43,16,.5); background:rgba(61,43,16,.08)}
+.mini-pad:focus-visible{outline:2px solid var(--line-strong); outline-offset:1px}
+
 @media (max-width:360px){
   h1{font-size:13px; letter-spacing:.04em}
   .mark{width:30px; height:30px; flex-basis:30px; font-size:15px}
@@ -350,6 +394,21 @@ h1{margin:0; font:600 16px/1.1 var(--font-num); letter-spacing:.07em; color:var(
   .tab{font-size:9.5px}
   .slot .ch{font-size:13px}
   .bpm-wrap .lbl{display:none}
+}
+
+@media (max-height:760px){
+  .panel{gap:8px}
+  .mini-deck{padding:6px 7px 7px; border-radius:16px}
+  .mini-head{margin-bottom:4px}
+  .mini-grid{gap:4px}
+  .mini-pad{height:40px; border-radius:10px}
+  .mp-sym{font-size:15px; margin-top:5px}
+  .mp-deg{top:4px; left:6px; font-size:7.5px}
+  .mp-dots{top:4px; right:5px}
+  .mp-dot{width:4px; height:4px}
+  .mp-badge{bottom:3px; right:4px; font-size:7px; padding:0 3px}
+  .mini-pad.has-badge .mp-sym{margin-right:14px; margin-top:2px}
+  .tab-note{line-height:1.35; padding-top:0}
 }
 @media (min-width:720px){
   .app{max-width:620px; padding:0 24px}
@@ -375,7 +434,7 @@ h1{margin:0; font:600 16px/1.1 var(--font-num); letter-spacing:.07em; color:var(
       <div class="brand-txt">
         <div class="eyebrow">YEONHO STUDIO · HARMONY LAB</div>
         <h1>HARMONY TOUCHBOX</h1>
-        <p class="sub">백병동 화성학 예습·복습 · 작곡 스케치 코드 터치박스</p>
+        <p class="sub">화성학 예습·복습 · 작곡 스케치 · 코드 터치박스</p>
       </div>
     </div>
     <div class="keybox">
@@ -426,7 +485,11 @@ h1{margin:0; font:600 16px/1.1 var(--font-num); letter-spacing:.07em; color:var(
         </div>
       </div>
       <div class="card compare" id="compareCard" aria-live="polite"></div>
-      <div class="tab-note">패드 탭에서 코드를 누른 뒤 여기서 공통음 · 반음 이동(±1)을 확인하세요</div>
+      <div class="tab-note">아래 패드를 누르면 공통음 · 반음 이동(±1)이 바로 갱신됩니다</div>
+      <div class="mini-deck">
+        <div class="mini-head"><span class="mini-title">QUICK PAD</span><span class="mini-now">눌러서 코드를 골라 보세요</span></div>
+        <div class="mini-grid" role="group" aria-label="미니 코드 패드"></div>
+      </div>
     </section>
 
     <!-- 3 · 건반·4성부 -->
@@ -439,12 +502,17 @@ h1{margin:0; font:600 16px/1.1 var(--font-num); letter-spacing:.07em; color:var(
         <div class="voice-head"><span class="card-title small">4성부 이동 궤적</span><span class="hint">Soprano · Alto · Tenor · Bass</span></div>
         <div id="voiceWrap" class="voice-wrap"></div>
       </div>
+      <div class="tab-note">아래 패드를 누르면 건반 하이라이트와 4성부 이동 궤적이 바로 바뀝니다</div>
+      <div class="mini-deck">
+        <div class="mini-head"><span class="mini-title">QUICK PAD</span><span class="mini-now">눌러서 코드를 골라 보세요</span></div>
+        <div class="mini-grid" role="group" aria-label="미니 코드 패드"></div>
+      </div>
     </section>
 
     <!-- 4 · 스케치 -->
     <section class="panel" id="panel-sketch" data-panel="sketch" role="tabpanel" aria-labelledby="tabBtn-sketch" hidden>
       <div class="card sketch">
-        <div class="card-head"><span class="card-title">SKETCH · 8마디</span><span class="hint">슬롯을 눌러 고르고, 패드로 수정 · ×로 삭제</span></div>
+        <div class="card-head"><span class="card-title">SKETCH · 8마디</span><span class="hint">슬롯을 눌러 고르고, 아래 패드로 수정 · ×로 삭제</span></div>
         <div id="slotGrid" class="slot-grid"></div>
         <div class="transport">
           <button type="button" id="playBtn" class="play-btn" aria-pressed="false"></button>
@@ -462,7 +530,11 @@ h1{margin:0; font:600 16px/1.1 var(--font-num); letter-spacing:.07em; color:var(
           <button type="button" id="jsonBtn" class="btn">JSON 저장</button>
         </div>
       </div>
-      <div class="tab-note">패드 탭에서 누른 코드가 선택한 마디에 차례로 기록됩니다</div>
+      <div class="tab-note">아래 패드를 누른 코드가 선택한 마디에 차례로 기록됩니다</div>
+      <div class="mini-deck">
+        <div class="mini-head"><span class="mini-title">QUICK PAD</span><span class="mini-now">눌러서 코드를 골라 보세요</span></div>
+        <div class="mini-grid" role="group" aria-label="미니 코드 패드"></div>
+      </div>
     </section>
   </main>
 
@@ -958,39 +1030,47 @@ function renderPresets(){
 /* ============================================================
    RENDER — PADS
    ============================================================ */
+function padView(def, key, preset, cur){
+  var ch = makeChord(def, key, preset);
+  var common = 0, commons = [], hasOne = false, isActive = false, commonCls = '', badge = false;
+  if (cur && cur.voicing){
+    commons = ch.pcs.filter(function(pc){ return cur.pcs.indexOf(pc) >= 0; });
+    common = commons.length;
+    var cand = pickVoicing(ch, { prev: cur.voicing.midi, vl: state.voiceLeading, inv: preset.inv });
+    var moveSum = 0;
+    for (var v=0; v<4; v++){
+      var mvAbs = Math.abs(cand.midi[v] - cur.voicing.midi[v]);
+      moveSum += mvAbs;
+      if (mvAbs === 1) hasOne = true;
+    }
+    isActive = (cur.padId === def.id) && (cur.quality === ch.quality) && samePcs(cur.pcs, ch.pcs);
+    if (state.highlightCommon && common > 0) commonCls = ' common';
+    if (hasOne && moveSum <= 2) badge = true;
+  }
+  return { ch:ch, common:common, commons:commons, badge:badge, isActive:isActive, commonCls:commonCls };
+}
+
 function renderPads(){
   var key = KEYS[state.keyIdx], preset = PRESETS[state.presetIdx];
   var cur = state.current;
   var html = '';
   for (var i=0;i<PAD_DEFS.length;i++){
     var def = PAD_DEFS[i];
-    var ch = makeChord(def, key, preset);
-    var common = 0, dotsHtml = '', badgeHtml = '', hasOne = false, isActive = false, commonCls = '';
-    if (cur && cur.voicing){
-      var commons = ch.pcs.filter(function(pc){ return cur.pcs.indexOf(pc) >= 0; });
-      common = commons.length;
-      var cand = pickVoicing(ch, { prev: cur.voicing.midi, vl: state.voiceLeading, inv: preset.inv });
-      var moveSum = 0;
-      for (var v=0; v<4; v++){
-        var mvAbs = Math.abs(cand.midi[v] - cur.voicing.midi[v]);
-        moveSum += mvAbs;
-        if (mvAbs === 1) hasOne = true;
-      }
-      isActive = (cur.padId === def.id) && (cur.quality === ch.quality) && samePcs(cur.pcs, ch.pcs);
-      if (state.highlightCommon && common > 0){
-        commonCls = ' common';
-        dotsHtml = '<span class="pad-dots" aria-hidden="true">' + commons.map(function(pc){
-          var tt = ch.tones.filter(function(t){ return t.pc === pc; })[0];
-          return '<i class="dot" title="' + (tt ? tt.sol : '') + '"></i>';
-        }).join('') + '</span>';
-      }
-      if (hasOne && moveSum <= 2){
-        badgeHtml = '<span class="pad-badge" title="반음(±1) 이동으로 가깝게 이어지는 코드">±1</span>';
-      }
+    var pv = padView(def, key, preset, cur);
+    var ch = pv.ch;
+    var dotsHtml = '', badgeHtml = '';
+    if (pv.commonCls){
+      dotsHtml = '<span class="pad-dots" aria-hidden="true">' + pv.commons.map(function(pc){
+        var tt = ch.tones.filter(function(t){ return t.pc === pc; })[0];
+        return '<i class="dot" title="' + (tt ? tt.sol : '') + '"></i>';
+      }).join('') + '</span>';
     }
-    var cls = 'pad' + (isActive ? ' active' : '') + commonCls + (def.ext ? ' ext' : '') + (def.ext && !state.expanded ? ' hidden' : '');
-    var aria = ch.symbol + ' ' + ch.func + (common ? ', 공통음 ' + common + '개' : '');
-    html += '<button type="button" class="' + cls + '" data-pad="' + def.id + '" data-common="' + common + '" aria-pressed="' + isActive + '" aria-label="' + aria + '">'
+    if (pv.badge){
+      badgeHtml = '<span class="pad-badge" title="반음(±1) 이동으로 가깝게 이어지는 코드">±1</span>';
+    }
+    var cls = 'pad' + (pv.isActive ? ' active' : '') + pv.commonCls + (def.ext ? ' ext' : '') + (def.ext && !state.expanded ? ' hidden' : '');
+    var aria = ch.symbol + ' ' + ch.func + (pv.common ? ', 공통음 ' + pv.common + '개' : '');
+    html += '<button type="button" class="' + cls + '" data-pad="' + def.id + '" data-common="' + pv.common + '" aria-pressed="' + pv.isActive + '" aria-label="' + aria + '">'
       + '<span class="pad-deg">' + ch.func + '</span>'
       + '<span class="pad-sym">' + ch.symbol + '</span>'
       + dotsHtml + badgeHtml
@@ -1004,6 +1084,42 @@ function renderPads(){
   extToggle.querySelector('.ext-label').textContent = state.expanded ? '확장 코드 접기' : '확장 코드';
   extToggle.classList.toggle('open', state.expanded);
   extToggle.setAttribute('aria-expanded', String(state.expanded));
+}
+
+/* ============================================================
+   RENDER — MINI QUICK PAD (3 sub tabs · 12 pads always visible)
+   ============================================================ */
+function renderMiniPads(){
+  var key = KEYS[state.keyIdx], preset = PRESETS[state.presetIdx];
+  var cur = state.current;
+  var html = '';
+  for (var i=0;i<PAD_DEFS.length;i++){
+    var def = PAD_DEFS[i];
+    var pv = padView(def, key, preset, cur);
+    var ch = pv.ch;
+    var dotsHtml = '', badgeHtml = '';
+    if (pv.commonCls){
+      dotsHtml = '<span class="mp-dots" aria-hidden="true">' + pv.commons.map(function(pc){
+        var tt = ch.tones.filter(function(t){ return t.pc === pc; })[0];
+        return '<i class="mp-dot" title="' + (tt ? tt.sol : '') + '"></i>';
+      }).join('') + '</span>';
+    }
+    if (pv.badge){
+      badgeHtml = '<span class="mp-badge" title="반음(±1) 이동으로 가깝게 이어지는 코드">±1</span>';
+    }
+    var cls = 'mini-pad' + (pv.isActive ? ' active' : '') + pv.commonCls + (def.ext ? ' ext' : '') + (pv.badge ? ' has-badge' : '');
+    var aria = ch.symbol + ' ' + ch.func + (pv.common ? ', 공통음 ' + pv.common + '개' : '');
+    html += '<button type="button" class="' + cls + '" data-pad="' + def.id + '" data-common="' + pv.common + '" aria-pressed="' + pv.isActive + '" aria-label="' + aria + '">'
+      + '<span class="mp-deg">' + ch.func + '</span>'
+      + '<span class="mp-sym">' + ch.symbol + '</span>'
+      + dotsHtml + badgeHtml
+      + '</button>';
+  }
+  var grids = document.querySelectorAll('.mini-grid');
+  for (var g=0; g<grids.length; g++) grids[g].innerHTML = html;
+  var nowTxt = cur ? '<b>' + cur.symbol + '</b>' + cur.func : '눌러서 코드를 골라 보세요';
+  var nows = document.querySelectorAll('.mini-now');
+  for (var n=0; n<nows.length; n++) nows[n].innerHTML = nowTxt;
 }
 
 /* ============================================================
@@ -1048,7 +1164,7 @@ function renderCompare(){
   var cur = state.current, prev = state.previous, tr = state.transition;
   if (!cur){
     compareCard.innerHTML = '<div class="card-head"><span class="card-title">COMPARE</span><span class="hint">이전 → 현재</span></div>'
-      + '<div class="cmp-empty"><p>패드를 눌러 첫 코드를 선택하세요</p><span>공통음 개수와 반음 이동을 자동으로 비교합니다</span></div>';
+      + '<div class="cmp-empty"><p>아래 패드를 눌러 첫 코드를 선택하세요</p><span>공통음 개수와 반음 이동을 자동으로 비교합니다</span></div>';
     return;
   }
   var prevSym = prev ? prev.symbol : '—';
@@ -1263,6 +1379,7 @@ function renderAll(){
   renderControls();
   renderPresets();
   renderPads();
+  renderMiniPads();
   renderNow();
   renderCompare();
   renderMonitor();
@@ -1323,10 +1440,8 @@ muteBtn.addEventListener('click', function(){
 /* ============================================================
    EVENTS — PADS & SLOTS
    ============================================================ */
-padGrid.addEventListener('click', function(e){
-  var btn = e.target.closest('.pad');
-  if (!btn) return;
-  var def = PAD_MAP[btn.dataset.pad];
+function selectChord(padId){
+  var def = PAD_MAP[padId];
   if (!def) return;
   ensureAudio();
   var chord = makeChord(def, KEYS[state.keyIdx], PRESETS[state.presetIdx]);
@@ -1337,7 +1452,16 @@ padGrid.addEventListener('click', function(e){
     state.selectedSlot = (i + 1) % 8;
   }
   renderAll();
-});
+}
+
+function onPadClick(e){
+  var btn = e.target.closest('.pad, .mini-pad');
+  if (!btn) return;
+  selectChord(btn.dataset.pad);
+}
+padGrid.addEventListener('click', onPadClick);
+var miniGrids = document.querySelectorAll('.mini-grid');
+for (var mg=0; mg<miniGrids.length; mg++) miniGrids[mg].addEventListener('click', onPadClick);
 
 function handleSlotActivate(i){
   state.selectedSlot = i;
@@ -1384,7 +1508,7 @@ function startPlayback(){
   playSeq = [];
   for (var i=0;i<8;i++) if (state.slots[i]) playSeq.push(i);
   if (!playSeq.length){
-    showToast('먼저 패드로 코드를 기록해 주세요');
+    showToast('먼저 패드를 눌러 코드를 기록해 주세요');
     return;
   }
   state.playing = true;
@@ -1464,7 +1588,7 @@ function fallbackCopy(text){
 function copyProgression(){
   var text = progressionText();
   if (!text){
-    showToast('복사할 진행이 없어요. 패드로 코드를 기록해 주세요');
+    showToast('복사할 진행이 없어요. 패드를 눌러 코드를 기록해 주세요');
     return;
   }
   if (navigator.clipboard && navigator.clipboard.writeText){
@@ -1562,6 +1686,7 @@ function setTab(id){
   else if (id === 'monitor'){ renderMonitor(); }
   else if (id === 'sketch'){ renderSlots(); renderTransport(); renderBpm(); renderProgress(); }
   else { renderPads(); renderNow(); }
+  renderMiniPads();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 

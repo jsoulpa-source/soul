@@ -2,7 +2,7 @@
    - HTML 문서(navigation)는 network-first: 최신 버전 자동 반영 + 오프라인 폴백
    - 정적 에셋(manifest·아이콘)은 cache-first + stale-while-revalidate
    - 같은 오리진의 다른 앱 캐시를 건드리지 않도록 harmony-touchbox- 접두사만 정리 */
-var CACHE = 'harmony-touchbox-v2';
+var CACHE = 'harmony-touchbox-v3';
 var PRECACHE = [
   './',
   './index.html',
