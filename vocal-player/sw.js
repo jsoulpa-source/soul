@@ -1,4 +1,4 @@
-/* 연호 스튜디오 — 서비스워커 (v9.44b · 2026-12-29 — 🛋️ 내 연습실 꾸미기 수정 3건: ① 앱 첫 화면 = 연습실 꾸미기 (?go= 직행 링크 예외) ② 정현호 님 테스트 전 아이템 열림 ?unlock=all (localStorage ys_practice_room_owner · 헤더 🧪 두 번 탭 해제) ③ 소파 3종 확대 + 오른쪽 벽 밀착 · css/js ?v=944b · shop_items.json ?v=944b · 캐시 ...-room-v2)\n   서비스워커 (v9.44 · 2026-12-28 — 🛋️ 내 연습실 꾸미기: 다크·골드 연습실 11슬롯 교체 샵(기본·스튜디오·시그니처) + Web Audio 슬롯 사운드 + 연습 포인트(첫 입장 500P · 일일 연습 +15P · 리듬 완주 +20P · 7일 연속 +50P) · css/v944-practice-room.css · js/v944-practice-room.js · practice-room/ 대용량 에셋은 런타임 캐싱 · 캐릭터 키우기 진입점 숨김(비삭제, ys_character_growth_hidden) · 캐시 ...-room-v1)
+/* 연호 스튜디오 — 서비스워커 (v9.44c · 2026-12-29 — 🛋️ 내 연습실 소파 3종 오른쪽 벽 밀착 보정: sofa_1~3 x 0.5333→0.5778 (+48px · 624px, y·w·h 유지) · js ?v=944c · shop_items.json ?v=944c · 캐시 ...-room-v2 → ...-room-v3)\n   서비스워커 (v9.44b · 2026-12-29 — 🛋️ 내 연습실 꾸미기 수정 3건: ① 앱 첫 화면 = 연습실 꾸미기 (?go= 직행 링크 예외) ② 정현호 님 테스트 전 아이템 열림 ?unlock=all (localStorage ys_practice_room_owner · 헤더 🧪 두 번 탭 해제) ③ 소파 3종 확대 + 오른쪽 벽 밀착 · css/js ?v=944b · shop_items.json ?v=944b · 캐시 ...-room-v2)\n   서비스워커 (v9.44 · 2026-12-28 — 🛋️ 내 연습실 꾸미기: 다크·골드 연습실 11슬롯 교체 샵(기본·스튜디오·시그니처) + Web Audio 슬롯 사운드 + 연습 포인트(첫 입장 500P · 일일 연습 +15P · 리듬 완주 +20P · 7일 연속 +50P) · css/v944-practice-room.css · js/v944-practice-room.js · practice-room/ 대용량 에셋은 런타임 캐싱 · 캐릭터 키우기 진입점 숨김(비삭제, ys_character_growth_hidden) · 캐시 ...-room-v1)
    서비스워커 (v9.43 · 2026-12-27 — 🥁 연호 그루브 바운스: 리듬 훈련소(랩 박자 훈련소 94 + 심화 8 = 102패턴)를 미니앱 그루브 바운스 엔진으로 전면 교체 · css/v943-groove-bounce.css · js/v943-groove-bounce.js · 캐시 ...-v943groove)
    서비스워커 (v9.42 · 2026-12-26 — 🔁 플레이어를 열면 직전에 연 곡(음원+LRC) 자동 복원: 홈 「플레이어」·#modeVocal 클릭(showVocal)과 ?go=player(openPlayerDirect) 모두 VP.autoRestoreLast() 로 IndexedDB 최근 곡을 바로 연다 · index.html 만 · 캐시 ...-v942restore)
    서비스워커 (v9.41 · 2026-12-26 — 🎶 데일리 화음 5문제: 코드 색깔 듣기(1타→2타→아르페지오) 2 + 흐름 속 오답 찾기 1 + 다음 해결 코드 1 + 내 목으로 3음·7음 꺼내기(2초 허밍 · 보기 폴백) 1 · js/v894.js?v=941a · 캐시 ...-v941chord5)
@@ -119,7 +119,7 @@
    (v8.81까지: 박자 싱크 · 낙하 레인 제거 · 음표 밑 실시간 판정 · 통과까지 무한 반복 · 힙합 드럼 탭 · 데일리 리듬 7문제 · 비브라토 게이트/판정/음질)
    캐시를 오래 쌓아 두지 않고, 버전이 올라가면 예전 캐시를 지운다.
    → 아이콘·매니페스트·3D 동물 아바타·싱어/밴드 캐릭터·레전드 아티스트 사진을 바꿔도 다음 실행에 바로 새 것으로 뜬다. */
-const CACHE = 'yh-studio-v9.35-2026-12-22-stage-floor-clean-comic-ep16-chart25-oricon28-daily-1224-lab930-diet1-daily-1225-rhy6tone-flowodd-whitri-v938fan-whipct-v939next-v940daily-daily-1226-v941chord5-v942restore-uk1225-daily-1227-v943groove-daily-1228-chart28-room-v2';
+const CACHE = 'yh-studio-v9.35-2026-12-22-stage-floor-clean-comic-ep16-chart25-oricon28-daily-1224-lab930-diet1-daily-1225-rhy6tone-flowodd-whitri-v938fan-whipct-v939next-v940daily-daily-1226-v941chord5-v942restore-uk1225-daily-1227-v943groove-daily-1228-chart28-room-v3';
 
 /* v7.4.1 · 3D 동물 아바타 11종 (256×256 webp · 합계 약 150KB) 미리 받아 두기 */
 const PETS = [
@@ -833,8 +833,8 @@ const V943 = [
    연습실을 처음 열 때 fetch 핸들러가 런타임 캐시에 담는다 */
 const V944 = [
   'css/v944-practice-room.css?v=944b',
-  'js/v944-practice-room.js?v=944b',
-  'practice-room/shop_items.json?v=944b'
+  'js/v944-practice-room.js?v=944c',
+  'practice-room/shop_items.json?v=944c'
 ];
 
 /* v8.3 · 🌫️ 은은한 무대 배경 6종 (620×1040 webp · 합계 약 25KB) */
@@ -900,7 +900,7 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   /* v9.44 — 🛋️ 내 연습실 꾸미기: 연습실 데이터·이미지는 캐시 우선 + 처음 받을 때 런타임 캐시에 담는다.
-     (버전 ?v=944b 쿼리를 바꾸거나 CACHE 이름이 바뀌면 activate 에서 옛 캐시를 지워 새로 받는다) */
+     (버전 ?v=944c 쿼리를 바꾸거나 CACHE 이름이 바뀌면 activate 에서 옛 캐시를 지워 새로 받는다) */
   var req = e.request;
   if (req && req.method === 'GET' && req.url && req.url.indexOf('/practice-room/') >= 0) {
     e.respondWith(caches.open(CACHE).then(function (c) {
