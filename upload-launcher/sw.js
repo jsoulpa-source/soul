@@ -2,7 +2,7 @@
    - 셸(index/css/js/icons/manifest)은 캐시 우선, 없으면 네트워크
    - data.json 은 항상 네트워크 우선(매일 새벽 4:20·블로그 초안 동기화 갱신 반영) + 실패 시 캐시 폴백 */
 
-var VERSION = 'yh-upload-launcher-v3';
+var VERSION = 'yh-upload-launcher-v4';   /* v4 — 오리지널 보라 원형 로고 아이콘 교체 */
 var SHELL_CACHE = VERSION + '-shell';
 var DATA_CACHE = VERSION + '-data';
 
@@ -11,12 +11,13 @@ var SHELL_FILES = [
   './index.html',
   './styles.css',
   './app.js',
-  './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/favicon-32.png'
+  './manifest.webmanifest?v=20261229-orig',
+  './icons/icon-192.png?v=20261229-orig',
+  './icons/icon-512.png?v=20261229-orig',
+  './icons/icon-maskable-512.png?v=20261229-orig',
+  './icons/apple-touch-icon.png?v=20261229-orig',
+  './icons/favicon-32.png?v=20261229-orig',
+  './icons/favicon.ico?v=20261229-orig'
 ];
 
 var SCOPE_PATH = new URL('./', self.registration.scope).pathname;

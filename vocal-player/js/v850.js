@@ -1,7 +1,7 @@
 /* ==========================================================================
-   v8.50 · 🏆 학습 완료 — 「YH STUDIO」 점수 획득 연출 (공통 모듈)
+   v8.50 · 🏆 학습 완료 — 「YEONHO STUDIO」 점수 획득 연출 (공통 모듈)
    · 어떤 파트든 끝나면 같은 완료 버튼 → 같은 연출로 이어진다
-   · 캐릭터 동그라미 대신 YH STUDIO 글자가 딱 뜨고 폭죽·파티클이 팡
+   · 캐릭터 동그라미 대신 YEONHO STUDIO 글자가 딱 뜨고 폭죽·파티클이 팡
    · "몇 점을 받았습니다" 카운트업 · 아무 곳이나 눌러 닫기
    · 포인트는 앱의 기록(YHShop.earned)에서 계산되므로, 이 모듈은 '보여 주기'만 한다
    ========================================================================== */
@@ -26,7 +26,7 @@
       '<div class="yha-wrap">' +
         '<div class="yha-rays" aria-hidden="true"></div>' +
         '<div class="yha-halo" aria-hidden="true"></div>' +
-        '<div class="yha-logo">YH STUDIO<small>YEAR OF HARMONY</small></div>' +
+        '<div class="yha-logo">YEONHO STUDIO<small>YEAR OF HARMONY</small></div>' +
         '<div class="yha-rule" aria-hidden="true"></div>' +
         '<div class="yha-num" id="yhaNum">0<em>점</em></div>' +
         '<div class="yha-tx" id="yhaTx">점을 받았습니다</div>' +
