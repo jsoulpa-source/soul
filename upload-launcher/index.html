@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>연호 업로드 런처</title>
-  <meta name="description" content="연호 스튜디오 숏폼 업로드 원터치 런처 — 멘트 한 번에 복사, 영상 받기, 당근 스토리·네이버 클립 바로 열기">
+  <meta name="description" content="연호 스튜디오 숏폼 업로드 원터치 런처 — 멘트 한 번에 복사, 영상 받기, 당근 스토리·네이버 클립 바로 열기, 채널 성과 대시보드">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b101d">
   <meta name="mobile-web-app-capable" content="yes">
@@ -29,95 +29,168 @@
       </div>
     </header>
 
-    <section class="today" aria-label="오늘의 업로드">
-      <div class="today-top">
-        <span class="today-date" id="todayDate">오늘</span>
-        <span class="today-tag">오늘의 업로드</span>
-      </div>
-      <div class="ep-badge" id="epBadge" aria-live="polite">불러오는 중…</div>
-      <div class="ep-title" id="epTitle"></div>
-      <div class="today-foot"><span class="pulse-dot" aria-hidden="true"></span><span id="updatedInfo">매일 새벽 4:20 자동 업데이트</span></div>
-    </section>
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab is-active" id="tabToday" type="button" role="tab" aria-selected="true" aria-controls="viewToday">
+        <span aria-hidden="true">📤</span> 오늘 업로드
+      </button>
+      <button class="tab" id="tabStats" type="button" role="tab" aria-selected="false" aria-controls="viewStats" tabindex="-1">
+        <span aria-hidden="true">📊</span> 채널 성과
+      </button>
+    </nav>
 
-    <div class="error" id="loadError" role="alert" hidden>
-      <span>데이터를 불러오지 못했어요.</span>
-      <button type="button" id="retryBtn">다시 시도</button>
+    <!-- ══════════ 탭 1 · 오늘 업로드 ══════════ -->
+    <div class="tab-panel" id="viewToday" role="tabpanel" aria-labelledby="tabToday">
+      <section class="today" aria-label="오늘의 업로드">
+        <div class="today-top">
+          <span class="today-date" id="todayDate">오늘</span>
+          <span class="today-tag">오늘의 업로드</span>
+        </div>
+        <div class="ep-badge" id="epBadge" aria-live="polite">불러오는 중…</div>
+        <div class="ep-title" id="epTitle"></div>
+        <div class="today-foot"><span class="pulse-dot" aria-hidden="true"></span><span id="updatedInfo">매일 새벽 4:20 자동 업데이트</span></div>
+      </section>
+
+      <div class="error" id="loadError" role="alert" hidden>
+        <span>데이터를 불러오지 못했어요.</span>
+        <button type="button" id="retryBtn">다시 시도</button>
+      </div>
+
+      <main id="actions">
+        <section class="card" aria-labelledby="copyHeading">
+          <div class="sec-head">
+            <span class="step" aria-hidden="true">1</span>
+            <div class="sec-title">
+              <h2 id="copyHeading">멘트 한 번에 복사</h2>
+              <p class="sec-sub">누르면 바로 복사돼요</p>
+            </div>
+          </div>
+          <button class="btn btn-copy" id="copyNaver" type="button" disabled>
+            <span class="btn-ico" aria-hidden="true">📋</span>
+            <span class="btn-text" id="copyNaverText">네이버 클립용 멘트 복사</span>
+          </button>
+          <button class="btn btn-copy" id="copyDaangn" type="button" disabled>
+            <span class="btn-ico" aria-hidden="true">📋</span>
+            <span class="btn-text" id="copyDaangnText">당근 스토리용 멘트 복사</span>
+          </button>
+          <details class="preview" id="preview">
+            <summary>
+              <span>멘트 내용 미리보기</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="pv-block">
+              <div class="pv-label">네이버 클립용</div>
+              <pre class="pv-text" id="pvNaver"></pre>
+            </div>
+            <div class="pv-block">
+              <div class="pv-label">당근 스토리용</div>
+              <pre class="pv-text" id="pvDaangn"></pre>
+            </div>
+          </details>
+        </section>
+
+        <section class="card" aria-labelledby="videoHeading">
+          <div class="sec-head">
+            <span class="step" aria-hidden="true">2</span>
+            <div class="sec-title">
+              <h2 id="videoHeading">영상 열기 · 다운로드</h2>
+              <p class="sec-sub">구글 드라이브에서 받기</p>
+            </div>
+          </div>
+          <a class="btn btn-outline" id="dlStory" href="#" target="_blank" rel="noopener" aria-disabled="true">
+            <span class="btn-ico" aria-hidden="true">📥</span>
+            <span class="btn-text" id="dlStoryText">58초 스토리용 영상 받기 (드라이브)</span>
+          </a>
+          <a class="btn btn-outline" id="dlFull" href="#" target="_blank" rel="noopener" aria-disabled="true">
+            <span class="btn-ico" aria-hidden="true">📥</span>
+            <span class="btn-text" id="dlFullText">풀버전 영상 받기 (드라이브)</span>
+          </a>
+        </section>
+
+        <section class="card" aria-labelledby="launchHeading">
+          <div class="sec-head">
+            <span class="step" aria-hidden="true">3</span>
+            <div class="sec-title">
+              <h2 id="launchHeading">바로 올리기</h2>
+              <p class="sec-sub">앱이 열리면 영상·멘트 붙여넣기</p>
+            </div>
+          </div>
+          <a class="btn btn-karrot" id="goKarrot" href="#" aria-disabled="true">
+            <span class="btn-ico" aria-hidden="true">🥕</span>
+            <span class="btn-text">당근 스토리 바로 열기</span>
+          </a>
+          <a class="sublink" id="karrotWeb" href="#" target="_blank" rel="noopener">앱이 안 열리면 → 당근 비즈프로필 웹 열기</a>
+          <a class="btn btn-naver" id="goNaver" href="#" target="_blank" rel="noopener" aria-disabled="true">
+            <span class="btn-ico" aria-hidden="true">🟢</span>
+            <span class="btn-text">네이버 클립 바로 올리기</span>
+          </a>
+          <a class="btn btn-ghost" id="goNaverProfile" href="#" target="_blank" rel="noopener" aria-disabled="true">
+            <span class="btn-text">네이버 클립 프로필 (앱 열기) ↗</span>
+          </a>
+          <p class="hint" id="karrotHint" hidden>당근 앱이 안 열렸다면 아래 「당근 비즈프로필 웹 열기」를 눌러 주세요.</p>
+        </section>
+
+        <section class="card" aria-labelledby="shortcutHeading">
+          <div class="sec-head">
+            <span class="step" aria-hidden="true">↗</span>
+            <div class="sec-title">
+              <h2 id="shortcutHeading">채널 바로가기</h2>
+              <p class="sec-sub">유튜브 · 인스타 · 틱톡 · 당근 · 네이버 클립</p>
+            </div>
+          </div>
+          <div class="chips" id="todayShortcuts">
+            <a class="chip chip-yt" id="scYoutube" href="https://www.youtube.com/@yeonhostudio/shorts" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">▶️</span>유튜브 <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="chip chip-ig" id="scInstagram" href="https://www.instagram.com/yeonhostudio/" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">📸</span>인스타 <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="chip chip-tt" id="scTiktok" href="https://www.tiktok.com/@yeonhostudio" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">🎵</span>틱톡 <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="chip chip-dg" id="scDaangn" href="https://bizprofile.daangn.com/biz_accounts/40162" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">🥕</span>당근 <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="chip chip-nv" id="scNaver" href="https://clipcreators.naver.com/web" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">🟢</span>네이버 클립 <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+          <button class="btn btn-ghost btn-gostats" id="goStats" type="button">
+            <span class="btn-text">📊 채널 성과 대시보드 보기 →</span>
+          </button>
+        </section>
+      </main>
     </div>
 
-    <main id="actions">
-      <section class="card" aria-labelledby="copyHeading">
-        <div class="sec-head">
-          <span class="step" aria-hidden="true">1</span>
-          <div class="sec-title">
-            <h2 id="copyHeading">멘트 한 번에 복사</h2>
-            <p class="sec-sub">누르면 바로 복사돼요</p>
-          </div>
+    <!-- ══════════ 탭 2 · 채널 성과 ══════════ -->
+    <div class="tab-panel" id="viewStats" role="tabpanel" aria-labelledby="tabStats" hidden>
+      <section class="today stats-head" aria-label="기준 시각">
+        <div class="today-top">
+          <span class="today-date" id="statsDate">오늘</span>
+          <span class="today-tag">채널 성과</span>
         </div>
-        <button class="btn btn-copy" id="copyNaver" type="button" disabled>
-          <span class="btn-ico" aria-hidden="true">📋</span>
-          <span class="btn-text" id="copyNaverText">네이버 클립용 멘트 복사</span>
-        </button>
-        <button class="btn btn-copy" id="copyDaangn" type="button" disabled>
-          <span class="btn-ico" aria-hidden="true">📋</span>
-          <span class="btn-text" id="copyDaangnText">당근 스토리용 멘트 복사</span>
-        </button>
-        <details class="preview" id="preview">
-          <summary>
-            <span>멘트 내용 미리보기</span>
-            <span class="chev" aria-hidden="true">▾</span>
-          </summary>
-          <div class="pv-block">
-            <div class="pv-label">네이버 클립용</div>
-            <pre class="pv-text" id="pvNaver"></pre>
-          </div>
-          <div class="pv-block">
-            <div class="pv-label">당근 스토리용</div>
-            <pre class="pv-text" id="pvDaangn"></pre>
-          </div>
-        </details>
+        <div class="stats-time" id="statsTime">기준 시각 불러오는 중…</div>
+        <div class="today-foot"><span class="pulse-dot" aria-hidden="true"></span><span id="statsSub">자동 수집 4개 채널 + 수동 확인 1개</span></div>
       </section>
 
-      <section class="card" aria-labelledby="videoHeading">
+      <div class="error" id="statsError" role="alert" hidden>
+        <span id="statsErrorText">성과 데이터를 불러오지 못했어요.</span>
+        <button type="button" id="statsRetryBtn">다시 시도</button>
+      </div>
+
+      <section class="card" id="summaryCard" aria-labelledby="summaryHeading">
         <div class="sec-head">
-          <span class="step" aria-hidden="true">2</span>
+          <span class="step" aria-hidden="true">∑</span>
           <div class="sec-title">
-            <h2 id="videoHeading">영상 열기 · 다운로드</h2>
-            <p class="sec-sub">구글 드라이브에서 받기</p>
+            <h2 id="summaryHeading">요약</h2>
+            <p class="sec-sub" id="summarySub">자동 수집 채널 합산</p>
           </div>
         </div>
-        <a class="btn btn-outline" id="dlStory" href="#" target="_blank" rel="noopener" aria-disabled="true">
-          <span class="btn-ico" aria-hidden="true">📥</span>
-          <span class="btn-text" id="dlStoryText">58초 스토리용 영상 받기 (드라이브)</span>
-        </a>
-        <a class="btn btn-outline" id="dlFull" href="#" target="_blank" rel="noopener" aria-disabled="true">
-          <span class="btn-ico" aria-hidden="true">📥</span>
-          <span class="btn-text" id="dlFullText">풀버전 영상 받기 (드라이브)</span>
-        </a>
+        <div class="sum-block">
+          <div class="sum-label">오늘 <span class="sum-range" id="sumTodayRange"></span></div>
+          <div class="sum-grid" id="sumToday"></div>
+        </div>
+        <div class="sum-block">
+          <div class="sum-label">최근 7일 <span class="sum-range" id="sumRange"></span></div>
+          <div class="sum-grid" id="sumWeek"></div>
+          <div class="week-bars" id="weekBars" aria-label="일별 최근 게시물 조회수"></div>
+          <p class="week-hint" id="weekHint"></p>
+        </div>
       </section>
 
-      <section class="card" aria-labelledby="launchHeading">
-        <div class="sec-head">
-          <span class="step" aria-hidden="true">3</span>
-          <div class="sec-title">
-            <h2 id="launchHeading">바로 올리기</h2>
-            <p class="sec-sub">앱이 열리면 영상·멘트 붙여넣기</p>
-          </div>
-        </div>
-        <a class="btn btn-karrot" id="goKarrot" href="#" aria-disabled="true">
-          <span class="btn-ico" aria-hidden="true">🥕</span>
-          <span class="btn-text">당근 스토리 바로 열기</span>
-        </a>
-        <a class="sublink" id="karrotWeb" href="#" target="_blank" rel="noopener">앱이 안 열리면 → 당근 비즈프로필 웹 열기</a>
-        <a class="btn btn-naver" id="goNaver" href="#" target="_blank" rel="noopener" aria-disabled="true">
-          <span class="btn-ico" aria-hidden="true">🟢</span>
-          <span class="btn-text">네이버 클립 바로 올리기</span>
-        </a>
-        <a class="btn btn-ghost" id="goNaverProfile" href="#" target="_blank" rel="noopener" aria-disabled="true">
-          <span class="btn-text">네이버 클립 프로필 (앱 열기) ↗</span>
-        </a>
-        <p class="hint" id="karrotHint" hidden>당근 앱이 안 열렸다면 아래 「당근 비즈프로필 웹 열기」를 눌러 주세요.</p>
-      </section>
-    </main>
+      <div class="channel-list" id="channelList"></div>
+
+      <p class="stats-note" id="statsNote"></p>
+    </div>
 
     <footer class="foot">
       <span>YH STUDIO · 연호 스튜디오</span>

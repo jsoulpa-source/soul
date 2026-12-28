@@ -44,6 +44,45 @@
 curl -s "https://jsoulpa-source.github.io/soul/upload-launcher/data.json?t=$(date +%s)" | head
 ```
 
+## [📊 채널 성과] 탭 (v2 추가)
+
+상단 세그먼트 탭 `📤 오늘 업로드` / `📊 채널 성과` 로 전환한다. 성과 탭은 전부 `data.json` 의 `stats` 만 읽어서 그린다(앱 코드는 수정할 필요 없음).
+
+### stats 필드
+
+| 경로 | 설명 |
+|---|---|
+| `stats.collected_at` | 기준 시각 (ISO 8601, +09:00) → 화면에 `2026-12-28 13:56 기준` 으로 표시 |
+| `stats.summary_label` | 기준 시각 카드 아래 한 줄 설명 |
+| `stats.note` | 대시보드 맨 아래 안내 문구 |
+| `stats.channels.<key>` | 채널 카드 현재값. key 는 `youtube` · `instagram` · `tiktok` · `daangn` · `naver_clip` |
+| `stats.channels.<key>.name` / `handle` | 카드 제목 · 핸들 |
+| `stats.channels.<key>.icon` / `icon_class` | 아이콘 이모지 · 색 클래스(`ch-ico-yt` · `ch-ico-ig` · `ch-ico-tt` · `ch-ico-dg` · `ch-ico-nv`) |
+| `stats.channels.<key>.kind` | `auto`(자동 수집) 또는 `manual`(수동 확인 — 네이버 클립) |
+| `stats.channels.<key>.url` / `url_label` | 카드 오른쪽 `바로가기 ↗` 버튼의 링크 · 문구 |
+| `stats.channels.<key>.shortcut_url` | (선택) `오늘 업로드` 탭의 채널 바로가기 칩에 쓸 링크. 없으면 `url` 사용 |
+| `stats.channels.<key>.metric_label` | 큰 숫자 옆 단위 — `구독자` · `팔로워` · `단골` |
+| `stats.channels.<key>.followers` | 구독자/팔로워/단골 수 (숫자, 모르면 `null` → `확인 대기`) |
+| `stats.channels.<key>.views_total` | 총 조회수 (모르면 `null`) |
+| `stats.channels.<key>.recent_label` | 최근 게시물 조회수 칸 이름 (기본 `최근 게시물 조회수`, 당근은 `최근 소식 조회수`) |
+| `stats.channels.<key>.views_recent` | 최근 게시물(최근 올린 편) 조회수 합 |
+| `stats.channels.<key>.likes` | 좋아요 수 |
+| `stats.channels.<key>.posts_recent` | 최근 올린 편수 (숫자 → `3편`) |
+| `stats.channels.<key>.posts[]` | (선택) 최근 게시물 목록 `{label, title, url, views, likes}` |
+| `stats.channels.<key>.links[]` | (선택) 카드 안 눈에 띄는 버튼 `{label, url, style}` — style: `naver` · `daangn` · `alt` · 생략(골드) |
+| `stats.channels.<key>.note` | 카드 아래 안내 문구 (자동 수집 불가 안내 등) |
+| `stats.channels.naver_clip.manual_updated_at` | 네이버 클립 수동 입력 시각(ISO). 넣으면 `마지막 수동 입력 …` 표시 |
+| `stats.history[]` | 일별 기록. **하루에 한 칸씩 쌓는다** `{date: "YYYY-MM-DD", collected_at, note, channels: {<key>: {followers, views_total, views_recent, likes, posts_recent}}}` |
+
+### 자동 계산 규칙 (app.js)
+
+- **증감 뱃지** — `history` 의 마지막 칸과 그 앞 칸의 `followers` 를 비교해 `▲ +N` / `▼ -N` / `변동 없음`. 앞 칸이 없으면 `첫 기록`, 값이 `null` 이면 `첫 수집 대기`. 날짜 차이가 1일이면 `전일 대비`, 아니면 `직전 대비`.
+- **요약 카드** — `history` 마지막 칸의 자동 채널 4개(`youtube`·`instagram`·`tiktok`·`daangn`)를 합산. 값이 모두 `null` 인 지표는 `확인 대기`.
+- **최근 7일** — 마지막 기록 날짜 기준 7일 창의 `views_recent`·`likes` 합산 + 일별 막대 7개(기록 없는 날은 회색).
+- 숫자 칸을 채우려면 `stats.channels.<key>`(현재값)와 `stats.history` 의 그 날 칸을 **함께** 갱신한다.
+- 네이버 클립은 자동 수집 불가 — 카드에 `클립 스튜디오 ↗`·`내 프로필 ↗` 버튼만 두고, 수동으로 적은 값이 있으면 표시한다.
+- 당근 카드에는 `소식/스토리 관리 ↗`(비즈프로필) · `공개 프로필 ↗` 버튼을 함께 둔다.
+
 ### 참고
 - 앱 주소(바뀌지 않음): https://jsoulpa-source.github.io/soul/upload-launcher/
 - 홈 화면 추가(안드로이드 크롬): 주소 열기 → 메뉴 ⋮ → 「홈 화면에 추가」 → 「설치」. 아이콘 이름 `연호 업로드`.
