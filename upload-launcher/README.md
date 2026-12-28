@@ -87,4 +87,45 @@ curl -s "https://jsoulpa-source.github.io/soul/upload-launcher/data.json?t=$(dat
 - 앱 주소(바뀌지 않음): https://jsoulpa-source.github.io/soul/upload-launcher/
 - 홈 화면 추가(안드로이드 크롬): 주소 열기 → 메뉴 ⋮ → 「홈 화면에 추가」 → 「설치」. 아이콘 이름 `연호 업로드`.
 - 당근 스토리 딥링크(`karrot://`)가 안 열리는 폰에서는 버튼 아래 「당근 비즈프로필 웹 열기」 링크를 쓴다.
-- 서비스워커/아이콘/화면을 바꿀 때만 `sw.js`의 `VERSION`을 올린다(예: `yh-upload-launcher-v2`).
+- 서비스워커/아이콘/화면을 바꿀 때만 `sw.js`의 `VERSION`을 올린다(예: `yh-upload-launcher-v3`).
+
+## [📝 블로그] 탭 (v3 추가)
+
+상단 세그먼트 탭 `📤 오늘 업로드` / `📝 블로그` / `📊 채널 성과`. 블로그 탭은 전부 `data.json` 의 `blog` 만 읽어서 그린다(앱 코드는 수정할 필요 없음).
+
+- **네이버 블로그 바로가기** — `https://blog.naver.com/shoutleader` (`blog.url`)
+- **네이버 블로그 글쓰기** — `https://blog.naver.com/PostWriteForm.naver?blogId=shoutleader` (`blog.write_url`)
+- 초안이 있으면: 최신 초안의 날짜 · 카테고리(`보컬 QnA` / `실제 후기 모음`) · 제목 · 본문 미리보기 + 복사 버튼 3개
+  - `제목 복사` → `blog.draft.title`
+  - `본문 복사` → `blog.draft.body`
+  - `제목+본문 한번에 복사` → `제목\n\n본문`
+- 초안이 없으면(`blog.draft: null`): 빈 상태 카드에 다음 초안 시각을 안내한다. (`blog.schedule` 기준으로 계산 — 예: `내일 12월 30일 (수) 07:05 · 보컬 QnA`). 링크 버튼(바로가기·글쓰기)은 초안이 없어도 항상 살아 있다.
+
+### blog 필드
+
+| 경로 | 설명 |
+|---|---|
+| `blog.updated_at` | blog 값 마지막 동기화 시각 (ISO 8601, +09:00) |
+| `blog.url` | 네이버 블로그 홈 — `https://blog.naver.com/shoutleader` |
+| `blog.write_url` | 네이버 블로그 글쓰기 — `https://blog.naver.com/PostWriteForm.naver?blogId=shoutleader` |
+| `blog.schedule_text` | 일정 한 줄 문구 (표시·참고용) |
+| `blog.schedule[]` | 초안 도착 일정 `{category, days:[1,3,5], time:"07:05"}` — `days` 는 0=일 … 6=토. 빈 상태의 "다음 초안" 계산에 쓰인다 |
+| `blog.draft_folder` | 드라이브 「블로그 초안」 폴더 정보 `{name, id, url}` (참고용) |
+| `blog.draft` | **최신 초안**. 초안이 없으면 `null` |
+| `blog.draft.date` | 글 날짜 `YYYY-MM-DD` (파일명 앞 10자리) |
+| `blog.draft.category` | `보컬 QnA` 또는 `실제 후기 모음` |
+| `blog.draft.title` | 제목 (파일 첫 줄) |
+| `blog.draft.body` | 본문 전체 (빈 줄 아래 ~ 끝. 하단 고정 정보·태그 포함, 그대로 복사됨) |
+| `blog.draft.file_name` | (선택) 드라이브 파일명 `YYYY-MM-DD_제목.txt` |
+| `blog.draft.file_id` | (선택) 드라이브 파일 ID |
+| `blog.draft.drive_url` | (선택) 드라이브 파일 링크 — 있으면 초안 카드 아래 `드라이브 원본 초안 보기 ↗` 표시 |
+| `blog.draft.synced_at` | (선택) 초안을 data.json 에 반영한 시각 |
+
+### 드라이브 「블로그 초안」 → data.json 동기화 (블로그 동기화 스케줄이 하는 일)
+
+- 원본: 구글 드라이브 폴더 「블로그 초안」 — ID `11kAAQmfNYYOHfW92JZA4r0cTfsbs3cPb`
+- 이비(김민정 님 측 비서)가 초안을 `YYYY-MM-DD_제목.txt` (UTF-8 플레인 텍스트)로 저장: 첫 줄 제목, 빈 줄, 본문 전체 + 하단 고정 정보 + 추천 태그
+- 파싱: **제목** = 첫 줄(`trim`), **본문** = 첫 빈 줄 뒤 전체(`trim`). **카테고리** = 파일명 날짜(YYYY-MM-DD)의 요일 기준 — 월·수·금 `보컬 QnA`, 토 `실제 후기 모음`. 첫 줄이나 파일 안에 `[보컬 QnA]` · `[실제 후기 모음]` 처럼 카테고리가 적혀 있으면 그 값을 우선한다.
+- 폴더에서 파일명 날짜가 가장 최신인 파일 1개를 골라 `blog.draft` 를 채우고 `blog.updated_at`·`blog.draft.synced_at` 을 지금 시각(+09:00)으로 바꾼 뒤, `main`·`gh-pages` 두 브랜치의 `upload-launcher/data.json` 만 갱신해 푸시한다.
+- **주의**: `data.json` 을 통째로 다시 쓰는 다른 스케줄(매일 새벽 4:20 편수·성과 갱신)은 **`blog` 키를 지우지 말고 지금 값을 그대로 유지**해야 한다. `blog` 를 바꾸는 건 블로그 동기화만이다.
+- 초안 파일이 없는 날(예: 일요일·평일 오전 7시 전)에는 `blog.draft` 를 건드리지 않는다(이미 최신 초안이 있으면 그대로 보인다).

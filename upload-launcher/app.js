@@ -1,5 +1,6 @@
 /* 연호 업로드 런처 — app.js
    data.json 의 최신 편수 정보를 읽어 화면·버튼·복사 멘트를 한 번에 갱신하고,
+   data.json 의 blog(블로그 초안)로 [📝 블로그] 탭을,
    data.json 의 stats(채널 성과)로 [📊 채널 성과] 탭을 그린다. */
 (function () {
   'use strict';
@@ -32,8 +33,10 @@
 
     /* 탭 */
     tabToday: $('tabToday'),
+    tabBlog: $('tabBlog'),
     tabStats: $('tabStats'),
     viewToday: $('viewToday'),
+    viewBlog: $('viewBlog'),
     viewStats: $('viewStats'),
     goStats: $('goStats'),
 
@@ -59,7 +62,31 @@
     weekBars: $('weekBars'),
     weekHint: $('weekHint'),
     channelList: $('channelList'),
-    statsNote: $('statsNote')
+    statsNote: $('statsNote'),
+
+    /* 블로그 탭 */
+    blogDate: $('blogDate'),
+    blogStatus: $('blogStatus'),
+    blogSub: $('blogSub'),
+    blogError: $('blogError'),
+    blogRetryBtn: $('blogRetryBtn'),
+    blogDraftCard: $('blogDraftCard'),
+    blogDraftMeta: $('blogDraftMeta'),
+    blogCat: $('blogCat'),
+    blogTitle: $('blogTitle'),
+    blogBody: $('blogBody'),
+    copyBlogTitle: $('copyBlogTitle'),
+    copyBlogTitleText: $('copyBlogTitleText'),
+    copyBlogBody: $('copyBlogBody'),
+    copyBlogBodyText: $('copyBlogBodyText'),
+    copyBlogAll: $('copyBlogAll'),
+    copyBlogAllText: $('copyBlogAllText'),
+    blogDriveLink: $('blogDriveLink'),
+    blogEmptyCard: $('blogEmptyCard'),
+    blogEmptyMsg: $('blogEmptyMsg'),
+    blogPlan: $('blogPlan'),
+    goBlogWrite: $('goBlogWrite'),
+    goBlog: $('goBlog')
   };
 
   var state = { data: null, loading: false, tab: 'today' };
@@ -71,6 +98,15 @@
     youtube: 'scYoutube', instagram: 'scInstagram', tiktok: 'scTiktok',
     daangn: 'scDaangn', naver_clip: 'scNaver'
   };
+
+  /* 블로그 초안 기본 일정 (data.json blog.schedule 이 없을 때) — days: 0=일 … 6=토 */
+  var BLOG_DEFAULT_SCHEDULE = [
+    { category: '보컬 QnA', days: [1, 3, 5], time: '07:05' },
+    { category: '실제 후기 모음', days: [6], time: '09:07' }
+  ];
+  var BLOG_DEFAULT_SUB = '월·수·금 07:05 보컬 QnA · 토 09:07 실제 후기 모음';
+  var WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  var TAB_ORDER = ['today', 'blog', 'stats'];
 
   /* ── 날짜 (한국 시간 고정) ─────────────────── */
   function formatToday() {
@@ -202,21 +238,32 @@
   bindCopyButton(els.copyNaver, els.copyNaverText, 'naver_clip', '네이버 클립용 멘트');
   bindCopyButton(els.copyDaangn, els.copyDaangnText, 'daangn_story', '당근 스토리용 멘트');
 
-  /* ── 탭 전환 ───────────────────────────────── */
+  /* ── 탭 전환 (오늘 업로드 · 블로그 · 채널 성과) ── */
+  var TAB_PANELS = { today: 'viewToday', blog: 'viewBlog', stats: 'viewStats' };
+  var TAB_BUTTONS = { today: 'tabToday', blog: 'tabBlog', stats: 'tabStats' };
+
+  function tabFromHash() {
+    var h = window.location.hash;
+    if (h === '#stats') return 'stats';
+    if (h === '#blog') return 'blog';
+    return 'today';
+  }
+
   function setTab(name, silent) {
-    var isStats = name === 'stats';
-    state.tab = isStats ? 'stats' : 'today';
-    els.viewToday.hidden = isStats;
-    els.viewStats.hidden = !isStats;
-    els.tabToday.classList.toggle('is-active', !isStats);
-    els.tabStats.classList.toggle('is-active', isStats);
-    els.tabToday.setAttribute('aria-selected', isStats ? 'false' : 'true');
-    els.tabStats.setAttribute('aria-selected', isStats ? 'true' : 'false');
-    els.tabToday.tabIndex = isStats ? -1 : 0;
-    els.tabStats.tabIndex = isStats ? 0 : -1;
+    if (TAB_ORDER.indexOf(name) === -1) name = 'today';
+    state.tab = name;
+    TAB_ORDER.forEach(function (key) {
+      els[TAB_PANELS[key]].hidden = key !== name;
+      var btn = els[TAB_BUTTONS[key]];
+      var on = key === name;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+    });
     if (!silent) {
       try {
-        if (isStats) window.history.replaceState(null, '', '#stats');
+        if (name === 'stats') window.history.replaceState(null, '', '#stats');
+        else if (name === 'blog') window.history.replaceState(null, '', '#blog');
         else window.history.replaceState(null, '', window.location.pathname + window.location.search);
       } catch (e) { /* file:// 등에서 무시 */ }
       window.scrollTo(0, 0);
@@ -224,24 +271,24 @@
   }
 
   els.tabToday.addEventListener('click', function () { setTab('today'); });
+  els.tabBlog.addEventListener('click', function () { setTab('blog'); });
   els.tabStats.addEventListener('click', function () { setTab('stats'); });
   if (els.goStats) els.goStats.addEventListener('click', function () { setTab('stats'); });
 
-  [els.tabToday, els.tabStats].forEach(function (tab) {
+  TAB_ORDER.forEach(function (key) {
+    var tab = els[TAB_BUTTONS[key]];
     tab.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        var next = state.tab === 'stats' ? 'today' : 'stats';
-        setTab(next);
-        (next === 'stats' ? els.tabStats : els.tabToday).focus();
-      }
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var idx = TAB_ORDER.indexOf(state.tab);
+      var next = TAB_ORDER[(idx + (e.key === 'ArrowRight' ? 1 : TAB_ORDER.length - 1)) % TAB_ORDER.length];
+      setTab(next);
+      els[TAB_BUTTONS[next]].focus();
     });
   });
 
-  if (window.location.hash === '#stats') setTab('stats', true);
-  window.addEventListener('hashchange', function () {
-    setTab(window.location.hash === '#stats' ? 'stats' : 'today', true);
-  });
+  setTab(tabFromHash(), true);
+  window.addEventListener('hashchange', function () { setTab(tabFromHash(), true); });
 
   /* ── 데이터 적용 ───────────────────────────── */
   function setLink(el, href) {
@@ -299,6 +346,9 @@
 
     // 채널 성과 탭
     renderStats(data);
+
+    // 블로그 탭
+    renderBlog(data);
 
     if (ep.label || ep.short_title) {
       document.title = (ep.label ? ep.label + ' ' : '') + (ep.short_title || '') + ' · 연호 업로드 런처';
@@ -587,12 +637,200 @@
     els.statsError.hidden = true;
   }
 
+  /* ── 블로그 탭 (v3) ────────────────────────── */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* 지금 시각 (한국 시간 고정) */
+  function kstNow() {
+    try {
+      var parts = new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).formatToParts(new Date());
+      var map = {};
+      parts.forEach(function (p) { map[p.type] = p.value; });
+      function digits(v) { return String(v || '').replace(/[^0-9]/g, ''); }
+      return {
+        y: +digits(map.year), m: +digits(map.month), d: +digits(map.day),
+        hh: +digits(map.hour), mm: +digits(map.minute)
+      };
+    } catch (e) {
+      var n = new Date();
+      return { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate(), hh: n.getHours(), mm: n.getMinutes() };
+    }
+  }
+
+  function weekdayOf(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+    if (!m) return '';
+    return WEEKDAYS_KO[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+  }
+
+  function prettyDate(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+    if (!m) return '';
+    return (+m[1]) + '. ' + (+m[2]) + '. ' + (+m[3]) + '. (' + weekdayOf(dateStr) + ')';
+  }
+
+  /* schedule([{category, days:[1,3,5], time:'07:05'}])에서 다음 초안 시각을 계산 (한국 시간) */
+  function nextBlogDraft(schedule) {
+    var list = (Array.isArray(schedule) && schedule.length) ? schedule : BLOG_DEFAULT_SCHEDULE;
+    var now = kstNow();
+    var base = Date.UTC(now.y, now.m - 1, now.d);
+    var nowMin = now.hh * 60 + now.mm;
+    for (var i = 0; i < 15; i++) {
+      var dt = new Date(base + i * 86400000);
+      var dow = dt.getUTCDay();
+      var best = null;
+      for (var j = 0; j < list.length; j++) {
+        var s = list[j] || {};
+        if (!Array.isArray(s.days) || s.days.indexOf(dow) === -1) continue;
+        var hm = /^(\d{1,2}):(\d{2})$/.exec(String(s.time || ''));
+        if (!hm) continue;
+        var mins = (+hm[1]) * 60 + (+hm[2]);
+        if (i === 0 && mins <= nowMin) continue;
+        if (!best || mins < best.mins) {
+          best = {
+            mins: mins,
+            inDays: i,
+            date: dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate()),
+            dow: dow,
+            time: pad2(+hm[1]) + ':' + hm[2],
+            category: s.category || ''
+          };
+        }
+      }
+      if (best) return best;
+    }
+    return null;
+  }
+
+  function nextFullLabel(n) {
+    if (!n) return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(n.date);
+    var core = (+m[2]) + '월 ' + (+m[3]) + '일 (' + WEEKDAYS_KO[n.dow] + ') ' + n.time +
+      (n.category ? ' · ' + n.category : '');
+    if (n.inDays === 0) return '오늘 ' + core;
+    if (n.inDays === 1) return '내일 ' + core;
+    return core;
+  }
+
+  function scheduleDaysLabel(days) {
+    return (days || []).map(function (d) { return WEEKDAYS_KO[d]; }).join(' · ');
+  }
+
+  function blogDraftFrom(data) {
+    var blog = (data && data.blog) || {};
+    var d = blog.draft;
+    if (!d || !d.title || !d.body) return null;
+    return d;
+  }
+
+  function getBlogDraft() { return blogDraftFrom(state.data); }
+
+  function bindBlogCopyButton(btn, textEl, getText, toastLabel, emptyMsg) {
+    var timer = null;
+    var original = textEl.textContent;
+    btn.addEventListener('click', function () {
+      var text = getText();
+      if (!text) {
+        showToast(emptyMsg, true);
+        return;
+      }
+      copyText(text).then(function (ok) {
+        if (!ok) {
+          showToast('복사에 실패했어요. 미리보기를 길게 눌러 복사해 주세요.', true);
+          return;
+        }
+        btn.classList.add('is-copied');
+        textEl.textContent = '복사 완료!';
+        showToast('📋 ' + toastLabel + ' 복사 완료!');
+        vibrate(25);
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove('is-copied');
+          textEl.textContent = original;
+        }, 1900);
+      });
+    });
+  }
+
+  function renderBlog(data) {
+    var blog = (data && data.blog) || {};
+    var schedule = (Array.isArray(blog.schedule) && blog.schedule.length) ? blog.schedule : BLOG_DEFAULT_SCHEDULE;
+    var next = nextBlogDraft(schedule);
+    var d = blogDraftFrom(data);
+
+    els.blogDate.textContent = formatToday();
+
+    if (blog.url) els.goBlog.href = blog.url;
+    if (blog.write_url) els.goBlogWrite.href = blog.write_url;
+
+    // 일정표 (data.json blog.schedule 기준으로 다시 그린다)
+    if (els.blogPlan && Array.isArray(blog.schedule) && blog.schedule.length) {
+      els.blogPlan.innerHTML = blog.schedule.map(function (s) {
+        var isReview = String(s.category || '').indexOf('후기') !== -1;
+        return '<li><span class="blog-plan-cat' + (isReview ? ' is-review' : '') + '">' + esc(s.category || '') + '</span>' +
+          '<span class="blog-plan-when">' + esc(scheduleDaysLabel(s.days)) + ' ' + esc(s.time || '') + '</span></li>';
+      }).join('');
+    }
+
+    if (d) {
+      var cat = d.category || '';
+      els.blogStatus.textContent = cat ? cat + ' 초안' : '최신 초안';
+      els.blogDraftMeta.textContent = prettyDate(d.date);
+      els.blogCat.textContent = cat || '블로그 초안';
+      els.blogCat.classList.toggle('is-review', cat.indexOf('후기') !== -1);
+      els.blogTitle.textContent = d.title || '';
+      els.blogBody.textContent = d.body || '';
+      els.blogDraftCard.hidden = false;
+      els.blogEmptyCard.hidden = true;
+      if (d.drive_url) {
+        els.blogDriveLink.href = d.drive_url;
+        els.blogDriveLink.hidden = false;
+      } else {
+        els.blogDriveLink.hidden = true;
+      }
+      els.copyBlogTitle.disabled = !d.title;
+      els.copyBlogBody.disabled = !d.body;
+      els.copyBlogAll.disabled = !(d.title && d.body);
+      els.blogSub.textContent = next ? '다음 초안 · ' + nextFullLabel(next) : BLOG_DEFAULT_SUB;
+    } else {
+      els.blogStatus.textContent = '초안 기다리는 중';
+      els.blogDraftCard.hidden = true;
+      els.blogEmptyCard.hidden = false;
+      if (next) {
+        els.blogEmptyMsg.innerHTML = '첫 초안은 <strong>' + esc(nextFullLabel(next)) + '</strong>에 도착해요.';
+        els.blogSub.textContent = '다음 초안 · ' + nextFullLabel(next);
+      } else {
+        els.blogEmptyMsg.textContent = '초안이 도착하면 여기에 바로 보여 드려요.';
+        els.blogSub.textContent = BLOG_DEFAULT_SUB;
+      }
+    }
+    els.blogError.hidden = true;
+  }
+
+  bindBlogCopyButton(els.copyBlogTitle, els.copyBlogTitleText, function () {
+    var d = getBlogDraft();
+    return (d && d.title) || '';
+  }, '블로그 제목', '아직 복사할 제목이 없어요.');
+  bindBlogCopyButton(els.copyBlogBody, els.copyBlogBodyText, function () {
+    var d = getBlogDraft();
+    return (d && d.body) || '';
+  }, '블로그 본문', '아직 복사할 본문이 없어요.');
+  bindBlogCopyButton(els.copyBlogAll, els.copyBlogAllText, function () {
+    var d = getBlogDraft();
+    if (!d) return '';
+    return d.title + '\n\n' + d.body;
+  }, '블로그 제목+본문', '아직 복사할 초안이 없어요.');
+
   /* ── 데이터 불러오기 ───────────────────────── */
   function loadData() {
     if (state.loading) return;
     state.loading = true;
     els.loadError.hidden = true;
     els.statsError.hidden = true;
+    els.blogError.hidden = true;
 
     fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (res) {
@@ -611,6 +849,7 @@
           els.loadError.hidden = false;
           els.statsErrorText.textContent = '성과 데이터를 불러오지 못했어요.';
           els.statsError.hidden = false;
+          els.blogError.hidden = false;
         }
       })
       .then(function () { state.loading = false; });
@@ -618,6 +857,7 @@
 
   els.retryBtn.addEventListener('click', loadData);
   if (els.statsRetryBtn) els.statsRetryBtn.addEventListener('click', loadData);
+  if (els.blogRetryBtn) els.blogRetryBtn.addEventListener('click', loadData);
   loadData();
 
   /* ── 당근 딥링크가 안 열릴 때 안내 ─────────── */
