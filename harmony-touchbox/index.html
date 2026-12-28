@@ -27,21 +27,32 @@ body{
   background-repeat:no-repeat;
 }
 button{font-family:inherit; color:inherit; -webkit-tap-highlight-color:transparent}
-.app{max-width:1040px; margin:0 auto; padding:14px 12px 30px}
+.app{max-width:560px; margin:0 auto; padding:0 12px; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column}
 
-/* ---------- header ---------- */
-.top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 4px 12px}
-.brand{display:flex; align-items:center; gap:10px; min-width:0}
+/* ---------- header (slim) ---------- */
+.top{display:flex; align-items:center; gap:8px; padding:10px 2px 8px; flex:0 0 auto}
+.brand{display:flex; align-items:center; gap:8px; min-width:0; flex:1}
 .mark{
-  width:40px; height:40px; flex:0 0 40px; border-radius:12px; display:grid; place-items:center;
-  font-size:19px; color:var(--gold-hi); background:linear-gradient(150deg,#242d40,#131a26);
+  width:34px; height:34px; flex:0 0 34px; border-radius:11px; display:grid; place-items:center;
+  font-size:17px; color:var(--gold-hi); background:linear-gradient(150deg,#242d40,#131a26);
   border:1px solid var(--line-strong); box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 6px 18px rgba(0,0,0,.4);
 }
-.eyebrow{font:600 8.5px var(--font-num); letter-spacing:.24em; color:var(--gold); text-transform:uppercase; white-space:nowrap}
-h1{margin:1px 0 0; font:600 19px/1.15 var(--font-num); letter-spacing:.09em; color:var(--ivory); white-space:nowrap}
-.sub{margin:2px 0 0; font-size:10.5px; color:var(--muted); letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.brand-txt{min-width:0}
+.eyebrow{display:none; font:600 8.5px var(--font-num); letter-spacing:.24em; color:var(--gold); text-transform:uppercase; white-space:nowrap}
+h1{margin:0; font:600 16px/1.1 var(--font-num); letter-spacing:.07em; color:var(--ivory); white-space:nowrap}
+.sub{display:none; margin:2px 0 0; font-size:10.5px; color:var(--muted); letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.keybox{display:flex; align-items:center; gap:5px; flex:0 0 auto}
+.keybox .lbl{font:600 9.5px var(--font-kr); letter-spacing:.04em; color:var(--muted); white-space:nowrap}
+.sel-wrap{position:relative; display:inline-flex}
+#keySelect{
+  appearance:none; -webkit-appearance:none; height:38px; padding:0 24px 0 11px; border-radius:12px; cursor:pointer;
+  font:600 15px var(--font-num); color:var(--gold-hi); letter-spacing:.02em;
+  background:linear-gradient(180deg,#1f2839,#141a26); border:1px solid var(--line-strong); outline:none;
+}
+#keySelect option{background:#141a26; color:#f3ecdf}
+.sel-arrow{position:absolute; right:9px; top:50%; transform:translateY(-52%); pointer-events:none; color:var(--gold); font-size:11px}
 .icon-btn{
-  width:42px; height:42px; flex:0 0 42px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
+  width:40px; height:40px; flex:0 0 40px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
   background:linear-gradient(160deg,#1c2434,#121823); border:1px solid var(--line-strong); color:var(--gold-hi);
   transition:transform .12s ease, box-shadow .2s;
 }
@@ -51,13 +62,73 @@ h1{margin:1px 0 0; font:600 19px/1.15 var(--font-num); letter-spacing:.09em; col
 .icon-btn.muted .ic-on{display:none}
 .icon-btn.muted .ic-off{display:block}
 
-/* ---------- layout ---------- */
-.layout{display:grid; grid-template-columns:minmax(0,1fr); gap:12px}
-.col{display:flex; flex-direction:column; gap:12px; min-width:0}
-@media (min-width:900px){
-  .app{padding:22px 24px 40px}
-  .layout{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); gap:16px; align-items:start}
+/* ---------- panels · bottom tabs ---------- */
+.panels{flex:1; display:flex; flex-direction:column; min-height:0}
+.panel{display:none; flex-direction:column; gap:10px; min-width:0}
+.panel.active{display:flex; flex:1; min-height:0}
+.panel[hidden]{display:none !important}
+.tab-note{font-size:10.5px; color:var(--dim); text-align:center; padding:2px 4px 0; line-height:1.5}
+
+/* ---------- now banner (현재 코드) ---------- */
+.now{
+  position:relative; display:flex; align-items:center; gap:12px; min-height:112px; padding:12px 15px;
+  border-radius:22px; overflow:hidden; flex:0 0 auto;
+  background:linear-gradient(155deg, rgba(216,183,124,.18) 0%, rgba(27,35,50,.92) 46%, rgba(15,20,30,.96) 100%);
+  border:1px solid var(--line-strong);
+  box-shadow:0 12px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color .2s, background .2s;
 }
+.now.empty{background:linear-gradient(180deg, rgba(27,35,50,.9), rgba(16,21,31,.94)); border-color:var(--line)}
+.now-sym{font:600 58px/1 var(--font-num); letter-spacing:-.02em; color:var(--gold-hi); white-space:nowrap; flex:0 0 auto}
+.now-sym.dim{color:var(--dim)}
+.now-info{display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; flex:1}
+.now-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.now-deg{
+  display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px;
+  font:600 12px var(--font-num); letter-spacing:.06em; color:var(--gold-hi);
+  border:1px solid var(--line-strong); background:rgba(216,183,124,.14); white-space:nowrap;
+}
+.now.empty .now-deg{color:var(--muted); border-color:rgba(255,255,255,.12); background:rgba(255,255,255,.03); letter-spacing:.16em}
+.now-chip{font:600 9px var(--font-num); letter-spacing:.08em; color:var(--muted); border:1px solid rgba(255,255,255,.12); padding:2px 6px; border-radius:6px}
+.now-chip[hidden]{display:none}
+.now-sol{font:600 15px/1.35 var(--font-kr); color:var(--ivory); letter-spacing:.02em; word-break:keep-all; overflow-wrap:anywhere}
+.now.empty .now-sol{font:500 12.5px/1.4 var(--font-kr); color:var(--muted)}
+.now-tag{display:flex}
+.now-tag[hidden]{display:none}
+.now-tag .rel-tag{padding:4px 10px; font-size:10.5px; gap:5px; line-height:1.2}
+.now-tag .rel-tag::before{width:5px; height:5px; flex:0 0 5px}
+
+/* ---------- pad footer (확장 토글 + 기록 마디 힌트) ---------- */
+.pad-note{flex:0 0 auto; font:500 10px/1.4 var(--font-kr); color:var(--dim); text-align:center; letter-spacing:.01em; margin-top:-3px}
+.pad-foot{display:flex; align-items:center; gap:8px; margin-top:auto; flex:0 0 auto}
+.pad-foot .ext-btn{flex:1; margin-top:0; min-width:0; padding:0 8px; overflow:hidden}
+.pad-foot .ext-btn .ext-list{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.pad-hint{flex:0 0 auto; font:500 10px var(--font-kr); color:var(--dim); white-space:nowrap; letter-spacing:.01em}
+
+/* ---------- bottom tab bar ---------- */
+.tabbar{
+  position:sticky; bottom:0; z-index:40; margin:10px -12px 0; flex:0 0 auto;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px;
+  background:linear-gradient(180deg, rgba(8,11,17,.78), rgba(8,11,17,.97) 46%);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+}
+.tab{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  height:54px; padding:0 2px; border-radius:14px; cursor:pointer; user-select:none;
+  background:transparent; border:1px solid transparent; color:var(--muted);
+  font:600 10.5px var(--font-kr); letter-spacing:-.01em; white-space:nowrap;
+  transition:background .15s, color .15s, border-color .15s, transform .08s;
+}
+.tab svg{width:19px; height:19px; display:block}
+.tab:active{transform:scale(.95)}
+.tab.active{
+  color:var(--gold-hi); border-color:var(--line-strong);
+  background:linear-gradient(180deg, rgba(216,183,124,.2), rgba(216,183,124,.05));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.tab:focus-visible{outline:2px solid var(--line-strong); outline-offset:1px}
 
 /* ---------- cards ---------- */
 .card{
@@ -75,15 +146,6 @@ h1{margin:1px 0 0; font:600 19px/1.15 var(--font-num); letter-spacing:.09em; col
 /* ---------- controls ---------- */
 .controls{padding-bottom:12px}
 .ctl-row{display:flex; flex-wrap:wrap; align-items:center; gap:7px; row-gap:8px}
-.keybox{display:flex; align-items:center; gap:7px; margin-right:auto}
-.sel-wrap{position:relative; display:inline-flex}
-#keySelect{
-  appearance:none; -webkit-appearance:none; height:36px; padding:0 26px 0 12px; border-radius:12px; cursor:pointer;
-  font:600 15px var(--font-num); color:var(--gold-hi); letter-spacing:.02em;
-  background:linear-gradient(180deg,#1f2839,#141a26); border:1px solid var(--line-strong); outline:none;
-}
-#keySelect option{background:#141a26; color:#f3ecdf}
-.sel-arrow{position:absolute; right:9px; top:50%; transform:translateY(-52%); pointer-events:none; color:var(--gold); font-size:11px}
 .chip{
   display:inline-flex; align-items:center; justify-content:center; gap:6px; height:34px; padding:0 12px; border-radius:999px; cursor:pointer;
   border:1px solid var(--line); background:rgba(255,255,255,.02); color:var(--muted);
@@ -141,9 +203,9 @@ h1{margin:1px 0 0; font:600 19px/1.15 var(--font-num); letter-spacing:.09em; col
 
 /* ---------- pads ---------- */
 .pads-card{padding-bottom:12px}
-.pad-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.pad-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; flex:1; min-height:0; max-height:460px; grid-auto-rows:minmax(88px,1fr)}
 .pad{
-  position:relative; height:76px; border-radius:16px; cursor:pointer; padding:8px 6px 6px; overflow:hidden;
+  position:relative; min-height:88px; border-radius:18px; cursor:pointer; padding:8px 6px 6px; overflow:hidden;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   background:linear-gradient(155deg,#1c2434 0%,#131824 100%);
   border:1px solid rgba(216,183,124,.22);
@@ -157,15 +219,15 @@ h1{margin:1px 0 0; font:600 19px/1.15 var(--font-num); letter-spacing:.09em; col
   background:linear-gradient(160deg,#f3ddb0 0%,#d8b273 55%,#b58c50 100%);
   border-color:#f7e7c2; box-shadow:0 0 0 2px rgba(241,220,174,.22), 0 10px 24px rgba(216,183,124,.32);
 }
-.pad-deg{position:absolute; top:7px; left:9px; font:600 8.5px var(--font-num); letter-spacing:.08em; color:var(--gold); white-space:nowrap; max-width:78px; overflow:hidden; text-overflow:ellipsis}
-.pad-sym{font:600 21px/1.1 var(--font-num); letter-spacing:-.01em; color:var(--ivory); white-space:nowrap}
+.pad-deg{position:absolute; top:8px; left:10px; font:600 9.5px var(--font-num); letter-spacing:.07em; color:var(--gold); white-space:nowrap; max-width:calc(100% - 46px); overflow:hidden; text-overflow:ellipsis}
+.pad-sym{font:600 27px/1.1 var(--font-num); letter-spacing:-.01em; color:var(--ivory); white-space:nowrap}
 .pad.active .pad-deg{color:#6a4c20}
 .pad.active .pad-sym{color:#1b1308}
-.pad-dots{position:absolute; top:8px; right:8px; display:flex; gap:3px}
-.dot{width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 6px rgba(216,183,124,.85)}
+.pad-dots{position:absolute; top:9px; right:9px; display:flex; gap:3px}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 6px rgba(216,183,124,.85)}
 .pad.active .dot{background:#3d2b10; box-shadow:none}
 .pad-badge{
-  position:absolute; bottom:6px; right:7px; font:600 8.5px var(--font-num); letter-spacing:.02em;
+  position:absolute; bottom:7px; right:8px; font:600 9px var(--font-num); letter-spacing:.02em;
   padding:1.5px 5px; border-radius:999px; color:var(--gold-hi); border:1px solid rgba(216,183,124,.65); background:rgba(216,183,124,.14);
 }
 .pad.active .pad-badge{color:#3d2b10; border-color:rgba(61,43,16,.5); background:rgba(61,43,16,.08)}
@@ -265,7 +327,7 @@ h1{margin:1px 0 0; font:600 19px/1.15 var(--font-num); letter-spacing:.09em; col
 
 /* ---------- toast ---------- */
 .toast{
-  position:fixed; left:50%; bottom:20px; transform:translate(-50%, 18px); opacity:0; pointer-events:none; z-index:60;
+  position:fixed; left:50%; bottom:calc(104px + env(safe-area-inset-bottom, 0px)); transform:translate(-50%, 18px); opacity:0; pointer-events:none; z-index:60;
   padding:10px 16px; border-radius:999px; font:500 12px var(--font-kr); color:var(--ivory); white-space:nowrap; max-width:calc(100vw - 32px); overflow:hidden; text-overflow:ellipsis;
   background:rgba(30,37,52,.96); border:1px solid var(--line-strong); box-shadow:0 10px 30px rgba(0,0,0,.5);
   transition:opacity .2s ease, transform .2s ease;
@@ -273,10 +335,30 @@ h1{margin:1px 0 0; font:600 19px/1.15 var(--font-num); letter-spacing:.09em; col
 .toast.show{opacity:1; transform:translate(-50%, 0)}
 
 @media (max-width:360px){
-  h1{font-size:16px}
-  .pad-sym{font-size:18px}
+  h1{font-size:13px; letter-spacing:.04em}
+  .mark{width:30px; height:30px; flex-basis:30px; font-size:15px}
+  .keybox .lbl{display:none}
+  #keySelect{height:36px; padding:0 21px 0 9px; font-size:14px}
+  .pad-sym{font-size:23px}
+  .now-sym{font-size:44px !important}
+  .now-sol{font-size:13.5px}
+  .tab{font-size:9.5px}
   .slot .ch{font-size:13px}
   .bpm-wrap .lbl{display:none}
+}
+@media (min-width:720px){
+  .app{max-width:620px; padding:0 24px}
+  .top{padding:14px 2px 10px; gap:12px}
+  .eyebrow{display:block}
+  h1{font-size:19px}
+  .sub{display:block}
+  .mark{width:40px; height:40px; flex-basis:40px; font-size:19px; border-radius:12px}
+  .tabbar{margin:10px -24px 0; padding:8px 24px calc(8px + env(safe-area-inset-bottom, 0px))}
+  .pad-sym{font-size:31px}
+  .now{min-height:128px; padding:14px 18px}
+  .now-sym{font-size:64px}
+  .now-sol{font-size:17px}
+  .toast{bottom:calc(112px + env(safe-area-inset-bottom, 0px))}
 }
 </style>
 </head>
@@ -285,10 +367,17 @@ h1{margin:1px 0 0; font:600 19px/1.15 var(--font-num); letter-spacing:.09em; col
   <header class="top">
     <div class="brand">
       <div class="mark" aria-hidden="true">♪</div>
-      <div style="min-width:0">
+      <div class="brand-txt">
         <div class="eyebrow">YEONHO STUDIO · HARMONY LAB</div>
         <h1>HARMONY TOUCHBOX</h1>
         <p class="sub">백병동 화성학 예습·복습 · 작곡 스케치 코드 터치박스</p>
+      </div>
+    </div>
+    <div class="keybox">
+      <span class="lbl">키</span>
+      <div class="sel-wrap">
+        <select id="keySelect" aria-label="기준 키 선택"></select>
+        <span class="sel-arrow" aria-hidden="true">▾</span>
       </div>
     </div>
     <button type="button" id="muteBtn" class="icon-btn" aria-label="음소거" aria-pressed="false" title="소리 켜기 / 끄기">
@@ -297,17 +386,32 @@ h1{margin:1px 0 0; font:600 19px/1.15 var(--font-num); letter-spacing:.09em; col
     </button>
   </header>
 
-  <main class="layout">
-    <section class="col col-left">
+  <main class="panels">
+    <!-- 1 · 패드 (첫 화면) -->
+    <section class="panel active" id="panel-pad" data-panel="pad" role="tabpanel" aria-labelledby="tabBtn-pad">
+      <div class="now empty" id="nowCard" aria-live="polite">
+        <div class="now-sym dim" id="nowSym">—</div>
+        <div class="now-info">
+          <div class="now-top"><span class="now-deg" id="nowDeg">READY</span><span class="now-chip" id="nowChip" hidden>7th</span></div>
+          <div class="now-sol" id="nowSol">패드를 눌러 코드를 골라 보세요</div>
+          <div class="now-tag" id="nowTag" hidden></div>
+        </div>
+      </div>
+      <div id="padGrid" class="pad-grid"></div>
+      <div class="pad-note">패드를 누르면 소리가 나고, 선택한 마디에 기록됩니다</div>
+      <div class="pad-foot">
+        <button type="button" id="extToggle" class="ext-btn" aria-expanded="false">
+          <span class="ext-label">확장 코드</span><span class="ext-list"></span><span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <span class="pad-hint" id="selSlotHint">1번 마디에 기록</span>
+      </div>
+    </section>
+
+    <!-- 2 · 비교·공통음 -->
+    <section class="panel" id="panel-compare" data-panel="compare" role="tabpanel" aria-labelledby="tabBtn-compare" hidden>
       <div class="card controls">
+        <div class="card-head"><span class="card-title">VOICE LEADING · 7th / 전위</span><span class="hint">토글 · 프리셋</span></div>
         <div class="ctl-row">
-          <div class="keybox">
-            <span class="lbl">기준 키</span>
-            <div class="sel-wrap">
-              <select id="keySelect" aria-label="기준 키 선택"></select>
-              <span class="sel-arrow" aria-hidden="true">▾</span>
-            </div>
-          </div>
           <button type="button" id="vlToggle" class="chip toggle on" aria-pressed="true" title="직전 성부 대비 총 이동 반음 합이 최소인 자리바꿈 선택"><i class="led"></i>Voice Leading</button>
           <button type="button" id="commonToggle" class="chip toggle on" aria-pressed="true" title="현재 코드와 겹치는 공통음 표시"><i class="led"></i>공통음 표시</button>
         </div>
@@ -316,19 +420,12 @@ h1{margin:1px 0 0; font:600 19px/1.15 var(--font-num); letter-spacing:.09em; col
           <div class="chips" id="presetChips"></div>
         </div>
       </div>
-
       <div class="card compare" id="compareCard" aria-live="polite"></div>
-
-      <div class="card pads-card">
-        <div class="card-head"><span class="card-title">TOUCH PADS</span><span class="hint">패드를 누르면 선택된 마디에 기록</span></div>
-        <div id="padGrid" class="pad-grid"></div>
-        <button type="button" id="extToggle" class="ext-btn" aria-expanded="false">
-          <span class="ext-label">확장 코드</span><span class="ext-list"></span><span class="chev" aria-hidden="true">▾</span>
-        </button>
-      </div>
+      <div class="tab-note">패드 탭에서 코드를 누른 뒤 여기서 공통음 · 반음 이동(±1)을 확인하세요</div>
     </section>
 
-    <section class="col col-right">
+    <!-- 3 · 건반·4성부 -->
+    <section class="panel" id="panel-monitor" data-panel="monitor" role="tabpanel" aria-labelledby="tabBtn-monitor" hidden>
       <div class="card monitor">
         <div class="card-head"><span class="card-title">MONITOR</span><span id="voicingInfo" class="hint"></span></div>
         <div id="monChord" class="mon-chord"></div>
@@ -337,7 +434,10 @@ h1{margin:1px 0 0; font:600 19px/1.15 var(--font-num); letter-spacing:.09em; col
         <div class="voice-head"><span class="card-title small">4성부 이동 궤적</span><span class="hint">Soprano · Alto · Tenor · Bass</span></div>
         <div id="voiceWrap" class="voice-wrap"></div>
       </div>
+    </section>
 
+    <!-- 4 · 스케치 -->
+    <section class="panel" id="panel-sketch" data-panel="sketch" role="tabpanel" aria-labelledby="tabBtn-sketch" hidden>
       <div class="card sketch">
         <div class="card-head"><span class="card-title">SKETCH · 8마디</span><span class="hint">슬롯을 눌러 고르고, 패드로 수정 · ×로 삭제</span></div>
         <div id="slotGrid" class="slot-grid"></div>
@@ -357,8 +457,28 @@ h1{margin:1px 0 0; font:600 19px/1.15 var(--font-num); letter-spacing:.09em; col
           <button type="button" id="jsonBtn" class="btn">JSON 저장</button>
         </div>
       </div>
+      <div class="tab-note">패드 탭에서 누른 코드가 선택한 마디에 차례로 기록됩니다</div>
     </section>
   </main>
+
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="화면 전환">
+    <button type="button" class="tab active" role="tab" id="tabBtn-pad" data-tab="pad" aria-selected="true" aria-controls="panel-pad" tabindex="0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+      <span>패드</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tabBtn-compare" data-tab="compare" aria-selected="false" aria-controls="panel-compare" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h14"/><path d="M15 5.5l3 3-3 3"/><path d="M20 15.5H6"/><path d="M9 12.5l-3 3 3 3"/></svg>
+      <span>비교·공통음</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tabBtn-monitor" data-tab="monitor" aria-selected="false" aria-controls="panel-monitor" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M8 6v6M12 6v6M16 6v6"/></svg>
+      <span>건반·4성부</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tabBtn-sketch" data-tab="sketch" aria-selected="false" aria-controls="panel-sketch" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="6" rx="1.6"/><rect x="13.5" y="4.5" width="7" height="6" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="6" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="6" rx="1.6"/></svg>
+      <span>스케치</span>
+    </button>
+  </nav>
   <div id="toast" class="toast" role="status"></div>
 </div>
 
@@ -713,7 +833,8 @@ var state = {
   bpm: 96,
   playing: false,
   playingSlot: -1,
-  muted: false
+  muted: false,
+  tab: 'pad'
 };
 var playSeq = [], playPos = 0, barTimer = null;
 
@@ -728,6 +849,8 @@ var keyboardWrap = $('keyboardWrap'), voiceWrap = $('voiceWrap');
 var slotGrid = $('slotGrid'), playBtn = $('playBtn'), bpmRange = $('bpmRange'), bpmVal = $('bpmVal');
 var bpmMinus = $('bpmMinus'), bpmPlus = $('bpmPlus'), progressLine = $('progressLine');
 var copyBtn = $('copyBtn'), jsonBtn = $('jsonBtn'), muteBtn = $('muteBtn'), toastEl = $('toast');
+var tabbar = $('tabbar'), nowCard = $('nowCard'), nowSym = $('nowSym'), nowDeg = $('nowDeg');
+var nowChip = $('nowChip'), nowSol = $('nowSol'), nowTag = $('nowTag'), selSlotHint = $('selSlotHint');
 
 var toastTimer = null;
 function showToast(msg){
@@ -876,6 +999,41 @@ function renderPads(){
   extToggle.querySelector('.ext-label').textContent = state.expanded ? '확장 코드 접기' : '확장 코드';
   extToggle.classList.toggle('open', state.expanded);
   extToggle.setAttribute('aria-expanded', String(state.expanded));
+}
+
+/* ============================================================
+   RENDER — NOW BANNER (pad tab: 현재 코드 · 도수 · 계이름 · 태그)
+   ============================================================ */
+var NOW_SIZES = { 1:'62px', 2:'60px', 3:'54px', 4:'46px', 5:'40px' };
+function renderNow(){
+  var cur = state.current;
+  if (!cur){
+    nowCard.classList.add('empty');
+    nowSym.textContent = '—';
+    nowSym.classList.add('dim');
+    nowSym.style.fontSize = '';
+    nowDeg.textContent = 'READY';
+    nowChip.hidden = true;
+    nowSol.textContent = '패드를 눌러 코드를 골라 보세요';
+    nowTag.hidden = true;
+    nowTag.innerHTML = '';
+  } else {
+    nowCard.classList.remove('empty');
+    nowSym.classList.remove('dim');
+    nowSym.style.fontSize = NOW_SIZES[cur.symbol.length] || '34px';
+    nowSym.textContent = cur.symbol;
+    nowDeg.textContent = cur.func;
+    nowChip.hidden = !cur.seventh;
+    nowSol.textContent = cur.tones.map(function(t){ return t.sol; }).join(' · ');
+    if (state.transition.tag){
+      nowTag.hidden = false;
+      nowTag.innerHTML = '<span class="rel-tag" role="status">종지 아님(텐션 해제)</span>';
+    } else {
+      nowTag.hidden = true;
+      nowTag.innerHTML = '';
+    }
+  }
+  selSlotHint.textContent = (state.selectedSlot + 1) + '번 마디에 기록';
 }
 
 /* ============================================================
@@ -1067,6 +1225,7 @@ function renderSlots(){
     return '<div class="' + cls + '" data-slot="' + i + '" role="button" tabindex="0" aria-label="' + (i+1) + '번 마디' + (s ? ': ' + ch : ' 비어 있음') + '">'
       + '<span class="num">' + (i+1) + '</span><span class="ch">' + (ch || '·') + '</span>' + del + '</div>';
   }).join('');
+  selSlotHint.textContent = (state.selectedSlot + 1) + '번 마디에 기록';
 }
 
 function renderTransport(){
@@ -1099,6 +1258,7 @@ function renderAll(){
   renderControls();
   renderPresets();
   renderPads();
+  renderNow();
   renderCompare();
   renderMonitor();
   renderSlots();
@@ -1324,7 +1484,7 @@ function buildExportJson(){
   var key = KEYS[state.keyIdx];
   return {
     app: 'harmony-touchbox',
-    version: '1.0.0',
+    version: '1.1.0',
     title: 'Harmony Touchbox Sketch',
     key: key.name,
     bpm: state.bpm,
@@ -1373,10 +1533,55 @@ copyBtn.addEventListener('click', copyProgression);
 jsonBtn.addEventListener('click', saveJson);
 
 /* ============================================================
+   TABS — 한 번에 하나씩만 펼치기 (상태는 탭과 무관하게 하나)
+   ============================================================ */
+var TABS = ['pad', 'compare', 'monitor', 'sketch'];
+function setTab(id){
+  if (TABS.indexOf(id) < 0) return;
+  state.tab = id;
+  for (var i=0;i<TABS.length;i++){
+    var on = TABS[i] === id;
+    var btn = $('tabBtn-' + TABS[i]);
+    var pan = $('panel-' + TABS[i]);
+    if (btn){
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', String(on));
+      btn.tabIndex = on ? 0 : -1;
+    }
+    if (pan){
+      pan.classList.toggle('active', on);
+      pan.hidden = !on;
+    }
+  }
+  if (id === 'compare'){ renderControls(); renderPresets(); renderCompare(); }
+  else if (id === 'monitor'){ renderMonitor(); }
+  else if (id === 'sketch'){ renderSlots(); renderTransport(); renderBpm(); renderProgress(); }
+  else { renderPads(); renderNow(); }
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+tabbar.addEventListener('click', function(e){
+  var btn = e.target.closest('button[data-tab]');
+  if (!btn) return;
+  setTab(btn.dataset.tab);
+});
+
+tabbar.addEventListener('keydown', function(e){
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  var idx = TABS.indexOf(state.tab);
+  if (idx < 0) return;
+  e.preventDefault();
+  var next = TABS[(idx + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
+  setTab(next);
+  var nb = $('tabBtn-' + next);
+  if (nb) nb.focus();
+});
+
+/* ============================================================
    DEBUG API (used by QA)
    ============================================================ */
 window.HarmonyTouchbox = {
-  version: '1.0.0',
+  version: '1.1.0',
   getState: function(){
     return {
       key: KEYS[state.keyIdx].name, keyIdx: state.keyIdx,
@@ -1390,7 +1595,8 @@ window.HarmonyTouchbox = {
       slots: state.slots.map(function(s){ return s ? s.chord.symbol : null; }),
       lastCopyOk: state.lastCopyOk === undefined ? null : state.lastCopyOk,
       audioState: actx ? actx.state : 'none',
-      muted: state.muted
+      muted: state.muted,
+      tab: state.tab
     };
   },
   getPadSymbols: function(){
@@ -1418,7 +1624,8 @@ window.HarmonyTouchbox = {
       out[d.id] = m;
     });
     return out;
-  }
+  },
+  setTab: function(id){ setTab(id); }
 };
 
 /* ============================================================
@@ -1426,6 +1633,7 @@ window.HarmonyTouchbox = {
    ============================================================ */
 buildKeySelect();
 renderAll();
+setTab(state.tab);
 })();
 </script>
 </body>
