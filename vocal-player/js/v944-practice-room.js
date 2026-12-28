@@ -25,9 +25,21 @@
        ③ 소파 3종 크기 확대 + 오른쪽 벽 밀착 (shop_items.json 좌표)
    · v9.44c (2026-12-29) 소파 3종 오른쪽 벽 밀착 보정 — sofa_1~3 x 0.5333→0.5778 (+48px · 624px), y·w·h 유지 (오른쪽 팔걸이·러그가 오른쪽 벽 라인에 바짝)
    · v9.44d (2026-12-29) 소파 슬롯(sofa_1~3) 완전 제외 — 10슬롯 30개 · 기존 저장의 sofa 보유/장착 값은 무시·정리 · shop_items.json ?v=944d
+   · v9.44e (2026-12-29) 「내 연습실 꾸미기」 완성 전까지 일반 학생 화면에서 숨김 —
+        PRACTICE_ROOM_HIDDEN = true 하나로 제어. 일반 접속은 진입 버튼·첫 화면 자동 오픈·프로필 대체 진입 없음(기존 홈).
+        URL ?unlock=all 로 들어온 경우와 같은 세션에서만 열림(테스트 모드 · 30개 전부 열림 유지).
+        localStorage 에 남은 예전 ys_practice_room_owner=1 만으로는 열리지 않는다. false 로 바꾸면 v9.44d 처럼 바로 다시 켜짐.
+        코드·이미지·shop_items.json(10슬롯 30개)·localStorage 포인트/보유/장착 값은 전부 그대로 보존.
    ========================================================================= */
 (function () {
   'use strict';
+
+  /* ── v9.44e — 「내 연습실 꾸미기」 일반 학생 화면 숨김 플래그 (단일 스위치) ──
+     true  : 일반 접속에서는 연습실 진입 버튼 · 첫 화면 자동 오픈 · 프로필 대체 진입을 모두 숨기고
+             기존 연호 스튜디오 홈(+ 캐릭터 키우기 진입점)으로 바로 뜬다.
+             연습실은 URL 에 ?unlock=all 로 들어온 경우(그리고 그 같은 세션)에만 열린다.
+     false : v9.44d 처럼 첫 화면이 바로 연습실로 열리고 홈 버튼도 다시 보인다. */
+  const PRACTICE_ROOM_HIDDEN = true;
 
   /* ── 캐릭터 키우기 숨김 플래그 (기본 숨김, '0' 이면 복원) ───────────── */
   const CHARACTER_GROWTH_HIDDEN = localStorage.getItem('ys_character_growth_hidden') !== '0';
@@ -35,9 +47,10 @@
 
   var STORE_KEY = 'ys_practice_room_v1';
   var OWNER_KEY = 'ys_practice_room_owner';   /* 정현호 님 테스트 모드(전 아이템 열림) — 이 기기 localStorage 에만 */
+  var SESSION_UNLOCK_KEY = 'ys_practice_room_unlock_session';   /* v9.44e — ?unlock=all 로 들어온 «같은 세션» 표시 (sessionStorage) */
   var ROOM_DIR = 'practice-room/';
   var ASSET_V = 'v=944a';
-  var DATA_V = 'v=944d';                       /* shop_items.json 전용 (v9.44d 소파 슬롯 제외) */
+  var DATA_V = 'v=944e';                       /* shop_items.json 전용 (v9.44e 숨김 플래그 · 데이터 내용은 v9.44d 그대로) */
   var WELCOME_POINTS = 500;
   var SLOT_IDS = ['mic', 'keyboard', 'guitar', 'lp_wall', 'floor', 'carpet', 'plant', 'speaker', 'turntable', 'lamp'];   /* v9.44d — sofa 슬롯 제외(10곳) */
   var AXES = ['pitch', 'chord', 'rhythm', 'voice', 'world'];
@@ -55,6 +68,8 @@
   var renderedOnce = false;
   var ownerMode = false;
   var ownerOffArmedAt = 0;
+  var accessAllowed = true;                    /* v9.44e — 이번 로드에서 연습실 접근 허용 여부 */
+  var hiddenSuppressed = false;                /* v9.44e — PRACTICE_ROOM_HIDDEN && !accessAllowed (일반 숨김 상태) */
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
@@ -85,8 +100,16 @@
   function applyOwnerQuery() {
     var r = readOwnerQuery();
     if (!r) return;
-    try { if (r.on) localStorage.setItem(OWNER_KEY, '1'); else localStorage.removeItem(OWNER_KEY); } catch (e) { /* noop */ }
-    /* 주소창의 테스트 쿼리는 지워 다음에도 localStorage 플래그로만 동작하게 (?go= 같은 다른 값은 유지) */
+    try {
+      if (r.on) {
+        localStorage.setItem(OWNER_KEY, '1');
+        sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');   /* v9.44e — 같은 세션에서만 열림 유지 */
+      } else {
+        localStorage.removeItem(OWNER_KEY);
+        sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+      }
+    } catch (e) { /* noop */ }
+    /* 주소창의 테스트 쿼리는 지워 (?go= 같은 다른 값은 유지) — v9.44e: 다시 열어도 '같은 세션' 표시로만 이어진다 */
     try {
       if (window.history && history.replaceState) {
         var q = new URLSearchParams(location.search);
@@ -96,6 +119,18 @@
       }
     } catch (e2) { /* noop */ }
   }
+  /* v9.44e — ?unlock=all 로 방금 들어온 같은 세션인지 (sessionStorage · 탭/브라우저를 닫으면 사라짐) */
+  function readSessionUnlock() {
+    try { return sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1'; } catch (e) { return false; }
+  }
+  function clearSessionUnlock() {
+    try { sessionStorage.removeItem(SESSION_UNLOCK_KEY); } catch (e) { /* noop */ }
+  }
+  function computeAccessAllowed() {
+    if (!PRACTICE_ROOM_HIDDEN) return true;   /* 플래그 false — 예전처럼 항상 열림 */
+    return readSessionUnlock();                /* 플래그 true — ?unlock=all 로 들어온 같은 세션만 */
+  }
+  function roomBlocked() { return PRACTICE_ROOM_HIDDEN && !accessAllowed; }
   function isOwned(id) { return ownerMode || state.owned.indexOf(id) >= 0; }
   /* 테스트로 끼워 본 아이템 중 실제로 보유하지 않은 것은 그 자리 기본(T1)으로 되돌린다 */
   function sanitizeEquipped() {
@@ -115,9 +150,28 @@
     ownerMode = on;
     ownerOffArmedAt = 0;
     try { if (on) localStorage.setItem(OWNER_KEY, '1'); else localStorage.removeItem(OWNER_KEY); } catch (e) { /* noop */ }
+    if (PRACTICE_ROOM_HIDDEN) {
+      /* v9.44e — 숨김 플래그가 켜져 있을 때는 «같은 세션 표시»도 함께 켜고 끈다 */
+      if (on) { try { sessionStorage.setItem(SESSION_UNLOCK_KEY, '1'); } catch (e) { /* noop */ } } else { clearSessionUnlock(); }
+      accessAllowed = on;
+    }
     ensureState();
     if (!on) sanitizeEquipped();
     if (dom) { renderHeader(); renderRoom(); renderChips(); renderCards(); }
+    if (!on && PRACTICE_ROOM_HIDDEN) {
+      /* 테스트 모드를 끄면 일반 숨김 화면으로 복귀 (연습실 닫기 · 홈 버튼 제거 · 캐릭터 키우기 진입점 복원) */
+      try { close(); } catch (e1) { /* noop */ }
+      try { document.documentElement.classList.remove('ys-char-hidden'); } catch (e2) { /* noop */ }
+      var hb = document.getElementById('hmRoomBtn');
+      if (hb && hb.parentNode) hb.parentNode.removeChild(hb);
+      try {
+        if (window.YHProfile && window.YHProfile.__yhRoomRedirect && window.YHProfile.__origOpen) {
+          window.YHProfile.open = window.YHProfile.__origOpen;
+          window.YHProfile.__yhRoomRedirect = false;
+        }
+      } catch (e3) { /* noop */ }
+      showToast('테스트 모드를 껐어요 · 일반 화면으로 돌아갔어요', true);
+    }
   }
   function onOwnerTap() {
     if (!ownerMode) return;
@@ -132,6 +186,7 @@
   }
   /* 앱 첫 화면 = 「내 연습실 꾸미기」 — ?go=player · ?go=rap 같은 직행 링크만 예외 */
   function autoOpenFirstScreen() {
+    if (roomBlocked()) return;                 /* v9.44e — 일반 접속에서는 첫 화면 자동 오픈 없음 */
     try {
       var go = '';
       try { go = String(new URLSearchParams(location.search).get('go') || '').toLowerCase(); } catch (e0) { go = ''; }
@@ -502,6 +557,7 @@
      홈 무대 — 「🛋️ 내 연습실 꾸미기」 버튼 (캐릭터 키우기 버튼 자리)
      ===================================================================== */
   function injectEntryButton() {
+    if (roomBlocked()) return false;           /* v9.44e — 일반 접속에서는 진입 버튼 자체를 만들지 않는다 */
     if (document.getElementById('hmRoomBtn')) return true;
     var prof = document.getElementById('hmProfBtn');
     if (!prof || !prof.parentNode) return false;
@@ -860,6 +916,7 @@
      열기 · 닫기
      ===================================================================== */
   function open() {
+    if (roomBlocked()) return false;           /* v9.44e — 일반 접속(세션 잠금)에서는 어떤 경로로도 열지 않는다 */
     buildDom();
     if (!dom) return;
     ensureState();
@@ -893,7 +950,18 @@
      ===================================================================== */
   function boot() {
     applyOwnerQuery();
-    ownerMode = readOwnerMode();
+    accessAllowed = computeAccessAllowed();
+    hiddenSuppressed = PRACTICE_ROOM_HIDDEN && !accessAllowed;
+    /* v9.44e — 플래그 true: localStorage ys_practice_room_owner=1 이 남아 있어도 «같은 세션 ?unlock=all» 이 아니면 열지 않는다.
+       플래그 false: 예전(v9.44d)처럼 localStorage 값으로 테스트 모드를 유지한다. */
+    ownerMode = PRACTICE_ROOM_HIDDEN ? accessAllowed : readOwnerMode();
+    if (hiddenSuppressed) {
+      /* 일반 학생 화면 — 연습실 모듈은 아무것도 하지 않는다 (코드·이미지·localStorage 값 전부 보존, 첫 화면 = 기존 홈) */
+      try { document.documentElement.classList.remove('ys-char-hidden'); } catch (e0) { /* noop */ }
+      var staleBtn = document.getElementById('hmRoomBtn');
+      if (staleBtn && staleBtn.parentNode) staleBtn.parentNode.removeChild(staleBtn);
+      return;
+    }
     try { document.documentElement.classList.toggle('ys-char-hidden', !!CHARACTER_GROWTH_HIDDEN); } catch (e) { /* noop */ }
     ensureState();
     if (!ownerMode) sanitizeEquipped();
@@ -908,13 +976,14 @@
     /* lite 상태를 바로 써 두어 첫 입장 보너스가 저장되게 · v9.44d: 예전 sofa 보유/장착 잔재도 이때 정리 저장 */
     saveState();
     evaluateDaily();
-    /* v9.44b — 앱을 열면 첫 화면이 바로 「내 연습실 꾸미기」 (YHNav 가드가 자리 잡은 뒤에) */
+    /* v9.44b — 앱을 열면 첫 화면이 바로 「내 연습실 꾸미기」 (YHNav 가드가 자리 잡은 뒤에) · v9.44e: 숨김 중에는 autoOpenFirstScreen 가드로 막힌다 */
     setTimeout(autoOpenFirstScreen, 40);
   }
 
   function addRoomPointsPublic(points, ruleId) { return addRoomPoints(points, ruleId); }
 
   window.addRoomPoints = addRoomPointsPublic;
+  try { window.PRACTICE_ROOM_HIDDEN = PRACTICE_ROOM_HIDDEN; } catch (e) { /* noop */ }
   window.YHPracticeRoom = {
     open: open,
     close: close,
@@ -927,6 +996,10 @@
     CHARACTER_GROWTH_HIDDEN: CHARACTER_GROWTH_HIDDEN,
     rules: RULE_LIMITS,
     OWNER_KEY: OWNER_KEY,
+    SESSION_UNLOCK_KEY: SESSION_UNLOCK_KEY,
+    HIDDEN: PRACTICE_ROOM_HIDDEN,
+    isAllowed: function () { return accessAllowed; },
+    isHiddenNow: function () { return hiddenSuppressed; },
     isOwnerMode: function () { return ownerMode; },
     setOwnerMode: setOwnerMode
   };
