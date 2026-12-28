@@ -316,7 +316,7 @@
       '</header>' +
       '<div class="v937-dots" id="v937Dots" aria-hidden="true"></div>' +
       '<div class="v937-body" id="v937Body"></div>' +
-      '<div class="v937-foot">VOICE ART · YH STUDIO<small>보이스 아트 연호 스튜디오</small></div>' +
+      '<div class="v937-foot">VOICE ART · YEONHO STUDIO<small>보이스 아트 연호 스튜디오</small></div>' +
       '</div>';
     doc.body.appendChild(ROOT);
     BODY = $('#v937Body', ROOT); COUNT = $('#v937Count', ROOT); DOTS = $('#v937Dots', ROOT);

@@ -1,12 +1,12 @@
 /* =========================================================================
    연호 스튜디오 v9.44 — 🛋️ 내 연습실 꾸미기 (독립 모듈)
    -------------------------------------------------------------------------
-   · 다크·골드 연습실(1080×1920 베이스) 위에 고정 자리 11곳 × 3단계
+   · 다크·골드 연습실(1080×1920 베이스) 위에 고정 자리 10곳 × 3단계
      (기본 0P · 스튜디오 · 시그니처) 아이템을 갈아 끼우는 샵.
    · 저장: localStorage 'ys_practice_room_v1'
        { v:1, points:500, owned:[...], equipped:{mic:'mic_1', ...}, sound:true,
          selectedSlot:'mic', firstVisitAt, earned:{'YYYY-MM-DD':{rule:n}}, log:[...] }
-   · 첫 입장 축하 보너스 500P (기본 지급 T1 11곳 0P)
+   · 첫 입장 축하 보너스 500P (기본 지급 T1 10곳 0P)
    · 포인트 적립
        - 일일 연습 완료  +15P (하루 1회)   ← 'yh:daily-home' 이벤트 + yhDailyV9
        - 7일 연속 출석    +50P (7일마다)   ← yhDailyV9 연속일
@@ -20,10 +20,11 @@
        ① 앱을 열면 «첫 화면»이 바로 이 연습실 꾸미기 (?go=player · ?go=rap 직행 링크는 그 화면 그대로)
        ② 정현호 님 테스트용 전 아이템 열림 — 주소에 ?unlock=all (별칭 ?test=all · ?owner=1)
           한 번 열면 이 기기 localStorage 'ys_practice_room_owner' = '1' 로 유지되고 일반 학생 화면과 분리된다.
-          테스트 중에는 11슬롯 33개를 전부 무료로 장착할 수 있고, 실제 포인트·보유 목록(state)은 건드리지 않는다.
+          테스트 중에는 10슬롯 30개를 전부 무료로 장착할 수 있고, 실제 포인트·보유 목록(state)은 건드리지 않는다.
           끄기: 헤더 🧪 버튼 두 번 탭 (또는 ?unlock=off)
        ③ 소파 3종 크기 확대 + 오른쪽 벽 밀착 (shop_items.json 좌표)
    · v9.44c (2026-12-29) 소파 3종 오른쪽 벽 밀착 보정 — sofa_1~3 x 0.5333→0.5778 (+48px · 624px), y·w·h 유지 (오른쪽 팔걸이·러그가 오른쪽 벽 라인에 바짝)
+   · v9.44d (2026-12-29) 소파 슬롯(sofa_1~3) 완전 제외 — 10슬롯 30개 · 기존 저장의 sofa 보유/장착 값은 무시·정리 · shop_items.json ?v=944d
    ========================================================================= */
 (function () {
   'use strict';
@@ -36,9 +37,9 @@
   var OWNER_KEY = 'ys_practice_room_owner';   /* 정현호 님 테스트 모드(전 아이템 열림) — 이 기기 localStorage 에만 */
   var ROOM_DIR = 'practice-room/';
   var ASSET_V = 'v=944a';
-  var DATA_V = 'v=944c';                       /* shop_items.json 전용 (v9.44c 소파 좌표 갱신) */
+  var DATA_V = 'v=944d';                       /* shop_items.json 전용 (v9.44d 소파 슬롯 제외) */
   var WELCOME_POINTS = 500;
-  var SLOT_IDS = ['mic', 'keyboard', 'guitar', 'sofa', 'lp_wall', 'floor', 'carpet', 'plant', 'speaker', 'turntable', 'lamp'];
+  var SLOT_IDS = ['mic', 'keyboard', 'guitar', 'lp_wall', 'floor', 'carpet', 'plant', 'speaker', 'turntable', 'lamp'];   /* v9.44d — sofa 슬롯 제외(10곳) */
   var AXES = ['pitch', 'chord', 'rhythm', 'voice', 'world'];
   /* ruleId → 하루에 받을 수 있는 횟수 (없으면 제한 없음) */
   var RULE_LIMITS = { firstVisit: 1, dailyPractice: 1, rhythmOrVocal: 3, streak7: 1 };
@@ -58,6 +59,7 @@
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function uniq(arr) { var seen = {}; return arr.filter(function (x) { if (!x || seen[x]) return false; seen[x] = 1; return true; }); }
+  function totalItems() { return (PACK && PACK.items && PACK.items.length) || 30; }
 
   /* =====================================================================
      정현호 님 테스트 모드 — 전 아이템 열림 (?unlock=all)
@@ -122,7 +124,7 @@
     var now = Date.now();
     if (now - ownerOffArmedAt > 2400) {
       ownerOffArmedAt = now;
-      showToast('🧪 테스트 모드 (전 33개 열림) · 한 번 더 누르면 해제', true);
+      showToast('🧪 테스트 모드 (전 ' + totalItems() + '개 열림) · 한 번 더 누르면 해제', true);
       return;
     }
     setOwnerMode(false);
@@ -224,7 +226,7 @@
         var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1500 + Math.random() * 500; bp.Q.value = 1.6;
         var g = envGain(t, 0.085, 0.003, 0.045);
         ns.connect(bp); bp.connect(g); g.connect(master);
-        var f = { sofa: 260, carpet: 200, plant: 240, lamp: 380, lp_wall: 420, floor: 170 }[slot] || 300;
+        var f = { carpet: 200, plant: 240, lamp: 380, lp_wall: 420, floor: 170 }[slot] || 300;
         softSine(f, t, 0.05, 0.09, 'sine');
       },
       guitar: function () {
@@ -329,7 +331,11 @@
       stateWasFresh = false;
       if (typeof s.points === 'number' && isFinite(s.points)) st.points = Math.max(0, Math.round(s.points));
       if (Array.isArray(s.owned)) {
-        st.owned = uniq(T1.concat(SLOT_IDS.map(function (x) { return x + '_1'; }), s.owned)).filter(function (id) { return /^[a-z_]+_[123]$/.test(String(id)); });
+        /* v9.44d — 지금 있는 슬롯(SLOT_IDS)의 아이템만 남긴다. 예전 저장의 sofa_1~3 등 빠진 슬롯 값은 조용히 버린다 */
+        st.owned = uniq(T1.concat(SLOT_IDS.map(function (x) { return x + '_1'; }), s.owned)).filter(function (id) {
+          var m = /^(.+)_([123])$/.exec(String(id));
+          return !!m && SLOT_IDS.indexOf(m[1]) >= 0;
+        });
       }
       if (s.equipped && typeof s.equipped === 'object') {
         st.equipped = {};                      /* 저장값이 기준 — 빠진 자리는 ‘해제(빈 자리)’ */
@@ -504,7 +510,7 @@
     b.id = 'hmRoomBtn';
     b.className = 'hm-prof';
     b.setAttribute('aria-label', '내 연습실 꾸미기 열기');
-    b.title = '내 연습실 꾸미기 — 11곳 교체 꾸미기';
+    b.title = '내 연습실 꾸미기 — 10곳 교체 꾸미기';
     b.textContent = '🛋️ 내 연습실 꾸미기';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(); });
     prof.parentNode.insertBefore(b, prof.nextSibling);
@@ -543,7 +549,7 @@
             '<div class="pr-loading" id="prLoading"><span class="pr-spin" aria-hidden="true"></span><span id="prLoadingTx">연습실 불러오는 중…</span></div>' +
           '</div>' +
         '</div>' +
-        '<div id="prSlots" class="pr-slots" role="tablist" aria-label="꾸밀 자리 11곳"></div>' +
+        '<div id="prSlots" class="pr-slots" role="tablist" aria-label="꾸밀 자리 10곳"></div>' +
         '<section class="pr-shop" aria-label="교체 아이템 샵">' +
           '<div class="pr-shophead"><h2 id="prShopTitle">🎤 마이크 · 교체 아이템</h2><p id="prShopHint">탭 한 번 장착 · 장착 중 다시 탭하면 해제</p></div>' +
           '<div id="prCards" class="pr-cards"></div>' +
@@ -761,7 +767,7 @@
     if (!sl) return;
     var items = (PACK.items || []).filter(function (i) { return i.slot === sl.id; }).sort(function (a, b) { return a.tier - b.tier; });
     dom.shopTitle.textContent = sl.icon + ' ' + sl.label + ' · 교체 아이템';
-    if (dom.shopHint) dom.shopHint.textContent = ownerMode ? '🧪 테스트 모드 · 33개 전부 열림' : '탭 한 번 장착 · 장착 중 다시 탭하면 해제';
+    if (dom.shopHint) dom.shopHint.textContent = ownerMode ? '🧪 테스트 모드 · ' + totalItems() + '개 전부 열림' : '탭 한 번 장착 · 장착 중 다시 탭하면 해제';
     dom.cards.innerHTML = '';
     items.forEach(function (it) {
       var owned = isOwned(it.id);
@@ -899,8 +905,8 @@
       document.addEventListener('visibilitychange', function () { if (!document.hidden) { evaluateDaily(); wrapGrooveHook(); } });
       window.addEventListener('focus', function () { evaluateDaily(); });
     } catch (e2) { /* noop */ }
-    /* lite 상태를 바로 써 두어 첫 입장 보너스가 저장되게 */
-    if (stateWasFresh) saveState();
+    /* lite 상태를 바로 써 두어 첫 입장 보너스가 저장되게 · v9.44d: 예전 sofa 보유/장착 잔재도 이때 정리 저장 */
+    saveState();
     evaluateDaily();
     /* v9.44b — 앱을 열면 첫 화면이 바로 「내 연습실 꾸미기」 (YHNav 가드가 자리 잡은 뒤에) */
     setTimeout(autoOpenFirstScreen, 40);
