@@ -585,7 +585,7 @@ body {
   .ep-badge { font-size: 23px; padding: 7px 14px 8px; }
   .btn { font-size: 15.5px; min-height: 56px; }
   .btn-outline { font-size: 14.5px; }
-  .tab { font-size: 14px; }
+  .tab { font-size: 12.5px; }
   .ch-big-num { font-size: 29px; }
   .ch-cta { font-size: 13px; }
 }
@@ -615,15 +615,15 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   min-height: 46px;
-  padding: 8px 8px;
+  padding: 8px 4px;
   border: 0;
   border-radius: 14px;
   background: transparent;
   color: #b8c4de;
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -1193,4 +1193,174 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .tab, .ch-go, .ch-cta, .chip { transition: none; }
   .ch-cta:active { transform: none; }
+}
+
+/* ═════════════════════════════════════════════
+   블로그 탭 (v3 추가)
+   ═════════════════════════════════════════════ */
+
+.blog-status {
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ivory);
+  word-break: keep-all;
+}
+
+/* ── 최신 초안 카드 ─────────────────────────── */
+.blog-cat-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 8px;
+}
+
+.blog-cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #1a1303;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold));
+  box-shadow: 0 4px 12px rgba(245, 185, 66, 0.22);
+  white-space: nowrap;
+}
+
+.blog-cat.is-review {
+  color: #04261c;
+  background: linear-gradient(135deg, #5cf5cf, var(--mint));
+  box-shadow: 0 4px 12px rgba(52, 234, 184, 0.22);
+}
+
+.blog-title {
+  margin: 0;
+  font-size: 18.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+  word-break: keep-all;
+}
+
+.blog-title:empty { display: none; }
+
+.blog-body {
+  max-height: 236px;
+  color: #dbe2f1;
+}
+
+.blog-copy-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.blog-copy-row .btn { margin-top: 0; }
+
+.btn-blog-copy {
+  min-height: 58px;
+  padding: 10px 6px;
+  font-size: 16px;
+}
+
+.btn-blog-all {
+  margin-top: 10px;
+  font-size: 16.5px;
+}
+
+/* ── 초안 없음 (빈 상태) ─────────────────────── */
+.blog-empty { text-align: center; }
+
+.blog-empty-ico {
+  width: 56px;
+  height: 56px;
+  margin: 2px auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  font-size: 28px;
+  line-height: 1;
+  background: rgba(245, 185, 66, 0.10);
+  border: 1px dashed rgba(245, 185, 66, 0.42);
+}
+
+.blog-empty h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+}
+
+.blog-empty-msg {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #c7d1e6;
+  word-break: keep-all;
+}
+
+.blog-empty-msg strong {
+  color: var(--gold-2);
+  font-weight: 800;
+}
+
+.blog-plan {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  text-align: left;
+}
+
+.blog-plan li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.blog-plan li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+
+.blog-plan-cat {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.blog-plan-cat.is-review { color: var(--mint); }
+
+.blog-plan-when {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #cdd6ea;
+  white-space: nowrap;
+}
+
+.blog-empty-sub {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.blog-head .today-foot { align-items: flex-start; }
+
+.blog-head .today-foot .pulse-dot { margin-top: 4px; }
+
+@media (max-width: 380px) {
+  .tab { font-size: 13px; }
+  .btn-blog-copy { font-size: 15px; }
 }
