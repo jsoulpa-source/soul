@@ -1,5 +1,6 @@
 /* 연호 업로드 런처 — app.js
-   data.json 의 최신 편수 정보를 읽어 화면·버튼·복사 멘트를 한 번에 갱신한다. */
+   data.json 의 최신 편수 정보를 읽어 화면·버튼·복사 멘트를 한 번에 갱신하고,
+   data.json 의 stats(채널 성과)로 [📊 채널 성과] 탭을 그린다. */
 (function () {
   'use strict';
 
@@ -27,11 +28,49 @@
     goNaver: $('goNaver'),
     goNaverProfile: $('goNaverProfile'),
     karrotHint: $('karrotHint'),
-    toast: $('toast')
+    toast: $('toast'),
+
+    /* 탭 */
+    tabToday: $('tabToday'),
+    tabStats: $('tabStats'),
+    viewToday: $('viewToday'),
+    viewStats: $('viewStats'),
+    goStats: $('goStats'),
+
+    /* 오늘 업로드 탭 · 채널 바로가기 */
+    scYoutube: $('scYoutube'),
+    scInstagram: $('scInstagram'),
+    scTiktok: $('scTiktok'),
+    scDaangn: $('scDaangn'),
+    scNaver: $('scNaver'),
+
+    /* 채널 성과 탭 */
+    statsDate: $('statsDate'),
+    statsTime: $('statsTime'),
+    statsSub: $('statsSub'),
+    statsError: $('statsError'),
+    statsErrorText: $('statsErrorText'),
+    statsRetryBtn: $('statsRetryBtn'),
+    summarySub: $('summarySub'),
+    sumTodayRange: $('sumTodayRange'),
+    sumToday: $('sumToday'),
+    sumRange: $('sumRange'),
+    sumWeek: $('sumWeek'),
+    weekBars: $('weekBars'),
+    weekHint: $('weekHint'),
+    channelList: $('channelList'),
+    statsNote: $('statsNote')
   };
 
-  var state = { data: null, loading: false };
+  var state = { data: null, loading: false, tab: 'today' };
   var toastTimer = null;
+
+  var STATS_ORDER = ['youtube', 'instagram', 'tiktok', 'daangn', 'naver_clip'];
+  var AUTO_KEYS = ['youtube', 'instagram', 'tiktok', 'daangn'];
+  var SHORTCUT_MAP = {
+    youtube: 'scYoutube', instagram: 'scInstagram', tiktok: 'scTiktok',
+    daangn: 'scDaangn', naver_clip: 'scNaver'
+  };
 
   /* ── 날짜 (한국 시간 고정) ─────────────────── */
   function formatToday() {
@@ -63,6 +102,26 @@
       function pad2(v) { return (v || '').replace(/[^0-9]/g, '').padStart(2, '0'); }
       return map.month.replace(/[^0-9]/g, '') + '.' + map.day.replace(/[^0-9]/g, '') +
         ' ' + pad2(map.hour) + ':' + pad2(map.minute);
+    } catch (e2) {
+      return '';
+    }
+  }
+
+  /* "2026-12-28 14:30" 형태 (한국 시간) */
+  function formatStamp(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    try {
+      var parts = new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).formatToParts(d);
+      var map = {};
+      parts.forEach(function (p) { map[p.type] = p.value; });
+      function digits(v) { return (v || '').replace(/[^0-9]/g, ''); }
+      return digits(map.year) + '-' + digits(map.month).padStart(2, '0') + '-' + digits(map.day).padStart(2, '0') +
+        ' ' + digits(map.hour).padStart(2, '0') + ':' + digits(map.minute).padStart(2, '0');
     } catch (e2) {
       return '';
     }
@@ -143,6 +202,47 @@
   bindCopyButton(els.copyNaver, els.copyNaverText, 'naver_clip', '네이버 클립용 멘트');
   bindCopyButton(els.copyDaangn, els.copyDaangnText, 'daangn_story', '당근 스토리용 멘트');
 
+  /* ── 탭 전환 ───────────────────────────────── */
+  function setTab(name, silent) {
+    var isStats = name === 'stats';
+    state.tab = isStats ? 'stats' : 'today';
+    els.viewToday.hidden = isStats;
+    els.viewStats.hidden = !isStats;
+    els.tabToday.classList.toggle('is-active', !isStats);
+    els.tabStats.classList.toggle('is-active', isStats);
+    els.tabToday.setAttribute('aria-selected', isStats ? 'false' : 'true');
+    els.tabStats.setAttribute('aria-selected', isStats ? 'true' : 'false');
+    els.tabToday.tabIndex = isStats ? -1 : 0;
+    els.tabStats.tabIndex = isStats ? 0 : -1;
+    if (!silent) {
+      try {
+        if (isStats) window.history.replaceState(null, '', '#stats');
+        else window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (e) { /* file:// 등에서 무시 */ }
+      window.scrollTo(0, 0);
+    }
+  }
+
+  els.tabToday.addEventListener('click', function () { setTab('today'); });
+  els.tabStats.addEventListener('click', function () { setTab('stats'); });
+  if (els.goStats) els.goStats.addEventListener('click', function () { setTab('stats'); });
+
+  [els.tabToday, els.tabStats].forEach(function (tab) {
+    tab.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var next = state.tab === 'stats' ? 'today' : 'stats';
+        setTab(next);
+        (next === 'stats' ? els.tabStats : els.tabToday).focus();
+      }
+    });
+  });
+
+  if (window.location.hash === '#stats') setTab('stats', true);
+  window.addEventListener('hashchange', function () {
+    setTab(window.location.hash === '#stats' ? 'stats' : 'today', true);
+  });
+
   /* ── 데이터 적용 ───────────────────────────── */
   function setLink(el, href) {
     if (href) {
@@ -194,6 +294,12 @@
     setLink(els.goNaver, links.naver_clip_studio || 'https://clipcreators.naver.com/web');
     setLink(els.goNaverProfile, links.naver_clip_profile || 'https://naver.me/GYDQrsfB');
 
+    // 오늘 업로드 탭 · 채널 바로가기 칩 (stats.channels 의 링크를 우선 사용)
+    applyShortcuts(data);
+
+    // 채널 성과 탭
+    renderStats(data);
+
     if (ep.label || ep.short_title) {
       document.title = (ep.label ? ep.label + ' ' : '') + (ep.short_title || '') + ' · 연호 업로드 런처';
     }
@@ -202,11 +308,291 @@
     els.loadError.hidden = true;
   }
 
+  /* ── 채널 성과: 유틸 ───────────────────────── */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function num(v) {
+    return (typeof v === 'number' && isFinite(v)) ? v : null;
+  }
+
+  function fmtNum(v) {
+    var n = num(v);
+    return n === null ? '확인 대기' : n.toLocaleString('ko-KR');
+  }
+
+  function dateKeyToUTC(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  }
+
+  function addDays(dateStr, days) {
+    var t = dateKeyToUTC(dateStr);
+    if (t === null) return '';
+    var d = new Date(t + days * 86400000);
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate());
+  }
+
+  function diffDays(a, b) {
+    var ta = dateKeyToUTC(a), tb = dateKeyToUTC(b);
+    if (ta === null || tb === null) return null;
+    return Math.round((tb - ta) / 86400000);
+  }
+
+  function shortDate(dateStr) {
+    var m = /^\d{4}-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+    if (!m) return '';
+    return (+m[1]) + '.' + (+m[2]);
+  }
+
+  function getHistory(stats) {
+    var h = (stats && Array.isArray(stats.history)) ? stats.history.slice() : [];
+    h = h.filter(function (it) { return it && it.date && it.channels; });
+    h.sort(function (a, b) { return String(a.date) < String(b.date) ? -1 : String(a.date) > String(b.date) ? 1 : 0; });
+    return h;
+  }
+
+  function applyShortcuts(data) {
+    var stCh = (data && data.stats && data.stats.channels) || {};
+    Object.keys(SHORTCUT_MAP).forEach(function (key) {
+      var el = els[SHORTCUT_MAP[key]];
+      if (!el) return;
+      var ch = stCh[key];
+      var href = ch && (ch.shortcut_url || ch.url);
+      if (href) el.href = href;
+    });
+  }
+
+  /* ── 채널 성과: 증감 뱃지 ──────────────────── */
+  function deltaBadge(key, ch, history) {
+    if (!history.length) return '';
+    var last = history[history.length - 1];
+    var prev = history.length > 1 ? history[history.length - 2] : null;
+    var lastCh = (last.channels && last.channels[key]) || {};
+    var cur = num(lastCh.followers);
+    if (cur === null) cur = num(ch.followers);
+    if (cur === null) return '';
+    if (!prev) return '<span class="delta delta-first">첫 기록</span>';
+    var prevCh = (prev.channels && prev.channels[key]) || {};
+    var prevVal = num(prevCh.followers);
+    if (prevVal === null) return '<span class="delta delta-first">첫 기록</span>';
+    var d = cur - prevVal;
+    var dd = diffDays(prev.date, last.date);
+    var label = (dd === 1) ? '전일 대비' : '직전 대비';
+    if (d > 0) return '<span class="delta delta-up">▲ +' + d.toLocaleString('ko-KR') + ' <em>' + label + '</em></span>';
+    if (d < 0) return '<span class="delta delta-down">▼ ' + d.toLocaleString('ko-KR') + ' <em>' + label + '</em></span>';
+    return '<span class="delta delta-flat">변동 없음 <em>' + label + '</em></span>';
+  }
+
+  /* ── 채널 성과: 카드 ───────────────────────── */
+  function metricCell(k, v, unit, emptyText) {
+    var n = num(v);
+    var has = n !== null;
+    return '<div class="ch-m"><span class="ch-m-k">' + esc(k) + '</span>' +
+      '<span class="ch-m-v' + (has ? '' : ' is-empty') + '">' +
+      (has ? n.toLocaleString('ko-KR') + esc(unit || '') : esc(emptyText || '—')) +
+      '</span></div>';
+  }
+
+  function buildChannelCard(key, ch, history) {
+    var followers = num(ch.followers);
+    var html = '<article class="card ch-card" data-channel="' + esc(key) + '">';
+
+    // 헤더: 아이콘 · 이름 · 바로가기
+    html += '<div class="ch-top">';
+    html += '<div class="ch-id">';
+    html += '<span class="ch-ico ' + esc(ch.icon_class || '') + '" aria-hidden="true">' + esc(ch.icon || '•') + '</span>';
+    html += '<div class="ch-id-text"><h3 class="ch-name">' + esc(ch.name || key) + '</h3>';
+    if (ch.handle) html += '<span class="ch-handle">' + esc(ch.handle) + '</span>';
+    html += '</div></div>';
+    if (ch.kind === 'manual') html += '<span class="ch-badge-manual">수동 확인</span>';
+    if (ch.url) {
+      html += '<a class="ch-go" href="' + esc(ch.url) + '" target="_blank" rel="noopener">' + esc(ch.url_label || '바로가기 ↗') + '</a>';
+    }
+    html += '</div>';
+
+    // 큰 숫자 + 증감 뱃지
+    html += '<div class="ch-main"><div class="ch-big">';
+    if (followers !== null) {
+      html += '<span class="ch-big-num">' + followers.toLocaleString('ko-KR') + '</span>';
+      html += '<span class="ch-big-label">' + esc(ch.metric_label || '팔로워') + '</span>';
+    } else {
+      html += '<span class="ch-big-num is-empty">' + esc(ch.metric_empty_text || '확인 대기') + '</span>';
+      html += '<span class="ch-big-label">' + esc(ch.metric_label || '팔로워') + '</span>';
+    }
+    html += '</div>' + deltaBadge(key, ch, history) + '</div>';
+
+    // 지표 4칸
+    html += '<div class="ch-metrics">';
+    html += metricCell('총 조회수', ch.views_total, '', '확인 대기');
+    html += metricCell(ch.recent_label || '최근 게시물 조회수', ch.views_recent, '', '확인 대기');
+    html += metricCell('좋아요', ch.likes, '', '확인 대기');
+    html += metricCell('최근 올린 편수', ch.posts_recent, '편', '확인 대기');
+    html += '</div>';
+
+    // 최근 게시물 목록
+    if (Array.isArray(ch.posts) && ch.posts.length) {
+      html += '<ul class="ch-posts" aria-label="최근 게시물">';
+      ch.posts.forEach(function (p) {
+        var meta = [];
+        if (num(p.views) !== null) meta.push('조회 ' + p.views.toLocaleString('ko-KR'));
+        if (num(p.likes) !== null) meta.push('좋아요 ' + p.likes.toLocaleString('ko-KR'));
+        if (!meta.length && p.meta) meta.push(p.meta);
+        var inner = (p.label ? '<span class="ch-post-ep">' + esc(p.label) + '</span>' : '') +
+          '<span class="ch-post-t">' + esc(p.title || '') + '</span>' +
+          '<span class="ch-post-v">' + esc(meta.join(' · ')) + '</span>';
+        html += '<li>' + (p.url
+          ? '<a class="ch-post" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + inner + '</a>'
+          : '<div class="ch-post">' + inner + '</div>') + '</li>';
+      });
+      html += '</ul>';
+    }
+
+    // 눈에 띄는 바로가기 버튼 (네이버 클립 · 당근 등)
+    if (Array.isArray(ch.links) && ch.links.length) {
+      html += '<div class="ch-cta-row' + (ch.links.length === 1 ? ' cols-1' : '') + '">';
+      ch.links.forEach(function (l) {
+        var extra = '';
+        if (l.style === 'naver') extra = ' ch-cta-nv';
+        else if (l.style === 'daangn') extra = ' ch-cta-dg';
+        else if (l.style === 'alt') extra = ' is-alt';
+        html += '<a class="ch-cta' + extra + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
+      });
+      html += '</div>';
+    }
+
+    if (ch.note) html += '<p class="ch-note">' + esc(ch.note) + '</p>';
+    if (ch.manual_updated_at) {
+      html += '<p class="ch-manual-at">마지막 수동 입력 ' + esc(formatStamp(ch.manual_updated_at)) + '</p>';
+    }
+
+    html += '</article>';
+    return html;
+  }
+
+  /* ── 채널 성과: 요약 ───────────────────────── */
+  function sumField(entry, field) {
+    if (!entry || !entry.channels) return null;
+    var total = 0, any = false;
+    AUTO_KEYS.forEach(function (k) {
+      var c = entry.channels[k];
+      var v = c ? num(c[field]) : null;
+      if (v !== null) { total += v; any = true; }
+    });
+    return any ? total : null;
+  }
+
+  function sumCell(label, v, unit) {
+    var n = num(v);
+    return '<div class="sum-cell"><span class="k">' + esc(label) + '</span>' +
+      '<span class="v' + (n === null ? ' is-empty' : '') + '">' +
+      (n === null ? '확인 대기' : n.toLocaleString('ko-KR') + esc(unit || '')) + '</span></div>';
+  }
+
+  function renderSummary(history) {
+    var last = history.length ? history[history.length - 1] : null;
+    els.summarySub.textContent = '자동 수집 채널 합산 · 구독·팔로워·단골';
+
+    // 오늘
+    els.sumTodayRange.textContent = last ? shortDate(last.date) : '';
+    els.sumToday.innerHTML =
+      sumCell('조회수 (최근 게시물)', sumField(last, 'views_recent'), '') +
+      sumCell('좋아요', sumField(last, 'likes'), '') +
+      sumCell('최근 올린 편수', sumField(last, 'posts_recent'), '편') +
+      sumCell('구독·팔로워·단골', sumField(last, 'followers'), '');
+
+    // 최근 7일
+    if (!last) {
+      els.sumRange.textContent = '';
+      els.sumWeek.innerHTML = sumCell('7일 조회수', null, '') + sumCell('7일 좋아요', null, '');
+      els.weekBars.innerHTML = '';
+      els.weekHint.textContent = '아직 기록이 없어요. 내일 04:20 첫 수집 예정.';
+      return;
+    }
+
+    var startDate = addDays(last.date, -6);
+    var windowEntries = history.filter(function (e) { return String(e.date) >= startDate && String(e.date) <= last.date; });
+    els.sumRange.textContent = shortDate(startDate) + ' ~ ' + shortDate(last.date);
+
+    var wViews = null, wLikes = null;
+    windowEntries.forEach(function (e) {
+      var v = sumField(e, 'views_recent');
+      var l = sumField(e, 'likes');
+      if (v !== null) wViews = (wViews || 0) + v;
+      if (l !== null) wLikes = (wLikes || 0) + l;
+    });
+    els.sumWeek.innerHTML = sumCell('7일 조회수', wViews, '') + sumCell('7일 좋아요', wLikes, '');
+
+    // 일별 막대 (최근 7일)
+    var byDate = {};
+    history.forEach(function (e) { byDate[e.date] = e; });
+    var days = [];
+    for (var i = -6; i <= 0; i++) days.push(addDays(last.date, i));
+    var vals = days.map(function (d) { return byDate[d] ? sumField(byDate[d], 'views_recent') : null; });
+    var max = 0;
+    vals.forEach(function (v) { if (v !== null && v > max) max = v; });
+
+    var bars = '';
+    days.forEach(function (d, idx) {
+      var v = vals[idx];
+      var has = v !== null;
+      var pct = has ? (max > 0 ? Math.round((v / max) * 100) : 0) : 0;
+      if (has && pct < 6) pct = 6;
+      var isToday = d === last.date;
+      bars += '<div class="wbar' + (has ? '' : ' is-empty') + (isToday ? ' is-today' : '') + '" title="' + esc(d) + '">' +
+        '<span class="wbar-val">' + (has ? v.toLocaleString('ko-KR') : '·') + '</span>' +
+        '<span class="wbar-track"><span class="wbar-fill" style="height:' + (has ? pct : 4) + '%"></span></span>' +
+        '<span class="wbar-day">' + esc(shortDate(d)) + '</span></div>';
+    });
+    els.weekBars.innerHTML = bars;
+
+    var recorded = days.filter(function (d) { return byDate[d]; }).length;
+    els.weekHint.textContent = recorded <= 1
+      ? '기록이 1일치라 막대는 오늘 1개예요. 수치가 매일 쌓이면 7일 추이와 증감이 보여요.'
+      : recorded + '일 기록 · ' + (recorded < 7 ? '7일이 차면 주간 추이가 완성돼요.' : '최근 7일 추이');
+  }
+
+  /* ── 채널 성과: 전체 그리기 ────────────────── */
+  function renderStats(data) {
+    var stats = (data && data.stats) || null;
+    var channels = (stats && stats.channels) || {};
+    var history = getHistory(stats);
+
+    els.statsDate.textContent = formatToday();
+
+    var stamp = stats ? formatStamp(stats.collected_at) : '';
+    els.statsTime.textContent = stamp ? (stamp + ' 기준') : '아직 수집 기록이 없어요';
+    els.statsSub.textContent = (stats && stats.summary_label) || '자동 수집 4개 채널 + 수동 확인 1개';
+
+    renderSummary(history);
+
+    var keys = STATS_ORDER.filter(function (k) { return !!channels[k]; });
+    Object.keys(channels).forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+
+    if (!keys.length) {
+      els.channelList.innerHTML = '<article class="card ch-empty"><p>채널 성과 데이터가 아직 없어요.</p>' +
+        '<p class="ch-empty-sub">내일 04:20 첫 수집 예정이에요.</p></article>';
+    } else {
+      els.channelList.innerHTML = keys.map(function (k) {
+        return buildChannelCard(k, channels[k], history);
+      }).join('');
+    }
+
+    els.statsNote.textContent = (stats && stats.note) || '수치는 data.json의 stats에 기록돼요. 매일 수집되면 전일 대비 증감과 최근 7일 추이가 함께 보여요.';
+    els.statsError.hidden = true;
+  }
+
   /* ── 데이터 불러오기 ───────────────────────── */
   function loadData() {
     if (state.loading) return;
     state.loading = true;
     els.loadError.hidden = true;
+    els.statsError.hidden = true;
 
     fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (res) {
@@ -223,12 +609,15 @@
           els.epBadge.textContent = '불러오기 실패';
           els.epBadge.classList.add('is-loading');
           els.loadError.hidden = false;
+          els.statsErrorText.textContent = '성과 데이터를 불러오지 못했어요.';
+          els.statsError.hidden = false;
         }
       })
       .then(function () { state.loading = false; });
   }
 
   els.retryBtn.addEventListener('click', loadData);
+  if (els.statsRetryBtn) els.statsRetryBtn.addEventListener('click', loadData);
   loadData();
 
   /* ── 당근 딥링크가 안 열릴 때 안내 ─────────── */

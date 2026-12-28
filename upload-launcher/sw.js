@@ -2,7 +2,7 @@
    - 셸(index/css/js/icons/manifest)은 캐시 우선, 없으면 네트워크
    - data.json 은 항상 네트워크 우선(매일 새벽 4:20 갱신 반영) + 실패 시 캐시 폴백 */
 
-var VERSION = 'yh-upload-launcher-v1';
+var VERSION = 'yh-upload-launcher-v2';
 var SHELL_CACHE = VERSION + '-shell';
 var DATA_CACHE = VERSION + '-data';
 
