@@ -1,0 +1,264 @@
+/* =========================================================================
+   연호 스튜디오 v9.44 — 🛋️ 내 연습실 꾸미기
+   -------------------------------------------------------------------------
+   · 다크·골드 연습실(1080×1920 베이스) + 고정 자리 11곳 × 3단계(기본·스튜디오·시그니처)
+     교체 샵. 「스튜디오 꾸미기(캐릭터 키우기)」 진입점 자리에 들어간다.
+   · 모든 화면 선택자는 #roomRoot 아래로 좁혀 본 앱 다른 화면(홈·플레이어·데일리·
+     리듬 훈련소·프로필)의 스타일을 절대 덮지 않는다.
+   · 아래쪽 두 묶음만 #roomRoot 밖을 다룬다:
+       ① html.ys-char-hidden — 캐릭터 키우기 «화면 진입점만» 숨김(데이터·코드 비삭제)
+       ② .hm-prof#hmRoomBtn — 홈 무대 오른쪽 아래 「내 연습실 꾸미기」 버튼
+   ========================================================================= */
+
+/* ─────────────────────────────────────────────────────────────
+   ① 캐릭터 키우기 숨김(비삭제) — localStorage 'ys_character_growth_hidden' !== '0'
+      되돌리기: localStorage.setItem('ys_character_growth_hidden', '0') → 새로고침
+   ───────────────────────────────────────────────────────────── */
+html.ys-char-hidden #hmProfBtn,
+html.ys-char-hidden #profBtn{ display:none !important; }
+/* 프로필(스튜디오 꾸미기) 안의 성장 위젯 — 진화 게이지·실력 오각형 카드 */
+html.ys-char-hidden #profRoot .pf-evo,
+html.ys-char-hidden #profRoot .pf-evotx,
+html.ys-char-hidden #profRoot .pf-mbtn[data-pfmodal="radar"]{ display:none !important; }
+
+/* ─────────────────────────────────────────────────────────────
+   ② 홈 무대 — 「🛋️ 내 연습실 꾸미기」 버튼 (기존 .hm-prof 와 같은 모양·자리)
+      · 숨김(기본)일 때: 캐릭터 키우기 버튼(#hmProfBtn)이 숨겨진 그 자리에 그대로 선다.
+      · 복원('0')일 때   : 캐릭터 키우기 버튼 위에 살짝 얹혀 둘 다 보인다.
+   ───────────────────────────────────────────────────────────── */
+.home .hm-prof#hmRoomBtn{
+  border-color:rgba(242,219,160,.46);
+  background:linear-gradient(180deg,rgba(64,50,22,.72),rgba(20,14,30,.62));
+  color:#f6e3b6; box-shadow:0 8px 18px -10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,236,190,.16);
+  white-space:nowrap;
+}
+html:not(.ys-char-hidden) .home .hm-prof#hmRoomBtn{ bottom:34px; }
+
+/* ─────────────────────────────────────────────────────────────
+   내 연습실 꾸미기 — 전체 화면
+   ───────────────────────────────────────────────────────────── */
+#roomRoot{
+  --pr-gold:#d9b56d; --pr-gold2:#f2dba0; --pr-gold3:#a98546;
+  --pr-bg:#06070b; --pr-panel:#12131c; --pr-panel2:#1a1c28;
+  --pr-text:#f3ead6; --pr-muted:#a59f8c; --pr-line:rgba(217,181,109,.26);
+  position:fixed; inset:0; z-index:310;
+  height:100dvh; max-height:100dvh; overflow:hidden;
+  background:#06070b; color:var(--pr-text);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  user-select:none; -webkit-user-select:none; touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#roomRoot[hidden]{ display:none !important; }
+#roomRoot, #roomRoot *{ box-sizing:border-box; }
+#roomRoot button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+#roomRoot button:focus-visible{ outline:2px solid var(--pr-gold2); outline-offset:2px; }
+#roomRoot .pr-app{
+  position:relative; height:100%; max-width:480px; margin:0 auto; display:flex; flex-direction:column;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(60,52,86,.55) 0%, rgba(14,15,24,0) 60%),
+    radial-gradient(90% 60% at 100% 100%, rgba(120,88,40,.22) 0%, rgba(8,9,14,0) 65%),
+    linear-gradient(180deg,#151723 0%,#0b0c13 55%,#07080d 100%);
+  overflow:hidden;
+}
+#roomRoot .pr-app::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size:22px 22px; opacity:.5;
+}
+
+/* ---------- 헤더 ---------- */
+#roomRoot .pr-head{
+  position:relative; z-index:5; flex:0 0 auto;
+  display:flex; align-items:center; gap:6px;
+  padding:max(9px, env(safe-area-inset-top)) 10px 5px;
+}
+#roomRoot .pr-home{
+  flex:0 0 auto; height:32px; padding:0 10px 0 8px; border-radius:999px;
+  border:1px solid var(--pr-line); background:rgba(255,255,255,.04);
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:11.5px; font-weight:800; color:#f4e7c8; white-space:nowrap;
+}
+#roomRoot .pr-home:active{ transform:scale(.95); }
+#roomRoot .pr-brand{ display:flex; align-items:center; gap:7px; min-width:0; flex:1 1 auto; }
+#roomRoot .pr-brand .pr-mark{
+  width:28px; height:28px; border-radius:9px; flex:0 0 auto;
+  background:linear-gradient(145deg,#2a2417,#17141c 60%); border:1px solid var(--pr-line);
+  display:flex; align-items:center; justify-content:center; font-size:14px;
+  box-shadow:inset 0 1px 0 rgba(255,225,160,.18);
+}
+#roomRoot .pr-brand h1{
+  margin:0; font-size:13.5px; line-height:1.15; letter-spacing:-.02em; font-weight:800;
+  color:#fff4dc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+#roomRoot .pr-brand small{
+  display:block; font-size:8.5px; letter-spacing:.14em; color:var(--pr-gold);
+  font-weight:700; margin-top:1px; white-space:nowrap;
+}
+#roomRoot .pr-hgroup{ display:flex; align-items:center; gap:5px; flex:0 0 auto; }
+#roomRoot .pr-icon{
+  width:32px; height:32px; border-radius:50%; border:1px solid var(--pr-line);
+  background:rgba(255,255,255,.03); display:flex; align-items:center; justify-content:center;
+  font-size:14px; transition:background .15s, border-color .15s, transform .1s;
+}
+#roomRoot .pr-icon:active{ transform:scale(.93); }
+#roomRoot .pr-icon.off{ color:#7d7768; border-color:rgba(217,181,109,.14); }
+#roomRoot .pr-pts{
+  display:flex; align-items:center; gap:3px; height:32px; padding:0 10px; border-radius:999px;
+  background:linear-gradient(180deg,rgba(217,181,109,.20),rgba(217,181,109,.06));
+  border:1px solid rgba(217,181,109,.42); box-shadow:inset 0 1px 0 rgba(255,235,190,.18);
+}
+#roomRoot .pr-pts b{
+  font-size:13.5px; color:var(--pr-gold2); font-variant-numeric:tabular-nums; font-weight:800; letter-spacing:.01em;
+}
+#roomRoot .pr-pts span{ font-size:10px; color:var(--pr-gold); font-weight:700; margin-left:1px; }
+#roomRoot .pr-pts.bump{ animation:prBump .45s ease; }
+@keyframes prBump{
+  0%{ transform:scale(1); } 35%{ transform:scale(1.14); box-shadow:0 0 0 4px rgba(240,214,152,.25); }
+  100%{ transform:scale(1); }
+}
+
+/* ---------- 방 ---------- */
+#roomRoot .pr-stagewrap{
+  position:relative; z-index:2; flex:1 1 auto; min-height:0;
+  display:flex; align-items:center; justify-content:center; padding:2px 10px 4px;
+}
+#roomRoot .pr-stage{
+  position:relative; height:100%; max-height:100%; aspect-ratio:1080/1920; max-width:100%;
+  border-radius:18px; overflow:hidden; background:#10111a center/cover no-repeat;
+  box-shadow:0 18px 48px rgba(0,0,0,.62), 0 0 0 1px rgba(217,181,109,.34), 0 0 0 5px rgba(217,181,109,.05);
+  isolation:isolate;
+}
+#roomRoot .pr-stage .pr-base{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; z-index:1; }
+#roomRoot .pr-layer{ position:absolute; pointer-events:none; }
+#roomRoot .pr-layer img{ display:block; width:100%; height:100%; }
+#roomRoot .pr-layer.sprite img{ filter:drop-shadow(0 7px 5px rgba(0,0,0,.42)); }
+#roomRoot .pr-layer.wall img{ filter:drop-shadow(0 4px 4px rgba(0,0,0,.38)); }
+#roomRoot .pr-layer.flat img{ filter:none; }
+#roomRoot .pr-glow{ position:absolute; pointer-events:none; mix-blend-mode:screen; border-radius:50%; }
+#roomRoot .pr-vig{
+  position:absolute; inset:0; z-index:999; pointer-events:none;
+  box-shadow:inset 0 0 60px rgba(0,0,0,.55), inset 0 -30px 50px rgba(0,0,0,.35);
+}
+#roomRoot .pr-frame{
+  position:absolute; inset:0; z-index:998; pointer-events:none; border-radius:18px;
+  box-shadow:inset 0 0 0 1px rgba(242,219,160,.20);
+}
+#roomRoot .pr-loading{
+  position:absolute; inset:0; z-index:1000; display:flex; flex-direction:column; gap:8px;
+  align-items:center; justify-content:center; text-align:center; padding:18px;
+  background:rgba(8,9,14,.72); color:#e9dcc0; font-size:12px; font-weight:700; letter-spacing:-.01em;
+}
+#roomRoot .pr-loading[hidden]{ display:none !important; }
+#roomRoot .pr-loading .pr-spin{
+  width:26px; height:26px; border-radius:50%; border:2px solid rgba(217,181,109,.25);
+  border-top-color:var(--pr-gold2); animation:prSpin .9s linear infinite;
+}
+@keyframes prSpin{ to{ transform:rotate(360deg); } }
+#roomRoot .pr-loading button{
+  margin-top:4px; padding:7px 14px; border-radius:999px; border:1px solid var(--pr-line);
+  background:rgba(217,181,109,.14); font-size:11.5px; font-weight:800; color:var(--pr-gold2);
+}
+
+/* ---------- 슬롯 칩 ---------- */
+#roomRoot .pr-slots{
+  position:relative; z-index:4; flex:0 0 auto; display:flex; gap:6px; overflow-x:auto;
+  padding:4px 10px 6px; scrollbar-width:none; -ms-overflow-style:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 91%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 91%,transparent 100%);
+}
+#roomRoot .pr-slots::-webkit-scrollbar{ display:none; }
+#roomRoot .pr-chip{
+  flex:0 0 auto; display:flex; align-items:center; gap:4px; height:34px; padding:0 10px; border-radius:999px;
+  border:1px solid var(--pr-line); background:rgba(255,255,255,.025); color:#e6dcc4; font-size:12px; font-weight:600;
+  transition:all .14s; position:relative; white-space:nowrap;
+}
+#roomRoot .pr-chip .ic{ font-size:13px; line-height:1; }
+#roomRoot .pr-chip .dot{ width:5px; height:5px; border-radius:50%; background:var(--pr-gold); margin-left:1px; opacity:0; transition:opacity .15s; }
+#roomRoot .pr-chip.has-up .dot{ opacity:.95; }
+#roomRoot .pr-chip.active{
+  background:linear-gradient(180deg,rgba(217,181,109,.30),rgba(217,181,109,.10)); border-color:var(--pr-gold);
+  color:#fff7e6; box-shadow:0 0 0 1px rgba(242,219,160,.30), 0 4px 14px rgba(217,181,109,.20);
+}
+#roomRoot .pr-chip:active{ transform:scale(.96); }
+
+/* ---------- 샵 패널 ---------- */
+#roomRoot .pr-shop{
+  position:relative; z-index:4; flex:0 0 auto;
+  padding:6px 10px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(11,12,19,.10) 0%,rgba(11,12,19,.78) 26%,rgba(9,10,16,.96) 100%);
+  border-top:1px solid var(--pr-line); border-radius:18px 18px 0 0; box-shadow:0 -12px 34px rgba(0,0,0,.45);
+}
+#roomRoot .pr-shophead{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:2px 2px 6px; }
+#roomRoot .pr-shophead h2{
+  margin:0; font-size:12.5px; line-height:1.3; font-weight:800; color:var(--pr-gold2); letter-spacing:.01em; white-space:nowrap;
+}
+#roomRoot .pr-shophead p{
+  margin:0; font-size:9.5px; color:var(--pr-muted); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+#roomRoot .pr-cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+#roomRoot .pr-card{
+  position:relative; display:flex; flex-direction:column; gap:3px; text-align:left; min-width:0;
+  padding:7px 7px 8px; border-radius:14px; border:1px solid rgba(217,181,109,.17);
+  background:linear-gradient(180deg,var(--pr-panel2) 0%,var(--pr-panel) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 4px 14px rgba(0,0,0,.28);
+  transition:transform .12s, border-color .15s, box-shadow .15s;
+}
+#roomRoot .pr-card:active{ transform:scale(.97); }
+#roomRoot .pr-card .row1{ display:flex; align-items:center; justify-content:space-between; font-size:9px; font-weight:800; letter-spacing:.06em; color:var(--pr-gold); }
+#roomRoot .pr-card .row1 .tno{ font-size:8.5px; color:#8e8775; letter-spacing:.04em; font-weight:700; }
+#roomRoot .pr-card .thumb{
+  height:50px; border-radius:10px; display:flex; align-items:center; justify-content:center; overflow:hidden;
+  background:radial-gradient(70% 85% at 50% 58%, rgba(217,181,109,.18) 0%, rgba(217,181,109,0) 72%), #10111a;
+  border:1px solid rgba(255,255,255,.04);
+}
+#roomRoot .pr-card .thumb img{ max-width:92%; max-height:92%; object-fit:contain; display:block; filter:drop-shadow(0 3px 4px rgba(0,0,0,.55)); }
+#roomRoot .pr-card .thumb.swatch img{ max-width:100%; max-height:100%; width:100%; height:100%; object-fit:cover; filter:none; }
+#roomRoot .pr-card .name{
+  font-size:11px; font-weight:800; line-height:1.22; color:#fff4dd; letter-spacing:-.01em;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:27px;
+}
+#roomRoot .pr-card .desc{
+  font-size:8.6px; line-height:1.3; color:#9b9583; display:-webkit-box; -webkit-line-clamp:2;
+  -webkit-box-orient:vertical; overflow:hidden; min-height:22px;
+}
+#roomRoot .pr-card .foot{ display:flex; align-items:center; justify-content:space-between; margin-top:1px; min-height:18px; }
+#roomRoot .pr-card .price{ font-size:11px; font-weight:800; color:var(--pr-gold2); font-variant-numeric:tabular-nums; }
+#roomRoot .pr-card .price.free{ color:#b9b29c; font-weight:600; font-size:9.5px; }
+#roomRoot .pr-card .state{ font-size:8.5px; font-weight:700; color:#8f8978; padding:2px 5px; border-radius:99px; background:rgba(255,255,255,.045); }
+#roomRoot .pr-card .state.on{ color:#1d1507; background:linear-gradient(180deg,#f3dca2,#c9a15b); }
+#roomRoot .pr-card .state.try{ color:var(--pr-gold2); background:rgba(217,181,109,.12); }
+#roomRoot .pr-card.owned{ border-color:rgba(217,181,109,.30); }
+#roomRoot .pr-card.equipped{
+  border-color:var(--pr-gold); box-shadow:0 0 0 1px rgba(242,219,160,.42), 0 8px 22px rgba(217,181,109,.18);
+  background:linear-gradient(180deg,rgba(217,181,109,.16) 0%,var(--pr-panel) 62%);
+}
+#roomRoot .pr-card.locked .thumb img{ opacity:.92; }
+#roomRoot .pr-card .badge{
+  position:absolute; top:-7px; right:8px; font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:99px;
+  background:linear-gradient(180deg,#f3dca2,#c9a15b); color:#1d1507; box-shadow:0 3px 8px rgba(0,0,0,.4); display:none;
+}
+#roomRoot .pr-card.equipped .badge{ display:block; }
+#roomRoot .pr-card.equipped .tno{ visibility:hidden; }
+#roomRoot .pr-card.pop{ animation:prPop .3s ease; }
+@keyframes prPop{ 0%{ transform:scale(.96); } 55%{ transform:scale(1.03); } 100%{ transform:scale(1); } }
+
+/* ---------- 토스트 ---------- */
+#roomRoot .pr-toast{
+  position:absolute; left:50%; top:56px; transform:translate(-50%,-8px); z-index:30;
+  max-width:84%; padding:8px 14px; border-radius:999px; font-size:11.5px; font-weight:700; color:#fff5df; text-align:center;
+  background:rgba(20,18,26,.92); border:1px solid rgba(217,181,109,.42); box-shadow:0 10px 30px rgba(0,0,0,.5);
+  opacity:0; pointer-events:none; transition:opacity .22s, transform .22s; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+#roomRoot .pr-toast.show{ opacity:1; transform:translate(-50%,0); }
+#roomRoot .pr-toast.wrap{ white-space:normal; border-radius:16px; line-height:1.45; padding:9px 14px; }
+
+@media (max-height:700px){
+  #roomRoot .pr-card .desc{ display:none; }
+  #roomRoot .pr-card .thumb{ height:42px; }
+  #roomRoot .pr-card .name{ min-height:0; }
+}
+@media (prefers-reduced-motion:reduce){
+  #roomRoot .pr-pts.bump, #roomRoot .pr-card.pop{ animation:none; }
+  #roomRoot .pr-loading .pr-spin{ animation:none; }
+}

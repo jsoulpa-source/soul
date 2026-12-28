@@ -11,7 +11,7 @@
 <!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v9.43-2026-12-27-groove-bounce">
+<meta name="build" content="v9.44-2026-12-28-practice-room">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <!-- v9.29 — 첫 페인트: 홈과 같은 미드나잇 인디고(#151029) 단색.
@@ -8280,7 +8280,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v9.43</span>
+      <span class="buildtag" id="buildTag">v9.44</span>
     </div>
   </header>
 
@@ -8693,7 +8693,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
       <span>플레이어</span>
     </a>
 
-    <div class="hm-foot">v9.43 · 그루브 바운스 리듬 훈련소 · 샴페인 골드 YH 엠블럼</div>
+    <div class="hm-foot">v9.44 · 내 연습실 꾸미기 · 샴페인 골드 YH 엠블럼</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -41912,6 +41912,8 @@ document.addEventListener('click', function (e) {
       if (vis('#bdSheet')) return 'board:post';
       return 'board';
     }
+    /* v9.44 — 🛋️ 내 연습실 꾸미기: 열려 있으면 뒤로가기 한 번에 닫는다 */
+    if (vis('#roomRoot')) return 'room';
     if (vis('#profRoot')) return 'profile';
     /* v9.43 — 🥁 연호 그루브 바운스(리듬 훈련소 새 엔진)가 떠 있으면 그 화면부터 닫는다 */
     if (vis('#gbRoot')) return 'gb';
@@ -41933,7 +41935,9 @@ document.addEventListener('click', function (e) {
     }
     /* v8.55 — 🎤 따라 부르기 집중(녹음·채점) 창은 그 자체로 한 겹 */
     if (vis('#hxFocus')) return 'hx:focus';
-    if (vis('#rhythmRoot')) return 'rhythm';
+    /* v9.44 — 🥁 리듬 연습 안쪽 «장르 레슨 화면(1·듣기 / 2·따라 찍기 / 3·귀로 찍기)»은 한 겹 더.
+       (뒤로가기 한 번 = 레슨 닫고 장르 목록으로 — 예전엔 곧바로 심화 과정 허브로 건너뛰었다) */
+    if (vis('#rhythmRoot')) return vis('#rtLesson') ? 'rhythm:lesson' : 'rhythm';
     if (vis('#harmonyRoot')) return 'harmony';
     if (vis('#produceRoot')) return 'produce';
     if (vis('#pitchRoot')) return 'pitch';
@@ -41949,9 +41953,10 @@ document.addEventListener('click', function (e) {
     if (k === 'cm' || k === 'modal' || k === 'news' || k === 'sheet' || k === 'comic') return 9;
     if (k === 'comic:card') return 10;
     if (k && k.indexOf('daily:') === 0) return 2;
+    if (k === 'rhythm:lesson') return 2;
     if (!k || k === 'home') return 0;
     if (k === 'studio' || k === 'profile' || k === 'daily' || k === 'rhythm' ||
-        k === 'harmony' || k === 'produce' || k === 'player' || k === 'board') return 1;
+        k === 'harmony' || k === 'produce' || k === 'player' || k === 'board' || k === 'room') return 1;
     if (k.indexOf('board:') === 0) return 2;
     if (k === 'lab' || k === 'rap' || k === 'pitch') return 2;
     if (k === 'filecube') return 2;
@@ -42028,6 +42033,8 @@ document.addEventListener('click', function (e) {
     if (vis('#gbRoot') && window.YHGB && YHGB.back) { try { YHGB.back(); } catch (e) { /* noop */ } }
     /* v9.03 — 📂 내 파일 6면체 분석기도 화면을 덮는 연습장이라 함께 닫는다 */
     if (vis('#fileCubeRoot')) clickSel('#fcBack');
+    /* v9.44 — 🛋️ 내 연습실 꾸미기도 화면을 덮는 화면이라 함께 닫는다 */
+    if (vis('#roomRoot') && window.YHPracticeRoom) { try { YHPracticeRoom.close(); } catch (e) { /* noop */ } }
     ['#rhythmRoot', '#harmonyRoot', '#produceRoot', '#dailyRoot'].forEach(function (sel) {
       var el = $(sel); if (el) el.hidden = true;
     });
@@ -42069,6 +42076,10 @@ document.addEventListener('click', function (e) {
       if (window.YHProfile) YHProfile.open();
       return;
     }
+    if (k === 'room') {
+      if (window.YHPracticeRoom && YHPracticeRoom.open) YHPracticeRoom.open();
+      return;
+    }
     if (k === 'lab') return;                       /* 다시 열 수 없음 */
     closeProf();
     if (k.indexOf('rap') === 0) {
@@ -42090,6 +42101,12 @@ document.addEventListener('click', function (e) {
     if (k === 'home' || k === 'player') { hideRoots(); clickSel('#homeBtn'); return; }
     if (k === 'studio') { hideRoots(); clickSel('#modeStudio'); return; }
     if (k === 'daily') { clickSel('#modeDaily'); return; }
+    /* v9.44 — 리듬 레슨 화면으로 «되돌아가기»(한 층 위로 올라와 레슨을 다시 연다) */
+    if (k === 'rhythm:lesson') {
+      clickSel('#modeRhythm');
+      try { var rs44 = (window.VP && VP.rhythm && VP.rhythm.state) ? VP.rhythm.state() : null; if (rs44 && rs44.pack && VP.rhythm.open) VP.rhythm.open(rs44.pack, rs44.step || 1); } catch (e) { /* noop */ }
+      return;
+    }
     if (k === 'rhythm') { clickSel('#modeRhythm'); return; }
     if (k === 'harmony') { closeHxFocus(); closeProduce(); clickSel('#modeHarmony'); return; }
     if (k === 'produce') { clickSel('#modeProduce'); return; }
@@ -42160,6 +42177,26 @@ document.addEventListener('click', function (e) {
     if (cur && cur.indexOf('daily:') === 0) {
       arm();
       goTo(cur);
+      settleHome();
+      return;
+    }
+
+    /* v9.44 — 🥁 그루브 바운스(리듬 훈련소 새 엔진)가 떠 있으면 뒤로가기 한 번에 그 화면부터 닫는다
+       (예전엔 스택이 ['…','rhythm','gb'] → 'rhythm' 으로 pop 되며 goTo('rhythm') 가 gbRoot 를 닫지 않아
+        뒤로가기가 아무 반응 없이 제자리였다) */
+    if (cur === 'gb') {
+      arm();
+      try { if (window.YHGB && YHGB.back) YHGB.back(); } catch (e) { /* noop */ }
+      if (stack.length > 1 && stack[stack.length - 1] === 'gb') stack.pop();
+      last = key();
+      if (last === 'home') stack = ['home'];
+      return;
+    }
+
+    /* v9.44 — 🛋️ 내 연습실 꾸미기: 뒤로가기 한 번에 홈으로 */
+    if (cur === 'room') {
+      arm();
+      try { if (window.YHPracticeRoom && YHPracticeRoom.close) YHPracticeRoom.close(); } catch (e) { /* noop */ }
       settleHome();
       return;
     }
@@ -47206,6 +47243,10 @@ html[data-grf="1"] #quickPlayer::after{display:none !important}
 <!-- v9.43 — 🥁 연호 그루브 바운스: 리듬 훈련소(랩 박자 훈련소 94 + 심화 8 = 102패턴) 새 엔진 -->
 <link rel="stylesheet" href="css/v943-groove-bounce.css?v=943a">
 <script src="js/v943-groove-bounce.js?v=943a" defer></script>
+
+<!-- v9.44 — 🛋️ 내 연습실 꾸미기: 11슬롯 교체 샵 · 연습 포인트 · 캐릭터 키우기 진입점 숨김(비삭제) -->
+<link rel="stylesheet" href="css/v944-practice-room.css?v=944a">
+<script src="js/v944-practice-room.js?v=944a" defer></script>
 
 </body>
 </html>
