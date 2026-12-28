@@ -23,6 +23,7 @@
           테스트 중에는 11슬롯 33개를 전부 무료로 장착할 수 있고, 실제 포인트·보유 목록(state)은 건드리지 않는다.
           끄기: 헤더 🧪 버튼 두 번 탭 (또는 ?unlock=off)
        ③ 소파 3종 크기 확대 + 오른쪽 벽 밀착 (shop_items.json 좌표)
+   · v9.44c (2026-12-29) 소파 3종 오른쪽 벽 밀착 보정 — sofa_1~3 x 0.5333→0.5778 (+48px · 624px), y·w·h 유지 (오른쪽 팔걸이·러그가 오른쪽 벽 라인에 바짝)
    ========================================================================= */
 (function () {
   'use strict';
@@ -35,7 +36,7 @@
   var OWNER_KEY = 'ys_practice_room_owner';   /* 정현호 님 테스트 모드(전 아이템 열림) — 이 기기 localStorage 에만 */
   var ROOM_DIR = 'practice-room/';
   var ASSET_V = 'v=944a';
-  var DATA_V = 'v=944b';                       /* shop_items.json 전용 (v9.44b 소파 좌표 갱신) */
+  var DATA_V = 'v=944c';                       /* shop_items.json 전용 (v9.44c 소파 좌표 갱신) */
   var WELCOME_POINTS = 500;
   var SLOT_IDS = ['mic', 'keyboard', 'guitar', 'sofa', 'lp_wall', 'floor', 'carpet', 'plant', 'speaker', 'turntable', 'lamp'];
   var AXES = ['pitch', 'chord', 'rhythm', 'voice', 'world'];
