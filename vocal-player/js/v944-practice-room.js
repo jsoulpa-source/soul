@@ -94,20 +94,26 @@
     } catch (e2) { /* noop */ }
   }
   function isOwned(id) { return ownerMode || state.owned.indexOf(id) >= 0; }
+  /* 테스트로 끼워 본 아이템 중 실제로 보유하지 않은 것은 그 자리 기본(T1)으로 되돌린다 */
+  function sanitizeEquipped() {
+    ensureState();
+    var changed = false;
+    SLOT_IDS.forEach(function (sid) {
+      var id = state.equipped[sid];
+      if (id && state.owned.indexOf(id) < 0) {
+        if (id !== sid + '_1') { state.equipped[sid] = sid + '_1'; changed = true; }
+      }
+    });
+    if (changed) saveState();
+    return changed;
+  }
   function setOwnerMode(on) {
     on = !!on;
     ownerMode = on;
     ownerOffArmedAt = 0;
     try { if (on) localStorage.setItem(OWNER_KEY, '1'); else localStorage.removeItem(OWNER_KEY); } catch (e) { /* noop */ }
     ensureState();
-    if (!on) {
-      /* 테스트로 끼워 본 아이템 중 실제로 보유하지 않은 것은 그 자리 기본(T1)으로 되돌린다 */
-      SLOT_IDS.forEach(function (sid) {
-        var id = state.equipped[sid];
-        if (id && state.owned.indexOf(id) < 0) state.equipped[sid] = sid + '_1';
-      });
-      saveState();
-    }
+    if (!on) sanitizeEquipped();
     if (dom) { renderHeader(); renderRoom(); renderChips(); renderCards(); }
   }
   function onOwnerTap() {
@@ -613,6 +619,7 @@
       if (itemById[id] && itemById[id].slot === sid) eq[sid] = id;
     });
     state.equipped = eq;
+    if (!ownerMode) sanitizeEquipped();
     if (!slotById[state.selectedSlot]) state.selectedSlot = (PACK.slots && PACK.slots[0] && PACK.slots[0].id) || 'mic';
     saveState();
   }
@@ -882,6 +889,7 @@
     ownerMode = readOwnerMode();
     try { document.documentElement.classList.toggle('ys-char-hidden', !!CHARACTER_GROWTH_HIDDEN); } catch (e) { /* noop */ }
     ensureState();
+    if (!ownerMode) sanitizeEquipped();
     injectEntryButton();
     wrapProfileOpen();
     wrapGrooveHook();
