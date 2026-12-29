@@ -11,7 +11,7 @@
 <!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v9.44e-2026-12-29-practice-room-origlogo-hide">
+<meta name="build" content="v9.45-2026-12-29-bg-audio-file-keepalive">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <!-- v9.29 — 첫 페인트: 홈과 같은 미드나잇 인디고(#151029) 단색.
@@ -8290,7 +8290,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v9.44e</span>
+      <span class="buildtag" id="buildTag">v9.45</span>
     </div>
   </header>
 
@@ -8703,7 +8703,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
       <span>플레이어</span>
     </a>
 
-    <div class="hm-foot">v9.44e · 오리지널 로고</div>
+    <div class="hm-foot">v9.45 · 오리지널 로고</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -10616,7 +10616,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         const self = this;
         this.ctx.onstatechange = function () {
           if (!self.ctx) return;
-          if (self.ctx.state === 'suspended' && self.playing) {
+          if ((self.ctx.state === 'suspended' || self.ctx.state === 'interrupted') && self.playing) {
             self.ctx.resume().then(function () { try { self.resetPipe(self.pos); } catch (e) { /* noop */ } }).catch(function () { /* noop */ });
           }
         };
@@ -10629,23 +10629,20 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       } catch (e) { /* noop */ }
       this.gain = this.ctx.createGain();
       this.gain.gain.value = 1;
-      /* v7.4 — 안드로이드·에어팟 하드웨어 버튼이 먹도록:
-         WebAudio 출력을 MediaStreamDestination 으로 보내 <audio> 로 재생한다.
-         (무음 <audio> 는 안드로이드가 '무음'으로 보고 블루투스 포커스를 안 준다) */
+      /* v9.45 — 화면 꺼짐·백그라운드 재생 복구 (2026-12-29):
+         v7.4 부터 WebAudio 출력을 MediaStreamDestination → <audio srcObject> 로 우회했는데,
+         안드로이드 크롬은 MediaStream 소리를 '통화·캡처 오디오'로 보고 화면이 꺼지거나 다른 앱으로
+         넘어가면 1분 안팎에 끊어 버린다 (MediaSession 메타데이터만으로는 백그라운드 유지가 안 된다).
+         → 출력은 다시 ctx.destination 으로 직접 보내고, 유지용 <audio id="keepAlive"> 는
+           '파일(WAV) 반복'으로 되돌린다. 크롬은 파일을 재생 중인 <audio> 가 있는 탭을
+           media playback 으로 분류해 화면이 꺼져도 AudioContext(WebAudio)를 계속 돌린다.
+         · 블루투스(에어팟)·잠금화면 버튼은 v7.4 의 ±1 흔들림 유지 WAV + MediaSession 핸들러가 잡는다. */
       this.msDest = null;
       try {
         const ka = document.getElementById('keepAlive');
-        if (ka && this.ctx.createMediaStreamDestination) {
-          this.msDest = this.ctx.createMediaStreamDestination();
-          this.gain.connect(this.msDest);
-          ka.srcObject = this.msDest.stream;
-          ka.volume = 1;
-          ka.muted = false;
-          ka.loop = false;
-          ka.setAttribute('data-route', 'stream');
-        }
-      } catch (e) { this.msDest = null; }
-      if (!this.msDest) this.gain.connect(this.ctx.destination);
+        if (ka && ka.srcObject) { ka.srcObject = null; ka.removeAttribute('data-route'); }
+      } catch (e) { /* noop */ }
+      this.gain.connect(this.ctx.destination);
       this.node = this.ctx.createScriptProcessor(BUFSIZE, 2, 2);
       this.node.onaudioprocess = e => this._process(e);
       // ScriptProcessor → 🎤 보컬 줄이기 → master gain
@@ -13396,7 +13393,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       put(36, 'data'); dv.setUint32(40, n, true);
       /* v7.4 — 완전 무음(128)은 안드로이드가 '무음'으로 판단해 블루투스 포커스를 안 준다.
          들리지 않을 만큼만 흔들어(128±1) '소리 나는 스트림'으로 인식시킨다. */
-      for (let i = 0; i < n; i++) dv.setUint8(44 + i, i % 2 ? 129 : 127);
+      for (let i = 0; i < n; i++) dv.setUint8(44 + i, i % 2 ? 130 : 126);
       keepAliveUrl = URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
       keepAliveEl.src = keepAliveUrl;
       keepAliveEl.loop = true;
@@ -13408,7 +13405,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (!keepAliveEl) return;
     ensureKeepAliveSrc();
     if (keepAliveEl.srcObject) { keepAliveEl.volume = 1; keepAliveEl.muted = false; }
-    else keepAliveEl.volume = 0.05;
+    else { keepAliveEl.volume = 0.05; keepAliveEl.muted = false; }
     if (!keepAliveEl.paused) return;
     kaInternal = Date.now();
     const p = keepAliveEl.play();
@@ -13491,6 +13488,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   function setupMediaSession() {
     if (!mediaSupported()) return;
+    /* v9.45 — iOS 사파리 17+ : audioSession.type='playback' 이어야 화면이 꺼져도 WebAudio 가 이어진다 */
+    try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) { /* noop */ }
     const set = (action, fn) => { try { navigator.mediaSession.setActionHandler(action, fn); } catch (e) { /* noop */ } };
     const setState = s => { try { navigator.mediaSession.playbackState = s; } catch (e) { /* noop */ } };
     /* v6.2 — 재생/일시정지/정지는 반드시 실제 엔진 함수를 거치고, 상태도 같이 알린다 */
@@ -13531,6 +13530,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     setupMediaSession();
     if (engine.buffer) updateMediaPlayback();
   });
+
+  /* v9.45 — 화면이 꺼지면 rAF(frame)가 멈춰 잠금화면 시크바·재생 상태가 굳는다 → 1초마다 따로 갱신 */
+  setInterval(() => {
+    if (!document.hidden || !engine.playing) return;
+    try {
+      state.pos = heardPos();
+      updateMediaState(state.pos);
+      updateMediaPlayback();
+    } catch (e) { /* noop */ }
+  }, 1000);
 
   /* v6.2 — 일부 기기·브라우저는 미디어 키를 keydown 으로 페이지에 직접 보낸다.
      mediaSession 핸들러와 겹쳐 ‘두 번 토글’ 되지 않게 0.5초 잠금을 둔다. */
@@ -14430,7 +14439,12 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   document.addEventListener('visibilitychange', () => {
     // 화면이 꺼져도 소리는 계속 나간다 (MediaSession + 무음 <audio> 유지)
     if (document.hidden) {
-      if (engine.playing) keepAlivePlay();
+      if (engine.playing) {
+        keepAlivePlay();
+        /* v9.45 — 화면이 꺼질 때 오디오 카드가 잠들었으면 바로 깨운다 */
+        try { if (engine.ctx && engine.ctx.state !== 'running') engine.ctx.resume().catch(() => {}); } catch (e) { /* noop */ }
+        updateMediaPlayback();
+      }
       return;
     }
     sizeCanvas();
