@@ -71,7 +71,8 @@ curl -s "https://jsoulpa-source.github.io/soul/upload-launcher/data.json?t=$(dat
 | `stats.channels.<key>.views_recent` | 최근 게시물(최근 올린 편) 조회수 합 |
 | `stats.channels.<key>.likes` | 좋아요 수 |
 | `stats.channels.<key>.posts_recent` | 최근 올린 편수 (숫자 → `3편`) |
-| `stats.channels.<key>.posts[]` | (선택) 최근 게시물 목록 `{label, title, url, views, likes}` |
+| `stats.channels.<key>.posts[]` | (선택) 최근 게시물 목록 `{label, title, url, views, likes, meta}` — `meta` 는 조회·좋아요 뒤에 덧붙는 보조 문구 |
+| `stats.channels.<key>.metrics[]` | (선택) 지표 칸을 직접 지정 `{label, value, unit?, empty_text?}` — 있으면 기본 4칸(총 조회수·최근 게시물 조회수·좋아요·최근 올린 편수) 대신 이 목록을 그린다. `value` 숫자는 콤마 표기, 문자열은 그대로(예: `"4 / 5"`) |
 | `stats.channels.<key>.links[]` | (선택) 카드 안 눈에 띄는 버튼 `{label, url, style}` — style: `naver` · `daangn` · `alt` · 생략(골드) |
 | `stats.channels.<key>.note` | 카드 아래 안내 문구 (자동 수집 불가 안내 등) |
 | `stats.channels.naver_clip.manual_updated_at` | 네이버 클립 수동 입력 시각(ISO). 넣으면 `마지막 수동 입력 …` 표시 |
@@ -83,8 +84,22 @@ curl -s "https://jsoulpa-source.github.io/soul/upload-launcher/data.json?t=$(dat
 - **요약 카드** — `history` 마지막 칸의 자동 채널 4개(`youtube`·`instagram`·`tiktok`·`daangn`)를 합산. 값이 모두 `null` 인 지표는 `확인 대기`.
 - **최근 7일** — 마지막 기록 날짜 기준 7일 창의 `views_recent`·`likes` 합산 + 일별 막대 7개(기록 없는 날은 회색).
 - 숫자 칸을 채우려면 `stats.channels.<key>`(현재값)와 `stats.history` 의 그 날 칸을 **함께** 갱신한다.
-- 네이버 클립은 자동 수집 불가 — 카드에 `클립 스튜디오 ↗`·`내 프로필 ↗` 버튼만 두고, 수동으로 적은 값이 있으면 표시한다.
+- 네이버 클립은 자동 수집 불가 — 카드에 `클립 스튜디오 ↗`·`내 프로필 ↗` 버튼만 두고, 수동으로 적은 값이 있으면 표시한다. 지표 칸은 `metrics[]` 로 직접 채운다. 아래 「네이버 클립 수동 지표」 참고.
 - 당근 카드에는 `소식/스토리 관리 ↗`(비즈프로필) · `공개 프로필 ↗` 버튼을 함께 둔다.
+
+### 네이버 클립 수동 지표 (`stats.channels.naver_clip`)
+
+네이버 클립은 자동 수집이 안 되므로 클립 크리에이터 대시보드(`https://clipcreators.naver.com`)에서 확인한 값을 직접 적는다. **4채널 자동 갱신(유튜브·인스타·틱톡·당근)은 `naver_clip`(카드 값·history 칸·manual_updated_at·metrics·posts·links·note)을 절대 지우거나 `null` 로 덮어쓰지 않는다.**
+
+- 수동 입력 때 함께 바꿀 곳 3개: `stats.channels.naver_clip`(현재값) · `stats.history[오늘].channels.naver_clip`(`followers`·`views_recent`) · `stats.channels.naver_clip.manual_updated_at`(적은 시각, ISO)
+- `stats.collected_at` 은 4채널 자동 수집 시각을 그대로 둔다. 네이버 클립 시각은 카드 아래 `마지막 수동 입력 …`(`manual_updated_at`)으로만 보인다.
+- 필드
+  - `followers` → 카드 큰 숫자 (팔로워/팔로우 6)
+  - `views_recent` → 최근 7일 클립 조회수 40 · `recent_label` = `최근 7일 클립 조회수` (요약 합산은 자동 4채널만 — `AUTO_KEYS`, 네이버 클립은 합산에 안 들어감)
+  - `metrics[]` → 지표 4칸: `최근 7일 클립 조회수` 40 · `최근 7일 프로필 조회수` 4 · `최신 영상 조회수` 3 · `최신 영상 순위` `"4 / 5"`
+  - `posts[0]` → 최신 영상 한 줄 (`label` `12.28 · 2일차` · `title` · `meta` `평균 대비 21.1%↓`, 조회수는 `metrics[]` 의 `최신 영상 조회수` 3)
+  - `note` → 카드 아래 안내 문구
+- 2026-12-29 12:24 기준값: 팔로우 6 · 최근 7일 클립 조회수 40 · 프로필 조회수 4 · 최신 영상(12.28 게시·2일차) 조회수 3 (순위 4/5 · 평균 대비 21.1%↓).
 
 ### 참고
 - 앱 주소(바뀌지 않음): https://jsoulpa-source.github.io/soul/upload-launcher/
