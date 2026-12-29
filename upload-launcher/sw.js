@@ -2,7 +2,7 @@
    - 셸(index/css/js/icons/manifest)은 캐시 우선, 없으면 네트워크
    - data.json 은 항상 네트워크 우선(매일 새벽 4:20·블로그 초안 동기화 갱신 반영) + 실패 시 캐시 폴백 */
 
-var VERSION = 'yh-upload-launcher-v4';   /* v4 — 오리지널 보라 원형 로고 아이콘 교체 */
+var VERSION = 'yh-upload-launcher-v5';   /* v5 — 네이버 클립 수동 지표(metrics) 표시 */
 var SHELL_CACHE = VERSION + '-shell';
 var DATA_CACHE = VERSION + '-data';
 

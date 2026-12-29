@@ -442,10 +442,12 @@
   /* ── 채널 성과: 카드 ───────────────────────── */
   function metricCell(k, v, unit, emptyText) {
     var n = num(v);
-    var has = n !== null;
+    var text = (typeof v === 'string' && v !== '') ? v : null;
+    var has = n !== null || text !== null;
     return '<div class="ch-m"><span class="ch-m-k">' + esc(k) + '</span>' +
       '<span class="ch-m-v' + (has ? '' : ' is-empty') + '">' +
-      (has ? n.toLocaleString('ko-KR') + esc(unit || '') : esc(emptyText || '—')) +
+      (n !== null ? n.toLocaleString('ko-KR') + esc(unit || '')
+        : (text !== null ? esc(text) : esc(emptyText || '—'))) +
       '</span></div>';
   }
 
@@ -479,10 +481,18 @@
 
     // 지표 4칸
     html += '<div class="ch-metrics">';
-    html += metricCell('총 조회수', ch.views_total, '', '확인 대기');
-    html += metricCell(ch.recent_label || '최근 게시물 조회수', ch.views_recent, '', '확인 대기');
-    html += metricCell('좋아요', ch.likes, '', '확인 대기');
-    html += metricCell('최근 올린 편수', ch.posts_recent, '편', '확인 대기');
+    if (Array.isArray(ch.metrics) && ch.metrics.length) {
+      // 수동 확인 채널 등에서 지표 칸을 직접 지정: metrics: [{label, value, unit?, empty_text?}]
+      ch.metrics.forEach(function (m) {
+        if (!m) return;
+        html += metricCell(m.label || '', m.value, m.unit || '', m.empty_text || '확인 대기');
+      });
+    } else {
+      html += metricCell('총 조회수', ch.views_total, '', '확인 대기');
+      html += metricCell(ch.recent_label || '최근 게시물 조회수', ch.views_recent, '', '확인 대기');
+      html += metricCell('좋아요', ch.likes, '', '확인 대기');
+      html += metricCell('최근 올린 편수', ch.posts_recent, '편', '확인 대기');
+    }
     html += '</div>';
 
     // 최근 게시물 목록
@@ -492,7 +502,7 @@
         var meta = [];
         if (num(p.views) !== null) meta.push('조회 ' + p.views.toLocaleString('ko-KR'));
         if (num(p.likes) !== null) meta.push('좋아요 ' + p.likes.toLocaleString('ko-KR'));
-        if (!meta.length && p.meta) meta.push(p.meta);
+        if (p.meta) meta.push(p.meta);
         var inner = (p.label ? '<span class="ch-post-ep">' + esc(p.label) + '</span>' : '') +
           '<span class="ch-post-t">' + esc(p.title || '') + '</span>' +
           '<span class="ch-post-v">' + esc(meta.join(' · ')) + '</span>';
