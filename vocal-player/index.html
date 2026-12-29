@@ -11,7 +11,7 @@
 <!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v9.46-2026-12-29-bg-audio-20s-keepalive">
+<meta name="build" content="v9.47-2026-12-30-daily-chord-hqfix">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <!-- v9.29 — 첫 페인트: 홈과 같은 미드나잇 인디고(#151029) 단색.
@@ -8300,7 +8300,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v9.46</span>
+      <span class="buildtag" id="buildTag">v9.47</span>
     </div>
   </header>
 
@@ -8580,7 +8580,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
 <!-- ===================== v4.0 · 🏠 연호 스튜디오 홈 ===================== -->
 <section class="home" id="homeScreen" aria-label="모드 선택">
   <div class="hm-in">
-   <span class="hm-ver" id="hmVer" aria-label="앱 버전"><i>●</i>v9.46</span>
+   <span class="hm-ver" id="hmVer" aria-label="앱 버전"><i>●</i>v9.47</span>
 
    <button class="theme-tog" id="themeTog" type="button" aria-pressed="false" aria-label="다크모드로 바꾸기">
      <span class="tt-ico" aria-hidden="true">🌙</span><span class="tt-tx">다크모드</span>
@@ -8714,7 +8714,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
       <span>플레이어</span>
     </a>
 
-    <div class="hm-foot">v9.46 · 오리지널 로고</div>
+    <div class="hm-foot">v9.47 · 오리지널 로고</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -24079,7 +24079,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   /* ---------------- 채점 뒤 오답 노트 갱신 ---------------- */
   function revMark(q, ok) {
     if (!q || !q.axis) return;
-    var list = revList(), id = revId(q), t = todayKey(), i = -1;
+    var list = revList(), id = q.__revId || revId(q), t = todayKey(), i = -1;   /* v9.47 — 허밍→보기 전환 문항은 원래 복습 id 그대로 */
     for (var k = 0; k < list.length; k++) if (list[k].id === id) { i = k; break; }
     var wasRev = !!q.__rev;
     if (wasRev) revLogAdd(!!ok);
@@ -24087,6 +24087,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       /* 복습으로 다시 만난 문제에서 맞혔을 때만 다음 간격으로 넘어간다.
          같은 문제를 그날 새 문제로 다시 맞혀도 단계가 두 번 오르지 않게. */
       if (!wasRev) return;
+      if ((+q.tries || 0) > 0) return;   /* v9.47 — 재시도로 맞힌 복습은 간격을 올리지 않는다 (최초 시도 정답만 인정) */
       if (i >= 0) {
         var it = list[i];
         if ((+it.step || 0) >= 4) { list.splice(i, 1); save(); return; }   /* 30일 단계까지 맞힘 → 졸업 */
@@ -27074,10 +27075,15 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function v910DoneN() { return Math.max((Q && Q.answered) || 0, (Q && Q.solved) || 0); }
   function setDots() {
     var host = $('#dlV9Dots'); if (!host) return;
-    var tot = (Q.axis === 'rhythm') ? Math.max(5, (Q.queue ? Q.queue.length : 0) + Q.solved + (Q.cur ? 1 : 0)) : 5;
+    /* v9.47 — 진행 점도 세션에서 정해진 문항 번호(q.__no) 하나로만 그린다.
+       (v910DoneN=max(answered, solved) 로 세던 예전 계산은 틀린 문제가 있으면 점이 밀리거나 겹쳤다) */
+    var tot = Q.qTotal || 5;
     if (tot < 5) tot = 5;
     var html = '';
-    var dn = (typeof v910DoneN === 'function') ? v910DoneN() : Q.solved;
+    var dn;
+    if (Q.__pass2) dn = tot;                                    /* 다시 보기 중에는 5칸 모두 완료 */
+    else if (Q.cur && Q.cur.__no) dn = Math.min(tot, Q.cur.__no - 1);
+    else dn = 0;
     for (var i = 0; i < tot; i++) {
       var cls = i < dn ? 'done' : (i === dn ? 'now' : '');
       html += '<i class="' + cls + '"></i>';
@@ -27357,7 +27363,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function wireTheory(axis, root) {
     var _rt = root || document;
     var go = _rt.querySelector('#dlV9TheoryGo');
-    if (go) go.addEventListener('click', function () { nextQuestion(); });
+    if (go) go.addEventListener('click', function () {
+      if (go.__done) return;                 /* v9.47 — 중복 탭 잠금 */
+      go.__done = true;
+      nextQuestion();
+    });
     Array.prototype.forEach.call(_rt.querySelectorAll('.th-eg button'), function (b) {
       if (b.hasAttribute('data-thq')) return;   /* v8.58 — 이 버튼은 wireTheoryQ 가 맡는다 (여기서 겹쳐 터졌다) */
       b.addEventListener('click', function () {
@@ -27676,9 +27686,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     q.__pick = null;
     q.__take = 0;
     q.__takeAcc = [];
-    /* v8.58 — 틀린 문제 복습까지 붙으면 총 문제 수가 6~10으로 늘어난다 */
-    var _tot = Math.max(5, Q.solved + (Q.queue ? Q.queue.length : 0) + 1);
-    $('#dlV9PlSub').textContent = '퀴즈 ' + Math.min(v910DoneN() + 1, _tot) + '/' + _tot + ' · ' + (q.sublabel || SUBLABEL[q.type] || '');
+    /* v9.47 — 문항 번호는 세션에서 정해진 슬롯 번호 하나(q.__no)로만 센다.
+       (예전엔 max(Q.answered, Q.solved) 로 세어, 틀린 문제가 있으면 2/5 가 두 번 나오거나
+        「바로 다시」 뒤 6/6 처럼 총 문제 수가 바뀌었다. 다시 보기는 「다시 보기 n/m」으로 따로 적는다) */
+    var _lbl = q.sublabel || SUBLABEL[q.type] || '';
+    if (Q.__pass2) {
+      $('#dlV9PlSub').textContent = '다시 보기 ' + (q.__pno || 1) + '/' + (Q.__passTotal || 1) + ' · ' + _lbl;
+    } else {
+      var _no = q.__no || 1, _tot = Math.max(_no, Q.qTotal || 5);
+      $('#dlV9PlSub').textContent = '퀴즈 ' + Math.min(_no, _tot) + '/' + _tot + ' · ' + _lbl;
+    }
     if (q.type === 'sing' && Q.noMic) { q = convertToName(q); Q.cur = q; }
     if ((q.type === 'note' || q.type === 'singer' || q.type === 'real' || q.type === 'vibrato') && Q.noMic) { q = convertVoiceNoMic(q); Q.cur = q; }
     var body = $('#dlV9Body');
@@ -27688,7 +27705,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v8.31 — '문제 읽어주기' 버튼 제거 */
     /* v8.29 — 복습 문제 배지 📓 */
     var qz0 = body.querySelector('.qz');
-    if (qz0 && q.__rev && !qz0.querySelector('.qz-revband')) {
+    /* v9.47 — 「어제 틀린 문제」 배지는 오늘 데일리 세션의 복습 슬롯(q.__rev)일 때만 하나.
+       오답 노트 연습(q.__note · Q.__noteMode)에는 잘못된 배지가 뜨지 않게 막는다 */
+    if (qz0 && q.__rev && !q.__note && !Q.__noteMode && !qz0.querySelector('.qz-revband')) {
       var bd = document.createElement('div');
       bd.className = 'qz-revband';
       var stp = +q.__rev.step || 0;
@@ -28303,13 +28322,22 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function afterAnswer(q, ok) {
     if (!q || !q.axis) return;
     try { v910FullMark(); } catch (e) { /* noop */ }
-    /* v8.95 — 이번 판 정확도: 첫 시도에 맞힌 문제 / 전체 시도 (오답도 분모에 들어간다) */
-    if (ok) { if (!q.tries) Q.firstOk = (Q.firstOk || 0) + 1; }
-    else { Q.wrongN = (Q.wrongN || 0) + 1; }
+    /* v9.47 — 최초 시도 / 재시도 / 복습 완료를 섞지 않는다.
+       · 최초 정답률 = 최초 시도에 맞힌 문항 / 오늘의 문항 수
+       · 재시도 후 맞힘 = 한 번 틀린 뒤 다시 만나 맞힌 문항 (최초 정답률에 넣지 않는다)
+       · 복습 완료 수 = 어제 틀린 문제 슬롯 중 최초 시도에 맞힌 수 / 출제된 복습 문항 수 */
+    var _retried = (+q.tries || 0) > 0;
+    if (ok) {
+      if (!_retried) Q.firstOk = (Q.firstOk || 0) + 1;
+      else if (!q.__retryCounted) { q.__retryCounted = 1; Q.retryOk = (Q.retryOk || 0) + 1; }
+    } else { Q.wrongN = (Q.wrongN || 0) + 1; }
     addDoneQ(1);
     addXp(q.axis, ok ? Math.max(20, Math.round(+q.score || 0)) : 10);   /* v8.39 — 파트별 경험치 */
     revMark(q, ok);
-    if (q.__rev) { Q.revSeen++; if (ok) Q.revOk++; }
+    if (q.__rev && !Q.__noteMode) {
+      if (!q.__revSeenMark) { q.__revSeenMark = 1; Q.revSeen = (Q.revSeen || 0) + 1; }
+      if (ok && !_retried && !q.__revOkMark) { q.__revOkMark = 1; Q.revOk = (Q.revOk || 0) + 1; }
+    }
     var c = csOf(q.axis);
     if (ok) {
       c.ok++; c.no = 0;
@@ -28374,7 +28402,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       q.score = pts; Q.scores.push(pts); if (pts === 100) Q.first++;
       Q.solved++; sfx('ok'); setChar('ok');
       afterAnswer(q, true);
-      fb(true, pts, '정답!', q.explain, q);
+      /* v9.47 — 한 번 틀린 뒤 다시 만나 맞힌 문항은 「재시도」로 따로 표기 (최초 정답률·좋은 점수에 넣지 않는다 · 85점 상한) */
+      if (q.tries > 0) fb(true, pts, '정답! (재시도)', q.explain + '<br><b>재시도</b>로 맞힌 문항이에요 — 최초 정답률에는 넣지 않고 「재시도 후 맞힘」으로 따로 세요.', q);
+      else fb(true, pts, '정답!', q.explain, q);
     } else {
       Q.lastOk = false;
       q.tries++; q.score = 0; Q.answered = (Q.answered || 0) + 1; sfx('no'); setChar('no');
@@ -28701,7 +28731,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var ag = card.querySelector('.qfb-again');
     if (ag) ag.addEventListener('click', function () { q.__retry = true; Q.busy = false; renderQuestion(q); });
     var go = card.querySelector('.qfb-go');
-    go.addEventListener('click', function () { Q.busy = false; nextQuestion(); });
+    go.addEventListener('click', function () {
+      if (go.__done) return;                 /* v9.47 — 연습 피드백의 '다음 문제' 중복 탭 잠금 (두 번 누르면 한 문항이 건너뛰던 문제) */
+      go.__done = true; go.disabled = true;
+      Q.busy = false; nextQuestion();
+    });
   }
 
   /* ==========================================================================
@@ -29923,6 +29957,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     paintLvBadge();
     Q.on = true; Q.axis = id; Q.solved = 0; Q.answered = 0; Q.scores = []; Q.first = 0; Q.busy = false; Q.cover = false; Q.hints = 0;
     Q.firstOk = 0; Q.wrongN = 0;   /* v8.95 — 이번 판 첫 시도 정답 수 · 틀린 횟수 (정확도 계산) */
+    Q.retryOk = 0; Q.revSeen = 0; Q.__n = 0; Q.qTotal = 5; Q.__goAt = 0; Q.__prevSnap = null; Q.__view = null;   /* v9.47 — 재시도 정답 · 복습 완료 수 · 문항 번호 단일 상태 */
     Q.pts0 = (window.YHShop && YHShop.earned) ? YHShop.earned() : 0;   /* v8.45 — 이 축을 시작할 때의 포인트 */
     Q.hist = []; paintPrevBtn();
     Q.extra = axisDone(id);   /* v8.34 — 이미 끝낸 축은 ‘추가 연습’으로 들어간다 */
@@ -29975,6 +30010,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var jd = $('#qzJudge'); if (jd) jd.style.opacity = '0';
   }
   function nextQuestion() {
+    /* v9.47 — 다음 문항으로 넘어가는 길은 여기 하나뿐 — 260ms 안에 두 번 불려도(중복 탭·겹친 리스너) 한 번만 넘어간다 */
+    var _goNow = Date.now();
+    if (Q.__goAt && (_goNow - Q.__goAt) < 260) return;
+    Q.__goAt = _goNow;
+    Q.__prevSnap = null;
     /* v8.76 — 「다음 문제」를 누르면 지금 나오고 있던 리듬·비트·화음·타이머는 무조건 즉시 정지 */
     try { stopTapRun(); } catch (e) { /* noop */ }
     try { v941FlowStop(); } catch (e) { /* noop */ }
@@ -29990,6 +30030,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
        최대 10문제(5문제 + 5복습)까지. 3연속 오답으로 끊지 않는다. */
     if (!Q.queue.length || Q.solved >= (Q.cap || 10)) { finishAxis(); return; }
     var q = Q.queue.shift();
+    /* v9.47 — 1회차 문항 번호는 넘어갈 때 한 곳에서만 매긴다 (다시 보기 문항은 1회차 번호를 그대로 둔다) */
+    if (!Q.__pass2) { Q.__n = (Q.__n || 0) + 1; q.__no = Q.__n; Q.qTotal = Q.__n + Q.queue.length; }
     Q.cur = q;
     renderQuestion(q);
     paintPrevBtn();
@@ -29998,12 +30040,44 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     var b = $('#dlV9Prev'); if (!b) return;
     b.hidden = !(Q.hist && Q.hist.length) || !!Q.result;
   }
+  /* v9.47 — 「이전 문제」 보기
+     · 예전엔 showPrev 마다 #dlV9Body 에 클릭 리스너를 새로 달았고(안 지움) 그대로 두었다.
+       → 「이전 문제」를 한 번이라도 본 뒤에는 「다음 문제」 한 번에 nextQuestion 이 두 번 불려
+         다음 문항이 건너뛰어졌다. 리스너는 하나만 달고, 이전 문제 화면일 때만 동작한다.
+     · 보던 화면은 innerHTML 로 복사하지 않고 DOM 노드를 그대로 떼어 보관해(리스너 유지)
+       「다음 문제」를 누르면 풀던 그 문항으로 그대로 돌아온다. */
+  var V947_PREV_WIRED = false;
+  function v947PrevClick(e) {
+    var s = Q.__prevSnap; if (!s) return;
+    var t2 = e.target; if (!t2 || !t2.closest) return;
+    if (t2.closest('.qfb-listen') || t2.closest('.qz-play')) { e.preventDefault(); playQuestion(s.q, true); return; }
+    if (t2.closest('.qfb-theory')) { e.preventDefault(); actx(); openTheory(s.q.axis, s.q); return; }
+    if (t2.closest('.qfb-go')) { e.preventDefault(); v947ResumeView(); }
+  }
+  function v947ResumeView() {
+    var v = Q.__view; if (!v) { nextQuestion(); return; }
+    var body = $('#dlV9Body'); if (!body) return;
+    try { v941FlowStop(); } catch (e) { /* noop */ }
+    body.innerHTML = '';
+    v.nodes.forEach(function (n) { body.appendChild(n); });
+    var dots = $('#dlV9Dots'), subs = $('#dlV9PlSub');
+    if (dots) dots.innerHTML = v.dots;
+    if (subs) subs.textContent = v.sub;
+    Q.cur = v.q; Q.busy = v.busy; Q.__view = null; Q.__prevSnap = null;
+    paintPrevBtn();
+  }
   function showPrev() {
     var s = Q.hist && Q.hist.pop();
     if (!s) return;
+    var body = $('#dlV9Body'); if (!body) return;
     stopMic(true);
+    if (!Q.__view) {
+      var dots0 = $('#dlV9Dots'), subs0 = $('#dlV9PlSub');
+      Q.__view = { nodes: Array.prototype.slice.call(body.childNodes), q: Q.cur, busy: Q.busy,
+        dots: dots0 ? dots0.innerHTML : '', sub: subs0 ? subs0.textContent : '' };
+    }
+    Q.__prevSnap = s;
     Q.busy = true; Q.cur = s.q;
-    var body = $('#dlV9Body');
     body.innerHTML = s.html;
     var subs = $('#dlV9PlSub'); if (subs) subs.textContent = '이전 문제 다시 보기';
     var dots = $('#dlV9Dots'); if (dots) dots.innerHTML = s.dots;
@@ -30014,12 +30088,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
       ban.innerHTML = '← 이전 문제 다시 보기 <em>답·해설은 그대로, 점수는 이미 반영됐어요</em>';
       qz.insertBefore(ban, qz.firstChild);
     }
-    body.addEventListener('click', function (e) {
-      var t2 = e.target;
-      if (t2.closest('.qfb-listen') || t2.closest('.qz-play')) { e.preventDefault(); playQuestion(s.q, true); return; }
-      if (t2.closest('.qfb-theory')) { e.preventDefault(); actx(); openTheory(s.q.axis, s.q); return; }
-      if (t2.closest('.qfb-go')) { e.preventDefault(); nextQuestion(); }
-    });
+    if (!V947_PREV_WIRED) { V947_PREV_WIRED = true; body.addEventListener('click', v947PrevClick); }
     paintPrevBtn();
   }
 
@@ -30359,8 +30428,8 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     /* v9.41 — 코드 듣고 3음·7음 꺼내기(허밍): 목표음 + 3음/7음 설명 */
     if (q.type === 'hum') {
       afterAnswer(q, true);   /* v9.41 — 허밍 정답도 오늘 진도·XP·연속 레벨에 똑같이 */
-      fb(true, pts, '정답!', '목표음 <b>' + nameOf(q.midi) + '</b>에' + (det ? det + ' — ' : ' ') +
-        (pts === 100 ? '한 번에 딱 맞혔어요.' : '맞혔어요. 다음엔 첫 시도에!') + '<br>' + (q.explain || ''), q);
+      fb(true, pts, (q.tries > 0 ? '정답! (재시도)' : '정답!'), '목표음 <b>' + nameOf(q.midi) + '</b>에' + (det ? det + ' — ' : ' ') +
+        (pts === 100 ? '한 번에 딱 맞혔어요.' : '맞혔어요. 다음엔 첫 시도에!') + (q.tries > 0 ? '<br><b>재시도</b>로 맞힌 문항이에요 — 최초 정답률에는 넣지 않아요.' : '') + '<br>' + (q.explain || ''), q);
       return;
     }
     fb(true, pts, '정답!', '목표음 <b>' + nameOf(q.midi) + '</b>에' + (det ? det + ' — ' : ' ') +
@@ -30471,7 +30540,7 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
        v8.91 — 리듬 파트는 폭죽 대신 에이스 «Nailed the pocket!» 엔딩이 맡는다 */
     try {
       if (window.YH882 && Q.axis !== 'rhythm' && Q.axis !== 'chord') window.YH882.celebrate({ score: avg, tag: '데일리 레슨', label: AXLONG[Q.axis] || Q.axis,
-        sub: Q.solved + '문제 · 첫 시도 정답 ' + Q.first + '개', key: 'daily-' + Q.axis + '-' + todayKey() });
+        sub: qTotal + '문제 · 첫 시도 정답 ' + (Q.firstOk || 0) + '개', key: 'daily-' + Q.axis + '-' + todayKey() });
     } catch (e) { /* noop */ }
     /* v8.47 — ★추가(이미 끝낸 축) 5문제 완주 = 보너스 +4 (하루 한 축 5회까지, 기록에서 계산) */
     var extraPt = 0, extraCapHit = false;
@@ -30485,24 +30554,27 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     Q.lvUp = false;
     var best = Math.max(prev, avg);
     /* v8.95 — 정확도·진단은 「오늘 최고 점수(best)」가 아니라 방금 끝낸 이번 판의 실제 값.
-       acc = 이번 판 점수 평균(오답 0점 포함) → 틀린 문제가 있으면 100%가 나오지 않는다. */
+       v9.47 — 최초 정답률 = 최초 시도에 맞힌 문항 / 오늘의 문항 수(5).
+       재시도로 맞힌 문항은 분자에 넣지 않고 「재시도 후 맞힘」으로 따로 센다. */
+    var qTotal = Math.max(1, Q.qTotal || 5);
     var attempts = Q.solved + (Q.wrongN || 0);
-    var acc = attempts ? Math.round((Q.firstOk || 0) / attempts * 100) : 0;
-    var allFirst = (attempts >= 5 && (Q.firstOk || 0) >= attempts);   /* 5문제를 한 번도 안 틀리고 끝낸 판만 */
+    var acc = Math.round((Q.firstOk || 0) / qTotal * 100);
+    var allFirst = ((Q.firstOk || 0) >= qTotal);   /* 5문제를 한 번도 안 틀리고 끝낸 판만 */
     var newlyDone = false;
     if (dayDone(todayKey()) && !rec.done) {
       rec.done = true; S.lastDone = todayKey(); S.streak = calcStreak(); newlyDone = true; save();
     }
-    var revLine = Q.revSeen ? '복습 <b>' + Q.revSeen + '문제</b> 중 <b>' + Q.revOk + '개 정답</b>' : '';
+    var revLine = Q.revSeen ? '복습 완료 수 <b>' + Q.revOk + '/' + Q.revSeen + '</b> · 어제 틀린 문제' : '';
     var html = '<div class="sum">' +
       '<span class="sum-facewrap">' + faceTag(best >= 60 ? 'smile' : 'wink', '', 'sum-face', '이든') + '</span>' +
       '<div class="sum-ring"><b>' + best + '</b><span>' + ax.name + ' 점수</span></div>' +
       '<h2>' + (best >= 60 ? ax.em + ' ' + ax.name + ' 클리어!' : '조금만 더!') + '</h2>' +
-      '<p>' + (Q.solved > 0 ? (Q.solved + '문제 중 <b>' + Q.first + '문제</b>를 좋은 점수로 통과했어요.') : '') +
+      '<p>' + (Q.solved > 0 ? (qTotal + '문제 중 <b>' + Q.first + '문제</b>를 좋은 점수로 통과했어요.') : '') +
         (lvUp ? '<br>' + ax.name + ' 난이도가 <b>L' + lv + ' · ' + lvName(Q.axis, lv) + '</b>' + josaRo(lvName(Q.axis, lv)) + ' 올라갔어요.' : '') + '</p>' +
       (revLine ? '<p class="sum-rev">' + revLine + '</p>' : '') +
-      '<div class="sum-chips"><span class="sum-chip">정확도 ' + acc + '%</span>' +
-        '<span class="sum-chip">좋은 점수 ' + Q.first + '/5' + (Q.hints ? ' (힌트 ' + Q.hints + '문제)' : '') + '</span>' +
+      '<div class="sum-chips"><span class="sum-chip">최초 정답률 ' + acc + '%</span>' +
+        (Q.retryOk ? '<span class="sum-chip">↻ 재시도 후 맞힘 ' + Q.retryOk + '문항</span>' : '') +
+        '<span class="sum-chip">좋은 점수 ' + Q.first + '/' + qTotal + (Q.hints ? ' (힌트 ' + Q.hints + '문제)' : '') + '</span>' +
         '<span class="sum-chip">연속 ' + calcStreak() + '일</span>' +
         '<span class="sum-chip">L' + lv + '</span>' +
         (Q.solved >= 5 ? '<span class="sum-chip done">✓ 5문제 완주 도장</span>' : '') +
@@ -30542,8 +30614,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         YH891.aceEnding({
           kicker: '🥁 DAILY RHYTHM · CLEAR',
           say: 'Nailed the pocket!',
-          sub: '오늘 리듬 파트 완료 · ' + Q.solved + '문제 중 <b>' + Q.first + '문제</b> 좋은 점수',
-          stats: [{ k: '총점', v: v891tot, u: '점' }, { k: '정확도', v: acc, u: '%' }],
+          sub: '오늘 리듬 파트 완료 · ' + qTotal + '문제 중 <b>' + Q.first + '문제</b> 좋은 점수' +
+            (Q.revSeen ? ' · 복습 완료 <b>' + Q.revOk + '/' + Q.revSeen + '</b>' : '') +
+            (Q.retryOk ? ' · 재시도 후 맞힘 <b>' + Q.retryOk + '문항</b>' : ''),
+          stats: [{ k: '총점', v: v891tot, u: '점' }, { k: '최초 정답률', v: acc, u: '%' }],
           score: acc,
           timing: Q.rapTiming || null,
           diag: YH891.diagFrom(acc, Q.rapTiming || null),
@@ -30563,12 +30637,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
         YH892.duetEnding({
           kicker: '🎶 DAILY HARMONY · CLEAR',
           say: 'Two voices, one chord.',
-          sub: '오늘 화음 파트 완료 · ' + Q.solved + '문제 중 <b>' + Q.first + '문제</b> 좋은 점수',
-          stats: [{ k: '총점', v: v892tot, u: '점' }, { k: '정확도', v: acc, u: '%' }],
+          sub: '오늘 화음 파트 완료 · ' + qTotal + '문제 중 <b>' + Q.first + '문제</b> 좋은 점수' +
+            (Q.revSeen ? '<br>복습 완료 <b>' + Q.revOk + '/' + Q.revSeen + '</b> · 어제 틀린 문제' : '') +
+            (Q.retryOk ? ' · 재시도 후 맞힘 <b>' + Q.retryOk + '문항</b>' : ''),
+          stats: [{ k: '총점', v: v892tot, u: '점' }, { k: '최초 정답률', v: acc, u: '%' }],
           score: acc,
           first: Q.firstOk || 0,
-          solved: attempts,
-          diag: YH892.diagFor(acc, Q.firstOk || 0, attempts),
+          solved: qTotal,
+          diag: YH892.diagFor(acc, Q.firstOk || 0, qTotal),
           buttons: [{ id: 'again', label: '↺ 다시 하기' }, { id: 'home', label: '데일리로', cls: 'go' }],
           on: {
             again: function () { try { window.__DLV9.start('chord'); } catch (e2) { closePlay(); paintHome(); } },
@@ -31973,7 +32049,18 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     return q;
   }
   function v941HumToChoice(q) {
-    return v941BuildHumQ((q && q.diff) || 1, Math.random, { type: 'humchoice', quality: q && q.ctype, root: q && q.root, idx: q && q.idx });
+    var nq = v941BuildHumQ((q && q.diff) || 1, Math.random, { type: 'humchoice', quality: q && q.ctype, root: q && q.root, idx: q && q.idx });
+    /* v9.47 — 같은 문항의 다른 풀이 화면이다: 시도 횟수·문항 번호·복습 배지·다시 보기 상태를 그대로 물려받는다.
+       (새 객체로 갈아끼우면서 '어제 틀린 문제' 배지가 사라지고, 재시도 정답이 100점·최초 정답으로 새던 문제) */
+    if (q) {
+      nq.tries = +q.tries || 0;
+      if (q.__no) nq.__no = q.__no;
+      if (q.__rev) nq.__rev = q.__rev;
+      if (q.__pass2) { nq.__pass2 = true; nq.__pno = q.__pno; }
+      if (q.__slot) nq.__slot = q.__slot;
+      try { nq.__revId = q.__revId || revId(q); } catch (e) { /* noop */ }
+    }
+    return nq;
   }
   function v941HumHtml(q) {
     var role = q.role || toneLab(q.ctype, q.idx || 1);
@@ -33081,12 +33168,14 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     });
     uniq = uniq.slice(0, 5);                 /* 지치지 않게 최대 5문제 */
     if (!uniq.length) return false;
-    uniq.forEach(function (q) {
+    uniq.forEach(function (q, qi) {
       q.__pass2 = true; q.__retry = false; q.__answered = false; q.__pick = null;
-      q.tries = 0; q.listens = 0; q.plays = 0; q.relisten = false;
+      /* v9.47 — q.tries 를 되돌리지 않는다. 재시도로 맞힌 문항은 100점·최초 정답률·좋은 점수에 들어가지 않는다 */
+      q.__pno = qi + 1;
+      q.listens = 0; q.plays = 0; q.relisten = false;
       q.__snapDone = true; q.__snap = null; q.__take = 0; q.__takeAcc = [];
     });
-    Q.queue = uniq; Q.__pass2 = true;
+    Q.queue = uniq; Q.__pass2 = true; Q.__passTotal = uniq.length;
     Q.cap = Q.solved + uniq.length + 1;
     try { toast('한 바퀴 끝! 틀린 ' + uniq.length + '문제만 다시 볼게요'); } catch (e) { /* noop */ }
     return true;
@@ -33406,9 +33495,10 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     }
     if (!queue.length) { toast('이 문제는 다시 만들 수 없어요'); return; }
     Q.__noteMode = true;
-    Q.on = true; Q.axis = queue[0].axis; Q.solved = 0; Q.scores = []; Q.queue = queue;
+    Q.on = true; Q.axis = queue[0].axis; Q.solved = 0; Q.answered = 0; Q.scores = []; Q.queue = queue;
     Q.cur = null; Q.busy = false; Q.extra = false; Q.hist = []; Q.mercy = false;
-    Q.revN = 0; Q.revOk = 0;
+    Q.revN = 0; Q.revOk = 0; Q.__pass2 = false; Q.__passTotal = 0; Q.__n = 0; Q.qTotal = queue.length;
+    Q.firstOk = 0; Q.wrongN = 0; Q.retryOk = 0; Q.__wrong = []; Q.__goAt = 0; Q.__prevSnap = null; Q.__view = null;
     $('#dlV9PlTtl').textContent = '오답 노트 · 다시 풀기';
     $('#dlV9PlSub').textContent = '약한 것부터 ' + queue.length + '문제';
     openPlay();
@@ -46853,6 +46943,7 @@ html[data-theme="vip"]:not(#vh817) .home .stu-row.stu-course .si{color:#f2d488}
 <!-- v8.94 — 🎶 화음 이론 1장 위→아래 개편(8화음 외우기 → 터치패드 → 퀴즈) · 한자어 → 영어 표기 · 중복 버튼 3개 제거 · 터치패드 5개 무음 버그 수정 · 터치패드 '뾱' 제거 -->
 <link rel="stylesheet" href="css/v894.css?v=894a">
 <script src="js/v894.js?v=941a"></script>
+<!-- v9.47 — 🎶 데일리 화음 5문제 · 오답 노트 정합성: 문항 번호 단일 상태(q.__no · 「다시 보기 n/m」) · 다음 문항 중복 탭 잠금(260ms) · 「이전 문제」 뒤 한 번에 두 문항 넘어가던 위임 리스너 수정 · 재시도 정답은 100점·최초 정답률·좋은 점수에서 제외하고 「재시도 후 맞힘」으로 분리 · 결과에 「최초 정답률」·「복습 완료 수」 분리 표기 · 「어제 틀린 문제」 배지는 복습 슬롯에만(오답 노트 연습·허밍→보기 전환에서도 유지) · sw 캐시 ...-hqfix -->
 <!-- v8.95 — C코드 통일(Lv1~3) · 화음 답지 구성 원리 설명 · 전위/기본 전환 스위치 · 듀엣 완료 캐릭터 잘림 0건 · 「Two voices, one chord.」 음원(2번 스트링 패드) · 정확도 100% 오표시 수정 · 엔딩 뒤 옛 요약 제거 · 비밀 연구실 v8.53 동기화 · 데일리 상단 정리 · 코드 버튼 꾹 즐겨찾기 -->
 <link rel="stylesheet" href="css/v895.css?v=895a">
 <link rel="stylesheet" href="css/v896.css?v=896a">
