@@ -1,6 +1,6 @@
 /* 연호 업로드 런처 — app.js
-   data.json 의 최신 편수 정보를 읽어 화면·버튼·복사 멘트를 한 번에 갱신하고,
-   data.json 의 blog(블로그 초안)로 [📝 블로그] 탭을,
+   data.json 의 최신 편수 정보를 읽어 화면·버튼·복사 멘트·9:16 썸네일을 한 번에 갱신하고,
+   data.json 의 blog(블로그 초안)로 첫 화면의 「📝 오늘 블로그 초안」 섹션을,
    data.json 의 stats(채널 성과)로 [📊 채널 성과] 탭을 그린다. */
 (function () {
   'use strict';
@@ -27,25 +27,27 @@
     goKarrot: $('goKarrot'),
     karrotWeb: $('karrotWeb'),
     goNaver: $('goNaver'),
-    goNaverProfile: $('goNaverProfile'),
+    goNaverStudio: $('goNaverStudio'),
     karrotHint: $('karrotHint'),
     toast: $('toast'),
 
+    /* 9:16 썸네일 (data.json videos.thumbnail) */
+    thumbBlock: $('thumbBlock'),
+    thumbBadge: $('thumbBadge'),
+    thumbLabel: $('thumbLabel'),
+    thumbPreview: $('thumbPreview'),
+    thumbImg: $('thumbImg'),
+    dlThumb: $('dlThumb'),
+    thumbDrive: $('thumbDrive'),
+
     /* 탭 */
     tabToday: $('tabToday'),
-    tabBlog: $('tabBlog'),
     tabStats: $('tabStats'),
     viewToday: $('viewToday'),
-    viewBlog: $('viewBlog'),
     viewStats: $('viewStats'),
-    goStats: $('goStats'),
 
-    /* 오늘 업로드 탭 · 채널 바로가기 */
-    scYoutube: $('scYoutube'),
-    scInstagram: $('scInstagram'),
-    scTiktok: $('scTiktok'),
-    scDaangn: $('scDaangn'),
-    scNaver: $('scNaver'),
+    /* 첫 화면 · 오늘 블로그 초안 섹션 */
+    blogSection: $('blogSection'),
 
     /* 채널 성과 탭 */
     statsDate: $('statsDate'),
@@ -64,8 +66,7 @@
     channelList: $('channelList'),
     statsNote: $('statsNote'),
 
-    /* 블로그 탭 */
-    blogDate: $('blogDate'),
+    /* 블로그 (첫 화면 · 오늘 블로그 초안 섹션) */
     blogStatus: $('blogStatus'),
     blogSub: $('blogSub'),
     blogError: $('blogError'),
@@ -89,15 +90,11 @@
     goBlog: $('goBlog')
   };
 
-  var state = { data: null, loading: false, tab: 'today' };
+  var state = { data: null, loading: false, tab: 'today', blogHashScrolled: false };
   var toastTimer = null;
 
   var STATS_ORDER = ['youtube', 'instagram', 'tiktok', 'daangn', 'naver_clip'];
   var AUTO_KEYS = ['youtube', 'instagram', 'tiktok', 'daangn'];
-  var SHORTCUT_MAP = {
-    youtube: 'scYoutube', instagram: 'scInstagram', tiktok: 'scTiktok',
-    daangn: 'scDaangn', naver_clip: 'scNaver'
-  };
 
   /* 블로그 초안 기본 일정 (data.json blog.schedule 이 없을 때) — days: 0=일 … 6=토 */
   var BLOG_DEFAULT_SCHEDULE = [
@@ -106,7 +103,7 @@
   ];
   var BLOG_DEFAULT_SUB = '월·수·금 07:05 보컬 QnA · 토 09:07 실제 후기 모음';
   var WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
-  var TAB_ORDER = ['today', 'blog', 'stats'];
+  var TAB_ORDER = ['today', 'stats'];
 
   /* ── 날짜 (한국 시간 고정) ─────────────────── */
   function formatToday() {
@@ -238,15 +235,24 @@
   bindCopyButton(els.copyNaver, els.copyNaverText, 'naver_clip', '네이버 클립용 멘트');
   bindCopyButton(els.copyDaangn, els.copyDaangnText, 'daangn_story', '당근 스토리용 멘트');
 
-  /* ── 탭 전환 (오늘 업로드 · 블로그 · 채널 성과) ── */
-  var TAB_PANELS = { today: 'viewToday', blog: 'viewBlog', stats: 'viewStats' };
-  var TAB_BUTTONS = { today: 'tabToday', blog: 'tabBlog', stats: 'tabStats' };
+  /* ── 탭 전환 (오늘 업로드 · 채널 성과) ──
+     #blog 해시로 들어오면 첫 화면의 「📝 오늘 블로그 초안」 섹션으로 스크롤한다. */
+  var TAB_PANELS = { today: 'viewToday', stats: 'viewStats' };
+  var TAB_BUTTONS = { today: 'tabToday', stats: 'tabStats' };
 
   function tabFromHash() {
     var h = window.location.hash;
     if (h === '#stats') return 'stats';
-    if (h === '#blog') return 'blog';
     return 'today';
+  }
+
+  function scrollToBlogSection(smooth) {
+    if (window.location.hash !== '#blog') return false;
+    var sec = els.blogSection || $('blogSection');
+    if (!sec || !sec.scrollIntoView) return false;
+    try { sec.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }); }
+    catch (e) { sec.scrollIntoView(); }
+    return true;
   }
 
   function setTab(name, silent) {
@@ -263,7 +269,6 @@
     if (!silent) {
       try {
         if (name === 'stats') window.history.replaceState(null, '', '#stats');
-        else if (name === 'blog') window.history.replaceState(null, '', '#blog');
         else window.history.replaceState(null, '', window.location.pathname + window.location.search);
       } catch (e) { /* file:// 등에서 무시 */ }
       window.scrollTo(0, 0);
@@ -271,9 +276,7 @@
   }
 
   els.tabToday.addEventListener('click', function () { setTab('today'); });
-  els.tabBlog.addEventListener('click', function () { setTab('blog'); });
   els.tabStats.addEventListener('click', function () { setTab('stats'); });
-  if (els.goStats) els.goStats.addEventListener('click', function () { setTab('stats'); });
 
   TAB_ORDER.forEach(function (key) {
     var tab = els[TAB_BUTTONS[key]];
@@ -288,7 +291,13 @@
   });
 
   setTab(tabFromHash(), true);
-  window.addEventListener('hashchange', function () { setTab(tabFromHash(), true); });
+  if (window.location.hash === '#blog') {
+    setTimeout(function () { scrollToBlogSection(false); }, 0);
+  }
+  window.addEventListener('hashchange', function () {
+    setTab(tabFromHash(), true);
+    scrollToBlogSection(true);
+  });
 
   /* ── 데이터 적용 ───────────────────────────── */
   function setLink(el, href) {
@@ -335,19 +344,20 @@
     els.dlFullText.textContent = full.button_label || '풀버전 영상 받기 (드라이브)';
     setLink(els.dlFull, full.drive_url);
 
+    // 🖼️ 9:16 썸네일 카드
+    renderThumbnail(data, ep);
+
     // 바로 올리기 링크
+    // 큰 초록 버튼은 네이버 클립 프로필(앱 열기)로, 아래 보조 링크가 크리에이터 스튜디오 웹
     setLink(els.goKarrot, links.karrot_deeplink);
     setLink(els.karrotWeb, links.karrot_web_fallback || 'https://bizprofile.daangn.com/biz_accounts/40162');
-    setLink(els.goNaver, links.naver_clip_studio || 'https://clipcreators.naver.com/web');
-    setLink(els.goNaverProfile, links.naver_clip_profile || 'https://naver.me/GYDQrsfB');
-
-    // 오늘 업로드 탭 · 채널 바로가기 칩 (stats.channels 의 링크를 우선 사용)
-    applyShortcuts(data);
+    setLink(els.goNaver, links.naver_clip_profile || 'https://naver.me/GYDQrsfB');
+    setLink(els.goNaverStudio, links.naver_clip_studio || 'https://clipcreators.naver.com/web');
 
     // 채널 성과 탭
     renderStats(data);
 
-    // 블로그 탭
+    // 첫 화면 · 오늘 블로그 초안 섹션
     renderBlog(data);
 
     if (ep.label || ep.short_title) {
@@ -356,6 +366,11 @@
 
     state.data = data;
     els.loadError.hidden = true;
+
+    // #blog 해시로 들어왔으면 초안이 그려진 뒤 블로그 섹션으로 이동
+    if (!state.blogHashScrolled && window.location.hash === '#blog' && scrollToBlogSection(false)) {
+      state.blogHashScrolled = true;
+    }
   }
 
   /* ── 채널 성과: 유틸 ───────────────────────── */
@@ -407,15 +422,64 @@
     return h;
   }
 
-  function applyShortcuts(data) {
-    var stCh = (data && data.stats && data.stats.channels) || {};
-    Object.keys(SHORTCUT_MAP).forEach(function (key) {
-      var el = els[SHORTCUT_MAP[key]];
-      if (!el) return;
-      var ch = stCh[key];
-      var href = ch && (ch.shortcut_url || ch.url);
-      if (href) el.href = href;
-    });
+  /* ── 🖼️ 9:16 썸네일 카드 (videos.thumbnail) ──
+     thumbnail 이 null/없으면 카드를 숨기고, image_url 이 없으면 드라이브 file_id 썸네일로 대체한다. */
+  function thumbFileName(th, ep) {
+    if (th && th.file_name) return String(th.file_name);
+    var label = (ep && ep.label) ? String(ep.label) : '';
+    var title = (ep && ep.short_title) ? String(ep.short_title).replace(/\s+/g, '') : '';
+    var base = [label, title].filter(Boolean).join('_') || 'thumbnail';
+    return base + '_썸네일.png';
+  }
+
+  function renderThumbnail(data, ep) {
+    if (!els.thumbBlock) return;
+    var th = (data && data.videos && data.videos.thumbnail) || null;
+    if (!th || typeof th !== 'object') {
+      els.thumbBlock.hidden = true;
+      els.thumbImg.removeAttribute('src');
+      return;
+    }
+    var fileId = th.file_id ? String(th.file_id) : '';
+    var imgUrl = th.image_url ? String(th.image_url) : '';
+    if (!imgUrl && fileId) {
+      imgUrl = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(fileId) + '&sz=w1080';
+    }
+    var driveUrl = th.drive_url ? String(th.drive_url) : (fileId ? 'https://drive.google.com/file/d/' + fileId + '/view?usp=drivesdk' : '');
+    if (!imgUrl && !driveUrl) {
+      els.thumbBlock.hidden = true;
+      els.thumbImg.removeAttribute('src');
+      return;
+    }
+
+    els.thumbBadge.textContent = th.badge || '9:16';
+    els.thumbLabel.textContent = th.label || '9:16 썸네일';
+
+    els.thumbPreview.classList.remove('is-error');
+    if (imgUrl) {
+      els.thumbImg.onerror = function () { els.thumbPreview.classList.add('is-error'); };
+      els.thumbImg.onload = function () { els.thumbPreview.classList.remove('is-error'); };
+      if (els.thumbImg.getAttribute('src') !== imgUrl) els.thumbImg.src = imgUrl;
+      els.thumbImg.alt = (th.label || '9:16 썸네일') + ' 미리보기';
+      els.thumbPreview.href = driveUrl || imgUrl;
+      els.thumbPreview.removeAttribute('aria-disabled');
+      els.dlThumb.href = imgUrl;
+      els.dlThumb.setAttribute('download', thumbFileName(th, ep));
+      els.dlThumb.removeAttribute('aria-disabled');
+      els.dlThumb.hidden = false;
+    } else {
+      els.thumbPreview.href = driveUrl;
+      els.dlThumb.hidden = true;
+    }
+
+    if (driveUrl) {
+      els.thumbDrive.href = driveUrl;
+      els.thumbDrive.hidden = false;
+    } else {
+      els.thumbDrive.hidden = true;
+    }
+
+    els.thumbBlock.hidden = false;
   }
 
   /* ── 채널 성과: 증감 뱃지 ──────────────────── */
@@ -770,8 +834,6 @@
     var schedule = (Array.isArray(blog.schedule) && blog.schedule.length) ? blog.schedule : BLOG_DEFAULT_SCHEDULE;
     var next = nextBlogDraft(schedule);
     var d = blogDraftFrom(data);
-
-    els.blogDate.textContent = formatToday();
 
     if (blog.url) els.goBlog.href = blog.url;
     if (blog.write_url) els.goBlogWrite.href = blog.write_url;

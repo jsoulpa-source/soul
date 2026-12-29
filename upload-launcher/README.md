@@ -4,6 +4,17 @@
 - 라이브: https://jsoulpa-source.github.io/soul/upload-launcher/
 - 저장소: `jsoulpa-source/soul` 의 `main` + `gh-pages` 두 브랜치 모두에 같은 파일이 들어 있다.
 
+## 화면과 기능 (v6 — 2탭 구조 · 2026-12-30)
+
+첫 화면 `📤 오늘 업로드` 한 장에 오늘 할 일이 모두 들어간다: **1) 멘트·캡션 복사 → 2) 영상·9:16 썸네일 받기 → 3) 바로 올리기(당근·네이버 클립) → 4) 📝 오늘 블로그 초안**.
+
+- 1) **멘트 한 번에 복사** — 네이버 클립용·당근 스토리용 캡션을 누르면 바로 복사, `멘트 내용 미리보기` 접기/펼치기.
+- 2) **영상 · 썸네일 받기** — 58초 스토리용·86초 풀버전 영상 드라이브 버튼 + `🖼️ 9:16 썸네일` 카드(미리보기 이미지 · `이미지 저장` 다운로드 버튼 · `드라이브 원본 ↗` 링크 · 길게 눌러 저장 안내). `videos.thumbnail` 이 없거나 `null` 이면 썸네일 카드는 깔끔히 숨겨진다.
+- 3) **바로 올리기** — 당근 스토리 딥링크(`karrot://`) + 아래 보조 링크 `앱이 안 열리면 → 당근 비즈프로필 웹 열기`. 네이버 클립은 큰 초록 버튼 `네이버 클립 바로 올리기`가 `links.naver_clip_profile`(프로필·앱 열기 `https://naver.me/GYDQrsfB`)로 가고, 아래 보조 링크 `크리에이터 스튜디오 웹 열기 ↗`가 `links.naver_clip_studio`(`https://clipcreators.naver.com/web`)로 간다.
+- 4) **📝 오늘 블로그 초안** — 최신 초안의 날짜·카테고리·제목·본문 미리보기 + `제목 복사`·`본문 복사`·`제목+본문 한번에 복사` 버튼 + `네이버 블로그 글쓰기`·`네이버 블로그 바로가기`. 초안이 없으면 빈 상태에 다음 초안 시각을 안내한다.
+- `[📊 채널 성과]` 탭(`#stats`) — YouTube·인스타·틱톡·당근 4곳 자동 수치 + 네이버 클립 수동/바로가기. 채널 바로가기 카드는 이 탭에 모여 있고, 첫 화면의 `↗ 채널 바로가기` 섹션은 v6 에서 삭제했다.
+- **v6 정리 (2026-12-30)** — 별도 `📝 블로그` 탭을 없애고 첫 화면 4번 섹션으로 통합, `#blog` 해시로 들어오면 첫 화면의 블로그 섹션으로 스크롤. 기준 `sw.js v6`.
+
 ## 매일 새벽 4:20 스케줄이 바꾸는 곳
 
 **오직 `upload-launcher/data.json` 파일 하나만 교체하면 된다.** 나머지 파일(html/css/js/아이콘/서비스워커)은 건드리지 않는다.
@@ -24,16 +35,25 @@
 | `videos.full.badge` | 네이버 클립용 영상 길이 표기 (참고용 · 버튼 문구는 `button_label`) | `88초` |
 | `videos.full.drive_url` | 네이버 클립용 영상 드라이브 링크 (네이버 클립 90초 제한 → 88초 이내 사본) | `https://drive.google.com/file/d/<ID>/view?usp=drivesdk` |
 | `videos.story.button_label` / `videos.full.button_label` | (선택) 버튼 문구를 직접 지정하고 싶을 때 | 없으면 자동 문구 |
+| `videos.thumbnail` | (선택) **9:16 썸네일 카드**. 없거나 `null` 이면 카드가 숨겨진다 | 아래 필드 참고 |
+| `videos.thumbnail.badge` | 썸네일 카드 배지 문구 | `9:16` |
+| `videos.thumbnail.label` | 썸네일 카드 설명 문구 | `9:16 썸네일 (인스타·틱톡 커버용)` |
+| `videos.thumbnail.image_url` | 미리보기·`이미지 저장` 버튼이 쓰는 이미지 경로. 저장소 내 정적 파일 권장(상대경로) | `assets/thumb_ep07.png` |
+| `videos.thumbnail.drive_url` | `드라이브 원본 ↗` 링크 · 미리보기 클릭 시 여는 링크 | `https://drive.google.com/file/d/<ID>/view?usp=drivesdk` |
+| `videos.thumbnail.file_id` | 드라이브 파일 ID. `image_url` 이 없으면 `https://drive.google.com/thumbnail?id=<file_id>&sz=1080` 로 미리보기를 대체한다 | `<ID>` |
+| `videos.thumbnail.file_name` | (선택) `이미지 저장` 시 저장될 파일명. 없으면 `<N편>_<제목>_썸네일.png` 자동 | `7편_발음치탈출_썸네일.png` |
 | `captions.naver_clip.text` | **복사 버튼·미리보기가 쓰는 최종 멘트 전문** (제목+본문+마무리+해시태그) | — |
 | `captions.naver_clip.title/body/hashtags` | 참고용 구조화 필드 | — |
 | `captions.daangn_story.text` | **당근 스토리 복사 버튼이 쓰는 최종 멘트 전문** | — |
 | `captions.daangn_story.title/body/hashtags` | 참고용 구조화 필드 | — |
 | `links.karrot_deeplink` | 당근 스토리 작성 딥링크 | `karrot://shortform/new?itemType=LOCAL_PROFILE&itemId=41275&itemTitle=...` |
 | `links.karrot_web_fallback` | 딥링크가 안 열릴 때 여는 당근 비즈프로필 웹 | `https://bizprofile.daangn.com/biz_accounts/40162` |
-| `links.naver_clip_studio` | 네이버 클립 크리에이터 스튜디오 | `https://clipcreators.naver.com/web` |
-| `links.naver_clip_profile` | 네이버 클립 프로필(앱 열기) | `https://naver.me/GYDQrsfB` |
+| `links.naver_clip_studio` | 네이버 클립 크리에이터 스튜디오 — 바로 올리기 섹션의 **보조 링크** `크리에이터 스튜디오 웹 열기 ↗` | `https://clipcreators.naver.com/web` |
+| `links.naver_clip_profile` | 네이버 클립 프로필(앱 열기) — 바로 올리기 섹션의 **큰 초록 버튼** `네이버 클립 바로 올리기` 가 여는 링크 | `https://naver.me/GYDQrsfB` |
 
 > **네이버 클립 길이**: 네이버 클립은 90초(1분 30초) 제한이 있어 `videos.full`은 88초 이내 클립용 사본을 가리킨다(원본 영상은 드라이브 「완성된 영상」에 그대로 보존).
+
+> **9:16 썸네일 자산 (v6 · 2026-12-30 ~)**: 편별 썸네일은 `upload-launcher/assets/thumb_epNN.png`(1080×1920 PNG)로 저장소에 두고, 같은 파일을 드라이브 `완성된 영상` 폴더(`1mLK0t7WKsTyZzhrBXjJdiOOHZkC4Vf4i`)에 `N편_제목_썸네일.png` 로 올려 `file_id`·`drive_url` 을 받는다. `data.json` 의 `videos.thumbnail` 에 `image_url`·`drive_url`·`file_id`·`file_name` 을 채운다(7편: `assets/thumb_ep07.png`, 드라이브 `1QQC1n-KGEUUlekRsT0Oh00DXJ37Ipmkp`). 새 `assets/thumb_epNN.png` 은 서비스워커가 처음 요청 때 자동으로 캐시하므로 편마다 `sw.js` 를 고칠 필요는 없고(7편만 `SHELL_FILES` 에 선캐시 등록), `sw.js` 의 `VERSION` 도 화면/스크립트를 바꿀 때만 올린다.
 
 > **중요**: 앱이 복사하는 멘트는 오직 `captions.*.text` 하나다. 새 편으로 바꿀 때 `text`를 반드시 새 멘트 전문으로 통째로 넣는다(`title/body/hashtags`만 바꾸고 `text`를 안 바꾸면 옛 멘트가 복사된다).
 
@@ -107,9 +127,9 @@ curl -s "https://jsoulpa-source.github.io/soul/upload-launcher/data.json?t=$(dat
 - 당근 스토리 딥링크(`karrot://`)가 안 열리는 폰에서는 버튼 아래 「당근 비즈프로필 웹 열기」 링크를 쓴다.
 - 서비스워커/아이콘/화면을 바꿀 때만 `sw.js`의 `VERSION`을 올린다(예: `yh-upload-launcher-v3`).
 
-## [📝 블로그] 탭 (v3 추가)
+## 첫 화면 「📝 오늘 블로그 초안」 섹션 (v3 추가 · v6 첫 화면 통합)
 
-상단 세그먼트 탭 `📤 오늘 업로드` / `📝 블로그` / `📊 채널 성과`. 블로그 탭은 전부 `data.json` 의 `blog` 만 읽어서 그린다(앱 코드는 수정할 필요 없음).
+v3 에서 `📝 블로그` 탭으로 추가했던 블로그 초안을 **v6 에서 첫 화면 4번 섹션으로 합쳤다**(상단 탭은 `📤 오늘 업로드` · `📊 채널 성과` 2개). 블로그 섹션은 전부 `data.json` 의 `blog` 만 읽어서 그린다(앱 코드는 수정할 필요 없음). `#blog` 해시로 들어오면 첫 화면의 이 섹션으로 스크롤된다.
 
 - **네이버 블로그 바로가기** — `https://blog.naver.com/shoutleader` (`blog.url`)
 - **네이버 블로그 글쓰기** — `https://blog.naver.com/PostWriteForm.naver?blogId=shoutleader` (`blog.write_url`)
