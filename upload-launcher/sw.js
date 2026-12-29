@@ -2,15 +2,16 @@
    - 셸(index/css/js/icons/manifest)은 캐시 우선, 없으면 네트워크
    - data.json 은 항상 네트워크 우선(매일 새벽 4:20·블로그 초안 동기화 갱신 반영) + 실패 시 캐시 폴백 */
 
-var VERSION = 'yh-upload-launcher-v5';   /* v5 — 네이버 클립 수동 지표(metrics) 표시 */
+var VERSION = 'yh-upload-launcher-v6';   /* v6 — 9:16 썸네일 카드 + 블로그 섹션 첫 화면 통합 + 네이버 클립 버튼 링크(프로필=초록 버튼 · 스튜디오=보조 링크) */
 var SHELL_CACHE = VERSION + '-shell';
 var DATA_CACHE = VERSION + '-data';
 
 var SHELL_FILES = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=20261230-thumb',
+  './app.js?v=20261230-thumb',
+  './assets/thumb_ep07.png',
   './manifest.webmanifest?v=20261229-orig',
   './icons/icon-192.png?v=20261229-orig',
   './icons/icon-512.png?v=20261229-orig',

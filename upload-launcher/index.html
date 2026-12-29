@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>연호 업로드 런처</title>
-  <meta name="description" content="연호 스튜디오 숏폼 업로드 원터치 런처 — 멘트 한 번에 복사, 영상 받기, 당근 스토리·네이버 클립 바로 열기, 네이버 블로그 초안 복사, 채널 성과 대시보드">
+  <meta name="description" content="연호 스튜디오 숏폼 업로드 원터치 런처 — 멘트 한 번에 복사, 영상·9:16 썸네일 받기, 당근 스토리·네이버 클립 바로 열기, 네이버 블로그 초안 복사, 채널 성과 대시보드">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b101d">
   <meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261229-orig">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261229-orig">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261229-orig">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261230-thumb">
 </head>
 <body>
   <div class="app">
@@ -33,9 +33,6 @@
     <nav class="tabs" role="tablist" aria-label="화면 전환">
       <button class="tab is-active" id="tabToday" type="button" role="tab" aria-selected="true" aria-controls="viewToday">
         <span aria-hidden="true">📤</span> 오늘 업로드
-      </button>
-      <button class="tab" id="tabBlog" type="button" role="tab" aria-selected="false" aria-controls="viewBlog" tabindex="-1">
-        <span aria-hidden="true">📝</span> 블로그
       </button>
       <button class="tab" id="tabStats" type="button" role="tab" aria-selected="false" aria-controls="viewStats" tabindex="-1">
         <span aria-hidden="true">📊</span> 채널 성과
@@ -96,8 +93,8 @@
           <div class="sec-head">
             <span class="step" aria-hidden="true">2</span>
             <div class="sec-title">
-              <h2 id="videoHeading">영상 열기 · 다운로드</h2>
-              <p class="sec-sub">구글 드라이브에서 받기</p>
+              <h2 id="videoHeading">영상 · 썸네일 받기</h2>
+              <p class="sec-sub">영상은 드라이브에서, 썸네일은 바로 저장</p>
             </div>
           </div>
           <a class="btn btn-outline" id="dlStory" href="#" target="_blank" rel="noopener" aria-disabled="true">
@@ -108,6 +105,29 @@
             <span class="btn-ico" aria-hidden="true">📥</span>
             <span class="btn-text" id="dlFullText">풀버전 영상 받기 (드라이브)</span>
           </a>
+
+          <!-- 🖼️ 9:16 썸네일 (data.json videos.thumbnail) -->
+          <div class="thumb-block" id="thumbBlock" hidden>
+            <div class="thumb-top">
+              <span class="thumb-badge" id="thumbBadge">9:16</span>
+              <span class="thumb-label" id="thumbLabel">9:16 썸네일</span>
+            </div>
+            <div class="thumb-row">
+              <a class="thumb-preview" id="thumbPreview" href="#" target="_blank" rel="noopener" aria-label="썸네일 원본 보기">
+                <img id="thumbImg" alt="9:16 썸네일 미리보기" width="1080" height="1920" loading="lazy">
+              </a>
+              <div class="thumb-side">
+                <a class="btn btn-copy btn-thumb-save" id="dlThumb" href="#" download>
+                  <span class="btn-ico" aria-hidden="true">🖼️</span>
+                  <span class="btn-text">이미지 저장</span>
+                </a>
+                <a class="btn btn-ghost btn-thumb-drive" id="thumbDrive" href="#" target="_blank" rel="noopener">
+                  <span class="btn-text">드라이브 원본 ↗</span>
+                </a>
+                <p class="thumb-hint">미리보기를 길게 눌러도 저장돼요</p>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section class="card" aria-labelledby="launchHeading">
@@ -127,117 +147,81 @@
             <span class="btn-ico" aria-hidden="true">🟢</span>
             <span class="btn-text">네이버 클립 바로 올리기</span>
           </a>
-          <a class="btn btn-ghost" id="goNaverProfile" href="#" target="_blank" rel="noopener" aria-disabled="true">
-            <span class="btn-text">네이버 클립 프로필 (앱 열기) ↗</span>
-          </a>
+          <a class="sublink" id="goNaverStudio" href="#" target="_blank" rel="noopener">크리에이터 스튜디오 웹 열기 ↗</a>
           <p class="hint" id="karrotHint" hidden>당근 앱이 안 열렸다면 아래 「당근 비즈프로필 웹 열기」를 눌러 주세요.</p>
         </section>
 
-        <section class="card" aria-labelledby="shortcutHeading">
+        <section class="card" id="blogSection" aria-labelledby="blogHeading">
           <div class="sec-head">
-            <span class="step" aria-hidden="true">↗</span>
+            <span class="step" aria-hidden="true">4</span>
             <div class="sec-title">
-              <h2 id="shortcutHeading">채널 바로가기</h2>
-              <p class="sec-sub">유튜브 · 인스타 · 틱톡 · 당근 · 네이버 클립</p>
+              <h2 id="blogHeading">📝 오늘 블로그 초안</h2>
+              <p class="sec-sub" id="blogSub">월·수·금 07:05 보컬 QnA · 토 09:07 실제 후기 모음</p>
             </div>
           </div>
-          <div class="chips" id="todayShortcuts">
-            <a class="chip chip-yt" id="scYoutube" href="https://www.youtube.com/@yeonhostudio/shorts" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">▶️</span>유튜브 <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="chip chip-ig" id="scInstagram" href="https://www.instagram.com/yeonhostudio/" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">📸</span>인스타 <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="chip chip-tt" id="scTiktok" href="https://www.tiktok.com/@yeonhostudio" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">🎵</span>틱톡 <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="chip chip-dg" id="scDaangn" href="https://bizprofile.daangn.com/biz_accounts/40162" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">🥕</span>당근 <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="chip chip-nv" id="scNaver" href="https://clipcreators.naver.com/web" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">🟢</span>네이버 클립 <span class="arr" aria-hidden="true">↗</span></a>
+          <div class="blog-meta-row">
+            <span class="blog-status" id="blogStatus" aria-live="polite">불러오는 중…</span>
+            <span class="blog-draft-meta" id="blogDraftMeta"></span>
           </div>
-          <button class="btn btn-ghost btn-gostats" id="goStats" type="button">
-            <span class="btn-text">📊 채널 성과 대시보드 보기 →</span>
-          </button>
+
+          <div class="error" id="blogError" role="alert" hidden>
+            <span>블로그 초안 데이터를 불러오지 못했어요.</span>
+            <button type="button" id="blogRetryBtn">다시 시도</button>
+          </div>
+
+          <!-- 초안 있음 -->
+          <div class="blog-draft" id="blogDraftCard" hidden>
+            <div class="blog-cat-row">
+              <span class="blog-cat" id="blogCat">보컬 QnA</span>
+            </div>
+            <h3 class="blog-title" id="blogTitle"></h3>
+            <div class="pv-block">
+              <div class="pv-label">본문 미리보기</div>
+              <pre class="pv-text blog-body" id="blogBody"></pre>
+            </div>
+            <div class="blog-copy-row">
+              <button class="btn btn-copy btn-blog-copy" id="copyBlogTitle" type="button" disabled>
+                <span class="btn-ico" aria-hidden="true">📋</span>
+                <span class="btn-text" id="copyBlogTitleText">제목 복사</span>
+              </button>
+              <button class="btn btn-copy btn-blog-copy" id="copyBlogBody" type="button" disabled>
+                <span class="btn-ico" aria-hidden="true">📋</span>
+                <span class="btn-text" id="copyBlogBodyText">본문 복사</span>
+              </button>
+            </div>
+            <button class="btn btn-copy btn-blog-all" id="copyBlogAll" type="button" disabled>
+              <span class="btn-ico" aria-hidden="true">📋</span>
+              <span class="btn-text" id="copyBlogAllText">제목+본문 한번에 복사</span>
+            </button>
+            <a class="sublink" id="blogDriveLink" href="#" target="_blank" rel="noopener" hidden>드라이브 원본 초안 보기 ↗</a>
+          </div>
+
+          <!-- 초안 없음 -->
+          <div class="blog-empty" id="blogEmptyCard" hidden>
+            <div class="blog-empty-ico" aria-hidden="true">📝</div>
+            <p class="blog-empty-msg" id="blogEmptyMsg">초안이 도착하면 여기에 바로 보여 드려요.</p>
+            <ul class="blog-plan" id="blogPlan" aria-label="블로그 초안 일정">
+              <li><span class="blog-plan-cat">보컬 QnA</span><span class="blog-plan-when">월 · 수 · 금 07:05</span></li>
+              <li><span class="blog-plan-cat is-review">실제 후기 모음</span><span class="blog-plan-when">토 09:07</span></li>
+            </ul>
+            <p class="blog-empty-sub">이비가 초안을 드라이브 「블로그 초안」 폴더에 올리면 잠시 뒤 자동으로 여기 들어와요.</p>
+          </div>
+
+          <div class="blog-links">
+            <a class="btn btn-naver" id="goBlogWrite" href="https://blog.naver.com/PostWriteForm.naver?blogId=shoutleader" target="_blank" rel="noopener">
+              <span class="btn-ico" aria-hidden="true">✏️</span>
+              <span class="btn-text">네이버 블로그 글쓰기</span>
+            </a>
+            <a class="btn btn-outline" id="goBlog" href="https://blog.naver.com/shoutleader" target="_blank" rel="noopener">
+              <span class="btn-ico" aria-hidden="true">📝</span>
+              <span class="btn-text">네이버 블로그 바로가기</span>
+            </a>
+          </div>
         </section>
       </main>
     </div>
 
-    <!-- ══════════ 탭 2 · 블로그 ══════════ -->
-    <div class="tab-panel" id="viewBlog" role="tabpanel" aria-labelledby="tabBlog" hidden>
-      <section class="today blog-head" aria-label="네이버 블로그 초안">
-        <div class="today-top">
-          <span class="today-date" id="blogDate">오늘</span>
-          <span class="today-tag">네이버 블로그</span>
-        </div>
-        <div class="blog-status" id="blogStatus" aria-live="polite">불러오는 중…</div>
-        <div class="today-foot"><span class="pulse-dot" aria-hidden="true"></span><span id="blogSub">월·수·금 07:05 보컬 QnA · 토 09:07 실제 후기 모음</span></div>
-      </section>
-
-      <div class="error" id="blogError" role="alert" hidden>
-        <span>블로그 초안 데이터를 불러오지 못했어요.</span>
-        <button type="button" id="blogRetryBtn">다시 시도</button>
-      </div>
-
-      <!-- 초안 있음 -->
-      <section class="card" id="blogDraftCard" aria-labelledby="blogDraftHeading" hidden>
-        <div class="sec-head">
-          <span class="step" aria-hidden="true">📝</span>
-          <div class="sec-title">
-            <h2 id="blogDraftHeading">최신 초안</h2>
-            <p class="sec-sub" id="blogDraftMeta"></p>
-          </div>
-        </div>
-        <div class="blog-cat-row">
-          <span class="blog-cat" id="blogCat">보컬 QnA</span>
-        </div>
-        <h3 class="blog-title" id="blogTitle"></h3>
-        <div class="pv-block">
-          <div class="pv-label">본문 미리보기</div>
-          <pre class="pv-text blog-body" id="blogBody"></pre>
-        </div>
-        <div class="blog-copy-row">
-          <button class="btn btn-copy btn-blog-copy" id="copyBlogTitle" type="button" disabled>
-            <span class="btn-ico" aria-hidden="true">📋</span>
-            <span class="btn-text" id="copyBlogTitleText">제목 복사</span>
-          </button>
-          <button class="btn btn-copy btn-blog-copy" id="copyBlogBody" type="button" disabled>
-            <span class="btn-ico" aria-hidden="true">📋</span>
-            <span class="btn-text" id="copyBlogBodyText">본문 복사</span>
-          </button>
-        </div>
-        <button class="btn btn-copy btn-blog-all" id="copyBlogAll" type="button" disabled>
-          <span class="btn-ico" aria-hidden="true">📋</span>
-          <span class="btn-text" id="copyBlogAllText">제목+본문 한번에 복사</span>
-        </button>
-        <a class="sublink" id="blogDriveLink" href="#" target="_blank" rel="noopener" hidden>드라이브 원본 초안 보기 ↗</a>
-      </section>
-
-      <!-- 초안 없음 -->
-      <section class="card blog-empty" id="blogEmptyCard" aria-labelledby="blogEmptyHeading" hidden>
-        <div class="blog-empty-ico" aria-hidden="true">📝</div>
-        <h2 id="blogEmptyHeading">아직 도착한 초안이 없어요</h2>
-        <p class="blog-empty-msg" id="blogEmptyMsg">초안이 도착하면 여기에 바로 보여 드려요.</p>
-        <ul class="blog-plan" id="blogPlan" aria-label="블로그 초안 일정">
-          <li><span class="blog-plan-cat">보컬 QnA</span><span class="blog-plan-when">월 · 수 · 금 07:05</span></li>
-          <li><span class="blog-plan-cat is-review">실제 후기 모음</span><span class="blog-plan-when">토 09:07</span></li>
-        </ul>
-        <p class="blog-empty-sub">이비가 초안을 드라이브 「블로그 초안」 폴더에 올리면 잠시 뒤 자동으로 여기 들어와요.</p>
-      </section>
-
-      <!-- 네이버 블로그 링크 -->
-      <section class="card" aria-labelledby="blogLinksHeading">
-        <div class="sec-head">
-          <span class="step" aria-hidden="true">↗</span>
-          <div class="sec-title">
-            <h2 id="blogLinksHeading">네이버 블로그</h2>
-            <p class="sec-sub">blog.naver.com/shoutleader</p>
-          </div>
-        </div>
-        <a class="btn btn-naver" id="goBlogWrite" href="https://blog.naver.com/PostWriteForm.naver?blogId=shoutleader" target="_blank" rel="noopener">
-          <span class="btn-ico" aria-hidden="true">✏️</span>
-          <span class="btn-text">네이버 블로그 글쓰기</span>
-        </a>
-        <a class="btn btn-outline" id="goBlog" href="https://blog.naver.com/shoutleader" target="_blank" rel="noopener">
-          <span class="btn-ico" aria-hidden="true">📝</span>
-          <span class="btn-text">네이버 블로그 바로가기</span>
-        </a>
-      </section>
-    </div>
-
-    <!-- ══════════ 탭 3 · 채널 성과 ══════════ -->
+    <!-- ══════════ 탭 2 · 채널 성과 ══════════ -->
     <div class="tab-panel" id="viewStats" role="tabpanel" aria-labelledby="tabStats" hidden>
       <section class="today stats-head" aria-label="기준 시각">
         <div class="today-top">
@@ -291,6 +275,6 @@
     <div class="noscript">이 페이지는 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요.</div>
   </noscript>
 
-  <script src="app.js?v=20261229-clip" defer></script>
+  <script src="app.js?v=20261230-thumb" defer></script>
 </body>
 </html>

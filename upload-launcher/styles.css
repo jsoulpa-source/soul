@@ -1196,16 +1196,190 @@ body {
 }
 
 /* ═════════════════════════════════════════════
-   블로그 탭 (v3 추가)
+   블로그 (v3 추가 · v6 첫 화면 섹션으로 통합)
    ═════════════════════════════════════════════ */
 
+.blog-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: -2px 0 10px;
+}
+
+.blog-date-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #b8c4de;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  white-space: nowrap;
+}
+
 .blog-status {
-  font-size: 25px;
-  font-weight: 900;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--gold-2);
+  background: rgba(245, 185, 66, 0.12);
+  border: 1px solid rgba(245, 185, 66, 0.35);
+  white-space: nowrap;
+}
+
+.blog-draft-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.blog-draft[hidden],
+.blog-empty[hidden] { display: none; }
+
+.blog-links {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px dashed var(--line);
+}
+
+.blog-links .btn { margin-top: 10px; }
+.blog-links .btn:first-child { margin-top: 0; }
+
+/* ═════════════════════════════════════════════
+   🖼️ 9:16 썸네일 카드 (v6 추가 · data.json videos.thumbnail)
+   ═════════════════════════════════════════════ */
+
+.thumb-block {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.thumb-block[hidden] { display: none; }
+
+.thumb-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.thumb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #04261c;
+  background: linear-gradient(135deg, #5cf5cf, var(--mint));
+  box-shadow: 0 4px 12px rgba(52, 234, 184, 0.22);
+  white-space: nowrap;
+}
+
+.thumb-label {
+  font-size: 14px;
+  font-weight: 800;
   color: var(--ivory);
+  letter-spacing: -0.01em;
   word-break: keep-all;
+}
+
+.thumb-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.thumb-preview {
+  position: relative;
+  flex: none;
+  width: 118px;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(245, 185, 66, 0.42);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  display: block;
+  touch-action: manipulation;
+}
+
+.thumb-preview:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.thumb-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-touch-callout: default;
+  user-select: none;
+}
+
+.thumb-preview.is-error img { display: none; }
+
+.thumb-preview.is-error::after {
+  content: "미리보기를 불러오지 못했어요";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.thumb-side {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-thumb-save {
+  min-height: 54px;
+  padding: 10px 8px;
+  font-size: 16px;
+}
+
+.btn-thumb-drive {
+  min-height: 46px;
+  padding: 8px 8px;
+  font-size: 13.5px;
+  color: var(--gold-2);
+  border-color: rgba(245, 185, 66, 0.42);
+}
+
+.thumb-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+  word-break: keep-all;
+}
+
+@media (max-width: 380px) {
+  .tab { font-size: 13px; }
+  .btn-blog-copy { font-size: 15px; }
+  .thumb-preview { width: 104px; }
+  .btn-thumb-save { font-size: 15px; }
 }
 
 /* ── 최신 초안 카드 ─────────────────────────── */
