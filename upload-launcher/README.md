@@ -21,7 +21,8 @@
 | `episode.badge` | 상단 큰 배지 문구 (없으면 `label + short_title`) | `5편 박치 탈출` |
 | `videos.story.badge` | 스토리용 영상 길이 표기 — 버튼 앞에 붙는다 | `58초` |
 | `videos.story.drive_url` | 당근 스토리용 압축 영상 드라이브 링크 (`drivesdk`) | `https://drive.google.com/file/d/<ID>/view?usp=drivesdk` |
-| `videos.full.drive_url` | 풀버전(네이버 클립용) 영상 드라이브 링크 | `https://drive.google.com/file/d/<ID>/view?usp=drivesdk` |
+| `videos.full.badge` | 네이버 클립용 영상 길이 표기 (참고용 · 버튼 문구는 `button_label`) | `88초` |
+| `videos.full.drive_url` | 네이버 클립용 영상 드라이브 링크 (네이버 클립 90초 제한 → 88초 이내 사본) | `https://drive.google.com/file/d/<ID>/view?usp=drivesdk` |
 | `videos.story.button_label` / `videos.full.button_label` | (선택) 버튼 문구를 직접 지정하고 싶을 때 | 없으면 자동 문구 |
 | `captions.naver_clip.text` | **복사 버튼·미리보기가 쓰는 최종 멘트 전문** (제목+본문+마무리+해시태그) | — |
 | `captions.naver_clip.title/body/hashtags` | 참고용 구조화 필드 | — |
@@ -31,6 +32,8 @@
 | `links.karrot_web_fallback` | 딥링크가 안 열릴 때 여는 당근 비즈프로필 웹 | `https://bizprofile.daangn.com/biz_accounts/40162` |
 | `links.naver_clip_studio` | 네이버 클립 크리에이터 스튜디오 | `https://clipcreators.naver.com/web` |
 | `links.naver_clip_profile` | 네이버 클립 프로필(앱 열기) | `https://naver.me/GYDQrsfB` |
+
+> **네이버 클립 길이**: 네이버 클립은 90초(1분 30초) 제한이 있어 `videos.full`은 88초 이내 클립용 사본을 가리킨다(원본 영상은 드라이브 「완성된 영상」에 그대로 보존).
 
 > **중요**: 앱이 복사하는 멘트는 오직 `captions.*.text` 하나다. 새 편으로 바꿀 때 `text`를 반드시 새 멘트 전문으로 통째로 넣는다(`title/body/hashtags`만 바꾸고 `text`를 안 바꾸면 옛 멘트가 복사된다).
 
