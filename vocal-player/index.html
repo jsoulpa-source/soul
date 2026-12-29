@@ -11,7 +11,7 @@
 <!-- v9.10 — 화음 완료 «Two voices, one chord.» 세리프 이탤릭 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <!-- v5.0 · 자켓 손글씨 폰트 -->
-<meta name="build" content="v9.45-2026-12-29-bg-audio-file-keepalive">
+<meta name="build" content="v9.46-2026-12-29-bg-audio-20s-keepalive">
 <meta name="app-build" content="v8.77-2026-12-11-characters-foot-floor-name-default-horang-rhythm-graffiti">
 <meta name="theme-color" content="#151029">
 <!-- v9.29 — 첫 페인트: 홈과 같은 미드나잇 인디고(#151029) 단색.
@@ -836,6 +836,16 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:3px solid var(
   border:1px solid #e3d2fa; border-radius:999px; padding:6px 10px}
 .hm-tile.rh .go{color:#be185d; background:#fde7f1; border-color:#f8cfe0}
 .hm-foot{text-align:center; font-size:10.5px; color:#a79dc2; padding-top:1px}
+/* v9.46 — 홈 화면 왼쪽 아래 작은 버전 칩: 폰에서 캐시가 풀려 최신 버전이 적용됐는지 눈으로 바로 확인 */
+.hm-ver{position:fixed; left:14px; bottom:calc(22px + env(safe-area-inset-bottom)); z-index:29; pointer-events:none;
+  display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; line-height:1;
+  font-size:11px; font-weight:800; letter-spacing:.02em; color:#e3d8fa;
+  background:rgba(22,15,40,.62); border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+.hm-ver i{font-style:normal; font-size:9px; color:#7ee2a8}
+html[data-theme="light"] .hm-ver, html[data-theme="paper"] .hm-ver{color:#4a3a73; background:rgba(255,255,255,.82); border-color:#e3d6fa}
+#homeScreen.studio-open .hm-ver, #homeScreen.board-open .hm-ver{display:none !important}
+html[data-theme="vip"]:not(#vh817) .hm-ver{color:#f2d488; background:rgba(28,21,56,.86); border-color:rgba(242,212,136,.42)}
 
 /* ---------- 리듬 연습 루트 ----------
    v2.4.1 — 클래스 이름 충돌 수정: 예전엔 이 규칙이 `.rt` 였는데, 최근 연습한 곡(.ritem .rt)과
@@ -8290,7 +8300,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
       <button class="minitog" id="sfxBtn" aria-pressed="true" title="버튼 효과음 켜기/끄기">🔔 <b>ON</b></button>
       <button class="minitog" id="oneLoopBtn" aria-pressed="false" title="한 곡 반복">🔂 <b>한곡</b></button>
       <button class="minitog" id="profBtn" type="button" data-prof-open title="스튜디오 꾸미기 · 레슨 기록판">🎨 <b>꾸미기</b></button>
-      <span class="buildtag" id="buildTag">v9.45</span>
+      <span class="buildtag" id="buildTag">v9.46</span>
     </div>
   </header>
 
@@ -8570,6 +8580,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
 <!-- ===================== v4.0 · 🏠 연호 스튜디오 홈 ===================== -->
 <section class="home" id="homeScreen" aria-label="모드 선택">
   <div class="hm-in">
+   <span class="hm-ver" id="hmVer" aria-label="앱 버전"><i>●</i>v9.46</span>
 
    <button class="theme-tog" id="themeTog" type="button" aria-pressed="false" aria-label="다크모드로 바꾸기">
      <span class="tt-ico" aria-hidden="true">🌙</span><span class="tt-tx">다크모드</span>
@@ -8703,7 +8714,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
       <span>플레이어</span>
     </a>
 
-    <div class="hm-foot">v9.45 · 오리지널 로고</div>
+    <div class="hm-foot">v9.46 · 오리지널 로고</div>
    </div>
 
    <div class="hm-studio" id="studioView" hidden>
@@ -13378,22 +13389,30 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   const keepAliveEl = $('#keepAlive');
   let keepAliveUrl = '';
 
+  /* v9.46 — ✅ 안드로이드 크롬 '미디어 재생' 자격을 제대로 얻는 유지용 WAV.
+     v9.45 의 1초 WAV(±2·volume 0.05)는 크롬이 '짧은 소리(Transient)'로 보고,
+     화면이 꺼지면 미디어 알림·오디오 포커스를 주지 않았다.
+     · Chromium 은 미디어 길이가 5초를 넘어야만 MediaSession Type=Content 로 인정한다
+       (그래야 안드로이드가 크롬을 포그라운드 미디어 재생으로 보고 백그라운드를 막지 않는다).
+     · 출력 음압이 -72.25 dBFS 아래면 크롬이 '무음'으로 본다(AudioOutputStream kSilenceThresholdDBFS).
+     → 20초 · 16비트 · 8kHz · 25Hz 사인(진폭 128 LSB ≈ -51 dBFS) 반복으로 바꿨다.
+       25Hz 는 사람 듣기 한계(≈80 dB SPL) 아래 + 폰 스피커가 못 내는 대역이라 귀에는 안 들리고,
+       무음 판정 기준은 20 dB 넘게 통과한다. 20초 = 정확히 500주기라 이음매도 없다. */
   function ensureKeepAliveSrc() {
     if (keepAliveUrl || !keepAliveEl) return;
     if (keepAliveEl.srcObject) return;              /* v7.4 — 스트림 라우팅이면 WAV 안 씀 */
     try {
-      const sr = 8000, n = sr;                      // 1초 무음 WAV (8kHz · 8bit)
-      const ab = new ArrayBuffer(44 + n);
+      const sr = 8000, n = sr * 20, bytes = n * 2;  // 20초 · 16비트 모노 (5초 이상이어야 잠금화면 미디어 알림이 뜬다)
+      const ab = new ArrayBuffer(44 + bytes);
       const dv = new DataView(ab);
       const put = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
-      put(0, 'RIFF'); dv.setUint32(4, 36 + n, true); put(8, 'WAVE'); put(12, 'fmt ');
+      put(0, 'RIFF'); dv.setUint32(4, 36 + bytes, true); put(8, 'WAVE'); put(12, 'fmt ');
       dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
-      dv.setUint32(24, sr, true); dv.setUint32(28, sr, true);
-      dv.setUint16(32, 1, true); dv.setUint16(34, 8, true);
-      put(36, 'data'); dv.setUint32(40, n, true);
-      /* v7.4 — 완전 무음(128)은 안드로이드가 '무음'으로 판단해 블루투스 포커스를 안 준다.
-         들리지 않을 만큼만 흔들어(128±1) '소리 나는 스트림'으로 인식시킨다. */
-      for (let i = 0; i < n; i++) dv.setUint8(44 + i, i % 2 ? 130 : 126);
+      dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true);
+      dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+      put(36, 'data'); dv.setUint32(40, bytes, true);
+      const AMP = 128, HZ = 25;                     // 8kHz ÷ 25Hz = 320샘플/주기 · 20초 = 500주기
+      for (let i = 0; i < n; i++) dv.setInt16(44 + i * 2, Math.round(AMP * Math.sin(2 * Math.PI * HZ * i / sr)), true);
       keepAliveUrl = URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
       keepAliveEl.src = keepAliveUrl;
       keepAliveEl.loop = true;
@@ -13404,8 +13423,9 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function keepAlivePlay() {
     if (!keepAliveEl) return;
     ensureKeepAliveSrc();
-    if (keepAliveEl.srcObject) { keepAliveEl.volume = 1; keepAliveEl.muted = false; }
-    else { keepAliveEl.volume = 0.05; keepAliveEl.muted = false; }
+    /* v9.46 — WAV 자체가 -51 dBFS 로 아주 작다 → volume 1 (더 줄이면 크롬 무음 판정에 걸린다) */
+    keepAliveEl.volume = 1;
+    keepAliveEl.muted = false;
     if (!keepAliveEl.paused) return;
     kaInternal = Date.now();
     const p = keepAliveEl.play();
@@ -13531,9 +13551,19 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     if (engine.buffer) updateMediaPlayback();
   });
 
-  /* v9.45 — 화면이 꺼지면 rAF(frame)가 멈춰 잠금화면 시크바·재생 상태가 굳는다 → 1초마다 따로 갱신 */
+  /* v9.46 — 1초마다 '백그라운드 생존' 점검 (화면 꺼짐·다른 앱 전환 포함)
+     · 유지용 <audio> 가 멈췄으면 다시 재생, AudioContext 가 잠들었으면 깨운다
+     · 화면이 꺼져 rAF(frame)가 멈춘 동안 잠금화면 시크바·재생 상태도 이 타이머가 갱신한다 */
   setInterval(() => {
-    if (!document.hidden || !engine.playing) return;
+    if (!engine.playing) return;
+    try {
+      if (keepAliveEl && keepAliveEl.paused) keepAlivePlay();
+      if (engine.ctx && engine.ctx.state !== 'running') {
+        const rp = engine.ctx.resume();
+        if (rp && rp.catch) rp.catch(() => {});
+      }
+    } catch (e) { /* noop */ }
+    if (!document.hidden) return;
     try {
       state.pos = heardPos();
       updateMediaState(state.pos);
@@ -14451,7 +14481,11 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     syncLyricsHeight();
     if (lineEls.length) layoutLyrics(Math.max(0, state.lineIndex), true);
     updateGoActive();
-    if (engine.playing) keepAlivePlay();
+    if (engine.playing) {
+      keepAlivePlay();
+      try { if (engine.ctx && engine.ctx.state !== 'running') engine.ctx.resume().catch(() => {}); } catch (e) { /* noop */ }
+      updateMediaPlayback();
+    }
   });
 
   // 화면 크기
@@ -14548,8 +14582,44 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
 
   // 서비스워커 (오프라인 설치용 · 캐시 없음)
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    /* v9.46 — sw.js 는 HTTP 캐시(깃허브 10분)를 건너뛰고 항상 새로 확인한다.
+       앱을 오래 열어 둔 채 화면만 다시 켜도 업데이트를 확인하고, 새 서비스워커가 교체되면
+       (controllerchange) 재생 중이 아닐 때 새로고침해 최신 버전으로 바꾼다. */
+    const hadSWCtrl = !!navigator.serviceWorker.controller;
+    let swPending = false, swReloading = false;
+    const swTryReload = () => {
+      if (!swPending || swReloading) return;
+      const ae = document.activeElement;
+      if (engine.playing || (ae && /INPUT|TEXTAREA/.test(ae.tagName))) return;
+      swReloading = true;
+      location.reload();
+    };
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      const check = () => { try { const r = reg.update(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* noop */ } };
+      check();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+      window.addEventListener('online', check);
+      setInterval(check, 10 * 60 * 1000);
+    }).catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadSWCtrl || swReloading) return;
+      swPending = true;
+      swTryReload();
+      if (!swReloading) { try { toast('✨ 새 버전이 준비됐어요 — 재생을 멈추면 새로고침돼요'); } catch (e) { /* noop */ } }
+    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) swTryReload(); });
   }
+
+  /* v9.46 — 새 버전이 기기에 처음 적용되면 한 번 알려 준다 (캐시가 풀려 최신이 떴는지 확인용) */
+  try {
+    const shortVer = ((document.querySelector('meta[name="build"]') || {}).content || '').split('-')[0];
+    const prevVer = localStorage.getItem('ys_seen_ver') || '';
+    if (shortVer && prevVer !== shortVer) {
+      setTimeout(() => toast('✨ ' + shortVer + ' 적용됨 — 화면 꺼도 재생 계속돼요'), 900);
+      /* 새 서비스워커가 곧바로 새로고침시켜도 안내가 한 번은 보이게, 기록은 4초 뒤에 */
+      setTimeout(() => { try { localStorage.setItem('ys_seen_ver', shortVer); } catch (e2) { /* noop */ } }, 4000);
+    } else if (shortVer) localStorage.setItem('ys_seen_ver', shortVer);
+  } catch (e) { /* noop */ }
 
 
   // 테스트/디버그용
@@ -14569,6 +14639,17 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
     scroll: () => ({ top: viewportEl.scrollTop, auto: autoTop, manualUntil: manualScrollUntil, max: maxScroll() }),
     markManualScroll, backToCurrentLine, layoutLyrics,
     keepAlive: () => keepAliveEl,
+    bg: () => ({
+      build: (document.querySelector('meta[name="build"]') || {}).content || '',
+      ctx: engine.ctx ? engine.ctx.state : null,
+      playing: engine.playing,
+      keepAlive: keepAliveEl ? {
+        paused: keepAliveEl.paused, volume: keepAliveEl.volume, muted: keepAliveEl.muted, loop: keepAliveEl.loop,
+        duration: keepAliveEl.duration, currentTime: keepAliveEl.currentTime, readyState: keepAliveEl.readyState,
+        hasSrcObject: !!keepAliveEl.srcObject, src: (keepAliveEl.src || '').slice(0, 5),
+      } : null,
+      media: (('mediaSession' in navigator) ? navigator.mediaSession.playbackState : null),
+    }),
     setPage,
     stopPlayer: stopPlayerNow,
     mediaRefresh: () => { try { setupMediaSession(); } catch (e) { /* noop */ } },
@@ -34340,14 +34421,16 @@ window.ST = { SoundTouch, SimpleFilter, WebAudioBufferSource, PitchShifter, Rate
   function kaSrc() {
     if (kaUrl) return kaUrl;
     try {
-      var sr = 8000, n = sr, ab = new ArrayBuffer(44 + n), dv = new DataView(ab);
+      /* v9.46 — 20초 · 25Hz 아주 작은 사인(≈-51 dBFS) WAV. 1초 완전 무음은 크롬이 '짧은 소리'로 보고
+         화면이 꺼지면 미디어 알림·오디오 포커스를 안 준다(5초 이상이어야 백그라운드 재생이 유지된다). */
+      var sr = 8000, n = sr * 20, bytes = n * 2, ab = new ArrayBuffer(44 + bytes), dv = new DataView(ab);
       var put = function (o, s) { for (var i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
-      put(0, 'RIFF'); dv.setUint32(4, 36 + n, true); put(8, 'WAVE'); put(12, 'fmt ');
+      put(0, 'RIFF'); dv.setUint32(4, 36 + bytes, true); put(8, 'WAVE'); put(12, 'fmt ');
       dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
-      dv.setUint32(24, sr, true); dv.setUint32(28, sr, true);
-      dv.setUint16(32, 1, true); dv.setUint16(34, 8, true);
-      put(36, 'data'); dv.setUint32(40, n, true);
-      for (var i = 0; i < n; i++) dv.setUint8(44 + i, 128);
+      dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true);
+      dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+      put(36, 'data'); dv.setUint32(40, bytes, true);
+      for (var i2 = 0; i2 < n; i2++) dv.setInt16(44 + i2 * 2, Math.round(128 * Math.sin(2 * Math.PI * 25 * i2 / sr)), true);
       kaUrl = URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
     } catch (e) { kaUrl = null; }
     return kaUrl;
