@@ -797,7 +797,7 @@ body.stage-full .toast{ bottom:calc(136px + var(--safe-bot)); }
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration:.001s !important; transition-duration:.001s !important; }
 }
-/* ================= v8: NEON 포인트 안무 (이번 주 릴스) ================= */
+/* ================= v8: 이번 주 챌린지 카드 ================= */
 .routine-card.weekly{
   border-color:rgba(216,164,255,.55);
   background:linear-gradient(135deg, rgba(216,164,255,.16) 0%, #1B1622 58%);
@@ -1176,8 +1176,8 @@ body{
       </div>
     </section>
 
-    <section class="block" id="weeklyBlock">
-      <div class="block-head"><h2>이번 주 챌린지<span class="bh-tag">매주 바뀜</span></h2><span class="sec-count" id="weeklyCount">0 / 1 완료</span></div>
+    <section class="block" id="weeklyBlock" hidden>
+      <div class="block-head"><h2>이번 주 챌린지<span class="bh-tag">매주 바뀜</span></h2><span class="sec-count" id="weeklyCount">0 / 0 완료</span></div>
       <div class="routine-list" id="weeklyList"></div>
       <button class="done-strip" id="weeklyStrip" type="button" hidden><span class="ds-check" aria-hidden="true">✓</span><span class="ds-txt" id="weeklyStripTxt">완료한 챌린지 0개 · 펼치기</span><span class="ds-chev" id="weeklyStripChev" aria-hidden="true">▸</span></button>
     </section>
@@ -1337,7 +1337,7 @@ body{
         <div class="ref-tray" id="refTray" hidden aria-label="원본 영상·챌린지 참고 링크">
           <div class="ref-head">
             <span class="ref-ico" aria-hidden="true">🔗</span>
-            <span class="ref-title" id="refTitle">A2O LITE 「NEON」 원본 참고</span>
+            <span class="ref-title" id="refTitle">원본 영상·챌린지 참고</span>
           </div>
           <div class="ref-main" id="refMain"></div>
           <div class="ref-more" id="refMore"></div>
@@ -1573,39 +1573,10 @@ var MOVES = {
   neonMoodWide:  { name:'손 툭툭 바운스', cue:'두 발 넓게! 손바닥 번갈아 툭툭 — 무릎 톡톡' },
   neonMoodV:     { name:'양팔 번쩍 & 검지 포인트', cue:'양팔 번쩍! 한 손 검지로 위 — 다른 손은 허리에' },
   neonMoodBounce:{ name:'주먹 들고 좌우 톡톡', cue:'주먹을 어깨 높이로 — 좌우로 톡톡!' },
-  neonMoodShimmy:{ name:'양팔 활짝 & 검지 마무리', cue:'양손 머리 옆으로 → 양팔 활짝! 한 손 검지로 마무리' },
-
-  /* ---- 04 A2O LITE 「NEON」 제이블랙 x 리정 챌린지 — 실제 리정 춤(8카운트 × 6 = 48박 · 130 BPM · 22.15초)을 영상에서 그대로 추적 ---- */
-  neonWide:  { name:'와이드 바운스 & 백턴', cue:'두 발 넓게! 무릎 톡톡 앉았다 — 팔 휘둘러 뒤로 한 바퀴' },
-  neonArmUp: { name:'팔 올려 턴 & 양팔 V', cue:'등 돌린 채 팔 위로 — 돌아서며 양팔 V! 발은 고정' },
-  neonSide:  { name:'사이드 바운스 & 숙여 스윙', cue:'옆으로 톡톡 밟다가 — 허리 숙여 팔 크게 휘둘러요' },
-  neonKick:  { name:'옆차기 & 펌핑 스텝', cue:'옆으로 발차기 한 번! 돌아서 양팔 펌핑 — 넓게 서서 스텝' },
-  neonSquat: { name:'쪼그려 앉아 점프', cue:'잔발 스텝 → 쪼그려 앉았다가 — 두 팔 위로 점프!' },
-  neonLean:  { name:'턴 스텝 & 앞숙여 마무리', cue:'넓게 바운스 → 턴하며 무릎 들기 — 앞으로 숙여 양팔 활짝!' },
-
-  /* ---- ILLIT 「체포하겠어」 챌린지 — 18초 공식 챌린지(모자 휙 → 개다리춤 → 호루라기 → 손가락 총)를 1인용으로 ---- */
-  arrestCap:     { name:'모자 휙 & 개다리춤', cue:'모자 챙 잡고 위로 휙! 두 발 고정 — 무릎 안쪽·바깥쪽 개다리춤 톡톡' },
-  arrestWhistle: { name:'호루라기 & 총 장전', cue:'한 손은 입 가까이 — 삐익! 다른 손바닥 옆으로, 가슴 앞 손가락 총 장전 — 콕콕!' },
-  arrestPoint:   { name:'45° 포인트 & 얼굴 검지', cue:'한 팔 45도 위로 쭉 — 무릎 들기! 양손 얼굴 옆 → 검지로 입술 쉿, 손바닥 옆으로 뭐야?' },
-  arrestGun:     { name:'손가락 총 발사 & 마무리', cue:'양손 손가락 총 가슴 높이 — 탕! 앞으로 살짝 기울여 윙크, 한 손 허리에 카메라로 탕! 정지' }
+  neonMoodShimmy:{ name:'양팔 활짝 & 검지 마무리', cue:'양손 머리 옆으로 → 양팔 활짝! 한 손 검지로 마무리' }
 };
 
 var ROUTINES = [
-  { id:'arrest', num:'NEW', weekly:true, title:'체포하겠어 챌린지 · 아일릿', sub:'모자 휙→개다리춤→호루라기→손가락 총', bpm:146, moves:['arrestCap','arrestWhistle','arrestPoint','arrestGun'],
-    refTitle:"ILLIT 「체포하겠어」 원본 참고",
-    refs:[
-      { yt:'V2V9-9VhYJo', url:'https://www.youtube.com/watch?v=V2V9-9VhYJo', label:'원본 MV', short:'ILLIT 「체포하겠어」 Official MV' },
-      { yt:'ZQ5L2ZilX7k', url:'https://www.youtube.com/shorts/ZQ5L2ZilX7k', label:'공식 18초 챌린지', short:'ILLIT 공식 체포하겠어 챌린지 (0:18)' },
-      { yt:'9neNOjMjrMc', url:'https://www.youtube.com/shorts/9neNOjMjrMc', label:'릴댄 하이라이트', short:'M2 릴레이댄스 하이라이트 (0:38)' },
-      { yt:'6Ru4GESlVPw', url:'https://www.youtube.com/watch?v=6Ru4GESlVPw', label:'거울모드 튜토리얼', short:'댄싱꽥꽥 거울모드 안무배우기' }
-    ] },
-  { id:'neon', num:'04', title:'NEON 챌린지 · 제이블랙 x 리정', sub:'바운스→양팔 V→스윙→펌핑→점프→마무리', bpm:130, moves:['neonWide','neonArmUp','neonSide','neonKick','neonSquat','neonLean'], video:'./videos/neon-sunja.mp4', pose:'./videos/neon-sunja-pose.json',
-    refTitle:"A2O LITE 「NEON」 원본 참고",
-    refs:[
-      { yt:'D968qfUZMUE', url:'https://www.youtube.com/watch?v=D968qfUZMUE', label:'원본 MV', short:'A2O LITE 「NEON」 Official Video' },
-      { yt:'ZNjYBuQoSRg', url:'https://www.youtube.com/shorts/ZNjYBuQoSRg', label:'릴댄 킬링파트', short:'M2 릴레이댄스 킬링파트 (1:04)' },
-      { yt:'4WDh7zquL_k', url:'https://www.youtube.com/watch?v=4WDh7zquL_k', label:'거울모드 튜토리얼', short:'댄싱꽥꽥 5분마스터 거울모드' }
-    ] },
   { id:'slickback', num:'01', title:'슬릭백 스텝 챌린지', sub:'슬릭백 → 크로스 → 포인트 킥', bpm:110, moves:['slick','slick','cross','kickPoint'], video:'./videos/slickback-sunja.mp4', pose:'./videos/slickback-pose.json' },
   { id:'twostep',   num:'02', title:'투스텝 그루브 포인트', sub:'투 스텝 → 업 포인트 → 바운스 포인트', bpm:96,  moves:['twostep','point','bouncePoint','point'], video:'./videos/twostep-sunja.mp4', pose:'./videos/twostep-pose.json' },
   { id:'neonmood',  num:'03', title:'130 BPM 바운스 루틴', sub:'손 툭툭→양팔 번쩍→주먹 톡톡→양팔 활짝', bpm:130, moves:['neonMoodWide','neonMoodV','neonMoodBounce','neonMoodShimmy'], video:'./videos/neon-sunja-v2.mp4', pose:'./videos/neon-sunja-v2-pose.json' },
@@ -2417,123 +2388,6 @@ POSE.sideGroove = mkStage({
   handL: [[0,0.2],[8,0.2]], handR: [[0,0.2],[8,0.2]]
 });
 /* ============================================================
-   ILLIT 「체포하겠어」 챌린지 — 146 BPM 4동작 × 8카운트
-   18초 공식 챌린지(모자 휙 → 개다리춤 → 호루라기 → 손가락 총)의 포인트를
-   1인 천재맨 canvas 전용으로 옮겼다. (AI 영상 생성 없음 · v7 poseCfgAt 크로스페이드)
-   각 동작은 0박·8박 중립 자세에서 시작·종료해 경계가 부드럽게 이어진다.
-   포즈 상수: a 0=아래 · 90=옆 · 180=위 / af 음수=몸 안쪽으로 접힘
-     모자 잡기 {a:150,af:-138} · 모자 던지기 {a:168,af:176} · 손 허리 {a:24,af:-104}
-     입 가까이 {a:15,af:-160} · 손바닥 옆으로 {a:88,af:96} · 45° 위 {a:135,af:140}
-     손가락 총 가슴 앞 {a:46,af:-84} / {a:34,af:-74} · 마무리 겨누기 {a:44,af:-84}
-============================================================ */
-POSE.arrestCap = mkStage({
-  footLx: beatsN(function(lb){
-    var e = seqN(lb, [[0,0],[2.6,0],[2.95,1],[7.0,1],[7.5,0],[8,0]]);
-    return -18 + e*11*Math.sin(TAU*(lb-2.6)/2);
-  }),
-  footRx: beatsN(function(lb){
-    var e = seqN(lb, [[0,0],[2.6,0],[2.95,1],[7.0,1],[7.5,0],[8,0]]);
-    return 18 - e*11*Math.sin(TAU*(lb-2.6)/2);
-  }),
-  rootX: beatsN(function(lb){
-    var e = seqN(lb, [[0,0],[2.6,0],[2.95,1],[7.0,1],[7.5,0],[8,0]]);
-    return e*7*Math.sin(TAU*(lb-2.6)/2);
-  }),
-  lean: beatsN(function(lb){
-    var e = seqN(lb, [[0,0],[2.6,0],[2.95,1],[7.0,1],[7.5,0],[8,0]]);
-    return e*0.04*Math.sin(TAU*(lb-2.6)/2) + seqN(lb, [[0,0],[0.8,0.03],[1.3,0.03],[2.0,0],[8,0]]);
-  }),
-  headTilt: beatsN(function(lb){
-    var e = seqN(lb, [[0,0],[2.6,0],[2.95,1],[7.0,1],[7.5,0],[8,0]]);
-    return -e*0.03*Math.sin(TAU*(lb-2.6)/2) + seqN(lb, [[0,0],[0.8,0.05],[1.3,0.05],[2.0,0],[8,0]]);
-  }),
-  headDy: beatsN(function(lb){
-    var e = seqN(lb, [[0,0],[2.6,0],[2.95,1],[7.0,1],[7.5,0],[8,0]]);
-    return seqN(lb, [[0,0],[0.8,4],[1.3,4],[2.0,0],[2.6,1],[7.0,1],[7.6,0],[8,0]]) + e*1.6*beP(lb);
-  }),
-  dip: beatsN(function(lb){
-    var e = seqN(lb, [[0,0],[2.6,0],[2.95,1],[7.0,1],[7.5,0],[8,0]]);
-    return 4 + seqN(lb, [[0,0],[0.8,3],[1.3,3],[2.0,0],[2.6,4],[7.0,4],[7.6,0],[8,0]]) + e*(3*Math.abs(Math.sin(TAU*(lb-2.6)/2)) + 2.5*beP(lb));
-  }),
-  shUpL: beatsN(function(lb){ return seqN(lb, [[0,0],[2.7,0],[3.0,1],[7.0,1],[7.5,0],[8,0]])*2.5*beP(lb); }),
-  shUpR: beatsN(function(lb){ return seqN(lb, [[0,0],[2.7,0],[3.0,1],[7.0,1],[7.5,0],[8,0]])*2.5*beP(lb); }),
-  armL: [[0,{a:22,af:-10}],[2.05,{a:22,af:-10}],[2.7,{a:24,af:-104}],[7.1,{a:24,af:-104}],[7.85,{a:22,af:-10}],[8,{a:22,af:-10}]],
-  armR: [[0,{a:22,af:-10}],[0.8,{a:150,af:-138}],[1.3,{a:150,af:-138}],[1.75,{a:168,af:176}],[2.15,{a:128,af:108}],[2.7,{a:24,af:-104}],[7.1,{a:24,af:-104}],[7.85,{a:22,af:-10}],[8,{a:22,af:-10}]],
-  handL: [[0,.2],[8,.2]], handR: [[0,.2],[8,.2]]
-});
-
-POSE.arrestWhistle = mkStage({
-  footLx: [[0,-18],[0.7,-22],[7.2,-22],[7.9,-18],[8,-18]],
-  footRx: [[0,18],[0.7,22],[7.2,22],[7.9,18],[8,18]],
-  rootX: beatsN(function(lb){
-    return seqN(lb, [[0,0],[3.2,0],[4.5,-5],[5.6,-5],[7.2,0],[8,0]]);
-  }),
-  lean: beatsN(function(lb){
-    return seqN(lb, [[0,0],[0.8,0.02],[2.6,0.02],[3.4,-0.02],[4.5,0.03],[5.0,-0.02],[5.6,0.03],[7.2,0],[7.9,0],[8,0]]);
-  }),
-  headTilt: beatsN(function(lb){
-    return seqN(lb, [[0,0],[0.8,0.07],[2.6,0.07],[3.2,-0.04],[4.2,-0.04],[5.0,0.03],[6.0,0.03],[7.2,0],[8,0]]);
-  }),
-  headDy: beatsN(function(lb){
-    var e = seqN(lb, [[0,0],[0.7,0],[1.0,1],[7.2,1],[7.6,0],[8,0]]);
-    return seqN(lb, [[0,0],[0.8,3],[2.6,3],[3.4,1],[7.2,1],[7.7,0],[8,0]]) + e*1.4*beP(lb);
-  }),
-  dip: beatsN(function(lb){
-    var e = seqN(lb, [[0,0],[0.7,0],[1.0,1],[7.2,1],[8,0]]);
-    return 4 + seqN(lb, [[0,0],[0.7,3],[2.6,3],[3.2,5],[7.2,5],[7.8,0],[8,0]]) + e*2.5*beP(lb)
-      + 4*seqN(lb, [[0,0],[4.45,0],[4.58,1],[4.75,0],[5.35,0],[5.48,1],[5.65,0],[8,0]]);
-  }),
-  shUpR: beatsN(function(lb){ return seqN(lb, [[0,0],[0.8,1],[2.6,1],[3.4,0],[8,0]])*5; }),
-  shUpL: beatsN(function(lb){ return seqN(lb, [[0,0],[1.8,0],[2.1,1],[3.1,1],[3.5,0],[8,0]])*4; }),
-  armR: [[0,{a:22,af:-10}],[0.9,{a:15,af:-160}],[2.6,{a:15,af:-160}],[3.4,{a:46,af:-84}],[4.5,{a:46,af:-84}],[4.62,{a:50,af:-102}],[4.82,{a:46,af:-84}],[5.4,{a:46,af:-84}],[5.52,{a:50,af:-102}],[5.72,{a:46,af:-84}],[7.2,{a:46,af:-84}],[7.9,{a:22,af:-10}],[8,{a:22,af:-10}]],
-  armL: [[0,{a:22,af:-10}],[1.3,{a:22,af:-10}],[2.0,{a:88,af:96}],[3.4,{a:34,af:-74}],[4.5,{a:34,af:-74}],[4.62,{a:38,af:-92}],[4.82,{a:34,af:-74}],[5.4,{a:34,af:-74}],[5.52,{a:38,af:-92}],[5.72,{a:34,af:-74}],[7.2,{a:34,af:-74}],[7.9,{a:22,af:-10}],[8,{a:22,af:-10}]],
-  handL: [[0,.2],[8,.2]], handR: [[0,.2],[8,.2]]
-});
-
-POSE.arrestPoint = mkStage({
-  footLx: beatsN(function(lb){ return seqN(lb, [[0,-18],[2.2,-18],[2.8,-22],[6.2,-22],[6.8,-16],[7.5,-16],[7.9,-18],[8,-18]]); }),
-  footRx: beatsN(function(lb){ return seqN(lb, [[0,18],[2.2,18],[2.8,22],[6.2,22],[6.8,16],[7.5,16],[7.9,18],[8,18]]); }),
-  footRlift: beatsN(function(lb){ return 26*pulse(lb, 1.0, 1.5) + 14*pulse(lb, 3.0, 1.0) + 12*pulse(lb, 5.9, 1.0); }),
-  rootX: beatsN(function(lb){ return seqN(lb, [[0,0],[0.5,-6],[2.0,-6],[2.8,0],[5.6,0],[6.2,-6],[6.8,8],[7.4,8],[7.9,0],[8,0]]); }),
-  lean: beatsN(function(lb){ return seqN(lb, [[0,0],[0.7,-0.07],[2.0,-0.07],[2.6,0],[4.2,0],[5.0,-0.06],[5.9,-0.07],[6.6,0.07],[7.4,0.07],[7.9,0],[8,0]]); }),
-  headTilt: beatsN(function(lb){ return seqN(lb, [[0,0],[0.7,-0.09],[2.0,-0.09],[2.6,0.05],[4.0,0.05],[4.6,0.12],[5.4,0.12],[5.9,-0.07],[6.6,0.13],[7.4,0.13],[7.9,0],[8,0]]); }),
-  headDx: beatsN(function(lb){ return seqN(lb, [[0,0],[6.4,0],[6.8,-7],[7.4,-7],[7.9,0],[8,0]]); }),
-  dip: beatsN(function(lb){
-    return 4 + 3*beP(lb) + 4*seqN(lb, [[0,0],[2.2,0],[2.7,1],[4.2,1],[4.6,0.5],[5.6,0.5],[6.2,0.8],[7.0,0.8],[7.6,0],[8,0]]);
-  }),
-  shUpR: beatsN(function(lb){ return 6*seqN(lb, [[0,0],[0.7,1],[2.0,1],[2.6,0],[4.2,0],[4.6,1],[5.6,1],[6.2,0],[7.4,0],[8,0]]); }),
-  shUpL: beatsN(function(lb){ return 4*seqN(lb, [[0,0],[5.6,0],[6.0,1],[6.6,0],[8,0]]) + 2*seqN(lb, [[0,0],[0.4,1],[2.0,1],[2.6,0],[8,0]]); }),
-  armR: [[0,{a:22,af:-10}],[0.7,{a:135,af:140}],[2.0,{a:135,af:140}],[2.8,{a:16,af:-160}],[4.3,{a:15,af:-162}],[6.0,{a:18,af:-158}],[6.8,{a:38,af:-150}],[7.4,{a:38,af:-150}],[7.9,{a:22,af:-10}],[8,{a:22,af:-10}]],
-  armL: [[0,{a:22,af:-10}],[0.4,{a:24,af:-104}],[2.0,{a:24,af:-104}],[2.8,{a:18,af:-152}],[4.3,{a:12,af:-170}],[5.2,{a:12,af:-170}],[5.9,{a:88,af:96}],[6.8,{a:34,af:-30}],[7.4,{a:34,af:-30}],[7.9,{a:22,af:-10}],[8,{a:22,af:-10}]],
-  handL: [[0,.2],[8,.2]], handR: [[0,.2],[8,.2]]
-});
-
-POSE.arrestGun = mkStage({
-  footLx: beatsN(function(lb){ return seqN(lb, [[0,-18],[1.0,-20],[4.0,-20],[4.8,-15],[6.2,-15],[6.8,-20],[7.5,-20],[7.9,-18],[8,-18]]); }),
-  footRx: beatsN(function(lb){ return seqN(lb, [[0,18],[1.0,20],[4.0,20],[4.8,15],[6.2,15],[6.8,20],[7.5,20],[7.9,18],[8,18]]); }),
-  footLlift: beatsN(function(lb){ return 15*pulse(lb, 0.45, 0.85); }),
-  footRlift: beatsN(function(lb){ return 15*pulse(lb, 1.35, 0.85); }),
-  lean: beatsN(function(lb){ return seqN(lb, [[0,0],[2.0,0],[2.9,0.03],[3.4,0],[4.2,0],[5.0,0.11],[6.0,0.11],[6.6,0.02],[7.4,0.02],[7.9,0],[8,0]]); }),
-  headTilt: beatsN(function(lb){ return seqN(lb, [[0,0],[2.0,0],[2.86,-0.04],[3.02,0.03],[3.5,0],[4.2,0],[5.0,0.10],[6.0,0.10],[6.6,-0.05],[7.4,-0.05],[7.9,0],[8,0]]); }),
-  headDy: beatsN(function(lb){
-    return seqN(lb, [[0,0],[4.2,0],[5.0,4],[6.0,4],[6.6,0],[8,0]]) + 1.5*beP(lb);
-  }),
-  dip: beatsN(function(lb){
-    return 4 + seqN(lb, [[0,0],[0.9,3],[4.2,3],[5.0,10],[6.0,10],[6.7,0],[8,0]]) + 2.5*beP(lb);
-  }),
-  shUpR: beatsN(function(lb){ return 4*seqN(lb, [[0,0],[2.3,0],[2.5,1],[3.0,1],[3.3,0],[4.5,0],[4.8,1],[6.0,1],[6.5,0],[8,0]]); }),
-  shUpL: beatsN(function(lb){ return 4*seqN(lb, [[0,0],[2.3,0],[2.5,1],[3.0,1],[3.3,0],[4.5,0],[4.8,1],[6.0,1],[6.5,0],[8,0]]); }),
-  armR: [[0,{a:22,af:-10}],[0.55,{a:36,af:-72}],[2.0,{a:36,af:-72}],[2.4,{a:60,af:-84}],[2.86,{a:58,af:-64}],[3.02,{a:62,af:-98}],[3.4,{a:60,af:-84}],[4.2,{a:60,af:-84}],[4.8,{a:56,af:-90}],[6.2,{a:56,af:-90}],[6.7,{a:44,af:-84}],[7.4,{a:44,af:-84}],[7.9,{a:22,af:-10}],[8,{a:22,af:-10}]],
-  armL: [[0,{a:22,af:-10}],[0.55,{a:30,af:-66}],[2.0,{a:30,af:-66}],[2.4,{a:34,af:-70}],[2.86,{a:32,af:-52}],[3.02,{a:36,af:-84}],[3.4,{a:34,af:-70}],[4.2,{a:34,af:-70}],[4.8,{a:32,af:-78}],[6.2,{a:32,af:-78}],[6.7,{a:24,af:-104}],[7.4,{a:24,af:-104}],[7.9,{a:22,af:-10}],[8,{a:22,af:-10}]],
-  handL: [[0,.2],[8,.2]], handR: [[0,.2],[8,.2]]
-});
-
-/* A2O LITE 「NEON」 제이블랙 x 리정 챌린지 — 예전 절차형 가짜 안무(POSE.neonV 등)는 삭제.
-   NEON 은 실사 순자 영상(videos/neon-sunja.mp4 · 8카운트×6 · 48박 · 130 BPM · 532프레임)과 그 영상에서 뽑은
-   관절(videos/neon-sunja-pose.json)로 순자만 | 겹쳐보기 | 천재맨 3단 보기를 그린다.
-   처음 추적한 리정 실제 춤 관절은 videos/neon-pose.json 에 그대로 보존되어 있다. */
-
-/* ============================================================
    app state
 ============================================================ */
 var S = {
@@ -2714,7 +2568,7 @@ function renderRoutines(){
   renderRoutineGroup(weeklyList, weeklyItems, { key:'weekly', count:weeklyCount, strip:weeklyStrip,
     stripTxt:weeklyStripTxt, stripChev:weeklyStripChev, kind:'챌린지',
     empty:'이번 주 챌린지는 <b>다 했어요!</b> 다음 주에 또 만나요 ✨' });
-  // 쇼츠 댄스 챌린지 — 이번 주 챌린지를 뺀 나머지 루틴 (지난 주 NEON 이 맨 위 · 01·02·03·05·06·07)
+  // 쇼츠 댄스 챌린지 — 이번 주 챌린지를 뺀 나머지 루틴 (01·02·03·05·06·07)
   renderRoutineGroup(routineList, restItems, { key:'routines', count:routineCount, strip:routineStrip,
     stripTxt:routineStripTxt, stripChev:routineStripChev, kind:'루틴',
     empty:'쇼츠 댄스 챌린지도 <b>다 했어요!</b> 수고했어요 ✨' });
@@ -3217,7 +3071,7 @@ var POSE02_N = 17;
 var pose02 = null, pose02State = 'idle'; // idle | loading | ready | failed
 // v8 — 실사 순자 영상이 있는 루틴(01 슬릭백 · 02 투스텝)이 루틴별 관절 JSON을 각자 쓴다
 var poseUrls = {};   // url -> { state:'idle'|'loading'|'ready'|'failed', data:null }
-function poseUrlFor(r){ return (r && r.pose) ? r.pose : null; } // 실제 관절 JSON이 있으면 영상이 없어도(리정 NEON) 그 관절로 천재맨을 그린다
+function poseUrlFor(r){ return (r && r.pose) ? r.pose : null; } // 실제 관절 JSON이 있으면 그 관절로 천재맨을 그린다
 function syncPose02(){
   var key = poseUrlFor(S.routine);
   if(!key){ pose02 = null; pose02State = 'none'; return; }
@@ -3878,7 +3732,7 @@ function setBodyPart(v){
 function applyView02(){
   var on = (S.mode === 'canvas' && !!(S.routine && S.routine.video));
   var isBasics = (S.mode === 'canvas' && !!(S.routine && S.routine.basics));
-  var poseOnly = (S.mode === 'canvas' && !!(S.routine && S.routine.pose && !S.routine.video)); // NEON — 영상 없이 실제 관절만
+  var poseOnly = (S.mode === 'canvas' && !!(S.routine && S.routine.pose && !S.routine.video)); // 영상 없이 실제 관절만
   guideWrap.classList.toggle('v02', on);
   viewPill.hidden = !on;
   guideWrap.dataset.view = (on && !v02Fallback) ? view02 : 'canvas';
@@ -3930,7 +3784,7 @@ function startVideo02(r){
   }catch(e){}
 }
 function stopSunjaVideo(){
-  // 영상 없는 루틴(04 NEON 천재맨 등)으로 올 때는 앞 루틴의 순자 영상을 내려 둔다
+  // 영상 없는 루틴(천재맨 전용)으로 올 때는 앞 루틴의 순자 영상을 내려 둔다
   try{
     sunjaVideo.pause();
     if(sunjaVideo.getAttribute('src')){ sunjaVideo.removeAttribute('src'); sunjaVideo.load(); }
@@ -3993,7 +3847,7 @@ function startBuiltin(id, durSec){
   showScreen('practice');
   prepareSession();
   if(r.video) startVideo02(r); else { v02Fallback = false; stopSunjaVideo(); }
-  loadPose02(true); // 관절 JSON이 있는 루틴(슬릭백·투스텝·NEON)은 실제 관절을 받아 온다 — 없으면 none
+  loadPose02(true); // 관절 JSON이 있는 루틴(슬릭백·투스텝·03 등)은 실제 관절을 받아 온다 — 없으면 none
   applyView02();
   renderRefTray();
 }
@@ -4875,9 +4729,9 @@ function onRoutineListClick(e){
     addRecent(vid);
     try{ if(ytUrl) ytUrl.value = 'https://www.youtube.com/watch?v=' + vid; }catch(err){}
     startYt(vid, selectedDurSec(), {
-      title: 'NEON 포인트 안무 · 원본 음악으로 연습',
-      label: 'NEON 포인트 안무 · 원본 음악으로 연습',
-      short: rb.dataset.refShort || 'A2O LITE 「NEON」 Official Video'
+      title: '원본 음악으로 연습',
+      label: '원본 음악으로 연습',
+      short: rb.dataset.refShort || '원본 영상'
     });
     return;
   }
