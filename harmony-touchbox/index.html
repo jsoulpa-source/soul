@@ -480,30 +480,94 @@ h1{margin:0; font:600 16px/1.1 var(--font-num); letter-spacing:.07em; color:var(
 .qr-item .st.retry{color:#f1dcae}
 .quiz-note{font-size:10.5px; color:var(--dim); text-align:center; padding:2px 4px 0; line-height:1.55; word-break:keep-all}
 
-/* ---------- coach (오늘의 10분 코러스 훈련) ---------- */
+/* ---------- coach v5 (오늘의 10분 코러스 연습 · 초보자용 단순화) ---------- */
 .coach-head{padding-bottom:12px}
 .coach-title-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
 .coach-title{font:700 16px/1.25 var(--font-kr); color:var(--ivory); letter-spacing:-.01em}
 .streak-pill{display:inline-flex; align-items:center; gap:4px; height:26px; padding:0 9px; border-radius:999px; border:1px solid var(--line-strong); background:linear-gradient(180deg, rgba(216,183,124,.2), rgba(216,183,124,.05)); color:var(--gold-hi); font:600 10.5px var(--font-kr); white-space:nowrap}
-.coach-sub{font-size:10px; color:var(--muted); margin:4px 0 9px; line-height:1.5; word-break:keep-all}
+.coach-sub{font-size:12px; color:var(--muted); margin:5px 0 10px; line-height:1.45; word-break:keep-all}
 .step-nav{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
-.step-tab{position:relative; padding:7px 3px 6px; border-radius:12px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; background:rgba(255,255,255,.025); border:1px solid rgba(255,255,255,.07); color:var(--muted); font:600 9.5px var(--font-kr); line-height:1.25; text-align:center; white-space:nowrap; min-width:0; transition:transform .08s, border-color .15s, background .15s}
-.step-tab .st-n{font:600 8px var(--font-num); letter-spacing:.08em; color:var(--gold); opacity:.9}
-.step-tab .st-min{font:500 8.5px var(--font-num); color:var(--dim)}
+.step-tab{position:relative; padding:8px 3px 7px; border-radius:12px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:2px; min-height:58px; background:rgba(255,255,255,.025); border:1px solid rgba(255,255,255,.07); color:var(--muted); font:600 9.5px/1.22 var(--font-kr); text-align:center; white-space:normal; word-break:keep-all; min-width:0; transition:transform .08s, border-color .15s, background .15s}
+.step-tab .st-n{font:600 8.5px var(--font-num); letter-spacing:.02em; color:var(--gold); opacity:.95}
+.step-tab .st-name{display:block; letter-spacing:-.02em}
+.step-tab .st-min{font:500 8.5px var(--font-num); color:var(--dim); margin-top:auto}
 .step-tab.active{color:var(--gold-hi); border-color:var(--line-strong); background:linear-gradient(180deg, rgba(216,183,124,.2), rgba(216,183,124,.05))}
 .step-tab.done .st-n::after{content:" ✓"; color:var(--gold-hi)}
 .step-tab:active{transform:scale(.97)}
 .step-tab:focus-visible{outline:2px solid var(--line-strong); outline-offset:1px}
-.coach-card{padding-bottom:14px}
-.coach-step-head{display:flex; align-items:baseline; gap:8px; justify-content:space-between; margin-bottom:6px}
-.coach-step-title{font:700 13px/1.35 var(--font-kr); color:var(--ivory); word-break:keep-all}
-.coach-step-min{font:600 9.5px var(--font-num); color:var(--gold); letter-spacing:.06em; white-space:nowrap; flex:0 0 auto}
-.coach-desc{font:500 11px/1.55 var(--font-kr); color:var(--muted); margin:0 0 8px; word-break:keep-all}
-.coach-mission{padding:9px 11px; border-radius:12px; border:1px solid var(--line); background:rgba(216,183,124,.07); font:500 11px/1.55 var(--font-kr); color:var(--text); word-break:keep-all}
-.coach-mission b{color:var(--gold-hi)}
-.ex-box{margin-top:9px; padding:10px 11px; border-radius:14px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.06)}
+
+.coach-card{padding:15px 14px 15px}
+.coach-step-head{display:flex; align-items:baseline; gap:8px; justify-content:space-between; margin-bottom:10px}
+.coach-step-title{font:700 13.5px/1.3 var(--font-kr); color:var(--gold); word-break:keep-all}
+.coach-step-min{font:600 10px var(--font-num); color:var(--muted); letter-spacing:.04em; white-space:nowrap; flex:0 0 auto}
+
+.coach-slots-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 12px}
+.slot-chip{min-height:48px; padding:6px 4px; border-radius:13px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.025); color:var(--muted); font:600 12px/1.2 var(--font-kr); white-space:nowrap; transition:transform .08s, border-color .15s, background .15s}
+.slot-chip small{font:500 9.5px var(--font-kr); color:var(--dim); white-space:nowrap}
+.slot-chip.active{color:var(--gold-hi); border-color:var(--line-strong); background:linear-gradient(180deg, rgba(216,183,124,.2), rgba(216,183,124,.05))}
+.slot-chip.active small{color:var(--gold)}
+.slot-chip.done small{color:var(--gold-hi)}
+.slot-chip:active{transform:scale(.97)}
+
+.coach-instr{font:700 19px/1.42 var(--font-kr); color:var(--ivory); letter-spacing:-.015em; word-break:keep-all; text-align:center; margin:2px 2px 0}
+.coach-instr b{color:var(--gold-hi); font-weight:700}
+.coach-subhint{font:500 12px/1.45 var(--font-kr); color:var(--muted); text-align:center; margin:7px 2px 0; word-break:keep-all}
+.coach-subhint b{color:var(--gold-hi); font-weight:600}
+
+.coach-actions{display:flex; flex-direction:column; gap:9px; margin-top:15px}
+.coach-big{width:100%; min-height:58px; padding:8px 14px; border-radius:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; font:700 17px/1.2 var(--font-kr); letter-spacing:-.01em; white-space:nowrap; transition:transform .08s, box-shadow .15s, border-color .15s, background .15s; user-select:none}
+.coach-big:active{transform:scale(.98)}
+.coach-big.gold{color:#1b1308; background:linear-gradient(160deg,#f3ddb0 0%,#d8b273 55%,#c39a5c 100%); border:1px solid #f7e7c2; box-shadow:0 8px 20px rgba(216,183,124,.26), inset 0 1px 0 rgba(255,255,255,.4)}
+.coach-big.gold.playing{color:#f5bda9; background:linear-gradient(160deg,#2a2230,#1c1824); border-color:rgba(227,155,134,.6); box-shadow:none}
+.coach-big.rec{color:#ffe9e2; background:linear-gradient(160deg, rgba(227,155,134,.24), rgba(227,155,134,.08)); border:1px solid rgba(227,155,134,.62); box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.coach-big.rec.recording{background:linear-gradient(160deg,#c25f46,#8a3525); border-color:#e8a591; color:#fff3ee}
+.coach-big .rec-time{font:600 12.5px var(--font-num); letter-spacing:.02em; opacity:.92}
+.coach-big[disabled]{opacity:.45; cursor:default}
+
+.coach-result{margin-top:13px; padding-top:13px; border-top:1px dashed rgba(214,184,130,.2)}
+.coach-mid{width:100%; min-height:48px; padding:6px 12px; border-radius:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; font:700 14px var(--font-kr); color:var(--gold-hi); background:linear-gradient(180deg, rgba(216,183,124,.16), rgba(216,183,124,.05)); border:1px solid var(--line-strong); transition:transform .08s}
+.coach-mid:active{transform:scale(.98)}
+.coach-mid.playing{color:#f5bda9; border-color:rgba(227,155,134,.6); background:linear-gradient(160deg,#2a2230,#1c1824)}
+.coach-eval-label{font:600 11.5px var(--font-kr); color:var(--muted); text-align:center; margin:11px 0 0}
+.coach-eval{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:7px}
+.eval-btn{min-height:46px; padding:4px 3px; border-radius:13px; cursor:pointer; font:600 12.5px var(--font-kr); color:var(--text); background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.13); white-space:nowrap; transition:transform .08s, background .15s, border-color .15s}
+.eval-btn:active{transform:scale(.97)}
+.eval-btn.active[data-check="natural"]{color:#1b1308; background:linear-gradient(160deg,#f0d9a8,#c9a266); border-color:#f5e3ba}
+.eval-btn.active[data-check="clash"]{color:#f5bda9; background:rgba(227,155,134,.18); border-color:rgba(227,155,134,.7)}
+.eval-btn.active[data-check="redo"]{color:var(--ivory); background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.3)}
+.take-meta{margin-top:8px; font:500 10.5px var(--font-kr); color:var(--dim); text-align:center}
+
+.coach-msg{margin-top:11px; padding:9px 11px; border-radius:12px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.06); font:500 11.5px/1.5 var(--font-kr); color:var(--gold-hi); text-align:center; word-break:keep-all}
+.coach-msg.err{color:#f5bda9; border-color:rgba(227,155,134,.4)}
+
+.coach-btn{height:36px; padding:0 11px; border-radius:11px; cursor:pointer; font:600 11.5px var(--font-kr); color:var(--gold-hi); background:linear-gradient(180deg, rgba(216,183,124,.13), rgba(216,183,124,.04)); border:1px solid var(--line-strong); white-space:nowrap; transition:transform .08s}
+.coach-btn:active{transform:scale(.96)}
+.coach-btn.playing{color:#f5bda9; border-color:rgba(227,155,134,.6); background:linear-gradient(160deg,#2a2230,#1c1824)}
+.coach-btn.sm{height:32px; padding:0 10px; font-size:11px; border-radius:9px}
+.coach-btn[disabled]{opacity:.4; cursor:default}
+.coach-nav{display:flex; gap:7px; margin-top:13px}
+.coach-nav .coach-btn{flex:1; background:rgba(255,255,255,.02); border-color:rgba(255,255,255,.1); color:var(--muted)}
+
+.coach-opts-toggle{margin-top:14px; width:100%; min-height:42px; padding:0 12px; border-radius:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; font:600 12.5px var(--font-kr); color:var(--muted); background:rgba(255,255,255,.02); border:1px dashed rgba(255,255,255,.16); transition:transform .08s, border-color .15s}
+.coach-opts-toggle:active{transform:scale(.98)}
+.coach-opts-toggle[aria-expanded="true"]{color:var(--gold-hi); border-color:var(--line-strong); border-style:solid}
+.coach-opts-toggle .chev{font-size:10px; color:var(--gold)}
+.coach-opts{margin-top:11px; padding-top:12px; border-top:1px dashed rgba(214,184,130,.16); display:flex; flex-direction:column; gap:13px}
+.coach-opts[hidden]{display:none}
+.coach-opts-sec{min-width:0}
+.coach-opts-h{font:700 11.5px var(--font-kr); letter-spacing:.01em; color:var(--gold); margin-bottom:7px; display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.coach-toggles{display:flex; flex-wrap:wrap; gap:6px}
+.coach-toggles .chip{height:32px; font-size:11px; padding:0 10px}
+.coach-ctl{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center}
+.coach-opts .seg{margin-left:0}
+.seg{display:inline-flex; padding:2px; border-radius:11px; background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.07); gap:2px; margin-left:auto}
+.seg-btn{height:28px; padding:0 10px; border:0; border-radius:8px; cursor:pointer; background:transparent; color:var(--muted); font:600 10.5px var(--font-num); letter-spacing:.02em}
+.seg-btn.active{background:linear-gradient(180deg, rgba(216,183,124,.28), rgba(216,183,124,.1)); color:var(--gold-hi); box-shadow:inset 0 0 0 1px var(--line-strong)}
+.coach-speed-note{margin-top:6px; font:500 10px/1.45 var(--font-kr); color:var(--dim); word-break:keep-all}
+
+.ex-box{padding:10px 11px; border-radius:14px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.06)}
 .ex-row{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap}
-.ex-key{font:600 24px/1.05 var(--font-num); color:var(--gold-hi)}
+.ex-key{font:600 22px/1.05 var(--font-num); color:var(--gold-hi)}
 .ex-meta{font:500 10px var(--font-kr); color:var(--muted)}
 .ex-prog{display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:7px}
 .ex-arrow{color:var(--dim); font-size:10px}
@@ -514,48 +578,16 @@ h1{margin:0; font:600 16px/1.1 var(--font-num); letter-spacing:.07em; color:var(
 .ex-rule{margin-top:7px; display:block; padding:6px 10px; border-radius:10px; border:1px solid var(--line-strong); background:linear-gradient(180deg, rgba(216,183,124,.18), rgba(216,183,124,.05)); font:600 11px/1.45 var(--font-kr); color:var(--gold-hi); word-break:keep-all}
 .ex-rule small{display:block; margin-top:2px; font:500 10px/1.4 var(--font-kr); color:var(--muted)}
 .ex-melody{margin-top:6px; font:500 10px/1.5 var(--font-kr); color:var(--muted); word-break:keep-all}
-.coach-toggles{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
-.coach-toggles .chip{height:31px; font-size:10.5px; padding:0 10px}
-.coach-ctl{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; align-items:center}
-.coach-btn{height:36px; padding:0 11px; border-radius:11px; cursor:pointer; font:600 11px var(--font-kr); color:var(--gold-hi); background:linear-gradient(180deg, rgba(216,183,124,.13), rgba(216,183,124,.04)); border:1px solid var(--line-strong); white-space:nowrap; transition:transform .08s}
-.coach-btn:active{transform:scale(.96)}
-.coach-btn.primary{background:linear-gradient(160deg,#f0d9a8,#c9a266); border-color:#f5e3ba; color:#1b1308; font-weight:700}
-.coach-btn.playing{background:linear-gradient(160deg,#2a2230,#1c1824); color:#f5bda9; border-color:rgba(227,155,134,.6)}
-.coach-btn.sm{height:31px; padding:0 9px; font-size:10.5px; border-radius:9px}
-.coach-btn.rec{color:#f5bda9; border-color:rgba(227,155,134,.55); background:rgba(227,155,134,.1)}
-.coach-btn.rec.recording{background:linear-gradient(160deg,#b9563f,#7e2f21); color:#ffe9e2; border-color:#e39b86}
-.coach-btn[disabled]{opacity:.4; cursor:default}
-.seg{display:inline-flex; padding:2px; border-radius:11px; background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.07); gap:2px; margin-left:auto}
-.seg-btn{height:28px; padding:0 9px; border:0; border-radius:8px; cursor:pointer; background:transparent; color:var(--muted); font:600 10.5px var(--font-num); letter-spacing:.02em}
-.seg-btn.active{background:linear-gradient(180deg, rgba(216,183,124,.28), rgba(216,183,124,.1)); color:var(--gold-hi); box-shadow:inset 0 0 0 1px var(--line-strong)}
-.coach-speed-note{margin-top:6px; font:500 10px/1.45 var(--font-kr); color:var(--dim); word-break:keep-all}
-.coach-slots{display:flex; flex-direction:column; gap:9px; margin-top:11px}
-.slot-card{padding:10px 11px; border-radius:14px; background:rgba(255,255,255,.028); border:1px solid rgba(255,255,255,.065)}
-.slot-card.has-take{border-color:rgba(216,183,124,.32); background:rgba(216,183,124,.05)}
-.slot-head{display:flex; align-items:center; gap:7px; margin-bottom:6px; min-width:0}
-.slot-name{font:700 12px var(--font-kr); color:var(--ivory); white-space:nowrap}
-.slot-hint{font:500 9.5px var(--font-kr); color:var(--dim); margin-left:auto; text-align:right; line-height:1.35}
-.slot-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
-.slot-row + .slot-row{margin-top:6px}
-.rec-time{font:600 11.5px var(--font-num); color:#f5bda9; letter-spacing:.03em; min-width:66px}
-.slot-state{margin-top:6px; font:500 10px/1.45 var(--font-kr); color:var(--muted); word-break:keep-all}
-.slot-state.err{color:#f5bda9}
-.slot-state.ok{color:var(--gold-hi)}
-.check-row{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
-.check-btn{height:32px; padding:0 10px; border-radius:999px; cursor:pointer; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.02); color:var(--muted); font:600 10.5px var(--font-kr); white-space:nowrap}
-.check-btn.active[data-check="natural"]{color:#1b1308; background:linear-gradient(160deg,#f0d9a8,#c9a266); border-color:#f5e3ba}
-.check-btn.active[data-check="clash"]{color:#f5bda9; background:rgba(227,155,134,.18); border-color:rgba(227,155,134,.7)}
-.check-btn.active[data-check="redo"]{color:var(--ivory); background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.3)}
-.coach-status{margin-top:10px; padding:8px 10px; border-radius:10px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.05); font:500 10.5px/1.5 var(--font-kr); color:var(--muted); word-break:keep-all}
+
+.coach-status{padding:8px 10px; border-radius:10px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.05); font:500 10.5px/1.5 var(--font-kr); color:var(--muted); word-break:keep-all}
 .coach-status b{color:var(--gold-hi)}
-.coach-status.err{color:#f5bda9}
-.coach-nav{display:flex; gap:7px; margin-top:10px}
-.coach-nav .coach-btn{flex:1}
-.coach-history{margin-top:9px; display:flex; flex-direction:column; gap:4px}
+.coach-history{margin-top:8px; display:flex; flex-direction:column; gap:4px}
 .hist-row{display:flex; align-items:center; gap:8px; font:500 10.5px var(--font-kr); color:var(--muted)}
 .hist-row .d{font:600 10.5px var(--font-num); color:var(--ivory); min-width:76px}
 .hist-row .v{margin-left:auto; color:var(--gold-hi); white-space:nowrap}
 .hist-empty{font-size:10.5px; color:var(--dim)}
+.coach-note{margin-top:9px; font:500 10px/1.5 var(--font-kr); color:var(--dim); text-align:center; word-break:keep-all}
+.coach-save-note{margin-top:2px; text-align:center; font:600 11.5px var(--font-kr); color:var(--muted); letter-spacing:.01em}
 </style>
 </head>
 <body>
@@ -692,23 +724,18 @@ h1{margin:0; font:600 16px/1.1 var(--font-num); letter-spacing:.07em; color:var(
       <div class="quiz-note" id="quizNote">최초 시도에서 맞힌 문항만 [최초 정답률]에 들어가고, 다시 시도해 맞힌 문항은 [복습 완료 수]와 재시도 내역으로 따로 보여 줘요.</div>
     </section>
 
-    <!-- 6 · 오늘의 10분 코러스 훈련 -->
+    <!-- 6 · 오늘의 10분 코러스 연습 (v5 초보자용 단순화) -->
     <section class="panel" id="panel-coach" data-panel="coach" role="tabpanel" aria-labelledby="tabBtn-coach" hidden>
       <div class="card coach-head">
         <div class="coach-title-row">
           <span class="coach-title">오늘의 10분 코러스 훈련</span>
           <span class="streak-pill" id="coachStreak">🔥 연속 0일</span>
         </div>
-        <p class="coach-sub">매일 10분 · Step 1 타깃 노트(2분) → Step 2 반진행·사선(3분) → Step 3 간격 전환(3분) → Step 4 호흡·빈틈(2분)</p>
-        <div class="step-nav" id="coachStepNav" role="tablist" aria-label="코러스 훈련 단계"></div>
+        <p class="coach-sub">듣고 따라 부르며 매일 10분 코러스 연습</p>
+        <div class="step-nav" id="coachStepNav" role="tablist" aria-label="코러스 연습 단계"></div>
       </div>
       <div class="card coach-card" id="coachCard"></div>
-      <div class="card coach-card" id="coachLogCard">
-        <div class="card-head"><span class="card-title">SELF CHECK · 기록</span><span class="hint" id="coachLogHint"></span></div>
-        <div id="coachStatus" class="coach-status"></div>
-        <div id="coachHistory" class="coach-history"></div>
-      </div>
-      <div class="quiz-note">마이크 녹음은 HTTPS 환경에서만 동작해요 · AI 음정 자동 채점 없이 내 귀로 셀프 체크합니다</div>
+      <div class="coach-save-note" id="coachSaveNote">오늘 연습 0/4 완료 · 내 폰에 자동 저장</div>
     </section>
   </main>
 
@@ -2179,30 +2206,30 @@ function initQuiz(){
 }
 
 /* ============================================================
-   COACH — 오늘의 10분 코러스 훈련 (Step 1~4 · Web Audio 가이드 · MediaRecorder · 오버더빙 · 셀프 체크)
+   COACH v5 — 오늘의 10분 코러스 연습 (초보자용 단순화: 한 줄 지시 + 큰 버튼 2개 · 세부 옵션 접기)
    ============================================================ */
 var COACH_LS_KEY = 'harmony-touchbox-coach-v1';
 var COACH_DB_NAME = 'harmony-touchbox-coach';
 var COACH_DB_STORE = 'takes';
 var COACH_SPEEDS = [1, 1.5, 2];
 var COACH_CHECKS = [
-  { id: 'natural', label: '자연스러움' },
-  { id: 'clash', label: '충돌 있음' },
-  { id: 'redo', label: '다시 녹음' }
+  { id: 'natural', label: '👍 자연스러움' },
+  { id: 'clash', label: '🤔 어색함' },
+  { id: 'redo', label: '🔄 다시' }
 ];
 var COACH_STEPS = [
-  { id: 1, min: 2, short: '타깃 노트', title: 'Step 1 · 타깃 노트(착지점) 찾기',
-    desc: '랜덤 조성(Key)과 4마디 코드 진행을 듣고, 코드가 바뀌는 마디 첫 박에 메인 멜로디와 어울리는 목표음을 목소리로 찍어 녹음합니다.',
-    slots: [{ id: 'a', name: '타깃 노트 찍기' }] },
-  { id: 2, min: 3, short: '반진행·사선', title: 'Step 2 · 반진행·사선 대선(Counter-melody) 만들기',
-    desc: '4마디 코드 진행과 짧은 가상 메인 멜로디를 듣고, 랜덤으로 주어진 규칙(반진행 또는 사선)에 맞는 나만의 화음 라인을 직접 불러 녹음합니다.',
-    slots: [{ id: 'a', name: '내 대선 라인' }] },
-  { id: 3, min: 3, short: '간격 전환', title: 'Step 3 · 간격 전환(3도 / 6도 / 4도) 비교 훈련',
-    desc: '같은 2마디 메인 멜로디 루프 위에서 [3도 위] → [6도 위] → [4도 아래] 버전을 각각 1회씩 녹음하고, 메인 멜로디와 내 목소리 톤이 덜 부딪히는 라인을 귀로 직접 비교·선택합니다.',
+  { id: 1, min: 2, short: '한 음만 맞추기', title: '1단계 · 한 음만 맞추기',
+    desc: '피아노 소리를 듣고 한 음만 따라 불러요.',
+    slots: [{ id: 'a', name: '한 음 맞추기' }] },
+  { id: 2, min: 3, short: '반대로 움직이기', title: '2단계 · 반대로 움직이기',
+    desc: '멜로디와 반대 방향으로 움직이며 불러요.',
+    slots: [{ id: 'a', name: '내 목소리 라인' }] },
+  { id: 3, min: 3, short: '한 칸 띄어 부르기', title: '3단계 · 한 칸 띄어 부르기',
+    desc: '같은 멜로디를 세 가지 높이로 불러 보고 제일 좋은 걸 골라요.',
     slots: [{ id: '3up', name: '3도 위' }, { id: '6up', name: '6도 위' }, { id: '4down', name: '4도 아래' }] },
-  { id: 4, min: 2, short: '호흡·빈틈', title: 'Step 4 · 호흡·빈틈 채우기',
-    desc: '중간에 쉼표(여백)가 포함된 4마디 메인 보컬 멜로디를 듣고, 메인이 숨 쉬는 구간에만 짧게 받치거나 긴 음 뒤로 붙는 라인을 녹음합니다.',
-    slots: [{ id: 'a', name: '빈틈 채우기' }] }
+  { id: 4, min: 2, short: '숨 쉬며 여백 두기', title: '4단계 · 숨 쉬며 여백 두기',
+    desc: '멜로디가 쉬는 빈 곳에만 짧게 받쳐 불러요.',
+    slots: [{ id: 'a', name: '빈 곳 채우기' }] }
 ];
 var COACH_PROGS4 = [
   ['I','vi','IV','V'],
@@ -2226,11 +2253,31 @@ var COACH_MEL2 = [
 
 var coach = {
   step: 1, speed: 1, mainTrack: true, targetPreview: true, withGuide: true, autoOverdub: true,
+  optsOpen: false, slots: {},
   exercises: {}, takes: {}, play: null, rec: null, recSlot: null,
   playTimers: [], recTimer: null, recGuard: null,
   pendingAutoPlay: null, lastMsg: '', store: null,
   lastScheduleCount: 0, oscCount: 0
 };
+
+function coachActiveSlot(stepId){
+  var sid = stepId || coach.step;
+  var defs = COACH_STEPS[sid - 1].slots;
+  var cur = coach.slots[sid];
+  for (var i = 0; i < defs.length; i++) if (defs[i].id === cur) return cur;
+  return defs[0].id;
+}
+function setCoachActiveSlot(slotId){
+  var defs = COACH_STEPS[coach.step - 1].slots;
+  var ok = false;
+  for (var i = 0; i < defs.length; i++) if (defs[i].id === slotId) ok = true;
+  if (!ok) return;
+  if (coach.rec) coachStopRecording();
+  coachStopPlayback(true);
+  coach.slots[coach.step] = slotId;
+  coach.lastMsg = '';
+  renderCoach();
+}
 
 function loadCoachStore(){
   var base = { v: 1, days: {} };
@@ -2347,7 +2394,7 @@ function makeCoachExercise(stepId, keyIdx){
     var tDegs = chordDegreesAsc(prog[tBar]);
     var tDeg = tDegs[tIdx];
     var target = { bar: tBar + 1, deg: tDeg, sol: degSol(tDeg), toneIdx: tIdx + 1, chord: bars[tBar].chord, barIndex: tBar };
-    return { step: 1, keyIdx: k, keyName: KEYS[k].name, bpm: 76, bars: bars, target: target, rule: null, desc: '랜덤 조성(Key) + 4마디 코드 진행' };
+    return { step: 1, keyIdx: k, keyName: KEYS[k].name, bpm: 76, bars: bars, target: target, rule: null, desc: '4마디 코드 위에서 한 음 맞추기' };
   }
   if (stepId === 2){
     var prog2 = pickOne(COACH_PROGS4);
@@ -2362,9 +2409,9 @@ function makeCoachExercise(stepId, keyIdx){
     });
     var rule = (Math.random() < 0.5) ? 'contrary' : 'oblique';
     return { step: 2, keyIdx: k, keyName: KEYS[k].name, bpm: 78, bars: bars2, target: null, rule: rule,
-      ruleTitle: rule === 'contrary' ? '반진행 · 멜로디가 올라갈 때 내려오기' : '사선 · 멜로디가 그대로일 때 1음만 움직이기',
-      ruleDesc: rule === 'contrary' ? '메인 멜로디가 올라가는 구간에서 내 목소리는 반대로 내려오는 라인을 만들어요.' : '메인 멜로디가 같은 음을 반복하는 구간에서 화음은 1음만 움직여요.',
-      desc: '4마디 코드 진행 + 짧은 가상 메인 멜로디' };
+      ruleTitle: rule === 'contrary' ? '멜로디가 올라가면 반대로 내려가기' : '멜로디가 반복되면 한 음만 움직이기',
+      ruleDesc: rule === 'contrary' ? '메인 멜로디가 올라가는 구간에서 내 목소리는 반대로 내려가는 라인을 만들어요.' : '메인 멜로디가 같은 음을 반복하는 구간에서 내 목소리는 한 음만 살짝 옮겨요.',
+      desc: '4마디 멜로디와 반대로 움직이기' };
   }
   if (stepId === 3){
     var prog3 = pickOne(COACH_PROGS2);
@@ -2387,7 +2434,7 @@ function makeCoachExercise(stepId, keyIdx){
         '6up': { label: '6도 위', hint: hint6 },
         '4down': { label: '4도 아래', hint: hint4 }
       },
-      desc: '동일한 2마디 메인 멜로디 루프' };
+      desc: '같은 멜로디를 세 가지 높이로 불러 보기' };
   }
   var prog4 = pickOne(COACH_PROGS4);
   var bars4 = prog4.map(function(pid, bi){
@@ -2400,37 +2447,50 @@ function makeCoachExercise(stepId, keyIdx){
     return { padId: pid, chord: quizChordFor(k, pid).symbol, degrees: asc, notes: notes };
   });
   return { step: 4, keyIdx: k, keyName: KEYS[k].name, bpm: 76, bars: bars4, target: null, rule: null,
-    rests: [[2.5, 4], [2.5, 4], [2.5, 4], [3, 4]], desc: '중간에 쉼표(여백)가 포함된 4마디 메인 보컬 멜로디' };
+    rests: [[2.5, 4], [2.5, 4], [2.5, 4], [3, 4]], desc: '중간에 쉼표가 있는 4마디 멜로디' };
 }
 function coachExercise(stepId){
   if (!coach.exercises[stepId]) coach.exercises[stepId] = makeCoachExercise(stepId, null);
   return coach.exercises[stepId];
 }
-function coachMissionHtml(stepId, ex){
-  if (stepId === 1) return '코드가 바뀌는 <b>' + ex.target.bar + '마디 첫 박</b>에, 1·3·5도 코드 톤 중 지정된 <b>목표음 ' + ex.target.sol + '</b>을 목소리로 찍어 녹음하세요. [목표음 미리 듣기]로 기준음을 먼저 들어 보세요.';
-  if (stepId === 2){
-    if (ex.rule === 'contrary') return '메인 멜로디가 <b>올라갈 때</b> 내 목소리는 <b>내려오게(반진행)</b> 불러 화음 라인을 직접 녹음하세요.';
-    return '메인 멜로디가 <b>움직이지 않을 때(같은 음 반복)</b> 화음은 <b>1음만 움직이게(사선)</b> 불러 직접 녹음하세요.';
+
+/* ---------- 초보자용 한 줄 지시 ---------- */
+function coachInstructionHtml(stepId, ex, slotId){
+  if (stepId === 1){
+    return "피아노 소리를 듣고, 딱 '<b>" + ex.target.sol + "</b>' 음만 목소리로 따라 부르세요!";
   }
-  if (stepId === 3) return '같은 2마디 구간을 <b>[3도 위] → [6도 위] → [4도 아래]</b> 버전으로 각각 1회씩 녹음하고, 메인 멜로디와 내 목소리 톤이 덜 부딪히는 실전 라인을 귀로 직접 비교·선택하세요.';
-  return '메인이 숨 쉬는 <b>빈 구간에만 1~2음 짧게</b> 받쳐 주거나, 메인이 <b>길게 끄는 음 뒤로 반음/온음 어프로치</b>로 붙는 라인을 녹음하세요.';
+  if (stepId === 2){
+    return ex.rule === 'contrary'
+      ? '멜로디가 올라가면, 내 목소리는 <b>반대로 내려가며</b> 따라 불러 보세요!'
+      : '멜로디가 같은 음을 반복할 때, 내 목소리는 <b>한 음만 살짝 바꿔</b> 불러 보세요!';
+  }
+  if (stepId === 3){
+    return '멜로디에서 <b>한 칸 띄운</b> 다른 음으로 따라 불러 보세요!';
+  }
+  return '멜로디가 잠깐 <b>쉬는 빈 곳</b>에만, 짧게 받쳐 불러 보세요!';
+}
+function coachSubHintHtml(stepId, ex, slotId){
+  if (stepId === 1 && ex.target){
+    return ex.target.bar + '번째 마디에서 불러요';
+  }
+  if (stepId === 3 && ex.interval && ex.interval[slotId]){
+    return "지금 높이 <b>" + ex.interval[slotId].label + "</b> · 첫 음 '" + ex.interval[slotId].hint + "'";
+  }
+  if (stepId === 4 && ex.rests){
+    return '쉬는 곳: 1·2·3번째 마디 끝부분, 4번째 마디 맨 끝';
+  }
+  return '';
 }
 function coachMelodyText(stepId, ex){
   var parts = ex.bars.map(function(b){
     return b.notes.map(function(n){ return degSol(n.deg) + '(' + (Math.floor(n.b) + 1) + '박)'; }).join('·');
   });
-  var label = stepId === 3 ? '메인 멜로디 루프(2마디)' : (stepId === 4 ? '메인 멜로디(쉼표 포함)' : '메인 멜로디(가상)');
+  var label = stepId === 3 ? '메인 멜로디(2마디)' : (stepId === 4 ? '메인 멜로디(쉼표 포함)' : '메인 멜로디');
   return label + ': ' + parts.join(' | ');
 }
 function slotDisplayName(stepId, sl, ex){
-  if (stepId === 3 && ex.interval && ex.interval[sl.id]) return '[' + ex.interval[sl.id].label + '] 라인';
+  if (stepId === 3 && ex.interval && ex.interval[sl.id]) return ex.interval[sl.id].label;
   return sl.name;
-}
-function slotHint(stepId, sl, ex){
-  if (stepId === 1) return '코드 바뀌는 첫 박에 목표음 찍기';
-  if (stepId === 2) return ex.rule === 'contrary' ? '멜로디 ↑ → 내 목소리 ↓' : '같은 음 반복 → 1음만 이동';
-  if (stepId === 3) return '첫 음 힌트: ' + ((ex.interval && ex.interval[sl.id]) ? ex.interval[sl.id].hint : '—');
-  return '빈 구간에 1~2음 · 어프로치';
 }
 function defaultSlotId(stepId){ return COACH_STEPS[stepId - 1].slots[0].id; }
 
@@ -2512,21 +2572,22 @@ function coachStopPlayback(silent){
   if (!silent) renderCoach();
 }
 function coachPlay(mode, slotId){
-  if (coach.rec && mode !== 'guide') { coach.lastMsg = '녹음 중에는 비교 재생을 잠시 멈춰 주세요.'; renderCoach(); return; }
+  if (coach.rec && mode !== 'guide') { coach.lastMsg = '녹음 중에는 잠시 멈춰 주세요.'; renderCoach(); return; }
   var stepId = coach.step;
   var ex = coachExercise(stepId);
-  var sd = (slotId === undefined || slotId === null || slotId === '') ? defaultSlotId(stepId) : slotId;
+  var sd = (slotId === undefined || slotId === null || slotId === '') ? coachActiveSlot(stepId) : slotId;
   ensureAudio();
-  if (!actx){ coach.lastMsg = '이 브라우저에서는 Web Audio를 쓸 수 없어요.'; renderCoach(); return; }
+  if (!actx){ coach.lastMsg = '이 브라우저에서는 소리를 낼 수 없어요.'; renderCoach(); return; }
   if (actx.state === 'suspended'){ try { actx.resume(); } catch (e) {} }
   coachStopPlayback(true);
   var key = slotKey(stepId, sd);
   var take = coach.takes[key];
   if ((mode === 'together' || mode === 'take') && (!take || !take.buffer)){
-    coach.lastMsg = take ? '녹음 파일을 아직 준비하지 못했어요. 잠시 후 다시 시도해 주세요.' : '먼저 마이크로 녹음해 주세요.';
+    coach.lastMsg = take ? '녹음 파일을 아직 준비하지 못했어요. 잠시 후 다시 시도해 주세요.' : '먼저 [● 2. 내 목소리 녹음]을 눌러 주세요.';
     renderCoach();
     return;
   }
+  coach.lastMsg = '';
   var t0 = actx.currentTime + 0.08;
   var speed = coach.speed;
   var beat = 60 / ex.bpm / speed;
@@ -2587,10 +2648,10 @@ function coachFinishRecording(chunks, mime, stream){
       });
     }).catch(function(){ take.decodeError = 'decode'; renderCoachSafe(); });
   } else { take.decodeError = 'empty'; }
-  coach.lastMsg = '녹음 완료! [♪ 함께 듣기]로 메인 멜로디 + 내 녹음 화음을 바로 겹쳐 들어 보세요.';
+  coach.lastMsg = '';
   coach.pendingAutoPlay = coach.autoOverdub ? key : null;
   renderCoach();
-  showToast('녹음이 끝났어요 · 오버더빙 비교 재생 준비 완료');
+  showToast('녹음 완료! 내 목소리를 들어 보세요');
 }
 function coachStopRecording(){
   if (!coach.rec) return;
@@ -2606,14 +2667,15 @@ function coachStopRecording(){
 }
 function coachStartRecording(){
   var stepId = coach.step;
-  var slotId = coach.recSlot || defaultSlotId(stepId);
+  var slotId = coach.recSlot || coachActiveSlot(stepId);
   if (coach.rec) return;
+  coach.lastMsg = '';
   if (typeof window.isSecureContext !== 'undefined' && window.isSecureContext === false){
-    coach.lastMsg = '마이크 녹음은 HTTPS(보안 연결)에서만 동작해요. 주소가 https:// 로 시작하는지 확인해 주세요.';
+    coach.lastMsg = '마이크 녹음은 HTTPS(보안 연결)에서만 돼요. 주소가 https:// 로 시작하는지 확인해 주세요.';
     renderCoach(); return;
   }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof window.MediaRecorder === 'undefined'){
-    coach.lastMsg = '이 브라우저는 마이크 녹음(MediaRecorder)을 지원하지 않아요. 크롬·사파리 최신 버전에서 열어 주세요. 대신 가이드 듣기와 셀프 체크는 그대로 쓸 수 있어요.';
+    coach.lastMsg = '이 브라우저에서는 마이크 녹음을 지원하지 않아요. 크롬·사파리 최신 버전에서 열어 주세요. 먼저 들어보기와 평가는 그대로 쓸 수 있어요.';
     renderCoach(); return;
   }
   navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function(stream){
@@ -2625,15 +2687,14 @@ function coachStartRecording(){
       rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
     } catch (e) {
       try { stream.getTracks().forEach(function(t){ t.stop(); }); } catch (e2) {}
-      coach.lastMsg = '이 브라우저에서는 이 형식의 마이크 녹음을 할 수 없어요. 크롬에서 다시 시도해 주세요.';
+      coach.lastMsg = '이 브라우저에서는 이 형식으로 녹음할 수 없어요. 크롬에서 다시 시도해 주세요.';
       renderCoach(); return;
     }
     var chunks = [];
     rec.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = function(){ coachFinishRecording(chunks, rec.mimeType, stream); };
-    rec.onerror = function(){ coach.lastMsg = '녹음 중 오류가 났어요. 다시 시도해 주세요.'; };
+    rec.onerror = function(){ coach.lastMsg = '녹음 중 문제가 생겼어요. 다시 시도해 주세요.'; };
     coach.rec = { stepId: stepId, slotId: slotId, recorder: rec, stream: stream, chunks: chunks, startedAt: Date.now(), elapsedMs: 0 };
-    coach.lastMsg = '';
     try { rec.start(120); } catch (e) { try { rec.start(); } catch (e2) {} }
     if (coach.withGuide) coachPlay('guide', slotId);
     clearInterval(coach.recTimer);
@@ -2650,11 +2711,11 @@ function coachStartRecording(){
     clearTimeout(coach.recGuard);
     coach.recGuard = setTimeout(function(){ if (coach.rec) coachStopRecording(); }, guardMs);
     renderCoach();
-    showToast('마이크 녹음을 시작했습니다');
+    showToast('녹음을 시작했어요');
   }).catch(function(err){
     var nm = err && err.name;
     if (nm === 'NotAllowedError' || nm === 'SecurityError') coach.lastMsg = '마이크 권한이 거부됐어요. 주소창의 자물쇠·사이트 설정에서 마이크를 허용으로 바꾼 뒤 다시 눌러 주세요.';
-    else if (nm === 'NotFoundError' || nm === 'DevicesNotFoundError') coach.lastMsg = '연결된 마이크를 찾지 못했어요. 마이크나 이어폰 마이크를 연결한 뒤 다시 시도해 주세요.';
+    else if (nm === 'NotFoundError' || nm === 'DevicesNotFoundError') coach.lastMsg = '마이크를 찾지 못했어요. 마이크나 이어폰 마이크를 연결한 뒤 다시 시도해 주세요.';
     else coach.lastMsg = '마이크를 켜지 못했어요 (' + (nm || '오류') + '). 브라우저 권한을 확인한 뒤 다시 시도해 주세요.';
     renderCoach();
   });
@@ -2671,7 +2732,8 @@ function setCoachCheck(stepId, slotId, checkId){
   coach.lastMsg = '';
   renderCoach();
   var done = coachStepDone(stepId, t);
-  showToast(done ? ('Step ' + stepId + ' 셀프 체크 저장 · 이 단계 완료!') : '셀프 체크를 저장했습니다');
+  if (checkId === 'redo') showToast('다시 녹음해 볼게요');
+  else showToast(done ? (stepId + '단계 완료! 오늘 ' + coachTodayDoneCount() + '/4') : '평가를 저장했어요');
 }
 function coachNewExercise(){
   if (coach.rec) coachStopRecording();
@@ -2685,11 +2747,12 @@ function coachNewExercise(){
     var d = coach.store.days[todayStr()];
     if (d && d.checks && d.checks[key]) delete d.checks[key];
   });
+  coach.slots[stepId] = stepDef.slots[0].id;
   coach.exercises[stepId] = makeCoachExercise(stepId, null);
-  coach.lastMsg = '새 과제가 나왔어요 · Key ' + coach.exercises[stepId].keyName + ' · ' + coach.exercises[stepId].bars.map(function(b){ return b.chord; }).join(' - ');
+  coach.lastMsg = '';
   saveCoachStore();
   renderCoach();
-  showToast('새 과제 · Key ' + coach.exercises[stepId].keyName);
+  showToast('새 과제가 나왔어요');
 }
 function setCoachStep(n){
   if (n < 1 || n > 4) return;
@@ -2703,49 +2766,14 @@ function setCoachStep(n){
 }
 function renderCoachSafe(){ if (state.tab === 'coach') renderCoach(); }
 
-/* ---------- 코치 화면 렌더 ---------- */
-function coachSlotHtml(stepId, sl, ex){
-  var key = slotKey(stepId, sl.id);
-  var take = coach.takes[key];
-  var check = getCheck(stepId, sl.id, todayStr());
-  var recHere = !!(coach.rec && coach.rec.stepId === stepId && coach.rec.slotId === sl.id);
-  var recOther = !!(coach.rec && !recHere);
-  var playing = !!(coach.play && coach.play.slotId === sl.id);
-  var h = '<div class="slot-card' + (take ? ' has-take' : '') + '" data-slot-card="' + sl.id + '">';
-  h += '<div class="slot-head"><span class="slot-name">' + slotDisplayName(stepId, sl, ex) + '</span><span class="slot-hint">' + slotHint(stepId, sl, ex) + '</span></div>';
-  h += '<div class="slot-row">';
-  if (recHere){
-    h += '<button type="button" class="coach-btn rec recording" id="coachRecBtn" data-coach-act="rec" data-slot="' + sl.id + '">■ 녹음 마침</button>';
-    h += '<span class="rec-time" id="coachRecTime" aria-live="polite">● REC 0.0s</span>';
-  } else {
-    h += '<button type="button" class="coach-btn rec" id="coachRecBtn" data-coach-act="rec" data-slot="' + sl.id + '"' + (recOther ? ' disabled' : '') + '>● 녹음 시작</button>';
-    if (recOther) h += '<span class="rec-time">다른 슬롯 녹음 중</span>';
-  }
-  h += '</div>';
-  if (take){
-    h += '<div class="slot-row">';
-    h += '<button type="button" class="coach-btn sm primary' + (playing && coach.play.mode === 'together' ? ' playing' : '') + '" data-coach-act="compare" data-mode="together" data-slot="' + sl.id + '">♪ 함께 듣기</button>';
-    h += '<button type="button" class="coach-btn sm' + (playing && coach.play.mode === 'guide' ? ' playing' : '') + '" data-coach-act="compare" data-mode="guide" data-slot="' + sl.id + '">가이드만</button>';
-    h += '<button type="button" class="coach-btn sm' + (playing && coach.play.mode === 'take' ? ' playing' : '') + '" data-coach-act="compare" data-mode="take" data-slot="' + sl.id + '">내 녹음만</button>';
-    h += '<button type="button" class="coach-btn sm" data-coach-act="stop">■ 정지</button>';
-    h += '</div>';
-    h += '<div class="slot-state' + (take.decodeError ? ' err' : ' ok') + '">녹음 저장됨 · ' + (take.durationMs / 1000).toFixed(1) + '초 · ' + (take.idbSaved ? 'IndexedDB 보관' : 'IndexedDB 저장 중') + (take.decodeError ? ' · 재생 준비 실패' : '') + '</div>';
-  } else {
-    h += '<div class="slot-state">' + (recHere ? '가이드가 함께 흐릅니다. 끝나면 [♪ 함께 듣기]로 바로 비교해요.' : '아직 녹음이 없어요. [● 녹음 시작]을 누르면 가이드와 함께 녹음됩니다.') + '</div>';
-  }
-  h += '<div class="check-row" role="group" aria-label="' + sl.name + ' 셀프 체크">';
-  COACH_CHECKS.forEach(function(c){
-    h += '<button type="button" class="check-btn' + (check === c.id ? ' active' : '') + '" data-coach-act="check" data-step="' + stepId + '" data-slot="' + sl.id + '" data-check="' + c.id + '" aria-pressed="' + (check === c.id) + '">' + c.label + '</button>';
-  });
-  h += '</div>';
-  h += '</div>';
-  return h;
-}
+/* ---------- 코치 화면 렌더 (v5: 한 줄 지시 + 큰 버튼 2개 → 녹음 후 평가 3개 · 세부 옵션 접기) ---------- */
 function renderCoach(){
   if (!coach.store) coach.store = loadCoachStore();
   var stepId = coach.step;
   var stepDef = COACH_STEPS[stepId - 1];
   var ex = coachExercise(stepId);
+  var slotId = coachActiveSlot(stepId);
+  var take = coach.takes[slotKey(stepId, slotId)];
   var today = todayStr();
   var streak = coachStreak();
   var doneCount = coachTodayDoneCount();
@@ -2758,77 +2786,149 @@ function renderCoach(){
     COACH_STEPS.forEach(function(sp){
       var done = coachStepDone(sp.id, today);
       nh += '<button type="button" class="step-tab' + (sp.id === stepId ? ' active' : '') + (done ? ' done' : '') + '" role="tab" aria-selected="' + (sp.id === stepId) + '" data-coach-act="step" data-step="' + sp.id + '">'
-        + '<span class="st-n">STEP ' + sp.id + '</span><span>' + sp.short + '</span><span class="st-min">' + sp.min + '분</span></button>';
+        + '<span class="st-n">' + sp.id + '단계</span><span class="st-name">' + sp.short + '</span><span class="st-min">' + sp.min + '분</span></button>';
     });
     nav.innerHTML = nh;
   }
 
+  var recHere = !!(coach.rec && coach.rec.stepId === stepId && coach.rec.slotId === slotId);
+  var guidePlaying = !!(coach.play && coach.play.mode === 'guide' && coach.play.stepId === stepId && !recHere);
+  var guideOnlyPlaying = !!(take && coach.play && coach.play.mode === 'guide' && coach.play.slotId === slotId);
+  var togetherPlaying = !!(take && coach.play && coach.play.mode === 'together' && coach.play.stepId === stepId && coach.play.slotId === slotId);
+  var takePlaying = !!(take && coach.play && coach.play.mode === 'take' && coach.play.stepId === stepId && coach.play.slotId === slotId);
+  var check = getCheck(stepId, slotId, today);
+
   var h = '';
-  h += '<div class="coach-step-head"><span class="coach-step-title" id="coachStepTitle">' + stepDef.title + '</span><span class="coach-step-min">STEP ' + stepId + ' / 4 · ' + stepDef.min + '분</span></div>';
-  h += '<p class="coach-desc">' + stepDef.desc + '</p>';
-  h += '<div class="coach-mission" id="coachMission">' + coachMissionHtml(stepId, ex) + '</div>';
-  h += '<div class="ex-box" id="coachExercise">';
-  h += '<div class="ex-row"><span class="ex-key" id="coachExKey">' + ex.keyName + '</span><span class="ex-meta">Key · ' + ex.bpm + ' BPM · ' + ex.bars.length + '마디 · ' + ex.desc + '</span></div>';
-  h += '<div class="ex-prog" id="coachExProg">' + ex.bars.map(function(b, i){ return (i ? '<span class="ex-arrow">→</span>' : '') + '<span class="ex-chord">' + b.chord + '<small>' + PAD_MAP[b.padId].func + '</small></span>'; }).join('') + '</div>';
-  if (stepId === 1 && ex.target){
-    h += '<div class="ex-target" id="coachTarget">목표음 <b>' + ex.target.sol + ' (' + noteNameFor(ex.keyIdx, degToMidi(ex.keyIdx, ex.target.deg)) + ')</b> · ' + ex.target.bar + '마디 <b>' + ex.target.chord + '</b>의 ' + ex.target.toneIdx + '음 — 코드가 바뀌는 첫 박에 소리로 찍기</div>';
+  h += '<div class="coach-step-head"><span class="coach-step-title" id="coachStepTitle">' + stepDef.title + '</span><span class="coach-step-min">' + stepId + ' / 4 · ' + stepDef.min + '분</span></div>';
+
+  if (stepDef.slots.length > 1){
+    h += '<div class="coach-slots-row" role="tablist" aria-label="높이 고르기">';
+    stepDef.slots.forEach(function(sl){
+      var c = getCheck(stepId, sl.id, today);
+      var ok = !!(c && c !== 'redo');
+      var hint = (ex.interval && ex.interval[sl.id]) ? ex.interval[sl.id].hint : '';
+      h += '<button type="button" class="slot-chip' + (sl.id === slotId ? ' active' : '') + (ok ? ' done' : '') + '" role="tab" aria-selected="' + (sl.id === slotId) + '" data-coach-act="slot" data-slot="' + sl.id + '">'
+        + '<span>' + slotDisplayName(stepId, sl, ex) + '</span><small>' + (ok ? '✓ 해 봤어요' : '첫 음 ' + hint) + '</small></button>';
+    });
+    h += '</div>';
   }
-  if (stepId === 2 && ex.rule){
-    h += '<div class="ex-rule" id="coachRule" data-rule="' + ex.rule + '">이번 규칙 · ' + ex.ruleTitle + '<small>' + ex.ruleDesc + '</small></div>';
+
+  h += '<div class="coach-instr" id="coachInstr">' + coachInstructionHtml(stepId, ex, slotId) + '</div>';
+  var sub = coachSubHintHtml(stepId, ex, slotId);
+  if (sub) h += '<div class="coach-subhint" id="coachSubHint">' + sub + '</div>';
+
+  h += '<div class="coach-actions">';
+  h += '<button type="button" class="coach-big gold' + (guidePlaying ? ' playing' : '') + '" id="coachGuideBtn" data-coach-act="guide" aria-pressed="' + guidePlaying + '"' + (recHere ? ' disabled' : '') + '>' + (guidePlaying ? '■ 멈추기' : '▶ 1. 먼저 들어보기') + '</button>';
+  if (recHere){
+    h += '<button type="button" class="coach-big rec recording" id="coachRecBtn" data-coach-act="rec" data-slot="' + slotId + '">■ 녹음 멈추기 <span class="rec-time" id="coachRecTime" aria-live="polite">● REC 0.0s</span></button>';
+  } else {
+    h += '<button type="button" class="coach-big rec" id="coachRecBtn" data-coach-act="rec" data-slot="' + slotId + '">● 2. 내 목소리 녹음</button>';
   }
-  if (stepId === 4 && ex.rests){
-    h += '<div class="ex-target" id="coachRests">쉼표(여백) 구간: <b>1·2·3마디 끝 3박 뒤</b> · <b>4마디 끝 4박</b> — 이 빈틈에만 짧게 받쳐 주세요</div>';
-  }
-  h += '<div class="ex-melody">' + coachMelodyText(stepId, ex) + '</div>';
   h += '</div>';
 
+  if (take && !recHere){
+    h += '<div class="coach-result" id="coachResult" data-slot="' + slotId + '">';
+    h += '<button type="button" class="coach-mid' + (togetherPlaying ? ' playing' : '') + '" id="coachListenBtn" data-coach-act="compare" data-mode="together" data-slot="' + slotId + '">' + (togetherPlaying ? '■ 멈추기' : '▶ 내 목소리 들어보기') + '</button>';
+    h += '<div class="coach-eval-label">들어 보고 어땠나요?</div>';
+    h += '<div class="coach-eval" id="coachEval" role="group" aria-label="녹음 평가">';
+    COACH_CHECKS.forEach(function(c){
+      h += '<button type="button" class="eval-btn' + (check === c.id ? ' active' : '') + '" data-coach-act="check" data-step="' + stepId + '" data-slot="' + slotId + '" data-check="' + c.id + '" aria-pressed="' + (check === c.id) + '">' + c.label + '</button>';
+    });
+    h += '</div>';
+    h += '<div class="take-meta" id="coachTakeMeta">녹음 저장됨 · ' + (take.durationMs / 1000).toFixed(1) + '초' + (take.decodeError ? ' · 다시 들어보기는 준비 안 됨' : '') + '</div>';
+    h += '</div>';
+  }
+
+  if (coach.lastMsg){
+    var isErr = /(못했|거부|지원하지|오류|HTTPS|실패|없어요|잠시 멈춰|문제)/.test(coach.lastMsg);
+    h += '<div class="coach-msg' + (isErr ? ' err' : '') + '" id="coachMsgBox" role="status">' + coach.lastMsg + '</div>';
+  }
+
+  h += '<div class="coach-nav">';
+  h += '<button type="button" class="coach-btn" id="coachPrevBtn" data-coach-act="prev"' + (stepId <= 1 ? ' disabled' : '') + '>← 이전 단계</button>';
+  h += '<button type="button" class="coach-btn" id="coachNextBtn" data-coach-act="next"' + (stepId >= 4 ? ' disabled' : '') + '>다음 단계 →</button>';
+  h += '</div>';
+
+  h += '<button type="button" class="coach-opts-toggle" id="coachOptsBtn" data-coach-act="toggle-opts" aria-expanded="' + (coach.optsOpen ? 'true' : 'false') + '" aria-controls="coachOpts">⚙️ 세부 옵션 <span class="chev">' + (coach.optsOpen ? '▴' : '▾') + '</span></button>';
+  h += '<div class="coach-opts" id="coachOpts"' + (coach.optsOpen ? '' : ' hidden') + '>';
+
+  h += '<div class="coach-opts-sec">';
+  h += '<div class="coach-opts-h">녹음·재생 설정</div>';
   h += '<div class="coach-toggles">';
   h += '<button type="button" class="chip toggle' + (coach.mainTrack ? ' on' : '') + '" id="coachMainToggle" data-coach-act="toggle-main" aria-pressed="' + coach.mainTrack + '"><i class="led"></i>메인 트랙 ' + (coach.mainTrack ? 'ON' : 'OFF') + '</button>';
   if (stepId === 1) h += '<button type="button" class="chip toggle' + (coach.targetPreview ? ' on' : '') + '" id="coachTargetToggle" data-coach-act="toggle-target" aria-pressed="' + coach.targetPreview + '"><i class="led"></i>목표음 미리 듣기 ' + (coach.targetPreview ? 'ON' : 'OFF') + '</button>';
   h += '<button type="button" class="chip toggle' + (coach.withGuide ? ' on' : '') + '" id="coachWithGuideToggle" data-coach-act="toggle-withguide" aria-pressed="' + coach.withGuide + '"><i class="led"></i>가이드 함께 녹음 ' + (coach.withGuide ? 'ON' : 'OFF') + '</button>';
   h += '</div>';
-
-  var guidePlaying = !!(coach.play && coach.play.mode === 'guide' && coach.play.stepId === stepId);
   h += '<div class="coach-ctl">';
-  h += '<button type="button" class="coach-btn primary' + (guidePlaying ? ' playing' : '') + '" id="coachGuideBtn" data-coach-act="guide" aria-pressed="' + guidePlaying + '">' + (guidePlaying ? '■ 가이드 정지' : '▶ 가이드 듣기') + '</button>';
-  h += '<button type="button" class="coach-btn" id="coachNewExBtn" data-coach-act="new-ex">↻ 새 과제</button>';
   h += '<div class="seg" role="group" aria-label="재생 배속">' + COACH_SPEEDS.map(function(sp){
     return '<button type="button" class="seg-btn' + (coach.speed === sp ? ' active' : '') + '" data-coach-act="speed" data-speed="' + sp + '" aria-pressed="' + (coach.speed === sp) + '">' + sp + 'x</button>';
   }).join('') + '</div>';
+  h += '<button type="button" class="coach-btn sm" id="coachNewExBtn" data-coach-act="new-ex">↻ 새 과제</button>';
   h += '</div>';
-  h += '<div class="coach-speed-note">' + (coach.mainTrack ? '가이드 = 피아노/패드 화음 + 가상 메인 멜로디' : '메인 트랙 OFF — 코드·멜로디 없이 카운트 클릭만 들려요') + ' · 배속 ' + coach.speed + 'x</div>';
+  h += '<div class="coach-speed-note">' + (coach.mainTrack ? '가이드 = 피아노·패드 화음 + 메인 멜로디' : '메인 트랙 OFF — 카운트 소리만 들려요') + ' · 배속 ' + coach.speed + 'x</div>';
+  if (take && !recHere){
+    h += '<div class="coach-ctl">';
+    h += '<button type="button" class="coach-btn sm' + (guideOnlyPlaying ? ' playing' : '') + '" data-coach-act="compare" data-mode="guide" data-slot="' + slotId + '">가이드만 듣기</button>';
+    h += '<button type="button" class="coach-btn sm' + (takePlaying ? ' playing' : '') + '" data-coach-act="compare" data-mode="take" data-slot="' + slotId + '">내 녹음만 듣기</button>';
+    h += '</div>';
+  }
+  h += '</div>';
 
-  h += '<div class="coach-slots">';
-  stepDef.slots.forEach(function(sl){ h += coachSlotHtml(stepId, sl, ex); });
+  h += '<div class="coach-opts-sec">';
+  h += '<div class="coach-opts-h">이번 연습 정보</div>';
+  h += '<div class="ex-box" id="coachExercise">';
+  h += '<div class="ex-row"><span class="ex-key" id="coachExKey">' + ex.keyName + '</span><span class="ex-meta">Key · ' + ex.bpm + ' BPM · ' + ex.bars.length + '마디 · ' + ex.desc + '</span></div>';
+  h += '<div class="ex-prog" id="coachExProg">' + ex.bars.map(function(b, i){ return (i ? '<span class="ex-arrow">→</span>' : '') + '<span class="ex-chord">' + b.chord + '<small>' + PAD_MAP[b.padId].func + '</small></span>'; }).join('') + '</div>';
+  if (stepId === 1 && ex.target){
+    h += '<div class="ex-target" id="coachTarget">목표음 <b>' + ex.target.sol + ' (' + noteNameFor(ex.keyIdx, degToMidi(ex.keyIdx, ex.target.deg)) + ')</b> · ' + ex.target.bar + '마디 <b>' + ex.target.chord + '</b>의 ' + ex.target.toneIdx + '번째 음</div>';
+  }
+  if (stepId === 2 && ex.rule){
+    h += '<div class="ex-rule" id="coachRule" data-rule="' + ex.rule + '">이번 규칙 · ' + ex.ruleTitle + '<small>' + ex.ruleDesc + '</small></div>';
+  }
+  if (stepId === 4 && ex.rests){
+    h += '<div class="ex-target" id="coachRests">쉼표 구간: <b>1·2·3마디 끝 3박 뒤</b> · <b>4마디 끝 4박</b></div>';
+  }
+  h += '<div class="ex-melody">' + coachMelodyText(stepId, ex) + '</div>';
+  h += '</div>';
   h += '</div>';
 
-  var msg = coach.lastMsg || ('오늘 체크 ' + doneCount + '/4 단계 · 연속 ' + streak + '일 · 녹음본은 날짜별 IndexedDB에 저장됩니다');
-  h += '<div class="coach-status" id="coachMsgBox" role="status">' + msg + '</div>';
-  h += '<div class="coach-nav">';
-  h += '<button type="button" class="coach-btn" id="coachPrevBtn" data-coach-act="prev"' + (stepId <= 1 ? ' disabled' : '') + '>← 이전 단계</button>';
-  h += '<button type="button" class="coach-btn" id="coachNextBtn" data-coach-act="next"' + (stepId >= 4 ? ' disabled' : '') + '>다음 단계 →</button>';
+  h += '<div class="coach-opts-sec">';
+  h += '<div class="coach-opts-h"><span>최근 기록</span><span class="hint" id="coachLogHint"></span></div>';
+  h += '<div id="coachStatus" class="coach-status"></div>';
+  h += '<div id="coachHistory" class="coach-history"></div>';
+  h += '<div class="coach-note">녹음은 이 폰에만 저장돼요 · 마이크는 HTTPS에서 동작해요 · 자동 채점 없이 내 귀로 확인해요</div>';
   h += '</div>';
+
+  h += '</div>';
+
   $('coachCard').innerHTML = h;
 
   var checkCount = 0;
   var d = coach.store.days[today];
   if (d && d.checks) checkCount = Object.keys(d.checks).length;
-  $('coachLogHint').textContent = '오늘 ' + doneCount + '/4 단계 · 체크 ' + checkCount + '개';
+  var lh = $('coachLogHint');
+  if (lh) lh.textContent = '오늘 ' + doneCount + '/4 · 평가 ' + checkCount + '개';
   var sel = '';
   if (stepId === 3){
     var nat = stepDef.slots.filter(function(sl){ return getCheck(3, sl.id, today) === 'natural'; }).map(function(sl){ return ex.interval[sl.id].label; });
     sel = ' · 자연스러움 선택: ' + (nat.length ? nat.join(', ') : '아직 없음');
   }
-  $('coachStatus').innerHTML = '연속 <b>' + streak + '일</b> · 오늘 완료 <b>' + doneCount + '/4</b> 단계 · 체크 <b>' + checkCount + '</b>개' + sel;
-  var dates = Object.keys(coach.store.days).sort().reverse().slice(0, 7);
-  if (!dates.length) $('coachHistory').innerHTML = '<div class="hist-empty">아직 기록이 없어요. 첫 녹음과 셀프 체크를 남겨 보세요.</div>';
-  else $('coachHistory').innerHTML = dates.map(function(ds){
-    var day = coach.store.days[ds] || {};
-    var cks = day.checks || {};
-    var cnt = Object.keys(cks).length;
-    var nDone = 0; for (var i = 1; i <= 4; i++) if (coachStepDone(i, ds)) nDone++;
-    return '<div class="hist-row"><span class="d">' + ds + (ds === today ? ' · 오늘' : '') + '</span><span>' + nDone + '/4 단계</span><span class="v">' + (cnt ? '체크 ' + cnt + '개' : '기록 없음') + '</span></div>';
-  }).join('');
+  var st = $('coachStatus');
+  if (st) st.innerHTML = '연속 <b>' + streak + '일</b> · 오늘 완료 <b>' + doneCount + '/4</b> · 평가 <b>' + checkCount + '</b>개' + sel;
+  var hist = $('coachHistory');
+  if (hist){
+    var dates = Object.keys(coach.store.days).sort().reverse().slice(0, 7);
+    if (!dates.length) hist.innerHTML = '<div class="hist-empty">아직 기록이 없어요. 첫 녹음과 평가를 남겨 보세요.</div>';
+    else hist.innerHTML = dates.map(function(ds){
+      var day = coach.store.days[ds] || {};
+      var cks = day.checks || {};
+      var cnt = Object.keys(cks).length;
+      var nDone = 0; for (var i = 1; i <= 4; i++) if (coachStepDone(i, ds)) nDone++;
+      return '<div class="hist-row"><span class="d">' + ds + (ds === today ? ' · 오늘' : '') + '</span><span>' + nDone + '/4</span><span class="v">' + (cnt ? '평가 ' + cnt + '개' : '기록 없음') + '</span></div>';
+    }).join('');
+  }
+  var save = $('coachSaveNote');
+  if (save) save.textContent = '오늘 연습 ' + doneCount + '/4 완료 · 내 폰에 자동 저장';
 }
 
 /* ---------- 코치 이벤트 ---------- */
@@ -2837,21 +2937,26 @@ $('panel-coach').addEventListener('click', function(e){
   if (!el || el.disabled) return;
   var act = el.dataset.coachAct;
   if (act === 'step'){ setCoachStep(parseInt(el.dataset.step, 10)); }
+  else if (act === 'slot'){ setCoachActiveSlot(el.dataset.slot); }
   else if (act === 'prev'){ setCoachStep(Math.max(1, coach.step - 1)); }
   else if (act === 'next'){ setCoachStep(Math.min(4, coach.step + 1)); }
+  else if (act === 'toggle-opts'){
+    coach.optsOpen = !coach.optsOpen;
+    renderCoach();
+  }
   else if (act === 'guide'){
     if (coach.play && coach.play.mode === 'guide' && coach.play.stepId === coach.step) coachStopPlayback();
-    else coachPlay('guide', defaultSlotId(coach.step));
+    else coachPlay('guide', coachActiveSlot());
   }
   else if (act === 'new-ex'){ coachNewExercise(); }
   else if (act === 'toggle-main'){
     coach.mainTrack = !coach.mainTrack;
     if (coach.play && coach.play.stepId === coach.step) coachPlay(coach.play.mode, coach.play.slotId);
     else renderCoach();
-    showToast(coach.mainTrack ? '메인 트랙 ON' : '메인 트랙 OFF — 카운트 클릭만');
+    showToast(coach.mainTrack ? '메인 트랙 ON' : '메인 트랙 OFF — 카운트 소리만');
   }
   else if (act === 'toggle-target'){ coach.targetPreview = !coach.targetPreview; renderCoach(); showToast(coach.targetPreview ? '목표음 미리 듣기 ON' : '목표음 미리 듣기 OFF'); }
-  else if (act === 'toggle-withguide'){ coach.withGuide = !coach.withGuide; renderCoach(); showToast(coach.withGuide ? '녹음 시작 시 가이드가 함께 재생됩니다' : '녹음 시작 시 가이드 없이 내 목소리만 녹음합니다'); }
+  else if (act === 'toggle-withguide'){ coach.withGuide = !coach.withGuide; renderCoach(); showToast(coach.withGuide ? '녹음 시작 시 가이드가 함께 흘러요' : '녹음 시작 시 가이드 없이 내 목소리만 녹음해요'); }
   else if (act === 'speed'){
     var sp = parseFloat(el.dataset.speed);
     if (COACH_SPEEDS.indexOf(sp) < 0) return;
@@ -2866,14 +2971,24 @@ $('panel-coach').addEventListener('click', function(e){
     else if (coach.rec){ coachStopRecording(); setTimeout(function(){ coach.recSlot = slot; coachStartRecording(); }, 350); }
     else { coach.recSlot = slot; coachStartRecording(); }
   }
-  else if (act === 'compare'){ coachPlay(el.dataset.mode, el.dataset.slot); }
+  else if (act === 'compare'){
+    var cm = el.dataset.mode, csl2 = el.dataset.slot;
+    if (coach.play && coach.play.mode === cm && coach.play.stepId === coach.step && coach.play.slotId === csl2) coachStopPlayback();
+    else coachPlay(cm, csl2);
+  }
   else if (act === 'stop'){ coachStopPlayback(); }
-  else if (act === 'check'){ setCoachCheck(parseInt(el.dataset.step, 10), el.dataset.slot, el.dataset.check); }
+  else if (act === 'check'){
+    var cst = parseInt(el.dataset.step, 10), csl = el.dataset.slot, ckd = el.dataset.check;
+    if (ckd === 'redo'){
+      setCoachCheck(cst, csl, 'redo');
+      if (coach.step === cst && !coach.rec){ coach.recSlot = csl; coachStartRecording(); }
+    } else setCoachCheck(cst, csl, ckd);
+  }
 });
 function initCoach(){
   coach.store = loadCoachStore();
   openCoachDB();
-  for (var i = 1; i <= 4; i++) coach.exercises[i] = makeCoachExercise(i, null);
+  for (var i = 1; i <= 4; i++){ coach.exercises[i] = makeCoachExercise(i, null); coach.slots[i] = defaultSlotId(i); }
   renderCoach();
 }
 
@@ -2946,7 +3061,8 @@ window.HarmonyTouchbox = {
     var takes = {};
     Object.keys(coach.takes).forEach(function(k){ var t = coach.takes[k]; takes[k] = { size: t.size, mime: t.mime, durationMs: t.durationMs, hasBuffer: !!t.buffer, idbSaved: !!t.idbSaved, decodeError: t.decodeError || null }; });
     return {
-      tab: state.tab, step: coach.step, speed: coach.speed, speeds: COACH_SPEEDS.slice(),
+      tab: state.tab, step: coach.step, activeSlot: coachActiveSlot(coach.step), optsOpen: !!coach.optsOpen,
+      speed: coach.speed, speeds: COACH_SPEEDS.slice(),
       mainTrack: coach.mainTrack, targetPreview: coach.targetPreview, withGuide: coach.withGuide,
       playing: coach.play ? { mode: coach.play.mode, stepId: coach.play.stepId, slotId: coach.play.slotId, speed: coach.play.speed, scheduledEvents: coach.play.scheduledEvents } : null,
       recording: coach.rec ? { stepId: coach.rec.stepId, slotId: coach.rec.slotId, elapsedMs: Date.now() - coach.rec.startedAt } : null,
