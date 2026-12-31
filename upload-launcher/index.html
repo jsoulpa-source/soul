@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>연호 업로드 런처</title>
-  <meta name="description" content="연호 스튜디오 숏폼 업로드 원터치 런처 — 멘트 한 번에 복사, 영상·9:16 썸네일 받기, 당근 스토리·네이버 클립 바로 열기, 네이버 블로그 초안 복사, 채널 성과 대시보드">
+  <meta name="description" content="연호 스튜디오 숏폼 업로드 원터치 런처 — 멘트 한 번에 복사, 영상·9:16 썸네일 받기, 당근 스토리·네이버 클립 바로 열기, 네이버 블로그 초안 복사, 채널 성과 대시보드, AI 추천 현황">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b101d">
   <meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261229-orig">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261229-orig">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261229-orig">
-  <link rel="stylesheet" href="styles.css?v=20261230-thumb">
+  <link rel="stylesheet" href="styles.css?v=20261231-ai">
 </head>
 <body>
   <div class="app">
@@ -36,6 +36,9 @@
       </button>
       <button class="tab" id="tabStats" type="button" role="tab" aria-selected="false" aria-controls="viewStats" tabindex="-1">
         <span aria-hidden="true">📊</span> 채널 성과
+      </button>
+      <button class="tab" id="tabAi" type="button" role="tab" aria-selected="false" aria-controls="viewAi" tabindex="-1">
+        <span aria-hidden="true">🤖</span> AI 추천
       </button>
     </nav>
 
@@ -262,6 +265,71 @@
       <p class="stats-note" id="statsNote"></p>
     </div>
 
+    <!-- ══════════ 탭 3 · AI 추천 ══════════ -->
+    <div class="tab-panel" id="viewAi" role="tabpanel" aria-labelledby="tabAi" hidden>
+      <section class="today ai-head" aria-label="AI 추천 기준">
+        <div class="today-top">
+          <span class="today-date" id="aiDate">오늘</span>
+          <span class="today-tag">AI 추천</span>
+        </div>
+        <div class="ai-updated" id="aiUpdated">기준 불러오는 중…</div>
+        <div class="today-foot"><span class="pulse-dot" aria-hidden="true"></span><span id="aiSub">ChatGPT · Gemini · Claude · Brave AI · Google AI 개요</span></div>
+      </section>
+
+      <div class="error" id="aiError" role="alert" hidden>
+        <span>AI 추천 데이터를 불러오지 못했어요.</span>
+        <button type="button" id="aiRetryBtn">다시 시도</button>
+      </div>
+
+      <section class="card" id="aiTodayCard" aria-labelledby="aiTodayHeading">
+        <div class="sec-head">
+          <span class="step" aria-hidden="true">1</span>
+          <div class="sec-title">
+            <h2 id="aiTodayHeading">오늘의 AI별 추천 현황</h2>
+            <p class="sec-sub" id="aiTodaySub">불러오는 중…</p>
+          </div>
+        </div>
+        <div class="ai-list" id="aiTodayList"></div>
+      </section>
+
+      <section class="card" id="aiTrendCard" aria-labelledby="aiTrendHeading">
+        <div class="sec-head">
+          <span class="step" aria-hidden="true">2</span>
+          <div class="sec-title">
+            <h2 id="aiTrendHeading">일자별 노출 추이</h2>
+            <p class="sec-sub" id="aiTrendSub">12/19 ~ 12/31 · 실제 확인 기록만 (회색 점선 = 미확인)</p>
+          </div>
+        </div>
+        <div class="ai-chart" id="aiChart" role="img" aria-label="AI별 일자별 노출 추이"></div>
+        <div class="ai-legend" id="aiLegend"></div>
+      </section>
+
+      <section class="card" id="aiStoryCard" aria-labelledby="aiStoryHeading">
+        <div class="sec-head">
+          <span class="step" aria-hidden="true">3</span>
+          <div class="sec-title">
+            <h2 id="aiStoryHeading">노출 · 이탈 · 재등장 분석</h2>
+            <p class="sec-sub">사실과 추정을 구분해 정리했어요</p>
+          </div>
+        </div>
+        <ol class="ai-timeline" id="aiTimeline"></ol>
+      </section>
+
+      <section class="card" id="aiPrioCard" aria-labelledby="aiPrioHeading">
+        <div class="sec-head">
+          <span class="step" aria-hidden="true">4</span>
+          <div class="sec-title">
+            <h2 id="aiPrioHeading">오늘의 대응 우선순위</h2>
+            <p class="sec-sub">경쟁사 체크 요약 포함</p>
+          </div>
+        </div>
+        <ol class="ai-prio" id="aiPrio"></ol>
+        <div class="ai-comp" id="aiComp"></div>
+      </section>
+
+      <p class="stats-note" id="aiNote"></p>
+    </div>
+
     <footer class="foot">
       <span>YEONHO STUDIO · 연호 스튜디오</span>
       <span class="dot-sep" aria-hidden="true">·</span>
@@ -275,6 +343,6 @@
     <div class="noscript">이 페이지는 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요.</div>
   </noscript>
 
-  <script src="app.js?v=20261230-thumb" defer></script>
+  <script src="app.js?v=20261231-ai" defer></script>
 </body>
 </html>

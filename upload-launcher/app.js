@@ -43,8 +43,26 @@
     /* 탭 */
     tabToday: $('tabToday'),
     tabStats: $('tabStats'),
+    tabAi: $('tabAi'),
     viewToday: $('viewToday'),
     viewStats: $('viewStats'),
+    viewAi: $('viewAi'),
+
+    /* 🤖 AI 추천 탭 */
+    aiDate: $('aiDate'),
+    aiUpdated: $('aiUpdated'),
+    aiSub: $('aiSub'),
+    aiError: $('aiError'),
+    aiRetryBtn: $('aiRetryBtn'),
+    aiTodaySub: $('aiTodaySub'),
+    aiTodayList: $('aiTodayList'),
+    aiTrendSub: $('aiTrendSub'),
+    aiChart: $('aiChart'),
+    aiLegend: $('aiLegend'),
+    aiTimeline: $('aiTimeline'),
+    aiPrio: $('aiPrio'),
+    aiComp: $('aiComp'),
+    aiNote: $('aiNote'),
 
     /* 첫 화면 · 오늘 블로그 초안 섹션 */
     blogSection: $('blogSection'),
@@ -90,7 +108,7 @@
     goBlog: $('goBlog')
   };
 
-  var state = { data: null, loading: false, tab: 'today', blogHashScrolled: false };
+  var state = { data: null, loading: false, tab: 'today', blogHashScrolled: false, tracking: null, trackingLoading: false };
   var toastTimer = null;
 
   var STATS_ORDER = ['youtube', 'instagram', 'tiktok', 'daangn', 'naver_clip'];
@@ -103,7 +121,7 @@
   ];
   var BLOG_DEFAULT_SUB = '월·수·금 07:05 보컬 QnA · 토 09:07 실제 후기 모음';
   var WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
-  var TAB_ORDER = ['today', 'stats'];
+  var TAB_ORDER = ['today', 'stats', 'ai'];
 
   /* ── 날짜 (한국 시간 고정) ─────────────────── */
   function formatToday() {
@@ -237,12 +255,13 @@
 
   /* ── 탭 전환 (오늘 업로드 · 채널 성과) ──
      #blog 해시로 들어오면 첫 화면의 「📝 오늘 블로그 초안」 섹션으로 스크롤한다. */
-  var TAB_PANELS = { today: 'viewToday', stats: 'viewStats' };
-  var TAB_BUTTONS = { today: 'tabToday', stats: 'tabStats' };
+  var TAB_PANELS = { today: 'viewToday', stats: 'viewStats', ai: 'viewAi' };
+  var TAB_BUTTONS = { today: 'tabToday', stats: 'tabStats', ai: 'tabAi' };
 
   function tabFromHash() {
     var h = window.location.hash;
     if (h === '#stats') return 'stats';
+    if (h === '#ai') return 'ai';
     return 'today';
   }
 
@@ -269,6 +288,7 @@
     if (!silent) {
       try {
         if (name === 'stats') window.history.replaceState(null, '', '#stats');
+        else if (name === 'ai') window.history.replaceState(null, '', '#ai');
         else window.history.replaceState(null, '', window.location.pathname + window.location.search);
       } catch (e) { /* file:// 등에서 무시 */ }
       window.scrollTo(0, 0);
@@ -277,6 +297,7 @@
 
   els.tabToday.addEventListener('click', function () { setTab('today'); });
   els.tabStats.addEventListener('click', function () { setTab('stats'); });
+  els.tabAi.addEventListener('click', function () { setTab('ai'); });
 
   TAB_ORDER.forEach(function (key) {
     var tab = els[TAB_BUTTONS[key]];
@@ -896,6 +917,118 @@
     return d.title + '\n\n' + d.body;
   }, '블로그 제목+본문', '아직 복사할 초안이 없어요.');
 
+
+  /* ── 🤖 AI 추천 탭 (v7 · ai-tracking.json) ─────────── */
+  var AI_LABEL = { exposed: '노출', partial: '일부 노출', hidden: '미표시', unknown: '미확인' };
+  var AI_CELLMARK = { exposed: '●', partial: '◐', hidden: '·', unknown: '?' };
+
+  function aiStatusClass(k) {
+    return k === 'exposed' ? 'is-exposed' : k === 'partial' ? 'is-partial' : k === 'hidden' ? 'is-hidden' : 'is-unknown';
+  }
+
+  function renderAiToday(t) {
+    var items = (t && t.today && t.today.items) || [];
+    var html = items.map(function (it) {
+      var k = it.status || 'unknown';
+      var comp = (it.competitors || []).map(function (c) { return '<span class="ai-chip is-comp">' + esc(c) + '</span>'; }).join('');
+      return '<article class="ai-item ' + aiStatusClass(k) + '" data-ai="' + esc(it.key || '') + '">' +
+        '<div class="ai-item-top"><span class="ai-item-emoji" aria-hidden="true">' + esc(it.emoji || '🤖') + '</span>' +
+        '<span class="ai-item-name">' + esc(it.name || '') + '</span>' +
+        '<span class="ai-badge ' + aiStatusClass(k) + '">' + esc(it.badge || AI_LABEL[k] || k) + '</span></div>' +
+        '<p class="ai-detail">' + esc(it.detail || '') + '</p>' +
+        (comp ? '<div class="ai-meta"><span class="ai-chip">언급 경쟁사</span>' + comp + '</div>' : '') +
+        '<p class="ai-how">' + esc(it.how || '') + (it.signal ? ' · ' + esc(it.signal) : '') + '</p>' +
+        '</article>';
+    }).join('');
+    els.aiTodayList.innerHTML = html || '<p class="ai-detail">오늘 확인된 기록이 없어요.</p>';
+    els.aiTodaySub.textContent = (t.today && t.today.query) ? t.today.query : '';
+  }
+
+  function renderAiChart(t) {
+    var dates = (t.history && t.history.dates) || [];
+    var series = (t.history && t.history.series) || [];
+    if (!dates.length || !series.length) { els.aiChart.innerHTML = '<p class="ai-detail">추이 데이터가 없어요.</p>'; return; }
+    var todayKey = t.date || dates[dates.length - 1];
+    var head = '<div class="ai-colhead ai-rowhead">날짜</div>' + dates.map(function (d) {
+      var day = d.slice(8, 10).replace(/^0/, '');
+      return '<div class="ai-colhead' + (d === todayKey ? ' is-today' : '') + '">' + esc(day) + '</div>';
+    }).join('');
+    var rows = series.map(function (sr) {
+      var pts = sr.points || {};
+      var cells = dates.map(function (d) {
+        var k = pts[d] || 'unknown';
+        var label = sr.name + ' · ' + (+d.slice(5, 7)) + '월 ' + (+d.slice(8, 10)) + '일 · ' + (AI_LABEL[k] || k);
+        return '<span class="ai-cell ' + aiStatusClass(k) + (d === todayKey ? ' is-today' : '') + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + AI_CELLMARK[k] + '</span>';
+      }).join('');
+      return '<div class="ai-rown"><span class="ai-row-emoji" aria-hidden="true">' + esc(sr.emoji || '') + '</span>' + esc(sr.name) + '</div>' + cells;
+    }).join('');
+    els.aiChart.innerHTML = '<div class="ai-grid">' + head + rows + '</div>';
+    els.aiLegend.innerHTML =
+      '<span class="ai-legend-item"><i class="ai-cell is-exposed">●</i>노출</span>' +
+      '<span class="ai-legend-item"><i class="ai-cell is-partial">◐</i>일부 노출</span>' +
+      '<span class="ai-legend-item"><i class="ai-cell is-hidden">·</i>미표시</span>' +
+      '<span class="ai-legend-item"><i class="ai-cell is-unknown">?</i>미확인</span>' +
+      '<span class="ai-legend-note">' + esc((t.history && t.history.note) || '') + '</span>';
+  }
+
+  function renderAiTimeline(t) {
+    var tl = t.timeline || [];
+    els.aiTimeline.innerHTML = tl.map(function (ev) {
+      var isInfer = ev.type === 'infer';
+      var kindLabel = ev.kind === 'exposed' ? '노출' : ev.kind === 'lost' ? '이탈' : ev.kind === 'returned' ? '재등장' : '분석';
+      return '<li class="ai-tl ' + (isInfer ? 'is-infer' : 'is-fact') + '">' +
+        '<div class="ai-tl-top"><span class="ai-tl-date">' + esc(ev.date || '') + '</span>' +
+        '<span class="ai-tl-kind k-' + esc(ev.kind || 'analysis') + '">' + esc(kindLabel) + '</span>' +
+        '<span class="ai-tl-type ' + (isInfer ? 'is-infer' : 'is-fact') + '">' + (isInfer ? '추정' : '사실') + '</span></div>' +
+        '<h3 class="ai-tl-title">' + esc(ev.title || '') + '</h3>' +
+        '<p class="ai-tl-body">' + esc(ev.body || '') + '</p></li>';
+    }).join('');
+  }
+
+  function renderAiPrio(t) {
+    var pr = t.priorities || [];
+    els.aiPrio.innerHTML = pr.map(function (p) {
+      return '<li><span class="ai-prio-n" aria-hidden="true">' + esc(String(p.n || '')) + '</span>' +
+        '<div><div class="ai-prio-t">' + esc(p.title || '') + '</div><div class="ai-prio-b">' + esc(p.body || '') + '</div></div></li>';
+    }).join('');
+    var c = t.competitors || {};
+    var today = (c.today || []).map(function (x) { return '<span class="ai-chip is-comp">' + esc(x) + '</span>'; }).join('');
+    var watch = (c.watch || []).map(function (w) { return '<li><b>' + esc(w.name || '') + '</b> — ' + esc(w.note || '') + '</li>'; }).join('');
+    els.aiComp.innerHTML = '<p class="ai-comp-h">경쟁사 체크 (오늘 등장 · 변동)</p>' +
+      '<div class="ai-comp-list">' + today + '</div>' +
+      (watch ? '<ul class="ai-watch">' + watch + '</ul>' : '');
+    els.aiNote.textContent = t.note || '';
+  }
+
+  function renderAi(t) {
+    if (!t || !t.today) return;
+    els.aiDate.textContent = (t.today && t.today.label) ? t.today.label : formatToday();
+    var stamp = formatStamp(t.updated_at);
+    els.aiUpdated.textContent = stamp ? ('기준 ' + stamp + ' · ' + ((t.today && t.today.summary) || '')) : ((t.today && t.today.summary) || '');
+    els.aiSub.textContent = ((t.series || []).map(function (s) { return s.name; }).join(' · ')) || 'AI 추천 현황';
+    els.aiTrendSub.textContent = (t.history && t.history.rangeLabel) ? t.history.rangeLabel : '12/19 ~ 12/31 · 실제 확인 기록만 (회색 점선 = 미확인)';
+    renderAiToday(t);
+    renderAiChart(t);
+    renderAiTimeline(t);
+    renderAiPrio(t);
+    els.aiError.hidden = true;
+    state.tracking = t;
+  }
+
+  function loadTracking() {
+    if (state.trackingLoading) return;
+    state.trackingLoading = true;
+    els.aiError.hidden = true;
+    fetch('ai-tracking.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (t) { if (!t || !t.today || !Array.isArray(t.series)) throw new Error('형식 오류'); renderAi(t); })
+      .catch(function (err) {
+        console.error('[연호 업로드 런처] ai-tracking.json 로드 실패:', err);
+        if (!state.tracking) els.aiError.hidden = false;
+      })
+      .then(function () { state.trackingLoading = false; });
+  }
+
   /* ── 데이터 불러오기 ───────────────────────── */
   function loadData() {
     if (state.loading) return;
@@ -930,7 +1063,9 @@
   els.retryBtn.addEventListener('click', loadData);
   if (els.statsRetryBtn) els.statsRetryBtn.addEventListener('click', loadData);
   if (els.blogRetryBtn) els.blogRetryBtn.addEventListener('click', loadData);
+  if (els.aiRetryBtn) els.aiRetryBtn.addEventListener('click', loadTracking);
   loadData();
+  loadTracking();
 
   /* ── 당근 딥링크가 안 열릴 때 안내 ─────────── */
   els.goKarrot.addEventListener('click', function (e) {

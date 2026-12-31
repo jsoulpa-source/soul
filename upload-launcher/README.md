@@ -4,7 +4,7 @@
 - 라이브: https://jsoulpa-source.github.io/soul/upload-launcher/
 - 저장소: `jsoulpa-source/soul` 의 `main` + `gh-pages` 두 브랜치 모두에 같은 파일이 들어 있다.
 
-## 화면과 기능 (v6 — 2탭 구조 · 2026-12-30)
+## 화면과 기능 (v7 — 3탭 구조 · 2026-12-31)
 
 첫 화면 `📤 오늘 업로드` 한 장에 오늘 할 일이 모두 들어간다: **1) 멘트·캡션 복사 → 2) 영상·9:16 썸네일 받기 → 3) 바로 올리기(당근·네이버 클립) → 4) 📝 오늘 블로그 초안**.
 
@@ -13,6 +13,7 @@
 - 3) **바로 올리기** — 당근 스토리 딥링크(`karrot://`) + 아래 보조 링크 `앱이 안 열리면 → 당근 비즈프로필 웹 열기`. 네이버 클립은 큰 초록 버튼 `네이버 클립 바로 올리기`가 `links.naver_clip_profile`(프로필·앱 열기 `https://naver.me/GYDQrsfB`)로 가고, 아래 보조 링크 `크리에이터 스튜디오 웹 열기 ↗`가 `links.naver_clip_studio`(`https://clipcreators.naver.com/web`)로 간다.
 - 4) **📝 오늘 블로그 초안** — 최신 초안의 날짜·카테고리·제목·본문 미리보기 + `제목 복사`·`본문 복사`·`제목+본문 한번에 복사` 버튼 + `네이버 블로그 글쓰기`·`네이버 블로그 바로가기`. 초안이 없으면 빈 상태에 다음 초안 시각을 안내한다.
 - `[📊 채널 성과]` 탭(`#stats`) — YouTube·인스타·틱톡·당근 4곳 자동 수치 + 네이버 클립 수동/바로가기. 채널 바로가기 카드는 이 탭에 모여 있고, 첫 화면의 `↗ 채널 바로가기` 섹션은 v6 에서 삭제했다.
+- `[🤖 AI 추천]` 탭(`#ai`) — **v7 신규(2026-12-31)**. `upload-launcher/ai-tracking.json`(네트워크 우선)을 읽어 ① 오늘의 AI별 추천 현황 카드(ChatGPT·Gemini·Claude·Brave AI·Google AI 개요) ② 일자별 노출 추이(12/19~12/31, CSS 그리드 · 회색 점선=미확인) ③ 노출·이탈·재등장 분석 타임라인(사실/추정 구분) ④ 오늘의 대응 우선순위·경쟁사 체크를 그린다. 피클·뮤즈는 자동 직접 질의가 불가해 넣지 않는다.
 - **v6 정리 (2026-12-30)** — 별도 `📝 블로그` 탭을 없애고 첫 화면 4번 섹션으로 통합, `#blog` 해시로 들어오면 첫 화면의 블로그 섹션으로 스크롤. 기준 `sw.js v6`.
 
 ## 매일 새벽 4:20 스케줄이 바꾸는 곳
@@ -167,3 +168,12 @@ v3 에서 `📝 블로그` 탭으로 추가했던 블로그 초안을 **v6 에�
 - 폴더에서 파일명 날짜가 가장 최신인 파일 1개를 골라 `blog.draft` 를 채우고 `blog.updated_at`·`blog.draft.synced_at` 을 지금 시각(+09:00)으로 바꾼 뒤, `main`·`gh-pages` 두 브랜치의 `upload-launcher/data.json` 만 갱신해 푸시한다.
 - **주의**: `data.json` 을 통째로 다시 쓰는 다른 스케줄(매일 새벽 4:20 편수·성과 갱신)은 **`blog` 키를 지우지 말고 지금 값을 그대로 유지**해야 한다. `blog` 를 바꾸는 건 블로그 동기화만이다.
 - 초안 파일이 없는 날(예: 일요일·평일 오전 7시 전)에는 `blog.draft` 를 건드리지 않는다(이미 최신 초안이 있으면 그대로 보인다).
+
+
+## [🤖 AI 추천] 탭 (v7 · 2026-12-31)
+
+- 상단 탭: `📤 오늘 업로드` / `📊 채널 성과` / `🤖 AI 추천` 3개. `#ai` 해시로 바로 열 수 있다.
+- 데이터: `upload-launcher/ai-tracking.json` 하나만 읽는다(서비스워커 `DATA_CACHE`에서 `data.json`과 함께 **네트워크 우선**). `data.json` 은 건드리지 않는다.
+- 필드: `today.items[]`(key·name·emoji·status·badge·detail·competitors·how·signal) / `history.dates[]`·`history.series[]`(points: `exposed|partial|hidden|unknown`) / `timeline[]`(date·kind·type `fact|infer`·title·body) / `priorities[]` / `competitors{today[],watch[]}` / `note`.
+- 상태 4종: `exposed` 노출 · `partial` 일부 노출 · `hidden` 미표시 · `unknown` 미확인(기록 없음/직접 질의 불가). 기록이 없는 날은 추측해서 채우지 않는다.
+- 매일 아침 AI 픽 점검 뒤 `ai-tracking.json` 의 `date`·`today`·`history`(오늘 칸 추가)·`timeline`·`priorities` 만 갱신하면 된다. 화면 스크립트를 바꿀 때만 `sw.js` `VERSION`(현재 `yh-upload-launcher-v7`)을 올린다.

@@ -1,16 +1,16 @@
 /* 연호 업로드 런처 — 서비스워커 (최소 구성)
    - 셸(index/css/js/icons/manifest)은 캐시 우선, 없으면 네트워크
-   - data.json 은 항상 네트워크 우선(매일 새벽 4:20·블로그 초안 동기화 갱신 반영) + 실패 시 캐시 폴백 */
+   - data.json·ai-tracking.json 은 항상 네트워크 우선(매일 새벽 4:20·블로그 초안 동기화·AI 추천 일일 갱신 반영) + 실패 시 캐시 폴백 */
 
-var VERSION = 'yh-upload-launcher-v6';   /* v6 — 9:16 썸네일 카드 + 블로그 섹션 첫 화면 통합 + 네이버 클립 버튼 링크(프로필=초록 버튼 · 스튜디오=보조 링크) */
+var VERSION = 'yh-upload-launcher-v7';   /* v7 — 3번째 탭 [🤖 AI 추천] 신설(ai-tracking.json 네트워크 우선) */
 var SHELL_CACHE = VERSION + '-shell';
 var DATA_CACHE = VERSION + '-data';
 
 var SHELL_FILES = [
   './',
   './index.html',
-  './styles.css?v=20261230-thumb',
-  './app.js?v=20261230-thumb',
+  './styles.css?v=20261231-ai',
+  './app.js?v=20261231-ai',
   './assets/thumb_ep07.png',
   './manifest.webmanifest?v=20261229-orig',
   './icons/icon-192.png?v=20261229-orig',
@@ -24,6 +24,8 @@ var SHELL_FILES = [
 var SCOPE_PATH = new URL('./', self.registration.scope).pathname;
 var DATA_PATH = new URL('data.json', self.registration.scope).pathname;
 var DATA_KEY = new URL(DATA_PATH, self.location.origin).href;
+var AI_PATH = new URL('ai-tracking.json', self.registration.scope).pathname;
+var AI_KEY = new URL(AI_PATH, self.location.origin).href;
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
@@ -53,19 +55,22 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf(SCOPE_PATH) !== 0) return;
 
-  /* data.json — 네트워크 우선 */
-  if (url.pathname === DATA_PATH) {
+  /* data.json · ai-tracking.json — 네트워크 우선 */
+  if (url.pathname === DATA_PATH || url.pathname === AI_PATH) {
+    var isAi = url.pathname === AI_PATH;
+    var srcKey = isAi ? AI_KEY : DATA_KEY;
+    var srcName = isAi ? 'ai-tracking.json' : 'data.json';
     event.respondWith((async function () {
       var cache = await caches.open(DATA_CACHE);
       try {
-        var fresh = await fetch(new Request(DATA_KEY + '?sw=' + Date.now(), { cache: 'no-store' }));
+        var fresh = await fetch(new Request(srcKey + '?sw=' + Date.now(), { cache: 'no-store' }));
         if (fresh && fresh.ok) {
-          await cache.put(DATA_KEY, fresh.clone());
+          await cache.put(srcKey, fresh.clone());
           return fresh;
         }
-        throw new Error('data.json HTTP ' + (fresh ? fresh.status : 'error'));
+        throw new Error(srcName + ' HTTP ' + (fresh ? fresh.status : 'error'));
       } catch (err) {
-        var cached = await cache.match(DATA_KEY);
+        var cached = await cache.match(srcKey);
         if (cached) return cached;
         return new Response(JSON.stringify({ error: 'offline' }), {
           status: 503,
