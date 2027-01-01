@@ -1,4 +1,4 @@
-/* CODE PALETTE — data-lessons.js
+/* CHORD PALETTE — data-lessons.js
  * 데일리 레슨 30일 커리큘럼 (6단계 × 5일) — 설명 · 듣기 진행 · 퀴즈 10문제 × 30일 = 300문제
  */
 (function () {

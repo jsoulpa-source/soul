@@ -1,4 +1,4 @@
-/* CODE PALETTE — audio-engine.js
+/* CHORD PALETTE — audio-engine.js
  * WebAudio 합성(전기피아노/패드 코드 · 드럼 · 베이스 · 메트로놈) + 16분 스텝 Transport + 흥얼거리기 피치 감지
  */
 (function () {

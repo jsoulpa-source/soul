@@ -1,4 +1,4 @@
-/* CODE PALETTE — ui.js
+/* CHORD PALETTE — ui.js
  * 라인 아이콘(SVG, 이모지 0) · DOM 헬퍼 · 토스트/모달 · 기타 코드 다이어그램 SVG · 퀴즈 보기 섞기
  */
 (function () {

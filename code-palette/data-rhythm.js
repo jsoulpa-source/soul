@@ -1,4 +1,4 @@
-/* CODE PALETTE — data-rhythm.js
+/* CHORD PALETTE — data-rhythm.js
  * 리듬 연습: 12개 장르(16스텝 kick/snare/hat/ohat) + 다음 마디 후보(무난·살짝 변형·독특·강하게/필인)
  */
 (function () {

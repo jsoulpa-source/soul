@@ -1,4 +1,4 @@
-/* CODE PALETTE — screen-rhythm.js : 심화 연습 ② 리듬 연습 (12 장르 · 후보 카드 · 필인 글로우 · 스텝 편집 · 저장) */
+/* CHORD PALETTE — screen-rhythm.js : 심화 연습 ② 리듬 연습 (12 장르 · 후보 카드 · 필인 글로우 · 스텝 편집 · 저장) */
 (function () {
   'use strict';
   var CP = window.CP, UI = CP.UI, Th = CP.Theory, Store = CP.Store, Rh = CP.Rhythms;

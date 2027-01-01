@@ -1,4 +1,4 @@
-/* CODE PALETTE — app.js
+/* CHORD PALETTE — app.js
  * 라우터 · 홈 · 심화 연습 메뉴 · 하단 고정 플레이어 바 · 프레임 루프
  */
 (function () {
@@ -100,6 +100,7 @@
       host.innerHTML = '<div class="empty-box">화면을 그리는 중 문제가 생겼어요.<br>' + UI.esc(err && err.message || '') + '</div>';
       if (window.console) console.error(err);
     }
+    syncBar();
     if (!keepScroll) window.scrollTo(0, 0);
   }
   App.render = render;
@@ -136,6 +137,15 @@
     lg.innerHTML = html;
   }
 
+  /* ---------- 하단 바 표시 규칙: 홈·내 기록은 재생 중인 진행이 없으면 숨김 ---------- */
+  var BAR_IDLE_HIDE = { home: true, record: true };
+  function syncBar() {
+    var cur = App.current();
+    var hide = !!BAR_IDLE_HIDE[cur.id] && !CP.Audio.Transport.isPlaying();
+    document.body.classList.toggle('bar-hidden', hide);
+  }
+  App.syncBar = syncBar;
+
   App.setPlayer = function (spec) {
     App.player = spec || null;
     App.refreshBar();
@@ -160,6 +170,7 @@
     App.playing = on;
     elPlay.classList.toggle('on', on);
     elPlay.innerHTML = icon('play', 20);
+    syncBar();
   };
 
   App.playPlayer = function () {
@@ -176,6 +187,7 @@
     CP.Audio.Transport.play(seq);
     App.playing = true;
     elPlay.classList.add('on');
+    syncBar();
     return true;
   };
   App.stopPlayer = function () {
@@ -202,7 +214,7 @@
   };
 
   App.footer = function () {
-    return '<div class="cap">CODE PALETTE <span>·</span> 연호 스튜디오</div>';
+    return '<div class="cap">CHORD PALETTE <span>·</span> 연호 스튜디오</div>';
   };
 
   /* ---------- 홈 화면 ---------- */
@@ -218,7 +230,7 @@
     var stage = CP.Lessons.stageInfo(CP.Lessons.stageOf(day));
 
     var html = '';
-    html += '<div class="hdr"><div class="grow"><div class="flow-label" style="margin:0">CODE PALETTE</div><h1 class="screen-title" style="font-size:20px">코드 팔레트</h1></div></div>';
+    html += '<div class="hdr"><div class="grow"><div class="flow-label" style="margin:0">CHORD PALETTE</div><h1 class="screen-title" style="font-size:20px">코드 팔레트</h1></div></div>';
 
     /* 내 기록 (최상단 카드) */
     html += '<button type="button" class="card lattice record-card" id="home-record">';

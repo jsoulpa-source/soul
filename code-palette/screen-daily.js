@@ -1,4 +1,4 @@
-/* CODE PALETTE — screen-daily.js : 데일리 레슨 (30일 커리큘럼 · 복습 → 설명 → 듣기 → 문제 10 → 단계별 미션 → 완료) */
+/* CHORD PALETTE — screen-daily.js : 데일리 레슨 (30일 커리큘럼 · 복습 → 설명 → 듣기 → 문제 10 → 단계별 미션 → 완료) */
 (function () {
   'use strict';
   var CP = window.CP, UI = CP.UI, Th = CP.Theory, Store = CP.Store, Ls = CP.Lessons;

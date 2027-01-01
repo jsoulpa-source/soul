@@ -1,4 +1,4 @@
-/* CODE PALETTE — data-theory.js
+/* CHORD PALETTE — data-theory.js
  * 음이름 · 12키/장단조 · 8종류 코드(96패드) · 기능 분석(토닉/서브도미넌트/도미넌트/차용) ·
  * 보이싱(전위) · 대리코드 후보 · 유명한 진행 패턴 15개
  */

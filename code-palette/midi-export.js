@@ -1,4 +1,4 @@
-/* CODE PALETTE — midi-export.js
+/* CHORD PALETTE — midi-export.js
  * 표준 MIDI 파일(SMF Type 1) 바이너리 생성 — Chords · Drums · Melody 트랙 분리
  */
 (function () {
@@ -52,7 +52,7 @@
     /* ---- Track 0: conductor (tempo · 박자 · 이름) ---- */
     var usPerQuarter = Math.round(60000000 / bpm);
     var t0 = [
-      nameEvent(0, spec.title || 'CODE PALETTE', 0),
+      nameEvent(0, spec.title || 'CHORD PALETTE', 0),
       { tick: 0, order: 1, data: meta(0x51, [(usPerQuarter >> 16) & 0xff, (usPerQuarter >> 8) & 0xff, usPerQuarter & 0xff]) },
       { tick: 0, order: 2, data: meta(0x58, [4, 2, 24, 8]) },
       { tick: 0, order: 3, data: meta(0x59, [0, 0]) }
