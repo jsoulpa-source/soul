@@ -1,4 +1,4 @@
-/* CODE PALETTE — screen-combine.js : 심화 연습 ③ 합치기 · 멜로디 연습 (화음+리듬 · 목소리 녹음 · 습작 · MIDI) */
+/* CHORD PALETTE — screen-combine.js : 심화 연습 ③ 합치기 · 멜로디 연습 (화음+리듬 · 목소리 녹음 · 습작 · MIDI) */
 (function () {
   'use strict';
   var CP = window.CP, UI = CP.UI, Th = CP.Theory, Store = CP.Store, Rh = CP.Rhythms;
@@ -410,7 +410,7 @@
       if (cs.sheet && cs.sheet.melody && cs.sheet.melody.length) melody = cs.sheet.melody.map(function (n) { return { startBeat: n.beat, durBeats: n.dur, midi: n.midi }; });
       else if (cs.hum && cs.hum.notes && cs.hum.notes.length) { var bd = 60 / C.bpm; melody = cs.hum.notes.map(function (n) { return { startBeat: n.start / bd, durBeats: Math.max(0.15, n.dur / bd), midi: n.midi }; }); }
     }
-    var data = CP.MIDI.build({ bpm: C.bpm, title: 'CODE PALETTE — ' + c.name + ' + ' + r.name, chords: chords, drums: drums, melody: melody });
+    var data = CP.MIDI.build({ bpm: C.bpm, title: 'CHORD PALETTE — ' + c.name + ' + ' + r.name, chords: chords, drums: drums, melody: melody });
     CP.MIDI.download(data, 'code-palette-combine.mid');
     UI.toast('MIDI 파일을 내려받았어요 · 코드·드럼·멜로디 트랙');
   }

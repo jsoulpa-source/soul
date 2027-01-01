@@ -1,4 +1,4 @@
-/* CODE PALETTE — storage.js
+/* CHORD PALETTE — storage.js
  * localStorage 상태(진도·연속일수·복습 큐·패턴·습작·로그) + IndexedDB(목소리 녹음 Blob)
  */
 (function () {

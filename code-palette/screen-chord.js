@@ -1,4 +1,4 @@
-/* CODE PALETTE — screen-chord.js : 심화 연습 ① 화음 연습 (96 패드 · 진행 15 · 대리 교체 · 기타 운지 · 악보 · 흥얼거리기 · MIDI) */
+/* CHORD PALETTE — screen-chord.js : 심화 연습 ① 화음 연습 (96 패드 · 진행 15 · 대리 교체 · 기타 운지 · 악보 · 흥얼거리기 · MIDI) */
 (function () {
   'use strict';
   var CP = window.CP, UI = CP.UI, Th = CP.Theory, Store = CP.Store;
@@ -141,25 +141,39 @@
     root.querySelector('#ch-ctrl').innerHTML = html;
   }
 
-  /* ---------- 96 패드 ---------- */
+  /* ---------- 96 패드 (추천 코드 모드: 추천 코드만 빈칸 없이 타이트 그리드) ---------- */
   function renderPads() {
     var key = kk(), s = st();
-    var html = '';
+    var list = [];
     for (var qi = 0; qi < Th.QUAL_IDS.length; qi++) {
       var q = Th.QUAL_IDS[qi];
       for (var r = 0; r < 12; r++) {
         var c = { r: r, q: q };
         var a = Th.analyze(c, key);
-        var hidden = s.recOnly && a.fn === 'neutral';
-        var ns = 'pad ' + (S.quiz.on ? 'dimmed' : a.fn);
-        if (hidden) ns += ' hidden';
-        if (S.selected && same(S.selected, c)) ns += ' sel';
-        if (s.hideColors) ns += ' dimmed';
-        html += '<button type="button" class="' + ns + '" data-act="pad" data-r="' + r + '" data-q="' + q + '" title="' + UI.esc(Th.chordName(c, key) + ' · ' + a.info.role) + '">' +
-          (a.rec && !S.quiz.on && !s.hideColors ? '<span class="dot"></span>' : '') + UI.esc(Th.chordName(c, key)) + '</button>';
+        if (s.recOnly && a.fn === 'neutral') continue;   /* 추천 모드: 비추천 코드는 DOM에도 넣지 않음 */
+        list.push({ c: c, a: a, qi: qi });
       }
     }
-    root.querySelector('#ch-pads-wrap').innerHTML = '<div class="panel panel-tight"><div class="pads" id="ch-pads">' + html + '</div></div>';
+    if (s.recOnly) {
+      /* 기능(토닉 → 서브도미넌트 → 도미넌트 → 차용) 순, 같은 기능 안에서는 기준 키 근음에서 가까운 순 */
+      list.sort(function (p1, p2) {
+        var d = Th.FN_ORDER.indexOf(p1.a.fn) - Th.FN_ORDER.indexOf(p2.a.fn);
+        if (d) return d;
+        var o1 = (p1.c.r - key.root + 12) % 12, o2 = (p2.c.r - key.root + 12) % 12;
+        if (o1 !== o2) return o1 - o2;
+        return p1.qi - p2.qi;
+      });
+    }
+    var html = '';
+    list.forEach(function (it) {
+      var c = it.c, a = it.a;
+      var ns = 'pad ' + (S.quiz.on ? 'dimmed' : a.fn);
+      if (S.selected && same(S.selected, c)) ns += ' sel';
+      if (s.hideColors) ns += ' dimmed';
+      html += '<button type="button" class="' + ns + '" data-act="pad" data-r="' + c.r + '" data-q="' + c.q + '" title="' + UI.esc(Th.chordName(c, key) + ' · ' + a.info.role) + '">' +
+        (a.rec && !S.quiz.on && !s.hideColors ? '<span class="dot"></span>' : '') + UI.esc(Th.chordName(c, key)) + '</button>';
+    });
+    root.querySelector('#ch-pads-wrap').innerHTML = '<div class="panel panel-tight"><div class="pads' + (s.recOnly ? ' rec' : '') + '" id="ch-pads">' + html + '</div></div>';
   }
 
   /* ---------- 미리보기 ---------- */
@@ -557,12 +571,12 @@
       g.fillStyle = grad; g.fillRect(0, 0, cv.width, cv.height);
       g.strokeStyle = 'rgba(206,174,108,0.55)'; g.lineWidth = 2; g.strokeRect(14, 14, cv.width - 28, cv.height - 28);
       g.fillStyle = '#EBD49B'; g.font = '700 26px Georgia, serif'; g.textAlign = 'left';
-      g.fillText('CODE PALETTE', pad, pad - 8);
+      g.fillText('CHORD PALETTE', pad, pad - 8);
       g.fillStyle = '#9BA6B8'; g.font = '18px sans-serif'; g.textAlign = 'right';
       g.fillText(CP.App.keyName(kk()) + ' · ' + S.sheet.bars + '마디', W - pad, pad - 8);
       g.drawImage(img, pad, pad, W - pad * 2, H);
       g.fillStyle = 'rgba(212,176,106,0.75)'; g.font = '18px sans-serif'; g.textAlign = 'center';
-      g.fillText('CODE PALETTE · 연호 스튜디오', W / 2, cv.height - 26);
+      g.fillText('CHORD PALETTE · 연호 스튜디오', W / 2, cv.height - 26);
       cv.toBlob(function (blob) { cb(blob, cv); }, 'image/png');
     };
     img.onerror = function () { cb(null); };
@@ -584,7 +598,7 @@
       try {
         var file = new File([blob], 'code-palette-leadsheet.png', { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], title: 'CODE PALETTE 리드 시트' }).catch(function () {});
+          navigator.share({ files: [file], title: 'CHORD PALETTE 리드 시트' }).catch(function () {});
         } else { saveSheetPng(); }
       } catch (e) { saveSheetPng(); }
     });
@@ -742,7 +756,7 @@
     var melody = [];
     if (S.sheet.melody.length) melody = S.sheet.melody.map(function (n) { return { startBeat: n.beat, durBeats: n.dur, midi: n.midi }; });
     else if (S.hum.notes.length) { var bd = 60 / bpm; melody = S.hum.notes.map(function (n) { return { startBeat: n.start / bd, durBeats: Math.max(0.15, n.dur / bd), midi: n.midi }; }); }
-    var data = CP.MIDI.build({ bpm: bpm, title: 'CODE PALETTE — ' + (S.workingName || 'Chords'), chords: chords, drums: [], melody: melody });
+    var data = CP.MIDI.build({ bpm: bpm, title: 'CHORD PALETTE — ' + (S.workingName || 'Chords'), chords: chords, drums: [], melody: melody });
     CP.MIDI.download(data, 'code-palette-chords.mid');
     UI.toast('MIDI 파일을 내려받았어요 · 코드·드럼·멜로디 트랙');
   }
@@ -768,7 +782,7 @@
 
     if (act === 'goto-combine') { CP.App.go('combine'); return; }
     if (act === 'keymode') { setSt({ keyMode: t.getAttribute('data-v') }); S.selected = null; S.swapIndex = -1; renderAll(); return; }
-    if (act === 'recmode') { setSt({ recOnly: t.getAttribute('data-v') === 'rec' }); renderPads(); return; }
+    if (act === 'recmode') { setSt({ recOnly: t.getAttribute('data-v') === 'rec' }); renderCtrl(); renderPads(); return; }
     if (act === 'style') { var v = t.getAttribute('data-v'); setSt({ style: v }); renderCtrl(); if (S.selected) playPad(S.selected); updatePlayer(); return; }
     if (act === 'toggle') {
       var key2 = t.getAttribute('data-kk'); var s0 = st();

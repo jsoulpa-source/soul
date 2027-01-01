@@ -1,4 +1,4 @@
-/* CODE PALETTE — data-guitar.js
+/* CHORD PALETTE — data-guitar.js
  * 96개 기타 코드 운지(12 루트 × 8 성질) — 오픈·바레 포함, 실제 운지
  * f: [6번(저음 E) → 1번(고음 E)] 프렛, -1 = 뮤트(×), 0 = 개방현(○)
  * b: [바레 프렛, 시작 현, 끝 현] 또는 null, base: 표시 시작 프렛

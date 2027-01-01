@@ -1,4 +1,4 @@
-/* CODE PALETTE — guitar-view.js
+/* CHORD PALETTE — guitar-view.js
  * 96개 기타 코드 운지 SVG 렌더러 (오픈 ○ · 뮤트 × · 시작 프렛 · 바레)
  */
 (function () {

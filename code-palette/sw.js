@@ -1,8 +1,8 @@
-/* CODE PALETTE — 서비스워커
+/* CHORD PALETTE — 서비스워커
  * HTML·스크립트는 network-first(업데이트 즉시 반영, 오프라인 폴백), 아이콘·매니페스트는 cache-first
  * 같은 오리진의 다른 앱 캐시는 건드리지 않도록 code-palette- 접두사만 정리
  */
-var CACHE = 'code-palette-v1';
+var CACHE = 'code-palette-v2';
 var PRECACHE = [
   './',
   './index.html',
@@ -61,7 +61,7 @@ function offlineHtml() {
   return new Response(
     '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<body style="margin:0;background:#0E1525;color:#F2ECE0;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center">' +
-    '<div><div style="font-size:26px;color:#D4B06A;letter-spacing:.3em;font-family:Georgia,serif">CODE PALETTE</div><p>오프라인 상태예요.<br>한 번 연결한 뒤 다시 열어 주세요.</p></div></body></html>',
+    '<div><div style="font-size:26px;color:#D4B06A;letter-spacing:.3em;font-family:Georgia,serif">CHORD PALETTE</div><p>오프라인 상태예요.<br>한 번 연결한 뒤 다시 열어 주세요.</p></div></body></html>',
     { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
   );
 }
