@@ -4,7 +4,9 @@
   var CP = window.CP, UI = CP.UI, Th = CP.Theory, Store = CP.Store, Ls = CP.Lessons;
   var icon = UI.icon;
 
-  var STEP_LABEL = { review: '복습', explain: '설명', listen: '듣기', quiz: '문제', mission: '미션', done: '완료' };
+  var STEP_LABEL = { review: '복습', explain: '설명', song: '명곡', listen: '듣기', quiz: '문제', mission: '미션', done: '완료' };
+  var CK = { root: 0, mode: 'major' };   /* C키 변환 기준 */
+  function songOf() { return (CP.Songs && CP.Songs.byDay(D.day)) || null; }
 
   var D = {
     mode: 'overview',
@@ -105,7 +107,7 @@
     var si = steps.indexOf(D.step);
     var html = '<div class="hdr"><button type="button" class="icon-btn" data-act="exit" aria-label="나가기">' + icon('close', 18) + '</button>' +
       '<div class="grow"><h1 class="screen-title" style="font-size:18px">' + D.day + '일차 · ' + UI.esc(ls.title) + '</h1>' +
-      '<div class="hdr-sub">' + (D.redoing ? '다시 보기' : '오늘 레슨') + ' · ' + (si + 1) + '/' + steps.length + ' ' + STEP_LABEL[D.step] + '</div></div></div>';
+      '<div class="hdr-sub">' + (D.redoing ? '다시 보기' : '오늘 레슨') + ' · ' + (si + 1) + '/' + steps.length + ' ' + STEP_LABEL[D.step] + '</div></div>' + CP.App.themeToggleHTML() + '</div>';
     html += '<div class="flow-steps">';
     steps.forEach(function (s, i) {
       html += '<i class="' + (i < si ? 'done' : (i === si ? 'on' : '')) + '"></i>';
@@ -118,7 +120,10 @@
     var html = '';
     chords.forEach(function (c) {
       var a = Th.analyze(c, key);
-      html += '<span class="chip ' + a.fn + (opts && opts.sm ? ' sm' : '') + '">' + UI.esc(Th.chordLabel(c, key)) + '</span>';
+      var cls = 'chip ' + a.fn + (a.tone ? ' tone-' + a.tone : '') + (opts && opts.sm ? ' sm' : '');
+      var lbl = UI.esc(Th.chordLabel(c, key));
+      if (opts && opts.tap) html += '<button type="button" class="' + cls + '" data-act="tap-chord" data-r="' + c.r + '" data-q="' + c.q + '">' + lbl + '</button>';
+      else html += '<span class="' + cls + '">' + lbl + '</span>';
     });
     return html;
   }
@@ -133,7 +138,7 @@
     html += '<div class="quiz-progress"><span>복습 · 다시 만난 문제</span><span>' + (D.reviewIdx + 1) + ' / ' + D.reviewItems.length + '</span></div>';
     html += '<div class="sub" style="margin-bottom:4px">' + item.day + '일차에서 틀린 문제예요</div>';
     html += '<div class="quiz-q">' + UI.esc(q.q) + '</div>';
-    if (q.ear) html += '<div class="row" style="margin-bottom:10px"><button type="button" class="btn btn-ghost btn-sm" data-act="ear" data-day="' + item.day + '" data-qi="' + item.qi + '">' + icon('play', 13) + '듣기</button></div>';
+    if (q.ear) html += '<div class="ear-row"><button type="button" class="btn btn-gold ear-btn" data-act="ear" data-day="' + item.day + '" data-qi="' + item.qi + '">' + icon('play', 16) + '다시 듣기</button><span class="sub">소리를 먼저 듣고 답해 보세요</span></div>';
     html += '<div class="opts">';
     sh.options.forEach(function (o, i) {
       var cls = 'opt';
@@ -160,9 +165,83 @@
     ls.explain.forEach(function (p) { html += '<p>' + UI.esc(p) + '</p>'; });
     html += '</div></div>';
     html += '<div class="row row-gap" style="gap:6px"><span class="card-tag">' + icon('target', 13) + '오늘의 목표</span><span class="sub">' + UI.esc(ls.goal) + '</span></div>';
-    html += '<div class="row row-gap"><span class="card-tag">듣기 예시</span><div class="chipwrap">' + chipsHTML(Th.parseProg(ls.prog), ls.key, { sm: true }) + '</div></div>';
-    html += '<button type="button" class="btn btn-gold btn-big" style="margin-top:14px" data-act="next">다음 · 듣기</button>';
+    html += '<div class="row row-gap"><span class="card-tag">듣기 예시</span><div class="chipwrap">' + chipsHTML(Th.parseProg(ls.prog), ls.key, { sm: true, tap: true }) + '</div></div>';
+    html += '<button type="button" class="btn btn-gold btn-big" style="margin-top:14px" data-act="next">다음 · 오늘의 명곡</button>';
     return html;
+  }
+
+  /* ---------- v3: 오늘의 명곡 (하루 1곡 — 가사·멜로디 없이 코드 진행만, 노래방 스크롤) ---------- */
+  function songHTML() {
+    var song = songOf();
+    if (!song) return '<div class="empty-box">오늘의 명곡이 없어요</div>';
+    var key = CK;
+    var chords = Th.parseProg(song.prog);
+    var html = '<div class="flow-label">오늘의 명곡 · 하루 1곡 코드 진행</div>';
+    html += '<div class="card song-card lattice">';
+    html += '<div class="song-head"><span class="song-sec">' + UI.esc(song.section) + '</span><span class="song-meta">원키 ' + UI.esc(song.orig) + ' · ' + song.bpm + ' BPM · C키 변환 기준</span></div>';
+    html += '<div class="song-title">' + UI.esc(song.title) + '</div>';
+    html += '<div class="song-artist">' + UI.esc(song.artist) + '</div>';
+    html += '<div class="song-karaoke" id="song-strip" aria-label="코드 진행 — 재생하면 한 마디씩 흘러가요"><div class="song-track" id="song-track">';
+    chords.forEach(function (c, i) {
+      var a = Th.analyze(c, key);
+      html += '<button type="button" class="song-bar ' + a.fn + (a.tone ? ' tone-' + a.tone : '') + '" data-act="song-tap" data-i="' + i + '" data-r="' + c.r + '" data-q="' + c.q + '" aria-label="' + (i + 1) + '마디 ' + UI.esc(Th.chordLabel(c, key)) + '">' +
+        '<b class="sb-chord">' + UI.esc(Th.chordLabel(c, key)) + '</b><span class="sb-roman">' + UI.esc(a.roman) + '</span><span class="sb-role">' + UI.esc(a.info.name) + '</span></button>';
+    });
+    html += '</div></div>';
+    html += '<div class="song-cur" id="song-cur"><span class="sc-cur">▶ 바로 들어보기를 누르면 여기에 지금 코드가 크게 빛나요</span></div>';
+    html += '<div class="song-note"><b>' + icon('spark', 13) + ' 역할 색 해설</b><p>' + UI.esc(song.note) + '</p></div>';
+    html += '<div class="song-btns">';
+    html += '<button type="button" class="btn btn-gold btn-block" id="song-play" data-act="song-play">' + icon('play', 15) + '<span id="song-play-t">바로 들어보기</span></button>';
+    html += '<button type="button" class="btn btn-ghost btn-block" data-act="song-to-chord">' + icon('note', 14) + '화음 연습으로 보내서 바꿔 쳐 보기</button>';
+    html += '</div>';
+    html += '<div class="row row-wrap" style="gap:6px;margin-top:8px">' + CP.App.postitToggleHTML() + '<span class="sub">가사·멜로디 없이 코드 진행과 역할 색만 담았어요</span></div>';
+    html += '</div>';
+    html += '<button type="button" class="btn btn-gold btn-big" style="margin-top:10px" data-act="next">다음 · 오늘의 진행 듣기</button>';
+    return html;
+  }
+
+  function setSongPlayer() {
+    var song = songOf();
+    if (!song) return;
+    var chords = Th.parseProg(song.prog);
+    var key = CK;
+    CP.App.setPlayer({
+      label: '오늘의 명곡 · ' + song.title,
+      chips: chords.map(function (c) { var a = Th.analyze(c, key); return { text: Th.chordLabel(c, key), fn: a.fn + (a.tone ? ' tone-' + a.tone : '') }; }),
+      buildSeq: function () {
+        return CP.App.buildChordSeq(chords, { bpm: song.bpm, style: 'block', bass: true, loop: true });
+      }
+    });
+  }
+
+  /* 노래방 스크롤: 현재 마디를 크게 반짝 + 가로로 가운데 정렬 */
+  function updateKaraoke(pos) {
+    if (!root || D.mode !== 'flow' || D.step !== 'song') return;
+    var strip = root.querySelector('#song-strip');
+    var track = root.querySelector('#song-track');
+    if (!strip || !track) return;
+    var bars = track.querySelectorAll('.song-bar');
+    var song = songOf(); if (!song || !bars.length) return;
+    var playing = CP.Audio.Transport.isPlaying();
+    var cur = playing && pos ? (pos.bar % bars.length) : -1;
+    for (var i = 0; i < bars.length; i++) bars[i].classList.toggle('cur', i === cur);
+    var btnT = root.querySelector('#song-play-t');
+    if (btnT) btnT.textContent = playing ? '재생 중… (정지하려면 하단 ■)' : '바로 들어보기';
+    if (cur < 0) return;
+    if (D.karaokeCur !== cur) {
+      D.karaokeCur = cur;
+      var b = bars[cur];
+      var target = b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2;
+      try { strip.scrollTo({ left: Math.max(0, target), behavior: 'smooth' }); } catch (e) { strip.scrollLeft = Math.max(0, target); }
+      var c = Th.parseProg(song.prog)[cur];
+      var a = Th.analyze(c, CK);
+      var curEl = root.querySelector('#song-cur');
+      if (curEl) {
+        curEl.innerHTML = '<span class="sc-now ' + a.fn + (a.tone ? ' tone-' + a.tone : '') + '">' + UI.esc(Th.chordLabel(c, CK)) + '</span>' +
+          '<span class="sc-rom">' + UI.esc(a.roman) + ' · ' + UI.esc(a.info.name) + ' ' + UI.esc(a.info.role) + '</span>' +
+          '<span class="sc-line">' + UI.esc(Th.oneLiner(c, CK)) + '</span>';
+      }
+    }
   }
 
   /* ---------- 듣기 ---------- */
@@ -172,10 +251,10 @@
     var html = '<div class="flow-label">듣기</div>';
     html += '<h2 class="today-title" style="font-size:21px">오늘의 진행을 들어 보세요</h2>';
     html += '<div class="card lattice" style="padding:18px 14px;text-align:center">';
-    html += '<div class="chipwrap" style="justify-content:center;margin-bottom:14px">' + chipsHTML(chords, ls.key) + '</div>';
+    html += '<div class="chipwrap" style="justify-content:center;margin-bottom:14px">' + chipsHTML(chords, ls.key, { tap: true }) + '</div>';
     html += '<div class="sub" style="margin-bottom:12px">' + CP.App.keyName(ls.key) + ' · ' + chords.length + '코드 · 84 BPM</div>';
     html += '<button type="button" class="btn btn-gold btn-big" data-act="listen-play" style="max-width:240px;margin:0 auto">' + icon('play', 16) + '듣기</button>';
-    html += '<div class="sub" style="margin-top:10px">하단 바에서 언제든 멈추고 다시 들을 수 있어요</div>';
+    html += '<div class="sub" style="margin-top:10px">코드를 누르면 소리와 함께 한 줄 설명이 톡! 하단 바에서 언제든 멈추고 다시 들을 수 있어요</div>';
     html += '</div>';
     html += '<button type="button" class="btn btn-gold btn-big" style="margin-top:12px" data-act="next">다음 · 문제 풀기</button>';
     return html;
@@ -184,19 +263,20 @@
   /* ---------- 문제 ---------- */
   function quizHTML() {
     var ls = lesson();
-    if (D.quizIdx >= D.quizList.length) {
+    var total = D.quizList.length;
+    if (D.quizIdx >= total) {
       /* 요약 */
       var html = '<div class="flow-label">문제 결과</div>';
-      html += '<div class="card" style="text-align:center"><div class="pv-chord" style="font-size:34px">' + D.correct + ' <span style="font-size:18px;color:var(--muted)">/ 10</span></div>';
-      html += '<div class="sub" style="margin-top:6px">' + (D.correct >= 8 ? '아주 좋아요! 이 감각 그대로 미션으로 가요.' : (D.correct >= 5 ? '잘하고 있어요. 틀린 문제는 내일 복습으로 다시 만나요.' : '괜찮아요. 틀린 문제는 내일 맨 위에 다시 나와요.')) + '</div>';
+      html += '<div class="card" style="text-align:center"><div class="pv-chord" style="font-size:34px">' + D.correct + ' <span style="font-size:18px;color:var(--muted)">/ ' + total + '</span></div>';
+      html += '<div class="sub" style="margin-top:6px">' + (D.correct / total >= 0.8 ? '아주 좋아요! 이 감각 그대로 미션으로 가요.' : (D.correct / total >= 0.5 ? '잘하고 있어요. 틀린 문제는 내일 복습으로 다시 만나요.' : '괜찮아요. 틀린 문제는 내일 맨 위에 다시 나와요.')) + '</div>';
       html += '<button type="button" class="btn btn-gold btn-big" style="margin-top:14px" data-act="to-mission">단계별 미션으로</button></div>';
       return html;
     }
     var item = D.quizList[D.quizIdx];
-    var html2 = '<div class="quiz-progress"><span>문제 ' + (D.quizIdx + 1) + ' / 10</span><span>맞힌 개수 ' + D.correct + '</span></div>';
-    html2 += '<div class="mini-bar" style="margin-bottom:12px"><i style="width:' + Math.round(D.quizIdx / 10 * 100) + '%"></i></div>';
-    html2 += '<div class="card"><div class="quiz-q">' + UI.esc(item.item.q) + '</div>';
-    if (item.item.ear) html2 += '<div class="row" style="margin-bottom:10px"><button type="button" class="btn btn-ghost btn-sm" data-act="ear" data-day="' + D.day + '" data-qi="' + item.gi + '">' + icon('play', 13) + '소리 듣기</button></div>';
+    var html2 = '<div class="quiz-progress"><span>문제 ' + (D.quizIdx + 1) + ' / ' + total + '</span><span>맞힌 개수 ' + D.correct + '</span></div>';
+    html2 += '<div class="mini-bar" style="margin-bottom:12px"><i style="width:' + Math.round(D.quizIdx / total * 100) + '%"></i></div>';
+    html2 += '<div class="card"><div class="quiz-q">' + (item.item.ear ? '<span class="ear-badge">' + icon('sound', 13) + '청음</span>' : '') + UI.esc(item.item.q) + '</div>';
+    if (item.item.ear) html2 += '<div class="ear-row"><button type="button" class="btn btn-gold ear-btn" data-act="ear" data-day="' + D.day + '" data-qi="' + item.gi + '">' + icon('play', 16) + '다시 듣기</button><span class="sub">소리를 먼저 듣고 답해 보세요</span></div>';
     html2 += '<div class="opts">';
     item.options.forEach(function (o, i) {
       var cls = 'opt';
@@ -381,7 +461,7 @@
     html += '<div class="big-check">' + icon('check', 40) + '</div>';
     html += '<div class="flow-label" style="text-align:center">' + D.day + '일차 완료</div>';
     html += '<div class="today-title" style="font-size:21px;text-align:center">' + UI.esc(ls.title) + '</div>';
-    html += '<div class="end-stats"><div class="stat"><b>' + D.correct + '/10</b><span>퀴즈 정답</span></div><div class="stat"><b>' + streak + '일</b><span>연속 불꽃</span></div><div class="stat"><b>' + done + '/30</b><span>완료한 레슨</span></div></div>';
+    html += '<div class="end-stats"><div class="stat"><b>' + D.correct + '/' + (D.quizList.length || 10) + '</b><span>퀴즈 정답</span></div><div class="stat"><b>' + streak + '일</b><span>연속 불꽃</span></div><div class="stat"><b>' + done + '/30</b><span>완료한 레슨</span></div></div>';
     if (next) html += '<div class="sub" style="margin-bottom:4px">다음 레슨 · ' + next.day + '일차 ' + UI.esc(next.title) + '</div>';
     else html += '<div class="sub">30일 커리큘럼을 모두 걸어왔어요!</div>';
     html += '</div>';
@@ -396,6 +476,7 @@
     var html = flowHeader();
     if (D.step === 'review') html += reviewHTML();
     else if (D.step === 'explain') html += explainHTML();
+    else if (D.step === 'song') html += songHTML();
     else if (D.step === 'listen') html += listenHTML();
     else if (D.step === 'quiz') html += quizHTML();
     else if (D.step === 'mission') html += missionHTML();
@@ -405,10 +486,14 @@
 
   function render() {
     if (!root) return;
+    if (CP.PostIt) CP.PostIt.hide();
     root.innerHTML = '<div id="dl-root">' + (D.mode === 'flow' ? flowHTML() : overviewHTML()) + '</div>';
     if (D.mode === 'flow') {
       var ls = lesson();
-      if (D.step === 'listen') {
+      if (D.step === 'song') {
+        D.karaokeCur = -1;
+        setSongPlayer();
+      } else if (D.step === 'listen') {
         setLessonPlayer(Th.parseProg(ls.prog), '데일리 레슨 · ' + D.day + '일차');
       } else if (D.step === 'mission') {
         if (ls.sketch && D.sketch) {
@@ -425,10 +510,22 @@
   function nextStep() {
     var i = D.steps.indexOf(D.step);
     if (i < 0 || i >= D.steps.length - 1) return;
+    CP.App.stopPlayer();
     D.step = D.steps[i + 1];
     if (D.step === 'quiz') { D.quizIdx = 0; }
     render();
+    autoEar();
     window.scrollTo(0, 0);
+  }
+
+  /* v3: 청음 문제는 화면에 뜨자마자 한 번 자동으로 들려준다 */
+  function autoEar() {
+    if (D.mode !== 'flow' || D.step !== 'quiz') return;
+    var it = D.quizList[D.quizIdx];
+    if (it && it.item.ear && !it.earAuto) {
+      it.earAuto = true;
+      setTimeout(function () { playEarNow(it.item.ear); }, 180);
+    }
   }
 
   /* ---------- 레슨 시작 ---------- */
@@ -438,7 +535,7 @@
     D.day = day; D.redoing = !!redoing; D.mode = 'flow';
     var due = Store.dueReview();
     D.reviewItems = due.slice();
-    D.steps = (due.length ? ['review'] : []).concat(['explain', 'listen', 'quiz', 'mission', 'done']);
+    D.steps = (due.length ? ['review'] : []).concat(['explain', 'song', 'listen', 'quiz', 'mission', 'done']);
     D.step = D.steps[0];
     D.reviewIdx = 0; D.reviewPicked = -1; D.reviewAnswered = false;
     D.quizList = ls.quiz.map(function (q, i) {
@@ -448,6 +545,7 @@
     D.quizIdx = 0; D.correct = 0; D.wrong = [];
     missionInit();
     render();
+    autoEar();
     window.scrollTo(0, 0);
   }
 
@@ -499,6 +597,31 @@
 
     if (act === 'next') { nextStep(); return; }
     if (act === 'listen-play') { CP.App.playPlayer(); return; }
+    if (act === 'song-play') { CP.Audio.ensure(); if (CP.Audio.Transport.isPlaying()) CP.App.stopPlayer(); else CP.App.playPlayer(); return; }
+    if (act === 'song-tap') {
+      var sr = Number(t.getAttribute('data-r')), sq = t.getAttribute('data-q');
+      var scc = { r: sr, q: sq };
+      CP.Audio.ensure();
+      var vv0 = Th.voicing(scc); CP.Audio.previewChord(vv0, seqStyle(), { bpm: 84, beats: 2, bass: vv0[0] - 12 });
+      CP.App.sayOneLiner(scc);
+      return;
+    }
+    if (act === 'song-to-chord') {
+      var song0 = songOf(); if (!song0) return;
+      CP.App.stopPlayer();
+      if (CP.ChordLab && CP.ChordLab.load) CP.ChordLab.load(Th.parseProg(song0.prog), song0.title);
+      CP.App.go('chord');
+      UI.toast('오늘의 명곡 ' + song0.title + ' 진행을 화음 연습으로 보냈어요');
+      return;
+    }
+    if (act === 'tap-chord') {
+      var tr = Number(t.getAttribute('data-r')), tq = t.getAttribute('data-q');
+      var tc = { r: tr, q: tq };
+      CP.Audio.ensure();
+      var vv1 = Th.voicing(tc); CP.Audio.previewChord(vv1, seqStyle(), { bpm: 84, beats: 2, bass: vv1[0] - 12 });
+      CP.App.sayOneLiner(tc);
+      return;
+    }
     if (act === 'ear') {
       var dday = Number(t.getAttribute('data-day')), dqi = Number(t.getAttribute('data-qi'));
       var q = Ls.byDay(dday).quiz[dqi];
@@ -533,7 +656,7 @@
       else { D.wrong.push(it.gi); Store.addWrongToReview(D.day, it.gi); }
       render(); return;
     }
-    if (act === 'q-next') { D.quizIdx++; render(); window.scrollTo(0, 0); return; }
+    if (act === 'q-next') { D.quizIdx++; render(); autoEar(); window.scrollTo(0, 0); return; }
     if (act === 'to-mission') { D.step = 'mission'; render(); window.scrollTo(0, 0); return; }
 
     /* 미션 */
@@ -636,12 +759,14 @@
   CP.Screens.daily = function (rootEl) {
     root = rootEl;
     D.mode = 'overview';
+    D.karaokeCur = -1;
     root.addEventListener('click', onClick);
+    var unsub = CP.App.onFrame(function (pos) { updateKaraoke(pos); });
     render();
     return function () {
+      unsub();
       root.removeEventListener('click', onClick);
-      if (CP.App.player && CP.App.player.label && CP.App.player.label.indexOf('데일리 레슨') === 0) CP.App.setPlayer(null);
-      if (CP.App.player && CP.App.player.label && CP.App.player.label.indexOf('습작') === 0) CP.App.setPlayer(null);
+      if (CP.App.player && CP.App.player.label && (CP.App.player.label.indexOf('데일리 레슨') === 0 || CP.App.player.label.indexOf('오늘의 명곡') === 0 || CP.App.player.label.indexOf('습작') === 0)) CP.App.setPlayer(null);
     };
   };
   CP.Screens.daily._state = D;

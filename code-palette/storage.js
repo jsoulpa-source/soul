@@ -33,7 +33,9 @@
       review: [],
       settings: {
         keyRoot: 0, keyMode: 'major', recOnly: true, style: 'block', tempo: 84,
-        hideColors: false, metronome: false, bass: false, guitar: false
+        hideColors: false, metronome: false, bass: false, guitar: false,
+        /* v3: 아날로그 공책(notebook) 기본 · 다크 골드(dark) 전환 / 포스트잇 한 줄 설명 / EP·기타 음색 */
+        theme: 'notebook', postit: true, timbre: 'ep'
       },
       patterns: [],
       rhythmPatterns: [],

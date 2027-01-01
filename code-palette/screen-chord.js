@@ -52,7 +52,7 @@
   function ensureInit() {
     if (S.init) return;
     S.init = true;
-    loadPattern('fourchord');
+    if (!S.working.length) loadPattern('fourchord');
   }
 
   function pushUndo() {
@@ -135,6 +135,10 @@
     html += '<button type="button" class="chip-toggle ' + (S.quiz.on ? 'on' : '') + '" data-act="quiz">' + icon('quiz', 14) + '퀴즈</button>';
     html += '<button type="button" class="chip-toggle ' + (s.metronome ? 'on' : '') + '" data-act="toggle" data-kk="metronome">' + icon('metronome', 14) + '메트로놈</button>';
     html += '<button type="button" class="chip-toggle ' + (s.bass ? 'on' : '') + '" data-act="toggle" data-kk="bass">' + icon('bass', 14) + '베이스</button>';
+    html += '</div><div class="row row-gap row-wrap"><span class="lbl">음색</span>';
+    html += '<div class="seg" role="group" aria-label="음색 선택"><button type="button" data-act="timbre" data-v="ep" class="' + ((s.timbre || 'ep') === 'ep' ? 'on' : '') + '">' + icon('sound', 13) + ' EP</button>' +
+      '<button type="button" data-act="timbre" data-v="guitar" class="' + (s.timbre === 'guitar' ? 'on' : '') + '">' + icon('guitar', 13) + ' 기타</button></div>';
+    html += CP.App.postitToggleHTML();
     html += '</div><div class="row row-gap"><span class="lbl">템포</span><span class="serif-num" id="ch-bpm" style="min-width:30px;color:var(--gold-hi);font-size:14px">' + s.tempo + '</span>' +
       '<input type="range" class="rng" id="ch-tempo" min="60" max="160" step="1" value="' + s.tempo + '" aria-label="템포"></div>';
     html += '</div>';
@@ -167,13 +171,15 @@
     var html = '';
     list.forEach(function (it) {
       var c = it.c, a = it.a;
-      var ns = 'pad ' + (S.quiz.on ? 'dimmed' : a.fn);
+      var ns = 'pad ' + (S.quiz.on ? 'dimmed' : a.fn) + (a.tone ? ' tone-' + a.tone : '');
       if (S.selected && same(S.selected, c)) ns += ' sel';
       if (s.hideColors) ns += ' dimmed';
-      html += '<button type="button" class="' + ns + '" data-act="pad" data-r="' + c.r + '" data-q="' + c.q + '" title="' + UI.esc(Th.chordName(c, key) + ' · ' + a.info.role) + '">' +
+      html += '<button type="button" class="' + ns + '" data-act="pad" data-r="' + c.r + '" data-q="' + c.q + '" title="' + UI.esc(Th.chordName(c, key) + ' · ' + a.info.role + (a.toneInfo ? ' · ' + a.toneInfo.name : '')) + '">' +
         (a.rec && !S.quiz.on && !s.hideColors ? '<span class="dot"></span>' : '') + UI.esc(Th.chordName(c, key)) + '</button>';
     });
-    root.querySelector('#ch-pads-wrap').innerHTML = '<div class="panel panel-tight"><div class="pads' + (s.recOnly ? ' rec' : '') + '" id="ch-pads">' + html + '</div></div>';
+    /* v3: 패드 위 1줄 안내 — 연할수록 은은함 → 진할수록 강한 변화·긴장 */
+    var guide = '<div class="pad-guide" aria-hidden="' + (s.hideColors ? 'true' : 'false') + '"><span>연할수록 은은함</span><i>→</i><span>진할수록 강한 변화·긴장</span></div>';
+    root.querySelector('#ch-pads-wrap').innerHTML = '<div class="panel panel-tight pads-panel">' + guide + '<div class="pads' + (s.recOnly ? ' rec' : '') + '" id="ch-pads">' + html + '</div></div>';
   }
 
   /* ---------- 미리보기 ---------- */
@@ -194,7 +200,7 @@
     var html = '<div class="preview"><div class="pv-main">';
     html += '<div class="pv-chord">' + UI.esc(Th.chordLabel(c, key)) + '<small>' + UI.esc(a.roman) + ' · ' + UI.esc(info.role) + '</small></div>';
     html += '<div class="pv-tags">';
-    html += '<span class="pv-tag fn ' + (hide ? 'neutral' : a.fn) + '">' + UI.esc(info.name) + ' · ' + UI.esc(info.role) + '</span>';
+    html += '<span class="pv-tag fn ' + (hide ? 'neutral' : a.fn + (a.tone ? ' tone-' + a.tone : '')) + '">' + UI.esc(info.name) + ' · ' + UI.esc(info.role) + '</span>';
     a.subs.forEach(function (t) { html += '<span class="pv-tag">' + UI.esc(t) + '</span>'; });
     html += '<span class="pv-tag">구성음 ' + UI.esc(Th.chordToneNames(base, key).join(' ')) + '</span>';
     html += '</div>';
@@ -207,6 +213,15 @@
     html += '</div>';
     html += '<div class="row row-gap" style="gap:6px"><button type="button" class="btn btn-gold btn-sm" data-act="confirm">' + icon('plus', 14) + '진행에 확정</button>' +
       '<button type="button" class="btn btn-ghost btn-sm" data-act="preview-play">' + icon('play', 13) + '듣기</button></div>';
+    /* v3: 전위 한 줄 메모 (목업의 '2전위 = 5음(G)이 베이스, 맑고 안정!' 자리) */
+    var tones = Th.chordToneNames(base, key);
+    var bassN = Th.noteName(Th.bassPc(c), key);
+    var memo;
+    if (S.inv === 0) memo = '기본형 = 루트(' + tones[0] + ')가 베이스, 든든한 출발!';
+    else if (S.inv === 1) memo = '1전위 = 3음(' + bassN + ')이 베이스, 살짝 부드러운 색!';
+    else if (S.inv === 2) memo = '2전위 = 5음(' + bassN + ')이 베이스, 맑고 안정!';
+    else memo = '3전위 = 7음(' + bassN + ')이 베이스, 팽팽한 긴장!';
+    html += '<div class="pv-memo">' + UI.esc(memo) + '</div>';
     html += '</div>';
     if (s.guitar) html += '<div class="pv-gtr">' + CP.Guitar.svg(base, { label: Th.chordName(base, key) }) + '</div>';
     html += '</div>';
@@ -226,7 +241,7 @@
       html += '<div class="chipwrap" id="ch-prog-chips">';
       S.working.forEach(function (c, i) {
         var a = Th.analyze(c, key);
-        var cls = 'chip ' + (s.hideColors ? 'hidecolor' : a.fn) + (S.swapIndex === i ? ' sel' : '');
+        var cls = 'chip ' + (s.hideColors ? 'hidecolor' : a.fn + (a.tone ? ' tone-' + a.tone : '')) + (S.swapIndex === i ? ' sel' : '');
         var label = UI.esc(Th.chordLabel(c, key));
         if (s.guitar) {
           html += '<span class="pchip ' + (S.swapIndex === i ? 'swapping' : '') + '"><button type="button" class="' + cls + '" data-act="chip" data-i="' + i + '">' + label + '</button>' +
@@ -247,7 +262,7 @@
       html += '<div class="row-wrap">';
       cands.forEach(function (cd) {
         var ca = Th.analyze(cd, key);
-        html += '<span class="cand-chip"><span class="chip sm ' + (s.hideColors ? 'hidecolor' : ca.fn) + '">' + UI.esc(Th.chordLabel(cd, key)) + '</span>' +
+        html += '<span class="cand-chip"><span class="chip sm ' + (s.hideColors ? 'hidecolor' : ca.fn + (ca.tone ? ' tone-' + ca.tone : '')) + '">' + UI.esc(Th.chordLabel(cd, key)) + '</span>' +
           '<span class="cand-lab">' + UI.esc(cd.label) + '</span>' +
           '<button type="button" class="btn btn-ghost btn-xs" data-act="subplay" data-r="' + cd.r + '" data-q="' + cd.q + '">듣기</button>' +
           '<button type="button" class="btn btn-gold btn-xs" data-act="subswap" data-i="' + S.swapIndex + '" data-r="' + cd.r + '" data-q="' + cd.q + '">교체</button></span>';
@@ -784,6 +799,15 @@
     if (act === 'keymode') { setSt({ keyMode: t.getAttribute('data-v') }); S.selected = null; S.swapIndex = -1; renderAll(); return; }
     if (act === 'recmode') { setSt({ recOnly: t.getAttribute('data-v') === 'rec' }); renderCtrl(); renderPads(); return; }
     if (act === 'style') { var v = t.getAttribute('data-v'); setSt({ style: v }); renderCtrl(); if (S.selected) playPad(S.selected); updatePlayer(); return; }
+    if (act === 'timbre') {
+      var tv = t.getAttribute('data-v') === 'guitar' ? 'guitar' : 'ep';
+      setSt({ timbre: tv });
+      CP.Audio.setTimbre(tv);
+      renderCtrl();
+      if (S.selected) playPad(S.selected);
+      UI.toast(tv === 'guitar' ? '어쿠스틱 기타 음색으로 바꿨어요' : '따뜻한 EP 음색으로 바꿨어요');
+      return;
+    }
     if (act === 'toggle') {
       var key2 = t.getAttribute('data-kk'); var s0 = st();
       var patch = {}; patch[key2] = !s0[key2]; setSt(patch);
@@ -811,6 +835,7 @@
       S.selected = c; S.inv = 0;
       playPad(c);
       renderPads(); renderPreview();
+      CP.App.sayOneLiner(c);   /* v3: 포스트잇 한 줄 설명 */
       return;
     }
     if (act === 'inv') {
@@ -1104,6 +1129,17 @@
       root.removeEventListener('input', onInput);
       root.removeEventListener('pointerdown', onPointerDown);
     };
+  };
+  /* v3: 다른 화면(오늘의 명곡)에서 진행을 실어 보내는 입구 */
+  CP.ChordLab = {
+    load: function (chords, name) {
+      S.working = chords.map(function (c) { return { r: c.r, q: c.q, inv: c.inv || 0 }; });
+      S.workingName = name || '내 패턴';
+      S.loadedPatternId = null;
+      S.swapIndex = -1;
+      S.undo = [];
+      S.selected = null; S.inv = 0;
+    }
   };
   CP.Screens.chord._state = S;
 })();

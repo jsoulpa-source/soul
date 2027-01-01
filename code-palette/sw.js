@@ -2,7 +2,7 @@
  * HTML·스크립트는 network-first(업데이트 즉시 반영, 오프라인 폴백), 아이콘·매니페스트는 cache-first
  * 같은 오리진의 다른 앱 캐시는 건드리지 않도록 code-palette- 접두사만 정리
  */
-var CACHE = 'code-palette-v2';
+var CACHE = 'code-palette-v3';
 var PRECACHE = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ var PRECACHE = [
   './data-theory.js',
   './data-guitar.js',
   './data-rhythm.js',
+  './data-songs.js',
   './data-lessons.js',
   './audio-engine.js',
   './midi-export.js',
@@ -25,7 +26,18 @@ var PRECACHE = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  /* v3: 아날로그 공책 테마 에셋 + 손글씨 서브셋 폰트 (오프라인 캐시 포함) */
+  './assets/bg_wood_table.jpg',
+  './assets/bg_notebook_top.jpg',
+  './assets/bg_notebook_tile.jpg',
+  './assets/prop_clover_memo.webp',
+  './assets/prop_postit_yellow.webp',
+  './assets/prop_correction_tape.webp',
+  './assets/fonts/cp-brush.woff2',
+  './assets/fonts/cp-pen.woff2',
+  './assets/fonts/cp-gaegu-reg.woff2',
+  './assets/fonts/cp-gaegu-bold.woff2'
 ];
 var SCOPE_PATH = new URL('./', self.registration.scope).pathname;
 
