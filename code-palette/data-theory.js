@@ -63,6 +63,34 @@
   };
   var FN_ORDER = ['tonic', 'subdom', 'dom', 'borrow'];
 
+  /* ---------- 4색 기능 컬러 · 긴장도/변화폭 9단계 (v3) ----------
+   * 연할수록 은은함 → 진할수록 강한 변화·긴장.
+   *  파랑(안정·토닉)   : t1 진한 블루(I·Imaj7)          / t2 연한 하늘(iii·vi·iii7·vi7)
+   *  초록(흐름·서브)   : t3 민트·연두(IV·ii)            / t4 선명한 에메랄드(IVmaj7·IVsus4·ii7)
+   *  빨강(긴장·도미넌트): t5 코랄 연빨강(V·Vsus4)       / t6 선명한 크림슨(V7·vii°)
+   *                       / t7 진한 버건디(세컨더리 도미넌트 III7·VI7·II7·I7 …)
+   *  보라(몽환·차용)    : t8 은은한 라벤더(♭VII·♭VI·♭II·♭III … 장화음 차용) / t9 진한 플럼·바이올렛(iv·i·v·dim …)
+   *  neutral은 색 없음(회색).
+   *  Gmaj7은 C장조 기준 deg 4(V)의 maj7 — 조성 밖 F♯을 가진 빌려온 화음이라 borrow(라벤더 t8)로 분류한다.
+   */
+  var TONES = {
+    1: { n: 1, id: 't1', family: 'tonic',  name: '진한 블루',      desc: '안정의 중심 (I · Imaj7)' },
+    2: { n: 2, id: 't2', family: 'tonic',  name: '연한 하늘',      desc: '부드러운 토닉 대리 (iii · vi)' },
+    3: { n: 3, id: 't3', family: 'subdom', name: '민트·연두',      desc: '가벼운 흐름 (IV · ii)' },
+    4: { n: 4, id: 't4', family: 'subdom', name: '선명한 에메랄드', desc: '한 겹 더 화사한 흐름 (IVmaj7 · IVsus4 · ii7)' },
+    5: { n: 5, id: 't5', family: 'dom',    name: '코랄 연빨강',    desc: '부드러운 긴장 (V · Vsus4)' },
+    6: { n: 6, id: 't6', family: 'dom',    name: '선명한 크림슨',  desc: '강한 긴장 (V7 · vii°)' },
+    7: { n: 7, id: 't7', family: 'dom',    name: '진한 버건디',    desc: '세컨더리 도미넌트 (III7 · VI7 · II7 · I7 …)' },
+    8: { n: 8, id: 't8', family: 'borrow', name: '은은한 라벤더',  desc: '은은한 차용 장화음 (♭VII · ♭VI · ♭II · ♭III …)' },
+    9: { n: 9, id: 't9', family: 'borrow', name: '진한 플럼',      desc: '극적 차용 (iv · i · v · dim …)' }
+  };
+  var TONE_FAMILIES = [
+    { fn: 'tonic',  label: '안정 · 토닉',       tones: [1, 2] },
+    { fn: 'subdom', label: '흐름 · 서브',       tones: [3, 4] },
+    { fn: 'dom',    label: '긴장 · 도미넌트',   tones: [5, 6, 7] },
+    { fn: 'borrow', label: '몽환 · 차용',       tones: [8, 9] }
+  ];
+
   /* ---------- 코드 문자열 파싱 ---------- */
   var NAT_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
   var SUFFIX = {
@@ -201,6 +229,7 @@
         if (deg === 2 && (q === 'maj' || q === 'maj7')) return { fn: 'borrow', deg: deg };  /* V/vi */
         if (deg === 3 && (q === 'm' || q === 'm7')) return { fn: 'borrow', deg: deg };      /* iv 차용 */
         if (deg === 4 && (q === 'm' || q === 'm7')) return { fn: 'borrow', deg: deg };      /* v 차용 */
+        if (deg === 4 && q === 'maj7') return { fn: 'borrow', deg: deg };                   /* Vmaj7: G장조에서 빌린 F♯의 몽환 색 (Gmaj7) */
         if (deg === 5 && (q === 'maj' || q === 'maj7')) return { fn: 'borrow', deg: deg };  /* V/ii */
       } else {
         if (d === 1 && (q === 'maj' || q === 'maj7')) return { fn: 'borrow', deg: -1 };     /* ♭II 나폴리탄 */
@@ -257,19 +286,125 @@
     return ['중립 코드'];
   }
 
+  /* 긴장도·변화폭 9단계 (tone 번호 1~9, neutral은 0) */
+  function toneOf(c, key, cl, d) {
+    var fn = cl.fn, deg = cl.deg, q = c.q, major = key.mode !== 'minor';
+    if (fn === 'neutral') return 0;
+    if (major) {
+      if (fn === 'tonic') {
+        if (q === 'maj' || q === 'maj7') return 1;                /* I · Imaj7 — 진한 블루 */
+        return 2;                                                   /* iii · vi · iii7 · vi7 — 연한 하늘 */
+      }
+      if (fn === 'subdom') {
+        if (deg === 1) return q === 'm7' ? 4 : 3;                   /* ii 민트 / ii7 에메랄드 */
+        if (deg === 3) return (q === 'maj7' || q === 'sus4') ? 4 : 3; /* IV 민트 / IVmaj7·IVsus4 에메랄드 */
+        return 3;
+      }
+      if (fn === 'dom') {
+        if (deg === 4) {                                            /* V 계열 */
+          if (q === '7') return 6;                                  /* V7 크림슨 */
+          return 5;                                                 /* V · Vsus4 코랄 */
+        }
+        if (q === '7') return 7;                                    /* 세컨더리 도미넌트 (II7·III7·VI7·I7 …) 버건디 */
+        return 6;                                                   /* vii° 크림슨 */
+      }
+      /* borrow — 장화음 차용은 라벤더, 단·감 화음 차용은 플럼 */
+      if (q === 'maj' || q === 'maj7') {
+        /* II·III·VI 장화음은 V/V·V/vi·V/ii 역할의 세컨더리 도미넌트 → 버건디 */
+        if (deg === 1 || deg === 2 || deg === 5) return 7;
+        return 8;                                                   /* ♭VII·♭VI·♭II·♭III·Vmaj7 … 라벤더 */
+      }
+      return 9;                                                     /* iv·i·v·dim(♯iv°) … 플럼 */
+    }
+    /* 단조 */
+    if (fn === 'tonic') {
+      if (deg === 0) return 1;                                      /* i — 진한 블루 */
+      return 2;                                                     /* III · VI — 연한 하늘 */
+    }
+    if (fn === 'subdom') {
+      if (deg === 1) return (q === 'dim' || q === 'm7') ? 4 : 3;
+      if (deg === 3) return q === 'm7' ? 4 : 3;
+      return 3;
+    }
+    if (fn === 'dom') {
+      if (deg === 4) {                                              /* V · V7 · Vsus4 */
+        if (q === '7' || q === 'maj') return 6;
+        return 5;
+      }
+      if (q === '7') return 7;                                      /* VII7 등 세컨더리 도미넌트 */
+      return 6;                                                     /* vii° */
+    }
+    if (q === 'maj' || q === 'maj7') return 8;
+    return 9;
+  }
+
   function analyze(c, key) {
     var d = ((c.r - key.root) % 12 + 12) % 12;
     var cl = classify(d, c.q, key.mode);
     var info = FN_INFO[cl.fn];
+    var tone = toneOf(c, key, cl, d);
     return {
       fn: cl.fn,
       info: info,
       degree: cl.deg,
       d: d,
+      tone: tone,
+      toneInfo: tone ? TONES[tone] : null,
       roman: romanFor(d, key.mode, c.q),
       subs: subsFor(cl.fn, cl.deg, c.q, key.mode),
       rec: cl.fn !== 'neutral'
     };
+  }
+
+  /* ---------- 포스트잇 한 줄 설명 (1초 안에 읽히는 짧은 말) ---------- */
+  function oneLiner(c, key) {
+    var a = analyze(c, key);
+    var I = noteName(key.root, key);
+    var t = a.tone, q = c.q, minorKey = key.mode === 'minor';
+    if (!t) return '어디에도 안 묶인 자유로운 색이에요';
+    if (t === 1) {
+      if (minorKey) return q === 'm7' ? '어두운 집, 살짝 여유가 생겼어요' : '집처럼 든든한 안정! 여기가 쉼터예요';
+      return q === 'maj7' ? '집에서 한숨 돌리는 여유로운 안정!' : '집처럼 든든한 안정! 여기가 쉼터예요';
+    }
+    if (t === 2) {
+      if (minorKey) return '나란한 장조처럼 환하게 비춰 주는 색';
+      if (q === 'm' || q === 'm7') {
+        if (a.degree === 5) return I + '랑 음이 비슷해 부드럽게 이어져요';
+        return '살짝 기대어 주는 토닉 대리, 포근해요';
+      }
+      return '부드럽게 이어지는 토닉 대리예요';
+    }
+    if (t === 3) {
+      if (a.degree === 3 || minorKey) return '문 밖으로 한 걸음, 숨 쉬게 해 주는 흐름!';
+      return '다음 긴장(V)을 부드럽게 준비해요';
+    }
+    if (t === 4) return '한 겹 더 화사해진 흐름, 살랑이는 여유';
+    if (t === 5) {
+      if (q === 'sus4') return '긴장이 살짝 풀린 몽글한 도미넌트';
+      return '이제 집으로 돌아갈 준비, 두근두근 긴장!';
+    }
+    if (t === 6) {
+      if (q === 'dim') return '사뭇 긴장! 집(' + I + ')으로 가는 지름길이에요';
+      return '붕 떠서 집(' + I + ')으로 돌아가고 싶어져요!';
+    }
+    if (t === 7) {
+      if (!minorKey) {
+        if (a.degree === -1) return '반음 위에서 살그머니 집(' + I + ')으로 데려가요!';
+        var tgt = null;
+        if (a.degree === 0) tgt = 3;        /* I7 → IV */
+        else if (a.degree === 1) tgt = 4;   /* II7 → V */
+        else if (a.degree === 2) tgt = 5;   /* III7 → vi */
+        else if (a.degree === 5) tgt = 1;   /* VI7 → ii */
+        else if (a.degree === 6) tgt = 2;   /* VII7 → iii */
+        if (tgt != null) return '다음 ' + noteName((key.root + MAJOR_STEPS[tgt]) % 12, key) + '로 데려가고 싶어 근질근질!';
+      }
+      return '다음 코드만 콕 집어 노리는 진한 긴장!';
+    }
+    if (t === 8) return '찾아온 낯선 색, 은은한 몽환 반전!';
+    /* t9 */
+    if (q === 'dim') return '바람이 쌩 부는 불안한 반전!';
+    if (a.degree === 0) return '같은 집이 갑자기 어두워졌어요';
+    return '갑자기 몽글몽글해지는 반전!';
   }
 
   /* 조성의 다이아토닉 코드 목록 (3화음 + 7화음) */
@@ -379,6 +514,7 @@
     chordName: chordName, chordLabel: chordLabel, chordToneNames: chordToneNames,
     rootMidi: rootMidi, voicing: voicing, maxInversion: maxInversion, bassPc: bassPc,
     analyze: analyze, classify: classify, romanFor: romanFor, diatonicList: diatonicList,
+    TONES: TONES, TONE_FAMILIES: TONE_FAMILIES, toneOf: toneOf, oneLiner: oneLiner,
     substituteCandidates: substituteCandidates,
     PATTERNS: PATTERNS, allPads: allPads
   };

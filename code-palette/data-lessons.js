@@ -9,13 +9,14 @@
     return { q: text, o: opts, a: a, why: why || '', ear: ear || null };
   }
 
+  /* travel = v3 '손그림 음악 여행 지도' 스테이지 이름 (기존 레슨 제목 name과 나란히 병기) */
   var STAGES = [
-    { n: 1, name: '코드 이름과 구성음', desc: '코드가 어떻게 만들어지는지, 3음과 7음의 차이를 귀와 눈으로 익혀요.' },
-    { n: 2, name: '토닉·서브도미넌트·도미넌트 역할', desc: '안정·흐름·긴장, 세 가지 역할로 진행을 읽어요.' },
-    { n: 3, name: '유명한 패턴', desc: '수많은 곡이 쓰는 검증된 진행을 손에 익혀요.' },
-    { n: 4, name: '대리코드와 보이싱', desc: '같은 역할의 코드로 바꿔 끼우고, 전위로 소리를 다듬어요.' },
-    { n: 5, name: '텐션과 차용화음', desc: '조성 밖의 색을 빌려와 진행에 향을 더해요.' },
-    { n: 6, name: '전조와 자기 패턴 만들기', desc: '다른 조로 넘어가고, 나만의 진행을 완성해요.' }
+    { n: 1, name: '코드 이름과 구성음', travel: '코드 마을', desc: '코드가 어떻게 만들어지는지, 3음과 7음의 차이를 귀와 눈으로 익혀요.' },
+    { n: 2, name: '토닉·서브도미넌트·도미넌트 역할', travel: '색깔 들판', desc: '안정·흐름·긴장, 세 가지 역할로 진행을 읽어요.' },
+    { n: 3, name: '유명한 패턴', travel: '명곡의 언덕', desc: '수많은 곡이 쓰는 검증된 진행을 손에 익혀요.' },
+    { n: 4, name: '대리코드와 보이싱', travel: '대리코드 다리', desc: '같은 역할의 코드로 바꿔 끼우고, 전위로 소리를 다듬어요.' },
+    { n: 5, name: '텐션과 차용화음', travel: '몽환의 섬', desc: '조성 밖의 색을 빌려와 진행에 향을 더해요.' },
+    { n: 6, name: '전조와 자기 패턴 만들기', travel: '내 곡의 정상', desc: '다른 조로 넘어가고, 나만의 진행을 완성해요.' }
   ];
 
   var KEY_C = { root: 0, mode: 'major' };
@@ -665,6 +666,139 @@
   }
   ];
 
+  /* ================= v3: 청음(귀로 듣는) 문제 확대 =================
+   * 기존 300문제에 레슨마다 7문항이 되도록 청음 문제를 보강한다 (총 180+ 청음, 전체의 약 절반).
+   * 유형: role(역할 맞히기) · feel(느낌 맞히기) · bright(밝음/어두움) · quality(코드 종류)
+   *       · progLast(진행의 마지막 코드) · progTense(가장 긴장되는 코드)
+   * 모든 정답·해설은 CP.Theory.analyze로 계산하므로 이론과 어긋나지 않는다. */
+  var Th = CP.Theory;
+  var ROLE_KEYS = ['tonic', 'subdom', 'dom', 'borrow'];
+  var ROLE_OPTS = ['안정 · 토닉', '흐름 · 서브도미네트', '긴장 · 도미네트', '몽환 · 차용'];
+  var FEEL_OPTS = ['밝고 든든해요 (안정)', '부드럽게 흐르고 싶어요 (흐름)', '긴장돼요 — 다음이 궁금해요 (해결)', '반전! 몽글몽글 색다르죠 (몽환)'];
+  var QUAL_LABEL = { maj: '메이저 (maj)', m: '마이너 (m)', maj7: '메이저 7 (maj7)', m7: '마이너 7 (m7)', '7': '도미넌트 7 (7)', sus4: '서스4 (sus4)', dim: '디미니시 (dim)', aug: '어그먼트 (aug)' };
+  var QUAL_IDS = ['maj', 'm', 'maj7', 'm7', '7', 'sus4', 'dim', 'aug'];
+  var ROLE_WHY = {
+    tonic: '토닉 — 든든한 안정을 주는 자리예요',
+    subdom: '서브도미네트 — 다음 긴장을 준비하는 흐름이에요',
+    dom: '도미네트 — 긴장을 만들어 다음 코드로 해결하고 싶어져요',
+    borrow: '조성 밖의 색을 빌려온 몽환·차용 자리예요'
+  };
+
+  function uniqNames(cs, key) {
+    var out = [];
+    cs.forEach(function (c) { var n = Th.chordLabel(c, key); if (out.indexOf(n) < 0) out.push(n); });
+    return out;
+  }
+
+  function makeEar(spec, ls) {
+    var key = ls.key, type = spec[0], arg = spec[1];
+    if (type === 'role' || type === 'feel') {
+      var c = Th.parseChord(arg), a = Th.analyze(c, key);
+      if (a.fn === 'neutral') return null;
+      var idx = ROLE_KEYS.indexOf(a.fn);
+      var why = Th.chordLabel(c, key) + ' (' + a.roman + ') — ' + ROLE_WHY[a.fn];
+      if (type === 'role') return q('지금 들린 코드의 역할은?', ROLE_OPTS.slice(), idx, why, { chord: arg });
+      return q('지금 들린 소리, 어떤 느낌인가요?', FEEL_OPTS.slice(), idx, why, { chord: arg });
+    }
+    if (type === 'bright') {
+      var c2 = Th.parseChord(arg);
+      var isMinor = (c2.q === 'm' || c2.q === 'm7' || c2.q === 'dim');
+      var tones = Th.chordToneNames(c2, key);
+      var why2 = Th.chordName(c2, key) + ' — 3음이 ' + tones[1] + '이라 ' + (isMinor ? '단3도(어두운)' : '장3도(밝은)') + ' 소리예요';
+      return q('지금 들린 코드는 밝아요, 어두워요?', ['밝아요 (장3화음)', '어두워요 (단3화음)'], isMinor ? 1 : 0, why2, { chord: arg });
+    }
+    if (type === 'quality') {
+      var c3 = Th.parseChord(arg);
+      var ai = QUAL_IDS.indexOf(c3.q);
+      var opts = [QUAL_LABEL[c3.q]];
+      for (var k = 1; k < QUAL_IDS.length && opts.length < 4; k++) {
+        var lab = QUAL_LABEL[QUAL_IDS[(ai + k) % QUAL_IDS.length]];
+        if (opts.indexOf(lab) < 0) opts.push(lab);
+      }
+      var why3 = Th.chordLabel(c3, key) + ' — ' + QUAL_LABEL[c3.q] + ' 화음 (' + Th.chordToneNames(c3, key).join(' ') + ')';
+      return q('지금 들린 코드의 종류는?', opts, 0, why3, { chord: arg });
+    }
+    if (type === 'progLast') {
+      var pg = arg || ls.prog;
+      var cs = Th.parseProg(pg);
+      var names = cs.map(function (c) { return Th.chordLabel(c, key); });
+      var uniq = uniqNames(cs, key);
+      var last = names[names.length - 1];
+      var opts2 = [last];
+      for (var j = uniq.length - 1; j >= 0 && opts2.length < 4; j--) if (opts2.indexOf(uniq[j]) < 0) opts2.push(uniq[j]);
+      if (opts2.length < 2) return null;
+      var why4 = '진행: ' + names.join(' – ') + ' → 마지막은 ' + last;
+      return q('지금 들린 진행의 마지막 코드는?', opts2, 0, why4, { prog: pg });
+    }
+    if (type === 'progTense') {
+      var pg2 = arg || ls.prog;
+      var cs2 = Th.parseProg(pg2);
+      var names2 = cs2.map(function (c) { return Th.chordLabel(c, key); });
+      var uniq2 = uniqNames(cs2, key);
+      var best = null, bestTone = 0;
+      cs2.forEach(function (c) {
+        var a2 = Th.analyze(c, key);
+        if (a2.fn === 'dom' && a2.tone > bestTone) { bestTone = a2.tone; best = Th.chordLabel(c, key); }
+      });
+      if (!best || uniq2.length < 3) return null;
+      var opts3 = [best];
+      for (var j2 = 0; j2 < uniq2.length && opts3.length < 4; j2++) if (opts3.indexOf(uniq2[j2]) < 0) opts3.push(uniq2[j2]);
+      var why5 = '진행: ' + names2.join(' – ') + ' · ' + best + '가 가장 긴장을 만들어 다음 코드로 해결하고 싶어져요';
+      return q('지금 들린 진행에서 가장 긴장되는 코드는?', opts3, 0, why5, { prog: pg2 });
+    }
+    return null;
+  }
+
+  /* 하루에 청음 7문항이 되도록 보강 (기존 2 → +5, 기존 1 → +6, 기존 0 → +7) */
+  var EAR_PLUS = {
+    1: [['bright', 'C'], ['bright', 'Cm'], ['quality', 'Cm'], ['role', 'F'], ['feel', 'G']],
+    2: [['quality', 'Cmaj7'], ['role', 'Fmaj7'], ['feel', 'G7'], ['role', 'Dm7'], ['quality', 'G7']],
+    3: [['quality', 'Dm7'], ['role', 'Am7'], ['feel', 'Cmaj7'], ['quality', 'Am7'], ['role', 'Dm7']],
+    4: [['role', 'C7'], ['quality', 'G7'], ['feel', 'F7'], ['role', 'G7'], ['quality', 'F7']],
+    5: [['role', 'C'], ['feel', 'G'], ['role', 'Am'], ['feel', 'F'], ['quality', 'Am'], ['progLast', 'C G Am F']],
+    6: [['role', 'C'], ['feel', 'F'], ['role', 'G'], ['bright', 'Am'], ['role', 'C'], ['progLast', 'C F G C']],
+    7: [['role', 'F'], ['feel', 'G'], ['role', 'C'], ['quality', 'F'], ['bright', 'Am'], ['progTense']],
+    8: [['role', 'G7'], ['feel', 'G7'], ['role', 'Dm'], ['quality', 'G7'], ['role', 'Am'], ['progTense']],
+    9: [['role', 'Am7'], ['feel', 'Dm7'], ['role', 'G7'], ['quality', 'Cmaj7'], ['quality', 'Am7'], ['progTense']],
+    10: [['role', 'C'], ['feel', 'F'], ['role', 'G'], ['quality', 'C'], ['bright', 'F'], ['progLast', 'C F G C']],
+    11: [['role', 'C'], ['feel', 'G'], ['role', 'Am'], ['quality', 'Em'], ['feel', 'F'], ['progLast', 'C G Am Em F C F G']],
+    12: [['role', 'C'], ['feel', 'G'], ['role', 'Am'], ['feel', 'F'], ['bright', 'F'], ['progLast', 'C G Am F']],
+    13: [['role', 'Am7'], ['feel', 'Dm7'], ['role', 'G7'], ['quality', 'Cmaj7'], ['role', 'G7'], ['progTense']],
+    14: [['role', 'C7'], ['feel', 'F7'], ['quality', 'G7'], ['role', 'G7'], ['feel', 'C7'], ['progLast', 'C7 F7 C7 G7']],
+    15: [['role', 'C'], ['feel', 'G'], ['role', 'Am'], ['role', 'F'], ['quality', 'Am'], ['progLast', 'C G Am F']],
+    16: [['role', 'Em'], ['feel', 'Am'], ['role', 'C'], ['quality', 'Em'], ['bright', 'Am'], ['progLast', 'C Em Am F']],
+    17: [['role', 'Dm7'], ['feel', 'G7'], ['role', 'C'], ['quality', 'Dm7'], ['role', 'C'], ['progTense']],
+    18: [['role', 'Db7'], ['feel', 'Db7'], ['role', 'Dm7'], ['quality', 'Db7'], ['role', 'C'], ['progLast', 'C Dm7 Db7 C']],
+    19: [['role', 'C'], ['feel', 'C/E'], ['role', 'F'], ['quality', 'G'], ['role', 'G'], ['progLast', 'C C/E F G']],
+    20: [['role', 'Em7'], ['feel', 'F'], ['quality', 'G7'], ['quality', 'Cmaj7'], ['role', 'Cmaj7'], ['progTense']],
+    21: [['role', 'Bb'], ['feel', 'Bb'], ['role', 'F'], ['role', 'C'], ['quality', 'Bb'], ['progLast', 'C Bb F C']],
+    22: [['role', 'E7'], ['feel', 'E7'], ['role', 'Am'], ['quality', 'E7'], ['role', 'C'], ['progTense']],
+    23: [['role', 'Gsus4'], ['feel', 'Gsus4'], ['role', 'G'], ['quality', 'Gsus4'], ['role', 'F'], ['progLast', 'C F Gsus4 G']],
+    24: [['role', 'D7'], ['feel', 'D7'], ['role', 'G7'], ['quality', 'D7'], ['role', 'C'], ['progTense']],
+    25: [['role', 'Fm'], ['feel', 'Fm'], ['role', 'Am'], ['quality', 'Fm'], ['role', 'F'], ['progLast', 'C Am F Fm']],
+    26: [['role', 'E7'], ['feel', 'E7'], ['role', 'Am'], ['quality', 'E7'], ['role', 'Am'], ['progLast', 'C Am E7 Am']],
+    27: [['role', 'C7'], ['feel', 'C7'], ['role', 'F'], ['quality', 'C7'], ['role', 'C'], ['progLast', 'C Am C7 F']],
+    28: [['role', 'C'], ['feel', 'F'], ['role', 'G'], ['quality', 'G'], ['role', 'C'], ['progLast', 'C F G C']],
+    29: [['role', 'C'], ['feel', 'G'], ['role', 'Am'], ['role', 'F'], ['quality', 'Am'], ['bright', 'F'], ['progLast', 'C Am F G']],
+    30: [['role', 'C'], ['feel', 'G'], ['role', 'Am'], ['role', 'F'], ['quality', 'Am'], ['bright', 'C'], ['progLast', 'C G Am F']]
+  };
+  LESSONS.forEach(function (ls) {
+    var specs = EAR_PLUS[ls.day] || [];
+    specs.forEach(function (sp) {
+      var qq = makeEar(sp, ls);
+      if (qq) { qq.earGen = true; ls.quiz.push(qq); }
+    });
+    /* 청음 문제를 앞쪽부터 번갈아 배치: 첫 문제부터 귀로 듣고 시작하고, 문제 중반까지 절반 가까이가 청음 */
+    var ears = ls.quiz.filter(function (x) { return !!x.ear; });
+    var rest = ls.quiz.filter(function (x) { return !x.ear; });
+    var mixed = [];
+    while (ears.length || rest.length) {
+      if (ears.length) mixed.push(ears.shift());
+      if (rest.length) mixed.push(rest.shift());
+    }
+    ls.quiz = mixed;
+  });
+
   function byDay(n) {
     for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].day === n) return LESSONS[i];
     return null;
@@ -675,8 +809,11 @@
     return LESSONS.filter(function (l) { return l.stage === stage; });
   }
 
+  /* 레슨별 청음 문항 수 (검증·표시용) */
+  function earCount(l) { return (l.quiz || []).filter(function (x) { return !!x.ear; }).length; }
+
   CP.Lessons = {
     STAGES: STAGES, LIST: LESSONS,
-    byDay: byDay, stageOf: stageOf, stageInfo: stageInfo, lessonsOfStage: lessonsOfStage
+    byDay: byDay, stageOf: stageOf, stageInfo: stageInfo, lessonsOfStage: lessonsOfStage, earCount: earCount
   };
 })();

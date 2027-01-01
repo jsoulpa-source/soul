@@ -84,7 +84,7 @@
   }
   function updatePlayer() {
     var c = curChord(), r = curRhythm(), key = CP.App.labKey();
-    var chips = c.chords.map(function (ch) { var a = Th.analyze(ch, key); return { text: Th.chordName(ch, key), fn: a.fn }; });
+    var chips = c.chords.map(function (ch) { var a = Th.analyze(ch, key); return { text: Th.chordName(ch, key), fn: a.fn + (a.tone ? ' tone-' + a.tone : '') }; });
     chips.push({ text: r.genreName + ' ' + r.bars.length + '마디', fn: 'neutral' });
     CP.App.setPlayer({
       label: '합치기 · ' + c.name + ' + ' + r.name,
@@ -164,7 +164,7 @@
     h += '<div class="combo-box"><select class="sel" id="cb-chord" aria-label="화음 패턴">' + optionTags(chordOptions(), C.chordId) + '</select>';
     h += '<div class="combo-name" style="margin-top:10px">' + UI.esc(c.chords.map(function (ch) { return Th.chordName(ch, key); }).join(' – ')) + '</div>';
     h += '<div class="chipwrap">';
-    c.chords.forEach(function (ch) { var a = Th.analyze(ch, key); h += '<span class="chip sm ' + a.fn + '">' + UI.esc(Th.chordName(ch, key)) + '</span>'; });
+    c.chords.forEach(function (ch) { var a = Th.analyze(ch, key); h += '<span class="chip sm ' + a.fn + (a.tone ? ' tone-' + a.tone : '') + '">' + UI.esc(Th.chordName(ch, key)) + '</span>'; });
     h += '</div><div class="combo-meta">' + CP.App.keyName(key) + ' · 코드 ' + c.chords.length + '개 · ' + c.chords.length + '마디</div></div>';
 
     /* 2. 리듬 패턴 */

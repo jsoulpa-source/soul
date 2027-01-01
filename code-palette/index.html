@@ -1,25 +1,38 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="notebook">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>코드 팔레트 · CHORD PALETTE</title>
-<meta name="description" content="코드 팔레트 — 매일 5분 화성학, 코드 패드 96개 · 유명 진행 15 · 리듬 12장르 · 멜로디 · 작곡까지">
-<meta name="theme-color" content="#0E1525">
+<meta name="description" content="코드 팔레트 — 매일 5분 화성학, 아날로그 작곡 공책 · 코드 패드 96개 · 하루 1곡 명곡 진행 · 청음 문제 · 리듬 12장르 · 멜로디 · 작곡까지">
+<meta name="theme-color" content="#3a2417">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="코드 팔레트">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<script>
+/* 첫 페인트 전에 저장된 테마(공책 / 다크)를 바로 적용해 깜빡임을 막는다 */
+(function () {
+  try {
+    var raw = localStorage.getItem('code-palette-v1');
+    var s = raw ? JSON.parse(raw) : null;
+    var t = s && s.settings && s.settings.theme === 'dark' ? 'dark' : 'notebook';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+<div id="sheet" aria-hidden="true"></div>
 <div id="app" class="app">
   <div id="screen-host" class="screen-host"></div>
 </div>
+<nav id="tabdex" class="tabdex" aria-label="빠른 메뉴 (홈 · 레슨 · 화음 · 리듬 · 합치기 · 기록)"></nav>
 
-<!-- 하단 고정 플레이어 바: 현재 패턴 칩 · 재생/정지(항상 보이는 빨간 정지) · 기능 색 범례 -->
+<!-- 하단 고정 플레이어 바: 현재 패턴 칩 · 재생/정지(항상 보이는 빨간 정지) · 기능 색 9단계 범례 -->
 <div id="player-bar" class="player-bar" role="region" aria-label="플레이어">
   <div class="pb-row">
     <div class="pb-info">
@@ -34,12 +47,16 @@
   <div class="pb-legend" id="pb-legend"></div>
 </div>
 
+<!-- 포스트잇 한 줄 설명 (코드 탭 시 톡) -->
+<div id="postit" class="postit" role="note" aria-live="polite"></div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="modal" aria-hidden="true"><div id="modal-card" class="modal-card" role="dialog" aria-modal="true"></div></div>
 
 <script src="data-theory.js"></script>
 <script src="data-guitar.js"></script>
 <script src="data-rhythm.js"></script>
+<script src="data-songs.js"></script>
 <script src="data-lessons.js"></script>
 <script src="audio-engine.js"></script>
 <script src="midi-export.js"></script>

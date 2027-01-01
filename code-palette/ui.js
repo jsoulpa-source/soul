@@ -56,7 +56,13 @@
     target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
     layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
     pencil: '<path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
-    spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'
+    spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    pen: '<path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13.5 6.5l3 3"/>',
+    postit: '<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/><path d="M8 9h8M8 12.5h5"/>',
+    sound: '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>',
+    flag: '<path d="M6 21V4"/><path d="M6 4h12l-2.5 4L18 12H6"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
   };
 
   function icon(name, size, cls) {
@@ -158,6 +164,27 @@
   function isEmoji(str) {
     return /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{1F1E6}-\u{1F1FF}]/u.test(str);
   }
+
+  /* ---------- 포스트잇 한 줄 설명 (v3) ---------- */
+  var postitTimer = null;
+  function postitShow(text, ms) {
+    if (!text) return;
+    var el = document.getElementById('postit');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'postit'; el.className = 'postit'; el.setAttribute('role', 'note');
+      document.body.appendChild(el);
+    }
+    el.innerHTML = '<span class="pi-tape" aria-hidden="true"></span><span class="pi-txt">' + esc(text) + '</span>';
+    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    clearTimeout(postitTimer);
+    postitTimer = setTimeout(function () { el.classList.remove('on'); }, ms || 2800);
+  }
+  function postitHide() {
+    var el = document.getElementById('postit');
+    if (el) el.classList.remove('on');
+    clearTimeout(postitTimer);
+  }
+  CP.PostIt = { show: postitShow, hide: postitHide };
 
   CP.UI = {
     ICONS: ICONS, icon: icon, $: $, $$: $$, esc: esc, h: h,

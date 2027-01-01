@@ -7,6 +7,10 @@
 
   var ctx = null, master = null, comp = null, reverb = null, revGain = null, noiseBuf = null;
   var voices = [];          /* 활성 음원 목록 — 정지 시 빠르게 페이드아웃 */
+  /* v3 음색: 'ep'(따뜻한 일렉트릭 피아노 · 기본) / 'guitar'(어쿠스틱 기타 플럭 + 가벼운 스트럼) */
+  var timbre = 'ep';
+  function setTimbre(t) { timbre = (t === 'guitar') ? 'guitar' : 'ep'; }
+  function getTimbre() { return timbre; }
 
   function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 
@@ -65,31 +69,78 @@
     voices = [];
   }
 
-  /* ---------- 악기: 전기피아노/패드 한 음 ---------- */
-  function epNote(midi, t, dur, vel, busOnly) {
+  /* ---------- 악기: 따뜻한 일렉트릭 피아노 (Rhodes 계열 EP) 한 음 ----------
+   * 부드러운 사인 캐리어 + 반짝이는 벨 어택(FM 모듈레이터가 빠르게 잦아듬) + 살짝 어긋난 코러스 성분 + 낮은 로우패스. */
+  function epNote(midi, t, dur, vel) {
     var c = ensure(); if (!c) return;
     var f = mtof(midi);
     var g = c.createGain();
-    var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(2600, 900 + f * 2.2); lp.Q.value = 0.4;
-    var o1 = c.createOscillator(); o1.type = 'triangle'; o1.frequency.value = f;
-    var o2 = c.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2.002;
-    var o3 = c.createOscillator(); o3.type = 'sine'; o3.frequency.value = f * 0.999; o3.detune.value = 4;
-    var g1 = c.createGain(); g1.gain.value = 0.42;
-    var g2 = c.createGain(); g2.gain.value = 0.075;
-    var g3 = c.createGain(); g3.gain.value = 0.30;
-    o1.connect(g1); o2.connect(g2); o3.connect(g3);
-    g1.connect(lp); g2.connect(lp); g3.connect(lp);
+    var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(2200, 520 + f * 2.1); lp.Q.value = 0.5;
+    var o1 = c.createOscillator(); o1.type = 'sine'; o1.frequency.value = f;
+    var o2 = c.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 1.0035;   /* 코러스: 살짝 어긋난 쌍둥이 */
+    var o3 = c.createOscillator(); o3.type = 'triangle'; o3.frequency.value = f * 0.998;
+    var o4 = c.createOscillator(); o4.type = 'sine'; o4.frequency.value = f * 2.002;    /* 벨 어택 배음 */
+    /* FM 벨 어택: 모듈레이터 인덱스가 빠르게 잦아들어 '딩—' 대신 '툼—' 따뜻한 어택 */
+    var mod = c.createOscillator(); mod.type = 'sine'; mod.frequency.value = f * 2.0;
+    var modG = c.createGain(); modG.gain.setValueAtTime(f * 1.5, t); modG.gain.exponentialRampToValueAtTime(Math.max(1, f * 0.05), t + 0.16);
+    mod.connect(modG); modG.connect(o1.frequency);
+    var g1 = c.createGain(); g1.gain.value = 0.36;
+    var g2 = c.createGain(); g2.gain.value = 0.20;
+    var g3 = c.createGain(); g3.gain.value = 0.14;
+    var g4 = c.createGain(); g4.gain.setValueAtTime(0.0001, t); g4.gain.linearRampToValueAtTime(0.13, t + 0.006); g4.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+    o1.connect(g1); o2.connect(g2); o3.connect(g3); o4.connect(g4);
+    g1.connect(lp); g2.connect(lp); g3.connect(lp); g4.connect(lp);
     lp.connect(g); g.connect(master);
     if (reverb) g.connect(reverb);
 
     var v = vel == null ? 0.5 : vel;
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(v, t + 0.018);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, v * 0.42), t + Math.min(0.5, dur * 0.6));
-    g.gain.setTargetAtTime(0.0001, t + Math.max(0.08, dur * 0.92), 0.09);
+    g.gain.linearRampToValueAtTime(v, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, v * 0.62), t + Math.min(0.34, Math.max(0.05, dur * 0.4)));
+    g.gain.setTargetAtTime(0.0001, t + Math.max(0.08, dur * 0.9), 0.12);
 
-    [o1, o2, o3].forEach(function (o) { o.start(t); o.stop(t + dur + 0.6); });
-    var voice = { g: g, srcs: [o1, o2, o3], t0: t, t1: t + dur + 0.6 };
+    [o1, o2, o3, o4, mod].forEach(function (o) { o.start(t); o.stop(t + dur + 0.7); });
+    var voice = { g: g, srcs: [o1, o2, o3, o4, mod], t0: t, t1: t + dur + 0.7 };
+    reg(voice);
+    o1.onended = function () { unreg(voice); };
+    return voice;
+  }
+
+  /* ---------- 악기: 어쿠스틱 기타 플럭 한 음 (플럭 필터 감쇠 + 가벼운 스트럼) ---------- */
+  function guitarNote(midi, t, dur, vel) {
+    var c = ensure(); if (!c) return;
+    var f = mtof(midi);
+    var g = c.createGain();
+    /* 플럭 필터: 손가락으로 튕긴 순간만 밝고, 곧 부드럽게 잦아든다 */
+    var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.8;
+    lp.frequency.setValueAtTime(Math.min(5200, 2200 + f * 4), t);
+    lp.frequency.exponentialRampToValueAtTime(Math.min(1400, 520 + f * 1.1), t + 0.24);
+    var o1 = c.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = f;
+    var o2 = c.createOscillator(); o2.type = 'triangle'; o2.frequency.value = f * 2.001;
+    var o3 = c.createOscillator(); o3.type = 'sine'; o3.frequency.value = f * 0.5;     /* 명기 몸통의 낮은 울림 */
+    var g1 = c.createGain(); g1.gain.value = 0.30;
+    var g2 = c.createGain(); g2.gain.value = 0.16;
+    var g3 = c.createGain(); g3.gain.value = 0.08;
+    o1.connect(g1); o2.connect(g2); o3.connect(g3);
+    g1.connect(lp); g2.connect(lp); g3.connect(lp);
+    lp.connect(g); g.connect(master);
+    if (reverb) g.connect(reverb);
+    /* 손톱·피크가 현을 스치는 짧은 노이즈 어택 */
+    var pick = c.createBufferSource(); pick.buffer = noiseBuf;
+    var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = Math.min(4200, 1800 + f * 2.2); bp.Q.value = 1.1;
+    var pg = c.createGain();
+    pg.gain.setValueAtTime(0.0001, t); pg.gain.linearRampToValueAtTime(0.16, t + 0.003); pg.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
+    pick.connect(bp); bp.connect(pg); pg.connect(g);
+
+    var v = vel == null ? 0.5 : vel;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, v * 0.5), t + Math.min(0.28, Math.max(0.05, dur * 0.35)));
+    g.gain.setTargetAtTime(0.0001, t + Math.max(0.1, dur * 0.85), 0.09);
+
+    o1.start(t); o2.start(t); o3.start(t); pick.start(t); pick.stop(t + 0.05);
+    o1.stop(t + dur + 0.5); o2.stop(t + dur + 0.5); o3.stop(t + dur + 0.5);
+    var voice = { g: g, srcs: [o1, o2, o3, pick], t0: t, t1: t + dur + 0.5 };
     reg(voice);
     o1.onended = function () { unreg(voice); };
     return voice;
@@ -223,14 +274,27 @@
     var beats = chord.beats || 4;
     var dur = beats * beatDur;
     var style = chord.style || 'block';
-    if (style === 'block') {
-      var n = chord.notes.length;
-      var vel = n >= 4 ? 0.36 : 0.46;
-      chord.notes.forEach(function (m) { epNote(m, t, dur * 0.97, vel); });
+    if (timbre === 'guitar') {
+      if (style === 'block') {
+        /* 가벼운 스트럼: 낮은 현부터 22ms씩 살짝 굴려 준다 */
+        var n = chord.notes.length;
+        var vg = n >= 4 ? 0.42 : 0.52;
+        chord.notes.forEach(function (m, i) { guitarNote(m, t + i * 0.022, dur * 0.95, vg); });
+      } else {
+        var seqG = arpNotes(chord.notes, style, beats);
+        var stepG = dur / seqG.length;
+        seqG.forEach(function (m, i) { guitarNote(m, t + i * stepG, stepG * 1.6, 0.48); });
+      }
     } else {
-      var seq = arpNotes(chord.notes, style, beats);
-      var step = dur / seq.length;
-      seq.forEach(function (m, i) { epNote(m, t + i * step, step * 1.8, 0.42); });
+      if (style === 'block') {
+        var n2 = chord.notes.length;
+        var vel = n2 >= 4 ? 0.38 : 0.46;
+        chord.notes.forEach(function (m) { epNote(m, t, dur * 0.97, vel); });
+      } else {
+        var seq = arpNotes(chord.notes, style, beats);
+        var step = dur / seq.length;
+        seq.forEach(function (m, i) { epNote(m, t + i * step, step * 1.8, 0.42); });
+      }
     }
     if (chord.bass != null) bassNote(chord.bass, t, dur * 0.92, 0.4);
   }
@@ -448,7 +512,8 @@
     ctx: function () { return ctx; },
     now: function () { return ctx ? ctx.currentTime : 0; },
     Transport: Transport,
-    epNote: epNote, bassNote: bassNote, leadNote: leadNote,
+    epNote: epNote, guitarNote: guitarNote, bassNote: bassNote, leadNote: leadNote,
+    setTimbre: setTimbre, getTimbre: getTimbre,
     kick: kick, snare: snare, hat: hat, rim: rim, click: click,
     previewChord: previewChord, previewDrums: previewDrums, playBuffer: playBuffer,
     stopAll: function () { Transport.stop(); stopAllVoices(); },
