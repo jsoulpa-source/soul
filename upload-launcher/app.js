@@ -48,21 +48,24 @@
     viewStats: $('viewStats'),
     viewAi: $('viewAi'),
 
-    /* 🤖 AI 추천 탭 */
+    /* 🤖 AI 추천 탭 (v8 깔끔 개편) */
     aiDate: $('aiDate'),
-    aiUpdated: $('aiUpdated'),
-    aiSub: $('aiSub'),
+    aiCounts: $('aiCounts'),
     aiError: $('aiError'),
     aiRetryBtn: $('aiRetryBtn'),
-    aiTodaySub: $('aiTodaySub'),
     aiTodayList: $('aiTodayList'),
-    aiTrendSub: $('aiTrendSub'),
+    aiRange: $('aiRange'),
     aiChart: $('aiChart'),
     aiLegend: $('aiLegend'),
-    aiTimeline: $('aiTimeline'),
+    aiPrioSummary: $('aiPrioSummary'),
     aiPrio: $('aiPrio'),
+    aiStorySummary: $('aiStorySummary'),
+    aiTimeline: $('aiTimeline'),
+    aiStoryMore: $('aiStoryMore'),
+    aiStoryMoreSummary: $('aiStoryMoreSummary'),
+    aiTimelineMore: $('aiTimelineMore'),
     aiComp: $('aiComp'),
-    aiNote: $('aiNote'),
+    aiInfo: $('aiInfo'),
 
     /* 첫 화면 · 오늘 블로그 초안 섹션 */
     blogSection: $('blogSection'),
@@ -918,7 +921,8 @@
   }, '블로그 제목+본문', '아직 복사할 초안이 없어요.');
 
 
-  /* ── 🤖 AI 추천 탭 (v7 · ai-tracking.json) ─────────── */
+  /* ── 🤖 AI 추천 탭 (v8 · 깔끔 개편 · ai-tracking.json) ───────────
+     첫 화면에는 날짜·상태 숫자·5줄 목록·추이만. 자세한 내용은 행/접기 안에. */
   var AI_LABEL = { exposed: '노출', partial: '일부 노출', hidden: '미표시', unknown: '미확인' };
   var AI_CELLMARK = { exposed: '●', partial: '◐', hidden: '·', unknown: '?' };
 
@@ -926,29 +930,100 @@
     return k === 'exposed' ? 'is-exposed' : k === 'partial' ? 'is-partial' : k === 'hidden' ? 'is-hidden' : 'is-unknown';
   }
 
+  function aiStatusKey(k) {
+    return (k === 'exposed' || k === 'partial' || k === 'hidden') ? k : 'unknown';
+  }
+
+  /* 헤더 날짜 — 1/1 금 */
+  function aiDateLabel(t) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(t.date || ''));
+    if (m) {
+      var dt = new Date(+m[1], +m[2] - 1, +m[3]);
+      var wd = ['일', '월', '화', '수', '목', '금', '토'][dt.getDay()];
+      return (+m[2]) + '/' + (+m[3]) + ' ' + wd;
+    }
+    return (t.today && t.today.label) || formatToday();
+  }
+
+  function aiShortDate(ymd) {
+    return String(ymd || '').slice(5, 7).replace(/^0/, '') + '/' + String(ymd || '').slice(8, 10).replace(/^0/, '');
+  }
+
+  /* 헤더 한 줄 요약 — 노출 0 · 미표시 3 · 미확인 2 */
+  function renderAiCounts(items) {
+    var c = { exposed: 0, partial: 0, hidden: 0, unknown: 0 };
+    items.forEach(function (it) { c[aiStatusKey(it.status)]++; });
+    var rows = [['exposed', '노출', c.exposed]];
+    if (c.partial) rows.push(['partial', '일부', c.partial]);
+    if (c.hidden) rows.push(['hidden', '미표시', c.hidden]);
+    if (c.unknown) rows.push(['unknown', '미확인', c.unknown]);
+    els.aiCounts.innerHTML = rows.map(function (r) {
+      return '<span class="ai-cnt ' + aiStatusClass(r[0]) + '">' + r[1] + ' <b>' + r[2] + '</b></span>';
+    }).join('<span class="ai-cnt-sep" aria-hidden="true">·</span>');
+  }
+
+  /* 목록 한 줄 메모 — 데이터 구조에서 짧게 뽑는다 */
+  function aiMemo(it) {
+    var k = aiStatusKey(it.status);
+    var comp = (it.competitors || []).length;
+    var badge = String(it.badge || '');
+    if (it.reference_only) return '로그인 제외 · 비로그인 재측정';
+    if (k === 'unknown') {
+      if (/로그인/.test(badge)) return '로그인 필요';
+      if (/불가/.test(badge)) return '직접 질의 불가';
+      return '';
+    }
+    if (k === 'exposed' || k === 'partial') {
+      return comp > 0 ? ('연호 노출 · 경쟁 ' + comp + '곳') : '연호 스튜디오 노출';
+    }
+    if (comp > 0) return '다른 학원 ' + comp + '곳 노출';
+    return badge.replace(/^(미표시|미확인|일부 노출|노출)\s*·?\s*/, '').trim();
+  }
+
   function renderAiToday(t) {
     var items = (t && t.today && t.today.items) || [];
-    var html = items.map(function (it) {
-      var k = it.status || 'unknown';
+    renderAiCounts(items);
+    if (!items.length) {
+      els.aiTodayList.innerHTML = '<p class="ai-empty">오늘 확인된 기록이 없어요.</p>';
+      return;
+    }
+    els.aiTodayList.innerHTML = items.map(function (it) {
+      var k = aiStatusKey(it.status);
+      var memo = aiMemo(it);
       var comp = (it.competitors || []).map(function (c) { return '<span class="ai-chip is-comp">' + esc(c) + '</span>'; }).join('');
-      return '<article class="ai-item ' + aiStatusClass(k) + '" data-ai="' + esc(it.key || '') + '">' +
-        '<div class="ai-item-top"><span class="ai-item-emoji" aria-hidden="true">' + esc(it.emoji || '🤖') + '</span>' +
-        '<span class="ai-item-name">' + esc(it.name || '') + '</span>' +
-        '<span class="ai-badge ' + aiStatusClass(k) + '">' + esc(it.badge || AI_LABEL[k] || k) + '</span></div>' +
-        '<p class="ai-detail">' + esc(it.detail || '') + '</p>' +
-        (comp ? '<div class="ai-meta"><span class="ai-chip">언급 경쟁사</span>' + comp + '</div>' : '') +
-        '<p class="ai-how">' + esc(it.how || '') + (it.signal ? ' · ' + esc(it.signal) : '') + '</p>' +
-        '</article>';
+      var detail = it.detail || '';
+      var how = it.how || '';
+      var signal = it.signal || '';
+      return '<details class="ai-row ' + aiStatusClass(k) + '" data-ai="' + esc(it.key || '') + '">' +
+        '<summary class="ai-row-sum">' +
+          '<span class="ai-row-emoji" aria-hidden="true">' + esc(it.emoji || '🤖') + '</span>' +
+          '<span class="ai-row-main">' +
+            '<span class="ai-row-name">' + esc(it.name || '') + '</span>' +
+            (memo ? '<span class="ai-row-memo">' + esc(memo) + '</span>' : '') +
+          '</span>' +
+          '<span class="ai-badge ' + aiStatusClass(k) + '">' + esc(AI_LABEL[k] || k) + '</span>' +
+          '<span class="ai-row-chev" aria-hidden="true">▾</span>' +
+        '</summary>' +
+        '<div class="ai-row-body">' +
+          (detail ? '<p class="ai-detail">' + esc(detail) + '</p>' : '') +
+          (comp ? '<div class="ai-meta"><span class="ai-chip">언급 경쟁사</span>' + comp + '</div>' : '') +
+          ((how || signal) ? '<p class="ai-how">' + esc(how) + (how && signal ? ' · ' : '') + esc(signal) + '</p>' : '') +
+        '</div>' +
+      '</details>';
     }).join('');
-    els.aiTodayList.innerHTML = html || '<p class="ai-detail">오늘 확인된 기록이 없어요.</p>';
-    els.aiTodaySub.textContent = (t.today && t.today.query) ? t.today.query : '';
   }
 
   function renderAiChart(t) {
     var dates = (t.history && t.history.dates) || [];
     var series = (t.history && t.history.series) || [];
-    if (!dates.length || !series.length) { els.aiChart.innerHTML = '<p class="ai-detail">추이 데이터가 없어요.</p>'; return; }
+    if (!dates.length || !series.length) {
+      els.aiRange.textContent = '';
+      els.aiChart.innerHTML = '<p class="ai-empty">추이 데이터가 없어요.</p>';
+      els.aiLegend.innerHTML = '';
+      return;
+    }
     var todayKey = t.date || dates[dates.length - 1];
+    els.aiRange.textContent = aiShortDate(dates[0]) + ' ~ ' + aiShortDate(dates[dates.length - 1]);
     var head = '<div class="ai-colhead ai-rowhead">날짜</div>' + dates.map(function (d) {
       var day = d.slice(8, 10).replace(/^0/, '');
       return '<div class="ai-colhead' + (d === todayKey ? ' is-today' : '') + '">' + esc(day) + '</div>';
@@ -960,57 +1035,86 @@
         var label = sr.name + ' · ' + (+d.slice(5, 7)) + '월 ' + (+d.slice(8, 10)) + '일 · ' + (AI_LABEL[k] || k);
         return '<span class="ai-cell ' + aiStatusClass(k) + (d === todayKey ? ' is-today' : '') + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + AI_CELLMARK[k] + '</span>';
       }).join('');
-      return '<div class="ai-rown"><span class="ai-row-emoji" aria-hidden="true">' + esc(sr.emoji || '') + '</span>' + esc(sr.name) + '</div>' + cells;
+      var shortName = String(sr.name || '').replace(/\s*개요$/, '');
+      return '<div class="ai-rown" title="' + esc(sr.name || '') + '"><span class="ai-row-emoji" aria-hidden="true">' + esc(sr.emoji || '') + '</span>' + esc(shortName) + '</div>' + cells;
     }).join('');
-    els.aiChart.innerHTML = '<div class="ai-grid">' + head + rows + '</div>';
+    els.aiChart.innerHTML = '<div class="ai-grid" style="--ai-days:' + dates.length + '">' + head + rows + '</div>';
     els.aiLegend.innerHTML =
-      '<span class="ai-legend-item"><i class="ai-cell is-exposed">●</i>노출</span>' +
-      '<span class="ai-legend-item"><i class="ai-cell is-partial">◐</i>일부 노출</span>' +
-      '<span class="ai-legend-item"><i class="ai-cell is-hidden">·</i>미표시</span>' +
-      '<span class="ai-legend-item"><i class="ai-cell is-unknown">?</i>미확인</span>' +
-      '<span class="ai-legend-note">' + esc((t.history && t.history.note) || '') + '</span>';
+      '<span class="ai-lg"><i class="ai-lg-m is-exposed">●</i>노출</span>' +
+      '<span class="ai-lg-sep" aria-hidden="true">·</span>' +
+      '<span class="ai-lg"><i class="ai-lg-m is-partial">◐</i>일부</span>' +
+      '<span class="ai-lg-sep" aria-hidden="true">·</span>' +
+      '<span class="ai-lg"><i class="ai-lg-m is-hidden">·</i>미표시</span>' +
+      '<span class="ai-lg-sep" aria-hidden="true">·</span>' +
+      '<span class="ai-lg"><i class="ai-lg-m is-unknown">?</i>미확인</span>';
+  }
+
+  function aiTimelineItem(ev) {
+    var isInfer = ev.type === 'infer';
+    var kindLabel = ev.kind === 'exposed' ? '노출' : ev.kind === 'lost' ? '이탈' : ev.kind === 'returned' ? '재등장' : '분석';
+    return '<li class="ai-tl ' + (isInfer ? 'is-infer' : 'is-fact') + '">' +
+      '<div class="ai-tl-top"><span class="ai-tl-date">' + esc(ev.date || '') + '</span>' +
+      '<span class="ai-tl-kind k-' + esc(ev.kind || 'analysis') + '">' + esc(kindLabel) + '</span>' +
+      '<span class="ai-tl-type ' + (isInfer ? 'is-infer' : 'is-fact') + '">' + (isInfer ? '추정' : '사실') + '</span></div>' +
+      '<h3 class="ai-tl-title">' + esc(ev.title || '') + '</h3>' +
+      '<p class="ai-tl-body">' + esc(ev.body || '') + '</p></li>';
   }
 
   function renderAiTimeline(t) {
     var tl = t.timeline || [];
-    els.aiTimeline.innerHTML = tl.map(function (ev) {
-      var isInfer = ev.type === 'infer';
-      var kindLabel = ev.kind === 'exposed' ? '노출' : ev.kind === 'lost' ? '이탈' : ev.kind === 'returned' ? '재등장' : '분석';
-      return '<li class="ai-tl ' + (isInfer ? 'is-infer' : 'is-fact') + '">' +
-        '<div class="ai-tl-top"><span class="ai-tl-date">' + esc(ev.date || '') + '</span>' +
-        '<span class="ai-tl-kind k-' + esc(ev.kind || 'analysis') + '">' + esc(kindLabel) + '</span>' +
-        '<span class="ai-tl-type ' + (isInfer ? 'is-infer' : 'is-fact') + '">' + (isInfer ? '추정' : '사실') + '</span></div>' +
-        '<h3 class="ai-tl-title">' + esc(ev.title || '') + '</h3>' +
-        '<p class="ai-tl-body">' + esc(ev.body || '') + '</p></li>';
-    }).join('');
+    var recentN = Math.min(5, tl.length);
+    var recent = tl.slice(tl.length - recentN);
+    var older = tl.slice(0, tl.length - recentN);
+    els.aiTimeline.innerHTML = recent.map(aiTimelineItem).join('') || '<li class="ai-empty">기록이 없어요.</li>';
+    els.aiStorySummary.textContent = '주요 변동 이력 (최근 ' + recentN + '건)';
+    if (older.length) {
+      els.aiStoryMore.hidden = false;
+      els.aiStoryMoreSummary.textContent = '이전 기록 더 보기 (' + older.length + '건)';
+      els.aiTimelineMore.innerHTML = older.map(aiTimelineItem).join('');
+    } else {
+      els.aiStoryMore.hidden = true;
+      els.aiStoryMore.open = false;
+      els.aiTimelineMore.innerHTML = '';
+    }
   }
 
   function renderAiPrio(t) {
     var pr = t.priorities || [];
+    els.aiPrioSummary.textContent = '우선 할 일 (' + pr.length + ')';
     els.aiPrio.innerHTML = pr.map(function (p) {
       return '<li><span class="ai-prio-n" aria-hidden="true">' + esc(String(p.n || '')) + '</span>' +
         '<div><div class="ai-prio-t">' + esc(p.title || '') + '</div><div class="ai-prio-b">' + esc(p.body || '') + '</div></div></li>';
-    }).join('');
+    }).join('') || '<li class="ai-empty">정리된 우선 할 일이 없어요.</li>';
+  }
+
+  function renderAiInfo(t) {
     var c = t.competitors || {};
     var today = (c.today || []).map(function (x) { return '<span class="ai-chip is-comp">' + esc(x) + '</span>'; }).join('');
     var watch = (c.watch || []).map(function (w) { return '<li><b>' + esc(w.name || '') + '</b> — ' + esc(w.note || '') + '</li>'; }).join('');
-    els.aiComp.innerHTML = '<p class="ai-comp-h">경쟁사 체크 (오늘 등장 · 변동)</p>' +
-      '<div class="ai-comp-list">' + today + '</div>' +
-      (watch ? '<ul class="ai-watch">' + watch + '</ul>' : '');
-    els.aiNote.textContent = t.note || '';
+    els.aiComp.innerHTML =
+      (today ? '<p class="ai-comp-h">경쟁사 체크 (오늘 등장)</p><div class="ai-comp-list">' + today + '</div>' : '') +
+      (watch ? '<p class="ai-comp-h">주요 경쟁사 변동</p><ul class="ai-watch">' + watch + '</ul>' : '');
+
+    var rows = [];
+    var stamp = formatStamp(t.updated_at);
+    if (stamp) rows.push(['측정 시각', stamp]);
+    if (t.today && t.today.query) rows.push(['질문', t.today.query]);
+    if (t.today && t.today.summary) rows.push(['오늘 요약', t.today.summary]);
+    if (t.history && t.history.note) rows.push(['기록 원칙', t.history.note]);
+    if (t.note) rows.push(['안내', t.note]);
+    els.aiInfo.innerHTML = rows.map(function (r) {
+      return '<div class="ai-kv-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join('');
   }
 
   function renderAi(t) {
     if (!t || !t.today) return;
-    els.aiDate.textContent = (t.today && t.today.label) ? t.today.label : formatToday();
-    var stamp = formatStamp(t.updated_at);
-    els.aiUpdated.textContent = stamp ? ('기준 ' + stamp + ' · ' + ((t.today && t.today.summary) || '')) : ((t.today && t.today.summary) || '');
-    els.aiSub.textContent = ((t.series || []).map(function (s) { return s.name; }).join(' · ')) || 'AI 추천 현황';
-    els.aiTrendSub.textContent = (t.history && t.history.rangeLabel) ? t.history.rangeLabel : '12/19 ~ 12/31 · 실제 확인 기록만 (회색 점선 = 미확인)';
+    els.aiDate.textContent = aiDateLabel(t);
     renderAiToday(t);
     renderAiChart(t);
     renderAiTimeline(t);
     renderAiPrio(t);
+    renderAiInfo(t);
     els.aiError.hidden = true;
     state.tracking = t;
   }

@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261229-orig">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261229-orig">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261229-orig">
-  <link rel="stylesheet" href="styles.css?v=20261231-ai">
+  <link rel="stylesheet" href="styles.css?v=20270101-ai2">
 </head>
 <body>
   <div class="app">
@@ -267,13 +267,11 @@
 
     <!-- ══════════ 탭 3 · AI 추천 ══════════ -->
     <div class="tab-panel" id="viewAi" role="tabpanel" aria-labelledby="tabAi" hidden>
-      <section class="today ai-head" aria-label="AI 추천 기준">
+      <section class="today ai-head" aria-label="AI 추천 오늘 요약">
         <div class="today-top">
           <span class="today-date" id="aiDate">오늘</span>
-          <span class="today-tag">AI 추천</span>
         </div>
-        <div class="ai-updated" id="aiUpdated">기준 불러오는 중…</div>
-        <div class="today-foot"><span class="pulse-dot" aria-hidden="true"></span><span id="aiSub">ChatGPT · Gemini · Claude · Brave AI · Google AI 개요</span></div>
+        <div class="ai-counts" id="aiCounts">불러오는 중…</div>
       </section>
 
       <div class="error" id="aiError" role="alert" hidden>
@@ -281,53 +279,48 @@
         <button type="button" id="aiRetryBtn">다시 시도</button>
       </div>
 
-      <section class="card" id="aiTodayCard" aria-labelledby="aiTodayHeading">
-        <div class="sec-head">
-          <span class="step" aria-hidden="true">1</span>
-          <div class="sec-title">
-            <h2 id="aiTodayHeading">오늘의 AI별 추천 현황</h2>
-            <p class="sec-sub" id="aiTodaySub">불러오는 중…</p>
-          </div>
+      <section class="card ai-today" aria-labelledby="aiTodayHeading">
+        <div class="ai-sec-head">
+          <h2 id="aiTodayHeading">오늘 결과</h2>
+          <span class="ai-sec-hint">행을 누르면 자세히</span>
         </div>
         <div class="ai-list" id="aiTodayList"></div>
       </section>
 
-      <section class="card" id="aiTrendCard" aria-labelledby="aiTrendHeading">
-        <div class="sec-head">
-          <span class="step" aria-hidden="true">2</span>
-          <div class="sec-title">
-            <h2 id="aiTrendHeading">일자별 노출 추이</h2>
-            <p class="sec-sub" id="aiTrendSub">12/19 ~ 12/31 · 실제 확인 기록만 (회색 점선 = 미확인)</p>
-          </div>
+      <section class="card ai-trend" aria-labelledby="aiTrendHeading">
+        <div class="ai-sec-head">
+          <h2 id="aiTrendHeading">일자별 추이</h2>
+          <span class="ai-range" id="aiRange"></span>
         </div>
         <div class="ai-chart" id="aiChart" role="img" aria-label="AI별 일자별 노출 추이"></div>
         <div class="ai-legend" id="aiLegend"></div>
       </section>
 
-      <section class="card" id="aiStoryCard" aria-labelledby="aiStoryHeading">
-        <div class="sec-head">
-          <span class="step" aria-hidden="true">3</span>
-          <div class="sec-title">
-            <h2 id="aiStoryHeading">노출 · 이탈 · 재등장 분석</h2>
-            <p class="sec-sub">사실과 추정을 구분해 정리했어요</p>
-          </div>
+      <details class="card ai-fold" id="aiPrioCard">
+        <summary><span class="ai-fold-arrow" aria-hidden="true">▸</span><span class="ai-fold-t" id="aiPrioSummary">우선 할 일</span></summary>
+        <div class="ai-fold-body">
+          <ol class="ai-prio" id="aiPrio"></ol>
         </div>
-        <ol class="ai-timeline" id="aiTimeline"></ol>
-      </section>
+      </details>
 
-      <section class="card" id="aiPrioCard" aria-labelledby="aiPrioHeading">
-        <div class="sec-head">
-          <span class="step" aria-hidden="true">4</span>
-          <div class="sec-title">
-            <h2 id="aiPrioHeading">오늘의 대응 우선순위</h2>
-            <p class="sec-sub">경쟁사 체크 요약 포함</p>
-          </div>
+      <details class="card ai-fold" id="aiStoryCard">
+        <summary><span class="ai-fold-arrow" aria-hidden="true">▸</span><span class="ai-fold-t" id="aiStorySummary">주요 변동 이력</span></summary>
+        <div class="ai-fold-body">
+          <ol class="ai-timeline" id="aiTimeline"></ol>
+          <details class="ai-more" id="aiStoryMore" hidden>
+            <summary id="aiStoryMoreSummary">이전 기록 더 보기</summary>
+            <ol class="ai-timeline ai-timeline-old" id="aiTimelineMore"></ol>
+          </details>
         </div>
-        <ol class="ai-prio" id="aiPrio"></ol>
-        <div class="ai-comp" id="aiComp"></div>
-      </section>
+      </details>
 
-      <p class="stats-note" id="aiNote"></p>
+      <details class="card ai-fold" id="aiInfoCard">
+        <summary><span class="ai-fold-arrow" aria-hidden="true">▸</span><span class="ai-fold-t">경쟁사 · 측정 기준</span></summary>
+        <div class="ai-fold-body">
+          <div class="ai-comp" id="aiComp"></div>
+          <dl class="ai-kv" id="aiInfo"></dl>
+        </div>
+      </details>
     </div>
 
     <footer class="foot">
@@ -343,6 +336,6 @@
     <div class="noscript">이 페이지는 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요.</div>
   </noscript>
 
-  <script src="app.js?v=20261231-ai" defer></script>
+  <script src="app.js?v=20270101-ai2" defer></script>
 </body>
 </html>

@@ -170,10 +170,11 @@ v3 에서 `📝 블로그` 탭으로 추가했던 블로그 초안을 **v6 에�
 - 초안 파일이 없는 날(예: 일요일·평일 오전 7시 전)에는 `blog.draft` 를 건드리지 않는다(이미 최신 초안이 있으면 그대로 보인다).
 
 
-## [🤖 AI 추천] 탭 (v7 · 2026-12-31)
+## [🤖 AI 추천] 탭 (v8 깔끔 개편 · 2027-01-01)
 
 - 상단 탭: `📤 오늘 업로드` / `📊 채널 성과` / `🤖 AI 추천` 3개. `#ai` 해시로 바로 열 수 있다.
+- **v8 화면 (v7 → v8)**: 첫 화면은 ① 날짜(`1/1 금`) + 상태 숫자 한 줄(`노출 0 · 미표시 3 · 미확인 2`) ② 오늘 결과 5줄 목록(이모지·이름 + 한 줄 메모 + 상태 배지, 행을 누르면 detail·경쟁사·how 펼침) ③ 일자별 추이 히트맵(범례 `● 노출 · ◐ 일부 · · 미표시 · ? 미확인` 한 줄)만. 우선 할 일·주요 변동 이력(최근 5건)·경쟁사·측정 기준은 `▸` 접기(`<details>`) 안에 있다. 데이터(`ai-tracking.json`) 구조와 스케줄 호환은 그대로다.
 - 데이터: `upload-launcher/ai-tracking.json` 하나만 읽는다(서비스워커 `DATA_CACHE`에서 `data.json`과 함께 **네트워크 우선**). `data.json` 은 건드리지 않는다.
 - 필드: `today.items[]`(key·name·emoji·status·badge·detail·competitors·how·signal) / `history.dates[]`·`history.series[]`(points: `exposed|partial|hidden|unknown`) / `timeline[]`(date·kind·type `fact|infer`·title·body) / `priorities[]` / `competitors{today[],watch[]}` / `note`.
 - 상태 4종: `exposed` 노출 · `partial` 일부 노출 · `hidden` 미표시 · `unknown` 미확인(기록 없음/직접 질의 불가). 기록이 없는 날은 추측해서 채우지 않는다.
-- 매일 아침 AI 픽 점검 뒤 `ai-tracking.json` 의 `date`·`today`·`history`(오늘 칸 추가)·`timeline`·`priorities` 만 갱신하면 된다. 화면 스크립트를 바꿀 때만 `sw.js` `VERSION`(현재 `yh-upload-launcher-v7`)을 올린다.
+- 매일 아침 AI 픽 점검 뒤 `ai-tracking.json` 의 `date`·`today`·`history`(오늘 칸 추가)·`timeline`·`priorities` 만 갱신하면 된다. 화면 스크립트를 바꿀 때만 `sw.js` `VERSION`(현재 `yh-upload-launcher-v8`)을 올린다.
