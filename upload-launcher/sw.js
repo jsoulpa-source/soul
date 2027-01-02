@@ -2,15 +2,15 @@
    - 셸(index/css/js/icons/manifest)은 캐시 우선, 없으면 네트워크
    - data.json·ai-tracking.json 은 항상 네트워크 우선(매일 새벽 4:20·블로그 초안 동기화·AI 추천 일일 갱신 반영) + 실패 시 캐시 폴백 */
 
-var VERSION = 'yh-upload-launcher-v8';   /* v8 — [🤖 AI 추천] 탭 초심플 개편(5줄 목록 · 접기 섹션 · 히트맵) */
+var VERSION = 'yh-upload-launcher-v9';   /* v9 — 📌 고정 댓글 (확정) 카드(유튜브·인스타 원터치 복사) 추가 */
 var SHELL_CACHE = VERSION + '-shell';
 var DATA_CACHE = VERSION + '-data';
 
 var SHELL_FILES = [
   './',
   './index.html',
-  './styles.css?v=20270101-ai2',
-  './app.js?v=20270101-ai2',
+  './styles.css?v=20270102-pin1',
+  './app.js?v=20270102-pin1',
   './assets/thumb_ep07.png',
   './manifest.webmanifest?v=20261229-orig',
   './icons/icon-192.png?v=20261229-orig',

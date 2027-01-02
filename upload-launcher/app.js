@@ -20,6 +20,16 @@
     copyDaangnText: $('copyDaangnText'),
     pvNaver: $('pvNaver'),
     pvDaangn: $('pvDaangn'),
+
+    /* 📌 고정 댓글 (확정) — 유튜브·인스타 원터치 복사 */
+    pinSection: $('pinSection'),
+    pinTabYt: $('pinTabYt'),
+    pinTabIg: $('pinTabIg'),
+    pinPanel: $('pinPanel'),
+    pinLabel: $('pinLabel'),
+    pinText: $('pinText'),
+    pinCopy: $('pinCopy'),
+    pinCopyText: $('pinCopyText'),
     dlStory: $('dlStory'),
     dlStoryText: $('dlStoryText'),
     dlFull: $('dlFull'),
@@ -255,6 +265,115 @@
 
   bindCopyButton(els.copyNaver, els.copyNaverText, 'naver_clip', '네이버 클립용 멘트');
   bindCopyButton(els.copyDaangn, els.copyDaangnText, 'daangn_story', '당근 스토리용 멘트');
+
+  /* ── 📌 고정 댓글 (확정 · 정현호 님 최종 확정 문구) ──
+     유튜브·인스타에 붙여 넣는 고정 댓글 2종을 한 번에 복사한다.
+     문구는 data.json 과 무관하게 여기 고정돼 있다. */
+  var PIN_TEXTS = {
+    youtube: [
+      '🎤 무료 보이스 과학 분석 이벤트',
+      '',
+      '영상이 도움 되셨다면 구독 · 좋아요 · 댓글 남겨 주세요!',
+      '평소 궁금했던 내 목소리, 하루에 1명씩 추첨해 연호 스튜디오가 과학적으로 분석해 드립니다.',
+      '',
+      '■ 참여 방법',
+      '1. 유튜브 구독 · 좋아요 · 댓글 남기기',
+      '2. 인스타그램(@yeonhostudio) 팔로우 후 DM으로 보내기',
+      '   → https://www.instagram.com/yeonhostudio/',
+      '3. 반주(MR) 없는 생목 10~15초 음성(또는 영상) + 평소 고민 한 줄 + [익명 영상 활용 동의] 메시지 전송',
+      '',
+      '※ 저작권·분석 오차 방지를 위해 반주 없는 생목 파일만 접수합니다.',
+      '※ 이름·얼굴 없이 익명으로만 사용되며, 원치 않으시면 영상으로 제작하지 않습니다.',
+      '',
+      '연호 스튜디오 (서울 마포구 연남동) · 보컬 지도·연구 경력 20년 이상',
+      '등록특허 제10-2519216호 · 특허 출원 제10-2026-0263892호',
+      'www.yeonhostudio.com'
+    ].join('\n'),
+    instagram: [
+      '🎤 무료 보이스 과학 분석 이벤트',
+      '',
+      '영상이 도움 되셨다면 저장 · 좋아요 · 댓글 남겨 주세요!',
+      '평소 궁금했던 내 목소리, 하루에 1명씩 추첨해 연호 스튜디오가 과학적으로 분석해 드립니다.',
+      '',
+      '■ 참여 방법',
+      '1. 팔로우 후 @yeonhostudio DM으로 보내기',
+      '2. 반주(MR) 없는 생목 10~15초 음성(또는 영상) + 평소 고민 한 줄 + [익명 영상 활용 동의] 메시지 전송',
+      '',
+      '※ 저작권·분석 오차 방지를 위해 반주 없는 생목 파일만 접수합니다.',
+      '※ 이름·얼굴 없이 익명으로만 사용되며, 원치 않으시면 영상으로 제작하지 않습니다.',
+      '',
+      '연호 스튜디오 (서울 마포구 연남동) · 보컬 지도·연구 경력 20년 이상',
+      '등록특허 제10-2519216호 · 특허 출원 제10-2026-0263892호',
+      'www.yeonhostudio.com'
+    ].join('\n')
+  };
+  var PIN_META = {
+    youtube: { tab: 'pinTabYt', label: '유튜브', button: '유튜브 고정 댓글 복사' },
+    instagram: { tab: 'pinTabIg', label: '인스타', button: '인스타 고정 댓글 복사' }
+  };
+  var PIN_KEYS = ['youtube', 'instagram'];
+  var pinState = { key: 'youtube' };
+  var pinCopyTimer = null;
+
+  function renderPin() {
+    var key = pinState.key;
+    var meta = PIN_META[key];
+    PIN_KEYS.forEach(function (k) {
+      var on = k === key;
+      var btn = els[PIN_META[k].tab];
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+    });
+    els.pinPanel.setAttribute('aria-labelledby', meta.tab);
+    els.pinLabel.textContent = meta.label + ' 고정 댓글';
+    els.pinText.textContent = PIN_TEXTS[key];
+    if (pinCopyTimer) return; /* 복사 완료 표시 중에는 버튼 문구를 그대로 둔다 */
+    els.pinCopyText.textContent = meta.button;
+  }
+
+  function setPin(key) {
+    if (!PIN_TEXTS[key]) return;
+    pinState.key = key;
+    if (pinCopyTimer) { clearTimeout(pinCopyTimer); pinCopyTimer = null; }
+    els.pinCopy.classList.remove('is-copied');
+    renderPin();
+  }
+
+  els.pinTabYt.addEventListener('click', function () { setPin('youtube'); });
+  els.pinTabIg.addEventListener('click', function () { setPin('instagram'); });
+  PIN_KEYS.forEach(function (k) {
+    els[PIN_META[k].tab].addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var next = k === 'youtube' ? 'instagram' : 'youtube';
+      setPin(next);
+      els[PIN_META[next].tab].focus();
+    });
+  });
+
+  els.pinCopy.addEventListener('click', function () {
+    var key = pinState.key;
+    var meta = PIN_META[key];
+    copyText(PIN_TEXTS[key] || '').then(function (ok) {
+      if (!ok) {
+        showToast('복사에 실패했어요. 댓글 내용을 길게 눌러 복사해 주세요.', true);
+        return;
+      }
+      els.pinCopy.classList.add('is-copied');
+      els.pinCopyText.textContent = '복사 완료!';
+      showToast('📋 ' + meta.label + ' 고정 댓글 복사 완료!');
+      vibrate(25);
+      if (pinCopyTimer) clearTimeout(pinCopyTimer);
+      pinCopyTimer = setTimeout(function () {
+        pinCopyTimer = null;
+        els.pinCopy.classList.remove('is-copied');
+        els.pinCopyText.textContent = PIN_META[pinState.key].button;
+      }, 1900);
+    });
+  });
+
+  renderPin();
 
   /* ── 탭 전환 (오늘 업로드 · 채널 성과) ──
      #blog 해시로 들어오면 첫 화면의 「📝 오늘 블로그 초안」 섹션으로 스크롤한다. */
