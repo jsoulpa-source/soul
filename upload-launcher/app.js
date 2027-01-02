@@ -117,7 +117,10 @@
     blogEmptyCard: $('blogEmptyCard'),
     blogEmptyMsg: $('blogEmptyMsg'),
     blogPlan: $('blogPlan'),
+    blogGoRow: $('blogGoRow'),
     goBlogWrite: $('goBlogWrite'),
+    goBlogWriteLabel: $('goBlogWriteLabel'),
+    goBlogWriteWeb: $('goBlogWriteWeb'),
     goBlog: $('goBlog')
   };
 
@@ -490,8 +493,8 @@
     // 🖼️ 9:16 썸네일 카드
     renderThumbnail(data, ep);
 
-    // 바로 올리기 링크
-    // 큰 초록 버튼은 네이버 클립 프로필(앱 열기)로, 아래 보조 링크가 크리에이터 스튜디오 웹
+    // 바로 가기 링크 (1번 카드 각 줄 오른쪽 아이콘 버튼 + 「앱이 안 열리면」 보조 링크)
+    // 네이버 줄 = 네이버 클립 프로필(앱 열기), 당근 줄 = 당근 딥링크. 보조 링크는 크리에이터 스튜디오 웹 · 당근 비즈프로필 웹
     setLink(els.goKarrot, links.karrot_deeplink);
     setLink(els.karrotWeb, links.karrot_web_fallback || 'https://bizprofile.daangn.com/biz_accounts/40162');
     setLink(els.goNaver, links.naver_clip_profile || 'https://naver.me/GYDQrsfB');
@@ -945,6 +948,26 @@
 
   function getBlogDraft() { return blogDraftFrom(state.data); }
 
+  /* 네이버 블로그 앱 글쓰기 실행 주소 (v10)
+     - Android: intent:// 로 블로그 앱(package com.nhn.android.blog · scheme naverblog · write)을 직접 실행한다.
+       S.browser_fallback_url 에 기존 웹 글쓰기 주소를 넣어 두어, 앱이 없거나 이 intent를 받을 액티비티가 없으면
+       Chrome이 그 웹 글쓰기 페이지로 폴백한다.
+     - iOS·PC 등 intent:// 를 쓰지 않는 환경: 기존 웹 글쓰기 주소를 그대로 쓴다. */
+  var BLOG_WRITE_WEB_FALLBACK = 'https://blog.naver.com/PostWriteForm.naver?blogId=shoutleader';
+
+  function isAndroidUA() {
+    return /Android/i.test(navigator.userAgent || '');
+  }
+
+  function blogWriteAppHref(webUrl) {
+    var web = webUrl || BLOG_WRITE_WEB_FALLBACK;
+    if (!isAndroidUA()) return web;
+    return 'intent://write?version=1#Intent;scheme=naverblog;' +
+      'action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;' +
+      'package=com.nhn.android.blog;' +
+      'S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+  }
+
   function bindBlogCopyButton(btn, textEl, getText, toastLabel, emptyMsg) {
     var timer = null;
     var original = textEl.textContent;
@@ -978,8 +1001,13 @@
     var next = nextBlogDraft(schedule);
     var d = blogDraftFrom(data);
 
+    var writeWeb = blog.write_url || BLOG_WRITE_WEB_FALLBACK;
+    if (els.goBlogWriteWeb) els.goBlogWriteWeb.href = writeWeb;
+    if (els.goBlogWrite) {
+      els.goBlogWrite.href = blogWriteAppHref(writeWeb);
+      if (isAndroidUA()) els.goBlogWrite.removeAttribute('target');
+    }
     if (blog.url) els.goBlog.href = blog.url;
-    if (blog.write_url) els.goBlogWrite.href = blog.write_url;
 
     // 일정표 (data.json blog.schedule 기준으로 다시 그린다)
     if (els.blogPlan && Array.isArray(blog.schedule) && blog.schedule.length) {
@@ -1009,11 +1037,18 @@
       els.copyBlogTitle.disabled = !d.title;
       els.copyBlogBody.disabled = !d.body;
       els.copyBlogAll.disabled = !(d.title && d.body);
+      els.copyBlogAll.hidden = false;
+      if (els.blogGoRow) els.blogGoRow.classList.remove('is-solo');
+      if (els.goBlogWriteLabel) els.goBlogWriteLabel.textContent = '블로그 앱';
       els.blogSub.textContent = next ? '다음 초안 · ' + nextFullLabel(next) : BLOG_DEFAULT_SUB;
     } else {
       els.blogStatus.textContent = '초안 기다리는 중';
       els.blogDraftCard.hidden = true;
       els.blogEmptyCard.hidden = false;
+      /* 초안이 없으면 복사 버튼 없이 「블로그 앱으로 글쓰기」 버튼 하나만 */
+      els.copyBlogAll.hidden = true;
+      if (els.blogGoRow) els.blogGoRow.classList.add('is-solo');
+      if (els.goBlogWriteLabel) els.goBlogWriteLabel.textContent = '블로그 앱으로 글쓰기';
       if (next) {
         els.blogEmptyMsg.innerHTML = '첫 초안은 <strong>' + esc(nextFullLabel(next)) + '</strong>에 도착해요.';
         els.blogSub.textContent = '다음 초안 · ' + nextFullLabel(next);

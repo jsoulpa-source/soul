@@ -6,13 +6,14 @@
 
 ## 화면과 기능 (v7 — 3탭 구조 · 2026-12-31)
 
-첫 화면 `📤 오늘 업로드` 한 장에 오늘 할 일이 모두 들어간다: **1) 멘트·캡션 복사 → 2) 영상·9:16 썸네일 받기 → 3) 바로 올리기(당근·네이버 클립) → 4) 📝 오늘 블로그 초안**.
+첫 화면 `📤 오늘 업로드` 한 장에 오늘 할 일이 모두 들어간다: **1) 멘트 복사 → 바로 가기(네이버 클립 · 당근 스토리) → 2) 영상·9:16 썸네일 받기 → 3) 📝 오늘 블로그 초안**.
 
-- 1) **멘트 한 번에 복사** — 네이버 클립용·당근 스토리용 캡션을 누르면 바로 복사, `멘트 내용 미리보기` 접기/펼치기.
+- 1) **멘트 복사 → 바로 가기** — 플랫폼별 한 줄씩, 위에서부터 **네이버 클립 → 당근 스토리** 순서. 왼쪽 골드 버튼(`네이버 클립용 멘트 복사` · `당근 스토리용 멘트 복사`)을 누르면 캡션이 바로 복사되고, 같은 줄 오른쪽의 바로 가기 아이콘 버튼(초록 `네이버 클립` · 주황 `당근 스토리`)을 누르면 앱이 열린다(네이버 `links.naver_clip_profile`, 당근 `links.karrot_deeplink`). 줄 아래 `앱이 안 열리면` 보조 링크 2개(`당근 비즈프로필 웹` = `links.karrot_web_fallback` · `크리에이터 스튜디오 웹 ↗` = `links.naver_clip_studio`), `멘트 내용 미리보기` 접기/펼치기.
 - 1-1) **📌 고정 댓글 (확정) 복사** — 유튜브·인스타에 붙여 넣는 고정 댓글 2종(`유튜브용` / `인스타용` 탭)을 미리보기와 함께 한 번에 복사한다. 문구는 `app.js`의 `PIN_TEXTS`에 고정되어 있고 `data.json`과 무관하다(2027-01-02 정현호 님 최종 확정 — `하루에 1명씩 추첨`, `보컬 지도·연구 경력 20년 이상`, 등록특허 제10-2519216호 · 특허 출원 제10-2026-0263892호).
 - 2) **영상 · 썸네일 받기** — 58초 스토리용·86초 풀버전 영상 드라이브 버튼 + `🖼️ 9:16 썸네일` 카드(미리보기 이미지 · `이미지 저장` 다운로드 버튼 · `드라이브 원본 ↗` 링크 · 길게 눌러 저장 안내). `videos.thumbnail` 이 없거나 `null` 이면 썸네일 카드는 깔끔히 숨겨진다.
-- 3) **바로 올리기** — 당근 스토리 딥링크(`karrot://`) + 아래 보조 링크 `앱이 안 열리면 → 당근 비즈프로필 웹 열기`. 네이버 클립은 큰 초록 버튼 `네이버 클립 바로 올리기`가 `links.naver_clip_profile`(프로필·앱 열기 `https://naver.me/GYDQrsfB`)로 가고, 아래 보조 링크 `크리에이터 스튜디오 웹 열기 ↗`가 `links.naver_clip_studio`(`https://clipcreators.naver.com/web`)로 간다.
-- 4) **📝 오늘 블로그 초안** — 최신 초안의 날짜·카테고리·제목·본문 미리보기 + `제목 복사`·`본문 복사`·`제목+본문 한번에 복사` 버튼 + `네이버 블로그 글쓰기`·`네이버 블로그 바로가기`. 초안이 없으면 빈 상태에 다음 초안 시각을 안내한다.
+- 3) **📝 오늘 블로그 초안** — 최신 초안의 날짜·카테고리·제목·본문 미리보기 + `제목 복사`·`본문 복사` 버튼. 그 아래 1번 카드와 같은 한 줄 구조로 **왼쪽 `제목+본문 한번에 복사`(골드) · 오른쪽 `✏️ 블로그 앱`(초록 아이콘 버튼)** 이 나란히 있다. 초안이 없으면 복사 버튼 없이 `블로그 앱으로 글쓰기` 버튼 하나만 보이고 다음 초안 시각을 안내한다.
+- **블로그 앱 실행 (v10)** — Android에서는 `✏️ 블로그 앱` 버튼이 `intent://write?version=1#Intent;scheme=naverblog;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.blog;S.browser_fallback_url=<웹 글쓰기 주소>;end` 를 열어 네이버 블로그 앱 글쓰기 화면을 직접 실행한다(앱 미설치·미지원이면 Chrome이 `S.browser_fallback_url`의 기존 웹 글쓰기 주소로 폴백). iOS·PC에서는 기존 웹 글쓰기 주소(`blog.write_url`)를 그대로 연다. 줄 아래 `앱이 안 열리면` 작은 링크 2개: `글쓰기 웹`(웹 글쓰기 주소) · `블로그 홈`(`blog.url`).
+- **v10 정리 (2027-01-02)** — 3번 「바로 올리기」 카드를 없애고 `네이버 클립 바로 올리기`·`당근 스토리 바로 열기` 버튼을 1번 카드의 각 줄 오른쪽 아이콘 버튼으로 옮겼다(왼쪽 복사 → 오른쪽 바로 가기, 위에서부터 네이버 → 당근). 앱이 안 열릴 때 쓰는 보조 링크 2개는 1번 카드 아래 `앱이 안 열리면 …` 한 줄로 합쳤다. 블로그 카드도 맨 아래 큰 버튼 2개(`네이버 블로그 글쓰기`·`네이버 블로그 바로가기`)를 없애고 `제목+본문 한번에 복사 | 블로그 앱` 한 줄 + `앱이 안 열리면 · 글쓰기 웹 · 블로그 홈` 작은 링크 줄로 바꿨다. 기준 `sw.js v10`.
 - `[📊 채널 성과]` 탭(`#stats`) — YouTube·인스타·틱톡·당근 4곳 자동 수치 + 네이버 클립 수동/바로가기. 채널 바로가기 카드는 이 탭에 모여 있고, 첫 화면의 `↗ 채널 바로가기` 섹션은 v6 에서 삭제했다.
 - `[🤖 AI 추천]` 탭(`#ai`) — **v7 신규(2026-12-31)**. `upload-launcher/ai-tracking.json`(네트워크 우선)을 읽어 ① 오늘의 AI별 추천 현황 카드(ChatGPT·Gemini·Claude·Brave AI·Google AI 개요) ② 일자별 노출 추이(12/19~12/31, CSS 그리드 · 회색 점선=미확인) ③ 노출·이탈·재등장 분석 타임라인(사실/추정 구분) ④ 오늘의 대응 우선순위·경쟁사 체크를 그린다. 피클·뮤즈는 자동 직접 질의가 불가해 넣지 않는다.
 - **v6 정리 (2026-12-30)** — 별도 `📝 블로그` 탭을 없애고 첫 화면 4번 섹션으로 통합, `#blog` 해시로 들어오면 첫 화면의 블로그 섹션으로 스크롤. 기준 `sw.js v6`.
@@ -50,8 +51,8 @@
 | `captions.daangn_story.title/body/hashtags` | 참고용 구조화 필드 | — |
 | `links.karrot_deeplink` | 당근 스토리 작성 딥링크 | `karrot://shortform/new?itemType=LOCAL_PROFILE&itemId=41275&itemTitle=...` |
 | `links.karrot_web_fallback` | 딥링크가 안 열릴 때 여는 당근 비즈프로필 웹 | `https://bizprofile.daangn.com/biz_accounts/40162` |
-| `links.naver_clip_studio` | 네이버 클립 크리에이터 스튜디오 — 바로 올리기 섹션의 **보조 링크** `크리에이터 스튜디오 웹 열기 ↗` | `https://clipcreators.naver.com/web` |
-| `links.naver_clip_profile` | 네이버 클립 프로필(앱 열기) — 바로 올리기 섹션의 **큰 초록 버튼** `네이버 클립 바로 올리기` 가 여는 링크 | `https://naver.me/GYDQrsfB` |
+| `links.naver_clip_studio` | 네이버 클립 크리에이터 스튜디오 — 1번 카드의 **보조 링크** `크리에이터 스튜디오 웹 ↗` | `https://clipcreators.naver.com/web` |
+| `links.naver_clip_profile` | 네이버 클립 프로필(앱 열기) — 1번 카드 네이버 줄 **오른쪽 바로 가기 아이콘 버튼** `네이버 클립` 이 여는 링크 | `https://naver.me/GYDQrsfB` |
 
 > **네이버 클립 길이**: 네이버 클립은 90초(1분 30초) 제한이 있어 `videos.full`은 88초 이내 클립용 사본을 가리킨다(원본 영상은 드라이브 「완성된 영상」에 그대로 보존).
 
@@ -126,7 +127,7 @@ curl -s "https://jsoulpa-source.github.io/soul/upload-launcher/data.json?t=$(dat
 ### 참고
 - 앱 주소(바뀌지 않음): https://jsoulpa-source.github.io/soul/upload-launcher/
 - 홈 화면 추가(안드로이드 크롬): 주소 열기 → 메뉴 ⋮ → 「홈 화면에 추가」 → 「설치」. 아이콘 이름 `연호 업로드`.
-- 당근 스토리 딥링크(`karrot://`)가 안 열리는 폰에서는 버튼 아래 「당근 비즈프로필 웹 열기」 링크를 쓴다.
+- 당근 스토리 딥링크(`karrot://`)가 안 열리는 폰에서는 1번 카드 아래 「앱이 안 열리면」 줄의 「당근 비즈프로필 웹」 링크를 쓴다.
 - 서비스워커/아이콘/화면을 바꿀 때만 `sw.js`의 `VERSION`을 올린다(예: `yh-upload-launcher-v3`).
 
 ## 첫 화면 「📝 오늘 블로그 초안」 섹션 (v3 추가 · v6 첫 화면 통합)
@@ -173,7 +174,7 @@ v3 에서 `📝 블로그` 탭으로 추가했던 블로그 초안을 **v6 에�
 
 ## 📌 고정 댓글 (확정) 카드 (v9 · 2027-01-02)
 
-- 첫 화면 `📤 오늘 업로드` 탭의 1번 「멘트 한 번에 복사」 카드 바로 아래에 `📌 고정 댓글 (확정)` 카드가 있다.
+- 첫 화면 `📤 오늘 업로드` 탭의 1번 「멘트 복사 → 바로 가기」 카드 바로 아래에 `📌 고정 댓글 (확정)` 카드가 있다.
 - 카드 상단 배지 `📌 고정 댓글 (확정)` — 정현호 님 최종 확정 문구(2027-01-02).
 - `유튜브용` / `인스타용` 탭을 고르면 미리보기와 아래 골드 버튼 문구(`유튜브 고정 댓글 복사` / `인스타 고정 댓글 복사`)가 바뀌고, 버튼을 누르면 클립보드에 복사되며 `📋 … 고정 댓글 복사 완료!` 토스트가 뜬다.
 - 고정 댓글 문구는 `upload-launcher/app.js`의 `PIN_TEXTS` 객체에만 있다(data.json 무관). 문구를 고칠 때는 `app.js`를 고치고 `index.html`·`sw.js`의 `?v=` 쿼리와 `sw.js` `VERSION`을 올린다.
@@ -187,4 +188,4 @@ v3 에서 `📝 블로그` 탭으로 추가했던 블로그 초안을 **v6 에�
 - 데이터: `upload-launcher/ai-tracking.json` 하나만 읽는다(서비스워커 `DATA_CACHE`에서 `data.json`과 함께 **네트워크 우선**). `data.json` 은 건드리지 않는다.
 - 필드: `today.items[]`(key·name·emoji·status·badge·detail·competitors·how·signal) / `history.dates[]`·`history.series[]`(points: `exposed|partial|hidden|unknown`) / `timeline[]`(date·kind·type `fact|infer`·title·body) / `priorities[]` / `competitors{today[],watch[]}` / `note`.
 - 상태 4종: `exposed` 노출 · `partial` 일부 노출 · `hidden` 미표시 · `unknown` 미확인(기록 없음/직접 질의 불가). 기록이 없는 날은 추측해서 채우지 않는다.
-- 매일 아침 AI 픽 점검 뒤 `ai-tracking.json` 의 `date`·`today`·`history`(오늘 칸 추가)·`timeline`·`priorities` 만 갱신하면 된다. 화면 스크립트를 바꿀 때만 `sw.js` `VERSION`(현재 `yh-upload-launcher-v9`)을 올린다.
+- 매일 아침 AI 픽 점검 뒤 `ai-tracking.json` 의 `date`·`today`·`history`(오늘 칸 추가)·`timeline`·`priorities` 만 갱신하면 된다. 화면 스크립트를 바꿀 때만 `sw.js` `VERSION`(현재 `yh-upload-launcher-v10`)을 올린다.
