@@ -1,6 +1,6 @@
 /* 연호 업로드 런처 — app.js
    data.json 의 최신 편수 정보를 읽어 화면·버튼·복사 멘트·9:16 썸네일을 한 번에 갱신하고,
-   data.json 의 blog(블로그 초안)로 첫 화면의 「📝 오늘 블로그 초안」 섹션을,
+   data.json 의 blog(블로그 초안)로 첫 화면 1번 카드 안 「📝 오늘 블로그」 블록을,
    data.json 의 stats(채널 성과)로 [📊 채널 성과] 탭을 그린다. */
 (function () {
   'use strict';
@@ -97,15 +97,14 @@
     channelList: $('channelList'),
     statsNote: $('statsNote'),
 
-    /* 블로그 (첫 화면 · 오늘 블로그 초안 섹션) */
-    blogStatus: $('blogStatus'),
-    blogSub: $('blogSub'),
-    blogError: $('blogError'),
-    blogRetryBtn: $('blogRetryBtn'),
-    blogDraftCard: $('blogDraftCard'),
+    /* 블로그 (v11 · 1번 카드 안으로 통합된 「📝 오늘 블로그」 블록) */
+    blogTitle: $('blogTitle'),
+    blogMeta: $('blogMeta'),
+    blogNext: $('blogNext'),
+    blogPreview: $('blogPreview'),
+    blogFullTitle: $('blogFullTitle'),
     blogDraftMeta: $('blogDraftMeta'),
     blogCat: $('blogCat'),
-    blogTitle: $('blogTitle'),
     blogBody: $('blogBody'),
     copyBlogTitle: $('copyBlogTitle'),
     copyBlogTitleText: $('copyBlogTitleText'),
@@ -114,14 +113,10 @@
     copyBlogAll: $('copyBlogAll'),
     copyBlogAllText: $('copyBlogAllText'),
     blogDriveLink: $('blogDriveLink'),
-    blogEmptyCard: $('blogEmptyCard'),
-    blogEmptyMsg: $('blogEmptyMsg'),
-    blogPlan: $('blogPlan'),
     blogGoRow: $('blogGoRow'),
     goBlogWrite: $('goBlogWrite'),
     goBlogWriteLabel: $('goBlogWriteLabel'),
-    goBlogWriteWeb: $('goBlogWriteWeb'),
-    goBlog: $('goBlog')
+    goBlogWriteWeb: $('goBlogWriteWeb')
   };
 
   var state = { data: null, loading: false, tab: 'today', blogHashScrolled: false, tracking: null, trackingLoading: false };
@@ -135,7 +130,6 @@
     { category: '보컬 QnA', days: [1, 3, 5], time: '07:05' },
     { category: '실제 후기 모음', days: [6], time: '09:07' }
   ];
-  var BLOG_DEFAULT_SUB = '월·수·금 07:05 보컬 QnA · 토 09:07 실제 후기 모음';
   var WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
   var TAB_ORDER = ['today', 'stats', 'ai'];
 
@@ -935,10 +929,6 @@
     return core;
   }
 
-  function scheduleDaysLabel(days) {
-    return (days || []).map(function (d) { return WEEKDAYS_KO[d]; }).join(' · ');
-  }
-
   function blogDraftFrom(data) {
     var blog = (data && data.blog) || {};
     var d = blog.draft;
@@ -1007,27 +997,22 @@
       els.goBlogWrite.href = blogWriteAppHref(writeWeb);
       if (isAndroidUA()) els.goBlogWrite.removeAttribute('target');
     }
-    if (blog.url) els.goBlog.href = blog.url;
-
-    // 일정표 (data.json blog.schedule 기준으로 다시 그린다)
-    if (els.blogPlan && Array.isArray(blog.schedule) && blog.schedule.length) {
-      els.blogPlan.innerHTML = blog.schedule.map(function (s) {
-        var isReview = String(s.category || '').indexOf('후기') !== -1;
-        return '<li><span class="blog-plan-cat' + (isReview ? ' is-review' : '') + '">' + esc(s.category || '') + '</span>' +
-          '<span class="blog-plan-when">' + esc(scheduleDaysLabel(s.days)) + ' ' + esc(s.time || '') + '</span></li>';
-      }).join('');
-    }
+    if (els.goBlogWriteLabel) els.goBlogWriteLabel.textContent = '블로그 앱';
 
     if (d) {
       var cat = d.category || '';
-      els.blogStatus.textContent = cat ? cat + ' 초안' : '최신 초안';
-      els.blogDraftMeta.textContent = prettyDate(d.date);
+      /* 한 줄 제목 + 오른쪽 작은 메타(카테고리 · 날짜) */
+      els.blogTitle.textContent = d.title || '';
+      els.blogTitle.classList.remove('is-empty');
+      els.blogMeta.textContent = [cat, prettyDate(d.date)].filter(Boolean).join(' · ');
+      els.blogNext.hidden = true;
+
+      /* 미리보기(접힘): 카테고리·날짜·제목·본문·개별 복사·드라이브 원본 */
       els.blogCat.textContent = cat || '블로그 초안';
       els.blogCat.classList.toggle('is-review', cat.indexOf('후기') !== -1);
-      els.blogTitle.textContent = d.title || '';
+      els.blogDraftMeta.textContent = prettyDate(d.date);
+      if (els.blogFullTitle) els.blogFullTitle.textContent = d.title || '';
       els.blogBody.textContent = d.body || '';
-      els.blogDraftCard.hidden = false;
-      els.blogEmptyCard.hidden = true;
       if (d.drive_url) {
         els.blogDriveLink.href = d.drive_url;
         els.blogDriveLink.hidden = false;
@@ -1038,26 +1023,29 @@
       els.copyBlogBody.disabled = !d.body;
       els.copyBlogAll.disabled = !(d.title && d.body);
       els.copyBlogAll.hidden = false;
-      if (els.blogGoRow) els.blogGoRow.classList.remove('is-solo');
-      if (els.goBlogWriteLabel) els.goBlogWriteLabel.textContent = '블로그 앱';
-      els.blogSub.textContent = next ? '다음 초안 · ' + nextFullLabel(next) : BLOG_DEFAULT_SUB;
-    } else {
-      els.blogStatus.textContent = '초안 기다리는 중';
-      els.blogDraftCard.hidden = true;
-      els.blogEmptyCard.hidden = false;
-      /* 초안이 없으면 복사 버튼 없이 「블로그 앱으로 글쓰기」 버튼 하나만 */
-      els.copyBlogAll.hidden = true;
-      if (els.blogGoRow) els.blogGoRow.classList.add('is-solo');
-      if (els.goBlogWriteLabel) els.goBlogWriteLabel.textContent = '블로그 앱으로 글쓰기';
-      if (next) {
-        els.blogEmptyMsg.innerHTML = '첫 초안은 <strong>' + esc(nextFullLabel(next)) + '</strong>에 도착해요.';
-        els.blogSub.textContent = '다음 초안 · ' + nextFullLabel(next);
-      } else {
-        els.blogEmptyMsg.textContent = '초안이 도착하면 여기에 바로 보여 드려요.';
-        els.blogSub.textContent = BLOG_DEFAULT_SUB;
+      if (els.blogPreview) {
+        els.blogPreview.hidden = false;
+        els.blogPreview.open = false;
       }
+      if (els.blogGoRow) els.blogGoRow.classList.remove('is-solo');
+    } else {
+      /* 초안이 없는 날 — 「오늘 블로그 초안 없음」 안내 + [✏️ 블로그 앱] 버튼만 */
+      els.blogTitle.textContent = '오늘 블로그 초안 없음';
+      els.blogTitle.classList.add('is-empty');
+      els.blogMeta.textContent = '';
+      if (next) {
+        els.blogNext.textContent = '다음 초안 · ' + nextFullLabel(next);
+        els.blogNext.hidden = false;
+      } else {
+        els.blogNext.hidden = true;
+      }
+      els.copyBlogAll.hidden = true;
+      if (els.blogPreview) {
+        els.blogPreview.open = false;
+        els.blogPreview.hidden = true;
+      }
+      if (els.blogGoRow) els.blogGoRow.classList.add('is-solo');
     }
-    els.blogError.hidden = true;
   }
 
   bindBlogCopyButton(els.copyBlogTitle, els.copyBlogTitleText, function () {
@@ -1293,7 +1281,6 @@
     state.loading = true;
     els.loadError.hidden = true;
     els.statsError.hidden = true;
-    els.blogError.hidden = true;
 
     fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (res) {
@@ -1312,7 +1299,10 @@
           els.loadError.hidden = false;
           els.statsErrorText.textContent = '성과 데이터를 불러오지 못했어요.';
           els.statsError.hidden = false;
-          els.blogError.hidden = false;
+          if (els.blogTitle) {
+            els.blogTitle.textContent = '블로그 초안을 불러오지 못했어요';
+            els.blogTitle.classList.add('is-empty');
+          }
         }
       })
       .then(function () { state.loading = false; });
@@ -1320,7 +1310,6 @@
 
   els.retryBtn.addEventListener('click', loadData);
   if (els.statsRetryBtn) els.statsRetryBtn.addEventListener('click', loadData);
-  if (els.blogRetryBtn) els.blogRetryBtn.addEventListener('click', loadData);
   if (els.aiRetryBtn) els.aiRetryBtn.addEventListener('click', loadTracking);
   loadData();
   loadTracking();
